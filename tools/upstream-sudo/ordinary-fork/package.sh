@@ -10,6 +10,17 @@ case "$phase" in
     *) exit 64 ;;
 esac
 
+# A single stored final PBZX chunk. The two big-endian lengths are equal.
+# Keep NULs in printf's output, never in shell variables.
+stored_pbzx() (
+    n=$1
+    test "$n" -gt 0 && test "$n" -lt 16777216 || exit 1
+    length=$(printf '\\0000\\0%03o\\0%03o\\0%03o' "$((n >> 16))" "$(((n >> 8) & 255))" "$((n & 255))")
+    printf 'pbzx\000\000\000\000\001\000\000\000'
+    for copy in 1 2; do printf '\000\000\000\000%b' "$length"; done
+    /bin/cat "$2"
+)
+
 # Optional shared directory already present in the disposable target.
 shared_dir=
 # Build from ordinary-user files and install only into disposable targets.
@@ -28,8 +39,14 @@ install_payload() (
         /usr/bin/mkbom "$work/root" "$work/package-$revision/Bom"
         (cd "$work/root"; printf '%s\n' "$@" | /usr/bin/cpio -o -H odc) >"$work/archive"
         size=$(/usr/bin/wc -c <"$work/archive")
-        echo "package: compress $id"
-        /usr/bin/gzip -c "$work/archive" >"$work/package-$revision/Payload"
+        if [ "$phase" = upgrade ] && [ "$target" = /opt/system-package ]; then
+            echo "package: stored PBZX $id"
+            stored_pbzx "$size" "$work/archive" >"$work/package-$revision/Payload"
+            test "$(/usr/bin/wc -c <"$work/package-$revision/Payload")" -eq "$((size + 28))"
+        else
+            echo "package: compress $id"
+            /usr/bin/gzip -c "$work/archive" >"$work/package-$revision/Payload"
+        fi
         printf '<pkg-info format-version="2" identifier="%s" version="%s" install-location="/" auth="none"><payload installKBytes="%s" numberOfFiles="%s"/></pkg-info>\n' "$id" "$revision" "$(((size + 1023) / 1024))" "$count" >"$work/package-$revision/PackageInfo"
         echo "package: create XAR"
         (cd "$work/package-$revision"; /usr/bin/xar -cf "$work/application-$revision.pkg" PackageInfo Payload Bom)

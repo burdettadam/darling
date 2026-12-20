@@ -46,6 +46,11 @@ check_package() (
         retained_configuration >"$HOME/retained-stat"
     fi
     guest /bin/sh /Volumes/SystemRoot/trial/package.sh "$action" system
+    if [ "$action" = upgrade ]; then
+        payload="$DPREFIX/opt/cli-install/org.darling.project.sudo-system-ordinary/package-2/Payload"
+        test "$(head -c 4 "$payload")" = pbzx
+        echo INDEXED_SYSTEM_PBZX_UPGRADE
+    fi
     retained_configuration >"$HOME/current-stat"
     cmp "$HOME/retained-stat" "$HOME/current-stat"
     echo "INDEXED_RETAINED_CONFIG $action"

@@ -241,6 +241,7 @@ entry_probe "$1" launch "$2" || exit $?
             records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
             records.extend(['INDEXED_RETAINED_CONFIG ' + phase, 'INDEXED_SYSTEM_PACKAGE ' + phase])
             if phase == 'verify':
+                records.append('INDEXED_SYSTEM_PBZX_UPGRADE')
                 for action in ('upgrade', 'restore', 'remove'):
                     records.extend(['INDEXED_RETAINED_CONFIG ' + action, 'INDEXED_SYSTEM_PACKAGE ' + action])
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
@@ -283,6 +284,7 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE verify', b''),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE remove', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG upgrade', b''),
+                        complete.replace(b'INDEXED_SYSTEM_PBZX_UPGRADE', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG remove', b''),
                         complete.replace(b'INDEXED_RUNTIME_INITIAL', b''),
                         complete.replace(b'INDEXED_RUNTIME_FINAL', b''),

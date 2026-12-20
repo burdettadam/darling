@@ -167,6 +167,8 @@ def validate_indexed(boot, serial):
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
         actions = (phase,) if phase == 'prepare' else (phase, 'upgrade', 'restore', 'remove')
         for action in actions:
+            if action == 'upgrade':
+                expected.append('INDEXED_SYSTEM_PBZX_UPGRADE')
             expected.extend(['INDEXED_RETAINED_CONFIG ' + action, 'INDEXED_SYSTEM_PACKAGE ' + action])
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
@@ -523,6 +525,7 @@ def main():
             report['system_xar_command_refusal_after_restart'] = True
             report['system_package_disposable_target'] = '/opt/system-package'
             report['system_package_revisions'] = [1, 2, 1]
+            report['system_package_upgrade_payload'] = 'pbzx-stored'
             report['system_package_removed'] = True
             report['disposable_package_retained_local_configuration'] = True
             report['system_package_receipt_file_info'] = True
