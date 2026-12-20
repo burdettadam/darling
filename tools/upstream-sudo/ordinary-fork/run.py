@@ -19,6 +19,7 @@ verify_signed_images = runpy.run_path(str(HERE.parent / 'signed_package.py'))['v
 IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-line')
 INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links')
 ORDINARY_BOOT = 'boot ordinary CLI fork guest'
+INDEXED_BOOT = 'boot indexed ordinary CLI guest'
 
 
 def record_entry_history(report, serial):
@@ -41,22 +42,31 @@ def record_entry_history(report, serial):
     return len(rows) == len(records)
 
 
-def retain_interrupted_boot(report, receipts, serial):
+def retain_interrupted_boot(report, receipts, serial, indexed_serial=None):
     # Commands.run raises on deadline before returning a boot result.
-    # Only inspect the stopped ordinary VM, never a later indexed boot.
-    if not receipts or report['profile'] != 'fork' or 'serial_sha256' in report:
+    # Match only the last stopped VM. Preserve the earlier boot independently.
+    if not receipts or report['profile'] != 'fork':
         return
     boot = receipts[-1]
-    if boot['label'] != ORDINARY_BOOT or not boot.get('killed') or not boot['process_reaped']:
+    if not boot.get('killed') or not boot['process_reaped']:
         return
-    report.update(qemu_killed=True, qemu_process_reaped=True)
+    if boot['label'] == INDEXED_BOOT and indexed_serial is not None:
+        prefix, path = 'indexed_', indexed_serial
+    elif boot['label'] == ORDINARY_BOOT:
+        prefix, path = '', serial
+    else:
+        return
+    if prefix + 'serial_sha256' in report:
+        return
+    report[prefix + 'qemu_killed'] = report[prefix + 'qemu_process_reaped'] = True
     try:
-        raw = vm.read_file(serial, vm.shared.MAX_SERIAL)
+        raw = vm.read_file(path, vm.shared.MAX_SERIAL)
     except (OSError, ValueError):
-        report['serial_unavailable'] = True
+        report[prefix + 'serial_unavailable'] = True
         return
-    report['serial_sha256'] = vm.sha256(raw)
-    record_entry_history(report, raw)
+    report[prefix + 'serial_sha256'] = vm.sha256(raw)
+    if boot['label'] == ORDINARY_BOOT:
+        record_entry_history(report, raw)
 
 
 def validate(boot, serial, images, *, prefix=False):
@@ -276,6 +286,7 @@ def main():
     work = Path(os.environ['RUNNER_TEMP']) / 'ordinary-fork'
     commands = vm.shared.Commands(work)
     serial = work / 'serial.log'
+    indexed_serial = work / 'indexed-serial.log'
     report = {'format': 1, 'profile': profile, 'status': 'failed',
               'selected_fork_qualified': False, 'sudo_qualified': False}
     try:
@@ -355,11 +366,10 @@ def main():
             report['indexed_initrd_sha256'] = stage_indexed(work, commands)
             report['mirror_sha256'] = vm.file_digest(work / 'stage/trial/mirror')
             report['mirrored_parent_qualified'] = False
-            indexed_serial = work / 'indexed-serial.log'
             commands.run('refresh hosted KVM access before indexed guest',
                          ['/usr/bin/env', 'RUNNER_ENVIRONMENT=github-hosted',
                           '/bin/bash', HERE.parent / 'ci-kvm-ready.sh'], 30)
-            indexed_boot, _, _ = commands.run('boot indexed ordinary CLI guest',
+            indexed_boot, _, _ = commands.run(INDEXED_BOOT,
                 ['/usr/bin/qemu-system-x86_64', '-machine', 'q35,accel=kvm', '-cpu', 'host',
                  '-smp', '2', '-m', '2560', '-kernel', kernel, '-initrd', work / 'indexed-initrd',
                  '-append', 'console=ttyS0,115200 rdinit=/init panic=1 quiet',
@@ -378,14 +388,14 @@ def main():
             report['indexed_ownership_prepare_verify'] = True
         report.update(status='passed', shutdown=True)
     finally:
-        retain_interrupted_boot(report, commands.receipts, serial)
+        retain_interrupted_boot(report, commands.receipts, serial, indexed_serial)
         vm.write_json(work / 'commands.json', commands.receipts)
         vm.write_json(work / 'fork-report.json', report)
         print(json.dumps(report, sort_keys=True))
         if report['status'] == 'failed':
             # Escape command syntax and retain full bounded files in the work
             # directory. No CI artifact or privileged qualification is produced.
-            paths = [serial, work / 'indexed-serial.log']
+            paths = [serial, indexed_serial]
             if commands.receipts:
                 paths.append(work / commands.receipts[-1]['stderr'])
             for path in paths:

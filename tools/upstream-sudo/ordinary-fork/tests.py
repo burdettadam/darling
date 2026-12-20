@@ -131,6 +131,22 @@ entry_probe "$1" launch "$2" || exit $?
             self.assertTrue(failed['serial_unavailable'])
             self.assertNotIn('serial_sha256', failed)
 
+    def test_interrupted_indexed_boot_preserves_first_guest_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / 'serial.log'
+            second = Path(directory) / 'indexed-serial.log'
+            raw = serial(['INDEXED_MIRROR_READY', 'ENTRY_SETUP 0111'])
+            second.write_bytes(raw)
+            report = {'status': 'failed', 'profile': 'fork', 'serial_sha256': 'original'}
+            boot = dict(label=api['INDEXED_BOOT'], killed=True, process_reaped=True)
+            retain = api['retain_interrupted_boot']
+            retain(report, [dict(boot, process_reaped=False)], first, second)
+            self.assertNotIn('indexed_serial_sha256', report)
+            retain(report, [boot], first, second)
+            self.assertEqual(report, dict(status='failed', profile='fork', serial_sha256='original',
+                                          indexed_qemu_killed=True, indexed_qemu_process_reaped=True,
+                                          indexed_serial_sha256=hashlib.sha256(raw).hexdigest()))
+
     def test_indexed_guest_requires_mount_and_both_phases(self):
         records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED',
                    'INDEXED_MIRROR_RETRIED', 'INDEXED_MIRROR_READY']
