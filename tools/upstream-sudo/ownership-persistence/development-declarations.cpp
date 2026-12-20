@@ -137,6 +137,20 @@ int main(int argc, char** argv) {
 			require(fchmod(root.fd(), 0700) == 0, "restore private directory mode");
 		}
 		okay(start(), "match installer snapshot before fresh private seed");
+		if (!mounted) {
+			okay(a.close(), "checkpoint unedited installation");
+			auto reopen = [&] {
+				return resumeDeclaredDevelopment(root.fd(), stage.fd(), store.fd(), config, expected, input, pins, a);
+			};
+			FD writer(openat(root.fd(), "lower", O_WRONLY | O_NOFOLLOW | O_CLOEXEC));
+			char byte;
+			require(pread(pins.at("lower")->descriptor(), &byte, 1, 0) == 1 && byte != 'X', "read checkpoint byte");
+			require(pwrite(writer.fd(), "X", 1, 0) == 1, "edit checkpoint backing");
+			check(reopen() == -ESTALE, "unchanged keys and metadata cannot admit changed installation bytes");
+			require(pwrite(writer.fd(), &byte, 1, 0) == 1, "restore checkpoint byte");
+			writer = FD();
+			okay(reopen(), "reopen original installation after rejected payload");
+		}
 		okay(a.root(top), "root");
 		okay(a.lookup(top, "links", user, links), "declared directory");
 		checkParent(a, links, user, pins);

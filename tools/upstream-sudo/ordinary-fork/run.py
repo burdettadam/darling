@@ -143,7 +143,7 @@ def validate_indexed(boot, serial):
     setup = ['INDEXED_BOOT ' + vm.RELEASE, 'INDEXED_WARM_STOPPED',
              'INDEXED_MIRROR_RETRIED', 'INDEXED_MIRROR_READY', 'INDEXED_ATTACHED_STAT']
     expected = [(case, phase) for phase in ('prepare', 'verify') for case in INDEXED_CASES]
-    end = ['INDEXED_PROBES_DONE', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0']
+    end = ['INDEXED_PROBES_DONE', 'INDEXED_POLICY_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0']
     require(markers[:len(setup)] == setup and markers[-len(end):] == end
             and len(markers) == len(setup) + len(expected) + len(end), 'missing or out-of-order indexed guest markers')
     for line, (case, phase) in zip(markers[len(setup):-len(end)], expected):
@@ -374,6 +374,7 @@ def main():
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
             report['indexed_mirror_retry'] = True
             report['private_attached_stat'] = True
+            report['private_sudoers_stat_and_read_refusal'] = True
             report['indexed_ownership_prepare_verify'] = True
         report.update(status='passed', shutdown=True)
     finally:

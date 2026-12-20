@@ -53,7 +53,10 @@ privileged execution.
 Manual `fork` runs with `default_fork=true` and `indexed_copy_up=true` also
 boot a disposable indexed overlay. Only this build includes a test RPC
 that takes no parameters. One ordinary Mach-O process checks a separate
-private ext4 tree through the two Darwin stat layouts. The VM then checks
+private ext4 tree through the two Darwin stat layouts. Its inert sudoers
+copy must match the staged bytes and the installer payload receipt. The
+Server opens a readable control and must deny the same ordinary caller
+read access to the declared 0:0 mode 0440 copy. The VM then checks
 that native ownership, modes, hard links and contents stayed intact.
 The indexed overlay copy-up and restart checks run in separate processes.
 Passing the private stat probe does not qualify normal prefix ownership.

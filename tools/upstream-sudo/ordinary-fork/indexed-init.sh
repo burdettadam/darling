@@ -72,6 +72,8 @@ mkdir -m 0700 /mnt/stat-fixture/data /mnt/stat-fixture/stage /mnt/stat-fixture/s
 printf 'fixture' >/mnt/stat-fixture/data/source
 chmod 0600 /mnt/stat-fixture/data/source
 ln /mnt/stat-fixture/data/source /mnt/stat-fixture/data/alias
+cp /trial/sudo-upstream/etc/sudoers /mnt/stat-fixture/data/sudoers
+chmod 0600 /mnt/stat-fixture/data/sudoers
 chown -R 1000:1000 /mnt/stat-fixture
 mount -t overlay overlay -o lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on "$point"
 grep -F " $point " /proc/self/mountinfo
@@ -81,4 +83,7 @@ grep -F " $point " /proc/self/mountinfo
 test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/source)" = 1000:1000:600:2
 test "$(stat -c '%u:%g:%a' /mnt/stat-fixture/data)" = 1000:1000:700
 printf 'fixture' | cmp - /mnt/stat-fixture/data/alias
+test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/sudoers)" = 1000:1000:600:1
+cmp /trial/sudo-upstream/etc/sudoers /mnt/stat-fixture/data/sudoers
+echo INDEXED_POLICY_BACKING
 echo INDEXED_PRIVATE_BACKING
