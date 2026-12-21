@@ -383,9 +383,25 @@ int main(int argc, char **argv)
 		DARLING_SCREENCAST_SOURCE_MONITOR | DARLING_SCREENCAST_SOURCE_WINDOW,
 		DARLING_SCREENCAST_CURSOR_EMBEDDED, 1, 0, "restore-me" };
 
-	if (argc != 3) return 2;
+	if (argc != 3 && argc != 4) return 2;
 	bus_address = argv[2];
 	snprintf(record_path, sizeof(record_path), "%s/record", argv[1]);
+	if (argc == 4)
+	{
+		portal = start_portal(PORTAL_OK);
+		if (portal <= 0) return 1;
+		pid_t child = fork();
+		if (child == 0)
+		{
+			execlp("darling", "darling", "shell", argv[3], "screencast", bus_address, (char *)NULL);
+			_exit(127);
+		}
+		int status = 0;
+		int ok = child > 0 && waitpid(child, &status, 0) == child
+			&& WIFEXITED(status) && WEXITSTATUS(status) == 0;
+		stop_portal(portal);
+		return ok ? 0 : 1;
+	}
 
 	if (darling_dbus_load("libdbus-1.so.3", 0, &dbus_table) != 0)
 	{
@@ -539,8 +555,8 @@ with tempfile.TemporaryDirectory(prefix="screencast-portal-") as tmp:
         address = address.split(",guid=")[0]
         env = dict(os.environ)
         env.pop("DBUS_SESSION_BUS_ADDRESS", None)
-        run = subprocess.run([os.path.join(tmp, "probe"), bus_dir, address],
-                             capture_output=True, text=True, env=env, timeout=60)
+        run = subprocess.run([os.path.join(tmp, "probe"), bus_dir, address, *sys.argv[2:]],
+                             capture_output=True, text=True, env=env, timeout=120)
         sys.stdout.write(run.stdout + run.stderr)
         if run.returncode != 0:
             sys.exit("FAIL: ScreenCast portal client regression")
