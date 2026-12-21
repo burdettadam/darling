@@ -38,4 +38,30 @@ PY
     guest /usr/sbin/installer-journal status | tr -d '\r' | grep -Fx 'No unresolved installation'
 done
 test ! -e "$work/destination/old.txt"
-echo 'PASS: guest BOM writer and readers, native receipts and upgrade removal'
+# Forget must delete receipts, not payloads; uninstall must delete the tracked
+# payload and both receipts, and leave unrelated files intact.
+guest /usr/bin/pkgutil --forget "$id"
+test -f "$work/destination/new.txt"
+guest /bin/sh -c 'test ! -e /private/var/db/receipts/org.darling.test.receiptpair.bom && test ! -e /private/var/db/receipts/org.darling.test.receiptpair.plist'
+guest /usr/sbin/installer -pkg "$root/v2.pkg" -target "$root/destination"
+printf 'unrelated\n' > "$work/destination/keep.txt"
+guest /usr/bin/uninstaller "$id"
+test ! -e "$work/destination/new.txt"
+test -f "$work/destination/keep.txt"
+guest /bin/sh -c 'test ! -e /private/var/db/receipts/org.darling.test.receiptpair.bom && test ! -e /private/var/db/receipts/org.darling.test.receiptpair.plist'
+guest /usr/sbin/installer-journal status | tr -d '\r' | grep -Fx 'No unresolved installation'
+# Repeating a missing-package operation must not strand an unresolved attempt.
+if guest /usr/bin/uninstaller "$id"; then exit 1; fi
+guest /usr/sbin/installer-journal status | tr -d '\r' | grep -Fx 'No unresolved installation'
+# A file changed into a directory cannot be unlinked; preserve native receipts
+# and report an unresolved uninstall, rather than claiming the package is gone.
+guest /usr/sbin/installer -pkg "$root/v2.pkg" -target "$root/destination"
+rm "$work/destination/new.txt"
+mkdir "$work/destination/new.txt"
+if guest /usr/bin/uninstaller "$id"; then exit 1; fi
+guest /usr/sbin/installer-journal status | tr -d '\r' > "$work/status"
+grep -Fx 'Operation: uninstall' "$work/status"
+grep -Fx 'Phase: needs-review' "$work/status"
+guest /bin/sh -c 'test -s /private/var/db/receipts/org.darling.test.receiptpair.bom && test -s /private/var/db/receipts/org.darling.test.receiptpair.plist'
+if guest /usr/bin/pkgutil --forget "$id"; then exit 1; fi
+echo 'PASS: guest BOM writer and readers, upgrade, forget, uninstall and failed-removal recovery gate' 
