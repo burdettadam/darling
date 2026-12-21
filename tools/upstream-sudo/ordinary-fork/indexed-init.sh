@@ -129,7 +129,7 @@ for phase in prepare verify; do
     awk -v target="$point" '$5 == target { found=1 } END { exit found+0 }' /proc/self/mountinfo
     echo "INDEXED_UNMOUNTED $phase"
     /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
-        /bin/sh /trial/indexed-backing.sh </dev/null
+        /bin/sh /trial/indexed-backing.sh "$phase" </dev/null
     echo "INDEXED_LAYER_CHECK $phase"
 done
 test "$(stat -c '%u:%g:%a' /mnt/upper/fresh/links)" = 0:0:777
