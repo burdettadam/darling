@@ -163,13 +163,19 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$SIGNER" "$work/command-probe"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -c \
         "$recipe/ordinary-fork/program.c" -o "$work/program.o"
+    # The credential consolidation moved the strict POSIX installed-group
+    # reader into a shared translation unit. Build it once with the same
+    # feature-test boundary as the standalone group probe and link both callers.
+    "$recipe/darling-clang" -std=c11 -U_DARWIN_C_SOURCE -U_DARWIN_UNLIMITED_GETGROUPS \
+        -Wall -Wextra -Werror -c "$recipe/credential-boundaries/installed-groups.c" \
+        -o "$work/installed-groups.o"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ordinary-fork/account.c" \
-        "$recipe/account-contracts/"{installed-groups,account-directory,account-pam}.c \
+        "$recipe/account-contracts/"{installed-groups,account-directory,account-pam}.c "$work/installed-groups.o" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -framework CoreFoundation -framework OpenDirectory -lpam \
         -o "$work/account"
     "$SIGNER" "$work/account"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
-        "$recipe/account-contracts/"{account-contract,installed-groups,account-directory,account-pam,account-reentrant}.c \
+        "$recipe/account-contracts/"{account-contract,installed-groups,account-directory,account-pam,account-reentrant}.c "$work/installed-groups.o" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -framework CoreFoundation -framework OpenDirectory -lpam \
         -o "$work/account-contract"
     "$SIGNER" "$work/account-contract"
