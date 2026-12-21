@@ -493,13 +493,15 @@ entry_probe "$1" launch "$2" || exit $?
 
     def test_review_branch_only_accepts_birth_dispatch(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
-        self.assertIn('    branches: [work/sudo-managed-exec, work/sudo-xar-integration]\n', workflow)
+        self.assertIn('    branches: [work/sudo-managed-exec, work/sudo-xar-integration, work/disk-image-consolidation]\n', workflow)
         guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
         guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
         branches = ('refs/heads/work/ordinary-birth-integration-20261217',
                     'refs/heads/work/selected-fork-wiring-candidate-20261217')
         xar = 'refs/heads/work/sudo-xar-integration'
-        for ref in (*branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec', xar, xar + '-copy'):
+        disk = 'refs/heads/work/disk-image-consolidation'
+        for ref in (*branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec',
+                    xar, xar + '-copy', disk, disk + '-copy'):
             for event in ('push', 'workflow_dispatch'):
                 for profile in ('fork', 'birth'):
                     with self.subTest(ref=ref, event=event, profile=profile):

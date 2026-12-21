@@ -86,9 +86,11 @@ install_payload() (
         status="$work/reject/status"
         /usr/sbin/installer-journal status >"$status"
         /usr/bin/grep -qxE 'Attempt: [1-9][0-9]*' "$status"
-        for field in "Package: $id" "Target: $target" 'Version: 2' 'Phase: needs-review' \
-            'Receipt snapshot: unavailable'; do
-            /usr/bin/grep -qxF "$field" "$status"
+        # The installer stages both receipt images before starting preinstall.
+        # A rejected script leaves that snapshot pending for review.
+        for field in "Package: $id" 'Operation: install' "Target: $target" 'Version: 2' \
+            'Phase: needs-review' 'Receipt snapshot: available'; do
+            /usr/bin/grep -Fx "$field" "$status"
         done
         read -r label attempt <"$status"
         test "$label" = Attempt:
