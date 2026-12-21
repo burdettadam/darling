@@ -40,6 +40,7 @@ jobs:
           d=src/external/darling-dmg
           test "$(git -C "$d" rev-parse HEAD)" = "$(git rev-parse HEAD:src/external/darling-dmg)"
           test -z "$(git -C "$d" status --porcelain --untracked-files=no)"
+          python3 tools/disk-image-consolidation/test-default-profile.py
           cmake -S tools/disk-image-consolidation/native-build-test -B "$RUNNER_TEMP/dmg-host-isolation"
           cmake --build "$RUNNER_TEMP/dmg-host-isolation" --target darling-dmg-probe-elf --parallel 2
           file "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
@@ -105,14 +106,15 @@ jobs:
           cd "$RUNNER_TEMP/disk-image-dependencies"
           sudo mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
           sudo apt-get install -y --no-install-recommends --no-remove binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
-      - name: Configure and build matched CLI (guest snapshot opt-in)
+      - name: Configure and build matched CLI (default guest snapshot)
         run: |
           set -euo pipefail
           cmake -S . -B "$RUNNER_TEMP/disk-image-build" -G Ninja \
             -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
-            -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON -DWITH_GUEST_BLKID_SNAPSHOT=ON \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
             -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
             -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+          grep -Fx "WITH_GUEST_BLKID_SNAPSHOT:BOOL=ON" "$RUNNER_TEMP/disk-image-build/CMakeCache.txt"
           cmake --build "$RUNNER_TEMP/disk-image-build" --target darling-dmg-probe-elf --parallel 2
           file "$RUNNER_TEMP/disk-image-build/src/disk-image-probe/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
           cmake --build "$RUNNER_TEMP/disk-image-build" --target guest-dmg-partitions guest-dmg-selected-caller --parallel 4 >"$RUNNER_TEMP/dmg-probe-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-probe-build.log"; exit 1; }
