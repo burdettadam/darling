@@ -1074,6 +1074,63 @@ def stage_paired_initrd(work, origin, commit, before, kernel):
     return sha256(encoded(seed))
 
 
+MAX_PACKAGE_ARCHIVE = 128 * 1024**2
+MAX_PACKAGE_ARCHIVES = 512 * 1024**2
+MAX_PACKAGE_COUNT = 256
+
+
+def package_archive_identity(name):
+    # APT escapes epoch colons in cache leaf names. Allow no separators,
+    # glob characters, whitespace or arbitrary URI-encoded bytes.
+    require(isinstance(name, str) and len(name) <= 255, 'invalid package archive name')
+    match = re.fullmatch(r'([a-z0-9][a-z0-9+.-]*)_([0-9A-Za-z.+~:%-]+)_([a-z0-9-]+)\.deb', name)
+    require(match is not None, 'invalid package archive name')
+    package, version, arch = match.groups()
+    version = version.replace('%3a', ':').replace('%3A', ':')
+    require('%' not in version and re.fullmatch(r'[0-9A-Za-z.+~:-]+', version),
+            'invalid package archive version')
+    return package, version, arch
+
+
+def validate_package_archive_manifest(rows):
+    require(isinstance(rows, dict) and len(rows) <= MAX_PACKAGE_COUNT,
+            'package archive count exceeds bound')
+    total = 0
+    for name, value in rows.items():
+        package_archive_identity(name)
+        require(isinstance(value, dict) and set(value) == {'bytes', 'sha256'} and
+                type(value['bytes']) is int and 0 < value['bytes'] <= MAX_PACKAGE_ARCHIVE and
+                isinstance(value['sha256'], str) and re.fullmatch('[0-9a-f]{64}', value['sha256']),
+                'invalid package archive binding')
+        total += value['bytes']
+    require(total <= MAX_PACKAGE_ARCHIVES, 'package archive bytes exceed bound')
+
+
+def stage_paired_package_archives(work, origin):
+    # Called only after stage_paired_initrd checked the successful same-run
+    # origin. These are untrusted download candidates until fresh APT metadata
+    # in the next guest independently matches size and SHA-256.
+    preparation = json.loads(read_file(origin / 'prepare-report.json', MAX_SOURCE))
+    rows = preparation.get('package_archive_export', {})
+    validate_package_archive_manifest(rows)
+    if not rows:
+        return None
+    exported = origin / 'apt-export'
+    require(exported.resolve(strict=True) == exported and exported.is_dir(), 'noncanonical package export directory')
+    destination = work / 'apt-seed'
+    destination.mkdir(mode=0o700)
+    for name, value in rows.items():
+        data = read_file(exported / name, MAX_PACKAGE_ARCHIVE)
+        require(value == {'bytes': len(data), 'sha256': sha256(data)}, 'previous package archive differs')
+        with (destination / name).open('xb') as output:
+            output.write(data)
+        (destination / name).chmod(0o444)
+    raw = encoded(rows)
+    with (destination / 'manifest.json').open('xb') as output:
+        output.write(raw)
+    return sha256(raw)
+
+
 def build_runtime(checkout, work, commands, consumer, server_sources, initial_core, commit, probe,
                   *, selected_fork=False, server_origin=None):
     server_binding = initial_binding = None
@@ -1181,12 +1238,18 @@ def verify_preparation(work, report, contract):
     shared.verify_preparation(work, dict(report, vm_source_digest=report['source_digest']), adapted)
 
 
-def extract_guest(work, commands):
+def extract_guest(work, commands, *, convert_jobs=None):
+    require(convert_jobs is None or type(convert_jobs) is int and convert_jobs in (2, 4),
+            'invalid bounded VM conversion concurrency')
     # Only the fixed receipt directory changes. Reuse the complete transport;
     # rewrite its known debugfs operands, never guest-controlled command text.
     class Transport:
         def run(self, label, argv, seconds, **kwargs):
             arguments = list(argv)
+            if arguments[0:2] == ['/usr/bin/qemu-img', 'convert'] and convert_jobs is not None:
+                # Only scheduling changes; preserve raw output, journal replay
+                # and every subsequent receipt inspection.
+                arguments[2:2] = ['-m', str(convert_jobs)]
             if arguments[0] == '/usr/sbin/debugfs':
                 require(arguments[1] == '-R' and arguments[2].startswith(('stat ', 'dump ')),
                         'unexpected shared disk read operation')
@@ -1458,6 +1521,16 @@ def run(args):
                 'overlap requires fresh selected hosted qualification')
         if overlap_builds:
             report['overlapped_host_builds'] = True
+        convert_jobs = getattr(args, 'vm_convert_jobs', None)
+        package_experiment = getattr(args, 'package_archive_experiment', False)
+        if convert_jobs is not None or package_experiment:
+            require(initial_mode and authority_mode and server_mode and
+                    os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
+                    os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
+                    os.environ.get('MANAGED_EXEC_PROFILE') in ('selected', 'childexec'),
+                    'VM preparation benchmarks require grouped selected hosted qualification')
+        if convert_jobs is not None:
+            report['vm_convert_jobs'] = convert_jobs
         retained_mode = getattr(args, 'retained_memory_probe', False)
         require(not retained_mode or initial_mode, '--retained-memory-probe requires --initial-macho-build')
         approved_workflow = workflow_allowed(os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW'),
@@ -1676,6 +1749,16 @@ def run(args):
         seed_args = []
         if reuse_initrd:
             seed_args = ['--initrd-seed-sha256', stage_paired_initrd(work, server_origin, commit, before, kernel)]
+        if package_experiment:
+            if server_origin is None:
+                seed_args.append('--package-archive-experiment')
+            else:
+                # The existing same-run boot archive join authenticates the
+                # preceding successful preparation and exact source cohort.
+                require(reuse_initrd, 'package archive reuse requires the same-run initrd origin')
+                package_seed = stage_paired_package_archives(work, server_origin)
+                if package_seed:
+                    seed_args.extend(('--package-archive-experiment', '--package-archive-seed-sha256', package_seed))
         pristine = getattr(args, 'pristine_packages_first', False)
         if pristine:
             seed_args.append('--pristine-packages-first')
@@ -1692,6 +1775,9 @@ def run(args):
             report['pristine_packages_first'] = True
         if reuse_initrd:
             report['same_run_initrd_reused'] = preparation.get('same_run_initrd_reused') is True
+        if package_experiment:
+            report['package_archive_export_count'] = len(preparation.get('package_archive_export', {}))
+            report['package_archives_seeded'] = preparation.get('package_archives_seeded', 0)
         require(shared.mount_snapshot() == mounts_before, 'VM preparation changed host mounts')
         report['preparation_cleanup_observed'] = True
         commands.run('create disposable VM overlay', ['/usr/bin/qemu-img', 'create', '-f', 'qcow2',
@@ -1717,7 +1803,7 @@ def run(args):
         boot, _, boot_stderr = commands.run('boot isolated Composefs Linux 7.3 investigation',
             boot_argv, watch_seconds, allowed=None, watched=((serial, shared.MAX_SERIAL),))
         record_boot_result(work, report, boot, boot_stderr)
-        report['transport'] = extract_guest(work, commands)
+        report['transport'] = extract_guest(work, commands, convert_jobs=convert_jobs) if convert_jobs else extract_guest(work, commands)
         guest, native = verify_guest(work, contract, report['transport'], report)
         report['observed_guest_kernel'] = guest['kernel']['observed_uname']
         if authority_mode:
@@ -1796,6 +1882,10 @@ if __name__ == '__main__':
                         help='benchmark bounded Server compilation parallelism')
     parser.add_argument('--related-boot-lock', type=Path,
                         help='serialize KVM boot while related VM preparation overlaps')
+    parser.add_argument('--vm-convert-jobs', type=int, choices=(2, 4),
+                        help='experiment with bounded qemu-img conversion concurrency')
+    parser.add_argument('--package-archive-experiment', action='store_true',
+                        help='experiment with reverified same-run guest package archive bytes')
     parser.add_argument('--pristine-packages-first', action='store_true',
                         help='experiment with fresh package setup before invocation staging')
     parser.add_argument('--reuse-prepared-initrd', action='store_true',

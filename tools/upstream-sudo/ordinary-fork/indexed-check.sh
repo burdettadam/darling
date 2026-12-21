@@ -132,7 +132,7 @@ check_phase() {
     echo "INDEXED_SYSTEM_XAR_REFUSAL $phase"
     check_package "$phase"
     if [ "$phase" = verify ]; then
-        for action in reject upgrade restore remove; do check_package "$action"; done
+        for action in upgrade restore remove reinstall reject; do check_package "$action"; done
     fi
     # Compare the same lower mode with and without a pre-existing mirror.
     # The strict ownership contract below still requires 0:0 on links.

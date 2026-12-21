@@ -71,6 +71,14 @@ bool permitted(Phase old,Phase next) {
 }
 }
 
+std::string phaseName(Phase p) {
+    switch(p){case Phase::Prepared:return "prepared";case Phase::Applying:return "applying";
+    case Phase::Publishing:return "publishing";case Phase::Committed:return "committed";
+    case Phase::Failed:return "failed";case Phase::NeedsReview:return "needs-review";
+    case Phase::Reconciled:return "reconciled";}
+    return "unknown";
+}
+
 InstallJournal::InstallJournal(const std::string& database) {
     if (database.empty() || database==":memory:" || database.find('\0')!=std::string::npos)
         throw std::invalid_argument("Journal requires a persistent database path");
@@ -115,10 +123,18 @@ InstallJournal::InstallJournal(const std::string& database) {
 }
 InstallJournal::~InstallJournal(){if(db) sqlite3_close(db);}
 
+void InstallJournal::requireResolved() const {
+    Attempt pending;
+    if (unresolved(pending))
+        throw std::runtime_error("Unresolved installation attempt "+std::to_string(pending.id)+
+            " ("+phaseName(pending.phase)+"). Run installer-journal status");
+}
+
 int64_t InstallJournal::begin(const std::string& identifier,const std::string& target,
                               const std::string& version) {
     if(identifier.empty() || target.empty() || target.front()!='/')
         throw std::invalid_argument("Expected package id and absolute target");
+    requireResolved();
     Statement insert(db,"INSERT INTO install_attempt(identifier,target,version,phase) VALUES(?,?,?,0)");
     insert.text(1,identifier); insert.text(2,target); insert.text(3,version);
     insert.step(); // unique index rejects a second active attempt
