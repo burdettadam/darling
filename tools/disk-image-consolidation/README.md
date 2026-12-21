@@ -1,0 +1,262 @@
+# Disk-image consolidation: host qualification
+
+The aim is to replace underlying parsing with maintained dependencies while
+retaining Darling's guest-visible DiskImages, DiskArbitration, hdiutil, FUSE
+mount life cycle, read-only semantics, and resource metadata. Do not link a
+Linux library directly into the guest Mach-O target.
+
+## Reproduce the first gate
+
+With the pinned darling-dmg submodule checked out, from the parent checkout:
+
+```sh
+python3 tools/disk-image-consolidation/qualify-partitions.py
+```
+
+The comparison requires Python 3, a C++ compiler and the host's libblkid
+runtime (Debian: libblkid1). It builds only five existing native reader
+translation units, requires no mounts, privileges, or paid CI, and uses
+fresh, synthetic regular files. For an independent checkout, pass
+`--dmg-source /path/to/darling-dmg`. The Python FFI is a qualification
+fixture, not a proposed runtime adapter.
+
+### First qualification result
+
+Debian 13, pinned darling-dmg `9d7746732abe719245ecec4e1155fb37e4e5ff22`:
+eight cases passed with libblkid 2.41.5.
+
+- GPT HFS+ and APFS partition byte ranges and GUIDs match independent
+  expectations; libblkid omits unused GPT slots, while the legacy reader
+  returns 126 additional rows. Preserve actual occupied indices when mapping.
+- UTF-16 GPT partition names round-trip as UTF-8 with libblkid; the legacy
+  implementation truncates non-ASCII code units.
+- GPT inside a bounded, unlinked regular-file descriptor works without
+  reopening the pathname; ownership of the caller's descriptor is preserved.
+- GPT entry table relocated from LBA 2 to LBA 4 and valid backup header
+  recovery after an invalid primary both passed.
+- Invalid primary and backup header CRCs are rejected as GPT by libblkid;
+  the legacy reader reports 128 entries. Never retry the legacy parser for
+  an invalid GPT identified by a qualified backend.
+- Apple Partition Map (512-byte blocks): map, HFS, and free entries match
+  in both implementations.
+- Empty image: neither identifies a partition scheme.
+
+These are narrow host results, not guest integration results and not a
+performance comparison.
+
+## Replacement decision and remaining work
+
+| Layer | Candidate | Gate before replacement |
+| --- | --- | --- |
+| Raw GPT/APM | libblkid (util-linux) | 4 KiB sectors, nonstandard table offsets, backup headers, invalid extents, hybrid MBR, APM block sizes, names, index/type mapping, guest descriptor transport |
+| GPT only | libfdisk (util-linux) | No APM label in its documented supported label types; compare only if libblkid lacks required GPT functionality |
+| UDIF decoding | libmodi | Compare random and boundary reads, compressed/stored/zero chunks, truncated images, multipart/unsupported formats; preserve UDIF blkx names and resource-fork/SLA access |
+| HFS+/HFSX | libfshfs or Linux filesystem drivers | Read-only rootless access, symlinks, xattrs, resource forks, FinderInfo, catalog identity, case handling and Unicode parity; classic HFS separately |
+| APFS | existing apfs-fuse integration | Keep the current dependency; test reuse of image decoding interfaces rather than duplicate APFS parsing |
+| ISO9660 | optional new coverage | Not a demonstrated replacement of a current reader; avoid extending scope until existing behavior is qualified |
+
+libmodi and libfshfs are experimental LGPL-3.0-or-later candidates; they
+are not selected or added as dependencies by this change. libblkid is a
+runtime candidate for a host-side adapter, not a guest dependency yet.
+libfdisk, libmodi and libfshfs were not available in the qualification
+environment. The current submodule has separate native and guest builds.
+A candidate must preserve the already-open image identity and bounded
+partition byte range across the host/guest boundary. UDIF partitions
+currently use Reader objects and retain the disk/cache lifetime, so
+libblkid's file-descriptor interface alone cannot replace that path.
+
+Before replacing code, implement the smallest host adapter, verify licensing
+and packaging, and test it in both builds. Check guest hdiutil/DiskImageMounter
+mount, detach and failure behavior and installer staging. Keep existing
+behavior by default until the complete candidate is validated. No paid runners.
+
+## Provenance
+
+Original test fixtures from publicly documented GPT (UEFI specification,
+chapter 5) and Apple Partition Map layouts, the existing Darling reader
+interfaces, and util-linux's public libblkid API.
+No private Apple code was used.
+
+References:
+- https://uefi.org/specifications
+- https://github.com/util-linux/util-linux/tree/master/libblkid
+- https://github.com/util-linux/util-linux/blob/master/libfdisk/src/libfdisk.h.in
+- https://github.com/libyal/libmodi
+- https://github.com/libyal/libfshfs
+
+## Native adapter milestone
+
+The C++ adapter is staged in the pinned darling-dmg source via
+`darling-dmg-native.patch`; all native and guest tests now exercise that
+same implementation. It uses the public libblkid
+API directly (LGPL-2.1-or-later, dynamically linked). It owns its probe and
+an independent read-only description of the admitted regular file, preserves
+the caller's file position, returns on-disk partition numbers and UTF-8
+names, and bounds every returned byte range to the admitted image.
+
+With development files installed (Debian: libblkid-dev and pkg-config):
+
+```sh
+python3 tools/disk-image-consolidation/qualify-native.py --dmg-source src/external/darling-dmg
+```
+
+On Debian 13 the native test used libblkid 2.41.5, the corresponding upstream
+public header, and `-l:libblkid.so.1` because the development package was
+not present; the header was not vendored into Darling.
+Ten image cases plus six invalid geometry cases passed:
+GPT (including sparse slots, HFS+, APFS and Unicode), relocated GPT entries,
+backup GPT, 4096-byte logical sectors, bounded/unlinked descriptor, invalid
+GPT, APM with both 512 and 2048 byte blocks, out-of-range extent, and an
+empty image. The previous eight comparison cases still pass.
+
+An important limitation: libblkid may omit an invalid GPT entry rather than
+reject the whole table. The native adapter checks returned ranges, but
+does not claim to detect every malformed table. A guest integration must
+decide whether partition enumeration is sufficient or strict integrity
+validation is required. Do not enable this path by default until that
+policy, partition numbering, error behavior and host-to-guest transport
+are qualified. It also requires Linux procfs for reopening an independent
+descriptor without relying on the original image pathname.
+
+### Next dependency decisions
+
+The upstream libmodi public file-I/O handle interface supports positioned
+reads and decoded media size. This is a possible fit behind the existing
+Reader abstraction, but the documented format gaps (encrypted, NDIF,
+multi-segment UDIF) and the lack of a public resource-fork enumeration API
+prevent a wholesale parser replacement. Retain metadata/SLA handling until
+a compatible interface is proven. The libfshfs API exposes file identity,
+directory enumeration, symlink targets, resource forks and extended
+attributes, but explicitly excludes classic HFS, HFS-wrapped HFS+, older
+HFS+/HFSX variants and some compression/attribute cases. Qualify only
+supported HFS+ subtypes; retain other readers. Neither library was
+installed in this environment, so this is source/API evaluation, not
+runtime equivalence.
+
+The fork `https://github.com/burdettadam/darling-dmg` has been created.
+Until its write access is available, keep the independent host candidate
+on this branch; do not repin the production submodule to unqualified code.
+
+### Raw constructor integration candidate
+
+The staged patch is against darling-dmg commit
+`9d7746732abe719245ecec4e1155fb37e4e5ff22`. It integrates libblkid into the
+native standalone raw GPT/APM constructors behind `WITH_NATIVE_BLKID=ON`.
+The guest build explicitly rejects that option; a separate opt-in snapshot
+bridge is described below. Compressed UDIF split-table constructors and
+default guest readers remain unchanged. APFS GPT type
+is normalized to the Apple_APFS identifier expected by volume selection.
+Sparse GPT slots are omitted; the candidate must not be enabled by default
+until partition numbering and malformed-table behavior are qualified.
+
+The eight integrated synthetic cases passed locally via
+`qualify-integrated.py`: normal, relocated, backup, 4 KiB GPT, invalid GPT,
+out-of-range GPT, and APM with 512/2048-byte blocks. Tests additionally
+check partition subreader boundaries and unchanged caller offset.
+
+The free public standard-hosted workflow separately qualifies the full
+standalone build and existing guest disk-image regressions. A guest regression
+pass does **not** qualify the native backend inside Darling: passing a
+guest descriptor to native libblkid is invalid for managed authority files.
+The separately qualified snapshot transport below avoids native descriptor
+export entirely. No production submodule pin change
+or removal of the legacy code is proposed by this candidate.
+
+The patch is a temporary integration staging mechanism while the upstream
+fork cannot be written through the GitHub integration. Apply it only to the
+pinned commit, and remove it after the equivalent fork commit is published.
+
+
+### Guest snapshot transport candidate
+
+The optional `WITH_GUEST_BLKID_SNAPSHOT=ON` build is restricted to an
+x86_64 Linux host and x86_64 CLI guest. The existing guest FileReader
+performs the entire admitted positioned read, using guest fstat and pread;
+the host function receives only a bounded byte buffer. It creates a
+private close-on-exec, sealed memfd and probes the snapshot with libblkid.
+No guest descriptor number, host pathname or authority claim crosses the
+ELF wrapper. The single private C ABI returns fixed-width, caller-owned
+records; it never exports host pointers or credentials.
+
+This transport supports regular, sector-aligned raw images up to 64 MiB.
+Larger or unsupported geometries continue through the legacy reader.
+Read/probe failures for eligible images fail closed. The copy is a
+partition-discovery snapshot, not immutable semantics for subsequent
+volume reads. The bounded copy adds memory and read cost; benchmark it
+and qualify strict malformed-table policy and partition identity before
+any default change. Compressed UDIF and filesystem readers remain intact.
+
+Qualification so far: prior standalone job
+[156595352763](https://github.com/burdettadam/darling/actions/runs/50747116735/job/156595352763)
+passed. The new bridge passed eight constructor cases using the Linux ABI,
+including write-only denial, bounds and unchanged descriptor position.
+The ELF bridge exports only `darling_dmg_probe_snapshot`. The actual
+Mach-O qualification runs the same fixtures from both the existing host
+path view and a guest-created copy. These tests are not proof of selected
+managed-authority lease routing; that needs a selected-authority VM gate.
+
+**Optional build requirements:** on Debian/Ubuntu use the host
+`libblkid-dev` and `pkg-config` packages (the native adapter was qualified
+on Ubuntu 24.04 and Debian 13; the guest workflow uses Ubuntu 26.04).
+After initializing the pinned submodule, apply this branch's
+`darling-dmg-native.patch` inside it before configuring the optional
+CMake flag. The default build remains dependency-free with respect to
+libblkid. No private Apple code was used; implementation uses the existing
+Darling Reader interface, public libblkid and Linux memfd interfaces.
+
+Qualification base synchronized to active sudo work: `work/sudo-managed-exec` at `789af77599202b7fd7108c9a85204bc67d7e8516`. The darling-dmg pin remains unchanged.
+
+
+### Managed-authority component qualification
+
+Run `bash tools/disk-image-consolidation/qualify-managed.sh src/external/darlingserver src/external/darling-dmg`
+after the candidate patch is applied. This compiles the exact pinned
+DarlingServer authority sources and real snapshot adapter, with no substitute
+filesystem implementation. The test uses a seeded read-only authority,
+recorded guest permissions, and an admitted object reference; a Reader
+performs each bounded read through that reference. It tests positive GPT
+partition discovery, the denied object, incomplete reads, and write refusal.
+The actual selected runtime lease and Mach-O filesystem RPC routing are
+still distinct gates. The test does not attempt to grant authority or
+export a native file descriptor.
+
+Qualification run 50751419601 passed the full native suite but stopped
+at guest CMake configuration because Darling's default Linux processor
+spelling is `x86-64`. Normalize it with the shared architecture helper
+before applying the x86_64 guest/host guard. Build failures now print
+bounded diagnostic tails and each guest regression has its own bounded log.
+Run 50747116735's CLI build passed. The guest regression never reached the
+image tests because the startup check invoked the nonexistent /bin/true
+(exit 127). Use the installed /bin/sh with a shell builtin instead.
+
+Local Debian authority component results: 7/7 controls passed with the
+real DarlingServer pin `ed1f611475295a5c5370e5df075c05d71b33a8f1` and
+libblkid 2.41.5; all eight snapshot constructor cases passed again. The
+qualification branch incorporates sudo-managed-exec at `b1a02020db717f937084379aeeb7530523e33609`;
+both the darling-dmg and DarlingServer pins are unchanged.
+
+Run 50754143440 passed native and real authority-component qualification,
+but the guest build failed compiling Linux memfd/seal APIs after inheriting
+its parent directory's Darwin compiler flags. The native bridge now builds
+in a separate host-only CMake directory; a small native CI fixture applies
+Darwin flags to the parent after adding that directory and verifies the ELF
+artifact and its single exported ABI symbol. The full guest job also builds
+and checks that target before spending time on the remaining CLI build.
+The local native compiler and all eight snapshot constructor cases passed
+again. Guest execution and selected-authority transport are not yet qualified.
+Synchronized to sudo-managed-exec at `9f349c62003bba2309445a0628d00c70d38ad9c3`;
+both dependency pins remain unchanged.
+
+Run 50757087638 confirmed the host isolation fix: the full CLI build and
+native suite passed, all 16 actual Mach-O raw-partition cases passed (host
+path and guest copy), and attachment/detachment and license regressions
+passed. Volume xattr tests failed because getfattr was not installed.
+Install the runner's attr package, check getfattr before the build, and
+repeat the complete guest gate. This is not yet selected-authority proof.
+
+The standalone probe prototype was byte-identical to the staged adapter.
+Remove both duplicate prototype source files; native qualification now
+compiles the real staged source instead. The original GPT/APM readers
+are still necessary for unsupported sizes, geometries and build targets.
+
+Synchronized candidate to sudo-managed-exec at c5a37f7247568bd52b5b00134bd4e226754ec7dc; both disk-image dependency pins are unchanged.

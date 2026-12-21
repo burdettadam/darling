@@ -1,0 +1,138 @@
+name: Disk image qualification
+on:
+  push:
+    branches: [work/disk-image-consolidation]
+    paths:
+      - 'tools/disk-image-consolidation/**'
+      - '.github/workflows/disk-image-qualification.yml'
+      - 'src/external/darling-dmg'
+      - 'src/CMakeLists.txt'
+      - 'src/disk-image-probe/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: disk-image-snapshot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install standard Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ cmake pkg-config libblkid-dev libxml2-dev libicu-dev libssl-dev zlib1g-dev libbz2-dev libfuse-dev
+      - name: Stage and qualify the pinned standalone source
+        run: |
+          set -euo pipefail
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --depth 1 src/external/darling-dmg src/external/darlingserver
+          d=src/external/darling-dmg
+          git -C "$d" apply --check "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
+          git -C "$d" apply "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
+          cmake -S tools/disk-image-consolidation/native-build-test -B "$RUNNER_TEMP/dmg-host-isolation"
+          cmake --build "$RUNNER_TEMP/dmg-host-isolation" --target darling-dmg-probe-elf --parallel 2
+          file "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
+          test "$(nm -D --defined-only "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | awk '{print $3}')" = darling_dmg_probe_snapshot
+          python3 tools/disk-image-consolidation/qualify-native.py --dmg-source "$d"
+          python3 tools/disk-image-consolidation/qualify-integrated.py --dmg-source "$d"
+          python3 tools/disk-image-consolidation/qualify-integrated.py --snapshot --dmg-source "$d"
+          bash tools/disk-image-consolidation/qualify-managed.sh src/external/darlingserver "$d"
+          cmake -S "$d" -B "$RUNNER_TEMP/dmg" -DWITH_NATIVE_BLKID=ON -DWITH_DMG_TESTS=ON -DAPFS_FUSE_SOURCE_DIR=
+          cmake --build "$RUNNER_TEMP/dmg" --parallel 2 --target dmg DMGPartitionNamesTest ReadPathTest ClassicHFSBTreeTest ClassicHFSStorageTest ClassicHFSReadPathTest
+          ctest --test-dir "$RUNNER_TEMP/dmg" --output-on-failure
+          g++ -std=c++17 -I"$d/src" tests/dmg-partition-scheme-host.cpp -L"$RUNNER_TEMP/dmg" -Wl,-rpath,"$RUNNER_TEMP/dmg" -ldmg -o "$RUNNER_TEMP/scheme"
+          gunzip -c tests/fixtures/apm-udrw.dmg.gz > "$RUNNER_TEMP/apm-udrw.dmg"
+          gunzip -c tests/fixtures/nolayout-udrw.dmg.gz > "$RUNNER_TEMP/nolayout-udrw.dmg"
+          "$RUNNER_TEMP/scheme" tests/fixtures/unmount-test.dmg tests/fixtures/apm.dmg tests/fixtures/nolayout.dmg "$RUNNER_TEMP/apm-udrw.dmg" "$RUNNER_TEMP/nolayout-udrw.dmg"
+  guest-snapshot:
+    needs: native
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare the disposable CLI runner
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev libblkid-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs attr
+          command -v getfattr
+          if (( $(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}') < 80 * 1024 * 1024 )); then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          git lfs install --local
+      - name: Initialize and verify the pinned submodules
+        run: |
+          set -euo pipefail
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --recursive --depth 1 --jobs 4
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          git submodule status --recursive | tee "$RUNNER_TEMP/disk-image-submodules.txt"
+          if grep -E '^[-+U]' "$RUNNER_TEMP/disk-image-submodules.txt"; then exit 1; fi
+      - name: Stage the adapter and guest snapshot transport
+        run: |
+          git -C src/external/darling-dmg apply --check "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
+          git -C src/external/darling-dmg apply "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
+      - name: Install project build dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/disk-image-dependencies"
+          cd "$RUNNER_TEMP/disk-image-dependencies"
+          sudo mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          sudo apt-get install -y --no-install-recommends --no-remove binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
+      - name: Configure and build matched CLI (guest snapshot opt-in)
+        run: |
+          set -euo pipefail
+          cmake -S . -B "$RUNNER_TEMP/disk-image-build" -G Ninja \
+            -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON -DWITH_GUEST_BLKID_SNAPSHOT=ON \
+            -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+            -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+          cmake --build "$RUNNER_TEMP/disk-image-build" --target darling-dmg-probe-elf --parallel 2
+          file "$RUNNER_TEMP/disk-image-build/src/disk-image-probe/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
+          cmake --build "$RUNNER_TEMP/disk-image-build" --target guest-dmg-partitions --parallel 4 >"$RUNNER_TEMP/dmg-probe-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-probe-build.log"; exit 1; }
+          cmake --build "$RUNNER_TEMP/disk-image-build" --parallel 4 >"$RUNNER_TEMP/dmg-cli-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-cli-build.log"; exit 1; }
+          sudo cmake --install "$RUNNER_TEMP/disk-image-build" >"$RUNNER_TEMP/dmg-install.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-install.log"; exit 1; }
+      - name: Qualify the actual Mach-O snapshot bridge and disk-image regressions
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/darling-skills"
+          git -C "$RUNNER_TEMP/darling-skills" fetch --depth 1 https://github.com/darlinghq/darling-skills.git 1d858fb4321ad6957d5cd67a0cc1b5ec6f57140d
+          git -C "$RUNNER_TEMP/darling-skills" checkout --detach FETCH_HEAD
+          export DARLING_SKILLS="$RUNNER_TEMP/darling-skills"
+          export DARLING_SRC="$GITHUB_WORKSPACE"
+          export DARLING_BUILD="$RUNNER_TEMP/disk-image-build"
+          export DARLING_ROOT=/usr/libexec/darling
+          timeout -s KILL 120 darling shell /bin/sh -c 'exit 0' </dev/null
+          binary="$DARLING_BUILD/src/external/darling-dmg/guest-dmg-partitions"
+          file "$binary" | grep -F "Mach-O 64-bit x86_64"
+          "$DARLING_BUILD/src/buildtools/adhoc-sign" "$binary"
+          python3 tools/disk-image-consolidation/qualify-integrated.py --guest-binary "$binary"
+          failed=0
+          for suite in dmg-attach dmg-license dmg-volume-xattr; do
+            echo "::group::$suite"
+            if bash "tests/$suite.sh" >"$RUNNER_TEMP/$suite.log" 2>&1; then
+              tail -80 "$RUNNER_TEMP/$suite.log"
+            else
+              tail -120 "$RUNNER_TEMP/$suite.log"
+              echo "::error::$suite failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          test "$failed" = 0
+      - name: Stop the disposable guest
+        if: always()
+        run: |
+          if command -v darling >/dev/null; then timeout -s KILL 30 darling shutdown || true; fi

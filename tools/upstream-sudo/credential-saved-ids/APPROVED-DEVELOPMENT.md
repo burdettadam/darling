@@ -198,3 +198,10 @@ controls passed. This review permits only continued development of the
 same reviewed rule. It is not an independent reviewer sign-off, fresh
 native measurement, guest qualification, or production activation. The
 existing guest test and full acceptance requirements remain mandatory.
+
+The shared comparison now lives in the internal task credential header.
+Bind that header as an additional required component input so later drift of
+the moved comparison cannot escape the saved-ID development decision. The
+header's new function compares exactly the same six values, field by field,
+without considering padding, tokens, groups or history. The rule, original
+approval scope and independent runtime requirement remain unchanged.

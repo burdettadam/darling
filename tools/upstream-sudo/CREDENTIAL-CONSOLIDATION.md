@@ -29,3 +29,29 @@ Synced the branch with sudo-swap `8c62355acf99d5dd04ea0a7f56a91905a607ffc1`. The
 PAM packaging and fixture input code now share the ordered unique module inventory of the existing reviewed stack. Both keep actual installed module and dependency verification, with independent expected module lists in tests. The policy stack and guest routes are unchanged. Local host-only policy (11), receipt input (28), PAM driver (34), and acceptance ledger (79) controls passed (152 total). No guest credential or actual authentication result is inferred.
 
 The existing full integration workflow now accepts an explicit full-acceptance marker on this one development branch, still using its existing public-repository check, standard GitHub-hosted runner and environment approval. Do not merge on the strength of host controls alone.
+
+## Follow-up qualification candidate
+
+Synced with sudo-swap `56a92730fdfd7dd2e81efebdf7e6b28641d28565`; none
+of the intervening changes modifies the reviewed source inputs or DarlingServer
+pin. The first integrated run 50827299917 stopped at the build script's
+explicit branch guard, before compiling. The narrow branch allowlist was
+updated while retaining the existing repository, hosted-runner, OS, and
+source checks. Retry 50827767318 advanced through the pre-build controls
+and entered the matched source build on the earlier candidate.
+
+The composed existing Process filesystem host control compiled with its
+existing stubs and strict warnings and passed all 819 controls against the
+actual ordinary published development-generation fixture. A rebuilt
+pre-consolidation baseline produced identical output. A separate local
+extracted-method control compared the real startup credential comparison
+before and after the refactor: all 12 checks passed identically. These are
+host-only comparisons, not completed guest execution.
+
+Because the comparison moved to `credentials.h`, the approved-development
+producer now also requires that header's exact digest. The existing
+decision test suite adds a check that omission or drift of its new binding
+is rejected. All 17 synthetic decision/input controls and 79 acceptance
+ledger controls passed after the update. No native-target, runtime or
+production qualification was granted. A full candidate run is required
+again on these exact inputs before merge.

@@ -46,6 +46,11 @@ The code of Darling is licensed under [GNU GPL 3.0](https://github.com/darlinghq
 
 The 68k engine that runs classic Mac OS applications builds on [Moira](https://github.com/dirkwhoffmann/Moira), a Motorola 68000 to 68040 emulator by Dirk W. Hoffmann, licensed under the MIT License (its floating-point code includes excerpts of SoftFloat, BSD-3-Clause).
 
+Experimental disk-image snapshot qualification is documented in
+[Disk image consolidation](tools/disk-image-consolidation/README.md).
+It is off by default; the optional Linux build requires libblkid development
+headers and pkg-config (Debian/Ubuntu: `libblkid-dev`, `pkg-config`).
+
 ## Sponsors
 
 Darling is made possible in part by our sponsors. Sponsors support the project either financially or by providing access to AI tools, such as LLM subscriptions or usage allowances for our developers.
