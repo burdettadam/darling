@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Native fixture and backing-receipt controls; never guest acceptance."""
+import contextlib
 import hashlib
+import io
 import importlib.util
 import json
 import os
@@ -171,6 +173,23 @@ int __wrap_openat(int dir, const char *name, int flags, ...) {
         self.lower.symlink_to(original.name)
         self.invoke('prepare', 'copy-up', False)
         self.assertEqual(original.read_bytes(), backing.LOWER)
+
+    def test_wrong_parent_mode_stops_before_writing_valid_lower_pair(self):
+        self.links.chmod(0o755)
+        before = [(path.stat(), path.read_bytes()) for path in
+                  (self.links / 'source', self.links / 'alias')]
+        result = self.invoke('prepare', 'copy-up-links', False)
+        self.assertIn('COPY_UP_OBJECT parent path', result.stdout)
+        self.assertIn('COPY_UP_OBJECT parent fd', result.stdout)
+        self.assertNotIn('one trusted lower hard link opens for an ordinary write', result.stdout)
+        self.assertNotIn('the second hard link can be renamed', result.stdout)
+        for name, (original, payload) in zip(('source', 'alias'), before):
+            path = self.links / name
+            state = path.stat()
+            self.assertEqual((state.st_dev, state.st_ino, state.st_nlink, state.st_mtime_ns),
+                             (original.st_dev, original.st_ino, original.st_nlink, original.st_mtime_ns))
+            self.assertEqual(path.read_bytes(), payload)
+        self.assertFalse((self.links / 'renamed').exists())
 
     def test_lower_copies_do_not_replace_a_hard_link(self):
         (self.links / 'alias').unlink()
@@ -554,6 +573,33 @@ class LinkBackingReceipts(unittest.TestCase):
                                          self.mode, expected_owner=self.owner)
         self.assertEqual(selection, self.selection)
         self.assertFalse(selection['guest_ownership_qualified'])
+
+    def test_stopped_parent_observation_does_not_change_selection(self):
+        (self.upper / 'source').unlink()
+        (self.upper / 'renamed').unlink()
+        original = self.upper.stat()
+        for present in (True, False):
+            with self.subTest(present=present):
+                if not present:
+                    self.upper.rmdir()
+                output = io.StringIO()
+                with contextlib.redirect_stderr(output):
+                    selection = backing.select_links(self.runtime, self.prefix, self.guest,
+                        self.receipt, self.mode, expected_owner=self.owner)
+                self.assertEqual(selection, self.selection)
+                expected = int(bool(os.statvfs(self.lower).f_flag & os.ST_RDONLY))
+                self.assertIn(f'COPY_UP_LOWER_PARENT native_mount_read_only={expected}', output.getvalue())
+                self.assertIn('COPY_UP_PARENT upper=' + ('present' if present else 'absent'),
+                              output.getvalue())
+                if present:
+                    current = self.upper.stat()
+                    self.assertEqual((current.st_dev, current.st_ino, current.st_mode),
+                                     (original.st_dev, original.st_ino, original.st_mode))
+                else:
+                    self.assertFalse(self.upper.exists())
+                self.assertFalse(selection['guest_ownership_qualified'])
+                self.assertEqual(backing.snapshot_links(self.runtime, self.guest,
+                                 expected_owner=self.owner), self.receipt)
 
     def test_initial_upper_presence_and_mode_changes_are_rejected(self):
         with self.assertRaisesRegex(ValueError, 'absent upper'):
