@@ -58,7 +58,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
             -DSWIFT_TOOLCHAIN=OFF -DENABLE_PIPEWIRE=ON -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
             -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
-          cmake --build "$RUNNER_TEMP/astc-build" --target darling_texturecodec --parallel 4
+          cmake --build "$RUNNER_TEMP/astc-build" --target darling_texturecodec --parallel 4 -- -k 0
           cmake --build "$RUNNER_TEMP/astc-build" --parallel 4 -- -k 5
           sudo cmake --install "$RUNNER_TEMP/astc-build"
       - name: Run guest ImageIO ASTC tests

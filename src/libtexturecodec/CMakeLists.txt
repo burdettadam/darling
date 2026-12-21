@@ -22,6 +22,11 @@ endif()
 
 add_darling_static_library(darling_texturecodec FAT SOURCES ${codec_sources})
 if(DARLING_ASTCENC_SOURCE_DIR)
+	# This unit precedes the global libc++ include added after libstdc++.
+	target_include_directories(darling_texturecodec BEFORE PRIVATE
+		"$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/src/external/libcxx/include>")
+	target_compile_definitions(darling_texturecodec PRIVATE
+		"$<$<COMPILE_LANGUAGE:CXX>:_LIBC_NO_FEATURE_VERIFICATION>")
 	target_include_directories(darling_texturecodec PRIVATE "${DARLING_ASTCENC_SOURCE_DIR}")
 	# Use the compiler's baseline ISA. ASTCENC_DECOMPRESS_ONLY disables
 	# the block metadata API required by ImageIO.
