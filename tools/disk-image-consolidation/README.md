@@ -393,3 +393,17 @@ This makes the parser eligible for the initial-Mach-O clean source
 inventory without bypassing repository checks. The opt-in setting and
 legacy compatibility fallbacks remain unchanged pending selected parser
 runtime qualification.
+
+Run 50879049706 (#16) completed both jobs, including the same-build
+selected-shaped payload (62 manifest entries; 29,894,937 guest bytes and
+7 native files, 6,831,696 bytes). Actual staged bridge lookup and the
+missing-libblkid rejection passed. The receipt still explicitly denies
+selected-authority execution qualification.
+
+Run 50886486697 (#17) passed native qualification on the committed fork,
+but recursive guest checkout failed because the original relative APFS
+URL resolved against the new fork account. The fork follow-up
+`31ee3f5a413d736145c7afffc10d23eeb78df1e4` selects the public canonical
+Darling APFS repository at the unchanged gitlink
+`34d487b20f50eac5728d24db240c38094124106c`. No parser source or fallback
+behavior changed. Requalify this clean recursive pin before admission.
