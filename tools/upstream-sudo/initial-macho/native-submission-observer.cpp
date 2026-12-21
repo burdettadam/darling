@@ -67,6 +67,8 @@ struct Observer {
     std::array<std::weak_ptr<const void>, 2> returnAttempts;
     std::array<std::weak_ptr<BlockingCancellationDomain>, 2> returnDomains;
     bool returnBindSentPending = false;
+    dserver_process_info_t initialCredentials{};
+    bool initialTaint = false;
 };
 Observer observer;
 NativeSubmissionObserver::InitialReplyGate initialReplyGate;
@@ -357,6 +359,20 @@ void recordReturningRequest(const Request& request, const std::shared_ptr<Call>&
                 request.processIdentity != observer.processIdentity || !request.attempt)) {
             fail(RequestIdentity); return;
         }
+        // Capture before dispatch, outside the observer and reply locks.
+        // A successful RPC alone cannot attest the live pre-completion state.
+        const bool completing = request.header.number == dserver_callnum_exec_complete;
+        if (completing) {
+            RetainedImageMemoryFixture::SelectedExecObservation before{};
+            const auto& prior = observer.initialCredentials;
+            if (RetainedImageMemoryFixture::observeBeforeCompletion(*process, thread,
+                    request.processIdentity, request.attempt, before) ||
+                before.lastExecAttempt != request.attempt || before.tainted != observer.initialTaint ||
+                !NativeSubmissionObserver::sameCommittedIDs(before.credentials, prior) ||
+                !NativeSubmissionObserver::sameGroups(before.credentials, prior)) {
+                fail(ReturnCheckpoint); return;
+            }
+        }
         std::lock_guard lock(observer.mutex);
         if (!sameOwner(observer.process, process) || !sameOwner(observer.thread, thread)) {
             fail(RequestIdentity); return;
@@ -394,6 +410,12 @@ void recordReturningRequest(const Request& request, const std::shared_ptr<Call>&
             value.request_architecture != request.header.architecture ||
             value.credential_pid != request.credentials.pid || value.credential_uid != request.credentials.uid ||
             value.credential_gid != request.credentials.gid) { fail(RequestIdentity); return; }
+        if (completing) {
+            if (index != 1 || !value.retry_released || value.replacement_submission.pre_completion_credentials_same) {
+                fail(ReturnOrder); return;
+            }
+            value.replacement_submission.pre_completion_credentials_same = true;
+        }
         auto& rpc = returningAttempt(index).rpc[rpcIndex(kind)];
         if (++rpc.requests != 1 || observer.returnRouteCount == observer.returnRoutes.size()) {
             fail(DuplicateRequest); return;
@@ -703,8 +725,21 @@ bool ownersExpired() noexcept {
         value.weak_attempt_expired && value.weak_domain_expired;
 }
 
+bool sameCommittedIDs(const dserver_process_info& current, const dserver_process_info& prior) noexcept {
+    return current.eternal_id == prior.eternal_id && current.real_uid == prior.real_uid &&
+        current.effective_uid == prior.effective_uid && current.saved_uid == prior.saved_uid &&
+        current.real_gid == prior.real_gid && current.effective_gid == prior.effective_gid &&
+        current.saved_gid == prior.saved_gid && current.is_64_bit == prior.is_64_bit;
+}
+
+bool sameGroups(const dserver_process_info& current, const dserver_process_info& prior) noexcept {
+    return current.group_count <= DSERVER_GROUPS_MAX && current.group_count == prior.group_count &&
+        std::equal(current.groups, current.groups + current.group_count, prior.groups);
+}
+
 bool armReturning(const std::shared_ptr<Process>& process, const std::shared_ptr<Thread>& thread,
-    int nativePid, ReturnStageCallback callback) noexcept {
+    int nativePid, ReturnStageCallback callback,
+    const dserver_process_info& initial, bool tainted) noexcept {
     try {
         std::lock_guard lock(observer.mutex);
         if (observer.enabled.load(std::memory_order_relaxed) || !callback ||
@@ -716,6 +751,11 @@ bool armReturning(const std::shared_ptr<Process>& process, const std::shared_ptr
         observer.nativePid = nativePid;
         observer.namespacePid = process->nsid(); observer.namespaceTid = thread->nsid();
         observer.processIdentity = process->eternalID(); observer.threadIdentity = thread->eternalID();
+        if (initial.eternal_id != process->eternalID() || initial.group_count > DSERVER_GROUPS_MAX) {
+            fail(InvalidArm); return false;
+        }
+        observer.initialCredentials = initial;
+        observer.initialTaint = tainted;
         observer.returning = true; observer.returnStage = callback;
         observer.returned.armed = true;
         observer.returned.native_pid = nativePid;
