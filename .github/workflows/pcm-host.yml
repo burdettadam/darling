@@ -1,0 +1,80 @@
+name: PCM resampling host checks
+on:
+  push:
+    branches: [work/audio-ffmpeg-consolidation]
+permissions:
+  contents: read
+jobs:
+  pcm:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src/CoreAudio
+            tests/src
+      - run: sudo apt-get update -qq && sudo apt-get install -y libswresample-dev libavutil-dev
+      - name: Run PCM suite through native API shim with and without FFmpeg
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          mkdir -p "$tmp"/{CarbonCore,CoreServices,CoreAudio,AudioToolbox}
+          cat > "$tmp/CoreServices/MacTypes.h" <<'EOF'
+          #include <stdint.h>
+          #define _Nullable
+          #define _Nonnull
+          typedef int32_t OSStatus, SInt32;
+          typedef uint32_t UInt32;
+          typedef unsigned char Boolean;
+          enum {noErr=0,paramErr=-50};
+          EOF
+          cat > "$tmp/CoreAudio/CoreAudioTypes.h" <<'EOF'
+          typedef struct {double mSampleRate; UInt32 mFormatID,mFormatFlags,mBytesPerPacket,mFramesPerPacket,mBytesPerFrame,mChannelsPerFrame,mBitsPerChannel,mReserved;} AudioStreamBasicDescription;
+          typedef struct {UInt32 mNumberChannels,mDataByteSize;void* mData;} AudioBuffer;
+          typedef struct {UInt32 mNumberBuffers;AudioBuffer mBuffers[1];} AudioBufferList;
+          typedef struct {int64_t mStartOffset;UInt32 mVariableFramesInPacket,mDataByteSize;} AudioStreamPacketDescription;
+          typedef struct {} AudioClassDescription;
+          enum { kAudioFormatLinearPCM='lpcm',kAudioFormatFlagIsFloat=1,kAudioFormatFlagIsBigEndian=2,kAudioFormatFlagIsSignedInteger=4,kAudioFormatFlagIsPacked=8,kAudioFormatFlagIsAlignedHigh=16,kAudioFormatFlagIsNonInterleaved=32};
+          EOF
+          cat > "$tmp/CarbonCore/MacErrors.h" <<'EOF'
+          
+          EOF
+          cat > "$tmp/AudioToolbox/AudioToolbox.h" <<'EOF'
+          #include "AudioConverter.h"
+          EOF
+          cat > "$tmp/bridge.cpp" <<'EOF'
+          #include "AudioToolbox/PCMConverter.h"
+          #include <cstdlib>
+          extern "C" int darling_avutil_available(){return !getenv("DISABLE");}
+          extern "C" int darling_swresample_available(){return !getenv("DISABLE");}
+          struct OpaqueAudioConverter : PCMConverter {using PCMConverter::PCMConverter;};
+          OSStatus AudioConverterNew(const AudioStreamBasicDescription* s,const AudioStreamBasicDescription* d, AudioConverterRef* c){if(!c||!s||!d)return paramErr;*c=nullptr;auto r=PCMConverter::validate(s,d);if(!r)*c=new OpaqueAudioConverter(s,d);return r;}
+          OSStatus AudioConverterReset(AudioConverterRef c){c->reset();return 0;}
+          OSStatus AudioConverterDispose(AudioConverterRef c){delete c;return 0;}
+          OSStatus AudioConverterGetPropertyInfo(AudioConverterRef c,UInt32 id,UInt32* s,Boolean* b){return c->getPropertyInfo(id,s,b);}
+          OSStatus AudioConverterGetProperty(AudioConverterRef c,UInt32 id,UInt32* s,void* o){return c->getProperty(id,s,o);}
+          OSStatus AudioConverterSetProperty(AudioConverterRef c,UInt32 id,UInt32 s,const void* i){return c->setProperty(id,s,i);}
+          OSStatus AudioConverterFillComplexBuffer(AudioConverterRef c,AudioConverterComplexInputDataProc p,void* o,UInt32* n,AudioBufferList* l,AudioStreamPacketDescription* d){return c->fillComplex(c,p,o,n,l,d);}
+          OSStatus AudioConverterConvertBuffer(AudioConverterRef c,UInt32 s,const void* i,UInt32* n,void* o){return c->convertBuffer(s,i,n,o);}
+          OSStatus AudioConverterConvertComplexBuffer(AudioConverterRef c,UInt32 n,const AudioBufferList*i,AudioBufferList*o){return c->convertComplexBuffer(n,i,o);}
+          #include <cstdio>
+          extern "C" int __real_swr_init(void*);
+          static int starts;
+          extern "C" int __wrap_swr_init(void* s){int r=__real_swr_init(s); if(!r)++starts;return r;}
+          __attribute__((destructor)) static void verify(){printf("swr initializations: %d\n",starts);if((starts>0)==!!getenv("DISABLE"))abort();}
+          EOF
+          cp src/CoreAudio/include/AudioToolbox/AudioConverter.h "$tmp/AudioToolbox/"
+          flags=(-Wno-multichar -I"$tmp" -I"$tmp/AudioToolbox" -Isrc/CoreAudio)
+          cc "${flags[@]}" -c tests/src/audioconverter_pcm.c -o "$tmp/test.o"
+          c++ -std=c++17 -O2 -fvisibility=hidden "${flags[@]}" "$tmp/bridge.cpp" src/CoreAudio/AudioToolbox/PCMConverter.cpp "$tmp/test.o" $(pkg-config --cflags --libs libswresample libavutil) -Wl,--wrap=swr_init -o "$tmp/test"
+          pkg-config --modversion libswresample libavutil
+          "$tmp/test"
+          DISABLE=1 "$tmp/test"
