@@ -255,6 +255,26 @@ def git_commit(checkout):
     return sha
 
 
+
+def pinned_disk_source(checkout):
+    """Require a clean materialized source at the superproject's actual gitlink."""
+    path = 'src/external/darling-dmg'
+    disk = checkout / path
+    def git(directory, *args):
+        return subprocess.run(['git', '-C', str(directory), *args], check=True,
+                              capture_output=True, text=True, timeout=20).stdout.strip()
+    link = git(checkout, 'ls-tree', 'HEAD', '--', path)
+    match = re.fullmatch(r'160000 commit ([a-f0-9]{40})\t' + path, link)
+    if (not match or Path(git(disk, 'rev-parse', '--show-toplevel')).resolve() != disk.resolve() or
+            git_commit(disk) != match.group(1) or
+            git(disk, 'status', '--porcelain', '--untracked-files=no', '--ignore-submodules=none')):
+        raise ValueError('Disk parser source does not match the clean pinned gitlink')
+    tree = git(disk, 'rev-parse', 'HEAD^{tree}')
+    if not re.fullmatch('[a-f0-9]{40}', tree):
+        raise ValueError('Invalid disk source tree')
+    return {'disk_source_sha': match.group(1), 'disk_source_tree': tree}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--runtime-root', required=True, type=Path)
@@ -269,8 +289,7 @@ def main():
     receipt = {
         'format': 1, 'kind': 'disk-image-parser-dependency-inventory',
         'source_sha': git_commit(checkout),
-        'disk_source_sha': git_commit(checkout / 'src/external/darling-dmg'),
-        'adapter_patch': record(HERE / 'darling-dmg-native.patch'),
+        **pinned_disk_source(checkout),
         'guest': guest, 'host': host,
         'scope': 'installed CLI dependency inspection',
         'selected_runtime_qualified': False,

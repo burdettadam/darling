@@ -86,9 +86,8 @@ References:
 
 ## Native adapter milestone
 
-The C++ adapter is staged in the pinned darling-dmg source via
-`darling-dmg-native.patch`; all native and guest tests now exercise that
-same implementation. It uses the public libblkid
+The C++ adapter now lives in the pinned darling-dmg fork. Native and guest
+tests exercise the same clean, committed implementation. It uses the public libblkid
 API directly (LGPL-2.1-or-later, dynamically linked). It owns its probe and
 an independent read-only description of the admitted regular file, preserves
 the caller's file position, returns on-disk partition numbers and UTF-8
@@ -134,12 +133,12 @@ installed in this environment, so this is source/API evaluation, not
 runtime equivalence.
 
 The fork `https://github.com/burdettadam/darling-dmg` has been created.
-Until its write access is available, keep the independent host candidate
-on this branch; do not repin the production submodule to unqualified code.
+Initially, missing write access kept the independent host candidate
+on this branch. The durable fork delivery section records the resolved pin.
 
 ### Raw constructor integration candidate
 
-The staged patch is against darling-dmg commit
+The original staging patch was against darling-dmg commit
 `9d7746732abe719245ecec4e1155fb37e4e5ff22`. It integrates libblkid into the
 native standalone raw GPT/APM constructors behind `WITH_NATIVE_BLKID=ON`.
 The guest build explicitly rejects that option; a separate opt-in snapshot
@@ -159,12 +158,12 @@ standalone build and existing guest disk-image regressions. A guest regression
 pass does **not** qualify the native backend inside Darling: passing a
 guest descriptor to native libblkid is invalid for managed authority files.
 The separately qualified snapshot transport below avoids native descriptor
-export entirely. No production submodule pin change
-or removal of the legacy code is proposed by this candidate.
+export entirely. That original candidate did not change the production
+submodule pin or remove the legacy code.
 
-The patch is a temporary integration staging mechanism while the upstream
-fork cannot be written through the GitHub integration. Apply it only to the
-pinned commit, and remove it after the equivalent fork commit is published.
+The temporary integration patch was removed after the equivalent fork
+commit was published. Historical qualification logs bind that former patch;
+current logs bind the clean gitlink and the complete disk source tree.
 
 
 ### Guest snapshot transport candidate
@@ -198,8 +197,7 @@ managed-authority lease routing; that needs a selected-authority VM gate.
 **Optional build requirements:** on Debian/Ubuntu use the host
 `libblkid-dev` and `pkg-config` packages (the native adapter was qualified
 on Ubuntu 24.04 and Debian 13; the guest workflow uses Ubuntu 26.04).
-After initializing the pinned submodule, apply this branch's
-`darling-dmg-native.patch` inside it before configuring the optional
+After initializing the pinned fork submodule, configure the optional
 CMake flag. The default build remains dependency-free with respect to
 libblkid. No private Apple code was used; implementation uses the existing
 Darling Reader interface, public libblkid and Linux memfd interfaces.
@@ -210,7 +208,7 @@ Qualification base synchronized to active sudo work: `work/sudo-managed-exec` at
 ### Managed-authority component qualification
 
 Run `bash tools/disk-image-consolidation/qualify-managed.sh src/external/darlingserver src/external/darling-dmg`
-after the candidate patch is applied. This compiles the exact pinned
+from the clean pinned fork. This compiles the exact pinned
 DarlingServer authority sources and real snapshot adapter, with no substitute
 filesystem implementation. The test uses a seeded read-only authority,
 recorded guest permissions, and an admitted object reference; a Reader
@@ -296,10 +294,45 @@ read-only copy for each case and records the signed Mach-O parser, its
 private dylib, the generated ELF wrapper, and host bridge imports and
 hashes as the first selected-payload packaging evidence. These receipts
 do not authorize any new runtime library, privilege or default change.
-The fork write attempt still returned HTTP 403; the patch stays staged
-against the existing darling-dmg pin until that access is available.
+At that qualification checkpoint, the fork write attempt returned HTTP 403;
+the durable fork delivery section records how it was subsequently resolved.
 
-Run 50852787840 passed native qualification and all 24 guest parser routes, including the eight read-only guest inputs. The existing selected descriptor transport gate also passed on the integration branch. The actual parser is still opt-in. The new test harness and packaging observations are safe to carry to the integration branch independently of the selected payload work.
+Run 50852787840 passed both jobs and all 24 direct guest parser cases,
+including a guest-created read-only copy for each fixture. This evidence
+has been integrated into the active sudo replacement branch at 3aea4d53.
+
+The installed parser inventory now reuses the sudo delivery Mach-O resolver
+and the native Server host dependency inventory. It binds the parser,
+resolved guest dependencies and confined symlink aliases, the exact
+newly built host bridge and its native library closure to the source and
+adapter patch. Unresolved guest imports are recorded as packaging blockers;
+they cannot be treated as a complete closure. The inventory is printed in
+the guest qualification job's log and does not authorize execution or
+change the selected VM's runtime packaging or the adapter default.
+
+### Selected-generation parser inputs
+
+The selected fixture author can now supply three 128 KiB, immutable disk
+images per generation: valid GPT, valid APM, and a deliberately invalid GPT.
+The author reuses the existing independent format constructors, with
+generation-distinct names and digests. Expected rows, exit status and
+diagnostics are independently declared; results from the other generation
+and generic startup failures are rejected. The authority fixture's existing
+object accounting includes all added files and content identities. The
+source-bound VM inventory includes the two fixture source files.
+
+The new fixture profile is **not selected by any runtime binding yet**. No
+existing authority profile, default, or permission is changed. The native
+snapshot qualification passed all 28 cases (the original 16 and 12 new
+selected-corpus routes); all six direct read-only calls matched exact rows or
+the expected parser rejection. The three new local authoring/receipt tests
+and 17 existing fixture tests passed. The normal CLI qualification will
+exercise the same bytes through each existing guest route.
+
+Next: close the installed dependency inventory, publish the qualified patch
+to the pinned disk submodule, then add an explicit selected build and
+execution binding for these inputs. Do not enable the adapter or remove
+legacy readers based on these local tests.
 
 
 ### Unadmitted parser payload staging
@@ -323,3 +356,99 @@ Run 50862267358 passed post-merge native and guest regression coverage. Run
 qualification workflow. Its staging receipt binds 52 guest files (24,564,768
 bytes) and 7 native files (6,831,696 bytes). Selected runtime execution remains
 unqualified, so adapter activation and fallback removal remain gated.
+
+### Same-build selected-shaped runtime preflight
+
+The next gate joins the installed guest parser's measured closure to the
+freshly built and installed mldr from the same CLI build. It reuses the
+existing initial-Mach-O loader packager, including its fixed ELF interpreter
+and RPATH, and validates the resulting guest tree with the existing runtime
+manifest contract. The native library closures are combined by load name and
+exact source identity, size and digest; conflicts and missing libraries
+refuse staging. Neither the parser nor the bridge can be substituted by a
+different built artifact.
+
+The staged native lookup is tested with the existing mldr host wrapper
+lookup, the staged ELF loader and the staged library directory. An actual
+mapped-library check rejects resolution outside that directory. The local
+bridge lookup and ABI refusal passed; deliberately removing the staged
+libblkid correctly refused the host fallback. Eight local packaging controls
+passed. Real same-build CLI packaging is covered by the subsequent hosted
+guest job. This preflight still does not admit the joined payload, bind the
+selected execution profile, or qualify the parser under managed authority.
+
+
+### Durable fork delivery
+
+The connector access issue was resolved on 2026-12-21. The fork branch
+`work/disk-image-consolidation` now contains
+`d9f37b243bbf01e68504d585444d9b6538a133ff`. Its tree
+`9aa1143f363748fc086c33c9ece0028f4f201929` is exactly the tree obtained
+by applying the previously qualified adapter patch to the old
+`9d7746732abe719245ecec4e1155fb37e4e5ff22` gitlink. The main repository
+selects the fork explicitly, pins that commit and no longer applies
+or maintains a duplicate patch. Dependency receipts require a clean
+checkout matching the actual gitlink and include its commit and tree.
+This makes the parser eligible for the initial-Mach-O clean source
+inventory without bypassing repository checks. The opt-in setting and
+legacy compatibility fallbacks remain unchanged pending selected parser
+runtime qualification.
+
+Run 50879049706 (#16) completed both jobs, including the same-build
+selected-shaped payload (62 manifest entries; 29,894,937 guest bytes and
+7 native files, 6,831,696 bytes). Actual staged bridge lookup and the
+missing-libblkid rejection passed. The receipt still explicitly denies
+selected-authority execution qualification.
+
+Run 50886486697 (#17) passed native qualification on the committed fork,
+but recursive guest checkout failed because the original relative APFS
+URL resolved against the new fork account. The fork follow-up
+`31ee3f5a413d736145c7afffc10d23eeb78df1e4` selects the public canonical
+Darling APFS repository at the unchanged gitlink
+`34d487b20f50eac5728d24db240c38094124106c`. No parser source or fallback
+behavior changed. Requalify this clean recursive pin before admission.
+
+### In-process selected caller preparation
+
+Run 50890608564 (#18) passed standalone native qualification and the clean
+recursive guest checkout. At publication the matched guest build was pending.
+The next candidate builds a separate opt-in, noninstalled Mach-O
+`guest-dmg-selected-caller`, links the actual parser and bridge into the
+existing path-query policy caller, signs it, inventories its direct imports,
+and preflights its same-build runtime closure. The ordinary guest suite now
+also runs the generation A and B corpora in a single parser process, checking
+canonical exact output and rejection diagnostics. The receipt observer and
+native stream validator independently check the same bounded transcript and
+bind it to the native stream byte count and hash. Six local receipt controls
+and both native snapshot corpora passed. The linked caller, profile admission,
+and selected runtime are not yet qualified. This candidate does not enable the
+adapter by default or remove required compatibility fallback paths.
+
+### Selected-authority admission and independent generation gates
+
+Run 50890608564 (#18) completed native and real Mach-O guest qualification,
+including the repaired clean recursive checkout and runtime preflight.
+Run 50892308701 (#19) also completed its native job; the matched guest job
+was underway when the next candidate was prepared.
+
+The initial-Mach-O builder now has an explicit `--disk-image-generation a|b`
+profile layered on the existing path-query configuration. Each profile
+builds the noninstalled caller as an unsigned image, signs a copy with the
+source-built signer, and derives an independently tampered control. The
+packager measures the caller's exact Mach-O dependency closure and the
+same-build native ELF bridge, without admitting a wider CLI runtime.
+The shared native runtime requires the exact measured bridge, libblkid and
+the distinct bridge dependency inspection. The VM keeps the existing
+signed-image decision, authority lease, selected generation policy and
+garbage collection observations. Both A and B runs bind their own corpus
+and expectation; unsigned and tampered callers must report no disk output.
+
+The exact approved disk branch/workflow gate now schedules the independent
+A/B profiles on public standard hosted runners, requires a fresh selected
+VM and refuses a generation different from the core receipt. An extra
+workflow step checks both the actual native execution receipt and its
+source binding. No generic selected-fork pass can substitute for this test.
+Local contract tests passed (143 initial-Mach-O, 112 VM including one
+skip, 99 startup, six parser corpus controls). These tests do not establish
+actual selected execution, which must pass both hosted generation lanes.
+The adapter remains opt-in, and required legacy compatibility paths remain.

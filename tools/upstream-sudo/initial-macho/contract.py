@@ -42,6 +42,8 @@ INVALID_PARSER_CASE = 'ordinary-visudo-invalid'
 PARSER_CASES = (INVALID_PARSER_CASE, PARSER_CASE)
 PARSER_DIAGNOSTIC = b'stdin:1:14: syntax error\nroot ALL=(ALL\n             ^\n'
 PARSER_DEFINE = '-DDARLING_POLICY_VISUDO_PARSER=1'
+DISK_DEFINE = '-DDARLING_POLICY_DISK_IMAGE_PARSER=1'
+DISK_BRIDGE = 'libdarling-dmg-probe.so'
 SUDO_COMMIT = 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4'
 PARSER_TARGET = {'guest_path': '/usr/sbin/visudo', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
                  'source_commit': SUDO_COMMIT, 'arguments': ['-c', '-f', '-']}
@@ -467,6 +469,7 @@ def validate_binding(value):
     directories = 'directory_descriptions' in value
     enumeration = 'directory_enumeration' in value
     paths = 'path_queries' in value
+    disk = 'disk_image_generation' in value
     replacement = 'ordinary_replacement' in value
     closed_stderr = 'ordinary_replacement_closed_stderr' in value
     lifecycle = 'ordinary_context_lifecycle' in value
@@ -494,13 +497,15 @@ def validate_binding(value):
                 ({'ordinary_replacement_refusal'} if refusal else set()) |
                 ({'ordinary_returning_exec'} if returning else set()) |
                 ({'selected_fork'} if selected else set()) |
-                ({'selected_child_exec'} if selected_child_exec else set()) and
-            type(value['format']) is int and value['format'] == (19 if selected_child_exec else 18 if selected else 17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+                ({'selected_child_exec'} if selected_child_exec else set()) |
+                ({'disk_image_generation', 'disk_bridge'} if disk else set()) and
+            type(value['format']) is int and value['format'] == (20 if disk else 19 if selected_child_exec else 18 if selected else 17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
             (not enumeration or (directories and value['directory_enumeration'] is True)) and
             (not paths or (enumeration and value['path_queries'] is True)) and
+            (not disk or (paths and not replacement and not selected and value['disk_image_generation'] in ('a', 'b'))) and
             (not replacement or (paths and value['ordinary_replacement'] is True)) and
             (not closed_stderr or (replacement and value['ordinary_replacement_closed_stderr'] is True)) and
             (not lifecycle or (closed_stderr and value['ordinary_context_lifecycle'] is True)) and
@@ -530,6 +535,9 @@ def validate_binding(value):
         require(value[key]['bytes'] > 0, 'empty executable binding')
     require(isinstance(value['images'], dict) and set(value['images']) == set(image_names(value)),
             'missing initial image cases')
+    if disk:
+        validate_reference(value['disk_bridge'])
+        require(value['disk_bridge']['bytes'] > 0, 'empty native disk bridge')
     for row in value['images'].values():
         validate_reference(row)
         require(row['bytes'] > 32, 'empty Mach-O image case')
@@ -645,6 +653,10 @@ def make_binding(core_dir, native_dir):
                     'upstream program requires a distinct ordinary user build')
             value[profile] = True
             value.update(format=number, policy_distribution=reference(read_regular(core_dir / POLICY_COPY, 8192)))
+    if 'disk_image_generation' in core:
+        require(value['format'] == 6 and core['disk_image_generation'] in ('a', 'b'),
+                'disk parser requires the separate path-query build')
+        value.update(format=20, disk_image_generation=core['disk_image_generation'], disk_bridge=core['disk_bridge'])
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -673,6 +685,8 @@ def make_binding(core_dir, native_dir):
             'core loader packaging does not join its compiler inventory')
     validate_core_profile(value, core, core_inventory)
     runtime_loader(value, core_dir)
+    if 'disk_image_generation' in value:
+        disk_bridge(value, core_dir)
     return value
 
 
@@ -682,6 +696,7 @@ def validate_core_profile(binding, core, inventory):
     directories = binding.get('directory_descriptions', False)
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
+    disk = binding.get('disk_image_generation')
     replacement = binding.get('ordinary_replacement', False)
     closed_stderr = binding.get('ordinary_replacement_closed_stderr', False)
     lifecycle = binding.get('ordinary_context_lifecycle', False)
@@ -794,6 +809,17 @@ def validate_core_profile(binding, core, inventory):
                 '-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON' not in configuration and
                 '-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1' not in defines,
                 'unrequested initial path-query build')
+    if disk is not None:
+        require(paths and not replacement and not selected and disk in ('a', 'b') and
+                core.get('disk_image_generation') == inventory.get('disk_image_generation') == disk and
+                core.get('disk_bridge') == inventory.get('disk_bridge') == binding['disk_bridge'] and
+                '-DCOMPONENTS=cli' in configuration and '-DWITH_GUEST_BLKID_SNAPSHOT=ON' in configuration and
+                defines.count(DISK_DEFINE) == 1 and
+                caller.get('linked_parser') == 'tools/disk-image-consolidation/test-integrated-partitions.cpp',
+                'selected disk caller or native bridge does not join its core build')
+    else:
+        require(all(key not in item for item in (core, inventory) for key in ('disk_image_generation', 'disk_bridge')) and
+                DISK_DEFINE not in defines and 'linked_parser' not in caller, 'unrequested selected disk build')
     if replacement:
         require(paths and core.get('ordinary_replacement') is True and
                 inventory.get('ordinary_replacement') is True and
@@ -955,6 +981,16 @@ def runtime_loader(binding, core_dir):
     source = read_regular(path)
     require(source.startswith(b'\x7fELF') and reference(source) == stages['built'],
             'runtime inspection original loader differs')
+    return path
+
+
+def disk_bridge(binding, core_dir):
+    validate_binding(binding)
+    require('disk_image_generation' in binding, 'unrequested disk bridge')
+    path = Path(core_dir) / DISK_BRIDGE
+    raw = read_regular(path)
+    require(raw.startswith(b'\x7fELF') and reference(raw) == binding['disk_bridge'],
+            'built disk bridge differs from the bound ELF')
     return path
 
 

@@ -118,6 +118,49 @@ def main():
             read(path, [(block, 63*block, "Apple_partition_map", "Apple"),
                         (64*block, 1024*block, "Apple_HFS", "Classic"),
                         (1088*block, (4096-1088)*block, "Apple_Free", "Free")])
+        if args.snapshot or args.guest_binary:
+            # Qualify the exact generation-distinct bytes planned for selected
+            # authority, first through the existing ordinary guest routes.
+            selected = runpy.run_path(str(HERE / "selected-corpus.py"))
+            for generation in ("a", "b"):
+                for name, (raw, expected) in selected["cases"](generation).items():
+                    path = work / (generation + "-" + Path(name).name)
+                    path.write_bytes(raw)
+                    read(path, expected, reject=expected is None)
+
+                # Run all three parsers in one process, using the same entry
+                # point and byte-exact transcript planned for selected authority.
+                directory = work / ("selected-" + generation)
+                directory.mkdir()
+                for name, (raw, _) in selected["cases"](generation).items():
+                    path = directory / Path(name).name
+                    path.write_bytes(raw)
+                    path.chmod(0o444)
+                if args.guest_binary:
+                    q = shlex.quote
+                    status, output = work / "selected.status", work / "selected.out"
+                    status.unlink(missing_ok=True)
+                    output.unlink(missing_ok=True)
+                    setup = "d=$(mktemp -d) || exit 90; trap 'rm -rf \"$d\"' EXIT; "
+                    for path in sorted(directory.iterdir()):
+                        setup += f'cp {q("/Volumes/SystemRoot" + str(path))} "$d/{path.name}" || exit 91; '
+                    script = (setup + 'chmod 444 "$d"/*.img || exit 92; ' +
+                              f'{q("/Volumes/SystemRoot" + str(binary))} --selected-corpus-root "$d" '
+                              f'>{q("/Volumes/SystemRoot" + str(output))}; '
+                              f'echo $? >{q("/Volumes/SystemRoot" + str(status))}')
+                    run = subprocess.run([*prefix, "/bin/sh", "-c", script], capture_output=True,
+                                         stdin=subprocess.DEVNULL)
+                    check(run.returncode == 0 and status.exists() and output.exists(),
+                          f"selected corpus guest transport failed: {run}")
+                    code, transcript, diagnostic = int(status.read_text()), output.read_bytes(), run.stderr
+                else:
+                    run = subprocess.run([*prefix, "--selected-corpus-root", directory],
+                                         capture_output=True, stdin=subprocess.DEVNULL)
+                    code, transcript, diagnostic = run.returncode, run.stdout, run.stderr
+                check(code == 0 and not diagnostic, f"selected corpus failed: {code}, {diagnostic!r}")
+                check(transcript.endswith(b"\n"), "incomplete selected corpus transcript")
+                selected["validate_transcript"](generation, transcript[:-1].split(b"\n"))
+                print(f"PASS in-process selected corpus {generation} (read-only; no authority claim)")
 
 
 if __name__ == "__main__":

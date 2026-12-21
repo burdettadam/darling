@@ -61,7 +61,7 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                   ordinary_replacement_closed_stderr=False, ordinary_context_lifecycle=False,
                   ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
                   ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False, sudo_version=False,
-                  selected_fork=False, selected_child_exec=False):
+                  selected_fork=False, selected_child_exec=False, disk_image_generation=None):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
@@ -92,6 +92,9 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                 not ordinary_context_lifecycle and not ordinary_inverse_lifetime and
                 not ordinary_replacement_refusal and not ordinary_returning_exec)),
             'invalid initial path/directory/file/stream selection')
+    require(disk_image_generation is None or (disk_image_generation in ('a', 'b') and path_queries and
+            not ordinary_replacement and not selected_fork and not selected_child_exec),
+            'disk parser requires its separate path-query profile')
     if ordinary_replacement:
         configuration, mode, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration,
@@ -114,6 +117,11 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                                   '-DDARLING_SELECTED_FORK_BINDING_READY=ON') if selected_fork else ()
         selected_define = (('-DDARLING_POLICY_SELECTED_FORK=1',) if selected_fork else ()) + (
             ('-DDARLING_POLICY_SELECTED_CHILD_EXEC=1',) if selected_child_exec else ())
+        if disk_image_generation is not None:
+            configuration = tuple('-DCOMPONENTS=cli' if item == '-DCOMPONENTS=core' else item
+                                  for item in configuration) + ('-DWITH_GUEST_BLKID_SNAPSHOT=ON', '-DMACFORK_BUILD_REZ=ON',
+                                                            '-DDARLING_BUILD_MESSAGE_QUEUE_TESTS=ON')
+            selected_define += (contract.DISK_DEFINE,)
         return (configuration + ('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON',) + selected_configuration,
                 'caller-path-queries', defines + ('-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1',) + selected_define)
     if directory_enumeration:
@@ -769,6 +777,31 @@ def package_loader(build, stage, runtime_path, output, patchelf, commands):
     return runtime, mldr_stages, packaging
 
 
+def package_disk_runtime(stage, output, build, signed):
+    # The actual selected caller has a full CLI dependency closure, not the
+    # unrestricted CLI tree or a second host filesystem lookup path.
+    helpers = load('selected_disk_runtime_helpers', HERE.parent.parent / 'disk-image-consolidation/prepare-selected-runtime.py')
+    inspector = helpers.inspector
+    root = stage / 'usr/libexec/darling'
+    guest = inspector.inspect_guest(root, signed)
+    runtime = output / 'runtime'
+    inspector.stage_guest(root, signed, guest, runtime)
+    # The caller is admitted through images/signed, not the runtime inventory.
+    parser_copy = runtime / inspector.PARSER[1:]
+    require(inspector.record(parser_copy) == inspector.record(signed), 'runtime caller differs')
+    parser_copy.unlink()
+    parser_copy.parent.rmdir()
+    parser_copy.parent.parent.rmdir()
+    runtime.chmod(0o755)
+    loader = root / contract.MLDR
+    inspector.checked_copy(loader, runtime / contract.MLDR, inspector.record(loader), 0o755)
+    built_bridge = build / 'src/disk-image-probe/libdarling-dmg-probe.so'
+    host = inspector.inspect_host(root, built_bridge, native)
+    bridge = output / contract.DISK_BRIDGE
+    inspector.checked_copy(built_bridge, bridge, host['bridge'], 0o555)
+    return runtime, host, helpers
+
+
 def package_runtime(stage, output):
     installed = stage / 'usr/libexec/darling'
     runtime = output / 'runtime'
@@ -880,6 +913,8 @@ def main():
                         help='compose libc enumeration and volume metadata with the directory profile')
     parser.add_argument('--path-queries', action='store_true',
                         help='compose literal-link and access queries with the enumeration profile')
+    parser.add_argument('--disk-image-generation', choices=('a', 'b'),
+                        help='qualify the selected read-only disk parser against this authored generation')
     parser.add_argument('--ordinary-replacement', action='store_true',
                         help='add one source-bound ordinary replacement case to the composed path-query profile')
     parser.add_argument('--ordinary-replacement-closed-stderr', action='store_true',
@@ -954,7 +989,9 @@ def build(args, *, shared=None):
         ordinary_replacement_refusal=args.ordinary_replacement_refusal,
         ordinary_returning_exec=args.ordinary_returning_exec, ordinary_user_exec=args.ordinary_user_exec,
         visudo_parser=args.visudo_source is not None, sudo_version=version,
-        selected_fork=args.selected_fork, selected_child_exec=args.selected_child_exec)
+        selected_fork=args.selected_fork, selected_child_exec=args.selected_child_exec,
+        disk_image_generation=getattr(args, 'disk_image_generation', None))
+    disk_generation = getattr(args, 'disk_image_generation', None)
     if args.generator == 'ninja':
         configuration = tuple('Ninja' if value == 'Unix Makefiles' else value for value in configuration)
     link_jobs = getattr(args, 'link_jobs', 0)
@@ -998,6 +1035,8 @@ def build(args, *, shared=None):
         report['directory_enumeration'] = True
     if args.path_queries:
         report['path_queries'] = True
+    if disk_generation is not None:
+        report['disk_image_generation'] = disk_generation
     if args.ordinary_replacement:
         report['ordinary_replacement'] = True
     if args.ordinary_replacement_closed_stderr:
@@ -1088,10 +1127,16 @@ def build(args, *, shared=None):
         probe_environment = {**ENVIRONMENT, 'DARLING_SRC': str(checkout), 'DARLING_PREFIX': str(stage / 'usr'),
                              'BUILD_DIR': str(probe), 'HOST_CLANG': '/usr/bin/clang'}
         unsigned = output / 'images/unsigned'
-        commands.run('policy-caller', [checkout / 'tools/upstream-sudo/darling-clang', '-Wall', '-Wextra', '-Werror',
-            *caller_defines,
-            checkout / 'tools/upstream-sudo/policy/command.c', '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
-            *([checkout / 'tools/upstream-sudo/policy/legacy-stat.c', '-lpam'] if version else []), '-o', unsigned], environment=probe_environment, timeout=120)
+        if disk_generation is not None:
+            commands.run('policy-caller', ['cmake', '--build', build, '--target', 'guest-dmg-selected-caller',
+                         '--parallel', args.jobs, *build_options], timeout=900)
+            shutil.copyfile(build / 'src/guest-dmg-selected-caller', unsigned)
+        else:
+            commands.run('policy-caller', [checkout / 'tools/upstream-sudo/darling-clang', '-Wall', '-Wextra', '-Werror',
+                *caller_defines,
+                checkout / 'tools/upstream-sudo/policy/command.c', '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
+                *([checkout / 'tools/upstream-sudo/policy/legacy-stat.c', '-lpam'] if version else []), '-o', unsigned],
+                environment=probe_environment, timeout=120)
         raw = contract.read_regular(unsigned)
         require(macho_sections(raw)[0] is None, 'unsigned control unexpectedly carries a code signature')
         signed = output / 'images/signed'; shutil.copyfile(unsigned, signed)
@@ -1126,10 +1171,18 @@ def build(args, *, shared=None):
                     'ordinary replacement target is unsigned or duplicates the initial caller')
         for name in contract.image_names(report):
             (output / 'images' / name).chmod(0o444)
-        if source is None:
+        if disk_generation is not None:
+            runtime_path, disk_host, disk_helpers = package_disk_runtime(stage, output, build, signed)
+            omitted = []
+        elif source is None:
             runtime_path, omitted = package_runtime(stage, output)
         runtime, mldr_stages, packaging = package_loader(
             build, stage, runtime_path, output, tools['patchelf']['path'], commands)
+        if disk_generation is not None:
+            bridge = output / contract.DISK_BRIDGE
+            report['disk_bridge'] = disk_host['bridge']
+            runtime = disk_helpers.join_native_closures(runtime, disk_host['closure'], report['disk_bridge']['bytes'])
+            runtime['libraries'][contract.DISK_BRIDGE] = {'source_path': str(bridge), **report['disk_bridge']}
         runtime_manifest = contract.tree_manifest(runtime_path)
         if args.ordinary_returning_exec or source is not None:
             check_returning_libraries(runtime_path, runtime_manifest, signed_raw, target_raw)
@@ -1169,6 +1222,11 @@ def build(args, *, shared=None):
             inventory['directory_enumeration'] = True
         if args.path_queries:
             inventory['path_queries'] = True
+        if disk_generation is not None:
+            inventory.update(disk_image_generation=disk_generation, disk_bridge=report['disk_bridge'],
+                             runtime_components=['inspected-disk-caller-dependencies'])
+            inventory['policy_caller']['linked_parser'] = 'tools/disk-image-consolidation/test-integrated-partitions.cpp'
+
         if args.ordinary_replacement:
             inventory.update(ordinary_replacement=True, replacement_target=target_profile)
         if args.selected_child_exec:

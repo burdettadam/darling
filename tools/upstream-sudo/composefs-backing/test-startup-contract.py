@@ -1861,6 +1861,78 @@ class SelectedForkActorHandoffTests(unittest.TestCase):
                     endpoint.close()
 
 
+
+class SelectedGenerationRoles(unittest.TestCase):
+    def test_normal_selection_pairs_policy_and_image(self):
+        self.assertEqual(api.fixture_generation_roles('normal'), ('a', 'a', 'b'))
+        self.assertEqual(api.fixture_generation_roles('normal', 'b'), ('b', 'b', 'a'))
+
+    def test_negative_control_remains_a_policy_with_b_image(self):
+        self.assertEqual(api.fixture_generation_roles('capture-failure'), ('a', 'b', 'a'))
+        for name, label in (('capture-failure', 'b'), ('missing-selection', 'b'),
+                            ('normal', 'unknown'), ('normal', 'policy-only')):
+            with self.subTest(name=name, label=label), self.assertRaises(ValueError):
+                api.fixture_generation_roles(name, label)
+
+    def test_b_installation_uses_the_b_policy_and_b_image(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            generations, images = {}, {}
+            for label in ('a', 'b'):
+                directory = root / label
+                directory.mkdir()
+                (directory / 'metadata').mkdir()
+                (directory / 'metadata/core.json').write_bytes(b'{}')
+                raw = label.encode()
+                (directory / 'generation.json').write_bytes(raw)
+                (directory / 'input.json').write_bytes(raw)
+                selection = {'directory': directory, 'generation_id': label * 32,
+                             'manifest_sha256': api.backing.sha256(raw)}
+                generations[label] = {'tree': directory, 'selection': selection}
+                images[label] = {'digest': label * 64, 'object_path': label}
+            helper = root / 'helper'
+            helper.write_bytes(b'inert-helper')
+            fixture = {'generations': generations, 'mount_helper': helper,
+                       'mount_helper_sha256': api.backing.sha256(helper.read_bytes())}
+            probe = mock.Mock()
+            probe.call.return_value = {'images': images}
+
+            def publish(installed, choice):
+                raw = api.encoded(choice)
+                (installed / 'selection.json').write_bytes(raw)
+                return {'status': 'selection-published-unadmitted',
+                        'selection_published': True, 'image_fsverity_measured': True,
+                        'selection_sha256': api.backing.sha256(raw)}
+
+            with mock.patch.object(api.selector_author, 'publish_native', side_effect=publish), \
+                 mock.patch.object(api, 'selector_observation', return_value={}), \
+                 mock.patch.object(api.backing, 'partition', return_value={}), \
+                 mock.patch.object(api.backing, 'object_path', side_effect=lambda repo, name: repo / name):
+                result = api.installation_fixture(root, fixture, probe, 'normal', 1001, 1001,
+                                                  generation_label='b')
+            self.assertEqual(result['selection'], generations['b']['selection'])
+            self.assertEqual(result['image'], images['b'])
+            self.assertEqual(result['legacy_lower'], generations['b']['tree'])
+            self.assertEqual((result['generation'] / 'generation.json').read_bytes(), b'b')
+            self.assertEqual(result['selector']['expected']['generation_id'], 'b' * 32)
+            self.assertEqual(result['selector']['expected']['image_fsverity_sha256'], 'b' * 64)
+
+    def test_collection_roles_swap_objects_without_changing_shared_inputs(self):
+        parts = {'a_only': {'digest': 'a'}, 'b_only': {'digest': 'b'},
+                 'shared': [{'digest': 'shared'}]}
+        images = {'a': {'digest': 'image-a'}, 'b': {'digest': 'image-b'}}
+        original = copy.deepcopy((parts, images))
+        self.assertEqual(api.collection_view('a', 'b', parts, images), (parts, images))
+        view, image_view = api.collection_view('b', 'a', parts, images)
+        self.assertEqual(view['a_only'], parts['b_only'])
+        self.assertEqual(view['b_only'], parts['a_only'])
+        self.assertEqual(view['shared'], parts['shared'])
+        self.assertEqual(image_view, {'a': images['b'], 'b': images['a']})
+        self.assertEqual((parts, images), original)
+        with self.assertRaises(ValueError):
+            api.collection_view('b', 'b', parts, images)
+
+
 if __name__ == '__main__':
     if sys.argv[1:] in (['--packing-even'], ['--packing-odd']):
         # Split the discovered class, so new tests are included automatically.

@@ -107,7 +107,7 @@ def ordinary_account():
 
 def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False,
              path_queries=False, replacement_image=None, installed_library=None, installed_config=None,
-             installed_policy=None, visudo_parser=False, sudo_version=False):
+             installed_policy=None, visudo_parser=False, sudo_version=False, disk_image_parser=False):
     require(generation in ('a', 'b'), 'unknown authored generation')
     require(type(regular_file_read) is bool and (not regular_file_read or authority),
             'regular-file witness requires its selected authority profile')
@@ -118,6 +118,9 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
     require(replacement_image is None or (path_queries and isinstance(replacement_image, bytes) and
             32 < len(replacement_image) <= 64 * 1024**2),
             'ordinary replacement requires a bounded image and the composed path-query profile')
+    require(type(disk_image_parser) is bool and (not disk_image_parser or
+            (authority and regular_file_read and path_queries and replacement_image is None)),
+            'disk parser fixture requires the selected read-only path profile')
     catalogs, contents, expected = erofs.authored_inputs(payload, shared.spec, authority=authority)
     # Incompressible deterministic inputs keep the comparison about shared
     # content. Plain EROFS and the CAS both receive these exact bytes.
@@ -189,6 +192,15 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
                 raw = data[name]
                 contents[name] = raw
                 expected[name].update(size=len(raw), sha256=sha256(raw), sample_reads=erofs.samples(raw))
+    if disk_image_parser:
+        fixtures = load('selected_disk_corpus', HERE.parents[1] / 'disk-image-consolidation/selected-corpus.py')
+        for name, (raw, _) in fixtures.cases(generation).items():
+            require(name not in expected and name not in contents, 'selected disk path collision')
+            catalogs['core'].append(shared.spec.entry(name, uid=124, gid=457, mode='0444'))
+            contents[name] = raw
+            expected[name] = {'type': 'file', 'guest_uid': 124, 'guest_gid': 457,
+                              'guest_mode': '0444', 'native_mode': '0444', 'size': len(raw),
+                              'sha256': sha256(raw), 'sample_reads': erofs.samples(raw)}
     if generation == 'b':
         # Equal readable native bytes can carry a different authored guest
         # owner. No mount metadata is consulted to derive this declaration.

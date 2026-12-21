@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import struct
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -196,6 +197,49 @@ class DependencyInventory(unittest.TestCase):
         bridge = self.write(inventory.HOST_BRIDGE, b'not an ELF')
         with self.assertRaisesRegex(ValueError, 'ELF'):
             inventory.inspect_host(self.root, bridge, SimpleNamespace())
+
+
+
+class PinnedDiskSource(unittest.TestCase):
+    @staticmethod
+    def git(directory, *args):
+        return subprocess.check_output(['git', '-C', str(directory), *args],
+                                       stderr=subprocess.STDOUT, text=True).strip()
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.checkout = Path(tmp.name)
+        self.disk = self.checkout / 'src/external/darling-dmg'
+        self.disk.mkdir(parents=True)
+        for root in (self.checkout, self.disk):
+            self.git(root, 'init', '-q')
+            self.git(root, 'config', 'user.name', 'Disk Test')
+            self.git(root, 'config', 'user.email', 'disk-test@example.invalid')
+        (self.disk / 'parser.cpp').write_text('source\n')
+        self.git(self.disk, 'add', 'parser.cpp')
+        self.git(self.disk, 'commit', '-qm', 'pinned source')
+        self.pin = self.git(self.disk, 'rev-parse', 'HEAD')
+        self.git(self.checkout, 'update-index', '--add', '--cacheinfo',
+                 '160000,' + self.pin + ',src/external/darling-dmg')
+        self.git(self.checkout, 'commit', '-qm', 'pinned gitlink')
+
+    def test_clean_pin_binds_commit_and_tree(self):
+        self.assertEqual(inventory.pinned_disk_source(self.checkout),
+                         {'disk_source_sha': self.pin,
+                          'disk_source_tree': self.git(self.disk, 'rev-parse', 'HEAD^{tree}')})
+
+    def test_modified_source_refused(self):
+        (self.disk / 'parser.cpp').write_text('changed\n')
+        with self.assertRaisesRegex(ValueError, 'clean pinned'):
+            inventory.pinned_disk_source(self.checkout)
+
+    def test_different_clean_commit_refused(self):
+        (self.disk / 'parser.cpp').write_text('new source\n')
+        self.git(self.disk, 'add', 'parser.cpp')
+        self.git(self.disk, 'commit', '-qm', 'unselected source')
+        with self.assertRaisesRegex(ValueError, 'clean pinned'):
+            inventory.pinned_disk_source(self.checkout)
 
 
 if __name__ == '__main__':

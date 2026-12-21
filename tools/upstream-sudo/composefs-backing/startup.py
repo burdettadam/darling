@@ -1359,14 +1359,39 @@ def selector_observation(path):
         'bytes': len(raw), 'sha256': backing.sha256(raw), 'record': record}
 
 
-def installation_fixture(case_root, fixture, probe, name, uid, gid):
+def fixture_generation_roles(name, generation_label='a'):
+    """Choose policy and mounted-image labels before authoring a selector.
+
+    The existing capture-failure control deliberately mounts B with policy A.
+    An ordinary selected B case instead needs both the B policy and B image.
+    Do not silently extend the negative-control profiles to generation B.
+    """
+    require(generation_label in ('a', 'b') and
+            (generation_label == 'a' or name == 'normal'),
+            'unsupported selected fixture generation or control')
+    mounted = 'b' if name == 'capture-failure' else generation_label
+    preserved = 'a' if mounted == 'b' else 'b'
+    return generation_label, mounted, preserved
+
+
+def collection_view(subject, preserved, parts, images):
+    """Present actual selected/preserved objects to the existing GC observer."""
+    require((subject, preserved) in (('a', 'b'), ('b', 'a')),
+            'invalid collection generations')
+    selected_parts = ({**parts, 'a_only': parts['b_only'], 'b_only': parts['a_only']}
+                      if subject == 'b' else parts)
+    return selected_parts, {'a': images[subject], 'b': images[preserved]}
+
+
+def installation_fixture(case_root, fixture, probe, name, uid, gid, *, generation_label='a'):
+    policy_label, mounted_label, _ = fixture_generation_roles(name, generation_label)
     installed = case_root / 'installed'
     installed.mkdir(mode=0o700)
     code, target, generation = installed / 'code', installed / 'mount', installed / 'generation'
     for directory in (code, target, generation):
         directory.mkdir(mode=0o700)
     (generation / 'metadata').mkdir(mode=0o700)
-    selected = fixture['generations']['a']['selection']
+    selected = fixture['generations'][policy_label]['selection']
     source = Path(selected['directory'])
     for relative in ('generation.json', 'input.json'):
         shared.write_new(generation / relative, backing.read_regular(source / relative), 0o600)
@@ -1385,7 +1410,7 @@ def installation_fixture(case_root, fixture, probe, name, uid, gid):
     repo = installed / 'repo'
     built = probe.call('build', repo, fixture['generations']['a']['tree'], fixture['generations']['b']['tree'])
     parts = backing.partition(repo, built, fixture)
-    image = built['images']['b' if name == 'capture-failure' else 'a']
+    image = built['images'][mounted_label]
     image_path = backing.object_path(repo, image['object_path'])
     prefix = case_root / 'legacy-prefix'
     prefix.mkdir(mode=0o700)
@@ -1431,7 +1456,7 @@ def installation_fixture(case_root, fixture, probe, name, uid, gid):
         shared.write_new(original, b'{invalid-json\n', 0o600)
     return {'installed': installed, 'helper': helper, 'target': target, 'generation': generation,
         'repo': repo, 'built': built, 'parts': parts, 'image': image, 'image_path': image_path,
-        'selection': selected, 'legacy_lower': fixture['generations']['a']['tree'], 'legacy_prefix': prefix,
+        'selection': selected, 'legacy_lower': fixture['generations'][policy_label]['tree'], 'legacy_prefix': prefix,
         'selector': selector,
         'metadata_original': metadata_original, 'metadata_restored': False,
         'helper_sha256': backing.sha256(helper_bytes)}
@@ -1504,13 +1529,10 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
         inputs = installation_fixture(case_root, fixture, probe, name, uid, gid)
         target, repo, built, parts = (inputs[key] for key in ('target', 'repo', 'built', 'parts'))
         selected = inputs['image']['digest']
-        subject = 'b' if name == 'capture-failure' else 'a'
-        preserved = 'a' if subject == 'b' else 'b'
+        _, subject, preserved = fixture_generation_roles(name)
         # gc_observation calls its collected/preserved roles a/b. The image-B,
         # policy-A capture refusal must collect the image that was mounted.
-        gc_images = {'a': built['images'][subject], 'b': built['images'][preserved]}
-        gc_parts = ({**parts, 'a_only': parts['b_only'], 'b_only': parts['a_only']}
-                    if subject == 'b' else parts)
+        gc_parts, gc_images = collection_view(subject, preserved, parts, built['images'])
         collection_digest = gc_images['a']['digest']
         require(collection_digest == selected, 'startup GC subject is not the independently selected image')
         selection = inputs['selection']

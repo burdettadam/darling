@@ -2,7 +2,7 @@ name: Managed exec validation on Linux 7.3
 
 on:
   push:
-    branches: [work/sudo-managed-exec, work/sudo-xar-integration]
+    branches: [work/sudo-managed-exec, work/sudo-xar-integration, work/disk-image-consolidation]
   workflow_dispatch:
     inputs:
       profile:
@@ -99,6 +99,8 @@ jobs:
       github.repository == 'burdettadam/darling' &&
       github.event.repository.private == false &&
       (github.ref == 'refs/heads/work/sudo-managed-exec' ||
+       (github.ref == 'refs/heads/work/disk-image-consolidation' &&
+        github.event_name == 'push' && github.event.head_commit.message == 'Qualify disk-image selected transport [ci disk-selected]') ||
        (github.ref == 'refs/heads/work/sudo-xar-integration' &&
         github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]')) ||
        (github.ref == 'refs/heads/work/ordinary-birth-integration-20261217' &&
@@ -123,7 +125,8 @@ jobs:
          contains(github.event.head_commit.message, '[ci returning-and-user]') ||
          contains(github.event.head_commit.message, '[ci ordinary-group]') ||
          contains(github.event.head_commit.message, '[ci ordinary-refusal]') ||
-         contains(github.event.head_commit.message, '[ci selected-group]'))))
+         contains(github.event.head_commit.message, '[ci selected-group]') ||
+         (contains(github.event.head_commit.message, '[ci disk-selected]') && github.ref == 'refs/heads/work/disk-image-consolidation'))))
     runs-on: ubuntu-26.04
     environment: ci-approval
     strategy:
@@ -131,7 +134,7 @@ jobs:
       matrix:
         # One integration SHA exercises the standard three cases plus the
         # signed package, version and parser profiles in isolated runners.
-        profile: ${{ fromJSON((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]') && github.ref == 'refs/heads/work/sudo-xar-integration') && '["ordinary","inverse","refusal","fork","version","parser"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]') && contains(github.event.head_commit.message, '[ci selected-group]')) && '["ordinary","selected"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]')) && '["ordinary"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')) && '["selected"]' || (github.event_name == 'workflow_dispatch' && inputs.group_related && inputs.profile == 'all') && '["ordinary"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'refusal') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-refusal]'))) && '["refusal"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && (inputs.profile == 'returning' || inputs.profile == 'returning-and-user')) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-exec]') || contains(github.event.head_commit.message, '[ci returning-and-user]')))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
+        profile: ${{ fromJSON((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]') && github.ref == 'refs/heads/work/sudo-xar-integration') && '["ordinary","inverse","refusal","fork","version","parser"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]') && contains(github.event.head_commit.message, '[ci selected-group]')) && '["ordinary","selected"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]')) && '["ordinary"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci disk-selected]') && github.ref == 'refs/heads/work/disk-image-consolidation') && '["disk-a","disk-b"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')) && '["selected"]' || (github.event_name == 'workflow_dispatch' && inputs.group_related && inputs.profile == 'all') && '["ordinary"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'refusal') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-refusal]'))) && '["refusal"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && (inputs.profile == 'returning' || inputs.profile == 'returning-and-user')) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-exec]') || contains(github.event.head_commit.message, '[ci returning-and-user]')))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
         native_jobs: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-jobs]') && contains(github.event.head_commit.message, '[ci user-exec]') && '[3,4]' || '[0]') }}
         core_jobs: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && '[4,6]' || '[0]') }}
         core_generator: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-generator-benchmark]') && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]') && !contains(github.event.head_commit.message, '[ci xar-qualification]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && !contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-refusal]') && !contains(github.event.head_commit.message, '[ci returning-exec]') && !contains(github.event.head_commit.message, '[ci returning-and-user]') && !contains(github.event.head_commit.message, '[ci user-exec]') && !contains(github.event.head_commit.message, '[ci visudo-parser]') && !contains(github.event.head_commit.message, '[ci qualification-ninja]') && !contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && !contains(github.event.head_commit.message, '[ci native-jobs]') && '["make","ninja"]' || '[""]') }}
@@ -178,7 +181,7 @@ jobs:
       CORE_GENERATOR: ${{ matrix.core_generator || (matrix.optimization == 'make' && 'make') || (matrix.optimization != '' && 'ninja') || ((github.event_name == 'workflow_dispatch' && (inputs.generator == 'make' || inputs.generator == 'ninja')) && inputs.generator) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]')) && 'ninja') || ((matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'ninja') || ((matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')))) && 'ninja') || 'make' }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
-    timeout-minutes: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
+    timeout-minutes: ${{ (matrix.profile == 'disk-a' || matrix.profile == 'disk-b') && 180 || ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
     # Only admitted jobs enter this group; an ordinary unmarked push must not
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
@@ -274,6 +277,10 @@ jobs:
             acl clang cmake make bison flex libxml2-dev patchelf)
           if [[ "$MANAGED_EXEC_PROFILE" == fork || "$MANAGED_EXEC_PROFILE" == birth ]]; then
             host_packages+=(busybox-static cpio zstd)
+          fi
+          if [[ "$MANAGED_EXEC_PROFILE" == disk-a || "$MANAGED_EXEC_PROFILE" == disk-b ]]; then
+            host_packages+=(libblkid-dev binutils-m68k-linux-gnu libboost-wave-dev libboost-filesystem-dev
+              libboost-thread-dev libboost-regex-dev libboost-program-options-dev)
           fi
           if [[ "$CORE_GENERATOR" == ninja ]]; then host_packages+=(ninja-build); fi
           if [[ "$NATIVE_COMPILER_CACHE" == true ]]; then host_packages+=(ccache); fi
@@ -688,6 +695,7 @@ jobs:
             returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;
             selected) lifetime_options=(--selected-fork) ; core_seconds=2400 ;;
             childexec) lifetime_options=(--selected-fork --selected-child-exec) ; core_seconds=2400 ;;
+            disk-a|disk-b) lifetime_options=(--disk-image-generation "${MANAGED_EXEC_PROFILE#disk-}") ; core_seconds=7200 ;;
             *) exit 64 ;;
           esac
           if [[ "$CORE_GENERATOR" == ninja ]]; then
@@ -736,7 +744,7 @@ jobs:
             --output "$RUNNER_TEMP/initial-macho-core" --jobs "$core_jobs" "${core_opt[@]}" \
             --startup-pipe-streams --regular-file-read --directory-descriptions \
             --directory-enumeration --path-queries \
-            $([[ "$MANAGED_EXEC_PROFILE" == selected || "$MANAGED_EXEC_PROFILE" == childexec ]] || printf '%s' '--ordinary-replacement') \
+            $([[ "$MANAGED_EXEC_PROFILE" == selected || "$MANAGED_EXEC_PROFILE" == childexec || "$MANAGED_EXEC_PROFILE" == disk-a || "$MANAGED_EXEC_PROFILE" == disk-b ]] || printf '%s' '--ordinary-replacement') \
             "${lifetime_options[@]}" </dev/null
           if [[ -n "$prefetch_pid" ]]; then
             if ! wait "$prefetch_pid"; then echo 'Optional archive prefetch failed; VM will download independently'; fi
@@ -848,6 +856,31 @@ jobs:
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" </dev/null
+
+      - name: Verify the exact selected disk parser result
+        if: matrix.profile == 'disk-a' || matrix.profile == 'disk-b'
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY_RECEIPT'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / ('composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+          report = json.loads((root / 'report.json').read_bytes())
+          generation = os.environ['MANAGED_EXEC_PROFILE'].split('-')[1]
+          assert report['status'] == 'completed' and report['root_commit'] == os.environ['GITHUB_SHA']
+          assert report['macho_initial_execution_qualified'] is True and report['initial_macho_joined'] is True
+          native_bytes = (root / 'guest/native.json').read_bytes()
+          native = json.loads(native_bytes)
+          result = native['authority']['initial_macho']
+          assert result['disk_image_generation'] == generation and result['disk_image_parser_qualified'] is True
+          assert [row['name'] for row in result['cases']] == ['signed', 'unsigned', 'tampered']
+          assert all(row['status'] == 'completed' for row in result['cases'])
+          assert len(result['cases'][0]['disk_output']) == 3
+          assert all(row['disk_output'] is None for row in result['cases'][1:])
+          print(json.dumps({'generation': generation, 'source': os.environ['GITHUB_SHA'],
+                            'selected_disk_parser_qualified': True,
+                            'native_receipt_sha256': hashlib.sha256(native_bytes).hexdigest()}))
+          PY_RECEIPT
 
       - name: Record native core compiler cache statistics
         if: ${{ !cancelled() && env.CI_CORE_OPTIMIZATION != '' && env.CI_CORE_OPTIMIZATION != 'icu-pipe' }}
@@ -1078,7 +1111,9 @@ jobs:
               if outcome not in ('success', 'failure', 'cancelled', 'skipped'):
                   outcome = 'unavailable'
               summary.append('| ' + name + ' | ' + outcome + ' |')
-          if profile == 'inverse':
+          if profile in ('disk-a', 'disk-b'):
+              scope = ('This separately bound generation runs the actual disk parser in the signed initial Mach-O caller, with unsigned and tampered refusal cases. ')
+          elif profile == 'inverse':
               scope = ('This separately bound profile runs the signed, unsigned and tampered initial controls, '
                        'then ordinary replacement with current native objects freed before the retained predecessors. '
                        'Its receipt also requires eventual Process/Thread weak-owner expiration. '
