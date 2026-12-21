@@ -8,15 +8,20 @@ case "$MANAGED_EXEC_PROFILE" in
     birth) birth=ON ;;
     *) exit 64 ;;
 esac
+immutable_push=false
+if [[ $GITHUB_REF == refs/heads/work/immutable-ownership-qualification && $GITHUB_EVENT_NAME == push ]]; then
+    [[ $(git log -1 --format=%B) == *'[ci immutable-ownership]'* ]]
+    immutable_push=true
+fi
 case "${DEFAULT_FORK:-false}" in
     false) fork_options=(-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON) ;;
     true)
-        [[ $MANAGED_EXEC_PROFILE == fork && $GITHUB_EVENT_NAME == workflow_dispatch ]]
+        [[ $MANAGED_EXEC_PROFILE == fork && ( $GITHUB_EVENT_NAME == workflow_dispatch || $immutable_push == true ) ]]
         fork_options=() ;;
     *) exit 64 ;;
 esac
 if [[ $GITHUB_REF == refs/heads/work/immutable-ownership-qualification ]]; then
-    [[ $MANAGED_EXEC_PROFILE == fork && $GITHUB_EVENT_NAME == workflow_dispatch &&
+    [[ $MANAGED_EXEC_PROFILE == fork && ( $GITHUB_EVENT_NAME == workflow_dispatch || $immutable_push == true ) &&
         ${DEFAULT_FORK:-false} == true && ${INDEXED_COPY_UP:-false} == true ]]
 fi
 test "$(id -u)" != 0
@@ -55,7 +60,7 @@ echo "Ordinary CLI generator: $cmake_generator"
 entry_trace=OFF
 attached_stat=OFF
 if [[ ${INDEXED_COPY_UP:-false} == true ]]; then
-    [[ $MANAGED_EXEC_PROFILE == fork && $GITHUB_EVENT_NAME == workflow_dispatch ]]
+    [[ $MANAGED_EXEC_PROFILE == fork && ( $GITHUB_EVENT_NAME == workflow_dispatch || $immutable_push == true ) ]]
     attached_stat=ON
 fi
 if [[ $MANAGED_EXEC_PROFILE == fork ]]; then entry_trace=ON; fi

@@ -493,7 +493,7 @@ entry_probe "$1" launch "$2" || exit $?
 
     def test_review_branch_only_accepts_birth_dispatch(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
-        self.assertIn('    branches: [work/sudo-managed-exec, work/sudo-xar-integration]\n', workflow)
+        self.assertIn('    branches: [work/sudo-managed-exec, work/sudo-xar-integration, work/immutable-ownership-qualification]\n', workflow)
         guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
         guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
         branches = ('refs/heads/work/ordinary-birth-integration-20261217',
@@ -518,26 +518,30 @@ entry_probe "$1" launch "$2" || exit $?
                         self.assertEqual(eval(guard, context), expected)
                         self.assertEqual(api['admitted'](ref, event, profile), expected)
 
-    def test_immutable_candidate_only_accepts_explicit_manual_fork(self):
+    def test_immutable_candidate_only_accepts_explicit_fork(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
         guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
         guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
         ref = api['IMMUTABLE_REF']
-        for event in ('push', 'workflow_dispatch'):
-            for profile in ('fork', 'birth', 'selected'):
-                for default in (False, True):
-                    for indexed in (False, True):
-                        github = SimpleNamespace(repository='burdettadam/darling', ref=ref,
-                            event_name=event, event=SimpleNamespace(repository=SimpleNamespace(private=False),
-                            head_commit=SimpleNamespace(message='[ci ordinary-fork]')))
-                        context = {'__builtins__': {}, 'github': github, 'false': False,
-                                   'inputs': SimpleNamespace(profile=profile, default_fork=default, indexed_copy_up=indexed),
-                                   'contains': lambda source, value: value in source}
-                        with self.subTest(event=event, profile=profile, default=default, indexed=indexed):
-                            expected = event == 'workflow_dispatch' and profile == 'fork' and default and indexed
-                            self.assertEqual(eval(guard, context), expected)
-                            self.assertEqual(api['admitted'](ref, event, profile),
-                                             event == 'workflow_dispatch' and profile == 'fork')
+        for branch in (ref, ref + '-copy'):
+            for event in ('push', 'workflow_dispatch'):
+                for message in ('[ci ordinary-fork]', '[ci immutable-ownership]'):
+                    for profile in ('fork', 'birth', 'selected'):
+                        for default in (False, True):
+                            for indexed in (False, True):
+                                github = SimpleNamespace(repository='burdettadam/darling', ref=branch,
+                                    event_name=event, event=SimpleNamespace(repository=SimpleNamespace(private=False),
+                                    head_commit=SimpleNamespace(message=message)))
+                                context = {'__builtins__': {}, 'github': github, 'false': False,
+                                           'inputs': SimpleNamespace(profile=profile, default_fork=default, indexed_copy_up=indexed),
+                                           'contains': lambda source, value: value in source}
+                                with self.subTest(branch=branch, event=event, message=message, profile=profile, default=default, indexed=indexed):
+                                    push = event == 'push' and message == '[ci immutable-ownership]'
+                                    expected = branch == ref and (push or
+                                        (event == 'workflow_dispatch' and profile == 'fork' and default and indexed))
+                                    self.assertEqual(eval(guard, context), expected)
+                                    self.assertEqual(api['admitted'](branch, event, profile, message),
+                                        branch == ref and profile == 'fork' and (push or event == 'workflow_dispatch'))
 
     def test_compiled_profiles_require_matching_server_and_xnu(self):
         with tempfile.TemporaryDirectory() as directory:

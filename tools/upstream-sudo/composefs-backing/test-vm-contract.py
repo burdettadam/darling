@@ -853,7 +853,10 @@ class ContractTests(unittest.TestCase):
         self.assertIsNotNone(name)
         self.assertIsNotNone(branch)
         refs = ['refs/heads/' + item.strip() for item in branch.group(1).split(',')]
-        self.assertEqual(refs, [api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF])
+        self.assertEqual(refs, [api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF,
+                                'refs/heads/work/immutable-ownership-qualification'])
+        self.assertFalse(api.workflow_allowed(refs[2], name.group(1), authority=True,
+                                             server_startup=True, initial_macho=True))
         pair = (refs[0], name.group(1))
         self.assertEqual(pair, (api.MANAGED_EXEC_REF, api.MANAGED_EXEC_WORKFLOW))
         self.assertTrue(api.workflow_allowed(*pair, authority=True, server_startup=True, initial_macho=True))
@@ -886,6 +889,12 @@ class ContractTests(unittest.TestCase):
                 cases += ['fork', 'version', 'parser']
             self.assertEqual(eval(expression, {'__builtins__': {}, 'fromJSON': json.loads,
                 'contains': lambda value, fragment: fragment in value, 'github': github}), cases)
+        for ref in ('refs/heads/work/immutable-ownership-qualification', api.MANAGED_EXEC_REF):
+            github = SimpleNamespace(ref=ref, event_name='push', event=SimpleNamespace(
+                head_commit=SimpleNamespace(message='[ci immutable-ownership]')))
+            expected = ['fork'] if ref != api.MANAGED_EXEC_REF else ['ordinary', 'inverse', 'refusal']
+            self.assertEqual(eval(expression, {'__builtins__': {}, 'fromJSON': json.loads,
+                'contains': lambda value, fragment: fragment in value, 'github': github}), expected)
         for event, choice, message, expected in (
                 ('push', '', '[ci managed-exec]', ['ordinary', 'inverse', 'refusal']),
                 ('push', '', '[ci returning-exec]', ['returning']),

@@ -427,11 +427,12 @@ def compiled_profile(build, profile, *, default_fork=False, indexed=False):
     return objects
 
 
-def admitted(ref, event, profile):
+def admitted(ref, event, profile, message=""):
     return ((ref == vm.MANAGED_EXEC_REF and event in ('workflow_dispatch', 'push')
              and profile in ('fork', 'birth')) or
             (ref == vm.XAR_INTEGRATION_REF and event == 'push' and profile == 'fork') or
-            (ref == IMMUTABLE_REF and event == 'workflow_dispatch' and profile == 'fork') or
+            (ref == IMMUTABLE_REF and profile == 'fork' and
+             (event == 'workflow_dispatch' or (event == 'push' and '[ci immutable-ownership]' in message))) or
             (ref == 'refs/heads/work/ordinary-birth-integration-20261217'
              and event == 'workflow_dispatch' and profile == 'birth') or
             (ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217'
@@ -440,9 +441,13 @@ def admitted(ref, event, profile):
 
 def main():
     profile = os.environ.get('MANAGED_EXEC_PROFILE')
+    ref, event = os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_EVENT_NAME')
+    message = (subprocess.check_output(['git', 'log', '-1', '--format=%B'], text=True)
+               if ref == IMMUTABLE_REF and event == 'push' else '')
+    immutable_push = ref == IMMUTABLE_REF and event == 'push' and '[ci immutable-ownership]' in message
     require(os.getuid() != 0 and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
             and os.environ.get('GITHUB_REPOSITORY') == vm.REPOSITORY
-            and admitted(os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_EVENT_NAME'), profile)
+            and admitted(ref, event, profile, message)
             and os.environ.get('GITHUB_WORKFLOW') == vm.MANAGED_EXEC_WORKFLOW, 'unexpected fork profile context')
     work = Path(os.environ['RUNNER_TEMP']) / 'ordinary-fork'
     commands = vm.shared.Commands(work)
@@ -456,11 +461,11 @@ def main():
         require(report['HEAD'] == os.environ['GITHUB_SHA'], 'checkout changed')
         selection = os.environ.get('DEFAULT_FORK', 'false')
         require(selection == 'false' or (selection == 'true' and profile == 'fork' and
-                os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'), 'unexpected fork selection')
+                (event == 'workflow_dispatch' or immutable_push)), 'unexpected fork selection')
         indexed = os.environ.get('INDEXED_COPY_UP', 'false')
         require(indexed in ('true', 'false') and (indexed == 'false' or
                 (profile == 'fork' and selection == 'true' and
-                 os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch')),
+                 (event == 'workflow_dispatch' or immutable_push))),
                 'unexpected indexed copy-up selection')
         require(os.environ.get('GITHUB_REF') != IMMUTABLE_REF or
                 (profile == 'fork' and selection == 'true' and indexed == 'true'),

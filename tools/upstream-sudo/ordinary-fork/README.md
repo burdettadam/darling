@@ -75,11 +75,11 @@ error identify incomplete transport. The original build failure is retained.
 Only `birth` enables `DARLING_TEST_FORK_BIRTH` on both Server and XNU.
 It uses the same ordinary guest checks and records the compiled object
 hashes. The review branch `work/ordinary-birth-integration-20261217`
-accepts only manual dispatch of `birth`. Push triggers remain restricted
-to `work/sudo-managed-exec`. Neither profile selects a managed filesystem.
+accepts only manual dispatch of `birth`. The birth review branch has no push trigger. Neither profile selects a managed filesystem.
 
-The manual review branch `work/immutable-ownership-qualification` requires
-`fork` with both indexed options enabled. Its indexed receipt must show
+The review branch `work/immutable-ownership-qualification` requires
+`fork` with both indexed options enabled. An explicit push marker
+`[ci immutable-ownership]` selects exactly that isolated fixture. Its indexed receipt must show
 the same private, read-only ext4 lower bind mount in three independent
 observations: before mutation, after the first shutdown, and after restart
 verification. Missing or changed mount observations reject qualification.
