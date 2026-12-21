@@ -932,7 +932,7 @@ class ContractTests(unittest.TestCase):
                 head_commit=SimpleNamespace(message='Qualify disk-image selected transport [ci disk-selected]')))
             self.assertEqual(eval(expression, {'__builtins__': {}, 'fromJSON': json.loads,
                 'contains': lambda value, fragment: fragment in value, 'github': github}),
-                ['disk-a', 'disk-b'] if ref == api.DISK_IMAGE_REF else ['ordinary', 'inverse', 'refusal'])
+                ['disk-a', 'disk-b'])
         for event, choice, message, expected in (
                 ('push', '', '[ci managed-exec]', ['ordinary', 'inverse', 'refusal']),
                 ('push', '', '[ci returning-exec]', ['returning']),

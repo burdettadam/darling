@@ -460,6 +460,17 @@ printf '%s\n' "$lifecycle_status" >"$SUDO_DARLING_EXPERIMENT/results/lifecycle.s
 # lifecycle result has already been written.
 assert_stopped
 
+observe_initial_ownership_parent() {
+    # These read-only native diagnostics distinguish initial prefix creation
+    # from later contract operations. They do not fill any guest gate.
+    (( ownership_build_status == 0 )) || return 0
+    printf 'COPY_UP_PARENT_AT %s\n' "$1"
+    python3 "$recipe/ownership-persistence/backing.py" observe-parent \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
+        --guest-file "$ownership_guest_dir/links" ||
+        printf 'COPY_UP_PARENT_AT %s unavailable\n' "$1"
+}
+observe_initial_ownership_parent before-first-start
 started=true
 "$contracts/run-contract.sh" "$launcher" /usr/bin/id >"$work/logs/startup.log" 2>&1 || {
     status=$?
@@ -467,6 +478,7 @@ started=true
     exit "$status"
 }
 cat "$work/logs/startup.log"
+observe_initial_ownership_parent after-first-start
 # These public-API cases also run on a server that declines shared queues.
 # Record their result independently and continue even if configuration or
 # execution fails, so later filesystem and privilege gaps remain visible.

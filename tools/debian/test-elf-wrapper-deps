@@ -8,11 +8,20 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cc=${CC:-clang}
 cxx=${CXX:-c++}
-cctools=${CCTOOLS_INCLUDE:-"$root/src/external/cctools-port/cctools/include"}
-
-mkdir -p "$tmp/debbuild/src/buildtools"
-"$cc" -I"$cctools" "$root/src/buildtools/elfdep.c" -o "$tmp/debbuild/src/buildtools/elfdep"
-"$cxx" "$root/src/libelfloader/wrapgen/wrapgen.cpp" -ldl -o "$tmp/wrapgen"
+# Build the same LLVM inspector and libelf wrapgen as the native host build.
+mkdir -p "$tmp/host-src"
+cat > "$tmp/host-src/CMakeLists.txt" <<'EOF'
+cmake_minimum_required(VERSION 3.16)
+project(DarlingPackagingQualification LANGUAGES C CXX)
+include("${DARLING_SOURCE}/src/buildtools/llvm-inspect.cmake")
+add_subdirectory("${DARLING_SOURCE}/src/libelfloader/wrapgen" wrapgen)
+EOF
+cmake -S "$tmp/host-src" -B "$tmp/debbuild/src/buildtools" \
+    -DCMAKE_C_COMPILER="$cc" -DCMAKE_CXX_COMPILER="$cxx" \
+    -DDARLING_SOURCE="$root" -DDARLING_HOST_LLVM_DIR="${DARLING_HOST_LLVM_DIR:-}" \
+    -DCMAKE_BUILD_TYPE=Release
+cmake --build "$tmp/debbuild/src/buildtools" --target elfdep wrapgen --parallel 2
+ln -s "$tmp/debbuild/src/buildtools/wrapgen/wrapgen" "$tmp/wrapgen"
 
 printf '%s\n' 'int fixture(void) { return 73; }' > "$tmp/provider.c"
 for kind in required optional; do

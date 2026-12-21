@@ -283,5 +283,22 @@ unchanged. The public full-integration workflow runs these native controls
 before compiling the source. Locally the original 68 controls and all 72
 candidate controls passed; this is not a guest ownership or runtime pass.
 
+Integrated run 176 found that the separate acceptance-ledger test fixture
+did not explicitly set every native mode required by that inventory. The
+native ownership and acceptance-ledger Python controls now construct their
+inert lower tree through the same test-only helper, including explicit file
+and directory modes under a restrictive umask. The independently declared
+installer catalog, runtime fixture preparation, guest assertions and
+post-build recipe checks remain unchanged. The pre-build ledger controls
+catch any such fixture drift before compiling the matched source tree.
+
+The integrated contract runner also records the native lower and upper
+hard-link parent immediately before and immediately after the first ordinary
+startup, before any file-contract suite runs. The observation holds and
+revalidates the physical directory chain, handles an as-yet-uncreated prefix
+without creating anything, and reports the actual lower mount read-only flag.
+These diagnostic observations distinguish startup mirroring from subsequent
+guest writes; they never substitute for the independent guest ownership gate.
+
 Provenance: existing Darling installation and qualification code. No private
 Apple code was used.

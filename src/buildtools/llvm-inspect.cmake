@@ -1,0 +1,23 @@
+# LLVM and these utilities target the Linux build machine, never the guest.
+# Can also be included by a stand-alone host qualification project.
+if (DARLING_HOST_LLVM_DIR)
+    set(LLVM_DIR "${DARLING_HOST_LLVM_DIR}")
+endif()
+find_package(LLVM REQUIRED CONFIG HINTS "${DARLING_HOST_LLVM_DIR}")
+if (LLVM_VERSION_MAJOR LESS 16)
+    message(FATAL_ERROR "Darling host inspection requires LLVM 16 or newer")
+endif()
+
+foreach(tool getuuid elfdep)
+    add_executable(${tool} "${CMAKE_CURRENT_LIST_DIR}/macho-inspect.cpp")
+    target_include_directories(${tool} SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
+    separate_arguments(llvm_definitions NATIVE_COMMAND "${LLVM_DEFINITIONS}")
+    target_compile_options(${tool} PRIVATE ${llvm_definitions} -std=c++17)
+    if (TARGET LLVM)
+        target_link_libraries(${tool} PRIVATE LLVM)
+    else()
+        llvm_map_components_to_libnames(llvm_libraries Object Support)
+        target_link_libraries(${tool} PRIVATE ${llvm_libraries})
+    endif()
+endforeach()
+target_compile_definitions(getuuid PRIVATE DARLING_INSPECT_UUID)

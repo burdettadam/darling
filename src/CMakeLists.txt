@@ -96,11 +96,16 @@ find_package(FLEX)
 set(DARLING_SDK_RELATIVE_PATH "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk")
 set(DARLING_ROOT_RELATIVE_TO_SDK "../../../../../..")
 
+include(darling_host_llvm)
 if (NOT DARLING_CROSS_BUILD)
 	add_subdirectory(external/cctools-port/cctools/ld64/src)
 	add_subdirectory(external/cctools-port/cctools/ar)
-	#add_subdirectory(external/cctools-port/cctools/as)
 	add_subdirectory(external/cctools-port/cctools/misc)
+	if (DARLING_LLVM_HOST_COMMANDS)
+		darling_add_llvm_host_commands(
+			"${CMAKE_CURRENT_BINARY_DIR}/external/cctools-port/cctools/ar"
+			"${CMAKE_CURRENT_BINARY_DIR}/external/cctools-port/cctools/misc")
+	endif()
 
 	#add_subdirectory(util)
 	#add_subdirectory(libmach-o)
@@ -115,6 +120,7 @@ else()
 		# The tools were built by an earlier configure and build with the same DARLING_ARCHS (a restored
 		# CI artifact): use them as they are.
 		set(HOST_TOOLS_BUILD_DIR "${DARLING_PREBUILT_TOOLS_DIR}")
+		darling_host_commands_marker("${HOST_TOOLS_BUILD_DIR}" verify)
 		# every tool that is copied or imported below: a missing one would otherwise be skipped by a copy
 		# that is not checked, or fail much later in the build
 		foreach(tool
@@ -145,6 +151,10 @@ else()
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/external/cctools-port/cctools/ld64/src\" ld64)
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/external/cctools-port/cctools/ar\" ar)
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/external/cctools-port/cctools/misc\" misc)
+	if (DARLING_LLVM_HOST_COMMANDS)
+		include(\"${CMAKE_SOURCE_DIR}/cmake/darling_host_llvm.cmake\")
+		darling_add_llvm_host_commands(\"\${CMAKE_BINARY_DIR}/ar\" \"\${CMAKE_BINARY_DIR}/misc\")
+	endif()
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/buildtools\" buildtools)
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/libelfloader/wrapgen\" wrapgen)
 	add_executable(rtsig \"${CMAKE_CURRENT_SOURCE_DIR}/startup/rtsig.c\")
@@ -188,6 +198,8 @@ else()
 				-DTARGET_x86_64=${TARGET_x86_64}
 				-DTARGET_i386=${TARGET_i386}
 				-DADHOC_CODESIGN=${ADHOC_CODESIGN}
+				-DDARLING_LLVM_HOST_COMMANDS=${DARLING_LLVM_HOST_COMMANDS}
+				"-DDARLING_HOST_LLVM_DIR=${DARLING_HOST_LLVM_DIR}"
 				-DDARLING_TOP_DIRECTORY=${CMAKE_SOURCE_DIR}
 			RESULT_VARIABLE host_tools_cfg_res
 		)
@@ -204,6 +216,7 @@ else()
 		if (NOT host_tools_build_res EQUAL 0)
 			message(FATAL_ERROR "Failed to build host tools for cross-compilation")
 		endif()
+		darling_host_commands_marker("${HOST_TOOLS_BUILD_DIR}" write)
 	endif()
 
 	file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ld64/src")
@@ -236,6 +249,15 @@ else()
 	execute_process(COMMAND ${CMAKE_COMMAND} -E copy
 		"${HOST_TOOLS_BUILD_DIR}/misc/lipo"
 		"${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo")
+	if (DARLING_LLVM_HOST_COMMANDS)
+		execute_process(COMMAND ${CMAKE_COMMAND} -E copy
+			"${HOST_TOOLS_BUILD_DIR}/misc/${APPLE_TARGET_TRIPLET_PRIMARY}-otool"
+			"${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/${APPLE_TARGET_TRIPLET_PRIMARY}-otool"
+			RESULT_VARIABLE llvm_otool_copy)
+		if (NOT llvm_otool_copy EQUAL 0)
+			message(FATAL_ERROR "Failed to copy the LLVM host otool adapter")
+		endif()
+	endif()
 
 	execute_process(COMMAND ${CMAKE_COMMAND} -E copy
 		"${HOST_TOOLS_BUILD_DIR}/buildtools/elfdep"
@@ -576,13 +598,21 @@ if (COMPONENT_cli)
 			target_include_directories(guest-dmg-selected-caller PRIVATE
 				${CMAKE_SOURCE_DIR}/src/external/darling-dmg/src
 				${CMAKE_SOURCE_DIR}/src/external/darling-dmg/include)
-			target_compile_options(guest-dmg-selected-caller PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:-std=c++17>")
+			# Match the standalone darling-clang policy caller. It snapshots installed
+			# groups for setgroups, while Darwin's extended getgroups queries accounts.
+			# Leaving _POSIX_C_SOURCE alone would hide Darwin filesystem declarations.
+			target_compile_options(guest-dmg-selected-caller PRIVATE
+				"$<$<COMPILE_LANGUAGE:C>:-U_DARWIN_C_SOURCE;-U_DARWIN_UNLIMITED_GETGROUPS;-U_POSIX_C_SOURCE>"
+				"$<$<COMPILE_LANGUAGE:CXX>:-std=c++17>")
 			target_compile_definitions(guest-dmg-selected-caller PRIVATE
 				DARLING_DMG_GUEST_BLKID DARLING_DMG_SELECTED_LINK
 				DARLING_POLICY_MACH_VM=1 DARLING_POLICY_READONLY_STAT=1
 				DARLING_POLICY_STARTUP_PIPE_STREAMS=1 DARLING_POLICY_PUBLIC_FILE_READ=1
 				DARLING_POLICY_PUBLIC_DIRECTORY=1 DARLING_POLICY_PUBLIC_ENUMERATION=1
 				DARLING_POLICY_PUBLIC_PATH_QUERIES=1 DARLING_POLICY_DISK_IMAGE_PARSER=1)
+			if (DARLING_SELECTED_DISK_GENERATION STREQUAL "b")
+				target_compile_definitions(guest-dmg-selected-caller PRIVATE DARLING_POLICY_DISK_GENERATION_B=1)
+			endif()
 			target_link_libraries(guest-dmg-selected-caller darling-dmg darling-dmg-probe cxx)
 			set_target_properties(guest-dmg-selected-caller PROPERTIES EXCLUDE_FROM_ALL TRUE)
 		endfunction()

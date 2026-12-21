@@ -796,18 +796,12 @@ class AdditionalEvidenceControls(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('lower_backing', path)
         backing = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(backing)
+        fixture_spec = importlib.util.spec_from_file_location('native_ownership_fixture',
+            path.with_name('native_test_fixture.py'))
+        fixture = importlib.util.module_from_spec(fixture_spec)
+        fixture_spec.loader.exec_module(fixture)
         with tempfile.TemporaryDirectory() as runtime:
-            lower = Path(runtime) / backing.FIXTURE
-            (lower / 'links').mkdir(parents=True)
-            (lower / 'lower').write_bytes(backing.LOWER)
-            (lower / 'links/source').write_bytes(backing.LOWER)
-            os.link(lower / 'links/source', lower / 'links/alias')
-            # Declare explicit native fixture modes, independent of the test
-            # process's umask and matching the separate lower-tree catalog.
-            lower.chmod(0o755)
-            (lower / 'links').chmod(0o777)
-            (lower / 'lower').chmod(0o666)
-            (lower / 'links/source').chmod(0o666)
+            fixture.create_lower_fixture(Path(runtime) / backing.FIXTURE, backing.LOWER)
             cls.declarations, _ = backing.lower_declarations(runtime, expected_owner=(os.getuid(), os.getgid()))
 
     def setUp(self):

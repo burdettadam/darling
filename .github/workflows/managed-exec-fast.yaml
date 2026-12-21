@@ -56,14 +56,17 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Run standalone sudo recipe tests
+      - name: Run native prefix setup and standalone sudo recipe tests
         run: |
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          # The development receipt tests read sources in these two pinned
-          # components. No other submodule or guest image is needed.
-          git submodule update --init --depth 1 --jobs 2 -- src/external/darlingserver src/external/xnu
+          # Server and XNU supply receipt inputs. The account tests also
+          # compile the pinned libc comparison routine.
+          git submodule update --init --depth 1 --jobs 2 -- \
+            src/external/darlingserver src/external/xnu src/external/libc
+          # Validate the actual pinned prefix walker without a guest or mount.
+          bash src/external/darlingserver/tests/run-host.sh prefix_setup
           build="$RUNNER_TEMP/sudo-host"
           cmake -S tools/upstream-sudo -B "$build" -DUPSTREAM_SUDO_BUILD_TEST=OFF
           token=$(cat /proc/sys/kernel/random/uuid)
@@ -71,5 +74,5 @@ jobs:
           status=0
           ctest --test-dir "$build" --parallel 4 --no-tests=error --output-on-failure || status=$?
           echo "::$token::"
-          echo "Standalone host tests only at $GITHUB_SHA. Guest qualification requires integration." >> "$GITHUB_STEP_SUMMARY"
+          echo "Native prefix setup and standalone host tests only at $GITHUB_SHA. Guest qualification requires integration." >> "$GITHUB_STEP_SUMMARY"
           exit "$status"

@@ -1817,6 +1817,97 @@ class AuthoredObjectPartition(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'external object size differs'):
             self.partition(inputs)
 
+    def disk_inputs(self):
+        inputs = self.inputs(True)
+        for index, label in enumerate(('a', 'b')):
+            _, _, expected = api.backing.fixture_module.authored(b'inert partition fixture', label,
+                authority=True, regular_file_read=True, directory_enumeration=True, path_queries=True,
+                disk_image_parser=True)
+            inputs[2]['generations'][label]['expected'] = expected
+            corpus = sorted(name for name in expected if name.startswith('data/selected-disk-'))
+            self.assertEqual(len(corpus), 3)
+            for offset, name in enumerate(corpus):
+                digest = format(4 + index * 3 + offset, 'x') * 64
+                path = str(inputs[0] / 'objects' / digest[:2] / digest[2:])
+                size = expected[name]['size']
+                inputs[1]['images'][label]['objects'].append(dict(digest=digest, path=path, size=size))
+                inputs[3][path] = size
+        return inputs
+
+    def test_disk_corpus_has_three_additional_unique_objects_per_generation(self):
+        result = self.partition(self.disk_inputs())
+        self.assertEqual(result['distinct_external_objects'], 9)
+        self.assertEqual(result['per_generation_external_objects'], {'a': 5, 'b': 5})
+        self.assertEqual([row['size'] for row in result['a_additional']], [131072] * 3)
+        self.assertEqual([row['size'] for row in result['b_additional']], [131072] * 3)
+        self.assertEqual([row['size'] for row in api.backing.unique_rows(result, 'a')],
+                         [4096, 131072, 131072, 131072])
+        with mock.patch.object(Path, 'is_file', return_value=True):
+            self.assertEqual(len(api.backing.object_presence(result)), 9)
+
+    def test_disk_corpus_missing_object_is_rejected(self):
+        inputs = self.disk_inputs()
+        inputs[1]['images']['a']['objects'].pop()
+        with self.assertRaisesRegex(ValueError, 'external object sharing partition differs'):
+            self.partition(inputs)
+
+    def test_disk_corpus_extra_or_wrong_size_is_rejected(self):
+        inputs = self.disk_inputs()
+        row = inputs[1]['images']['a']['objects'][-1]
+        row['size'] += 1
+        inputs[3][row['path']] = row['size']
+        with self.assertRaisesRegex(ValueError, 'selected disk external object sizes differ'):
+            self.partition(inputs)
+
+    def test_disk_corpus_declaration_must_match_independent_authorship(self):
+        inputs = self.disk_inputs()
+        expected = inputs[2]['generations']['b']['expected']
+        path = next(name for name in expected if name.startswith('data/selected-disk-'))
+        expected[path]['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'selected disk object declaration differs'):
+            self.partition(inputs)
+
+    def test_disk_corpus_collection_roles_include_all_unique_objects(self):
+        parts = self.partition(self.disk_inputs())
+        images = {'a': {'digest': 'a'}, 'b': {'digest': 'b'}}
+        other, _ = api.collection_view('b', 'a', parts, images)
+        self.assertEqual(api.backing.unique_rows(other, 'a'), api.backing.unique_rows(parts, 'b'))
+        self.assertEqual(api.backing.unique_rows(other, 'b'), api.backing.unique_rows(parts, 'a'))
+        self.assertEqual(other['shared'], parts['shared'])
+
+    def test_gc_does_not_overlook_additional_selected_or_preserved_objects(self):
+        inputs = self.disk_inputs()
+        parts = self.partition(inputs)
+        images = inputs[1]['images']
+        for subject, preserved in (('a', 'b'), ('b', 'a')):
+            selected, selected_images = api.collection_view(subject, preserved, parts, images)
+            for retained in (True, False):
+                probe = mock.Mock()
+                probe.call.side_effect = [{'locked': retained}, {}]
+                presence = {row['digest']: retained for row in api.backing.unique_rows(selected, 'a')}
+                presence.update({row['digest']: True for row in
+                    api.backing.unique_rows(selected, 'b') + selected['shared']})
+                selected_path = selected_images['a']['object_path']
+                selected_registration = inputs[0] / 'images' / selected_images['a']['digest']
+                def observed(path):
+                    return retained if str(path) == selected_path else True
+                def registered(path):
+                    return retained if path == selected_registration else True
+                with mock.patch.object(Path, 'is_file', observed), \
+                     mock.patch.object(api.os.path, 'lexists', registered), \
+                     mock.patch.object(api.backing, 'object_presence', return_value=presence):
+                    api.gc_observation(probe, inputs[0], selected_images['a']['digest'],
+                                       selected, selected_images, retained=retained)
+                    for label in ('a', 'b'):
+                        for row in selected[label + '_additional']:
+                            digest = row['digest']
+                            presence[digest] = not presence[digest]
+                            probe.call.side_effect = [{'locked': retained}, {}]
+                            with self.assertRaisesRegex(ValueError, 'upstream GC did not follow'):
+                                api.gc_observation(probe, inputs[0], selected_images['a']['digest'],
+                                                   selected, selected_images, retained=retained)
+                            presence[digest] = not presence[digest]
+
     def test_one_unique_object_per_generation_remains_required(self):
         inputs = self.inputs(True)
         extra = copy.deepcopy(inputs[1]['images']['a']['objects'][0])

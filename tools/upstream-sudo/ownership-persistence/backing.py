@@ -282,6 +282,46 @@ def links_selection(prefix, guest, recorded, mode_selection):
         'guest_ownership_qualified': False}
 
 
+def observe_link_parent(runtime, prefix, guest):
+    """Read native parent state without creating the prefix or authorizing it."""
+    if guest != '/' + FIXTURE + '/links':
+        raise ValueError('Parent observation requires the declared fixture directory')
+    publisher = publisher_module()
+
+    def directory(path):
+        with publisher.BoundDirectory(path) as held:
+            before = os.fstat(held.fd)
+            read_only = bool(os.fstatvfs(held.fd).f_flag & os.ST_RDONLY)
+            held.revalidate()
+            if publisher.observation(os.fstat(held.fd)) != publisher.observation(before):
+                raise ValueError('Parent changed during native observation')
+            return {'st_dev': before.st_dev, 'st_ino': before.st_ino,
+                    'st_uid': before.st_uid, 'st_gid': before.st_gid,
+                    'st_mode': before.st_mode, 'native_mount_read_only': read_only}
+
+    lower = directory(contained_path(runtime, guest))
+    prefix = Path(prefix).absolute()
+    if prefix == prefix.parent:
+        raise ValueError('An independent prefix directory is required')
+    # Check the physical parent even if startup has not created the prefix.
+    prefix = contained_path(prefix.parent, '/' + prefix.name)
+    try:
+        prefix_state = prefix.lstat()
+    except FileNotFoundError:
+        present, upper = False, None
+    else:
+        if not stat.S_ISDIR(prefix_state.st_mode):
+            raise ValueError('Prefix is not a directory')
+        present = True
+        try:
+            upper = directory(contained_path(prefix, guest))
+        except FileNotFoundError:
+            upper = None
+    return {'format': 1, 'guest': guest, 'prefix_present': present,
+            'lower_parent': lower, 'upper_parent': upper,
+            'guest_ownership_qualified': False}
+
+
 def select_links(runtime, prefix, guest, recorded, mode_selection, *, expected_owner=(0, 0)):
     if snapshot_links(runtime, guest, expected_owner=expected_owner) != recorded:
         raise ValueError('The lower hard links changed before preparation')
@@ -478,7 +518,7 @@ def verify_mounted(work, source_sha, run_id, receipt_hash, selection):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('operation', choices=('snapshot', 'select-mode', 'verify',
-        'snapshot-links', 'select-links', 'verify-links', 'observe-mount'))
+        'snapshot-links', 'select-links', 'verify-links', 'observe-mount', 'observe-parent'))
     parser.add_argument('--runtime-root', type=Path, required=True)
     parser.add_argument('--guest-file', required=True)
     parser.add_argument('--prefix', type=Path)
@@ -492,6 +532,10 @@ def main():
     args = parser.parse_args()
     if args.operation == 'observe-mount':
         result = observe_mounted(args)
+    elif args.operation == 'observe-parent':
+        if args.prefix is None:
+            parser.error('observe-parent requires --prefix')
+        result = observe_link_parent(args.runtime_root, args.prefix, args.guest_file)
     elif args.operation == 'snapshot':
         result = snapshot(args.runtime_root, args.guest_file)
     elif args.operation == 'snapshot-links':

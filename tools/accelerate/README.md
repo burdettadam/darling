@@ -265,3 +265,35 @@ LP64 OpenBLAS and system libyuv; real Mach-O and integrated runtime gates
 remain required. No paid runners or upstream changes. Do not merge until
 the exact combined SHA passes all three required gates and the active
 sudo ref is still its ancestor.
+
+## Milestone 7 — reconcile with the active sudo development tree
+
+On `7f6d242d76e7ae9302af7ffd804a124a8ad7ff2d`, the real
+[host #8](https://github.com/burdettadam/darling/actions/runs/50913076453)
+and [installed Mach-O guest #6](https://github.com/burdettadam/darling/actions/runs/50913076281)
+both passed every qualification step. The guest compiled the additional
+PocketFFT slices and exercised the actual selected numerical backends.
+[Full sudo #182](https://github.com/burdettadam/darling/actions/runs/50913076291)
+built and installed the matched runtime and unchanged sudo, but failed
+the real set-ID, ownership and direct PAM/command gates. Normal-path
+delivery and Debian archive preparation were blocked by those prerequisites.
+
+The hard-link copy-up probe rejected the parent ownership before opening
+the file for write. Consequently, missing upper link names are not proof
+of a lost successful copy-up. The pinned Server still selects its legacy
+directory mirror for ordinary startup; the separately tested prospective
+overlay helper is not a production activation. The effective-ID failure
+also persists independently of the Accelerate provider tests. Do not
+change expected guest owners, test admission or acceptance criteria.
+
+Merge the active development tree through
+`c27d53f38caf547fb8e8633192bc4a3eef9e2fff` into this feature only, including
+the reviewed runner digest, pinned Server/XNU, LLVM and disk-image changes.
+The merged tree passes 80 native ownership, 79 acceptance ledger, 13 PAM
+policy and 29 PAM input controls, actual local host provider/facade and
+benchmark checks, and the Debian dependency fixture. The local OpenBLAS
+is the available LP64 CasADi distribution; the earlier hosted qualification
+used the Ubuntu packages. These are not new installed-guest or full sudo
+results for the merged tree. Requalify all three gates together after a
+concrete shared runtime correction is available. Do not request repeating
+full builds solely because the active branch advances.

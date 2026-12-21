@@ -43,6 +43,7 @@ PARSER_CASES = (INVALID_PARSER_CASE, PARSER_CASE)
 PARSER_DIAGNOSTIC = b'stdin:1:14: syntax error\nroot ALL=(ALL\n             ^\n'
 PARSER_DEFINE = '-DDARLING_POLICY_VISUDO_PARSER=1'
 DISK_DEFINE = '-DDARLING_POLICY_DISK_IMAGE_PARSER=1'
+DISK_B_DEFINE = '-DDARLING_POLICY_DISK_GENERATION_B=1'
 DISK_BRIDGE = 'libdarling-dmg-probe.so'
 SUDO_COMMIT = 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4'
 PARSER_TARGET = {'guest_path': '/usr/sbin/visudo', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
@@ -814,12 +815,14 @@ def validate_core_profile(binding, core, inventory):
                 core.get('disk_image_generation') == inventory.get('disk_image_generation') == disk and
                 core.get('disk_bridge') == inventory.get('disk_bridge') == binding['disk_bridge'] and
                 '-DCOMPONENTS=cli' in configuration and '-DWITH_GUEST_BLKID_SNAPSHOT=ON' in configuration and
-                defines.count(DISK_DEFINE) == 1 and
+                [x for x in configuration if x.startswith('-DDARLING_SELECTED_DISK_GENERATION=')] ==
+                    ['-DDARLING_SELECTED_DISK_GENERATION=' + disk] and
+                defines.count(DISK_DEFINE) == 1 and defines.count(DISK_B_DEFINE) == int(disk == 'b') and
                 caller.get('linked_parser') == 'tools/disk-image-consolidation/test-integrated-partitions.cpp',
                 'selected disk caller or native bridge does not join its core build')
     else:
         require(all(key not in item for item in (core, inventory) for key in ('disk_image_generation', 'disk_bridge')) and
-                DISK_DEFINE not in defines and 'linked_parser' not in caller, 'unrequested selected disk build')
+                DISK_B_DEFINE not in defines and DISK_DEFINE not in defines and 'linked_parser' not in caller, 'unrequested selected disk build')
     if replacement:
         require(paths and core.get('ordinary_replacement') is True and
                 inventory.get('ordinary_replacement') is True and
