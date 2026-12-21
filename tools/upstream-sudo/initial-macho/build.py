@@ -402,7 +402,7 @@ def scan_batch(paths):
     return scan_dependencies(checkout, build, sources, paths, directories)
 
 
-def compiled_inventory(checkout, build, sources, *, jobs=1, generator='make'):
+def compiled_inventory(checkout, build, sources, *, jobs=1, generator='make', local_batches=False):
     directories = ninja_dependency_directories(build) if generator == 'ninja' else None
     depfiles = sorted(build.rglob('*.d'))
     require(depfiles, 'core compiler dependency files are absent')
@@ -413,7 +413,13 @@ def compiled_inventory(checkout, build, sources, *, jobs=1, generator='make'):
         project, generated, system, mappings = combined = ({}, {}, {}, {})
         # The Linux builder is single threaded here. Check every dependency
         # and retain the original depfile path in exceptions from workers.
-        batches = [depfiles[i::workers] for i in range(workers)]
+        # Target-local partitions may reduce repeated SDK path resolution.
+        # Both lanes read every depfile and merge with exact equality.
+        if local_batches:
+            batches = [depfiles[len(depfiles)*i//workers:len(depfiles)*(i+1)//workers]
+                       for i in range(workers)]
+        else:
+            batches = [depfiles[i::workers] for i in range(workers)]
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('fork'),
                                  initializer=initialize_scan, initargs=(checkout, build, sources, directories)) as executor:
             for partial in executor.map(scan_batch, batches):
@@ -855,6 +861,10 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--generator', choices=('make', 'ninja'), default='make')
+    parser.add_argument('--link-jobs', type=int, choices=(0, 1, 2), default=0,
+                        help='experimental bounded Ninja link pool')
+    parser.add_argument('--local-dependency-batches', action='store_true',
+                        help='experimental target-local dependency inventory partitions')
     parser.add_argument('--wide-source-batches', action='store_true', help='experiment with interleaved sibling source hashing')
     parser.add_argument('--profile-compiles', action='store_true', help='report aggregate compiler CPU by target')
     parser.add_argument('--startup-pipe-streams', action='store_true',
@@ -944,6 +954,12 @@ def build(args, *, shared=None):
         selected_fork=args.selected_fork, selected_child_exec=args.selected_child_exec)
     if args.generator == 'ninja':
         configuration = tuple('Ninja' if value == 'Unix Makefiles' else value for value in configuration)
+    link_jobs = getattr(args, 'link_jobs', 0)
+    require(link_jobs in (0, 1, 2) and (link_jobs == 0 or args.generator == 'ninja'),
+            'bounded link pool requires Ninja')
+    if link_jobs:
+        configuration += ('-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=' + str(HERE.parent / 'ci-link-pool.cmake'),
+                          '-DBURDETTIE_CI_LINK_JOBS=' + str(link_jobs), '-DCMAKE_JOB_POOL_LINK=ci_link')
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -1108,7 +1124,8 @@ def build(args, *, shared=None):
         require(sources == source_inventory(checkout, jobs=args.jobs, wide=getattr(args, 'wide_source_batches', False)), 'core source changed during compilation or signing')
         print(f'Core source recheck took {time.monotonic() - recheck_start:.2f}s', flush=True)
         scan_start = time.monotonic()
-        compiled = compiled_inventory(checkout, build, sources, jobs=args.jobs, generator=args.generator)
+        compiled = compiled_inventory(checkout, build, sources, jobs=args.jobs, generator=args.generator,
+                                      local_batches=getattr(args, 'local_dependency_batches', False))
         print(f'Core dependency inventory took {time.monotonic() - scan_start:.2f}s', flush=True)
         require(tools == tool_inventory(args.generator), 'native build tools changed during core build')
         if shared is not None:
