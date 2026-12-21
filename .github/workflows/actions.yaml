@@ -88,6 +88,14 @@ jobs:
             printf 'DARLING_SRC=%s\n' "$GITHUB_WORKSPACE"
           } >> "$GITHUB_ENV"
 
+      - name: Validate native ownership receipts before the source build
+        id: ownership_controls
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          # Checks native fixture receipts only; no guest or privilege gate.
+          timeout -s KILL 120 python3 -I -B tools/upstream-sudo/ownership-persistence/tests.py </dev/null
+
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
         run: |
@@ -174,6 +182,7 @@ jobs:
         env:
           BOUNDARY_CONTROLS_OUTCOME: ${{ steps.boundary_controls.outcome }}
           LIFECYCLE_CONTROLS_OUTCOME: ${{ steps.lifecycle_controls.outcome }}
+          OWNERSHIP_CONTROLS_OUTCOME: ${{ steps.ownership_controls.outcome }}
           PACKAGE_ISOLATION_OUTCOME: ${{ steps.package_isolation_controls.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
@@ -193,6 +202,7 @@ jobs:
             printf '| Native fork controller controls before source preparation | %s |\n' "$BOUNDARY_CONTROLS_OUTCOME"
             printf '| Lifecycle result controls before source preparation | %s |\n' "$LIFECYCLE_CONTROLS_OUTCOME"
             printf '| Native package isolation capability; no package transaction | %s |\n' "$PACKAGE_ISOLATION_OUTCOME"
+            printf '| Native ownership receipt controls before the source build | %s |\n' "$OWNERSHIP_CONTROLS_OUTCOME"
             printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"

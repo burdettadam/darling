@@ -247,3 +247,35 @@ record is the existing `src/startup/darling.c` interface. Only orderly shutdown
 is tested; `fsync` is not presented as a power-loss guarantee. No external
 implementation, restricted Apple material or instruction-level inspection was
 used.
+
+
+## 21 December: native receipt consolidation and the remaining runtime boundary
+
+Runs [162](https://github.com/burdettadam/darling/actions/runs/50885148208)
+and [163](https://github.com/burdettadam/darling/actions/runs/50885923394)
+reported the mismatched upper directory before the independent writable-file
+probe. The initial fixture files were absent from the upper layer, but its
+parent already existed with the invoking user's native ownership. The guest
+path and descriptor subsequently agreed with one another, not with the
+independent installation expectation. The lower mount was not independently
+read-only in that run.
+
+The pinned Server's legacy prefix initialization deliberately mirrors lower
+directories as the ordinary user. Its separate conservative overlay leaf
+helper is not selected by that legacy startup route. This explains why the
+normal prefix does not establish the required guest directory metadata.
+Changing directory ownership or selecting a different execution policy
+requires reviewed general storage and execution contracts; do not rewrite
+the fixture's expected IDs or infer successful persistence from this failure.
+
+Native backing-receipt observation now reuses the installation publisher's
+bounded descriptor hash and held-object/name comparison. The result's
+metadata and payload digest come from the same held regular file; a changed
+object, replaced name, nonregular object or oversized fixture cannot be used
+as evidence. The receipt format and all independent guest assertions remain
+unchanged. The public full-integration workflow runs these native controls
+before compiling the source. Locally the original 68 controls and all 72
+candidate controls passed; this is not a guest ownership or runtime pass.
+
+Provenance: existing Darling installation and qualification code. No private
+Apple code was used.
