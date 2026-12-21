@@ -334,3 +334,31 @@ privileged activation, authentication policy or acceptance gate has changed.
 The separate indexed-overlay and ordinary-fork validation work remains on the
 active branch. Its results cannot substitute for a complete integrated cohort.
 The existing execution-identity review requirements remain controlling.
+
+## Active-branch cleanup (21 December 2026)
+
+Credential consolidation is already in `work/sudo-managed-exec`; the
+credential branch tip `6fd54833bfbfb35fa3feca5fa4be05c0b436bd03` is an
+ancestor of the current active branch. Preserve later concurrent commits.
+[Run 168](https://github.com/burdettadam/darling/actions/runs/50897301944)
+stopped before the source build because controller cleanup replaced the
+original mutation rejection stage with an exit event. The active commit
+`695da71ebc87d5008ce045e386af32431f1cc6c5` already preserves the execution
+stage across cleanup; all 14 local protocol/source controls pass. The
+hosted [run 169](https://github.com/burdettadam/darling/actions/runs/50899058661)
+is the separate validation of that earlier commit.
+
+Removed the duplicate pathname validation implementation from the PAM
+fixture receipt producer. Both production profile staging and fixture
+receipt inspection now use one relative-path helper retaining each
+previous check: normalized relative names, existing directory roots, and
+no symbolic-link traversal. Guest-visible filesystem alias resolution
+remains separate and unchanged. Local synthetic stage/receipt controls
+pass 13/13 and 29/29, including rejection of malformed paths and aliases
+to otherwise identical fixture data. This cleanup does not change real
+PAM modules, credential mutation, policy, or any qualification flag.
+
+The legacy guest runtime paths still serve the incomplete selected
+authority and identity work; they are not superseded by a qualified
+replacement. Retain those paths, the independent refusal tests and the
+same acceptance gates. No paid runners or private Apple code were used.

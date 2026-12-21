@@ -144,6 +144,15 @@ class Inputs(unittest.TestCase):
             "/usr/lib/pam/pam_uwtmp.so.2",
         ))
 
+    def test_receipt_rejects_alias_to_identical_staged_private_payload(self):
+        self.snapshot()
+        directory = self.stage / "stage/private/etc"
+        original = self.work / "relocated-payload"
+        directory.rename(original)
+        directory.symlink_to(original, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "PAM paths must not traverse symbolic links"):
+            inputs.verify(*self.arguments, self.receipt)
+
     def test_exact_public_receipt_covers_profiles_signed_plugins_and_transitive_frameworks(self):
         result = self.snapshot()
         self.assertEqual(inputs.verify(*self.arguments, self.receipt), result)

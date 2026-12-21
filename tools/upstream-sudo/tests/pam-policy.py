@@ -25,6 +25,25 @@ class Policy(unittest.TestCase):
         self.config.write_text('#define HAVE_PAM 1\n/* #undef HAVE_PAM_LOGIN */\n')
         self.receipt = self.root / 'pam-policy.json'
 
+    def test_shared_stage_path_requires_normalized_relative_name(self):
+        self.assertEqual(pam_policy.plain_path(self.stage, 'etc/pam.d/sudo'),
+                         self.stage / 'etc/pam.d/sudo')
+        for name in ('', '.', '/etc/pam.d/sudo', '../stage/file',
+                     'etc//pam.d/sudo', 'etc/./pam.d/sudo', 'etc/pam.d/'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                pam_policy.plain_path(self.stage, name)
+
+    def test_shared_stage_path_rejects_invalid_roots_and_links(self):
+        missing = self.root / 'missing'
+        root_alias = self.root / 'root-alias'
+        root_alias.symlink_to(self.stage, target_is_directory=True)
+        for root in (missing, self.config, root_alias):
+            with self.subTest(root=root), self.assertRaises(ValueError):
+                pam_policy.plain_path(root, 'file')
+        (self.stage / 'linked').symlink_to(missing)
+        with self.assertRaises(ValueError):
+            pam_policy.plain_path(self.stage, 'linked/file')
+
     def test_required_modules_are_unique_and_preserve_reviewed_order(self):
         # Independent contract: do not derive expected paths from STACK.
         self.assertEqual(pam_policy.required_modules(), (
