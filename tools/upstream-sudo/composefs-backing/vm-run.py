@@ -30,6 +30,7 @@ AUTHORITY_WORKFLOW = 'Composefs authority on Linux 7.3'
 INITIAL_MACHO_REF = 'refs/heads/test/sudo-directory-enumeration-linux73'
 INITIAL_MACHO_WORKFLOW = 'Initial directory enumeration on Linux 7.3'
 MANAGED_EXEC_REF = 'refs/heads/work/sudo-managed-exec'
+ELF_INTEGRATION_REF = 'refs/heads/work/elf-consolidation-integration'
 XAR_INTEGRATION_REF = 'refs/heads/work/sudo-xar-integration'
 MANAGED_EXEC_WORKFLOW = 'Managed exec validation on Linux 7.3'
 SELECTED_FORK_REF = 'refs/heads/work/selected-ci-profile-20261217'
@@ -142,6 +143,7 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
     return (ref, workflow) == expected or (initial_macho and
         (ref, workflow) in ((MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW),
                             (XAR_INTEGRATION_REF, MANAGED_EXEC_WORKFLOW),
+                            (ELF_INTEGRATION_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_FORK_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_MERGE_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_CHILD_EXEC_REF, MANAGED_EXEC_WORKFLOW)))
