@@ -135,3 +135,31 @@ runtime equivalence.
 The fork `https://github.com/burdettadam/darling-dmg` has been created.
 Until its write access is available, keep the independent host candidate
 on this branch; do not repin the production submodule to unqualified code.
+
+### Raw constructor integration candidate
+
+The staged patch is against darling-dmg commit
+`9d7746732abe719245ecec4e1155fb37e4e5ff22`. It integrates libblkid into the
+native standalone raw GPT/APM constructors behind `WITH_NATIVE_BLKID=ON`.
+The guest build explicitly rejects that option. Compressed UDIF split-table
+constructors and all existing guest readers remain unchanged. APFS GPT type
+is normalized to the Apple_APFS identifier expected by volume selection.
+Sparse GPT slots are omitted; the candidate must not be enabled by default
+until partition numbering and malformed-table behavior are qualified.
+
+The eight integrated synthetic cases passed locally via
+`qualify-integrated.py`: normal, relocated, backup, 4 KiB GPT, invalid GPT,
+out-of-range GPT, and APM with 512/2048-byte blocks. Tests additionally
+check partition subreader boundaries and unchanged caller offset.
+
+The free public standard-hosted workflow separately qualifies the full
+standalone build and existing guest disk-image regressions. A guest regression
+pass does **not** qualify the native backend inside Darling: passing a
+guest descriptor to native libblkid is invalid for managed authority files.
+A separately qualified authority-mediated native descriptor transport is
+required before any guest activation. No production submodule pin change
+or removal of the legacy code is proposed by this candidate.
+
+The patch is a temporary integration staging mechanism while the upstream
+fork cannot be written through the GitHub integration. Apply it only to the
+pinned commit, and remove it after the equivalent fork commit is published.

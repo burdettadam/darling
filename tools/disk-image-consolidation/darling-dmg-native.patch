@@ -1,0 +1,304 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 517c2a9..01637d9 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2,6 +2,12 @@ cmake_minimum_required(VERSION 3.13)
+ 
+ project(darling-dmg CXX)
+ 
++# Explicitly forbid guest activation until the managed descriptor transport is qualified.
++option(WITH_NATIVE_BLKID "Use libblkid for raw GPT/APM images (Linux standalone only)" OFF)
++if (DARLING AND WITH_NATIVE_BLKID)
++    message(FATAL_ERROR "WITH_NATIVE_BLKID is not qualified for Darling guest builds")
++endif ()
++
+ set(apfs_source_default "")
+ if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/apfs-fuse/ApfsLib/ApfsContainer.cpp")
+ 	set(apfs_source_default "${CMAKE_CURRENT_SOURCE_DIR}/third_party/apfs-fuse")
+@@ -126,6 +132,19 @@ if (WITH_DMG_TESTS)
+ endif (WITH_DMG_TESTS)
+ 
+ add_library(dmg SHARED ${dmg_sources})
++# The native libblkid backend is opt-in pending guest transport qualification.
++if (WITH_NATIVE_BLKID)
++    if (NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
++        message(FATAL_ERROR "WITH_NATIVE_BLKID requires a Linux host")
++    endif ()
++    find_package(PkgConfig REQUIRED)
++    pkg_check_modules(NATIVE_BLKID REQUIRED IMPORTED_TARGET blkid)
++    target_sources(dmg PRIVATE src/native-partitions.cpp src/NativePartitionMap.cpp)
++    target_compile_definitions(dmg PRIVATE DARLING_DMG_NATIVE_BLKID)
++    target_compile_features(dmg PRIVATE cxx_std_17)
++    target_link_libraries(dmg PkgConfig::NATIVE_BLKID)
++endif ()
++
+ target_compile_features(dmg PRIVATE cxx_std_11)
+ target_link_libraries(dmg -licuuc -lcrypto -lz -lbz2 ${LIBXML2_LIBRARY})
+ if (APFS_FUSE_SOURCE_DIR)
+diff --git a/src/AppleDisk.cpp b/src/AppleDisk.cpp
+index 80dfac0..490addb 100644
+--- a/src/AppleDisk.cpp
++++ b/src/AppleDisk.cpp
+@@ -4,10 +4,20 @@
+ #include "exceptions.h"
+ #include <iostream>
+ #include "SubReader.h"
++#ifdef DARLING_DMG_NATIVE_BLKID
++#include "NativePartitionMap.h"
++#include "FileReader.h"
++#endif
+ 
+ AppleDisk::AppleDisk(std::shared_ptr<Reader> reader)
+ 	: m_reader(reader)
+ {
++#ifdef DARLING_DMG_NATIVE_BLKID
++	if (std::dynamic_pointer_cast<FileReader>(m_reader)) {
++		m_partitions = nativePartitionMap(m_reader, disk_image::Scheme::APM);
++		return;
++	}
++#endif
+ 	load(nullptr);
+ }
+ 
+diff --git a/src/GPTDisk.cpp b/src/GPTDisk.cpp
+index ac6ef9b..7d902a8 100644
+--- a/src/GPTDisk.cpp
++++ b/src/GPTDisk.cpp
+@@ -5,11 +5,21 @@
+ #include <cstring>
+ #include "gpt.h"
+ #include "SubReader.h"
++#ifdef DARLING_DMG_NATIVE_BLKID
++#include "NativePartitionMap.h"
++#include "FileReader.h"
++#endif
+ #include "exceptions.h"
+ 
+ GPTDisk::GPTDisk(std::shared_ptr<Reader> reader)
+ : m_reader(reader)
+ {
++#ifdef DARLING_DMG_NATIVE_BLKID
++	if (std::dynamic_pointer_cast<FileReader>(m_reader)) {
++		m_partitions = nativePartitionMap(m_reader, disk_image::Scheme::GPT);
++		return;
++	}
++#endif
+ 	loadPartitions(nullptr);
+ }
+ 
+diff --git a/src/NativePartitionMap.cpp b/src/NativePartitionMap.cpp
+new file mode 100644
+index 0000000..a8983ef
+--- /dev/null
++++ b/src/NativePartitionMap.cpp
+@@ -0,0 +1,50 @@
++#include "NativePartitionMap.h"
++#include "FileReader.h"
++#include "exceptions.h"
++
++#include <algorithm>
++#include <unistd.h>
++#include <sys/stat.h>
++
++std::vector<PartitionedDisk::Partition> nativePartitionMap(
++    const std::shared_ptr<Reader>& reader, disk_image::Scheme scheme)
++{
++    auto file = std::dynamic_pointer_cast<FileReader>(reader);
++    if (!file)
++        throw io_error("Native partition discovery requires a file reader");
++    const int fd = file->duplicateDescriptor();
++    if (fd < 0)
++        throw io_error("Could not duplicate partition image");
++    struct Close { int fd; ~Close() { close(fd); } } closeFd{fd};
++    struct stat info{};
++    if (fstat(fd, &info) != 0 || !S_ISREG(info.st_mode) || info.st_size < 0)
++        throw io_error("Expected a regular-file image");
++    const auto length = static_cast<uint64_t>(info.st_size);
++    disk_image::PartitionTable table;
++    try {
++        table = disk_image::discoverPartitions(fd, 0, length);
++        if (scheme == disk_image::Scheme::GPT && table.scheme == disk_image::Scheme::None &&
++            length % 4096 == 0)
++            table = disk_image::discoverPartitions(fd, 0, length, 4096);
++    } catch (const std::exception& error) {
++        throw io_error(error.what());
++    }
++    if (table.scheme != scheme)
++        throw io_error("Invalid or unsupported partition table");
++
++    std::vector<PartitionedDisk::Partition> result;
++    for (const auto& entry : table.partitions) {
++        auto type = entry.type;
++        if (scheme == disk_image::Scheme::GPT) {
++            std::transform(type.begin(), type.end(), type.begin(), [](unsigned char c) {
++                return c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c;
++            });
++            if (type == "48465300-0000-11AA-AA11-00306543ECAC")
++                type = "Apple_HFS";
++            else if (type == "7C3457EF-0000-11AA-AA11-00306543ECAC")
++                type = "Apple_APFS";
++        }
++        result.push_back({entry.name, type, entry.offset, entry.size});
++    }
++    return result;
++}
+diff --git a/src/NativePartitionMap.h b/src/NativePartitionMap.h
+new file mode 100644
+index 0000000..6e9bf3e
+--- /dev/null
++++ b/src/NativePartitionMap.h
+@@ -0,0 +1,8 @@
++#pragma once
++#include "PartitionedDisk.h"
++#include "native-partitions.h"
++
++// Only a native regular FileReader can provide a libblkid descriptor.
++// The split-table Reader constructors used by UDIF stay independent.
++std::vector<PartitionedDisk::Partition> nativePartitionMap(
++    const std::shared_ptr<Reader>& reader, disk_image::Scheme scheme);
+diff --git a/src/native-partitions.cpp b/src/native-partitions.cpp
+new file mode 100644
+index 0000000..85b6660
+--- /dev/null
++++ b/src/native-partitions.cpp
+@@ -0,0 +1,106 @@
++#include "native-partitions.h"
++
++#include <blkid/blkid.h>
++#include <fcntl.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#include <algorithm>
++#include <limits>
++#include <memory>
++#include <set>
++#include <stdexcept>
++#include <type_traits>
++
++namespace disk_image {
++namespace {
++struct Descriptor {
++    int fd;
++    explicit Descriptor(int value) : fd(value) {}
++    ~Descriptor() { if (fd >= 0) close(fd); }
++    Descriptor(const Descriptor&) = delete;
++    Descriptor& operator=(const Descriptor&) = delete;
++};
++
++std::string stringOrEmpty(const char* text) { return text ? text : ""; }
++
++uint64_t bytes(blkid_loff_t sectors) {
++    constexpr uint64_t unit = 512; // libblkid returns 512-byte sectors
++    if (sectors < 0 ||
++        static_cast<uint64_t>(sectors) > std::numeric_limits<uint64_t>::max()/unit)
++        throw std::runtime_error("Invalid partition sector count");
++    return static_cast<uint64_t>(sectors) * unit;
++}
++}
++
++PartitionTable discoverPartitions(int fd, uint64_t offset, uint64_t size,
++                                  unsigned logicalSectorSize) {
++    struct stat original{};
++    if (fstat(fd, &original) != 0 || !S_ISREG(original.st_mode) || original.st_size < 0)
++        throw std::runtime_error("Expected an open regular-file image");
++    auto fileSize = static_cast<uint64_t>(original.st_size);
++    if ((logicalSectorSize != 512 && logicalSectorSize != 4096) ||
++        offset % logicalSectorSize || size % logicalSectorSize || !size ||
++        offset > fileSize || size > fileSize - offset ||
++        offset > static_cast<uint64_t>(std::numeric_limits<blkid_loff_t>::max()) ||
++        size > static_cast<uint64_t>(std::numeric_limits<blkid_loff_t>::max()))
++        throw std::invalid_argument("Invalid bounded image geometry");
++    // No supported map can fit into fewer than two 512-byte blocks.
++    if (size < 1024) return {};
++
++    // libblkid uses seek/read, so dup(fd) would share and change the caller's
++    // file position. Open an independent read-only description of the admitted
++    // inode, including unlinked files, rather than reopening the image path.
++    Descriptor input(open(("/proc/self/fd/" + std::to_string(fd)).c_str(),
++                          O_RDONLY | O_CLOEXEC));
++    struct stat observed{};
++    if (input.fd < 0 || fstat(input.fd, &observed) || !S_ISREG(observed.st_mode) ||
++        observed.st_dev != original.st_dev || observed.st_ino != original.st_ino ||
++        observed.st_size != original.st_size)
++        throw std::runtime_error("Could not acquire independent image descriptor");
++
++    auto freeProbe = [](blkid_probe p) { blkid_free_probe(p); };
++    std::unique_ptr<std::remove_pointer<blkid_probe>::type, decltype(freeProbe)>
++        probe(blkid_new_probe(), freeProbe);
++    if (!probe || blkid_probe_set_device(probe.get(), input.fd, offset, size) ||
++        blkid_probe_set_sectorsize(probe.get(), logicalSectorSize))
++        throw std::runtime_error("Could not configure partition probe");
++
++    auto list = blkid_probe_get_partitions(probe.get());
++    if (!list)
++        throw std::runtime_error("Partition probe failed");
++    auto table = blkid_partlist_get_table(list);
++    if (!table)
++        return {};
++    auto type = stringOrEmpty(blkid_parttable_get_type(table));
++    PartitionTable result;
++    if (type == "gpt") result.scheme = Scheme::GPT;
++    else if (type == "mac") result.scheme = Scheme::APM;
++    else return {};
++
++    const int count = blkid_partlist_numof_partitions(list);
++    if (count < 0)
++        throw std::runtime_error("Could not enumerate partitions");
++    std::set<unsigned> numbers;
++    for (int i = 0; i < count; ++i) {
++        auto part = blkid_partlist_get_partition(list, i);
++        if (!part)
++            throw std::runtime_error("Missing partition record");
++        // Only direct table entries belong to this image's partition scheme.
++        if (blkid_partition_get_table(part) != table)
++            continue;
++        const int number = blkid_partition_get_partno(part);
++        const auto begin = bytes(blkid_partition_get_start(part));
++        const auto length = bytes(blkid_partition_get_size(part));
++        if (number <= 0 || !numbers.emplace(number).second ||
++            !length || begin > size || length > size - begin)
++            throw std::runtime_error("Invalid partition extent or index");
++        result.partitions.push_back({static_cast<unsigned>(number), begin, length,
++            stringOrEmpty(blkid_partition_get_name(part)),
++            stringOrEmpty(blkid_partition_get_type_string(part))});
++    }
++    std::sort(result.partitions.begin(), result.partitions.end(),
++              [](const Partition& a, const Partition& b) { return a.number < b.number; });
++    return result;
++}
++}
+diff --git a/src/native-partitions.h b/src/native-partitions.h
+new file mode 100644
+index 0000000..adf644f
+--- /dev/null
++++ b/src/native-partitions.h
+@@ -0,0 +1,28 @@
++// Native Linux partition discovery candidate for darling-dmg.
++#pragma once
++
++#include <cstdint>
++#include <string>
++#include <vector>
++
++namespace disk_image {
++enum class Scheme { None, GPT, APM };
++struct Partition {
++    unsigned number; // one-based on-disk partition index; may be sparse
++    uint64_t offset;  // relative to the start of the image
++    uint64_t size;
++    std::string name;
++    std::string type; // unmodified libblkid GPT GUID or APM type
++};
++struct PartitionTable {
++    Scheme scheme = Scheme::None;
++    std::vector<Partition> partitions;
++};
++
++// Read only a bounded regular-file image. Throws on I/O or invalid ranges.
++// None means no supported table was recognized, not proof of a healthy raw
++// image. Callers must not retry a known malformed GPT through another parser.
++// The caller retains fd and must keep it open until the call returns.
++PartitionTable discoverPartitions(int fd, uint64_t offset, uint64_t size,
++                                  unsigned logicalSectorSize = 512);
++}
