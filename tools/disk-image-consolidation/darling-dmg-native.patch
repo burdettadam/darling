@@ -121,10 +121,10 @@ index ac6ef9b..327ea1c 100644
  
 diff --git a/src/GuestPartitionMap.cpp b/src/GuestPartitionMap.cpp
 new file mode 100644
-index 0000000..9ae598d
+index 0000000..47836d5
 --- /dev/null
 +++ b/src/GuestPartitionMap.cpp
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,67 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +#include "GuestPartitionMap.h"
 +#include "FileReader.h"
@@ -149,12 +149,19 @@ index 0000000..9ae598d
 +    if (!S_ISREG(info.st_mode) || info.st_size <= 0 ||
 +        static_cast<uint64_t>(info.st_size) > DMG_SNAPSHOT_MAX_BYTES || info.st_size % 512)
 +        return false;
-+    auto length = static_cast<uint64_t>(info.st_size);
++    return partitionSnapshotFromReader(*reader, static_cast<uint64_t>(info.st_size), scheme, result);
++}
++
++bool partitionSnapshotFromReader(Reader& reader, uint64_t length, uint32_t scheme,
++    std::vector<PartitionedDisk::Partition>& result)
++{
++    if (!length || length > DMG_SNAPSHOT_MAX_BYTES || length % 512)
++        return false;
 +    std::vector<unsigned char> snapshot(length);
 +    uint64_t offset = 0;
 +    while (offset < length) {
 +        const auto chunk = static_cast<int32_t>(std::min<uint64_t>(length - offset, 1024 * 1024));
-+        auto n = reader->read(snapshot.data() + offset, chunk, offset);
++        auto n = reader.read(snapshot.data() + offset, chunk, offset);
 +        if (n <= 0 || n > chunk) throw io_error("Could not read complete guest image");
 +        offset += n;
 +    }
@@ -187,10 +194,10 @@ index 0000000..9ae598d
 +}
 diff --git a/src/GuestPartitionMap.h b/src/GuestPartitionMap.h
 new file mode 100644
-index 0000000..978424b
+index 0000000..a7ae226
 --- /dev/null
 +++ b/src/GuestPartitionMap.h
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,14 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +#pragma once
 +#include "PartitionedDisk.h"
@@ -199,6 +206,11 @@ index 0000000..978424b
 +// False only when the opt-in backend cannot serve the image size/geometry;
 +// a failed authorized guest read or native parse propagates as an error.
 +bool guestPartitionMap(const std::shared_ptr<Reader>& reader, uint32_t scheme,
++    std::vector<PartitionedDisk::Partition>& result);
++
++// Shared byte-only path. The caller provides length from its own admitted
++// object and the Reader performs reads through that same object.
++bool partitionSnapshotFromReader(Reader& reader, uint64_t length, uint32_t scheme,
 +    std::vector<PartitionedDisk::Partition>& result);
 diff --git a/src/NativePartitionMap.cpp b/src/NativePartitionMap.cpp
 new file mode 100644

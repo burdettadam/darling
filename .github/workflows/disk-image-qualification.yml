@@ -30,13 +30,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/configure-submodule-remotes.py
-          git submodule update --init --depth 1 src/external/darling-dmg
+          git submodule update --init --depth 1 src/external/darling-dmg src/external/darlingserver
           d=src/external/darling-dmg
           git -C "$d" apply --check "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
           git -C "$d" apply "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
           python3 tools/disk-image-consolidation/qualify-native.py
           python3 tools/disk-image-consolidation/qualify-integrated.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --snapshot --dmg-source "$d"
+          bash tools/disk-image-consolidation/qualify-managed.sh src/external/darlingserver "$d"
           cmake -S "$d" -B "$RUNNER_TEMP/dmg" -DWITH_NATIVE_BLKID=ON -DWITH_DMG_TESTS=ON -DAPFS_FUSE_SOURCE_DIR=
           cmake --build "$RUNNER_TEMP/dmg" --parallel 2 --target dmg DMGPartitionNamesTest ReadPathTest ClassicHFSBTreeTest ClassicHFSStorageTest ClassicHFSReadPathTest
           ctest --test-dir "$RUNNER_TEMP/dmg" --output-on-failure
@@ -92,9 +93,9 @@ jobs:
             -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON -DWITH_GUEST_BLKID_SNAPSHOT=ON \
             -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
             -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
-          cmake --build "$RUNNER_TEMP/disk-image-build" --parallel 4
-          cmake --build "$RUNNER_TEMP/disk-image-build" --target guest-dmg-partitions --parallel 4
-          sudo cmake --install "$RUNNER_TEMP/disk-image-build"
+          cmake --build "$RUNNER_TEMP/disk-image-build" --target guest-dmg-partitions --parallel 4 >"$RUNNER_TEMP/dmg-probe-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-probe-build.log"; exit 1; }
+          cmake --build "$RUNNER_TEMP/disk-image-build" --parallel 4 >"$RUNNER_TEMP/dmg-cli-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-cli-build.log"; exit 1; }
+          sudo cmake --install "$RUNNER_TEMP/disk-image-build" >"$RUNNER_TEMP/dmg-install.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-install.log"; exit 1; }
       - name: Qualify the actual Mach-O snapshot bridge and disk-image regressions
         run: |
           set -euo pipefail
@@ -110,9 +111,19 @@ jobs:
           file "$binary" | grep -F "Mach-O 64-bit x86_64"
           "$DARLING_BUILD/src/buildtools/adhoc-sign" "$binary"
           python3 tools/disk-image-consolidation/qualify-integrated.py --guest-binary "$binary"
-          bash tests/dmg-attach.sh
-          bash tests/dmg-license.sh
-          bash tests/dmg-volume-xattr.sh
+          failed=0
+          for suite in dmg-attach dmg-license dmg-volume-xattr; do
+            echo "::group::$suite"
+            if bash "tests/$suite.sh" >"$RUNNER_TEMP/$suite.log" 2>&1; then
+              tail -80 "$RUNNER_TEMP/$suite.log"
+            else
+              tail -120 "$RUNNER_TEMP/$suite.log"
+              echo "::error::$suite failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          test "$failed" = 0
       - name: Stop the disposable guest
         if: always()
         run: |

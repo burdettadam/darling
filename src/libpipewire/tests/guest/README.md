@@ -31,3 +31,15 @@ through AT-SPI; `session.sh start` enables accessibility on the private bus for 
 `keys.sh <dir> <delay> <count> <kwin-keys>` presses Return on the private KWin (the injector is
 `tests/kwin-keys.c` of darling-cocotron, built as its header says) and refuses to send anything to a KWin that
 was not started with `--no-lockscreen`. Never point either helper at a real session.
+
+## Interactive physical desktop check
+
+Use a matching installed GUI build configured with `-DENABLE_PIPEWIRE=ON` and the Darling guest compiler helper configured for that same build. From the repository root in the local graphical session run
+
+```sh
+bash src/libpipewire/tests/guest/physical-portals.sh /path/to/darling-guest-testing/scripts/guest-cc.sh
+```
+
+Use the real desktop session and a physical camera. Close private windows, put a non-uniform test pattern on the main display, and approve the camera and screen prompts manually. Do not run the headless session or its consent helpers. The launcher checks that at least five camera frames arrive with nonzero dimensions and that the main display image contains different pixel values. It asks the operator to confirm the camera identity. The probes do not save images. Temporary binaries and text logs are removed on exit.
+
+The separate `portal_client.c` probe exercises the wrapped D-Bus transport against private test services. Its success does not certify capture hardware.

@@ -246,6 +246,8 @@ entry_probe "$1" launch "$2" || exit $?
             if phase == 'verify':
                 records.append('INDEXED_SYSTEM_PBZX_UPGRADE')
                 for action in ('upgrade', 'restore', 'remove', 'reinstall', 'reject'):
+                    if action == 'reject':
+                        records.append('INDEXED_JOURNAL_REMOVAL_REFUSED')
                     records.extend(['INDEXED_RETAINED_CONFIG ' + action, 'INDEXED_SYSTEM_PACKAGE ' + action])
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
                             f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links',
@@ -297,6 +299,7 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE remove', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG upgrade', b''),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE reinstall', b''),
+                        complete.replace(b'INDEXED_JOURNAL_REMOVAL_REFUSED', b''),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE reject', b''),
                         complete.replace(b'INDEXED_SYSTEM_PBZX_UPGRADE', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG remove', b''),
@@ -365,7 +368,7 @@ entry_probe "$1" launch "$2" || exit $?
             'FORK_IPC_port-sets', 'FORK_IPC_out-of-line',
             'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
             'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore',
-            'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED',
+            'FORK_FORGET_RETAINED_PAYLOAD', 'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED',
             'FORK_ACCOUNT_lookup', 'FORK_ACCOUNT_groups', 'FORK_ACCOUNT_opendirectory', 'FORK_ACCOUNT_pam-same-user',
             'FORK_ACCOUNT_pam-denied-shell', 'FORK_ACCOUNT_pam-unknown', 'FORK_ACCOUNT_reentrant-concurrent',
             'FORK_ACCOUNT_reentrant-buffers', 'FORK_ACCOUNTS_STOPPED']
@@ -403,6 +406,7 @@ entry_probe "$1" launch "$2" || exit $?
                          ('FORK_DIRECT_signal-pty', 'FORK_DIRECT_signal'),
                          ('FORK_DIRECT_pty_exit', 'FORK_DIRECT_pty'),
                          ('FORK_LINKED_explicit', 'FORK_LINKED_automatic'),
+                         ('FORK_FORGET_RETAINED_PAYLOAD', ''),
                          ('FORK_PACKAGE_remove', 'FORK_PACKAGE_restore'),
                          ('FORK_PACKAGE_upgrade', 'FORK_PACKAGE_restore'),
                          ('FORK_SUDO_PACKAGE_restore', 'FORK_SUDO_PACKAGE_upgrade'),

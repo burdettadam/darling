@@ -204,3 +204,31 @@ libblkid. No private Apple code was used; implementation uses the existing
 Darling Reader interface, public libblkid and Linux memfd interfaces.
 
 Qualification base synchronized to active sudo work: `work/sudo-managed-exec` at `789af77599202b7fd7108c9a85204bc67d7e8516`. The darling-dmg pin remains unchanged.
+
+
+### Managed-authority component qualification
+
+Run `bash tools/disk-image-consolidation/qualify-managed.sh src/external/darlingserver src/external/darling-dmg`
+after the candidate patch is applied. This compiles the exact pinned
+DarlingServer authority sources and real snapshot adapter, with no substitute
+filesystem implementation. The test uses a seeded read-only authority,
+recorded guest permissions, and an admitted object reference; a Reader
+performs each bounded read through that reference. It tests positive GPT
+partition discovery, the denied object, incomplete reads, and write refusal.
+The actual selected runtime lease and Mach-O filesystem RPC routing are
+still distinct gates. The test does not attempt to grant authority or
+export a native file descriptor.
+
+Qualification run 50751419601 passed the full native suite but stopped
+at guest CMake configuration because Darling's default Linux processor
+spelling is `x86-64`. Normalize it with the shared architecture helper
+before applying the x86_64 guest/host guard. Build failures now print
+bounded diagnostic tails and each guest regression has its own bounded log.
+Run 50747116735's legacy guest regression step failed; its full log
+could not be retrieved, so its failure has not been diagnosed.
+
+Local Debian authority component results: 7/7 controls passed with the
+real DarlingServer pin `ed1f611475295a5c5370e5df075c05d71b33a8f1` and
+libblkid 2.41.5; all eight snapshot constructor cases passed again. The
+qualification branch incorporates sudo-managed-exec at `b1a02020db717f937084379aeeb7530523e33609`;
+both the darling-dmg and DarlingServer pins are unchanged.

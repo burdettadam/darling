@@ -312,8 +312,12 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/src/frameworks/Carbon/Classic ${CMAKE_CURRE
 # authority and compatibility qualification completes.
 option(WITH_GUEST_BLKID_SNAPSHOT "Qualify bounded raw disk-image snapshots in the x86_64 guest" OFF)
 if (WITH_GUEST_BLKID_SNAPSHOT)
-    if (NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64)$"
-        OR NOT DARLING_ARCHS STREQUAL "x86_64" OR NOT COMPONENT_cli OR NOT DARLING_BUILD_MACHO)
+    include(architecture)
+    darling_arch_from_processor("${CMAKE_SYSTEM_PROCESSOR}" dmg_target_arch)
+    darling_arch_from_processor("${CMAKE_HOST_SYSTEM_PROCESSOR}" dmg_host_arch)
+    if (NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux"
+        OR NOT dmg_target_arch STREQUAL "x86_64" OR NOT dmg_host_arch STREQUAL "x86_64"
+        OR DARLING_CROSS_BUILD OR NOT DARLING_ARCHS STREQUAL "x86_64" OR NOT COMPONENT_cli OR NOT DARLING_BUILD_MACHO)
         message(FATAL_ERROR "WITH_GUEST_BLKID_SNAPSHOT requires a native x86_64 Linux CLI/guest build")
     endif ()
     find_package(PkgConfig REQUIRED)

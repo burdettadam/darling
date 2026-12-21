@@ -42,6 +42,7 @@ public:
     // Compare-and-set transition. Never convert an ambiguous attempt to committed.
     void advance(int64_t id, Phase expected, Phase next, const std::string& detail="");
     bool unresolved(Attempt& result) const;
+    void requireResolved() const;
     void stageReceipts(int64_t id,const ReceiptSnapshot& snapshot);
     bool loadReceipts(int64_t id,ReceiptSnapshot& snapshot) const;
 private:

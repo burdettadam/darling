@@ -32,7 +32,7 @@ PROBE = r"""
 #include <sys/wait.h>
 #include <unistd.h>
 
-enum { PORTAL_OK, PORTAL_DENY, PORTAL_CANCEL, PORTAL_NO_STREAMS };
+enum { PORTAL_OK, PORTAL_DENY, PORTAL_CANCEL, PORTAL_SILENT, PORTAL_NO_STREAMS };
 
 #define SCREENCAST_IFACE "org.freedesktop.portal.ScreenCast"
 #define REQUEST_IFACE "org.freedesktop.portal.Request"
@@ -305,7 +305,7 @@ static void serve_portal(int mode, int ready_fd)
 				{
 					if (mode == PORTAL_DENY) send_response(connection, 2, NULL);
 					else if (mode == PORTAL_CANCEL) send_response(connection, 1, NULL);
-					else send_response(connection, 0, build_create_response);
+					else if (mode != PORTAL_SILENT) send_response(connection, 0, build_create_response);
 				}
 				else if (dbus_message_is_method_call(message, SCREENCAST_IFACE, "SelectSources"))
 					send_response(connection, 0, NULL);
@@ -383,9 +383,25 @@ int main(int argc, char **argv)
 		DARLING_SCREENCAST_SOURCE_MONITOR | DARLING_SCREENCAST_SOURCE_WINDOW,
 		DARLING_SCREENCAST_CURSOR_EMBEDDED, 1, 0, "restore-me" };
 
-	if (argc != 3) return 2;
+	if (argc != 3 && argc != 4) return 2;
 	bus_address = argv[2];
 	snprintf(record_path, sizeof(record_path), "%s/record", argv[1]);
+	if (argc == 4)
+	{
+		portal = start_portal(PORTAL_OK);
+		if (portal <= 0) return 1;
+		pid_t child = fork();
+		if (child == 0)
+		{
+			execlp("darling", "darling", "shell", argv[3], "screencast", bus_address, (char *)NULL);
+			_exit(127);
+		}
+		int status = 0;
+		int ok = child > 0 && waitpid(child, &status, 0) == child
+			&& WIFEXITED(status) && WEXITSTATUS(status) == 0;
+		stop_portal(portal);
+		return ok ? 0 : 1;
+	}
 
 	if (darling_dbus_load("libdbus-1.so.3", 0, &dbus_table) != 0)
 	{
@@ -416,7 +432,8 @@ int main(int argc, char **argv)
 		if (session)
 		{
 			CHECK(darling_screencast_session_fd(session) >= 0);
-			CHECK(fcntl(darling_screencast_session_fd(session), F_GETFD) >= 0);
+			int flags = fcntl(darling_screencast_session_fd(session), F_GETFD);
+			CHECK(flags >= 0 && (flags & FD_CLOEXEC));
 			streams = darling_screencast_session_streams(session, &stream_count);
 			CHECK(stream_count == 1);
 			if (stream_count == 1)
@@ -445,6 +462,13 @@ int main(int argc, char **argv)
 		CHECK(strcmp(lines[6], "OpenPipeWireRemote\t" SESSION_PATH) == 0);
 		CHECK(strcmp(lines[7], "Close\t" SESSION_PATH) == 0);
 	}
+	stop_portal(portal);
+
+	reset();
+	portal = start_portal(PORTAL_SILENT);
+	CHECK(portal > 0);
+	CHECK(darling_screencast_session_create(&api, &config,
+		&(struct darling_screencast_session *) { NULL }) == DARLING_SCREENCAST_NOT_AVAILABLE);
 	stop_portal(portal);
 
 	reset();
@@ -531,8 +555,8 @@ with tempfile.TemporaryDirectory(prefix="screencast-portal-") as tmp:
         address = address.split(",guid=")[0]
         env = dict(os.environ)
         env.pop("DBUS_SESSION_BUS_ADDRESS", None)
-        run = subprocess.run([os.path.join(tmp, "probe"), bus_dir, address],
-                             capture_output=True, text=True, env=env, timeout=60)
+        run = subprocess.run([os.path.join(tmp, "probe"), bus_dir, address, *sys.argv[2:]],
+                             capture_output=True, text=True, env=env, timeout=120)
         sys.stdout.write(run.stdout + run.stderr)
         if run.returncode != 0:
             sys.exit("FAIL: ScreenCast portal client regression")

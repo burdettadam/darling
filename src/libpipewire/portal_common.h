@@ -34,6 +34,19 @@ struct darling_portal_api
 #define DARLING_SESSION_INTERFACE "org.freedesktop.portal.Session"
 #define DARLING_PROPERTIES_INTERFACE "org.freedesktop.DBus.Properties"
 
+enum
+{
+	DARLING_PORTAL_RESULT_OK = 0,
+	DARLING_PORTAL_RESULT_NOT_AVAILABLE = -1,
+	DARLING_PORTAL_RESULT_DENIED = -2,
+	DARLING_PORTAL_RESULT_FAILED = -3,
+	DARLING_PORTAL_RESULT_CANCELLED = -4,
+};
+
+/* Camera omits the session path. ScreenCast supplies it before the options. */
+int darling_portal_open_remote(const struct darling_portal_api* api, DBusConnection* connection,
+	const char* interface, const char* session_handle, int* fd_out);
+
 int darling_portal_api_complete(const struct darling_portal_api* api);
 DBusConnection* darling_portal_open_session_bus(const struct darling_portal_api* api);
 int darling_portal_unavailable(const char* name);
