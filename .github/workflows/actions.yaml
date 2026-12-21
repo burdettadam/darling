@@ -3,7 +3,7 @@ name: Sudo replacement integration
 
 on:
   push:
-    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec]
+    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/host-llvm-toolchain-consolidation]
   workflow_dispatch:
 
 permissions:

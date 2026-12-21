@@ -1,0 +1,48 @@
+name: Host LLVM toolchain qualification
+
+on:
+  push:
+    branches: [work/host-llvm-toolchain-consolidation]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    # Standard runners on this public fork only. No larger or private runners.
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            cmake
+            src/buildtools
+            src/external/cctools-port
+            tools/host-llvm-toolchain
+      - name: Prepare native compiler and pinned linker
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo -n apt-get update
+          sudo -n apt-get install --no-install-recommends -y clang llvm-dev cmake make python3
+          git submodule update --init --depth 1 src/external/cctools-port
+          llvm-config --version
+          clang --version
+      - name: Build real host tool selection
+        run: |
+          set -euo pipefail
+          cmake -S tools/host-llvm-toolchain -B "$RUNNER_TEMP/host-llvm" \
+            -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
+            -DDARLING_HOST_LLVM_DIR="$(llvm-config --cmakedir)" \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/host-llvm" -j "$(nproc)"
+      - name: Verify inspectors, tools, and compatibility boundary
+        run: |
+          set -euo pipefail
+          python3 tools/host-llvm-toolchain/qualify.py \
+            --build "$RUNNER_TEMP/host-llvm" --clang "$(command -v clang)" \
+            --linker "$RUNNER_TEMP/host-llvm/ld64/x86_64-apple-darwin-ld"
