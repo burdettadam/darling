@@ -29,6 +29,7 @@ on:
     - 'tests/mldr/run-emu-unit-tests.sh'
     - 'tests/mldr/run-emu-guest-tests.sh'
     - 'tests/mldr/build-emu-i386-run.sh'
+    - 'tests/mldr/guest_elf.h'
     - 'tests/mldr/emu_i386_run.c'
     - 'tests/mldr/emu_i386_guest.c'
     - 'tests/mldr/emu_i386_macho_run.c'
@@ -47,7 +48,7 @@ on:
     - 'tests/mldr/emu_x86_64_guest.c'
     - '.github/workflows/fex-shim.yaml'
   push:
-    branches: [master]
+    branches: [master, work/elf-core-emulators]
     paths:
     - 'src/startup/mldr/emu/**'
     - 'src/startup/mldr/include/**'
@@ -66,6 +67,7 @@ on:
     - 'tests/mldr/run-emu-unit-tests.sh'
     - 'tests/mldr/run-emu-guest-tests.sh'
     - 'tests/mldr/build-emu-i386-run.sh'
+    - 'tests/mldr/guest_elf.h'
     - 'tests/mldr/emu_i386_run.c'
     - 'tests/mldr/emu_i386_guest.c'
     - 'tests/mldr/emu_i386_macho_run.c'
@@ -100,7 +102,7 @@ env:
 
 jobs:
   fex-shim:
-    if: github.repository == 'darlinghq/darling'
+    if: github.repository == 'darlinghq/darling' || (github.repository == 'burdettadam/darling' && !github.event.repository.private && github.ref == 'refs/heads/work/elf-core-emulators')
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     steps:
@@ -123,7 +125,7 @@ jobs:
         echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
     - name: Install build dependencies
-      run: sudo apt-get update && sudo apt-get install --no-install-recommends -y clang lld cmake ninja-build python3 libxxhash-dev libx11-dev
+      run: sudo apt-get update && sudo apt-get install --no-install-recommends -y clang lld libelf-dev cmake ninja-build python3 libxxhash-dev libx11-dev
 
     # The archives are cached, so the key names the compiler that built them.
     - name: Identify the compiler
