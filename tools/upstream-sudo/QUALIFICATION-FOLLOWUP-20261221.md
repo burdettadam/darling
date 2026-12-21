@@ -1,0 +1,10 @@
+# Integrated qualification follow-up — 21 December 2026
+
+- [Active full acceptance #144](https://github.com/burdettadam/darling/actions/runs/50851762502): 367 host regressions passed; 9 acceptance gates passed, 11 failed, 4 were not run. Runtime and normal-path package promotion remain unqualified.
+- [Credential branch full acceptance #146](https://github.com/burdettadam/darling/actions/runs/50852996284) at a52eb75c9761ce4e57d6196ff8459d255b3f005e: 367 host regressions and 35 sudo recipe tests passed, with the same 9/11/4 acceptance split. The public process credential observations agreed with the scalar readings at ordinary entry, but did not establish the required clean entry history or completed identity transition. Persistent ownership remains unqualified. Keep this candidate separate; a passing host build is not authority for guest execution or a release decision.
+- [Selected validation #389](https://github.com/burdettadam/darling/actions/runs/50852056597): passed. This qualifies the selected transport prerequisite, not end-to-end disk parsing or privileged runtime selection.
+- [Disk qualification #10](https://github.com/burdettadam/darling/actions/runs/50852787840): both jobs passed, including all 24 actual parser cases. Validated read-only parser coverage was integrated at 3aea4d5319ee63cbcc4ce7be68d9ae94dce04a4d. [Post-merge #11](https://github.com/burdettadam/darling/actions/runs/50862267358) passed native checks and is running the guest job.
+- [Disk qualification #12](https://github.com/burdettadam/darling/actions/runs/50863306943) at e2890a0788ed5f026afc3fb34c0e78748b5830ce is qualifying the transitive parser inventory on the disk development branch. Keep the adapter opt-in and preserve fallback coverage until full selected parser qualification.
+- Request one full integrated acceptance run of the updated active branch on the existing standard public hosted workflow. Do not change activation, isolation, policy, gate criteria, or release defaults based on the above independent runs.
+
+No paid runners were requested or used. No private Apple code was used.

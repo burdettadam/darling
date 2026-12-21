@@ -221,3 +221,45 @@ matched SDK in a subsequent qualification.
 No privileges are enabled, no gate criteria or release default changes,
 and no paid runners were used. The independent execution-identity review
 and same-cohort full acceptance remain prerequisites.
+
+## Completed run 148 and review handoff (21 December 2026)
+
+Run 148 completed NOT_QUALIFIED: all 367 host regressions, 35 sudo recipe
+tests and all eight ordinary guest account cases passed. The sealed ledger
+is unchanged at 9 passed, 11 failed, 4 not run. All observed installed-group
+reads and stable-barrier multiset comparisons in the new privilege fixture
+passed; the strict reader reports the same installed-list interpretation
+as the existing group fixture. This establishes the read-only
+consolidation on the preceding source cohort, not a privileged transition.
+
+The outstanding prerequisite failures are guest initial entry, the complete
+fork/exec transaction evidence, reviewed saved-ID behavior in the actual
+guest, and persistent ownership. The PAM fixture's guest metadata checks
+also remain failed; ordinary PAM account validation passed, but real PAM
+authentication/session and sudo policy/command qualification did not.
+Do not change expected ownership, credential transitions, or acceptance
+criteria to match the incomplete runtime.
+
+Review handoff: the existing [execution identity decision](EXECUTION-IDENTITY-REVIEW-20261221.md)
+remains controlling. Before changing privileged activation, a maintainer
+independent of the implementing agent must record a reviewed answer for
+each of the following:
+
+- The existing installer-declared guest metadata source and the evidence
+  connecting it to the selected runtime's resolved object.
+- How the proposed lifecycle establishes completed image replacement and
+  rejects missing, cancelled, stale or inconsistent evidence.
+- How the guest model preserves host isolation and refuses unauthorized
+  operations, with independent negative and restart controls.
+- Same-cohort actual guest ownership, credential and transition results,
+  followed by policy, PAM, commands and delivery/rollback. Host-only or
+  cross-cohort passes do not satisfy these requirements.
+
+These are review requirements, not an approval or a new source-of-truth
+decision. Keep the current refusal behavior and qualification flags
+unchanged. Integrate the preceding staging commit
+`10dca437a87aa548bc7033e79f09ed1e5d46ab09` on the credential development
+branch with the latest active sudo swap baseline
+`4cb8657204f928ac2aeec8188e1ec4ba1951764d`. The new account and OpenDirectory maintenance
+changes need an actual matched source-SDK guest run; start one full
+candidate using the standard public hosted workflow. No paid runners.
