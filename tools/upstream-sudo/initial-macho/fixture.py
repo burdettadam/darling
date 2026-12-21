@@ -41,7 +41,7 @@ REFUSAL_STDERR = STREAM_STDERR + b'Failed to checkin with darlingserver\n'
 FILES = ('MACH_REGULAR_FILE_READ bytes=42 first=6 alias=5 offset=11 positional=4 positional_offset=11 '
          'zero=0 partial=8 partial_offset=19 vector_partial=4 vector_offset=23 large=131089 vectors=1024 '
          'vector_bytes=131072 tail=17 eof=1 fault=1 metadata_fault=1 readonly_fault=1 unmapped_fault=1 '
-         'aliases=1 cloexec=1 shared_mapping=1 writes_refused=1')
+         'aliases=1 cloexec=1 shared_mapping=1 writes_refused=1 snapshot_pread=1')
 DIRECTORIES = ('MACH_DIRECTORY_DESCRIPTIONS open=1 metadata=1 getpath=1 getcwd=1 short=1 openat=1 '
                'fstatat=1 fchdir=1 thread_cwd=1 aliases=1 cloexec=1 nonblock=1 absolute=1 nofollow=1 '
                'traversal=1 refusals=1 cleanup=1')

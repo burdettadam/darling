@@ -3018,7 +3018,8 @@ class RegularFileReceiptControls(unittest.TestCase):
         self.assertEqual(receive(lines), (self.native(), f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES))
         for changed in ([f.POLICY, f.MEMORY, f.STAT, f.FILES, f.STREAMS, final],
                         lines[:-1] + [f.FILES, final],
-                        lines[:-2] + [f.FILES.replace('vector_bytes=131072', 'vector_bytes=131071'), final]):
+                        lines[:-2] + [f.FILES.replace('vector_bytes=131072', 'vector_bytes=131071'), final],
+                        lines[:-2] + [f.FILES.removesuffix(' snapshot_pread=1'), final]):
             with self.assertRaises(ValueError): receive(changed)
         with self.assertRaises(ValueError): receive(lines, selected=False)
 
@@ -3038,7 +3039,8 @@ class RegularFileReceiptControls(unittest.TestCase):
                 f.validate_native(self.native(name), name, *outputs,
                                   **{**options, 'file_output': None if name == 'signed' else f.FILES})
         for token in ('first=6', 'alias=5', 'offset=11', 'partial=8', 'vector_partial=4', 'large=131089',
-                      'vectors=1024', 'tail=17', 'eof=1', 'shared_mapping=1', 'writes_refused=1'):
+                      'vectors=1024', 'tail=17', 'eof=1', 'shared_mapping=1', 'writes_refused=1',
+                      'snapshot_pread=1'):
             with self.subTest(token=token), self.assertRaises(ValueError):
                 f.validate_native(self.native(), 'signed', f.POLICY, f.MEMORY, f.STAT,
                     startup_streams=True, stream_output=f.STREAMS, regular_file_read=True,

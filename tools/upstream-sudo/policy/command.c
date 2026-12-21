@@ -480,6 +480,7 @@ static int regular_file_command(void)
     const mach_vm_size_t page = vm_page_size;
     mach_vm_address_t region = 0, unmapped = 0;
     int file = -1, alias = -1, cloexec = -1, duplicate = -1, replacement = -1, large = -1;
+    int snapshot = -1;
     unsigned char *heap = NULL, *guard = NULL;
     struct iovec *vectors = NULL;
     struct stat state, alias_state;
@@ -604,6 +605,35 @@ static int regular_file_command(void)
         lseek(large, 0, SEEK_CUR) == large_size, "multi-chunk scalar delivery and exact count");
     for (size_t index = 0; index < large_size; ++index)
         FILE_REQUIRE(heap[index + 1] == (unsigned char)((index * 17 + 3) % 251), "large scalar bytes");
+    // Match the disk-image FileReader's descriptor retention and bounded
+    // positional-read contract on the selected, read-only authority object.
+    snapshot = fcntl(large, F_DUPFD_CLOEXEC, 0);
+    FILE_REQUIRE(snapshot >= 0 && fcntl(snapshot, F_GETFD) == FD_CLOEXEC &&
+        fstat(snapshot, &state) == 0 && fstat(large, &alias_state) == 0 &&
+        S_ISREG(state.st_mode) && state.st_size == large_size &&
+        state.st_dev == alias_state.st_dev && state.st_ino == alias_state.st_ino &&
+        (fcntl(snapshot, F_GETFL) & O_ACCMODE) == O_RDONLY,
+        "snapshot descriptor retains selected object and read-only access");
+    FILE_REQUIRE(lseek(large, 7, SEEK_SET) == 7, "set selected snapshot cursor sentinel");
+    memset(heap, 0x6d, large_size + 2);
+    for (size_t offset = 0; offset < large_size;) {
+        size_t request = large_size - offset;
+        ssize_t delivered = pread(snapshot, heap + 1 + offset, request, (off_t)offset);
+        FILE_REQUIRE(delivered > 0 && (size_t)delivered <= request,
+            "bounded selected snapshot positional progress");
+        offset += (size_t)delivered;
+    }
+    FILE_REQUIRE(heap[0] == 0x6d && heap[large_size + 1] == 0x6d &&
+        lseek(snapshot, 0, SEEK_CUR) == 7 && lseek(large, 0, SEEK_CUR) == 7 &&
+        pread(snapshot, buffer, 1, large_size) == 0,
+        "complete selected snapshot preserves bounds and shared cursor");
+    for (size_t index = 0; index < large_size; ++index)
+        FILE_REQUIRE(heap[index + 1] == (unsigned char)((index * 17 + 3) % 251),
+            "selected snapshot exact positional bytes");
+    errno = 0;
+    FILE_REQUIRE(write(snapshot, buffer, 1) == -1 && errno == EBADF,
+        "snapshot alias cannot write");
+    FILE_REQUIRE(close(snapshot) == 0, "retire retained snapshot descriptor"); snapshot = -1;
     FILE_REQUIRE(lseek(large, 0, SEEK_SET) == 0, "rewind large-file cursor");
     memset(heap + 1, 0x6d, large_size);
     for (size_t index = 0; index < vector_count; ++index) {
@@ -624,7 +654,7 @@ static int regular_file_command(void)
 
 cleanup:
     {
-        const int remaining[] = {file, alias, cloexec, duplicate, replacement, large};
+        const int remaining[] = {file, alias, cloexec, duplicate, replacement, large, snapshot};
         for (size_t index = 0; index < sizeof(remaining) / sizeof(remaining[0]); ++index)
             if (remaining[index] >= 0 && close(remaining[index]) && !failure)
                 failure = "close remaining regular-file aliases";
@@ -636,7 +666,7 @@ cleanup:
         fprintf(stderr, "FAIL public regular-file reads: %s (errno=%d)\n", failure, errno);
         return 1;
     }
-    printf("MACH_REGULAR_FILE_READ bytes=42 first=%ld alias=%ld offset=%lld positional=%ld positional_offset=%lld zero=%ld partial=%ld partial_offset=%lld vector_partial=%ld vector_offset=%lld large=%ld vectors=1024 vector_bytes=%ld tail=%ld eof=1 fault=1 metadata_fault=1 readonly_fault=1 unmapped_fault=1 aliases=1 cloexec=1 shared_mapping=1 writes_refused=1\n",
+    printf("MACH_REGULAR_FILE_READ bytes=42 first=%ld alias=%ld offset=%lld positional=%ld positional_offset=%lld zero=%ld partial=%ld partial_offset=%lld vector_partial=%ld vector_offset=%lld large=%ld vectors=1024 vector_bytes=%ld tail=%ld eof=1 fault=1 metadata_fault=1 readonly_fault=1 unmapped_fault=1 aliases=1 cloexec=1 shared_mapping=1 writes_refused=1 snapshot_pread=1\n",
         (long)first_count, (long)alias_count, (long long)shared_offset, (long)positional_count,
         (long long)positional_offset, (long)zero_count, (long)partial_count, (long long)partial_offset,
         (long)vector_partial, (long long)vector_offset, (long)large_count, (long)vector_bytes, (long)tail_count);
