@@ -2,8 +2,10 @@
 # Run after recursive checkout and the root LFS pull. Git supplies each
 # initialized working tree once, including submodules of submodules.
 set -euo pipefail
+workers="${CI_SOURCE_WORKERS:-4}"
+case "$workers" in 4|6) ;; *) exit 64 ;; esac
 git submodule foreach --quiet --recursive 'printf "%s\0" "$PWD"' |
-    xargs -0 -r -P 4 -n 1 bash -euc '
+    xargs -0 -r -P "$workers" -n 1 bash -euc '
         cd -- "$1"
         # Inspect the selected commit, not history or the smudged worktree.
         # The OID-bearing output cannot be empty for a filename containing

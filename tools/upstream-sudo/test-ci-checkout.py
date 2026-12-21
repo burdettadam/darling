@@ -15,7 +15,7 @@ snapshot = runpy.run_path(str(HERE / 'ordinary-fork/diagnostics.py'))['snapshot'
 
 
 class CheckoutControls(unittest.TestCase):
-    def run_worker(self, failure, priority=0, first_timeout=150):
+    def run_worker(self, failure, priority=0, first_timeout=150, workers=4):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             git = root / 'git'
@@ -48,7 +48,7 @@ exec "$@"
             result = subprocess.run(['bash', WORKER, '6'], env={**os.environ,
                 'PATH': str(root) + ':' + os.environ['PATH'], 'TRACE': str(trace),
                 'GIT_LFS_SKIP_SMUDGE': '1', 'FAILURE': failure, 'CI_SOURCE_PRIORITY': str(priority),
-                'CI_SOURCE_FIRST_TIMEOUT': str(first_timeout)}, capture_output=True, text=True)
+                'CI_SOURCE_FIRST_TIMEOUT': str(first_timeout), 'CI_SOURCE_WORKERS': str(workers)}, capture_output=True, text=True)
             self.deadlines = Path(str(trace) + '.deadlines').read_text().splitlines()
             return result, trace.read_text().splitlines()
 
@@ -80,6 +80,16 @@ exec "$@"
         result, rows = self.run_worker('fatal: reference is not a tree', first_timeout=55)
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(sorted(self.deadlines), ['a 55s', 'b 55s'])
+
+    def test_six_workers_preserve_retry_and_pin_controls(self):
+        result, rows = self.run_worker('Operation too slow', workers=6)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len([row for row in rows if row.startswith('a ')]), 1)
+        self.assertEqual(len([row for row in rows if row.startswith('b ')]), 2)
+        for script in (WORKER, HERE / 'pull-submodule-lfs.sh'):
+            result = subprocess.run(['bash', script], env={**os.environ,
+                'CI_SOURCE_WORKERS': '99', 'GIT_LFS_SKIP_SMUDGE': '1'}, capture_output=True)
+            self.assertEqual(result.returncode, 64)
 
     def test_no_retry_for_bad_revision(self):
         result, rows = self.run_worker('fatal: reference is not a tree')

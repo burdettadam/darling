@@ -866,6 +866,8 @@ def main():
     parser.add_argument('--local-dependency-batches', action='store_true',
                         help='experimental target-local dependency inventory partitions')
     parser.add_argument('--wide-source-batches', action='store_true', help='experiment with interleaved sibling source hashing')
+    parser.add_argument('--ci-core-optimization', choices=('icu-pipe', 'cmake-cache', 'server-cache'))
+    parser.add_argument('--ci-core-cache', type=Path)
     parser.add_argument('--profile-compiles', action='store_true', help='report aggregate compiler CPU by target')
     parser.add_argument('--startup-pipe-streams', action='store_true',
                         help='build the separately bound initial owned-pipe guest profile')
@@ -964,6 +966,18 @@ def build(args, *, shared=None):
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
             not work.is_relative_to(output) and not output.is_relative_to(work), 'fresh ordinary out-of-source core build required')
+    optimization = getattr(args, 'ci_core_optimization', None)
+    cache = getattr(args, 'ci_core_cache', None)
+    require(bool(cache) == (optimization in ('cmake-cache', 'server-cache')), 'invalid experimental cache selection')
+    if optimization:
+        require(os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and args.selected_fork,
+                'experimental optimization requires selected hosted qualification')
+        configuration += ('-DBURDETTIE_CI_CORE_OPT=' + optimization,)
+        if cache:
+            require(cache == Path(os.environ['RUNNER_TEMP']) / 'ci-core-cache/ccache.conf' and
+                    cache.resolve(strict=True) == cache and cache.is_file() and cache.stat().st_uid == os.getuid() and
+                    not cache.stat().st_mode & 0o077, 'private fresh compiler cache required')
+            configuration += ('-DBURDETTIE_CI_CORE_CACHE=' + str(cache),)
     work.mkdir(parents=True, mode=0o755); output.mkdir(parents=True, mode=0o755)
     commands = Commands(work)
     report = {'format': 1, 'kind': 'darling-initial-macho-core-build', 'status': 'failed',

@@ -734,6 +734,7 @@ def main():
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=min(os.cpu_count() or 1, 4))
+    parser.add_argument('--compiler-cache', type=Path)
     parser.add_argument('--initial-macho', action='store_true')
     parser.add_argument('--selected-fork', action='store_true')
     args = parser.parse_args()
@@ -758,6 +759,12 @@ def main():
                  '-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF']
     commands = [configure, [tools['cmake']['path'], '--build', str(build), '--parallel', str(args.jobs),
                             '--target', 'server-startup-binaries']]
+    if args.compiler_cache:
+        cache = args.compiler_cache
+        require(cache == work.parent.parent / 'ci-core-cache/ccache.conf' and
+                cache.resolve(strict=True) == cache and cache.is_file() and cache.stat().st_uid == os.getuid() and
+                not cache.stat().st_mode & 0o077, 'private same-job compiler cache required')
+        configure.append('-DBURDETTIE_CI_CORE_CACHE=' + str(cache))
     if args.initial_macho:
         configure.append('-DDARLING_INITIAL_MACHO_FIXTURE=ON')
     if args.selected_fork:

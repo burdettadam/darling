@@ -1,6 +1,8 @@
 #!/bin/bash
 # Materialize only pinned Git trees. LFS is deliberately handled by the caller.
 set -euo pipefail
+workers="${CI_SOURCE_WORKERS:-4}"
+case "$workers" in 4|6) ;; *) exit 64 ;; esac
 batch="${1:-6}"
 case "$batch" in 1|3|6) ;; *) exit 64 ;; esac
 [[ "${GIT_LFS_SKIP_SMUDGE:-}" == 1 ]]
@@ -61,4 +63,4 @@ if sys.argv[1] == "1":
     paths.sort(key=lambda path: ranks.get(path, len(first)))
 for path in paths:
     sys.stdout.buffer.write(path + b"\0")
-' "$priority" | xargs -0 -r -n "$batch" -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
+' "$priority" | xargs -0 -r -n "$batch" -P "$workers" bash -eu -c 'checkout_batch "$@"' checkout-batch

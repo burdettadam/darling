@@ -1640,6 +1640,16 @@ def run(args):
                  '--output', str(work / SERVER_PAYLOAD)]
             native_jobs = getattr(args, 'native_server_jobs', None)
             server_command.extend(native_server_worker_options(native_jobs, server_origin))
+            compiler_cache = getattr(args, 'native_compiler_cache', None)
+            if compiler_cache:
+                require(initial_mode and authority_mode and server_origin is None and
+                        os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
+                        os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
+                        os.environ.get('MANAGED_EXEC_PROFILE') == 'selected' and
+                        compiler_cache == work.parent / 'ci-core-cache/ccache.conf',
+                        'compiler cache requires fresh selected hosted qualification')
+                server_command.extend(('--compiler-cache', str(compiler_cache)))
+
             if native_jobs is not None:
                 report['native_server_jobs'] = native_jobs
             if initial_mode:
@@ -1884,6 +1894,7 @@ if __name__ == '__main__':
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
     parser.add_argument('--overlap-host-builds', action='store_true',
                         help='experiment with bounded concurrent fresh VM host compilers')
+    parser.add_argument('--native-compiler-cache', type=Path)
     parser.add_argument('--native-server-jobs', type=int, choices=(3, 4),
                         help='benchmark bounded Server compilation parallelism')
     parser.add_argument('--related-boot-lock', type=Path,
