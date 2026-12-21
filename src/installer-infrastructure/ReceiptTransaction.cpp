@@ -99,11 +99,4 @@ void replayReceiptPair(const std::string& dir,const std::string& identifier,
         throw std::runtime_error("Receipt changed outside this attempt; manual reconciliation required");
     publishReceiptPair(dir,identifier,finish?snapshot.after:snapshot.before);
 }
-std::string phaseName(Phase p) {
-    switch(p){case Phase::Prepared:return "prepared";case Phase::Applying:return "applying";
-    case Phase::Publishing:return "publishing";case Phase::Committed:return "committed";
-    case Phase::Failed:return "failed";case Phase::NeedsReview:return "needs-review";
-    case Phase::Reconciled:return "reconciled";}
-    return "unknown";
-}
 }

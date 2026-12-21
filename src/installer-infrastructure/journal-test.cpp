@@ -75,7 +75,18 @@ int main(int argc,char** argv) {
         InstallJournal journal(db);
         Attempt a;
         assert(journal.unresolved(a) && a.phase==Phase::NeedsReview);
+        rejects([&]{journal.requireResolved();});
+        const auto original=a.id;
+        try {
+            journal.begin("exception", "/", "2");
+            assert(false && "retry must wait for review");
+        } catch (const std::runtime_error& e) {
+            assert(std::string(e.what())=="Unresolved installation attempt "+
+                std::to_string(original)+" (needs-review). Run installer-journal status");
+        }
+        assert(journal.unresolved(a) && a.id==original && a.phase==Phase::NeedsReview);
         journal.advance(a.id,Phase::NeedsReview,Phase::Reconciled,"checked");
+        journal.requireResolved();
     }
     {
         JournalAttempt attempt(db,"preflight","/","1");

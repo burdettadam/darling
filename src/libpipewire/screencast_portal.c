@@ -25,7 +25,6 @@
 #include "portal_common.h"
 
 #include <errno.h>
-#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -65,10 +64,11 @@ struct handle_context
 typedef void (*append_options_fn)(const struct darling_portal_api* api,
 	DBusConnection* connection, DBusMessageIter* args, const char* token, void* user_data);
 
-static const struct darling_portal_api* portal_api(
-	const struct darling_screencast_portal_api* api)
+static struct darling_portal_api screencast_api(const struct darling_screencast_portal_api* api)
 {
-	return (const struct darling_portal_api*) api;
+	if (!api)
+		return (struct darling_portal_api) { 0 };
+	return (struct darling_portal_api) { api->dbus, api->getenv, api->timeout_ms };
 }
 
 static int get_uint32_property(const struct darling_portal_api* api,
@@ -125,36 +125,36 @@ static int get_uint32_property(const struct darling_portal_api* api,
 int darling_screencast_portal_properties(const struct darling_screencast_portal_api* api,
 	uint32_t* source_types, uint32_t* cursor_modes, uint32_t* version)
 {
-	const struct darling_portal_api* common = portal_api(api);
+	const struct darling_portal_api common = screencast_api(api);
 	const struct darling_dbus* dbus;
 	DBusConnection* connection;
 	uint32_t value = 0;
 	int result;
 
-	if (!darling_portal_api_complete(common))
+	if (!darling_portal_api_complete(&common))
 		return DARLING_SCREENCAST_NOT_AVAILABLE;
 	dbus = api->dbus;
-	connection = darling_portal_open_session_bus(common);
+	connection = darling_portal_open_session_bus(&common);
 	if (!connection)
 		return DARLING_SCREENCAST_NOT_AVAILABLE;
 
 	if (source_types)
 	{
-		result = get_uint32_property(common, connection, "AvailableSourceTypes", &value);
+		result = get_uint32_property(&common, connection, "AvailableSourceTypes", &value);
 		if (result != DARLING_SCREENCAST_OK)
 			goto done;
 		*source_types = value;
 	}
 	if (cursor_modes)
 	{
-		result = get_uint32_property(common, connection, "AvailableCursorModes", &value);
+		result = get_uint32_property(&common, connection, "AvailableCursorModes", &value);
 		if (result != DARLING_SCREENCAST_OK)
 			goto done;
 		*cursor_modes = value;
 	}
 	if (version)
 	{
-		result = get_uint32_property(common, connection, "version", &value);
+		result = get_uint32_property(&common, connection, "version", &value);
 		if (result != DARLING_SCREENCAST_OK)
 			goto done;
 		*version = value;
@@ -298,7 +298,8 @@ static int run_request(const struct darling_portal_api* api, DBusConnection* con
 		return DARLING_SCREENCAST_FAILED;
 	result = darling_portal_wait_response(api, connection, copy, response, response_data);
 	free(copy);
-	return result;
+	/* ScreenCast historically reports a missing response as unavailable. */
+	return result == DARLING_PORTAL_RESULT_FAILED ? DARLING_SCREENCAST_NOT_AVAILABLE : result;
 }
 
 static int run_session_request(const struct darling_portal_api* api, DBusConnection* connection,
@@ -485,60 +486,6 @@ static void on_started(DBusMessageIter* args, void* user_data)
 	}
 }
 
-static int open_remote(const struct darling_portal_api* api, DBusConnection* connection,
-	const char* session_handle, int* fd_out)
-{
-	const struct darling_dbus* dbus = api->dbus;
-	DBusMessage* call;
-	DBusMessage* reply;
-	DBusMessageIter args;
-	DBusError error;
-	int fd = -1;
-	int unavailable;
-
-	call = dbus->message_new_method_call(DARLING_PORTAL_NAME, DARLING_PORTAL_PATH,
-		SCREENCAST_INTERFACE, "OpenPipeWireRemote");
-	if (!call)
-		return DARLING_SCREENCAST_FAILED;
-	dbus->message_iter_init_append(call, &args);
-	if (!dbus->message_iter_append_basic(&args, DBUS_TYPE_OBJECT_PATH, &session_handle))
-	{
-		dbus->message_unref(call);
-		return DARLING_SCREENCAST_FAILED;
-	}
-	darling_portal_append_empty_options(api, &args);
-
-	dbus->error_init(&error);
-	reply = dbus->connection_send_with_reply_and_block(connection, call,
-		darling_portal_timeout_ms(api), &error);
-	dbus->message_unref(call);
-	if (reply)
-	{
-		if (dbus->message_iter_init(reply, &args)
-			&& dbus->message_iter_get_arg_type(&args) == DBUS_TYPE_UNIX_FD)
-		{
-			int received = -1;
-			dbus->message_iter_get_basic(&args, &received);
-			if (received >= 0)
-			{
-				/* libdbus hands us a new fd for the received message; the
-				 * stream needs a close-on-exec copy and the original must
-				 * not be leaked. */
-				fd = fcntl(received, F_DUPFD_CLOEXEC, 0);
-				close(received);
-			}
-		}
-		dbus->message_unref(reply);
-	}
-	unavailable = darling_portal_unavailable(error.name);
-	dbus->error_free(&error);
-
-	if (fd < 0)
-		return unavailable ? DARLING_SCREENCAST_NOT_AVAILABLE : DARLING_SCREENCAST_FAILED;
-	*fd_out = fd;
-	return DARLING_SCREENCAST_OK;
-}
-
 void darling_screencast_session_destroy(struct darling_screencast_session* session)
 {
 	const struct darling_dbus* dbus;
@@ -578,7 +525,7 @@ void darling_screencast_session_destroy(struct darling_screencast_session* sessi
 int darling_screencast_session_create(const struct darling_screencast_portal_api* api,
 	const struct darling_screencast_config* config, struct darling_screencast_session** out)
 {
-	const struct darling_portal_api* common = portal_api(api);
+	const struct darling_portal_api common = screencast_api(api);
 	const struct darling_dbus* dbus;
 	const struct darling_screencast_config default_config = { 0, 0, 0, 0, NULL };
 	struct darling_screencast_config chosen = default_config;
@@ -591,7 +538,7 @@ int darling_screencast_session_create(const struct darling_screencast_portal_api
 	if (!out)
 		return DARLING_SCREENCAST_FAILED;
 	*out = NULL;
-	if (!darling_portal_api_complete(common))
+	if (!darling_portal_api_complete(&common))
 		return DARLING_SCREENCAST_NOT_AVAILABLE;
 	if (config)
 		chosen = *config;
@@ -601,7 +548,7 @@ int darling_screencast_session_create(const struct darling_screencast_portal_api
 		chosen.cursor_mode = DARLING_SCREENCAST_CURSOR_HIDDEN;
 
 	dbus = api->dbus;
-	connection = darling_portal_open_session_bus(common);
+	connection = darling_portal_open_session_bus(&common);
 	if (!connection)
 		return DARLING_SCREENCAST_NOT_AVAILABLE;
 
@@ -612,14 +559,14 @@ int darling_screencast_session_create(const struct darling_screencast_portal_api
 		dbus->connection_unref(connection);
 		return DARLING_SCREENCAST_FAILED;
 	}
-	session->api = *common;
+	session->api = common;
 	session->dbus = *dbus;
 	session->api.dbus = &session->dbus;
 	session->connection = connection;
 	session->fd = -1;
 
 	created.dbus = dbus;
-	result = run_request(common, connection, "CreateSession", append_create_options,
+	result = run_request(&common, connection, "CreateSession", append_create_options,
 		NULL, on_session_created, &created);
 	if (result == DARLING_SCREENCAST_OK && created.handle[0] == '\0')
 		result = DARLING_SCREENCAST_FAILED;
@@ -628,7 +575,7 @@ int darling_screencast_session_create(const struct darling_screencast_portal_api
 	if (result != DARLING_SCREENCAST_OK)
 		goto fail;
 
-	result = run_session_request(common, connection, "SelectSources", session->handle,
+	result = run_session_request(&common, connection, "SelectSources", session->handle,
 		append_select_options, &chosen, NULL, NULL);
 	if (result != DARLING_SCREENCAST_OK)
 		goto fail;
@@ -646,7 +593,7 @@ int darling_screencast_session_create(const struct darling_screencast_portal_api
 	}
 	{
 		struct method_context start = { append_start_options, NULL, session->handle, 1 };
-		result = run_request(common, connection, "Start", append_session_options, &start,
+		result = run_request(&common, connection, "Start", append_session_options, &start,
 			on_started, &streams);
 	}
 	if (result != DARLING_SCREENCAST_OK || streams.count == 0)
@@ -665,7 +612,8 @@ int darling_screencast_session_create(const struct darling_screencast_portal_api
 		goto fail;
 	}
 
-	result = open_remote(common, connection, session->handle, &session->fd);
+	result = darling_portal_open_remote(&common, connection, SCREENCAST_INTERFACE,
+		session->handle, &session->fd);
 	if (result != DARLING_SCREENCAST_OK)
 		goto fail;
 

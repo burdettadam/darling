@@ -3,11 +3,12 @@
 set -eu
 cd "$(dirname "$0")/.."
 arm=${1:?Pass the absolute path to astcenc 5.7.1 Source}
+ref=${2:?Pass the original codec directory for differential testing}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cc=${CC:-cc}
 cxx=${CXX:-c++}
-for file in src/astc_*.c; do
+for file in "$ref"/src/astc_*.c; do
     "$cc" -std=c99 -O2 -Iinclude -Ddtc_astc_decode_ex=reference_decode_ex \
         -Ddtc_astc_decode_block=reference_decode_block -Ddtc_astc_decode=reference_decode \
         -c "$file" -o "$tmp/$(basename "$file" .c).o"
@@ -28,7 +29,7 @@ for test in tests/test_astc_decode.c tests/test_astc_file.c tests/test_astc_imag
     "$tmp/unit"
 done
 # Identical stripped host harnesses with linker garbage collection.
-"$cc" -O2 -Isrc -Iinclude -c src/astc_decode.c -o "$tmp/original.obj"
+"$cc" -O2 -Isrc -Iinclude -c "$ref/src/astc_decode.c" -o "$tmp/original.obj"
 "$cxx" -std=c++14 -O2 -Iinclude -c tests/bench_arm.cpp -o "$tmp/bench.obj"
 "$cxx" -s -Wl,--gc-sections -pthread "$tmp/bench.obj" "$tmp/original.obj" \
     "$tmp"/astc_*.o -o "$tmp/reference"
