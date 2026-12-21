@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Requires host libelf development headers and pyelftools (python3-pyelftools on Debian).
 # Builds, with plain clang, the harness tests/mldr/emu_i386_run.c (it links mldr's engine, the i386 syscall dispatcher
 # and the guest allocator, but not FEX: FEXCore comes from libdarling-fexcore.so at run time) and the freestanding
 # 32-bit guest tests/mldr/emu_i386_guest.c (needs lld to link i386 on an aarch64 host), and the x86_64 counterparts

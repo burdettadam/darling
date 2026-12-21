@@ -8,8 +8,17 @@ file), and a first read-only segment maps the Mach header and load commands (fil
 The entry point is an LC_UNIXTHREAD with the i386 thread state. This is a test tool: the ELF is a freestanding
 program (no dynamic linker, no libc), so the result needs no dyld.
 """
+from io import BytesIO
+from pathlib import Path
 import struct
 import sys
+
+try:
+    from elftools.common.exceptions import ELFError
+    from elftools.elf.elffile import ELFFile
+    from elftools.elf.constants import P_FLAGS
+except ImportError:
+    sys.exit("make-i386-macho.py requires pyelftools (Debian: python3-pyelftools)")
 
 PAGE = 0x1000
 HEADER_ADDRESS = 0x300000
@@ -23,8 +32,6 @@ LC_UNIXTHREAD = 5
 I386_THREAD_STATE = 1
 I386_THREAD_STATE_COUNT = 16
 VM_PROT_READ, VM_PROT_WRITE, VM_PROT_EXECUTE = 1, 2, 4
-PT_LOAD = 1
-PF_X, PF_W, PF_R = 1, 2, 4
 
 
 def die(message):
@@ -51,24 +58,28 @@ def unix_thread(eip):
 def main():
     if len(sys.argv) != 3:
         die("usage: make-i386-macho.py IN.elf OUT.macho")
-    elf = open(sys.argv[1], "rb").read()
-    if elf[:4] != b"\x7fELF" or elf[4] != 1 or elf[5] != 1:
+    raw = Path(sys.argv[1]).read_bytes()
+    image = ELFFile(BytesIO(raw))
+    if image.elfclass != 32 or not image.little_endian:
         die("not a little-endian ELF32")
-    (e_type, e_machine, _, e_entry, e_phoff, _, _, _, e_phentsize, e_phnum) = struct.unpack_from("<HHIIIIIHHH", elf, 16)
-    if e_type != 2 or e_machine != 3:
+    if image["e_type"] != "ET_EXEC" or image["e_machine"] != "EM_386":
         die("not an i386 ET_EXEC")
 
-    segments = []  # (vmaddr, vmsize, filesize, prot, data)
-    for i in range(e_phnum):
-        (p_type, p_offset, p_vaddr, _, p_filesz, p_memsz, p_flags, _) = struct.unpack_from(
-            "<IIIIIIII", elf, e_phoff + i * e_phentsize)
-        if p_type != PT_LOAD:
+    segments = []
+    for segment in image.iter_segments():
+        if segment["p_type"] != "PT_LOAD":
             continue
-        lead = p_vaddr & (PAGE - 1)
-        prot = (VM_PROT_READ if p_flags & PF_R else 0) | (VM_PROT_WRITE if p_flags & PF_W else 0) | \
-               (VM_PROT_EXECUTE if p_flags & PF_X else 0)
-        data = elf[p_offset - lead:p_offset + p_filesz]
-        segments.append((p_vaddr - lead, round_up(lead + p_memsz), len(data), prot, data))
+        addr, offset = segment["p_vaddr"], segment["p_offset"]
+        size, memory, flags = segment["p_filesz"], segment["p_memsz"], segment["p_flags"]
+        lead = addr & (PAGE - 1)
+        if offset < lead or offset + size > len(raw) or size > memory:
+            die("invalid PT_LOAD extent")
+        prot = ((VM_PROT_READ if flags & P_FLAGS.PF_R else 0) |
+                (VM_PROT_WRITE if flags & P_FLAGS.PF_W else 0) |
+                (VM_PROT_EXECUTE if flags & P_FLAGS.PF_X else 0))
+        # The Mach-O mapping includes the bytes preceding an unaligned segment.
+        data = raw[offset - lead:offset + size]
+        segments.append((addr - lead, round_up(lead + memory), len(data), prot, data))
     if not segments:
         die("no PT_LOAD")
     ranges = sorted((s[0], s[0] + s[1]) for s in segments)
@@ -85,7 +96,7 @@ def main():
         cmds.append(segment_command("__GUEST%d" % n, vmaddr, vmsize, fileoff, filesize, prot))
         body += data.ljust(round_up(filesize), b"\0")
         fileoff += round_up(filesize)
-    cmds.append(unix_thread(e_entry))
+    cmds.append(unix_thread(image['e_entry']))
 
     sizeofcmds = sum(len(c) for c in cmds)
     header = struct.pack("<IiiIIII", MH_MAGIC, CPU_TYPE_X86, CPU_SUBTYPE_I386_ALL, MH_EXECUTE, len(cmds), sizeofcmds,
@@ -98,4 +109,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ELFError, OSError, ValueError, struct.error) as error:
+        die(str(error))

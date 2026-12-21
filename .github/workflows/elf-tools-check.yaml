@@ -1,0 +1,36 @@
+name: ELF fixture checks
+on:
+  push:
+    branches: [work/elf-python-tools]
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    if: github.repository == 'burdettadam/darling' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pyelftools binutils-m68k-linux-gnu
+          git fetch --depth=1 origin 1b8a6f70e62b3bf554cddd19e9be363b5de7b155
+          git show FETCH_HEAD:tests/mldr/make-i386-macho.py > "$RUNNER_TEMP/original.py"
+          printf '.globl _start\n_start: nop\n.data\n.long 42\n.bss\n.space 8192\n' | as --32 -o fixture.o
+          ld -m elf_i386 -Ttext=0x400000 -o fixture fixture.o
+          python3 -I "$RUNNER_TEMP/original.py" fixture old.macho
+          python3 -I tests/mldr/make-i386-macho.py fixture new.macho
+          cmp old.macho new.macho
+          if python3 -I tests/mldr/make-i386-macho.py fixture.o invalid; then exit 1; fi
+          for source in tests/m68k-classic/m1/code[0-3].s; do
+            m68k-linux-gnu-as -m68030 --register-prefix-optional -I tests/m68k-classic/m1 -o code.o "$source"
+            python3 -I tests/m68k-classic/m1/check-object.py code.o
+          done
+          echo '.long external' | m68k-linux-gnu-as -o reloc.o
+          if python3 -I tests/m68k-classic/m1/check-object.py reloc.o; then exit 1; fi
+          echo 'void symjj(void) {}' > export.c
+          echo 'V1 { global: symjj; };' > export.map
+          gcc -m32 -nostdlib -shared -Wl,--version-script=export.map export.c -o libfixture.so
+          printf 'symmm\nsymjj\nmissing\n' | python3 tools/i386-map --library libfixture.so > actual 2> errors
+          printf 'symmm = symjj;\nsymjj = symjj;\n' | cmp - actual
+          grep -Fx 'Cannot fix missing' errors
