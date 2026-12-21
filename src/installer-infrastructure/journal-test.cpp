@@ -17,6 +17,15 @@ template<class F> void rejects(F f) {
 int main(int argc,char** argv) {
     assert(argc==2);
     std::string db=argv[1];
+    // Migrate an existing v2 journal with history, not a fresh database.
+    sqlite3* old=nullptr;
+    assert(sqlite3_open(db.c_str(),&old)==SQLITE_OK);
+    assert(sqlite3_exec(old,"CREATE TABLE install_attempt(id INTEGER PRIMARY KEY,identifier TEXT NOT NULL,target TEXT NOT NULL,version TEXT NOT NULL,phase INTEGER NOT NULL,detail TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); INSERT INTO install_attempt(identifier,target,version,phase) VALUES('legacy','/','1',0); PRAGMA user_version=2;",nullptr,nullptr,nullptr)==SQLITE_OK);
+    sqlite3_close(old);
+    {InstallJournal journal(db);Attempt a;
+        assert(journal.unresolved(a)&&a.identifier=="legacy"&&a.operation==Operation::Install);
+        journal.advance(a.id,Phase::Prepared,Phase::Failed,"legacy cancelled");
+    }
     int64_t first;
     {
         InstallJournal journal(db);

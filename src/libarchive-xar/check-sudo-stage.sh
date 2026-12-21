@@ -3,7 +3,7 @@
 set -euo pipefail
 [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_REPOSITORY" == burdettadam/darling ]]
 case "$GITHUB_REF" in
-    refs/heads/work/libarchive-modernization|refs/heads/work/sudo-xar-integration|refs/heads/work/installer-infrastructure) ;;
+    refs/heads/work/libarchive-modernization|refs/heads/work/sudo-xar-integration|refs/heads/work/installer-infrastructure|refs/heads/work/installer-lifecycle) ;;
     *) exit 1 ;;
 esac
 work=$(mktemp -d "$RUNNER_TEMP/xar-sudo.XXXXXX")
@@ -33,6 +33,6 @@ timeout -k 5s 180 darling shell /usr/sbin/installer -pkg "$guest/sudo-stage.pkg"
 timeout -k 5s 60 darling shell /bin/cp /private/var/db/receipts/org.darling.test.xarsudostage.plist \
     "$guest/sudo-stage.plist" </dev/null
 python3 src/libarchive-xar/sudo-stage.py verify "$work"
-if [[ "$GITHUB_REF" == refs/heads/work/installer-infrastructure ]]; then
+if [[ "$GITHUB_REF" == refs/heads/work/installer-infrastructure || "$GITHUB_REF" == refs/heads/work/installer-lifecycle ]]; then
     timeout -k 5s 60 darling shell /usr/sbin/installer-journal status </dev/null | tr -d '\r' | grep -Fx 'No unresolved installation'
 fi
