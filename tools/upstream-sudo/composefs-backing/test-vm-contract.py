@@ -951,7 +951,7 @@ class ContractTests(unittest.TestCase):
                     paired = (event == 'push' and selected == 'version' and '[ci sudo-version]' in message
                               and '[ci paired-programs]' in message)
                     self.assertEqual(result, value or ('ninja' if event == 'push' and
-                        (paired or '[ci qualification-ninja]' in message) else 'make'))
+                        (paired or selected == 'selected' or '[ci qualification-ninja]' in message) else 'make'))
         self.assertIn("format('-generator-benchmark-{0}', matrix.core_generator)", workflow)
         self.assertIn('Core build generator: %s', workflow)
         self.assertIn('Primary VM elapsed:', workflow)
@@ -971,15 +971,20 @@ class ContractTests(unittest.TestCase):
                 ('push', base + ' [ci ordinary-group]', ['']),
                 ('push', base + ' [ci core-jobs-benchmark]', ['']),
                 ('push', base + ' [ci qualification-ninja]', ['']),
+                ('push', '[ci returning-and-user] [ci returning-generator-benchmark]', ['make', 'ninja']),
+                ('push', '[ci returning-generator-benchmark]', ['']),
+                ('push', '[ci returning-and-user] [ci returning-generator-benchmark] [ci selected-group]', ['']),
                 ('workflow_dispatch', base, [''])):
             context = {'__builtins__': {}, 'fromJSON': json.loads, 'contains': lambda v, f: f in v,
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(head_commit=SimpleNamespace(message=message))),
-                'inputs': SimpleNamespace(generator='auto', profile='selected', pair_parser=False)}
+                'inputs': SimpleNamespace(generator='auto', profile='selected', pair_parser=False, group_related=False)}
             self.assertEqual(eval(expression('        optimization:'), context), expected)
             for lane in expected:
-                context['matrix'] = SimpleNamespace(optimization=lane, core_generator='', profile='selected')
+                selected = 'selected' if '[ci selected-group]' in message else 'returning'
+                context['matrix'] = SimpleNamespace(optimization=lane, core_generator='', profile=selected)
+                default_ninja = event == 'push' and (selected == 'selected' or '[ci qualification-ninja]' in message)
                 self.assertEqual(eval(expression('      CORE_GENERATOR:'), context),
-                                 'make' if lane in ('', 'make') and '[ci qualification-ninja]' not in message else 'ninja')
+                                 lane if lane in ('make', 'ninja') else ('ninja' if lane or default_ninja else 'make'))
         self.assertIn("format('-opt-{0}', matrix.optimization)", workflow)
         self.assertIn('runs-on: ubuntu-26.04', workflow)
         focused = workflow.split('# The five run-host invocations', 1)[1].split('# Both suites compile', 1)[0]
@@ -1006,7 +1011,14 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'user', generator='ninja'), 'ninja')
         self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'version'), 'make')
         self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'version', message='[ci sudo-version] [ci paired-programs]'), 'ninja')
-        self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'selected', message='[ci selected-group]'), 'make')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'selected', message='[ci selected-group]'), 'ninja')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'selected', group=True), 'ninja')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'selected', group=True, generator='make'), 'make')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'selected'), 'make')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'returning', message='[ci returning-and-user]'), 'make')
+        self.assertEqual(evaluate('NATIVE_TAIL_BATCH', 'workflow_dispatch', 'selected', group=True), 'true')
+        self.assertEqual(evaluate('NATIVE_TAIL_BATCH', 'push', 'selected', message='[ci selected-group]'), 'true')
+        self.assertEqual(evaluate('NATIVE_TAIL_BATCH', 'workflow_dispatch', 'selected'), 'false')
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'workflow_dispatch', 'selected', group=True), 'true')
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'push', 'selected', message='[ci selected-group]'), 'true')
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'push', 'ordinary', message='[ci ordinary-group]'), 'false')
