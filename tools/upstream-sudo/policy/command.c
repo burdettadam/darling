@@ -5,6 +5,11 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#if (defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)) && !defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
+#include <libproc.h>
+#include <sys/proc_info.h>
+#endif
+
 #if defined(DARLING_POLICY_PUBLIC_DIRECTORY) && \
     (!defined(DARLING_POLICY_PUBLIC_FILE_READ) || \
      !defined(DARLING_POLICY_STARTUP_PIPE_STREAMS) || \
@@ -1796,23 +1801,43 @@ static int replacement_read(void *buffer, size_t size)
     }
     return 0;
 }
-#endif
+
+/* Compare the guest's public process snapshot with the individual ID
+ * queries at each barrier. The latter cannot report saved IDs. */
+static int replacement_credentials(uid_t uid, gid_t gid, int taint)
+{
+    struct proc_bsdshortinfo info;
+    pid_t pid = getpid();
+    if (pid <= 0)
+        return 0;
+    int size = proc_pidinfo(pid, PROC_PIDT_SHORTBSDINFO, 0, &info, sizeof(info));
+    if (size != (int)sizeof(info)) {
+        fprintf(stderr, "FAIL ordinary replacement: short BSD info size=%d errno=%d\n", size, errno);
+        return 0;
+    }
+    if (info.pbsi_pid != (uint32_t)pid ||
+            info.pbsi_ruid != uid || info.pbsi_uid != uid || info.pbsi_svuid != uid ||
+            info.pbsi_rgid != gid || info.pbsi_gid != gid || info.pbsi_svgid != gid) {
+        fprintf(stderr, "FAIL ordinary replacement: process snapshot PID or credential mismatch\n");
+        return 0;
+    }
+    return getuid() == uid && geteuid() == uid && getgid() == gid && getegid() == gid &&
+        getgroups(0, NULL) == 0 && issetugid() == taint;
+}
 
 #ifdef DARLING_POLICY_ORDINARY_USER_EXEC
-/* Separate ordinary-user case. Match shellspawn's group-first order. The
- * Server also checks the saved IDs while each image waits at its barrier. */
 static int ordinary_user_identity(void)
 {
-    return getuid() == 503 && geteuid() == 503 && getgid() == 504 && getegid() == 504 &&
-        getgroups(0, NULL) == 0 && issetugid() == 1;
+    return replacement_credentials(503, 504, 1);
 }
 #endif
 
-#if !defined(DARLING_POLICY_SELECTED_CHILD_EXEC) && (!defined(DARLING_POLICY_ORDINARY_USER_EXEC) || !defined(DARLING_POLICY_REPLACEMENT_TARGET))
+#if !defined(DARLING_POLICY_ORDINARY_USER_EXEC) || !defined(DARLING_POLICY_REPLACEMENT_TARGET)
 static int replacement_identity(void)
 {
-    return getuid() == 0 && geteuid() == 0 && getgid() == 0 && getegid() == 0 && issetugid() == 0;
+    return replacement_credentials(0, 0, 0);
 }
+#endif
 #endif
 
 static int replacement_failure(const char *step)
