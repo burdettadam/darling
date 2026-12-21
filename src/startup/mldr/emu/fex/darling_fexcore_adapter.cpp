@@ -547,6 +547,11 @@ static void handle_syscall32(FEXCore::Core::CpuStateFrame* frame) {
       if ((frame->State.fs_idx >> 3) == k) {
         frame->State.fs_cached = base;
       }
+      // The i386 guest expects its first TLS descriptor to be visible
+      // through GS immediately. Preserve any selector already installed.
+      if (!guest.tls_present && !frame->State.gs_idx && !frame->State.gs_cached) {
+        frame->State.gs_idx = (k << 3) | 3;
+      }
       if ((frame->State.gs_idx >> 3) == k) {
         frame->State.gs_cached = base;
       }
