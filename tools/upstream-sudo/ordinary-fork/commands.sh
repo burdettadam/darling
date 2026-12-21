@@ -68,6 +68,15 @@ run_regression closefrom_test 'closefrom_test: 5 tests run, 0 errors, 100% succe
 # Exercise both the Mach clock API and the wall-clock sysctl path used by sudo.
 run_regression proc-start-cpu-time PASS TIME
 run_regression check_starttime 'check_starttime: 3 tests run, 0 errors, 100% success rate' TIME
+run_regression posix-spawn-exec-complete PASS DARWIN
+run_regression mincore-unaligned 'ok   aligned, 8 bytes
+ok   unaligned, 8 bytes
+ok   unaligned word on the stack
+ok   unaligned, crossing a page
+ok   unaligned, to the end of the next page
+ok   unaligned, zero length
+ok   aligned, zero length
+PASS' DARWIN
 check_result() {
     test "$(cat "$out/$1")" = "COMMAND_PROBE_RESULT case=$1 failures=0"
     echo "FORK_DIRECT_$1"
@@ -104,9 +113,11 @@ done
 rc=0
 /usr/bin/script -q /dev/null /bin/sh -ec '
     /opt/command-probe pty 1000 1000 1000 1000
+    /Volumes/SystemRoot/trial/check_ttyname
     exec /opt/command-probe exit 1000 1000 1000 1000
 ' </dev/null >"$out/pty" 2>&1 || rc=$?
 if [ "$rc" != 37 ] || [ "$(tr -d '\r' <"$out/pty")" != 'COMMAND_PROBE_RESULT case=pty failures=0
+check_ttyname: 2 tests run, 0 errors, 100% success rate
 COMMAND_PROBE_RESULT case=exit failures=0' ]; then
     echo "terminal command status=$rc" >&2
     cat "$out/pty" >&2
@@ -114,6 +125,7 @@ COMMAND_PROBE_RESULT case=exit failures=0' ]; then
 fi
 echo FORK_DIRECT_pty
 echo FORK_DIRECT_pty_exit
+echo FORK_TTY_check_ttyname
 
 # Exercise upstream's lock, child exec, reparse and rename on an uninstalled
 # document containing only the editor selection. The installed files stay put.
