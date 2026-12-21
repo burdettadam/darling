@@ -12,7 +12,7 @@ Guest qualification run #2 passed the opt-in implementation on the previous inst
 
 Run `sh src/installer-infrastructure/qualify-host.sh` from a checkout with the pinned components. The script compares all ten supported CLI modes against the original pinned lsbom, tests malformed and large multi-leaf fixtures and exercises the journal and receipt replay. Enable only `DARLING_INSTALLER_INFRA_TESTS` to build the guest test executable. No runtime selection switches are required.
 
-Limitations: debug-only raw BOM block dumps, alternate tree variants, large receipt limits and coordination with standalone uninstall/forget still require follow-up. All six superseded installer parser files are physically removed, and the standalone receipt lookup test now builds the common reader. The post-run-3 pin contains only these deletions of unused files and the regression script update; host qualification passed again after removal.
+Limitations: debug-only raw BOM block dumps, alternate tree variants, large receipt limits and coordination with standalone uninstall/forget still require follow-up. All six superseded installer parser files are physically removed, and the standalone receipt lookup test now builds the common reader. The final pin contains these deletions of unused files and the regression script update; host qualification passed again after removal. The final qualification also packages the isolated signed upstream sudo stage, verifies the installed entries and native receipt, and requires a resolved journal. The staged executables are not run.
 
 ## Provenance
 

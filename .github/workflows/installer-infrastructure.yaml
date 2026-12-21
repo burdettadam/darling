@@ -5,6 +5,9 @@ on:
     paths:
       - .github/workflows/installer-infrastructure.yaml
       - src/installer-infrastructure/**
+      - src/external/installer
+      - src/external/bomutils
+      - src/libarchive-xar/check-sudo-stage.sh
   workflow_dispatch:
 
 permissions:
@@ -223,3 +226,5 @@ jobs:
           if timeout -k 5s 180 darling shell /usr/sbin/installer -pkg "$root/plain.pkg" -target "$root/destination" </dev/null; then
               echo "Second install admitted despite unresolved attempt"; exit 1
           fi
+      - name: Verify signed sudo package transport and journal completion
+        run: bash src/libarchive-xar/check-sudo-stage.sh
