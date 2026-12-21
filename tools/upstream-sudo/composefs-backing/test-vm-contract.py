@@ -1118,8 +1118,8 @@ class ContractTests(unittest.TestCase):
                 ('push', critical + ' [ci timing-profile-only]', ['timing-profile']),
                 ('push', critical + ' [ci authority-cache-only]', ['authority-cache']),
                 ('push', critical + ' [ci initrd-fast-only]', ['initrd-fast']),
-                ('push', critical + ' [ci core-targets-only]', ['server-all-cache', 'icu-unity2']),
-                ('push', critical + ' [ci icu-unity-only]', ['icu-unity2']),
+                ('push', critical + ' [ci core-targets-only]', ['server-all-cache']),
+                ('push', critical + ' [ci authority-direct-only]', ['authority-direct']),
                 ('push', '[ci critical-path-benchmark]', ['']),
                 ('push', critical + ' [ci ordinary-group]', ['']),
                 ('workflow_dispatch', critical, ['']),
@@ -1243,7 +1243,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in ('icu-pipe', 'cmake-cache', 'server-cache') else '')
                 self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
         for lane in ('critical-baseline', 'icu-pch', 'libcxx-cache', 'server-objects',
-                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache', 'initrd-fast', 'server-all-cache', 'icu-unity2'):
+                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache', 'initrd-fast', 'server-all-cache', 'authority-direct'):
             with self.subTest(critical_lane=lane):
                 def selected(key):
                     return evaluate(key, 'push', 'selected',
@@ -1256,7 +1256,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('NATIVE_CONTRACT_BATCH'), 'true')
                 self.assertTrue(selected('WIDE_SOURCE_BATCHES'))
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in
-                    ('icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache', 'server-all-cache', 'icu-unity2') else 'cmake-cache')
+                    ('icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache', 'server-all-cache') else 'cmake-cache')
         report = workflow.split('      - name: Report fresh Ninja target timings', 1)[1].split('      - name:', 1)[0]
         self.assertIn("steps.core.outcome == 'success' && env.CORE_GENERATOR == 'ninja'", report)
         self.assertIn('--ninja-timings', report)
@@ -1272,13 +1272,22 @@ class ContractTests(unittest.TestCase):
         self.assertIn('^dserver_.+_test$', server)
         self.assertNotIn('EXCLUDE_FROM_ALL', server)
         self.assertNotIn('target_compile_options', server)
-        icu = cmake.split('STREQUAL "icu-unity2"', 1)[1].split('elseif (', 1)[0]
-        self.assertIn('set_target_properties(icucore PROPERTIES UNITY_BUILD ON', icu)
-        self.assertIn('UNITY_BUILD_BATCH_SIZE 2', icu)
-        self.assertIn('(utmscale|utrans|uatimezone|ucal)', icu)
-        self.assertIn('SKIP_UNITY_BUILD_INCLUSION ON', icu)
-        self.assertIn('ci_icu_separate_count EQUAL 4', icu)
-        self.assertNotIn('target_compile_options', icu)
+        self.assertNotIn('UNITY_BUILD ON', cmake)
+        self.assertNotIn('icu-unity2', (root / 'tools/upstream-sudo/initial-macho/build.py').read_text())
+
+    def test_authority_direct_benchmark_isolated(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        experiment = workflow.split('if [[ "$OPTIMIZATION_LANE" == authority-direct ]]; then', 1)[1]
+        experiment = experiment.split('# Enable the measured reuse', 1)[0]
+        self.assertIn('preprocessed-first direct-first direct-second preprocessed-last', experiment)
+        self.assertIn('mode=false', experiment)
+        self.assertIn('mode=true', experiment)
+        self.assertIn('direct_mode = $mode', experiment)
+        self.assertIn('compiler_check = content', experiment)
+        self.assertIn('sloppiness =', experiment)
+        self.assertIn('rm -rf -- "$authority_cache"', experiment)
+        default = workflow.split('# Enable the measured reuse', 1)[1].split('batch_started=$SECONDS', 1)[0]
+        self.assertIn('direct_mode = false', default)
 
     def test_validated_native_compiler_default_keeps_benchmark_controls_isolated(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
