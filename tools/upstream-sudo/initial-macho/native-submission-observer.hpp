@@ -10,6 +10,7 @@
 #include <chrono>
 #include <thread>
 
+struct dserver_process_info;
 namespace DarlingServer { class Process; class Thread; }
 
 namespace NativeSubmissionObserver {
@@ -139,6 +140,7 @@ struct ReturningSubmission {
     bool supplied_domain_matches_selected = false, domain_idle_before = false;
     Admission admission_observed = Admission::None;
     bool completed = false, seal_attempted = false;
+    bool pre_completion_credentials_same = false;
 };
 struct ReturningSnapshot {
     bool armed = false, failed = false;
@@ -160,12 +162,15 @@ using ReturnStageCallback = bool (*)(ReturnStage, const ReturningSnapshot&) noex
 // Distinct fixture-only mode. Its one gate runs before pushCallReply takes
 // the Thread lock while the child awaits Bind; no guest RPC progress is needed.
 bool armReturning(const std::shared_ptr<DarlingServer::Process>& process,
-    const std::shared_ptr<DarlingServer::Thread>& thread, int nativePid, ReturnStageCallback callback) noexcept;
+    const std::shared_ptr<DarlingServer::Thread>& thread, int nativePid, ReturnStageCallback callback,
+    const dserver_process_info& initial, bool tainted) noexcept;
 ReturningSnapshot returningSnapshot() noexcept;
 // The existing native fixture loop calls this outside sender/queue locks.
 // After actual A Bind acceptance it delivers BindSent once with a fresh live
 // snapshot. No work pending is success; an observer or callback failure is not.
 bool dispatchReturningStages() noexcept;
+bool sameCommittedIDs(const dserver_process_info& current, const dserver_process_info& prior) noexcept;
+bool sameGroups(const dserver_process_info& current, const dserver_process_info& prior) noexcept;
 // The caller supplies its held guest checkpoint comparison. This function
 // additionally requires exact sent cancellation and weak A retirement while
 // Process/Thread are alive, then gates the independent retry authorization.

@@ -34,16 +34,30 @@ def calibrate():
 
 
 def critical_path(graph, timings):
-    nodes, edges = {}, []
+    nodes, edges, rule_nodes = {}, [], set()
+    # Ninja GraphViz prints raw labels, not JSON strings. A multi-output rule
+    # emits edges to all outputs, but only outputs reached from the requested
+    # target get node declarations. The unnamed siblings are terminal sinks.
     for line in graph.splitlines():
-        m = re.fullmatch(r'"(0x[0-9a-fA-F]+)" \[label=("(?:[^"\\]|\\.)*")(?:,.*)?\]', line.strip())
+        m = re.fullmatch(r'"(0x[0-9a-fA-F]+)" \[label="(.*)"(, shape=ellipse)?\]', line.strip())
         if m:
-            nodes[m[1]] = json.loads(m[2])
+            if m[1] in nodes and nodes[m[1]] != m[2]:
+                raise ValueError('conflicting Ninja node declaration')
+            nodes[m[1]] = m[2]
+            if m[3]:
+                rule_nodes.add(m[1])
         m = re.match(r'"(0x[0-9a-fA-F]+)" -> "(0x[0-9a-fA-F]+)"', line.strip())
         if m:
             edges.append((m[1], m[2]))
-    if not nodes or not edges or any(a not in nodes or b not in nodes for a, b in edges):
+    if not nodes or not edges or any(a not in nodes for a, _ in edges):
         raise ValueError('unrecognized Ninja graph')
+    for a, b in edges:
+        if b not in nodes:
+            if a not in rule_nodes:
+                raise ValueError('undeclared Ninja output without multi-output rule')
+            nodes[b] = None
+    weights = {n: timings.get(label, 0) if n not in rule_nodes and label is not None else 0
+               for n, label in nodes.items()}
     sinks = {k: [] for k in nodes}
     indegree = dict.fromkeys(nodes, 0)
     for a, b in edges:
@@ -51,14 +65,14 @@ def critical_path(graph, timings):
         indegree[b] += 1
     queue = [n for n in nodes if not indegree[n]]
     heapq.heapify(queue)
-    score = {n: timings.get(nodes[n], 0) for n in nodes}
+    score = dict(weights)
     parents = {}
     visited = 0
     while queue:
         n = heapq.heappop(queue)
         visited += 1
         for child in sinks[n]:
-            candidate = score[n] + timings.get(nodes[child], 0)
+            candidate = score[n] + weights[child]
             if candidate > score[child]:
                 score[child] = candidate
                 parents[child] = n
@@ -71,8 +85,8 @@ def critical_path(graph, timings):
     total = score[n]
     path = []
     while True:
-        if timings.get(nodes[n], 0):
-            path.append((nodes[n], timings[nodes[n]]))
+        if weights[n]:
+            path.append((nodes[n], weights[n]))
         if n not in parents:
             break
         n = parents[n]

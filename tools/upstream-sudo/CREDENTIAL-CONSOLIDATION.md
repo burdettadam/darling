@@ -263,3 +263,42 @@ branch with the latest active sudo swap baseline
 `4cb8657204f928ac2aeec8188e1ec4ba1951764d`. The new account and OpenDirectory maintenance
 changes need an actual matched source-SDK guest run; start one full
 candidate using the standard public hosted workflow. No paid runners.
+
+## Run 155 and persistent record-store maintenance (21 December 2026)
+
+[Full acceptance 155](https://github.com/burdettadam/darling/actions/runs/50874640336)
+at `3b4584b3fed2153684cce2afac005699e2cd92f6` completed the matched
+source build, 367/367 host regressions, 35/35 sudo recipe tests, and 8/8
+ordinary guest account cases. This validates the staged account fixture
+build and its ordinary guest observations, but not privileged authentication.
+The complete ledger retains 9 passed, 11 failed, and 4 not run, including
+persistent guest ownership, completed identity transitions, and downstream
+PAM and command requirements. Neither the ordinary account result nor the
+local libc comparison control establishes a positive password transaction.
+
+A native persistent record-store maintenance change now shares the existing
+private-file metadata checks between reading and publication, and verifies
+the complete stored metadata and alias graph across orderly close/reopen.
+The expanded native fixture reproduced four failing assertions on its
+preceding implementation and passes all 93 with the correction; the same
+93 pass under UBSan. The actual-native filesystem authority fixture passes
+188/188 plus its independent resume check. The active branch's newer
+ownership fixtures pass 68/68 and build-diagnostic controls pass 6/6
+locally against the reconciled inputs. These tests establish the measured
+native storage behavior, not guest ownership or production activation.
+
+Pin DarlingServer `30f4ca9d9c359f34d0cffd59c7d45de65e909b05`, which combines the
+credential component with the active native observation fixture and the
+record-store correction. Synchronize the active sudo swap at
+`75faae148eb40aabf4b020944d86723dddb33293`, which already includes the preceding credential commits, as well as native observation,
+ownership and build-diagnostics changes. The active workflow and build checks are preserved; the candidate adds only
+its own explicit public-runner scheduling and branch allowlist. The server
+merge preserves the exact locally tested tree and both component histories. The
+saved-ID source inputs are unchanged, and no qualification flag or
+execution policy is modified.
+
+The independent execution-identity decision remains open. Do not substitute
+this native storage result for actual guest ownership or change the
+reviewed acceptance criteria. Requalify the combined candidate on the
+standard public runner before considering any merge. No paid runners or
+private Apple code were used.

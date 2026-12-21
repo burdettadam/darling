@@ -72,7 +72,23 @@ run_logged() {
             if (( status == 0 )); then
                 tail -n 15 "$work/logs/$label.log"
             else
-                tail -n 180 "$work/logs/$label.log"
+                # Keep the first actionable diagnostics, not just the last
+                # lines of a parallel build. Reuse the managed-exec renderer;
+                # treat the contents strictly as data in the workflow log.
+                python3 -I -B - "$recipe/build-diagnostics.py" "$work/logs/$label.log" <<'PY_DIAGNOSTICS' || \
+                    printf 'Diagnostic rendering failed; full phase log retained.\n' >&2
+import runpy
+import secrets
+import sys
+
+token = secrets.token_hex(16)
+print('::stop-commands::' + token, flush=True)
+try:
+    render = runpy.run_path(sys.argv[1])['render_build_diagnostics']
+    print(render(sys.argv[2]), end='', flush=True)
+finally:
+    print('::' + token + '::', flush=True)
+PY_DIAGNOSTICS
             fi
             ;;
     esac
