@@ -1047,7 +1047,8 @@ std::string returningReceipt() {
     require(capture.attempt == 2 && capture.image_sequence == 2 && capture.exec_sequence == 2 &&
         capture.capture_count == 1 && capture.active_call_matches_request && capture.current_selection_observed &&
         capture.capture_unpublished && capture.supplied_domain_matches_selected && capture.domain_idle_before &&
-        capture.admission_observed == Admission::Accepted && capture.completed && !capture.seal_attempted,
+        capture.admission_observed == Admission::Accepted && capture.completed && !capture.seal_attempted &&
+        capture.pre_completion_credentials_same,
         "fresh B completed through the unchanged retained submission and actual Checkin");
 #define CAPTURE_NUMBER(name) submission.number(#name, capture.name)
 #define CAPTURE_FLAG(name) submission.flag(#name, capture.name)
@@ -1055,7 +1056,7 @@ std::string returningReceipt() {
     CAPTURE_FLAG(active_call_matches_request); CAPTURE_FLAG(current_selection_observed); CAPTURE_FLAG(capture_unpublished);
     CAPTURE_FLAG(supplied_domain_matches_selected); CAPTURE_FLAG(domain_idle_before);
     submission.number("admission_observed", static_cast<uint32_t>(capture.admission_observed));
-    CAPTURE_FLAG(completed); CAPTURE_FLAG(seal_attempted);
+    CAPTURE_FLAG(completed); CAPTURE_FLAG(seal_attempted); CAPTURE_FLAG(pre_completion_credentials_same);
 #undef CAPTURE_NUMBER
 #undef CAPTURE_FLAG
     output.member("replacement_submission", submission.finish());
@@ -1172,7 +1173,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                                 NativeSubmissionObserver::Mode::Observe, process, thread, childPid),
                                 "arm one fixture submission observer for the exact live pre-exec guest");
                         if (returningExec)
-                            require(NativeSubmissionObserver::armReturning(process, thread, childPid, returningStage),
+                            require(NativeSubmissionObserver::armReturning(process, thread, childPid, returningStage,
+                                initialExec.credentials, initialExec.tainted),
                                 "arm read-only exact returning-exec RPC and pending-owner observations");
                         if (contextLifecycle) {
                             lifecycle = std::make_unique<OwnedContextLifecycle>(process, thread);
@@ -1220,13 +1222,9 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                             currentMemory.memoryDevice == oldMemory.memoryDevice && currentMemory.memoryInode == oldMemory.memoryInode;
                         const auto& prior = initialExec.credentials;
                         const auto& current = after.credentials;
-                        held.committed_credentials_same = current.eternal_id == prior.eternal_id &&
-                            current.real_uid == prior.real_uid && current.effective_uid == prior.effective_uid &&
-                            current.saved_uid == prior.saved_uid && current.real_gid == prior.real_gid &&
-                            current.effective_gid == prior.effective_gid && current.saved_gid == prior.saved_gid &&
-                            current.is_64_bit == prior.is_64_bit && after.tainted == initialExec.tainted;
-                        held.groups_same = current.group_count == prior.group_count &&
-                            std::equal(current.groups, current.groups + current.group_count, prior.groups);
+                        held.committed_credentials_same = NativeSubmissionObserver::sameCommittedIDs(current, prior) &&
+                            after.tainted == initialExec.tainted;
+                        held.groups_same = NativeSubmissionObserver::sameGroups(current, prior);
                         held.signing_same = sameSigningState(after.signing, initialExec.signing);
                         held.accepted_signing_same = after.acceptedSigningImage && initialExec.acceptedSigningImage;
                         held.image_sequence = after.memory.binding.imageSequence;

@@ -260,6 +260,17 @@ def select_links(runtime, prefix, guest, recorded, mode_selection, *, expected_o
             raise ValueError('Hard-link copy-up requires absent upper names before preparation')
     selection = links_selection(prefix, guest, recorded, mode_selection)
     # Prefix setup can mirror the directory without copying either file.
+    # Record the lower mount's actual read-only flag too: OverlayFS treating
+    # a lower layer as immutable is not equivalent to ST_RDONLY on that
+    # underlying directory. Keep these observations out of the receipt.
+    lower_parent = contained_path(runtime, guest)
+    try:
+        read_only = bool(os.statvfs(lower_parent).f_flag & os.ST_RDONLY)
+        print(f'COPY_UP_LOWER_PARENT native_mount_read_only={int(read_only)}',
+              file=sys.stderr)
+    except OSError as error:
+        print(f'COPY_UP_LOWER_PARENT native_mount_read_only=unknown errno={error.errno}',
+              file=sys.stderr)
     # Report native evidence separately from the guest ownership assertion.
     try:
         parent = contained_path(prefix, guest).lstat()

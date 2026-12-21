@@ -358,3 +358,23 @@ Run 50862267358 passed post-merge native and guest regression coverage. Run
 qualification workflow. Its staging receipt binds 52 guest files (24,564,768
 bytes) and 7 native files (6,831,696 bytes). Selected runtime execution remains
 unqualified, so adapter activation and fallback removal remain gated.
+
+### Same-build selected-shaped runtime preflight
+
+The next gate joins the installed guest parser's measured closure to the
+freshly built and installed mldr from the same CLI build. It reuses the
+existing initial-Mach-O loader packager, including its fixed ELF interpreter
+and RPATH, and validates the resulting guest tree with the existing runtime
+manifest contract. The native library closures are combined by load name and
+exact source identity, size and digest; conflicts and missing libraries
+refuse staging. Neither the parser nor the bridge can be substituted by a
+different built artifact.
+
+The staged native lookup is tested with the existing mldr host wrapper
+lookup, the staged ELF loader and the staged library directory. An actual
+mapped-library check rejects resolution outside that directory. The local
+bridge lookup and ABI refusal passed; deliberately removing the staged
+libblkid correctly refused the host fallback. Eight local packaging controls
+passed. Real same-build CLI packaging is covered by the subsequent hosted
+guest job. This preflight still does not admit the joined payload, bind the
+selected execution profile, or qualify the parser under managed authority.
