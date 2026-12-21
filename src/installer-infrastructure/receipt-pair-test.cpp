@@ -49,5 +49,13 @@ int main(int argc,char** argv) {
     after.bom=ReceiptImage{};
     {JournalAttempt attempt(db,id,"/","3");attempt.applying();attempt.publishing();attempt.publish(dir,id,after);attempt.committed();}
     auto actual=readReceiptPair(dir,id);assert(equal(actual.plist,after.plist)&&!actual.bom.present);
+    {
+        JournalLease hold(db);
+        InstallJournal(db).requireResolved();
+        publishReceiptPair(dir,id,before);
+        publishReceiptPair(dir,id,ReceiptPair{});
+        auto removed=readReceiptPair(dir,id);
+        assert(!removed.plist.present && !removed.bom.present);
+    }
     std::cout<<"Receipt pair replay, lease exclusion and BOM absence passed\n";
 }
