@@ -217,7 +217,7 @@ for src in "$root/tests/mldr/emu_backend_paths.c" "$emu_dir/emu_elfcalls.c" "$em
 done
 obj=$out/emu_backend_paths_obj/emu_engine.cpp.o
 "$cxx" -std=c++17 -g -O2 -fPIC -D_GNU_SOURCE -DMLDR_BUILD -DINSTALL_PREFIX='"/usr"' -pthread \
-	"-I$root/src/startup" "-I$root/src/startup/mldr" "-I$root/src/startup/mldr/include" -c -o "$obj" "$emu_dir/emu_engine.cpp" \
+	"-I$root/src/startup" "-I$root/src/startup/mldr" "-I$root/src/startup/mldr/include" "-I$root/src/external/darlingserver/include" -c -o "$obj" "$emu_dir/emu_engine.cpp" \
 	>> "$out/emu_backend_paths_obj.log" 2>&1 || emu_backend_paths_ok=0
 emu_backend_paths_objs+=("$obj")
 if [ $emu_backend_paths_ok = 1 ]; then

@@ -12,7 +12,7 @@
 // Scope: static ET_EXEC ELF32 programs, one thread, no signals. Build: tests/mldr/build-emu-i386-run.sh. FEXCore
 // refuses a host whose page size is not 4 KiB: run it in a 4 KiB-page kernel (a muvm guest on a 16 KiB host).
 
-#include <elf.h>
+#include "guest_elf.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <pthread.h>
@@ -42,19 +42,16 @@ static long map_guest(struct emu_guest_space32* space, uint32_t addr, uint32_t l
 // Maps the PT_LOAD segments, returns the entry point (0 on failure) and the end of the image in *image_end.
 static uint32_t load_elf32(struct emu_guest_space32* space, int fd, uint32_t* image_end)
 {
-	Elf32_Ehdr eh;
-	if (pread(fd, &eh, sizeof(eh), 0) != (ssize_t)sizeof(eh) || memcmp(eh.e_ident, ELFMAG, SELFMAG) != 0 ||
-	    eh.e_ident[EI_CLASS] != ELFCLASS32 || eh.e_machine != EM_386 || eh.e_type != ET_EXEC) {
+	struct guest_elf image __attribute__((cleanup(guest_elf_close))) = {0};
+	if (guest_elf_open(&image, fd, ELFCLASS32) != 0) {
 		fprintf(stderr, "[emu_i386_run] not a static i386 ET_EXEC ELF\n");
 		return 0;
 	}
 	*image_end = 0;
-	for (unsigned i = 0; i < eh.e_phnum; i++) {
-		Elf32_Phdr ph;
-		if (pread(fd, &ph, sizeof(ph), eh.e_phoff + (off_t)i * eh.e_phentsize) != (ssize_t)sizeof(ph)) {
-			fail("read program header");
+	for (size_t i = 0; i < image.count; ++i) {
+		GElf_Phdr ph;
+		if (!gelf_getphdr(image.file, i, &ph))
 			return 0;
-		}
 		if (ph.p_type != PT_LOAD)
 			continue;
 		const uint32_t start = ph.p_vaddr & ~4095u;
@@ -76,7 +73,7 @@ static uint32_t load_elf32(struct emu_guest_space32* space, int fd, uint32_t* im
 		if (end > *image_end)
 			*image_end = end;
 	}
-	return eh.e_entry;
+	return image.header.e_entry;
 }
 
 // A number no kernel has, which the harness answers itself: it tries to start a second guest thread from inside the

@@ -10,7 +10,7 @@
 //
 // Build: tests/mldr/build-emu-i386-run.sh. Run in a 4 KiB-page kernel (FEXCore refuses 16 KiB hosts).
 
-#include <elf.h>
+#include "guest_elf.h"
 #include <fcntl.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -27,15 +27,14 @@ int main(int argc, char** argv)
 		return 2;
 	}
 	int fd = open(argv[1], O_RDONLY | O_CLOEXEC);
-	Elf64_Ehdr eh;
-	if (fd < 0 || pread(fd, &eh, sizeof(eh), 0) != (ssize_t)sizeof(eh) || memcmp(eh.e_ident, ELFMAG, SELFMAG) != 0 ||
-	    eh.e_ident[EI_CLASS] != ELFCLASS64 || eh.e_machine != EM_X86_64 || eh.e_type != ET_EXEC) {
+	struct guest_elf image __attribute__((cleanup(guest_elf_close))) = {0};
+	if (guest_elf_open(&image, fd, ELFCLASS64) != 0) {
 		fprintf(stderr, "[emu_x86_64_run] %s is not a static x86_64 ET_EXEC ELF\n", argv[1]);
 		return 1;
 	}
-	for (unsigned i = 0; i < eh.e_phnum; i++) {
-		Elf64_Phdr ph;
-		if (pread(fd, &ph, sizeof(ph), (off_t)(eh.e_phoff + i * eh.e_phentsize)) != (ssize_t)sizeof(ph))
+	for (size_t i = 0; i < image.count; ++i) {
+		GElf_Phdr ph;
+		if (!gelf_getphdr(image.file, i, &ph))
 			return 1;
 		if (ph.p_type != PT_LOAD)
 			continue;
@@ -75,7 +74,7 @@ int main(int argc, char** argv)
 
 	struct load_results lr;
 	memset(&lr, 0, sizeof(lr));
-	lr.entry_point = eh.e_entry;
+	lr.entry_point = image.header.e_entry;
 	lr.stack_top = (unsigned long)(uintptr_t)sp;
 	emu_start_main_thread(&lr);
 }

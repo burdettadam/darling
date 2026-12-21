@@ -36,13 +36,13 @@ done
 "$cxx" -std=c++17 -g -O2 -fPIC "${defs[@]}" -pthread "${inc[@]}" -c "$emu/emu_engine.cpp" -o "$out/obj/emu_engine.cpp.o"
 # the host heap below 4 GiB replaces the C library's malloc family, as in mldr (emu/emu_lowheap32.h)
 lowheap=(-Wl,--dynamic-list="$emu/lowheap.dynlist")
-"$cxx" -pthread "${objs[@]}" "$out/obj/emu_engine.cpp.o" "${lowheap[@]}" -ldl -o "$out/emu_i386_run"
+"$cxx" -pthread "${objs[@]}" "$out/obj/emu_engine.cpp.o" "${lowheap[@]}" -ldl -lelf -o "$out/emu_i386_run"
 
 "$cc" --target=i386-linux-gnu -m32 -static -nostdlib -ffreestanding -fno-pic -fno-stack-protector -fno-builtin \
 	-O1 -fuse-ld=lld -o "$out/emu_i386_guest" "$root/tests/mldr/emu_i386_guest.c"
 "$cc" -std=gnu11 -g -O2 -fPIC "${defs[@]}" -pthread "${inc[@]}" -c "$root/tests/mldr/emu_x86_64_run.c" -o "$out/obj/emu_x86_64_run.c.o"
 "$cxx" -pthread "$out/obj/emu_x86_64_run.c.o" "$out/obj/emu_syscall.c.o" "$out/obj/emu_elfcalls.c.o" \
-	"$out/obj/emu_guest_alloc32.c.o" "$out/obj/emu_guest_common.c.o" "$out/obj/emu_engine.cpp.o" -ldl -o "$out/emu_x86_64_run"
+	"$out/obj/emu_guest_alloc32.c.o" "$out/obj/emu_guest_common.c.o" "$out/obj/emu_engine.cpp.o" -ldl -lelf -o "$out/emu_x86_64_run"
 "$cc" --target=x86_64-linux-gnu -static -nostdlib -ffreestanding -fno-pic -fno-stack-protector -fno-builtin -O1 -fuse-ld=lld \
 	-o "$out/emu_x86_64_guest" "$root/tests/mldr/emu_x86_64_guest.c"
 
