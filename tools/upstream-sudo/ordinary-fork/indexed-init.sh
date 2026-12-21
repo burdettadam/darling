@@ -154,4 +154,8 @@ done
 test "$(stat -c '%u:%g:%a:%h' "$private/etc/sudoers")" = 1000:1000:600:1
 cmp /trial/stat-input/data/private/etc/sudoers "$private/etc/sudoers"
 echo INDEXED_SYSTEM_STATE_BACKING
+test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/ordinary)" = 1000:1000:600:1
+printf 'before' | cmp - /trial/stat-input/data/ordinary
+printf 'after-write' | cmp - /mnt/stat-fixture/data/ordinary
+echo INDEXED_ORDINARY_EDIT
 echo INDEXED_PRIVATE_BACKING

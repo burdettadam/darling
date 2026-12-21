@@ -178,7 +178,7 @@ def validate_indexed(boot, serial):
                         for case in INDEXED_CASES)
     expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_UNMOUNTED verify',
                      'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
-                     'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
+                     'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_ORDINARY_EDIT', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
     require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
     for line, pattern in zip(markers, expected):
         require(re.fullmatch(pattern, line) is not None, 'expected indexed guest marker ' + pattern)
@@ -547,6 +547,7 @@ def main():
             report['private_stat_after_server_restart'] = True
             report['private_sudoers_stat_and_read_refusal'] = True
             report['private_system_state_after_restart'] = True
+            report['private_server_edit_after_restart'] = True
             report['indexed_ownership_prepare_verify'] = True
             report['indexed_guest_after_overlay_remount'] = True
             report['stopped_layer_checks'] = ['prepare', 'verify']

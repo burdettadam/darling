@@ -8,6 +8,7 @@ darling_declare_guest_metadata(PATH data TYPE directory UID 60010 GID 60020 MODE
 foreach(name IN ITEMS source alias)
     darling_declare_guest_metadata(PATH data/${name} TYPE file UID 60010 GID 60020 MODE 0644 COMPONENT ownership)
 endforeach()
+darling_declare_guest_metadata(PATH data/ordinary TYPE file UID 1000 GID 1000 MODE 0640 COMPONENT ownership)
 darling_declare_sudoers_file(ownership data/sudoers)
 foreach(path IN ITEMS private private/etc private/var private/var/db private/var/run)
     darling_declare_guest_metadata(PATH data/${path} TYPE directory UID 0 GID 0 MODE 0755 COMPONENT ownership)
