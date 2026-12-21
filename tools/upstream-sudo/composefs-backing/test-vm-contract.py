@@ -1109,6 +1109,7 @@ class ContractTests(unittest.TestCase):
                 ('push', critical + ' [ci timing-profile-only]', ['timing-profile']),
                 ('push', critical + ' [ci authority-cache-only]', ['authority-cache']),
                 ('push', critical + ' [ci initrd-fast-only]', ['initrd-fast']),
+                ('push', critical + ' [ci core-targets-only]', ['server-all-cache', 'icu-unity2']),
                 ('push', '[ci critical-path-benchmark]', ['']),
                 ('push', critical + ' [ci ordinary-group]', ['']),
                 ('workflow_dispatch', critical, ['']),
@@ -1232,7 +1233,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in ('icu-pipe', 'cmake-cache', 'server-cache') else '')
                 self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
         for lane in ('critical-baseline', 'icu-pch', 'libcxx-cache', 'server-objects',
-                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache', 'initrd-fast'):
+                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache', 'initrd-fast', 'server-all-cache', 'icu-unity2'):
             with self.subTest(critical_lane=lane):
                 def selected(key):
                     return evaluate(key, 'push', 'selected',
@@ -1245,11 +1246,26 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('NATIVE_CONTRACT_BATCH'), 'true')
                 self.assertTrue(selected('WIDE_SOURCE_BATCHES'))
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in
-                    ('icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache') else 'cmake-cache')
+                    ('icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache', 'server-all-cache', 'icu-unity2') else 'cmake-cache')
         report = workflow.split('      - name: Report fresh Ninja target timings', 1)[1].split('      - name:', 1)[0]
         self.assertIn("steps.core.outcome == 'success' && env.CORE_GENERATOR == 'ninja'", report)
         self.assertIn('--ninja-timings', report)
         self.assertIn('|| echo', report)
+
+    def test_core_target_benchmarks_preserve_independent_defaults(self):
+        root = HERE.parents[2]
+        cmake = (root / 'CMakeLists.txt').read_text()
+        server = cmake.split('STREQUAL "server-all-cache"', 1)[1].split('elseif (', 1)[0]
+        self.assertIn('PROPERTY BUILDSYSTEM_TARGETS', server)
+        self.assertIn('TYPE', server)
+        self.assertIn('STREQUAL "EXECUTABLE"', server)
+        self.assertIn('^dserver_.+_test$', server)
+        self.assertNotIn('EXCLUDE_FROM_ALL', server)
+        self.assertNotIn('target_compile_options', server)
+        icu = cmake.split('STREQUAL "icu-unity2"', 1)[1].split('elseif (', 1)[0]
+        self.assertIn('set_target_properties(icucore PROPERTIES UNITY_BUILD ON', icu)
+        self.assertIn('UNITY_BUILD_BATCH_SIZE 2', icu)
+        self.assertNotIn('target_compile_options', icu)
 
     def test_validated_native_compiler_default_keeps_benchmark_controls_isolated(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()

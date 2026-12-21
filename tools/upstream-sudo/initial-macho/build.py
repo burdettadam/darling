@@ -866,7 +866,7 @@ def main():
     parser.add_argument('--local-dependency-batches', action='store_true',
                         help='experimental target-local dependency inventory partitions')
     parser.add_argument('--wide-source-batches', action='store_true', help='experiment with interleaved sibling source hashing')
-    parser.add_argument('--ci-core-optimization', choices=('icu-pipe', 'cmake-cache', 'server-cache', 'icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache'))
+    parser.add_argument('--ci-core-optimization', choices=('icu-pipe', 'cmake-cache', 'server-cache', 'icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache', 'server-all-cache', 'icu-unity2'))
     parser.add_argument('--inventory-workers', type=int, choices=(6,))
     parser.add_argument('--ci-core-cache', type=Path)
     parser.add_argument('--profile-compiles', action='store_true', help='report aggregate compiler CPU by target')
@@ -969,7 +969,7 @@ def build(args, *, shared=None):
             not work.is_relative_to(output) and not output.is_relative_to(work), 'fresh ordinary out-of-source core build required')
     optimization = getattr(args, 'ci_core_optimization', None)
     cache = getattr(args, 'ci_core_cache', None)
-    require(bool(cache) == (optimization in ('cmake-cache', 'server-cache', 'icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache')), 'invalid experimental cache selection')
+    require(bool(cache) == (optimization in ('cmake-cache', 'server-cache', 'icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache', 'server-all-cache', 'icu-unity2')), 'invalid experimental cache selection')
     if optimization:
         require(os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and args.selected_fork,
                 'experimental optimization requires selected hosted qualification')
