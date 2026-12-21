@@ -193,6 +193,15 @@ cleanup:
 /* The isolated build exports fixed-path hooks for both stat layouts and
  * separately opts public stat/lstat into authenticated pathname dispatch.
  * The ordinary Mach-O caller also checks the exported libc entry points. */
+#if defined(DARLING_POLICY_DISK_GENERATION_B)
+#ifndef DARLING_POLICY_DISK_IMAGE_PARSER
+#error "Only the selected disk caller can request generation B"
+#endif
+enum { config_uid = 1000, config_gid = 889 };
+#else
+enum { config_uid = 999, config_gid = 888 };
+#endif
+
 static int readonly_stat_command(void)
 {
     _Static_assert(sizeof(struct stat) == 144 && sizeof(((struct stat*)0)->st_ino) == 8,
@@ -207,7 +216,7 @@ static int readonly_stat_command(void)
     memset(&again, 0x6d, sizeof(again));
     int result = probe(&first);
     if (result || first.st_dev != 301 || !first.st_ino || first.st_nlink != 1 ||
-        first.st_uid != 999 || first.st_gid != 888 || first.st_mode != S_IFREG ||
+        first.st_uid != config_uid || first.st_gid != config_gid || first.st_mode != S_IFREG ||
         first.st_size != 42 || first.st_blksize != 4096 || first.st_blocks != 8 ||
         first.st_rdev != 0 || first.st_flags != 0 || first.st_gen != 57 ||
         first.st_birthtimespec.tv_sec != 0 || first.st_birthtimespec.tv_nsec != 0) {
@@ -355,7 +364,7 @@ static int readonly_stat_command(void)
         fputs("FAIL exported Mach-O relative parent chdir\n", stderr);
         return 1;
     }
-    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1 path_stat_dispatch=1 cwd_path_stat=1");
+    printf("MACH_READONLY_STAT device=301 uid=%d gid=%d size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1 path_stat_dispatch=1 cwd_path_stat=1\n", config_uid, config_gid);
     return fflush(stdout) == 0 ? 0 : 1;
 }
 #endif
@@ -512,7 +521,7 @@ static int regular_file_command(void)
         fcntl(cloexec, F_GETFD) == FD_CLOEXEC, "plain and CLOEXEC open preserve requested slot flags");
     FILE_REQUIRE(fstat(file, &state) == 0 && fstat(cloexec, &alias_state) == 0 &&
         S_ISREG(state.st_mode) && state.st_size == sizeof(file_contents) - 1 &&
-        state.st_dev == 301 && state.st_uid == 999 && state.st_gid == 888 &&
+        state.st_dev == 301 && state.st_uid == config_uid && state.st_gid == config_gid &&
         state.st_dev == alias_state.st_dev && state.st_ino == alias_state.st_ino &&
         (fcntl(file, F_GETFL) & O_ACCMODE) == O_RDONLY, "regular descriptor metadata and access");
     errno = 0;

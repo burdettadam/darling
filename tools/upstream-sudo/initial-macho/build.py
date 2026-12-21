@@ -121,7 +121,10 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
             configuration = tuple('-DCOMPONENTS=cli' if item == '-DCOMPONENTS=core' else item
                                   for item in configuration) + ('-DWITH_GUEST_BLKID_SNAPSHOT=ON', '-DMACFORK_BUILD_REZ=ON',
                                                             '-DDARLING_BUILD_MESSAGE_QUEUE_TESTS=ON')
+            configuration += ('-DDARLING_SELECTED_DISK_GENERATION=' + disk_image_generation,)
             selected_define += (contract.DISK_DEFINE,)
+            if disk_image_generation == 'b':
+                selected_define += (contract.DISK_B_DEFINE,)
         return (configuration + ('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON',) + selected_configuration,
                 'caller-path-queries', defines + ('-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1',) + selected_define)
     if directory_enumeration:

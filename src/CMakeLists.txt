@@ -610,6 +610,9 @@ if (COMPONENT_cli)
 				DARLING_POLICY_STARTUP_PIPE_STREAMS=1 DARLING_POLICY_PUBLIC_FILE_READ=1
 				DARLING_POLICY_PUBLIC_DIRECTORY=1 DARLING_POLICY_PUBLIC_ENUMERATION=1
 				DARLING_POLICY_PUBLIC_PATH_QUERIES=1 DARLING_POLICY_DISK_IMAGE_PARSER=1)
+			if (DARLING_SELECTED_DISK_GENERATION STREQUAL "b")
+				target_compile_definitions(guest-dmg-selected-caller PRIVATE DARLING_POLICY_DISK_GENERATION_B=1)
+			endif()
 			target_link_libraries(guest-dmg-selected-caller darling-dmg darling-dmg-probe cxx)
 			set_target_properties(guest-dmg-selected-caller PROPERTIES EXCLUDE_FROM_ALL TRUE)
 		endfunction()

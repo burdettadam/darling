@@ -1603,6 +1603,9 @@ class PayloadControls(unittest.TestCase):
         self.assertIn('-DCOMPONENTS=cli', config)
         self.assertIn('-DWITH_GUEST_BLKID_SNAPSHOT=ON', config)
         self.assertEqual(defines.count(c.DISK_DEFINE), 1)
+        self.assertIn(c.DISK_B_DEFINE, defines)
+        self.assertIn('-DDARLING_SELECTED_DISK_GENERATION=b', config)
+        self.assertNotIn(c.DISK_B_DEFINE, builder.build_profile(True, **options, disk_image_generation='a')[2])
         for change in (dict(disk_image_generation='c'), dict(path_queries=False),
                        dict(ordinary_replacement=True), dict(selected_fork=True)):
             with self.subTest(change=change), self.assertRaises(ValueError):
@@ -1665,10 +1668,13 @@ class PayloadControls(unittest.TestCase):
                    for path, row in corpus.declarations('b').items()]
         for row in result['cases']:
             row.update(disk_image_generation='b', disk_output=receipt if row['name'] == 'signed' else None)
-        stdout = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES,
+        stdout = ('\n'.join((f.POLICY, f.MEMORY, f.expected_stat('b'), f.STREAMS, f.FILES,
             f.DIRECTORIES, f.ENUMERATION, f.PATH_QUERIES, *receipt)) + '\n').encode()
         result['cases'][0]['native']['startup_streams'].update(
             stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        with self.assertRaises(ValueError):
+            f.validate_result(result, self.binding)
+        result['cases'][0]['stat_output'] = f.expected_stat('b')
         f.validate_result(result, self.binding)
         for kind in ('wrong-generation', 'missing-output', 'wrong-stream', 'refused-output'):
             changed = copy.deepcopy(result)

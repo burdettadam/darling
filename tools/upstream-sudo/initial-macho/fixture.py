@@ -54,7 +54,14 @@ ENUMERATION = ('MACH_DIRECTORY_ENUMERATION entries=102 libc=1 fdopendir=1 nested
                'eof=1 cleanup=1')
 PATH_QUERIES = ('MACH_PATH_QUERIES readlink=1 readlinkat=1 counts=1 faults=1 anchors=1 cwd=1 '
                 'access=1 credentials=1 groups=1 traversal=1 nofollow=1 readonly=1 cleanup=1')
-STAT = 'MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1 path_stat_dispatch=1 cwd_path_stat=1'
+STAT_TEMPLATE = 'MACH_READONLY_STAT device=301 uid={uid} gid={gid} size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1 path_stat_dispatch=1 cwd_path_stat=1'
+STAT = STAT_TEMPLATE.format(uid=999, gid=888)
+
+
+def expected_stat(disk_generation):
+    return STAT_TEMPLATE.format(uid=1000, gid=889) if disk_generation == 'b' else STAT
+
+
 REPLACEMENT_OUTPUT = contract.REPLACEMENT_OUTPUT
 CLOSED_STDERR_OUTPUT = (REPLACEMENT_OUTPUT[0], REPLACEMENT_OUTPUT[1] + ' stderr_closed=1', REPLACEMENT_OUTPUT[2])
 RETURNING_EXEC_OUTPUT = contract.RETURNING_EXEC_OUTPUT
@@ -186,12 +193,12 @@ class InitialActor(startup.Actor):
                 memory = raw.decode('ascii')
                 continue
             if raw.startswith(b'MACH_READONLY_STAT '):
-                require(policy == POLICY and memory == MEMORY and metadata is None and raw.decode('ascii') == STAT,
+                require(policy == POLICY and memory == MEMORY and metadata is None and raw.decode('ascii') == expected_stat(disk_generation),
                         'unexpected, premature or repeated guest stat output')
                 metadata = raw.decode('ascii')
                 continue
             if raw.startswith(b'MACH_STARTUP_STREAMS '):
-                require(startup_streams and metadata == STAT and streams is None and raw.decode('ascii') == STREAMS,
+                require(startup_streams and metadata == expected_stat(disk_generation) and streams is None and raw.decode('ascii') == STREAMS,
                         'unexpected, premature or repeated startup stream output')
                 streams = raw.decode('ascii')
                 continue
@@ -293,7 +300,7 @@ def validate_native(value, name, policy, memory, metadata, *, startup_streams=Fa
         type(value['child_status']) is int and value['child_status'] == (0 if name == 'signed' else 1 << 8) and
         policy == (POLICY if name == 'signed' else None) and
         memory == (MEMORY if name == 'signed' else None) and
-        metadata == (STAT if name == 'signed' else None) and
+        metadata == (expected_stat(disk_generation) if name == 'signed' else None) and
         value['public_guest_file_syscalls_qualified'] is False and value['managed_exec_qualified'] is False,
         'initial image signature, termination, credentials, guest memory result or qualification differ')
     if startup_streams:
@@ -339,7 +346,7 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
             value['guest_contract_completed'] is (name == 'signed' or
                 (name in contract.ORDINARY_CASES and name not in (contract.REFUSAL_CASE, contract.SUDO_CASE, contract.INVALID_PARSER_CASE))),
             'startup stream handoff, guest execution or endpoint retirement is incomplete')
-    stdout = ((POLICY + '\n' + MEMORY + '\n' + STAT + '\n' + STREAMS + '\n' +
+    stdout = ((POLICY + '\n' + MEMORY + '\n' + expected_stat(disk_generation) + '\n' + STREAMS + '\n' +
                (FILES + '\n' if regular_file_read else '') +
                (DIRECTORIES + '\n' if directory_descriptions else '') +
                (ENUMERATION + '\n' if directory_enumeration else '') +
