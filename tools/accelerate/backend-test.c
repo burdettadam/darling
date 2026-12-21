@@ -36,7 +36,27 @@ static int blas(void) {
     double diag[]={3,0,0,2}, sing[2], u[4], vt[4];
     CHECK(da_dgesvd('A','A',2,2,diag,2,sing,u,2,vt,2,dw,64,&info) && info==0);
     CHECK(fabs(sing[0]-3)<1e-12 && fabs(sing[1]-2)<1e-12);
+    // Real provider level-1 routines, including negative increments and
+    // gaps that must never be written.
+#define CHECK_L1(p,t) do { \
+    t x[] = {1,-2,3}, y[] = {10,99,20,99,30,99}, result=-99; \
+    CHECK(da_##p##axpy(3,2,x,-1,y,2)); \
+    CHECK(y[0]==16 && y[2]==16 && y[4]==32 && y[1]==99 && y[5]==99); \
+    CHECK(da_##p##dot(3,x,-1,y,2,&result) && result==48); \
+    CHECK(da_##p##asum(3,x,1,&result) && result==6); \
+    CHECK(da_##p##nrm2(3,x,1,&result) && fabs(result-sqrt(14.0))<1e-6); \
+    CHECK(da_##p##scal(3,.5,y,2) && y[0]==8 && y[2]==8 && y[4]==16 && y[1]==99); \
+    CHECK(da_##p##copy(3,x,-1,y,2) && y[0]==3 && y[2]==-2 && y[4]==1 && y[3]==99); \
+} while(0)
+    CHECK_L1(s,float);
+    CHECK_L1(d,double);
+#undef CHECK_L1
+    double dot=-1;
+    float sdot=-1;
+    CHECK(da_dsdot(3,loss,1,ones,1,&dot) && dot==1);
+    CHECK(da_sdsdot(3,.5f,loss,1,ones,1,&sdot) && sdot==1.5f);
     puts("PASS OpenBLAS: GEMM, GEMV, SYRK, precise float cancellation, SPOSV, SSYEV, DSYSV, DGESVD");
+    puts("PASS OpenBLAS: typed level-1 real copy, AXPY, SCAL, DOT, ASUM, NRM2 and mixed precision");
     return 0;
 }
 static int yuv(void) {

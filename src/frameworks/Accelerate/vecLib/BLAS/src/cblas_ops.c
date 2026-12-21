@@ -465,3 +465,46 @@ void cblas_dsyrk_newlapack(enum CBLAS_ORDER order, enum CBLAS_UPLO uplo, enum CB
     int n, int k, double alpha, const double *a, int lda, double beta, double *c, int ldc) {
     cblas_dsyrk(order,uplo,trans,n,k,alpha,a,lda,beta,c,ldc);
 }
+
+
+// Typed level-1 facades replace the pointer-returning CBLAS stubs.
+// Netlib CBLAS supports negative increments for binary vector operations;
+// SCAL, ASUM and NRM2 have a neutral result for nonpositive increments.
+// A missing provider retains the previously unsupported behavior.
+// Unpack parenthesised arguments for the shared backend call.
+#define BLAS_ARGS(...) __VA_ARGS__
+#define CBLAS_LEVEL1_VOID(name, params, args, inactive, bad) \
+void cblas_##name params { \
+    if (inactive) return; \
+    if (bad) { blas_report_null_error("cblas_" #name, "vector"); return; } \
+    if (!DA_TRY(name, BLAS_ARGS args)) fprintf(stderr, "vecLib BLAS: cblas_" #name " requires the OpenBLAS backend\n"); \
+} \
+void cblas_##name##_newlapack params BLAS_NEWLAPACK_ASM(cblas_##name); \
+void cblas_##name##_newlapack params { cblas_##name args; }
+
+#define CBLAS_LEVEL1_VALUE(name, t, params, args, neutral, inactive, bad) \
+t cblas_##name params { \
+    t result = neutral; \
+    if (inactive) return result; \
+    if (bad) { blas_report_null_error("cblas_" #name, "vector"); return result; } \
+    if (!DA_TRY(name, BLAS_ARGS args, &result)) fprintf(stderr, "vecLib BLAS: cblas_" #name " requires the OpenBLAS backend\n"); \
+    return result; \
+} \
+t cblas_##name##_newlapack params BLAS_NEWLAPACK_ASM(cblas_##name); \
+t cblas_##name##_newlapack params { return cblas_##name args; }
+
+#define CBLAS_LEVEL1_REAL(p,t) \
+CBLAS_LEVEL1_VOID(p##axpy, (int n,t alpha,const t *x,int incx,t *y,int incy), (n,alpha,x,incx,y,incy), (n<=0 || alpha==0 || !incx || !incy), (!x || !y)) \
+CBLAS_LEVEL1_VOID(p##copy, (int n,const t *x,int incx,t *y,int incy), (n,x,incx,y,incy), (n<=0 || !incx || !incy), (!x || !y)) \
+CBLAS_LEVEL1_VOID(p##scal, (int n,t alpha,t *x,int incx), (n,alpha,x,incx), (n<=0 || incx<=0), (!x)) \
+CBLAS_LEVEL1_VALUE(p##dot, t, (int n,const t *x,int incx,const t *y,int incy), (n,x,incx,y,incy), 0, (n<=0 || !incx || !incy), (!x || !y)) \
+CBLAS_LEVEL1_VALUE(p##asum, t, (int n,const t *x,int incx), (n,x,incx), 0, (n<=0 || incx<=0), (!x)) \
+CBLAS_LEVEL1_VALUE(p##nrm2, t, (int n,const t *x,int incx), (n,x,incx), 0, (n<=0 || incx<=0), (!x))
+CBLAS_LEVEL1_REAL(s, float)
+CBLAS_LEVEL1_REAL(d, double)
+CBLAS_LEVEL1_VALUE(dsdot, double, (int n,const float *x,int incx,const float *y,int incy), (n,x,incx,y,incy), 0, (n<=0 || !incx || !incy), (!x || !y))
+CBLAS_LEVEL1_VALUE(sdsdot, float, (int n,float alpha,const float *x,int incx,const float *y,int incy), (n,alpha,x,incx,y,incy), alpha, (n<=0 || !incx || !incy), (!x || !y))
+#undef CBLAS_LEVEL1_REAL
+#undef CBLAS_LEVEL1_VALUE
+#undef CBLAS_LEVEL1_VOID
+#undef BLAS_ARGS

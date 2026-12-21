@@ -194,3 +194,43 @@ Provenance: the pinned BSD-3-Clause PocketFFT header and public numerical
 contracts, existing Darling tests and independently evaluated transforms;
 no private Apple code was used. OpenBLAS/LAPACKE and libyuv remain external
 system libraries.
+
+## Milestone 5 — correct native profile selection and remove level-1 stubs
+
+Reconciled with sudo-managed-exec through `80120fb20b01de251d58187abe956a9e8eed5ace`
+(the default disk-image adapter and bound ownership inventory). Host qualification #6 on `265e8af2`
+passed the real provider, packaging and benchmark steps. Guest #4 and
+integrated sudo #175 were still executing when this candidate was prepared.
+
+Guest #1 completed its build and host tests, but exited during silent
+guest preflight, before invoking any guest suite. Inspection found a
+native packaging bug: the top-level project sets `x86-64`, whereas
+mldr's companion selector accepted only `x86_64`. The selector now uses
+Darling's existing processor normalization. The host fixture exercises
+the **same** selection file, including x86-64, x86_64, AMD64, unsupported
+targets and opt-out. The guest workflow builds the actual companion
+target before the full build and checks installed artifacts explicitly.
+The old run did not identify the failing preflight command, so only the
+new guest run can confirm the observed failure is resolved.
+
+Removed 14 untyped real CBLAS Level 1 stubs (84 lines), replacing them
+with typed OpenBLAS calls and LP64 NEWLAPACK aliases: AXPY, COPY, SCAL,
+DOT, ASUM, NRM2 in both precisions, DSDOT and SDSDOT. Direct provider and
+public API tests cover scalar results, negative increments, padding and
+neutral edges. No new math kernel or duplicate DSDOT resolver. The
+existing float GEMV shares the same cached provider symbol. Unsupported
+slices and absent providers do not claim successful numerical work.
+Other unimplemented signatures, incompatible numerical operations,
+exact/realtime FFT behavior, and fallback paths with distinct supported
+semantics are deliberately retained.
+
+The generated ELF wrapper pipeline was reviewed; it is not yet a
+drop-in replacement for this internal optional native companion across
+independent/native Debian builds and all Mach-O slices. Keep the small
+adapter boundary until that path can satisfy the same packaging,
+fallback and slice contracts; do not replace working compatibility
+semantics merely to delete lines.
+
+Local host-only qualification and benchmark do not satisfy the guest
+and integrated sudo merge gates. Report those on the exact published
+candidate, using standard public GitHub-hosted runners only.

@@ -16,9 +16,26 @@ mkdir -p "$out/cmake"
 cat >"$out/cmake/CMakeLists.txt" <<CMAKE
 cmake_minimum_required(VERSION 3.13)
 project(accelerate_package_fixture CXX)
-add_subdirectory("$PWD/$B" backend)
+include("$PWD/cmake/architecture.cmake")
+set(CMAKE_SYSTEM_PROCESSOR "\${TEST_PROCESSOR}")
+set(DARLING_ACCELERATE_BACKENDS "\${TEST_ENABLED}")
+include("$PWD/$B/select.cmake")
+if(TEST_EXPECTED AND NOT TARGET darling-accelerate-elf)
+    message(FATAL_ERROR "Missing selected native Accelerate target for \${TEST_PROCESSOR}")
+elseif(NOT TEST_EXPECTED AND TARGET darling-accelerate-elf)
+    message(FATAL_ERROR "Unexpected native Accelerate target for \${TEST_PROCESSOR}")
+endif()
 CMAKE
-cmake -S "$out/cmake" -B "$out/native-build" -DCMAKE_CXX_COMPILER="$cxx" -DCMAKE_INSTALL_PREFIX=/usr
+cmake -S "$out/cmake" -B "$out/native-build" -DCMAKE_CXX_COMPILER="$cxx" -DCMAKE_INSTALL_PREFIX=/usr \
+  -DTEST_PROCESSOR=x86-64 -DTEST_ENABLED=ON -DTEST_EXPECTED=ON
+# Exercise the exact mldr selection for equivalent spellings, unsupported
+# architectures and opt-out, rather than bypassing it in a standalone build.
+for profile in x86_64:ON:ON AMD64:ON:ON aarch64:ON:OFF i386:ON:OFF x86-64:OFF:OFF; do
+  IFS=: read -r processor enabled expected <<<"$profile"
+  cmake -S "$out/cmake" -B "$out/config-$profile" -DCMAKE_CXX_COMPILER="$cxx" \
+    -DTEST_PROCESSOR="$processor" -DTEST_ENABLED="$enabled" -DTEST_EXPECTED="$expected"
+done
+echo 'PASS normalized native Accelerate selection and opt-out'
 cmake --build "$out/native-build" --parallel 2
 DESTDIR="$out/native-stage" cmake --install "$out/native-build" --component core_native
 DESTDIR="$out/indep-stage" cmake --install "$out/native-build" --component core
@@ -78,5 +95,7 @@ env -u LD_LIBRARY_PATH "$out/pocketfft-test"
 "$cc" -O2 "${inc[@]}" -I"$BLAS/include" -c "$BLAS/src/cblas_ops.c" -o "$out/cblas.o"
 "$cxx" "$out"/{public,cblas,fft-direct,pocketfft}.o -lm -ldl -pthread -o "$out/public"
 "$out/public"
+"$cc" -O2 "${inc[@]}" -I"$BLAS/include" tools/accelerate/level1-test.c "$out/cblas.o" -lm -ldl -pthread -o "$out/level1"
+"$out/level1"
 # The FFT dependency is not exported by the native companion anymore.
 if nm -D --defined-only "$out/libdarling-accelerate.so" | grep -E ' da_fft_'; then exit 1; fi

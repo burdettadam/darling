@@ -42,9 +42,7 @@ if (NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
 endif()
 
 add_subdirectory(host-heif)
-if (DARLING_ACCELERATE_BACKENDS AND CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64")
-    add_subdirectory(host-accelerate)
-endif()
+include("${CMAKE_CURRENT_LIST_DIR}/host-accelerate/select.cmake")
 
 add_executable(mldr ${mldr_sources})
 if(DARLING_TEST_SELECTED_FORK_CHANNELS)

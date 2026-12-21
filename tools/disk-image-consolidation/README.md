@@ -452,3 +452,21 @@ Local contract tests passed (143 initial-Mach-O, 112 VM including one
 skip, 99 startup, six parser corpus controls). These tests do not establish
 actual selected execution, which must pass both hosted generation lanes.
 The adapter remains opt-in, and required legacy compatibility paths remain.
+
+
+### Default activation in the supported source-build profile
+
+New native Linux x86_64 builds with exactly the x86_64 guest slice, CLI
+enabled, and both native and Mach-O components built together use the
+snapshot adapter by default. Existing CMake caches retain an explicit
+OFF; reconfigure with `-UWITH_GUEST_BLKID_SNAPSHOT` to adopt the new
+default. `-DWITH_GUEST_BLKID_SNAPSHOT=OFF` remains an opt-out. Split
+Debian/RPM packaging, cross builds, universal builds, and imported or
+skipped darling-dmg units remain off. They cannot assemble the matched
+bridge and guest parser with this configuration. The guest qualification
+workflow now verifies the default instead of explicitly enabling it.
+Native and guest adapter rows share the same GPT type translation.
+The legacy reader paths remain necessary for compressed, oversized or
+otherwise unsupported inputs. Selected-authority generations still
+require their independent runtime receipts; default activation is not
+itself evidence that either lane has passed.

@@ -384,10 +384,10 @@ void* cblas_ctrmm(void);
 void* cblas_ctrmv(void);
 void* cblas_ctrsm(void);
 void* cblas_ctrsv(void);
-void* cblas_dasum(void);
-void* cblas_daxpy(void);
-void* cblas_dcopy(void);
-void* cblas_ddot(void);
+double cblas_dasum(int n, const double *x, int incx);
+void cblas_daxpy(int n, double alpha, const double *x, int incx, double *y, int incy);
+void cblas_dcopy(int n, const double *x, int incx, double *y, int incy);
+double cblas_ddot(int n, const double *x, int incx, const double *y, int incy);
 void* cblas_dgbmv(void);
 void cblas_dgemm(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE ta, enum CBLAS_TRANSPOSE tb,
     int m, int n, int k, double alpha, const double *a, int lda, const double *b, int ldb,
@@ -395,14 +395,14 @@ void cblas_dgemm(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE ta, enum CBLAS_TRA
 void cblas_dgemv(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE trans, int m, int n,
     double alpha, const double *a, int lda, const double *x, int incx, double beta, double *y, int incy);
 void* cblas_dger(void);
-void* cblas_dnrm2(void);
+double cblas_dnrm2(int n, const double *x, int incx);
 void* cblas_drot(void);
 void* cblas_drotg(void);
 void* cblas_drotm(void);
 void* cblas_drotmg(void);
 void* cblas_dsbmv(void);
-void* cblas_dscal(void);
-void* cblas_dsdot(void);
+void cblas_dscal(int n, double alpha, double *x, int incx);
+double cblas_dsdot(int n, const float *x, int incx, const float *y, int incy);
 void* cblas_dspmv(void);
 void* cblas_dspr(void);
 void* cblas_dspr2(void);
@@ -429,13 +429,13 @@ void* cblas_icamax(void);
 void* cblas_idamax(void);
 void* cblas_isamax(void);
 void* cblas_izamax(void);
-void* cblas_sasum(void);
-void* cblas_saxpy(void);
+float cblas_sasum(int n, const float *x, int incx);
+void cblas_saxpy(int n, float alpha, const float *x, int incx, float *y, int incy);
 void* cblas_scasum(void);
 void* cblas_scnrm2(void);
-void* cblas_scopy(void);
-void* cblas_sdot(void);
-void* cblas_sdsdot(void);
+void cblas_scopy(int n, const float *x, int incx, float *y, int incy);
+float cblas_sdot(int n, const float *x, int incx, const float *y, int incy);
+float cblas_sdsdot(int n, float alpha, const float *x, int incx, const float *y, int incy);
 void* cblas_sgbmv(void);
 void cblas_sgemm(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE ta, enum CBLAS_TRANSPOSE tb,
     int m, int n, int k, float alpha, const float *a, int lda, const float *b, int ldb,
@@ -445,13 +445,13 @@ void cblas_sgemv(const enum CBLAS_ORDER Order, const enum CBLAS_TRANSPOSE TransA
                  const int lda, const float* X, const int incX, const float beta,
                  float* Y, const int incY);
 void* cblas_sger(void);
-void* cblas_snrm2(void);
+float cblas_snrm2(int n, const float *x, int incx);
 void* cblas_srot(void);
 void* cblas_srotg(void);
 void* cblas_srotm(void);
 void* cblas_srotmg(void);
 void* cblas_ssbmv(void);
-void* cblas_sscal(void);
+void cblas_sscal(int n, float alpha, float *x, int incx);
 void* cblas_sspmv(void);
 void* cblas_sspr(void);
 void* cblas_sspr2(void);

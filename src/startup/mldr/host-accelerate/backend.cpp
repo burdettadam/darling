@@ -133,13 +133,55 @@ int da_dsyrk(int order, int uplo, int trans, int n, int k, double alpha,
     fn(order,uplo,trans,n,k,alpha,a,lda,beta,c,ldc);
     return 1;
 }
+// The old untyped level-1 stubs are replaced by these provider calls.
+// No independent mathematical kernel is introduced. Separate the status
+// and scalar output so a real zero is not mistaken for a missing provider.
+#define DA_LEVEL1_VOID(name, params, args, signature) \
+int da_##name params { \
+    static auto fn = symbol<void(*) signature>(openblas(), "cblas_" #name); \
+    if (!fn) return 0; \
+    fn args; return 1; \
+}
+#define DA_LEVEL1_VALUE(name, type, params, args, signature) \
+int da_##name params { \
+    static auto fn = symbol<type(*) signature>(openblas(), "cblas_" #name); \
+    if (!fn || !result) return 0; \
+    *result = fn args; return 1; \
+}
+#define DA_LEVEL1_REAL(p, t) \
+DA_LEVEL1_VOID(p##axpy, (int n,t alpha,const t *x,int incx,t *y,int incy), (n,alpha,x,incx,y,incy), (int,t,const t*,int,t*,int)) \
+DA_LEVEL1_VOID(p##copy, (int n,const t *x,int incx,t *y,int incy), (n,x,incx,y,incy), (int,const t*,int,t*,int)) \
+DA_LEVEL1_VOID(p##scal, (int n,t alpha,t *x,int incx), (n,alpha,x,incx), (int,t,t*,int)) \
+DA_LEVEL1_VALUE(p##dot, t, (int n,const t *x,int incx,const t *y,int incy,t *result), (n,x,incx,y,incy), (int,const t*,int,const t*,int)) \
+DA_LEVEL1_VALUE(p##asum, t, (int n,const t *x,int incx,t *result), (n,x,incx), (int,const t*,int)) \
+DA_LEVEL1_VALUE(p##nrm2, t, (int n,const t *x,int incx,t *result), (n,x,incx), (int,const t*,int))
+DA_LEVEL1_REAL(s, float)
+DA_LEVEL1_REAL(d, double)
+namespace {
+auto resolve_dsdot() {
+    static auto fn = symbol<double(*)(int,const float*,int,const float*,int)>(openblas(), "cblas_dsdot");
+    return fn;
+}
+}
+int da_dsdot(int n,const float *x,int incx,const float *y,int incy,double *result) {
+    auto fn = resolve_dsdot();
+    if (!fn || !result) return 0;
+    *result = fn(n,x,incx,y,incy);
+    return 1;
+}
+DA_LEVEL1_VALUE(sdsdot, float, (int n,float alpha,const float *x,int incx,const float *y,int incy,float *result), (n,alpha,x,incx,y,incy), (int,float,const float*,int,const float*,int))
+#undef DA_LEVEL1_REAL
+#undef DA_LEVEL1_VALUE
+#undef DA_LEVEL1_VOID
+
 // Apple's/Darling's float compatibility tests require double accumulation.
 // DS(D)OT is a real OpenBLAS kernel with float inputs and a double result;
 // retain layout, stride and alpha/beta adaptation, not a custom dot product.
 int da_sgemv_precise(int order, int trans, int m, int n, float alpha,
     const float *a, int lda, const float *x, int incx, float beta, float *y, int incy) {
-    static auto dot = symbol<double(*)(int,const float*,int,const float*,int)>(openblas(), "cblas_dsdot");
-    if (!dot || m <= 0 || n <= 0 || !a || !x || !y || !incx || !incy) return 0;
+    if (m <= 0 || n <= 0 || !a || !x || !y || !incx || !incy) return 0;
+    auto dot_fn = resolve_dsdot();
+    if (!dot_fn) return 0;
     const bool col = order == 102, no_trans = trans == 111;
     const int rows = no_trans ? m : n, cols = no_trans ? n : m;
     const ptrdiff_t row_step = col == no_trans ? 1 : lda;
@@ -147,7 +189,8 @@ int da_sgemv_precise(int order, int trans, int m, int n, float alpha,
     const ptrdiff_t y0 = incy < 0 ? -ptrdiff_t(rows-1)*incy : 0;
     for (int i = 0; i < rows; ++i) {
         auto &out = y[y0 + ptrdiff_t(i)*incy];
-        double result = double(alpha)*dot(cols,a+ptrdiff_t(i)*row_step,col_step,x,incx);
+        double dot = dot_fn(cols,a+ptrdiff_t(i)*row_step,col_step,x,incx);
+        double result = double(alpha)*dot;
         out = beta == 0 ? float(result) : float(result + double(beta)*out);
     }
     return 1;

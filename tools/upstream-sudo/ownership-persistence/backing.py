@@ -212,9 +212,16 @@ def verify_lower_tree(runtime, declarations, owner):
         state = os.fstat(fd)
         if publisher.observation(state) != rows['']['native'] or publisher.observation(root.lstat()) != rows['']['native']:
             raise ValueError('Copy-up fixture root changed during inventory')
-        if stat.S_IMODE(state.st_mode) != int(declarations['root']['mode'], 8):
-            raise ValueError('Wrong copy-up fixture root mode')
-        return state
+        # The publisher checks topology, ownership and payloads. This legacy
+        # fixture also requires its native modes to match the declarations.
+        for name, entry in {'': declarations['root'], **declarations['entries']}.items():
+            if stat.S_IMODE(rows[name]['native'][2]) != int(entry['mode'], 8):
+                raise ValueError('Wrong copy-up fixture ' + (name or 'root') + ' mode')
+        # Two names to one inode must yield the same native observation, not
+        # merely the same inode number and payload digest at different times.
+        if rows[ALIASES[0]] != rows[ALIASES[1]]:
+            raise ValueError('Lower hard-link observations differ within inventory')
+        return rows
 
 
 def lower_declarations(runtime, *, expected_owner):
@@ -237,19 +244,26 @@ def lower_declarations(runtime, *, expected_owner):
 def snapshot_links(runtime, guest, *, expected_owner=(0, 0)):
     if guest != '/' + FIXTURE + '/links':
         raise ValueError('Hard-link snapshot requires the declared fixture directory')
-    directory = contained_path(runtime, guest)
-    state = directory.lstat()
-    if (not stat.S_ISDIR(state.st_mode) or (state.st_uid, state.st_gid,
-            stat.S_IMODE(state.st_mode)) != (*expected_owner, 0o777)):
-        raise ValueError('The isolated lower directory must permit ordinary-user rename')
-    if contained_path(runtime, guest + '/renamed').exists():
-        raise ValueError('The lower rename destination must be absent')
-    declarations, root = lower_declarations(runtime, expected_owner=expected_owner)
+    declarations, rows = lower_declarations(runtime, expected_owner=expected_owner)
+    # The complete, descriptor-checked inventory already includes the parent,
+    # both alias observations, and absence of undeclared names. Derive the
+    # receipt from that cohort instead of rereading the names separately.
+    def observed(name):
+        return dict(zip(('st_dev', 'st_ino', 'st_mode', 'st_uid', 'st_gid',
+                         'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns'),
+                        rows[name]['native']))
+
     fields = ('st_dev', 'st_ino', 'st_uid', 'st_gid', 'st_mode')
+    lower = {}
+    for name in ('source', 'alias'):
+        row = 'links/' + name
+        values = observed(row)
+        del values['st_ctime_ns']  # Keep the existing persisted receipt format.
+        lower[name] = {**values, 'sha256': rows[row]['sha256']}
     return {'format': 1, 'runtime': str(Path(runtime).absolute()), 'guest': guest,
-        'root': {key: getattr(root, key) for key in fields},
-        'directory': {key: getattr(state, key) for key in fields},
-        'lower': link_pair(runtime, guest, 'alias', LOWER, expected_owner=expected_owner),
+        'root': {key: observed('')[key] for key in fields},
+        'directory': {key: observed('links')[key] for key in fields},
+        'lower': lower,
         'declarations': declarations,
         'guest_ownership_qualified': False}
 

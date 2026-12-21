@@ -29,6 +29,21 @@ DA_API int da_sgemv_precise(int order, int trans, int m, int n, float alpha,
     const float *a, int lda, const float *x, int incx, float beta, float *y, int incy);
 DA_API int da_ssyrk_precise(int order, int uplo, int trans, int n, int k, float alpha,
     const float *a, int lda, float beta, float *c, int ldc);
+// Level 1 BLAS: status is separate from scalar results.
+DA_API int da_saxpy(int n, float alpha, const float *x, int incx, float *y, int incy);
+DA_API int da_scopy(int n, const float *x, int incx, float *y, int incy);
+DA_API int da_sscal(int n, float alpha, float *x, int incx);
+DA_API int da_sdot(int n, const float *x, int incx, const float *y, int incy, float *result);
+DA_API int da_sasum(int n, const float *x, int incx, float *result);
+DA_API int da_snrm2(int n, const float *x, int incx, float *result);
+DA_API int da_daxpy(int n, double alpha, const double *x, int incx, double *y, int incy);
+DA_API int da_dcopy(int n, const double *x, int incx, double *y, int incy);
+DA_API int da_dscal(int n, double alpha, double *x, int incx);
+DA_API int da_ddot(int n, const double *x, int incx, const double *y, int incy, double *result);
+DA_API int da_dasum(int n, const double *x, int incx, double *result);
+DA_API int da_dnrm2(int n, const double *x, int incx, double *result);
+DA_API int da_dsdot(int n, const float *x, int incx, const float *y, int incy, double *result);
+DA_API int da_sdsdot(int n, float alpha, const float *x, int incx, const float *y, int incy, float *result);
 DA_API int da_scale_plane_half(const uint8_t *src, int src_stride,
     uint8_t *dst, int dst_stride, int dst_width, int dst_height);
 DA_API int da_fill_argb(uint8_t *dst, int stride, int width, int height, const uint8_t color[4]);

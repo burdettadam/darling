@@ -491,6 +491,7 @@ class LinkBackingReceipts(unittest.TestCase):
         self.lower.mkdir(parents=True)
         self.lower.parent.chmod(0o755)
         (self.lower.parent / 'lower').write_bytes(backing.LOWER)
+        (self.lower.parent / 'lower').chmod(0o666)
         self.lower.chmod(0o777)
         self.upper.mkdir(parents=True)
         (self.lower / 'source').write_bytes(backing.LOWER)
@@ -556,6 +557,35 @@ class LinkBackingReceipts(unittest.TestCase):
         self.lower.parent.chmod(0o777)
         with self.assertRaisesRegex(ValueError, 'root mode'):
             self.verify()
+
+    def test_all_native_modes_are_checked_against_declarations(self):
+        for path, mode in ((self.lower, 0o777), (self.lower.parent / 'lower', 0o666),
+                           (self.lower / 'source', 0o666)):
+            with self.subTest(path=path):
+                path.chmod(0o755 if mode == 0o777 else 0o644)
+                try:
+                    with self.assertRaisesRegex(ValueError, 'fixture .* mode'):
+                        self.verify()
+                finally:
+                    path.chmod(mode)
+
+    def test_alias_observation_must_agree_within_inventory(self):
+        publisher = backing.publisher_module()
+        inventory = publisher.inventory
+        def inconsistent(*args, **kwargs):
+            rows = inventory(*args, **kwargs)
+            native = rows['links/alias']['native']
+            rows['links/alias']['native'] = (*native[:-1], native[-1] + 1)
+            return rows
+        with mock.patch.object(publisher, 'inventory', side_effect=inconsistent):
+            with self.assertRaisesRegex(ValueError, 'observations differ'):
+                self.verify()
+
+    def test_link_receipt_uses_inventory_without_a_second_file_observation(self):
+        with mock.patch.object(backing, 'link_pair', side_effect=AssertionError('duplicate lower read')):
+            result = backing.snapshot_links(self.runtime, self.guest, expected_owner=self.owner)
+        self.assertEqual(result, self.receipt)
+        self.assertFalse(result['guest_ownership_qualified'])
 
     def test_single_payload_alias_outside_the_subtree_is_rejected(self):
         os.link(self.lower.parent / 'lower', self.work / 'external')
