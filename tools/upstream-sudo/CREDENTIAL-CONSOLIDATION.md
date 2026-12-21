@@ -55,3 +55,42 @@ is rejected. All 17 synthetic decision/input controls and 79 acceptance
 ledger controls passed after the update. No native-target, runtime or
 production qualification was granted. A full candidate run is required
 again on these exact inputs before merge.
+
+
+## Integrated qualification #136 (21 December 2026)
+
+Candidate `df64735bdadc0669727e974a456bcef07dcdda3f` completed
+[run 50828844018](https://github.com/burdettadam/darling/actions/runs/50828844018).
+The complete source build and all 367 registered native/host CTests passed;
+35 unchanged upstream sudo recipe tests passed. Staging, ordinary IPC,
+file attribute/object contracts, ordinary account checks, package rehearsal,
+and prefix lifecycle passed. The sealed ledger reported NOT_QUALIFIED
+(8 passed, 12 failed, 4 not run).
+
+The host ledger gate rejected four retired ASTC decoder-internal case names
+despite the successful CTest run. The active branch subsequently corrected
+this inventory for its Arm astcenc migration while retaining five public
+texturecodec cases, including the expanded mandatory reference vectors.
+With that correction, a name comparison against the 367 observed test names
+found all 183 current required host cases; all 79 local synthetic ledger
+controls passed on the corrected inventory. This is not a retroactive
+amendment to run #136 or evidence of a new sealed build.
+
+Comparison with historical run 50570625126 confirms the unresolved guest
+entry, group, paired-ID, saved-ID, fork/exec, policy/PAM, command and copy-up
+failures predate this consolidation. PAM authentication and command execution
+are downstream of the unsuccessful entry contract. No new permission or
+runtime qualification is inferred. The fork-boundary diagnostic printed
+errno 0 while its structured record used EINVAL for a failed assertion;
+normalize the printed and recorded error without editing the checks or
+protocol. An extracted host control using the real failure-report function
+verified both zero-errno and existing-nonzero-errno cases under strict
+compiler warnings; this is not guest validation.
+
+Sync the development branch with active sudo swap
+`85e10ebbbcf4da4c066ab3678639180da6fbb734`, including the existing ASTC correction.
+The integrated test result belongs to the earlier source cohort. Keep
+credential activation/release selection unchanged and do not merge into the
+active branch until the existing guest gates and same-cohort full acceptance
+pass. No additional full run was requested for the unchanged known failing
+guest prerequisites; no paid runners were used.

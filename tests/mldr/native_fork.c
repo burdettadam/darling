@@ -180,8 +180,15 @@ static void test_failure(void)
 
 static int parent_callbacks, child_callbacks, exit_in_callback, exhaust_fds;
 static void after_parent(void) { ++parent_callbacks; }
+static int publication_gate[2] = { -1, -1 };
 static void after_child(void)
 {
+	if (publication_gate[0] >= 0) {
+		close(publication_gate[1]);
+		char byte;
+		if (read(publication_gate[0], &byte, 1) != 1)
+			_exit(44);
+	}
 	if (exit_in_callback)
 		_exit(42);
 	if (exhaust_fds && setrlimit(RLIMIT_NOFILE, &(struct rlimit){0, 0}) != 0)
@@ -235,13 +242,28 @@ static void test_child_handle(void)
 
 	pid = __mldr_native_fork_with_child_handle(&channel);
 	if (!pid) _exit(0);
-	if (pid < 0) fail("fork for channel cancellation");
+	// A successful child must have published before the reader is closed.
+	// Waiting for exit leaves the queued receipt unconsumed.
+	if (pid < 0 || wait_for(pid) != 0) fail("publish before cancellation");
 	foreign = (struct foreign_receipt){ .channel = channel, .result = 0 };
 	if (pthread_create(&receiver, NULL, cancel_from_foreign_thread, &foreign) ||
 		pthread_join(receiver, NULL) || foreign.result != -EPERM ||
 		__mldr_native_fork_cancel_child_handle(channel) != 0 ||
-		fcntl(channel, F_GETFD) != -1 || errno != EBADF || wait_for(pid) != 0)
-		fail("only the issuer cancels an unused channel without waiting for publication");
+		fcntl(channel, F_GETFD) != -1 || errno != EBADF)
+		fail("only the issuer cancels an unconsumed receipt");
+
+	// Hold the child in its atfork callback to exercise the opposite order.
+	// With the reader gone, publication must fail before child registration.
+	if (pipe(publication_gate)) fail("create publication gate");
+	pid = __mldr_native_fork_with_child_handle(&channel);
+	if (!pid) _exit(0);
+	close(publication_gate[0]);
+	publication_gate[0] = -1;
+	if (pid < 0 || __mldr_native_fork_cancel_child_handle(channel) != 0 ||
+		fcntl(channel, F_GETFD) != -1 || errno != EBADF ||
+		write(publication_gate[1], "x", 1) != 1 || wait_for(pid) != 127)
+		fail("issuer cancellation before publication must prevent registration");
+	close(publication_gate[1]);
 
 	exit_in_callback = 1;
 	pid = __mldr_native_fork_with_child_handle(&channel);

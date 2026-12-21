@@ -132,7 +132,9 @@ static int fail_record(int fd, unsigned stage, int error)
     struct cb_observation value;
     unsigned char data[CB_SIZE];
     (void)observe(&value, 0);
-    record(data, CB_ERROR, error ? error : EINVAL, stage, &value);
+    /* An assertion can reject entry without a syscall setting errno. */
+    error = error ? error : EINVAL;
+    record(data, CB_ERROR, error, stage, &value);
     (void)send_record(fd, data);
     fprintf(stderr, "FAIL: fork-boundary fixture stage %u, errno %d\n", stage, error);
     return 1;

@@ -23,6 +23,7 @@ if (COMPONENT_system AND COMPONENT_dev_gui_stubs_common AND SWIFT_TOOLCHAIN_FOUN
 	set(DARLING_BUILD_SWIFT_NATURALLANGUAGE ON)
 endif()
 
+
 # Force linker settings to match 3.30.5 behavior
 # Apple's ld64 in cctools does not support the `--dependency-file` flag
 set(CMAKE_CXX_LINKER_DEPFILE_SUPPORTED FALSE)

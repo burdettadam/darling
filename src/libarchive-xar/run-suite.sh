@@ -11,4 +11,4 @@ if [ ! -d "$fixtures" ]; then
     cp -R "/Volumes/SystemRoot$fixtures" "$fixtures"
 fi
 test -f "$fixtures/choices.pkg"
-/bin/bash "$suite" run "$fixtures" /usr/sbin/installer
+/bin/bash "$suite" run "$fixtures" /usr/sbin/installer "${3:-all}"

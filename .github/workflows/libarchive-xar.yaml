@@ -57,7 +57,11 @@ jobs:
           upstream="$RUNNER_TEMP/upstream"
           host="$RUNNER_TEMP/host"
           release=src/external/libarchive-upstream
-          test "$(git -C "$release" rev-parse HEAD)" = 03036ffa409a2aa1c5bbad35be2202641a040fda
+          # Check the exact superproject pin, including qualified downstream release fixes.
+          gitlink=$(git ls-tree HEAD "$release" | awk '$1 == "160000" && $2 == "commit" {print $3}')
+          test -n "$gitlink"
+          test "$(git -C "$release" rev-parse HEAD)" = "$gitlink"
+          grep -E '^#define[[:blank:]]+ARCHIVE_VERSION_NUMBER[[:blank:]]+3008011$' "$release/libarchive/archive.h"
           mkdir "$upstream"
           git -C "$release" archive HEAD | tar -C "$upstream" -xf -
           patch -d "$upstream" --batch --forward --fuzz=0 -p1 < src/libarchive-xar/mode.patch

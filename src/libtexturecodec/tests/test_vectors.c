@@ -175,9 +175,13 @@ int main(void)
 
 	if (env)
 		nvec = run_dir(env);
-	else
-		for (i = 0; i < sizeof(default_dirs) / sizeof(default_dirs[0]); i++)
-			nvec += run_dir(default_dirs[i]);
+	else {
+		for (i = 0; i < sizeof(default_dirs) / sizeof(default_dirs[0]); i++) {
+			unsigned count = run_dir(default_dirs[i]);
+			CHECK_EQ(count, i == 0 ? 76u : 28u);
+			nvec += count;
+		}
+	}
 	CHECK(nvec > 0);
 	printf("%u reference vectors\n", nvec);
 	CHECK_DONE();

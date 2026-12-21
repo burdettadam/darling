@@ -10,8 +10,9 @@ compile() {
         "$port"/{XARArchive,FileReader}.cpp "$@" -L"$host/libarchive" \
         -Wl,-rpath,"$host/libarchive" -larchive
 }
-compile "$installer/tests/archive-reader.cpp" "$port/GzipReader.cpp" -lz -o "$host/nested"
-"$host/nested" "$fixtures/nested.xar"
+python3 -c 'import gzip,sys; sys.stdout.buffer.write(gzip.compress(bytes(range(256))*512,mtime=0))' > "$host/nested-expected.gz"
+compile "$checks/nested-reader-test.cpp" -o "$host/nested"
+"$host/nested" "$fixtures/nested.xar" "$host/nested-expected.gz"
 compile "$checks/reader-test.cpp" -o "$host/reader"
 (ulimit -v 49152; "$host/reader" "$fixtures/large.pkg" "$fixtures/expected.gz" "$fixtures/cut.pkg")
 compile "$checks/storage-test.cpp" -Wl,--wrap=tmpfile -o "$host/storage"

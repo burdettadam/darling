@@ -549,7 +549,7 @@
 	branch = release/1.5.1
 [submodule "src/external/libarchive-upstream"]
 	path = src/external/libarchive-upstream
-	url = https://github.com/libarchive/libarchive.git
+	url = https://github.com/burdettadam/libarchive.git
 	shallow = true
 [submodule "src/external/lz4"]
 	path = src/external/lz4
