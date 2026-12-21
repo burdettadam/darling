@@ -27,7 +27,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
-#include "ICCBuilder.h"
+#include "NamedProfiles.h"
 #include "ICCProfile.h"
 
 #define SIG(a, b, c, d) (((uint32_t) (a) << 24) | ((uint32_t) (b) << 16) | ((uint32_t) (c) << 8) | (uint32_t) (d))
@@ -147,18 +147,13 @@ ColorSyncProfileRef ColorSyncProfileCreateWithName(CFStringRef name)
 		if (!built[i])
 		{
 			built[i] = 1;
-			const ICCDisplayProfileSpec spec = ICCNamedProfileSpec(names[i].which);
-			size_t length;
-			uint8_t* bytes = ICCBuildDisplayProfile(&spec, &length);
-			if (bytes)
+			const ICCNamedProfile which = names[i].which;
+			CFDataRef data = CFDataCreate(kCFAllocatorDefault, namedProfiles[which].bytes,
+				(CFIndex) namedProfiles[which].length);
+			if (data)
 			{
-				CFDataRef data = CFDataCreate(kCFAllocatorDefault, bytes, (CFIndex) length);
-				free(bytes);
-				if (data)
-				{
-					cache[i] = ColorSyncProfileCreate(data, NULL);
-					CFRelease(data);
-				}
+				cache[i] = ColorSyncProfileCreate(data, NULL);
+				CFRelease(data);
 			}
 		}
 		pthread_mutex_unlock(&lock);

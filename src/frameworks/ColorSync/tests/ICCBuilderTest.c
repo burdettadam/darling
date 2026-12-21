@@ -1,11 +1,11 @@
 // Native test: compile with the ICC layout and builder code and run on the host.
-//   cc -I src -I tests/host tests/ICCBuilderTest.c src/ICCBuilder.c src/ICCProfile.c -lcrypto -lm -o ICCBuilderTest
+//   cc -I src -I tests/host tests/ICCBuilderTest.c src/ICCBuilder.c src/ICCProfile.c -lcrypto -llcms2 -lm -o ICCBuilderTest
 // Also run it with -fsanitize=address,undefined.
 // The profiles are checked against the layout of ICC.1:2022 (https://www.color.org/specification/ICC.1-2022-05.pdf) and
 // against the definitions of the colour spaces: the colorants are the primaries and D65 white adapted to D50 with the
 // linear Bradford transform, computed independently in Python (the integers below are the s15Fixed16 values, rounded);
 // the curves are checked against the formulas of their standards.
-#include "ICCBuilder.h"
+#include "NamedProfiles.h"
 #include "ICCProfile.h"
 #include <math.h>
 #include <stdio.h>
@@ -82,6 +82,8 @@ static void checkProfile(ICCNamedProfile which, const char* name)
 	expect(profile != NULL, what);
 	if (!profile)
 		return;
+	snprintf(what, sizeof what, "%s matches the embedded profile", name);
+	expect(length == namedProfiles[which].length && !memcmp(profile, namedProfiles[which].bytes, length), what);
 	snprintf(what, sizeof what, "%s validates", name);
 	expect(ICCProfileValidate(profile, length), what);
 	snprintf(what, sizeof what, "%s size field", name);

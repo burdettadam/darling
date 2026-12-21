@@ -20,7 +20,6 @@ add_framework(ColorSync
     SOURCES
         src/ColorSync.c
         src/ColorSyncProfile.c
-        src/ICCBuilder.c
         src/ICCProfile.c
 
     DEPENDENCIES
@@ -32,7 +31,7 @@ add_framework(ColorSync
 if (DARLING_PPC)
     set(cf_ppc_mirror_dir "${CMAKE_BINARY_DIR}/src/external/corefoundation/ppc-mirror")
     darling_ppc_library(ColorSync
-        SOURCES src/ColorSync.c src/ColorSyncProfile.c src/ICCBuilder.c src/ICCProfile.c
+        SOURCES src/ColorSync.c src/ColorSyncProfile.c src/ICCProfile.c
         COMPILE_DEPENDS "${cf_ppc_mirror_dir}/corefoundation.stamp"
         INCLUDE_DIRECTORIES "${cf_ppc_mirror_dir}/corefoundation" "${cf_ppc_mirror_dir}/corefoundation/include"
         OUTPUT_NAME ColorSync
@@ -47,7 +46,7 @@ if (DARLING_PPC)
 endif ()
 
 # The profile files of the ColorSync profile folder, which applications open by path. They are written by a tool that runs on the
-# build machine (compiled with the unflagged compiler, like the OpenAL tables) from the same code and numbers as
+# build machine (compiled with the unflagged compiler, like the OpenAL tables) from the same embedded data as
 # ColorSyncProfileCreateWithName(), so file and name give the same profile.
 set(colorsync_gen_dir "${CMAKE_CURRENT_BINARY_DIR}/gen")
 add_custom_command(
@@ -55,12 +54,12 @@ add_custom_command(
     COMMAND ${CMAKE_COMMAND} -E make_directory "${colorsync_gen_dir}"
     COMMAND ${CMAKE_C_COMPILER} -O1 -I "${CMAKE_CURRENT_SOURCE_DIR}/src"
         -o "${colorsync_gen_dir}/genprofile"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/genprofile.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/ICCBuilder.c"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/genprofile.c"
     COMMAND "${colorsync_gen_dir}/genprofile" genericrgb "${colorsync_gen_dir}/genericrgb.icc"
     COMMAND "${colorsync_gen_dir}/genprofile" genericgray "${colorsync_gen_dir}/genericgray.icc"
     DEPENDS
         "${CMAKE_CURRENT_SOURCE_DIR}/tools/genprofile.c"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/ICCBuilder.c"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/NamedProfiles.h"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/ICCBuilder.h"
     VERBATIM
 )

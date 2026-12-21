@@ -21,7 +21,7 @@
 // of the ColorSync profile folder hold the same bytes as ColorSyncProfileCreateWithName() returns.
 //   genprofile genericrgb|genericgray <output file>
 
-#include "ICCBuilder.h"
+#include "NamedProfiles.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -45,18 +45,11 @@ int main(int argc, char** argv)
 		return 2;
 	}
 
-	const ICCDisplayProfileSpec spec = ICCNamedProfileSpec(which);
-	size_t length;
-	uint8_t* bytes = ICCBuildDisplayProfile(&spec, &length);
-	if (!bytes)
-	{
-		fprintf(stderr, "%s: cannot build the profile\n", argv[0]);
-		return 1;
-	}
-
 	FILE* file = fopen(argv[2], "wb");
-	const int ok = file && fwrite(bytes, 1, length, file) == length && fclose(file) == 0;
-	free(bytes);
+	const size_t length = namedProfiles[which].length;
+	int ok = file && fwrite(namedProfiles[which].bytes, 1, length, file) == length;
+	if (file && fclose(file) != 0)
+		ok = 0;
 	if (!ok)
 	{
 		fprintf(stderr, "%s: cannot write %s\n", argv[0], argv[2]);
