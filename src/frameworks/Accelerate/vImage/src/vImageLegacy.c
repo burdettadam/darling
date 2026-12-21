@@ -19,6 +19,7 @@
 
 
 #include <Accelerate/vImage.h>
+#include "../../accelerate_backend.h"
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -81,6 +82,9 @@ vImage_Error vImageBufferFill_ARGB8888(
     // macOS 26.7 (tier 2). Test: vimage_buffer_fill_argb8888 (unknown flags, "quirk" checks).
     (void)flags;
 
+    if (dest->width <= INT_MAX / 4 && dest->height <= INT_MAX && dest->rowBytes <= INT_MAX &&
+        DA_TRY(fill_argb, dest->data, (int)dest->rowBytes, (int)dest->width, (int)dest->height, color))
+        return kvImageNoError;
     uint8_t* row = (uint8_t*)dest->data;
     for (vImagePixelCount y = 0; y < dest->height; y++, row += dest->rowBytes) {
         for (vImagePixelCount x = 0; x < dest->width; x++) {
@@ -279,7 +283,29 @@ vImage_Error vImagePermuteChannels_ARGB8888(
     const uint8_t permuteMap[4],
     vImage_Flags flags
 ) {
-    // Not implemented. Report that instead of claiming the pixels were permuted.
+#if defined(DARLING_ACCELERATE_BACKENDS) && defined(__x86_64__)
+    if (!src || !dest || !permuteMap) return kvImageNullPointerArgument;
+    if (src->width != dest->width || src->height != dest->height)
+        return kvImageInvalidParameter;
+    if (flags & ~(kvImageDoNotTile)) return kvImageUnsupportedConversion;
+    for (int i = 0; i < 4; ++i)
+        if (permuteMap[i] > 3) return kvImageInvalidParameter;
+    if (!src->width || !src->height) return kvImageNoError;
+    if (!src->data || !dest->data) return kvImageNullPointerArgument;
+    if (src->width > INT_MAX / 4 || src->height > INT_MAX ||
+        src->rowBytes > INT_MAX || dest->rowBytes > INT_MAX ||
+        src->rowBytes < src->width * 4 || dest->rowBytes < dest->width * 4 ||
+        src->rowBytes > SIZE_MAX / src->height || dest->rowBytes > SIZE_MAX / dest->height)
+        return kvImageInvalidRowBytes;
+    // libyuv's in-place/overlap rules are not yet qualified. Refuse overlap.
+    uintptr_t a = (uintptr_t)src->data, b = (uintptr_t)dest->data;
+    size_t an = src->rowBytes * src->height, bn = dest->rowBytes * dest->height;
+    if ((a <= b && b - a < an) || (b < a && a - b < bn))
+        return kvImageUnsupportedConversion;
+    if (DA_TRY(permute_argb, src->data, (int)src->rowBytes, dest->data, (int)dest->rowBytes,
+               (int)src->width, (int)src->height, permuteMap))
+        return kvImageNoError;
+#endif
     return kvImageUnsupportedConversion;
 }
 

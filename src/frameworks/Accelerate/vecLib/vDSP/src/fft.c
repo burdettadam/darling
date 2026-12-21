@@ -20,6 +20,7 @@
 #pragma STDC FP_CONTRACT OFF
 
 #include <vDSP/vDSP.h>
+#include "../../../accelerate_backend.h"
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -1088,7 +1089,8 @@ void vDSP_DFT_Execute(vDSP_DFT_Setup __Setup, const float* __Ir, const float* __
 			vdsp_dft_zop_exact(__Ir, __Ii, __Or, __Oi, N, (int) dir);
 			return;
 		}
-		dft_zop_general(__Ir, __Ii, __Or, __Oi, N, dir);
+		if (!DA_TRY(fft_complex, N, 1, dir == vDSP_DFT_FORWARD, __Ir, __Ii, __Or, __Oi))
+			dft_zop_general(__Ir, __Ii, __Or, __Oi, N, dir);
 	}
 	else
 	{
@@ -1109,6 +1111,7 @@ void vDSP_DFT_Execute(vDSP_DFT_Setup __Setup, const float* __Ir, const float* __
 			memcpy(__Oi, ti, half * sizeof(float));
 			return;
 		}
-		dft_zrop_general(__Ir, __Ii, __Or, __Oi, N, dir);
+		if (!DA_TRY(fft_real, N, 1, dir == vDSP_DFT_FORWARD, __Ir, __Ii, __Or, __Oi))
+			dft_zrop_general(__Ir, __Ii, __Or, __Oi, N, dir);
 	}
 }

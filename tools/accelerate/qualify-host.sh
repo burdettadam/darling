@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+A=src/frameworks/Accelerate
+B=src/startup/mldr/host-accelerate
+export LD_LIBRARY_PATH="$out${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export OPENBLAS_NUM_THREADS=1
+cc=${CC:-cc}
+cxx=${CXX:-c++}
+"$cxx" -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -pthread \
+  -ffp-contract=off -Wl,--no-undefined "$B/backend.cpp" -ldl -o "$out/libdarling-accelerate.so"
+"$cc" -O2 -I"$B" tools/accelerate/backend-test.c -L"$out" -ldarling-accelerate -lm -o "$out/backend"
+"$out/backend"
+inc=(-DDARLING_ACCELERATE_BACKENDS=1 -I"$B")
+BLAS="$A/vecLib/BLAS"
+LAPACK="$A/vecLib/LAPACK"
+V="$A/vecLib/vDSP"
+# Test both selected and legacy builds. Load the LAPACK facade RTLD_LOCAL,
+# not exported from the executable: Linux ELF symbol interposition would
+# otherwise redirect OpenBLAS's own Fortran calls to the facade.
+for profile in legacy selected; do
+  flags=()
+  [[ $profile != selected ]] || flags=("${inc[@]}")
+  "$cc" -O2 "${flags[@]}" -I"$BLAS/include" -rdynamic "$BLAS/src/cblas_ops.c" \
+    "$BLAS/tests/blas_newlapack.c" -lm -ldl -pthread -o "$out/blas"
+  "$out/blas"
+  "$cc" -O2 "${flags[@]}" -fPIC -shared -I"$LAPACK/include" \
+    "$LAPACK/src/lapack_posv_syev.c" "$LAPACK/src/lapack_sysv_gesvd.c" \
+    -lm -ldl -pthread -o "$out/lapack.so"
+  "$cc" -O2 "$LAPACK/tests/lapack_newlapack.c" -lm -ldl -o "$out/lapack"
+  LAPACK_DYLIB="$out/lapack.so" "$out/lapack"
+  "$cc" -O2 "${flags[@]}" -I"$V/include" "$V/tests/vDSPTest.c" \
+    "$V"/src/{arith,conv,convert,fft,extrema,reduce,biquad,biquadm}.c \
+    -lm -ldl -pthread -o "$out/vdsp"
+  "$out/vdsp"
+  echo "PASS $profile public BLAS/LAPACK/vDSP suites"
+done
+"$cc" -O2 "${inc[@]}" -I"$BLAS/include" -I"$V/include" tools/accelerate/public-test.c \
+  "$BLAS/src/cblas_ops.c" "$V/src/fft.c" -lm -ldl -pthread -o "$out/public"
+"$out/public"

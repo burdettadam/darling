@@ -18,6 +18,12 @@
  */
 
 #include <LAPACK/LAPACK.h>
+#include "../../../accelerate_backend.h"
+#if defined(__APPLE__)
+#define LAPACK_NEW_ASM(sym) __asm__("_" #sym "$NEWLAPACK")
+#else
+#define LAPACK_NEW_ASM(sym) __asm__(#sym "$NEWLAPACK")
+#endif
 #include <ctype.h>
 #include <math.h>
 #include <stddef.h>
@@ -201,6 +207,7 @@ void dsysv_(const char *uplo, const int *n, const int *nrhs, double *a, const in
     if (!ipiv) { *info = -6; return; }
     if (nrhsv > 0 && !b) { *info = -7; return; }
 
+    if (nrhsv > 0 && DA_TRY(dsysv, u, nv, nrhsv, a, *lda, ipiv, b, *ldb, work, *lwork, info)) return;
     int upper = (u == 'U'), fact_info = dsysv_factor(upper, nv, a, *lda, ipiv);
     if (fact_info != 0) *info = fact_info;
     else if (nrhsv > 0) dsysv_solve(upper, nv, nrhsv, a, *lda, ipiv, b, *ldb);
@@ -210,7 +217,7 @@ void dsysv_(const char *uplo, const int *n, const int *nrhs, double *a, const in
 void dsysv(const char *uplo, const int *n, const int *nrhs, double *a, const int *lda, int *ipiv,
            double *b, const int *ldb, double *work, const int *lwork, int *info) { dsysv_(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info); }
 void dsysv_newlapack(const char *uplo, const int *n, const int *nrhs, double *a, const int *lda, int *ipiv,
-                     double *b, const int *ldb, double *work, const int *lwork, int *info) __asm__("_dsysv$NEWLAPACK");
+                     double *b, const int *ldb, double *work, const int *lwork, int *info) LAPACK_NEW_ASM(dsysv);
 void dsysv_newlapack(const char *uplo, const int *n, const int *nrhs, double *a, const int *lda, int *ipiv,
                      double *b, const int *ldb, double *work, const int *lwork, int *info) { dsysv_(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info); }
 
@@ -350,6 +357,7 @@ void dgesvd_(const char *jobu, const char *jobvt, const int *m, const int *n, do
     if ((ju == 'A' || ju == 'S') && !u) { *info = -8; return; }
     if ((jvt == 'A' || jvt == 'S') && !vt) { *info = -10; return; }
 
+    if (DA_TRY(dgesvd, ju, jvt, mv, nv, a, *lda, s, u, *ldu, vt, *ldvt, work, *lwork, info)) return;
     int trans = (mv < nv), rows = trans ? nv : mv, cols = trans ? mv : nv;
     char job_tu = trans ? jvt : ju, job_tv = trans ? ju : jvt;
     int u_cols = (job_tu == 'A') ? rows : ((job_tu == 'S' || job_tu == 'O') ? cols : 0);
@@ -389,7 +397,7 @@ void dgesvd(const char *jobu, const char *jobvt, const int *m, const int *n, dou
             double *work, const int *lwork, int *info) { dgesvd_(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, info); }
 void dgesvd_newlapack(const char *jobu, const char *jobvt, const int *m, const int *n, double *a, const int *lda,
                       double *s, double *u, const int *ldu, double *vt, const int *ldvt,
-                      double *work, const int *lwork, int *info) __asm__("_dgesvd$NEWLAPACK");
+                      double *work, const int *lwork, int *info) LAPACK_NEW_ASM(dgesvd);
 void dgesvd_newlapack(const char *jobu, const char *jobvt, const int *m, const int *n, double *a, const int *lda,
                       double *s, double *u, const int *ldu, double *vt, const int *ldvt,
                       double *work, const int *lwork, int *info) { dgesvd_(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, info); }

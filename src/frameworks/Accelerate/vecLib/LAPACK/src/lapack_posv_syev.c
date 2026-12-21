@@ -18,6 +18,12 @@
  */
 
 #include <LAPACK/LAPACK.h>
+#include "../../../accelerate_backend.h"
+#if defined(__APPLE__)
+#define LAPACK_NEW_ASM(sym) __asm__("_" #sym "$NEWLAPACK")
+#else
+#define LAPACK_NEW_ASM(sym) __asm__(#sym "$NEWLAPACK")
+#endif
 #include <ctype.h>
 #include <math.h>
 #include <stddef.h>
@@ -117,6 +123,7 @@ void sposv_(const char *uplo, const int *n, const int *nrhs,
     if (!a) { *info = -4; return; }
     if (nrhsv > 0 && !b) { *info = -6; return; }
 
+    if (nrhsv > 0 && DA_TRY(sposv, u, nv, nrhsv, a, *lda, b, *ldb, info)) return;
     int ldav = *lda, ldbv = *ldb;
     int fact_info = sposv_factor(u, nv, a, ldav);
     if (fact_info != 0) {
@@ -135,7 +142,7 @@ void sposv(const char *uplo, const int *n, const int *nrhs,
 
 void sposv_newlapack(const char *uplo, const int *n, const int *nrhs,
                      float *a, const int *lda, float *b, const int *ldb, int *info)
-    __asm__("_sposv$NEWLAPACK");
+    LAPACK_NEW_ASM(sposv);
 void sposv_newlapack(const char *uplo, const int *n, const int *nrhs,
                      float *a, const int *lda, float *b, const int *ldb, int *info)
 {
@@ -226,6 +233,7 @@ void ssyev_(const char *jobz, const char *uplo, const int *n,
         return;
     }
 
+    if (DA_TRY(ssyev, jz, u, nv, a, *lda, w, work, *lwork, info)) return;
     int wantz = (jz == 'V');
     size_t mult = wantz ? 2u : 1u;
     size_t max_d = SIZE_MAX / sizeof(double);
@@ -297,7 +305,7 @@ void ssyev(const char *jobz, const char *uplo, const int *n,
 void ssyev_newlapack(const char *jobz, const char *uplo, const int *n,
                      float *a, const int *lda, float *w,
                      float *work, const int *lwork, int *info)
-    __asm__("_ssyev$NEWLAPACK");
+    LAPACK_NEW_ASM(ssyev);
 void ssyev_newlapack(const char *jobz, const char *uplo, const int *n,
                      float *a, const int *lda, float *w,
                      float *work, const int *lwork, int *info)

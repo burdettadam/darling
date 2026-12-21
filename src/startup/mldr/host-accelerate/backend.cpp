@@ -1,0 +1,173 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "backend.h"
+#define POCKETFFT_NO_MULTITHREADING
+#include "vendor/pocketfft_hdronly.h"
+#include <dlfcn.h>
+#include <cstring>
+#include <limits>
+#include <vector>
+#include <complex>
+
+namespace {
+template<typename T> T symbol(void *lib, const char *name) {
+    return lib ? reinterpret_cast<T>(dlsym(lib, name)) : nullptr;
+}
+void *openblas() {
+    // Pin to the LP64 OpenBLAS SONAME; refuse ILP64 even if installed under it.
+    static void *lib = []() -> void * {
+        void *h = dlopen("libopenblas.so.0", RTLD_NOW | RTLD_LOCAL);
+        auto config = symbol<const char *(*)()>(h, "openblas_get_config");
+        if (!config || !config() || std::strstr(config(), "USE64BITINT")) {
+            if (h) dlclose(h);
+            return nullptr;
+        }
+        return h;
+    }();
+    return lib;
+}
+template<typename T> T lapacke(const char *name, const char *fortran) {
+    void *blas = openblas();
+    if (auto fn = symbol<T>(blas, name)) return fn;
+    if (!blas) return nullptr;
+    static void *lib = dlopen("liblapacke.so.3", RTLD_NOW | RTLD_LOCAL);
+    void *expected = symbol<void*>(blas, fortran);
+    if (!expected || symbol<void*>(lib, fortran) != expected) return nullptr;
+    return symbol<T>(lib, name);
+}
+void *yuv() {
+    static void *lib = dlopen("libyuv.so.0", RTLD_NOW | RTLD_LOCAL);
+    return lib;
+}
+bool fft_valid(size_t n, ptrdiff_t stride, const float *ir, const float *ii, float *or_, float *oi) {
+    return n && stride && ir && ii && or_ && oi &&
+        stride != std::numeric_limits<ptrdiff_t>::min() &&
+        n - 1 <= size_t(std::numeric_limits<ptrdiff_t>::max() / (stride < 0 ? -stride : stride));
+}
+}
+int da_fft_complex(size_t n, ptrdiff_t stride, int forward,
+    const float *ir, const float *ii, float *or_, float *oi) {
+    if (!fft_valid(n, stride, ir, ii, or_, oi)) return 0;
+    try {
+        std::vector<std::complex<float>> values(n);
+        for (size_t i = 0; i < n; ++i) {
+            const ptrdiff_t j = ptrdiff_t(i) * stride;
+            values[i] = {ir[j], ii[j]};
+        }
+        pocketfft::c2c({n}, {sizeof(values[0])}, {sizeof(values[0])}, {0},
+            forward != 0, values.data(), values.data(), 1.0f);
+        for (size_t i = 0; i < n; ++i) {
+            const ptrdiff_t j = ptrdiff_t(i) * stride;
+            or_[j] = values[i].real(); oi[j] = values[i].imag();
+        }
+        return 1;
+    } catch (...) { return 0; }
+}
+int da_fft_real(size_t n, ptrdiff_t stride, int forward,
+    const float *ir, const float *ii, float *or_, float *oi) {
+    if (n < 2 || n % 2 || !fft_valid(n / 2, stride, ir, ii, or_, oi)) return 0;
+    try {
+        // vDSP uses even/odd time samples, DC/Nyquist packed into slot 0,
+        // and twice the mathematical spectrum for forward real transforms.
+        const size_t half = n / 2;
+        std::vector<float> time(n);
+        std::vector<std::complex<float>> freq(half + 1);
+        if (forward) {
+            for (size_t j = 0; j < half; ++j) {
+                const ptrdiff_t i = ptrdiff_t(j) * stride;
+                time[2*j] = ir[i]; time[2*j+1] = ii[i];
+            }
+            pocketfft::r2c({n}, {sizeof(float)}, {sizeof(freq[0])}, 0, true,
+                time.data(), freq.data(), 2.0f);
+            or_[0] = freq[0].real(); oi[0] = freq[half].real();
+            for (size_t j = 1; j < half; ++j) {
+                const ptrdiff_t i = ptrdiff_t(j) * stride;
+                or_[i] = freq[j].real(); oi[i] = freq[j].imag();
+            }
+        } else {
+            freq[0] = {ir[0], 0}; freq[half] = {ii[0], 0};
+            for (size_t j = 1; j < half; ++j) {
+                const ptrdiff_t i = ptrdiff_t(j) * stride;
+                freq[j] = {ir[i], ii[i]};
+            }
+            pocketfft::c2r({n}, {sizeof(freq[0])}, {sizeof(float)}, 0, false,
+                freq.data(), time.data(), 1.0f);
+            for (size_t j = 0; j < half; ++j) {
+                const ptrdiff_t i = ptrdiff_t(j) * stride;
+                or_[i] = time[2*j]; oi[i] = time[2*j+1];
+            }
+        }
+        return 1;
+    } catch (...) { return 0; }
+}
+// LAPACKE's C ABI avoids compiler-dependent Fortran CHARACTER hidden lengths.
+// A separately packaged LAPACKE is accepted only if it resolves to the same OpenBLAS provider.
+// *_work returns LAPACKE argument positions (layout is argument one).
+constexpr int column_major = 102;
+static int fortran_info(int value) { return value < 0 && value > -1000 ? value + 1 : value; }
+int da_sposv(char uplo, int n, int nrhs, float *a, int lda, float *b, int ldb, int *info) {
+    static auto fn = lapacke<int(*)(int,char,int,int,float*,int,float*,int)>("LAPACKE_sposv_work", "sposv_");
+    if (!fn) return 0;
+    *info = fortran_info(fn(column_major,uplo,n,nrhs,a,lda,b,ldb));
+    return 1;
+}
+int da_ssyev(char job, char uplo, int n, float *a, int lda, float *w, float *work, int lwork, int *info) {
+    static auto fn = lapacke<int(*)(int,char,char,int,float*,int,float*,float*,int)>("LAPACKE_ssyev_work", "ssyev_");
+    if (!fn) return 0;
+    for (int j = 0; j < n; ++j)
+        for (int i = 0; i <= j; ++i)
+            if (!std::isfinite(a[uplo == 'U' ? size_t(j)*lda+i : size_t(i)*lda+j])) { *info = 1; return 1; }
+    *info = fortran_info(fn(column_major,job,uplo,n,a,lda,w,work,lwork));
+    return 1;
+}
+int da_dsysv(char uplo, int n, int nrhs, double *a, int lda, int *ipiv, double *b, int ldb,
+    double *work, int lwork, int *info) {
+    static auto fn = lapacke<int(*)(int,char,int,int,double*,int,int*,double*,int,double*,int)>("LAPACKE_dsysv_work", "dsysv_");
+    if (!fn) return 0;
+    // Netlib DSYSV does not reliably report nonfinite input; retain Darling's positive INFO.
+    for (int j = 0; j < n; ++j)
+        for (int i = 0; i <= j; ++i)
+            if (!std::isfinite(a[uplo == 'U' ? size_t(j)*lda+i : size_t(i)*lda+j])) { *info = 1; return 1; }
+    *info = fortran_info(fn(column_major,uplo,n,nrhs,a,lda,ipiv,b,ldb,work,lwork));
+    return 1;
+}
+int da_dgesvd(char ju, char jv, int m, int n, double *a, int lda, double *s, double *u,
+    int ldu, double *vt, int ldvt, double *work, int lwork, int *info) {
+    static auto fn = lapacke<int(*)(int,char,char,int,int,double*,int,double*,double*,int,double*,int,double*,int)>("LAPACKE_dgesvd_work", "dgesvd_");
+    if (!fn) return 0;
+    for (int j = 0; j < n; ++j)
+        for (int i = 0; i < m; ++i)
+            if (!std::isfinite(a[size_t(j)*lda+i])) { *info = 1; return 1; }
+    *info = fortran_info(fn(column_major,ju,jv,m,n,a,lda,s,u,ldu,vt,ldvt,work,lwork));
+    return 1;
+}
+#define DA_GEMM(name, type) \
+int da_##name(int order, int ta, int tb, int m, int n, int k, type alpha, const type *a, \
+    int lda, const type *b, int ldb, type beta, type *c, int ldc) { \
+    static auto fn = symbol<void(*)(int,int,int,int,int,int,type,const type*,int,const type*,int,type,type*,int)>(openblas(), "cblas_" #name); \
+    if (!fn) return 0; \
+    fn(order,ta,tb,m,n,k,alpha,a,lda,b,ldb,beta,c,ldc); \
+    return 1; \
+}
+DA_GEMM(sgemm, float)
+DA_GEMM(dgemm, double)
+#undef DA_GEMM
+
+int da_fill_argb(uint8_t *dst, int stride, int width, int height, const uint8_t color[4]) {
+    static auto fn = symbol<int(*)(uint8_t*,int,int,int,int,int,uint32_t)>(yuv(), "ARGBRect");
+    if (!fn || !dst || !color || width <= 0 || height <= 0 || width > INT32_MAX/4 || stride < 4*width || stride > INT32_MAX/height)
+        return 0;
+    uint32_t value;
+    std::memcpy(&value, color, sizeof value); // libyuv uses little-endian packed bytes.
+    return fn(dst,stride,0,0,width,height,value) == 0;
+}
+int da_permute_argb(const uint8_t *src, int ss, uint8_t *dst, int ds, int width, int height, const uint8_t map[4]) {
+    static auto fn = symbol<int(*)(const uint8_t*,int,uint8_t*,int,const uint8_t*,int,int)>(yuv(), "ARGBShuffle");
+    if (!fn || !src || !dst || !map || width <= 0 || height <= 0 || width > INT32_MAX/4 ||
+        ss < 4*width || ds < 4*width || ss > INT32_MAX/height || ds > INT32_MAX/height) return 0;
+    alignas(16) uint8_t shuffle[16];
+    for (int i = 0; i < 4; ++i) {
+        if (map[i] > 3) return 0;
+        for (int p = 0; p < 4; ++p) shuffle[4*p+i] = uint8_t(4*p+map[i]);
+    }
+    return fn(src,ss,dst,ds,shuffle,width,height) == 0;
+}

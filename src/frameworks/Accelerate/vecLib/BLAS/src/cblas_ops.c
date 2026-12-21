@@ -24,6 +24,7 @@
  */
 
 #include <BLAS/BLAS.h>
+#include "../../../accelerate_backend.h"
 
 #include <stddef.h>
 #include <stdio.h>
@@ -341,3 +342,33 @@ void cblas_ssyrk_newlapack(const enum CBLAS_ORDER Order, const enum CBLAS_UPLO U
 {
 	ssyrk_core(Order, Uplo, Trans, N, K, alpha, A, lda, beta, C, ldc);
 }
+
+/* These two public CBLAS entries were stubs. Keep typed LP64 signatures at the
+ * guest boundary and forward only after validating dimensions and buffers. */
+#define GEMM_IMPL(prefix, type) \
+void cblas_##prefix##gemm(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE ta, enum CBLAS_TRANSPOSE tb, \
+    int m, int n, int k, type alpha, const type *a, int lda, const type *b, int ldb, \
+    type beta, type *c, int ldc) { \
+    if (!blas_valid_order(order) || !blas_valid_trans(ta) || !blas_valid_trans(tb) || \
+        m < 0 || n < 0 || k < 0) { \
+        blas_report_param_error("cblas_" #prefix "gemm", "order/transpose/dimensions", -1); return; } \
+    int ma = order == CblasColMajor ? (ta == CblasNoTrans ? m : k) : (ta == CblasNoTrans ? k : m); \
+    int mb = order == CblasColMajor ? (tb == CblasNoTrans ? k : n) : (tb == CblasNoTrans ? n : k); \
+    if (lda < blas_max1(ma) || ldb < blas_max1(mb) || ldc < blas_max1(order == CblasColMajor ? m : n)) { \
+        blas_report_param_error("cblas_" #prefix "gemm", "leading dimension", -1); return; } \
+    if (!m || !n || ((alpha == 0 || k == 0) && beta == 1)) return; \
+    if (!c || (alpha != 0 && k && (!a || !b))) { \
+        blas_report_null_error("cblas_" #prefix "gemm", "matrix"); return; } \
+    if (alpha == 0 || k == 0) { \
+        for (int i=0; i<m; ++i) for (int j=0; j<n; ++j) { \
+            type *p = c + (order == CblasColMajor ? (ptrdiff_t)j*ldc+i : (ptrdiff_t)i*ldc+j); \
+            *p = beta == 0 ? 0 : beta * *p; \
+        } return; \
+    } \
+    if (!DA_TRY(prefix##gemm, order, ta == CblasConjTrans ? CblasTrans : ta, \
+            tb == CblasConjTrans ? CblasTrans : tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)) \
+        fprintf(stderr, "vecLib BLAS: cblas_" #prefix "gemm requires the OpenBLAS backend\n"); \
+}
+GEMM_IMPL(s, float)
+GEMM_IMPL(d, double)
+#undef GEMM_IMPL
