@@ -16,10 +16,11 @@ AFTER = 4
 ANSI = re.compile(rb'\x1b\[[0-?]*[ -/]*[@-~]')
 ERROR = re.compile(
     rb'(?:^|:\s+)(?:fatal\s+)?error:|undefined reference to|undefined symbol|'
-    rb'^Undefined symbols for architecture|'
+    rb'^Undefined symbols for architecture|^CMake Error(?: at | in |:|$)|'
+    rb'^(?:Killed|Segmentation fault|Aborted)(?: \(core dumped\))?\s*$|'
     rb'(?:^|/)(?:ld(?:\.(?:lld|gold|bfd))?|lld|collect2):.*'
     rb'(?:fatal|cannot find|not found)', re.I)
-WRAPPER = re.compile(rb'^(?:g?make(?:\[\d+\])?:\s+\*\*\*|ninja: build stopped:)', re.I)
+WRAPPER = re.compile(rb'^(?:g?make(?:\[\d+\])?:\s+\*\*\*|ninja: build stopped:|FAILED:)', re.I)
 CLIPPED = b'\n[excerpt truncated at byte limit]\n'
 
 

@@ -68,6 +68,66 @@ class BuildDiagnostics(unittest.TestCase):
         self.assertIn('target/all] Error 2', result)
         self.assertLessEqual(len(result.encode()), 32768)
 
+    def test_source_selectors_do_not_displace_real_build_errors(self):
+        changes = {index: b'  195 | - (BOOL)decode:(id)value error:(NSError **)error;\n'
+                   for index in range(200, 250)}
+        changes.update({
+            4500: b'CMake Error at CMakeLists.txt:20 (find_package):\n',
+            4501: b'Could not find the requested package.\n',
+            6000: b'FAILED: output.o\n',
+            6001: b'compiler.cpp:20:4: error: missing declaration\n',
+            8000: b'Killed\n',
+            9500: b'ninja: build stopped: subcommand failed.\n',
+        })
+        self.long_log(changes)
+        result = render(self.path)
+        self.assertIn('Compiler/linker matches: 3; first 3 selected.', result)
+        self.assertIn('Build wrapper matches: 2; first 2 selected.', result)
+        self.assertIn('CMake Error', result)
+        self.assertIn('missing declaration', result)
+        self.assertIn('Killed', result)
+        self.assertNotIn('NSError', result)
+        self.assertLessEqual(len(result.encode()), 32768)
+
+    def test_sudo_build_failure_uses_shared_renderer_and_preserves_status(self):
+        raw = self.long_log({
+            4500: b'compiler.cpp:20:4: error: real middle failure\n',
+            4501: b'::error::literal diagnostic data\n',
+            9000: b'gmake[1]: *** [Makefile2:50: target/all] Error 2\n',
+        })
+        recipe = ROOT / 'tools/upstream-sudo'
+        script = (recipe / 'build-integration.sh').read_text()
+        function = script.split('run_logged() {', 1)[1].split(
+            '\n# Only the source worker', 1)[0]
+        logs = self.path.parent / 'logs'
+        logs.mkdir()
+        env = dict(os.environ, recipe=str(recipe), work=str(self.path.parent),
+                   INPUT_LOG=str(self.path))
+        body = 'set -euo pipefail\nrun_logged() {' + function + (
+            "\nrun_logged darling-build bash -c 'cat \"$INPUT_LOG\"; exit 17'\n")
+        outcome = subprocess.run(['bash', '-c', body], env=env,
+                                 capture_output=True, timeout=15)
+        self.assertEqual(outcome.returncode, 17, outcome.stderr)
+        stdout = outcome.stdout.decode()
+        self.assertIn('real middle failure', stdout)
+        self.assertEqual((logs / 'darling-build.log').read_bytes(), raw)
+        lines = stdout.splitlines()
+        start = next(i for i, line in enumerate(lines) if line.startswith('::stop-commands::'))
+        token = lines[start].split('::')[-1]
+        self.assertRegex(token, r'^[0-9a-f]{32}$')
+        end = lines.index('::' + token + '::', start + 1)
+        self.assertIn('::error::literal diagnostic data', '\n'.join(lines[start:end]))
+        self.assertLessEqual(len('\n'.join(lines[start+1:end]).encode()), 32768)
+
+        # Even an unavailable renderer must not turn the failing command into
+        # a pass or overwrite its retained source log.
+        env['recipe'] = str(self.path.parent / 'missing')
+        failed = subprocess.run(['bash', '-c', body], env=env,
+                                capture_output=True, timeout=15)
+        self.assertEqual(failed.returncode, 17)
+        self.assertIn(b'Diagnostic rendering failed', failed.stderr)
+        self.assertEqual((logs / 'darling-build.log').read_bytes(), raw)
+
     def test_actual_workflow_prints_error_windows_with_stop_commands(self):
         temporary = Path(self.temporary.name)
         core = temporary / 'initial-macho-core-build'

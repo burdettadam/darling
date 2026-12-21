@@ -31,6 +31,12 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Validate bounded build diagnostics before the source build
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          timeout -s KILL 30 python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py </dev/null
+
       - name: Validate native fork controller before the source build
         id: boundary_controls
         run: |
