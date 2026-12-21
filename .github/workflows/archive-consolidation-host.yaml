@@ -23,5 +23,9 @@ jobs:
         run: git submodule update --init src/external/libarchive-upstream src/external/installer
       - name: Qualify the pinned gzip filter and CPIO adapter
         run: sh src/libarchive-xar/payload-candidate/qualify-pinned.sh
-      - name: Verify installer infrastructure patch compatibility
-        run: git -C src/external/installer apply --check --index "$GITHUB_WORKSPACE/src/installer-infrastructure/patches/installer.patch"
+      - name: Verify integrated installer source selection
+        run: |
+          grep -F 'src/archive/LibarchivePayload.cpp' src/external/installer/CMakeLists.txt
+          grep -F 'src/BomReader.cpp' src/external/installer/CMakeLists.txt
+          grep -F 'InstallJournal.cpp' src/external/installer/CMakeLists.txt
+          test ! -e src/external/installer/src/bom/BOMStore.cpp

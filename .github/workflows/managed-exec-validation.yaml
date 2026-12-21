@@ -94,7 +94,7 @@ permissions:
 
 jobs:
   validate:
-    name: Native lifetime (${{ matrix.profile }}${{ matrix.native_jobs && format(', native jobs {0}', matrix.native_jobs) || '' }}${{ matrix.core_jobs && format(', core jobs {0}', matrix.core_jobs) || '' }}${{ matrix.core_generator && format(', {0}', matrix.core_generator) || '' }})
+    name: Native lifetime (${{ matrix.profile }}${{ matrix.native_jobs && format(', native jobs {0}', matrix.native_jobs) || '' }}${{ matrix.core_jobs && format(', core jobs {0}', matrix.core_jobs) || '' }}${{ matrix.core_generator && format(', {0}', matrix.core_generator) || '' }}${{ matrix.optimization && format(', opt {0}', matrix.optimization) || '' }})
     if: >-
       github.repository == 'burdettadam/darling' &&
       github.event.repository.private == false &&
@@ -135,27 +135,34 @@ jobs:
         native_jobs: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-jobs]') && contains(github.event.head_commit.message, '[ci user-exec]') && '[3,4]' || '[0]') }}
         core_jobs: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && '[4,6]' || '[0]') }}
         core_generator: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-generator-benchmark]') && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]') && !contains(github.event.head_commit.message, '[ci xar-qualification]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && !contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-refusal]') && !contains(github.event.head_commit.message, '[ci returning-exec]') && !contains(github.event.head_commit.message, '[ci returning-and-user]') && !contains(github.event.head_commit.message, '[ci user-exec]') && !contains(github.event.head_commit.message, '[ci visudo-parser]') && !contains(github.event.head_commit.message, '[ci qualification-ninja]') && !contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && !contains(github.event.head_commit.message, '[ci native-jobs]') && '["make","ninja"]' || '[""]') }}
+        optimization: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci optimization-round]') && contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && !contains(github.event.head_commit.message, '[ci sudo-version]') && !contains(github.event.head_commit.message, '[ci paired-programs]') && !contains(github.event.head_commit.message, '[ci xar-qualification]') && !contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && !contains(github.event.head_commit.message, '[ci native-jobs]') && !contains(github.event.head_commit.message, '[ci full-generator-benchmark]') && !contains(github.event.head_commit.message, '[ci qualification-ninja]') && !contains(github.event.head_commit.message, '[ci returning-exec]') && !contains(github.event.head_commit.message, '[ci returning-and-user]') && !contains(github.event.head_commit.message, '[ci user-exec]') && !contains(github.event.head_commit.message, '[ci ordinary-refusal]') && !contains(github.event.head_commit.message, '[ci visudo-parser]') && !contains(github.event.head_commit.message, '[ci ordinary-fork]') && !contains(github.event.head_commit.message, '[ci ordinary-birth]') && '["make","ninja","link1","inventory","host-tail","pristine","source-priority","crate-prefetch"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-generator-benchmark]') && contains(github.event.head_commit.message, '[ci returning-and-user]') && !contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && !contains(github.event.head_commit.message, '[ci sudo-version]') && !contains(github.event.head_commit.message, '[ci paired-programs]') && !contains(github.event.head_commit.message, '[ci xar-qualification]') && !contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && !contains(github.event.head_commit.message, '[ci native-jobs]') && !contains(github.event.head_commit.message, '[ci full-generator-benchmark]') && !contains(github.event.head_commit.message, '[ci qualification-ninja]') && !contains(github.event.head_commit.message, '[ci user-exec]') && !contains(github.event.head_commit.message, '[ci ordinary-refusal]') && !contains(github.event.head_commit.message, '[ci visudo-parser]') && !contains(github.event.head_commit.message, '[ci ordinary-fork]') && !contains(github.event.head_commit.message, '[ci ordinary-birth]') && !contains(github.event.head_commit.message, '[ci optimization-round]')) && '["make","ninja"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-prep-benchmark]') && contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && !contains(github.event.head_commit.message, '[ci sudo-version]') && !contains(github.event.head_commit.message, '[ci paired-programs]') && !contains(github.event.head_commit.message, '[ci xar-qualification]') && !contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && !contains(github.event.head_commit.message, '[ci native-jobs]') && !contains(github.event.head_commit.message, '[ci full-generator-benchmark]') && !contains(github.event.head_commit.message, '[ci qualification-ninja]') && !contains(github.event.head_commit.message, '[ci returning-exec]') && !contains(github.event.head_commit.message, '[ci returning-and-user]') && !contains(github.event.head_commit.message, '[ci user-exec]') && !contains(github.event.head_commit.message, '[ci ordinary-refusal]') && !contains(github.event.head_commit.message, '[ci visudo-parser]') && !contains(github.event.head_commit.message, '[ci ordinary-fork]') && !contains(github.event.head_commit.message, '[ci ordinary-birth]') && !contains(github.event.head_commit.message, '[ci optimization-round]') && !contains(github.event.head_commit.message, '[ci returning-generator-benchmark]')) && '["vm-baseline","vm-io2","vm-apt"]' || '[""]') }}
     env:
       NATIVE_SERVER_JOBS: ${{ matrix.native_jobs }}
       CORE_BUILD_JOBS: ${{ matrix.core_jobs || 4 }}
+      OPTIMIZATION_LANE: ${{ matrix.optimization }}
+      VM_CONVERT_JOBS: ${{ matrix.optimization == 'vm-io2' && '2' || '0' }}
+      VM_PACKAGE_EXPERIMENT: ${{ matrix.optimization == 'vm-apt' && 'true' || 'false' }}
+      CORE_LINK_JOBS: ${{ matrix.optimization == 'link1' && '1' || '0' }}
+      CI_SOURCE_PRIORITY: ${{ matrix.optimization == 'source-priority' && '1' || '0' }}
+      NATIVE_TAIL_BATCH: ${{ (matrix.optimization == 'host-tail' || (matrix.optimization == 'vm-baseline' || matrix.optimization == 'vm-io2' || matrix.optimization == 'vm-apt') || (matrix.optimization == '' && (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')))))) && 'true' || 'false' }}
       NATIVE_CONTRACT_BATCH: ${{ ((matrix.profile == 'selected' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-contract-batch]')) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && 'true' || 'false' }}
       OVERLAP_VM_BUILD: ${{ (matrix.profile == 'selected' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-vm-build]')) && 'true' || 'false' }}
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
-      PREFETCH_CRATES: ${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && 'true' || 'false' }}
+      PREFETCH_CRATES: ${{ (matrix.optimization == 'crate-prefetch' || (github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && 'true' || 'false' }}
       PREFETCH_ARCHIVES: ${{ (((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.prefetch_archives) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-archives]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) || matrix.profile == 'user') && 'true' || 'false' }}
       RELATED_PROFILES: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 'true' || 'false' }}
       PARALLEL_RELATED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && 'true' || 'false' }}
       PARALLEL_HOST_CHECKS: ${{ ((matrix.profile == 'user' || (github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && 'true' || 'false' }}
       CI_SOURCE_FIRST_TIMEOUT: ${{ (((github.event_name == 'workflow_dispatch' && inputs.fast_source_retry) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci fast-source-qualification]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && '55' || '150' }}
-      PRISTINE_PACKAGES_FIRST: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && 'true' || 'false' }}
+      PRISTINE_PACKAGES_FIRST: ${{ (matrix.optimization == 'pristine' || (github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && 'true' || 'false' }}
       PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
       SHARE_CRATES: ${{ ((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-crates]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'true' || 'false' }}
       SHARE_NATIVE: ${{ ((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'true' || 'false' }}
       SHARE_INITRD: ${{ (((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_initrd) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-initrd]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]'))))) && 'true' || 'false' }}
       SHARE_HELPERS: ${{ (((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_helpers) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-helpers]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]'))))) && 'true' || 'false' }}
       SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
-      CORE_GENERATOR: ${{ matrix.core_generator || ((github.event_name == 'workflow_dispatch' && (inputs.generator == 'make' || inputs.generator == 'ninja')) && inputs.generator) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]')) && 'ninja') || ((matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'ninja') || 'make' }}
+      CORE_GENERATOR: ${{ matrix.core_generator || (matrix.optimization == 'make' && 'make') || (matrix.optimization != '' && 'ninja') || ((github.event_name == 'workflow_dispatch' && (inputs.generator == 'make' || inputs.generator == 'ninja')) && inputs.generator) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]')) && 'ninja') || ((matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'ninja') || ((matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')))) && 'ninja') || 'make' }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
     timeout-minutes: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
@@ -163,7 +170,7 @@ jobs:
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && '-crate-prefetch' || '' }}${{ matrix.native_jobs && format('-native-jobs-{0}', matrix.native_jobs) || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) && '-parallel-host' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.fast_source_retry) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci fast-source-qualification]'))) && '-fast-source' || '' }}${{ matrix.core_jobs && format('-core-jobs-{0}', matrix.core_jobs) || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-contract-batch]')) && '-native-batch' || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-vm-build]')) && '-overlap-vm' || '' }}${{ matrix.core_generator && format('-generator-benchmark-{0}', matrix.core_generator) || '' }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && '-crate-prefetch' || '' }}${{ matrix.native_jobs && format('-native-jobs-{0}', matrix.native_jobs) || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) && '-parallel-host' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.fast_source_retry) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci fast-source-qualification]'))) && '-fast-source' || '' }}${{ matrix.core_jobs && format('-core-jobs-{0}', matrix.core_jobs) || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-contract-batch]')) && '-native-batch' || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-vm-build]')) && '-overlap-vm' || '' }}${{ matrix.core_generator && format('-generator-benchmark-{0}', matrix.core_generator) || '' }}${{ matrix.optimization && format('-opt-{0}', matrix.optimization) || '' }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -181,6 +188,10 @@ jobs:
             ContractTests.test_native_worker_budget_only_applies_to_fresh_server_build \
             ContractTests.test_core_jobs_benchmark_is_scoped_and_resource_gated \
             ContractTests.test_full_generator_benchmark_is_version_pair_only \
+            ContractTests.test_managed_exec_optimization_round_is_scoped_and_independent \
+            ContractTests.test_managed_exec_vm_conversion_only_changes_scheduling \
+            ContractTests.test_managed_exec_package_archives_require_fresh_exact_catalog \
+            ContractTests.test_managed_exec_package_archive_stage_rejects_tamper \
             ContractTests.test_validated_full_generator_and_host_batch_defaults \
             ContractTests.test_native_filesystem_parallel_experiment_keeps_both_checks_and_serial_fallback \
             ContractTests.test_native_batch_retains_every_serial_contract \
@@ -197,6 +208,15 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          if [[ -n "$OPTIMIZATION_LANE" ]]; then
+            [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec && "$RELATED_PROFILES" == true ]]
+            case "$MANAGED_EXEC_PROFILE:$OPTIMIZATION_LANE" in
+              selected:*) ;;
+              returning:make|returning:ninja) ;;
+              *) exit 64 ;;
+            esac
+            echo "Optimization lane: $OPTIMIZATION_LANE"
+          fi
           # Leave room for source, build, staging and the VM's 12 GiB floor.
           free_kib=$(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}')
           echo "Free before setup: $free_kib KiB"
@@ -453,14 +473,29 @@ jobs:
             run_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
           fi
           printf 'Native contract batch elapsed: %ss\n' "$((SECONDS - batch_started))"
-          run_check server-fork-completion env SANITIZE=undefined \
-            bash "$server_source/tests/run-host.sh" fork_completion
-          run_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
-          run_check server-region-lookup env SANITIZE=undefined \
-            bash "$server_source/tests/run-host.sh" process_region_lookup
-          run_check server-ordinary-lifetime env SANITIZE=undefined \
-            bash "$server_source/tests/run-host.sh" ordinary_lifetime
-          run_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
+          # The five run-host invocations use separate scratch roots.
+          # No executable or test result is shared; join every status.
+          if [[ "$NATIVE_TAIL_BATCH" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
+            echo 'Native tail batch: two workers'
+            queue_check server-fork-completion env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" fork_completion
+            queue_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
+            queue_check server-region-lookup env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" process_region_lookup
+            queue_check server-ordinary-lifetime env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" ordinary_lifetime
+            queue_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
+            join_checks
+          else
+            run_check server-fork-completion env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" fork_completion
+            run_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
+            run_check server-region-lookup env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" process_region_lookup
+            run_check server-ordinary-lifetime env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" ordinary_lifetime
+            run_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
+          fi
           # Both suites compile only into their private TMPDIR and publish
           # isolated fixture generations. Preserve both status records and
           # wait for the pair before any subsequent test.
@@ -508,7 +543,7 @@ jobs:
         if: matrix.profile != 'fork' && matrix.profile != 'birth'
         id: core
         env:
-          WIDE_SOURCE_BATCHES: ${{ (github.event_name == 'workflow_dispatch' && inputs.wide_source_batches) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci wide-source-batches]')) }}
+          WIDE_SOURCE_BATCHES: ${{ matrix.optimization == 'inventory' || (matrix.optimization == 'vm-baseline' || matrix.optimization == 'vm-io2' || matrix.optimization == 'vm-apt') || (matrix.optimization == '' && (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) || (github.event_name == 'workflow_dispatch' && inputs.wide_source_batches) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci wide-source-batches]')) }}
           PROFILE_COMPILES: ${{ (github.event_name == 'workflow_dispatch' && inputs.profile_compiles) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci compile-profile]')) }}
         timeout-minutes: ${{ env.RELATED_PROFILES == 'true' && 65 || (matrix.profile == 'version' && env.PAIR_PARSER == 'true') && 55 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 45 || (matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'returning' || matrix.profile == 'user') && 25 || 140 }}
         run: |
@@ -554,6 +589,13 @@ jobs:
           esac
           if [[ "$CORE_GENERATOR" == ninja ]]; then
             lifetime_options+=(--generator ninja)
+          fi
+          if [[ "$CORE_LINK_JOBS" != 0 ]]; then
+            [[ "$CORE_GENERATOR" == ninja ]]
+            lifetime_options+=(--link-jobs "$CORE_LINK_JOBS")
+          fi
+          if [[ "$OPTIMIZATION_LANE" == inventory || "$OPTIMIZATION_LANE" == vm-* || ( -z "$OPTIMIZATION_LANE" && "$MANAGED_EXEC_PROFILE" == selected && "$RELATED_PROFILES" == true && "$CORE_GENERATOR" == ninja ) ]]; then
+            lifetime_options+=(--local-dependency-batches)
           fi
           if [[ "$WIDE_SOURCE_BATCHES" == true ]]; then
             lifetime_options+=(--wide-source-batches)
@@ -680,6 +722,8 @@ jobs:
             archive_options+=(--prefetched-crates "$RUNNER_TEMP/cli-crate-prefetch")
           fi
           if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
+          if [[ "$VM_CONVERT_JOBS" != 0 ]]; then archive_options+=(--vm-convert-jobs "$VM_CONVERT_JOBS"); fi
+          if [[ "$VM_PACKAGE_EXPERIMENT" == true ]]; then archive_options+=(--package-archive-experiment); fi
           if [[ "$NATIVE_SERVER_JOBS" != 0 ]]; then archive_options+=(--native-server-jobs "$NATIVE_SERVER_JOBS"); fi
           if [[ "$OVERLAP_VM_BUILD" == true ]]; then
             available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
@@ -786,6 +830,8 @@ jobs:
               timeout_seconds=3000
               case "$profile" in user) timeout_seconds=1140 ;; childexec) timeout_seconds=1740 ;; esac
               if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
+              if [[ "$VM_CONVERT_JOBS" != 0 ]]; then archive_options+=(--vm-convert-jobs "$VM_CONVERT_JOBS"); fi
+              if [[ "$VM_PACKAGE_EXPERIMENT" == true ]]; then archive_options+=(--package-archive-experiment); fi
               if [[ "$parallel" == true ]]; then native_options+=(--related-boot-lock "$parent/related-profiles/boot.lock"); fi
               timeout -s KILL "$timeout_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
                 --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
@@ -944,7 +990,7 @@ jobs:
                       'of both frees. ')
           summary += ['', scope + 'Retirement of all old work, Mach observers, restricted startup, selected native fork, '
                       'broader exec coverage and unmodified sudo remain separate gates. Production selection remains off.',
-                      '', 'No caches or artifact uploads are used. Bounded log excerpts follow in this step; '
+                      '', 'No cross-run build or guest-state caches are used. Bounded log excerpts follow in this step; '
                       'each focused control also has a bounded log group in its execution step.']
           if profile == 'parser' and os.environ.get('PAIR_PARSER') == 'true':
               summary += ['', 'Shared configure/build/install timings below refer to the same fresh version build, not a second compilation. Parser packaging and guest execution are independent.']
@@ -1009,6 +1055,8 @@ jobs:
                       'kernel-modules-extract': 'Kernel modules extraction',
                       'apt-update': 'Guest package index refresh',
                       'apt-install': 'Guest dependency installation',
+                      'apt-download-only': 'Guest package archive prefetch',
+                      'apt-seed-catalog': 'Fresh guest archive metadata verification',
                       'depmod': 'Kernel module dependency scan',
                       'dracut': 'Initramfs generation',
                       'ext4-image': 'Fresh ext4 image assembly',

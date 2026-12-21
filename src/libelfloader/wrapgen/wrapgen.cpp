@@ -8,7 +8,9 @@
 #include <elf.h>
 #include <errno.h>
 #include <dlfcn.h>
-#include <sys/mman.h>
+#include <gelf.h>
+#include <memory>
+#include <climits>
 #include <sstream>
 #include <stdexcept>
 #include <fstream>
@@ -26,7 +28,6 @@
 void parse_elf(const char* elf, std::string& soname_out, std::set<std::string>& functions_out, std::set<std::string>& vars_out);
 void generate_wrapper(std::ofstream& output, const char* soname, const std::set<std::string>& symbols, const std::set<std::string>& vars, const std::string& availabilitySymbol);
 void generate_var_wrappers(std::ofstream& output, std::ofstream& outputHeader, const std::set<std::string>& vars);
-Elf64_Off vaddr_to_offset(const Elf64_Ehdr* ehdr, Elf64_Addr vaddr);
 
 int main(int argc, const char** argv)
 {
@@ -101,133 +102,78 @@ int main(int argc, const char** argv)
 
 void parse_elf(const char* elf, std::string& soname, std::set<std::string>& symbols, std::set<std::string>& vars)
 {
-	int fd;
-	const Elf64_Ehdr* ehdr;
-	const char* strings = NULL;
-	uint64_t length;
+	if (elf_version(EV_CURRENT) == EV_NONE)
+		throw std::runtime_error("Cannot initialize libelf");
 
-	fd = open(elf, O_RDONLY);
-	if (fd < 0)
+	struct Input {
+		int fd;
+		~Input() { if (fd >= 0) close(fd); }
+	} input{open(elf, O_RDONLY)};
+	if (input.fd < 0)
+		throw std::runtime_error(std::string("Error opening ") + elf + ": " + strerror(errno));
+
+	std::unique_ptr<Elf, decltype(&elf_end)> file(elf_begin(input.fd, ELF_C_READ, nullptr), elf_end);
+	GElf_Ehdr header;
+	if (!file || !gelf_getehdr(file.get(), &header) || gelf_getclass(file.get()) != ELFCLASS64)
+		throw std::runtime_error(std::string(elf) + " is not a 64-bit ELF");
+	if (header.e_type != ET_DYN)
+		throw std::runtime_error(std::string(elf) + " is not a dynamic library ELF");
+	if (header.e_machine != EM_X86_64 && header.e_machine != EM_AARCH64)
+		throw std::runtime_error(std::string(elf) + " is not a supported 64-bit ELF (expected x86-64 or aarch64)");
+
+	size_t sections;
+	if (elf_getshdrnum(file.get(), &sections) != 0)
+		throw std::runtime_error("Cannot read ELF section count");
+
+	// Each table identifies its own string section through sh_link.
+	for (size_t index = 1; index < sections; ++index)
 	{
-		std::stringstream ss;
-		ss << "Error opening " << elf << ": " << strerror(errno);
-		throw std::runtime_error(ss.str());
-	}
+		Elf_Scn* section = elf_getscn(file.get(), index);
+		GElf_Shdr sh;
+		if (!section || !gelf_getshdr(section, &sh))
+			throw std::runtime_error("Cannot read ELF section header");
+		if (sh.sh_type != SHT_DYNAMIC && sh.sh_type != SHT_DYNSYM)
+			continue;
 
-	length = lseek(fd, 0, SEEK_END);
+		Elf_Data* data = elf_getdata(section, nullptr);
+		const auto type = sh.sh_type == SHT_DYNAMIC ? ELF_T_DYN : ELF_T_SYM;
+		const size_t size = gelf_fsize(file.get(), type, 1, EV_CURRENT);
+		if (!data || !size || sh.sh_entsize != size || data->d_size != sh.sh_size ||
+		    data->d_size % size || data->d_size / size > INT_MAX)
+			throw std::runtime_error("Invalid ELF dynamic or symbol table");
 
-	ehdr = (Elf64_Ehdr*) mmap(NULL, length, PROT_READ, MAP_SHARED, fd, 0);
-	if (ehdr == MAP_FAILED)
-	{
-		std::stringstream ss;
-		ss << "Cannot mmap ELF file: " << strerror(errno);
-		throw std::runtime_error(ss.str());
-	}
+		auto name = [&](size_t offset) {
+			const char* value = elf_strptr(file.get(), sh.sh_link, offset);
+			if (!value)
+				throw std::runtime_error("Cannot read ELF string");
+			return value;
+		};
 
-	close(fd);
-
-	if (memcmp(ehdr->e_ident, ELFMAG, SELFMAG) != 0 || ehdr->e_ident[EI_CLASS] != ELFCLASS64)
-	{
-		std::stringstream ss;
-		ss << elf << " is not a 64-bit ELF";
-		throw std::runtime_error(ss.str());
-	}
-
-	if (ehdr->e_type != ET_DYN)
-	{
-		std::stringstream ss;
-		ss << elf << " is not a dynamic library ELF";
-		throw std::runtime_error(ss.str());
-	}
-
-	if (ehdr->e_machine != EM_X86_64 && ehdr->e_machine != EM_AARCH64)
-	{
-		std::stringstream ss;
-		ss << elf << " is not a supported 64-bit ELF (expected x86-64 or aarch64)";
-		throw std::runtime_error(ss.str());
-	}
-
-	// Now read program headers, find a PT_DYNAMIC segment type
-	for (int i = 0; i < ehdr->e_phnum; i++)
-	{
-		const Elf64_Phdr* phdr;
-
-		phdr = (const Elf64_Phdr*) (((char*) ehdr) + ehdr->e_phoff + (i * ehdr->e_phentsize));
-
-		if (phdr->p_type == PT_DYNAMIC)
+		const int count = static_cast<int>(data->d_size / size);
+		for (int i = 0; i < count; ++i)
 		{
-			Elf64_Xword off_strtab, off_soname;
-
-			off_strtab = off_soname = 0;
-
-			for (int j = 0; j < phdr->p_filesz; j += sizeof(Elf64_Dyn))
+			if (sh.sh_type == SHT_DYNAMIC)
 			{
-				const Elf64_Dyn* dyn;
-
-				dyn = (const Elf64_Dyn*) (((char*) ehdr) + phdr->p_offset + j);
-				
-				switch (dyn->d_tag)
-				{
-					case DT_STRTAB:
-						off_strtab = vaddr_to_offset(ehdr, dyn->d_un.d_val);
-						break;
-					case DT_SONAME:
-						off_soname = vaddr_to_offset(ehdr, dyn->d_un.d_val);
-						break;
-					case DT_NULL:
-						goto end_dyn;
-				}
-			}
-end_dyn:
-
-			if (off_strtab != 0)
-			{
-				strings = (const char*) ((char*) ehdr) + off_strtab;
-
-				if (off_soname != 0)
-				{
-					// Read DT_SONAME value from the string table
-					soname = strings + off_soname;
-				}
+				GElf_Dyn entry;
+				if (!gelf_getdyn(data, i, &entry))
+					throw std::runtime_error("Cannot read ELF dynamic entry");
+				if (entry.d_tag == DT_NULL)
+					break;
+				if (entry.d_tag == DT_SONAME && entry.d_un.d_val)
+					soname = name(entry.d_un.d_val);
+				continue;
 			}
 
-			break;
-		}
-	}
-
-	if (strings != NULL)
-	{
-		// Load symbol list
-		const Elf64_Shdr* shdr;
-
-		for (int i = 0; i < ehdr->e_shnum; i++)
-		{
-			shdr = (const Elf64_Shdr*) (((char*) ehdr) + ehdr->e_shoff + (i * ehdr->e_shentsize));
-			if (shdr->sh_type == SHT_DYNSYM)
-			{
-				for (int j = 0; j < shdr->sh_size; j += sizeof(Elf64_Sym))
-				{
-					const Elf64_Sym* sym;
-
-					sym = (const Elf64_Sym*) (((char*) ehdr) + shdr->sh_offset + j);
-
-					if (ELF64_ST_TYPE(sym->st_info) != STT_OBJECT && ELF64_ST_TYPE(sym->st_info) != STT_FUNC)
-						continue;
-					if (ELF64_ST_BIND(sym->st_info) != STB_GLOBAL)
-						continue;
-					if (sym->st_shndx == SHN_UNDEF || sym->st_value == 0)
-						continue;
-					if (ELF64_ST_VISIBILITY(sym->st_other) != STV_DEFAULT)
-						continue;
-
-					if (ELF64_ST_TYPE(sym->st_info) == STT_FUNC)
-						symbols.insert(strings + sym->st_name);
-					else
-						vars.insert(strings + sym->st_name);
-				}
-
-				break;
-			}
+			GElf_Sym sym;
+			if (!gelf_getsym(data, i, &sym))
+				throw std::runtime_error("Cannot read ELF symbol");
+			if (GELF_ST_BIND(sym.st_info) != STB_GLOBAL || sym.st_shndx == SHN_UNDEF ||
+			    !sym.st_value || GELF_ST_VISIBILITY(sym.st_other) != STV_DEFAULT)
+				continue;
+			if (GELF_ST_TYPE(sym.st_info) == STT_FUNC)
+				symbols.insert(name(sym.st_name));
+			else if (GELF_ST_TYPE(sym.st_info) == STT_OBJECT)
+				vars.insert(name(sym.st_name));
 		}
 	}
 
@@ -247,8 +193,6 @@ end_dyn:
 		ss << "No symbols found in " << elf;
 		throw std::runtime_error(ss.str());
 	}
-
-	munmap((void*) ehdr, length);
 }
 
 // With a non-empty availabilitySymbol the library is optional: a missing ELF library
@@ -571,22 +515,4 @@ void generate_var_wrappers(std::ofstream& output, std::ofstream& outputHeader, c
 	outputHeader << "\n\n#ifdef __cplusplus\n"
 		"}\n"
 		"#endif\n\n";
-}
-
-Elf64_Off vaddr_to_offset(const Elf64_Ehdr* ehdr, Elf64_Xword vaddr)
-{
-	for (int i = 0; i < ehdr->e_phnum; i++)
-	{
-		const Elf64_Phdr* phdr;
-		Elf64_Addr vstart, vend;
-
-		phdr = (const Elf64_Phdr*) (((char*) ehdr) + ehdr->e_phoff + (i * ehdr->e_phentsize));
-		vstart = phdr->p_vaddr;
-		vend = phdr->p_vaddr + phdr->p_memsz;
-		if (vstart <= vaddr && vaddr < vend) {
-			return phdr->p_offset + vaddr - vstart;
-		}
-	}
-
-	return 0;
 }

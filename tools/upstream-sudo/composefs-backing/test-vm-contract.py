@@ -500,6 +500,76 @@ class ContractTests(unittest.TestCase):
                         self.assertEqual(tuple(result), families)
                 self.assertTrue(all((Path(tmp) / 'downloads' / name).is_file() for name in names))
 
+    def test_managed_exec_vm_conversion_only_changes_scheduling(self):
+        with patch.object(api.shared, 'extract_guest') as shared_extract:
+            def invoke(work, transport):
+                transport.run('convert', ['/usr/bin/qemu-img', 'convert', '-f', 'qcow2',
+                                          '-O', 'raw', 'run.qcow2', 'completed.raw'], 120)
+                transport.run('replay', ['/usr/sbin/e2fsck', '-p', '-E', 'journal_only', 'completed.raw'], 60)
+                return {'result': 'model'}
+            shared_extract.side_effect = invoke
+            commands = Mock()
+            self.assertEqual(api.extract_guest(Path('/tmp/model'), commands, convert_jobs=2), {'result': 'model'})
+            self.assertEqual(commands.run.call_args_list[0].args[1],
+                ['/usr/bin/qemu-img', 'convert', '-m', '2', '-f', 'qcow2', '-O', 'raw', 'run.qcow2', 'completed.raw'])
+            self.assertEqual(commands.run.call_args_list[1].args[1],
+                ['/usr/sbin/e2fsck', '-p', '-E', 'journal_only', 'completed.raw'])
+            with self.assertRaises(ValueError):
+                api.extract_guest(Path('/tmp/model'), commands, convert_jobs=100)
+
+    def test_managed_exec_package_archives_require_fresh_exact_catalog(self):
+        prepare = api.load('composefs_prepare_packages_test', HERE / 'vm-prepare.py')
+        data = b'verified archive candidate'
+        name = 'sample_1%3a2.3-1_amd64.deb'
+        rows = {name: {'bytes': len(data), 'sha256': api.sha256(data)}}
+        for bad in ('../sample_1_amd64.deb', 'sample_1%2f2_amd64.deb', 'sample_1_all.deb/'):
+            with self.assertRaises(ValueError):
+                api.validate_package_archive_manifest({bad: rows[name]})
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            seed = work / 'apt-seed'; seed.mkdir()
+            raw = api.encoded(rows)
+            (seed / 'manifest.json').write_bytes(raw)
+            (seed / name).write_bytes(data)
+            archive_dir = work / 'archives'; archive_dir.mkdir()
+            stage = prepare.Preparation.__new__(prepare.Preparation)
+            stage.work = work
+            stage.report = {'commands': []}
+            stage.inside = lambda path: archive_dir / Path(path).name
+            catalog = ('Package: sample\nVersion: 1:2.3-1\nArchitecture: amd64\n'
+                       f'Size: {len(data)}\nSHA256: {api.sha256(data)}\n').encode()
+            def refresh(label, argv, seconds):
+                self.assertEqual(label, 'apt-seed-catalog')
+                self.assertEqual(argv, ['/usr/bin/apt-cache', 'show', 'sample'])
+                (work / 'catalog.log').write_bytes(catalog)
+                stage.report['commands'].append({'log': 'catalog.log'})
+            with patch.object(prepare.shared.Preparation, 'chroot', side_effect=refresh):
+                self.assertEqual(stage.import_package_archives(api.sha256(raw)), 1)
+                self.assertEqual((archive_dir / name).read_bytes(), data)
+                (archive_dir / name).unlink()
+                catalog = catalog.replace(api.sha256(data).encode(), b'0' * 64)
+                self.assertEqual(stage.import_package_archives(api.sha256(raw)), 0)
+                self.assertFalse((archive_dir / name).exists())
+                with self.assertRaisesRegex(ValueError, 'manifest differs'):
+                    stage.import_package_archives('0' * 64)
+
+    def test_managed_exec_package_archive_stage_rejects_tamper(self):
+        data = b'archive bytes'
+        name = 'sample_1.2-3_all.deb'
+        rows = {name: {'bytes': len(data), 'sha256': api.sha256(data)}}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            origin, fresh, failed = (root / name for name in ('origin', 'fresh', 'failed'))
+            for path in (origin, fresh, failed): path.mkdir()
+            (origin / 'apt-export').mkdir()
+            (origin / 'apt-export' / name).write_bytes(data)
+            (origin / 'prepare-report.json').write_bytes(api.encoded({'package_archive_export': rows}))
+            self.assertEqual(api.stage_paired_package_archives(fresh, origin), api.sha256(api.encoded(rows)))
+            self.assertEqual((fresh / 'apt-seed' / name).read_bytes(), data)
+            (origin / 'apt-export' / name).write_bytes(b'tampered')
+            with self.assertRaisesRegex(ValueError, 'previous package archive differs'):
+                api.stage_paired_package_archives(failed, origin)
+
     def test_managed_exec_apt_update(self):
         prepare = api.load('composefs_prepare_test', HERE / 'vm-prepare.py')
         stage = prepare.Preparation.__new__(prepare.Preparation)
@@ -620,7 +690,7 @@ class ContractTests(unittest.TestCase):
     def test_native_batch_retains_every_serial_contract(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         focused = workflow.split('      - name: Run focused Server', 1)[1].split('      - name:', 1)[0]
-        batch = focused.split('batch_started=$SECONDS', 1)[1].split('run_check server-fork-completion', 1)[0]
+        batch = focused.split('batch_started=$SECONDS', 1)[1].split('# The five run-host invocations', 1)[0]
         self.assertIn('"$NATIVE_CONTRACT_BATCH" == true', batch)
         self.assertIn('available_kib >= 8*1024*1024', batch)
         self.assertIn('$(nproc) >= 4', batch)
@@ -945,18 +1015,58 @@ class ContractTests(unittest.TestCase):
                 for value in expected:
                     selected = ('selected' if '[ci selected-group]' in message else
                                 'user' if '[ci user-exec]' in message else 'version')
-                    context['matrix'] = SimpleNamespace(core_generator=value, profile=selected)
+                    context['matrix'] = SimpleNamespace(core_generator=value, optimization='', profile=selected)
                     context['inputs'] = SimpleNamespace(generator='make', profile='version', pair_parser=False)
                     result = eval(expression(generator), context)
                     paired = (event == 'push' and selected == 'version' and '[ci sudo-version]' in message
                               and '[ci paired-programs]' in message)
                     self.assertEqual(result, value or ('ninja' if event == 'push' and
-                        (paired or '[ci qualification-ninja]' in message) else 'make'))
+                        (paired or selected == 'selected' or '[ci qualification-ninja]' in message) else 'make'))
         self.assertIn("format('-generator-benchmark-{0}', matrix.core_generator)", workflow)
         self.assertIn('Core build generator: %s', workflow)
         self.assertIn('Primary VM elapsed:', workflow)
         self.assertIn('Paired parser VM elapsed:', workflow)
         self.assertIn('export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"', workflow)
+
+    def test_managed_exec_optimization_round_is_scoped_and_independent(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        def expression(prefix):
+            row = next(line for line in workflow.splitlines() if line.startswith(prefix))
+            return row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ').replace('!contains', 'not contains')
+        base = '[ci optimization-round] [ci selected-group]'
+        lanes = ['make', 'ninja', 'link1', 'inventory', 'host-tail', 'pristine', 'source-priority', 'crate-prefetch']
+        for event, message, expected in (
+                ('push', base, lanes), ('push', '[ci selected-group]', ['']),
+                ('push', '[ci optimization-round] [ci sudo-version]', ['']),
+                ('push', base + ' [ci ordinary-group]', ['']),
+                ('push', base + ' [ci core-jobs-benchmark]', ['']),
+                ('push', base + ' [ci qualification-ninja]', ['']),
+                ('push', '[ci returning-and-user] [ci returning-generator-benchmark]', ['make', 'ninja']),
+                ('push', '[ci returning-generator-benchmark]', ['']),
+                ('push', '[ci vm-prep-benchmark] [ci selected-group]', ['vm-baseline', 'vm-io2', 'vm-apt']),
+                ('push', '[ci vm-prep-benchmark]', ['']),
+                ('push', '[ci vm-prep-benchmark] [ci selected-group] [ci ordinary-group]', ['']),
+                ('push', '[ci returning-and-user] [ci returning-generator-benchmark] [ci selected-group]', ['']),
+                ('workflow_dispatch', base, [''])):
+            context = {'__builtins__': {}, 'fromJSON': json.loads, 'contains': lambda v, f: f in v,
+                'github': SimpleNamespace(event_name=event, event=SimpleNamespace(head_commit=SimpleNamespace(message=message))),
+                'inputs': SimpleNamespace(generator='auto', profile='selected', pair_parser=False, group_related=False)}
+            self.assertEqual(eval(expression('        optimization:'), context), expected)
+            for lane in expected:
+                selected = 'selected' if '[ci selected-group]' in message else 'returning'
+                context['matrix'] = SimpleNamespace(optimization=lane, core_generator='', profile=selected)
+                default_ninja = event == 'push' and (selected == 'selected' or '[ci qualification-ninja]' in message)
+                self.assertEqual(eval(expression('      CORE_GENERATOR:'), context),
+                                 lane if lane in ('make', 'ninja') else ('ninja' if lane or default_ninja else 'make'))
+        self.assertIn("format('-opt-{0}', matrix.optimization)", workflow)
+        self.assertIn('runs-on: ubuntu-26.04', workflow)
+        focused = workflow.split('# The five run-host invocations', 1)[1].split('# Both suites compile', 1)[0]
+        self.assertIn('available_kib >= 8*1024*1024', focused)
+        self.assertIn('join_checks', focused)
+        parallel = re.findall(r'queue_check (server-[^ ]+) (.+)', focused)
+        serial = re.findall(r'run_check (server-[^ ]+) (.+)', focused)
+        self.assertEqual(len(parallel), 5)
+        self.assertEqual(sorted(parallel), sorted(serial))
 
     def test_validated_full_generator_and_host_batch_defaults(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
@@ -964,7 +1074,7 @@ class ContractTests(unittest.TestCase):
             row = next(line for line in workflow.splitlines() if line.startswith('      ' + key + ':'))
             expression = row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
             context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
-                'matrix': SimpleNamespace(profile=profile, core_generator=''),
+                'matrix': SimpleNamespace(profile=profile, core_generator='', optimization=''),
                 'inputs': SimpleNamespace(profile=profile, pair_parser=pair, group_related=group, generator=generator),
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                     head_commit=SimpleNamespace(message=message)))}
@@ -974,7 +1084,14 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'user', generator='ninja'), 'ninja')
         self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'version'), 'make')
         self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'version', message='[ci sudo-version] [ci paired-programs]'), 'ninja')
-        self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'selected', message='[ci selected-group]'), 'make')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'selected', message='[ci selected-group]'), 'ninja')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'selected', group=True), 'ninja')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'selected', group=True, generator='make'), 'make')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'selected'), 'make')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'returning', message='[ci returning-and-user]'), 'make')
+        self.assertEqual(evaluate('NATIVE_TAIL_BATCH', 'workflow_dispatch', 'selected', group=True), 'true')
+        self.assertEqual(evaluate('NATIVE_TAIL_BATCH', 'push', 'selected', message='[ci selected-group]'), 'true')
+        self.assertEqual(evaluate('NATIVE_TAIL_BATCH', 'workflow_dispatch', 'selected'), 'false')
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'workflow_dispatch', 'selected', group=True), 'true')
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'push', 'selected', message='[ci selected-group]'), 'true')
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'push', 'ordinary', message='[ci ordinary-group]'), 'false')

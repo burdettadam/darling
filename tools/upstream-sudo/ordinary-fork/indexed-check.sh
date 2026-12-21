@@ -80,6 +80,10 @@ phase=$1
 case "$phase" in
     prepare)
         guest /usr/bin/id
+        tool="$DPREFIX/usr/bin/cvtsudoers"
+        test -f "$tool" && test ! -L "$tool" || exit 1
+        test "$(stat -c '%u:%g:%a:%Y' "$tool")" = "1000:1000:755:$(stat -c %Y /usr/libexec/darling/usr/bin/cvtsudoers)"
+        echo INDEXED_REFRESH_RETRIED
         guest /opt/ownership attached-stat
         ;;
     verify) guest /opt/ownership resumed-stat ;;

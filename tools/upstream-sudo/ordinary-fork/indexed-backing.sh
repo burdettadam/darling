@@ -26,3 +26,28 @@ for path in links fresh/links resume/links; do
     # OverlayFS can keep another link in its private index. The guest
     # contract independently requires two visible links after each mount.
 done
+
+# Repeat the launcher's directory walk after actual guest writes. In
+# particular the copied-up parent now belongs to the kernel's lower owner.
+resume_state() (
+    cd /mnt/upper/resume
+    test -d links && test ! -L links || exit 1
+    test "$(stat -c '%u:%g:%a' links)" = 0:0:777
+    test "$(stat -c '%u:%g:%a' existing)" = 1000:1000:700
+    printf 'kept\n' | cmp - existing/data
+    test ! -e .darling-image-mirror && test ! -L .darling-image-mirror || exit 1
+    stat -c '%d:%i:%u:%g:%a:%h:%y:%z' links links/source links/renamed existing existing/data
+)
+case "$1" in
+    prepare)
+        before=$(resume_state)
+        /trial/mirror resume
+        after=$(resume_state)
+        test "$before" = "$after"
+        check_file /mnt/upper/resume/links/source modified
+        check_file /mnt/upper/resume/links/renamed modified
+        echo INDEXED_RESUME_AFTER_COPY_UP
+        ;;
+    verify) resume_state >/dev/null ;;
+    *) exit 64 ;;
+esac

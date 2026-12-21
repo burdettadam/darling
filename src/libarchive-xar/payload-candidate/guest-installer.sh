@@ -32,9 +32,13 @@ for fmt in odc newc; do
         test "$(stat -c '%h:%a' "$dest/other")" = 2:640
         timeout -k 5s 60 darling shell /bin/sh -c \
             "test -s /private/var/db/receipts/org.darling.test.archive.$name.plist" </dev/null
+        journal=$(timeout -k 5s 60 darling shell /usr/sbin/installer-journal status </dev/null)
+        printf '%s\n' "$journal" | tr -d '\r' | grep -Fx "No unresolved installation"
         echo "PASS: $name package contents, hardlink inodes, mode and receipt"
     done
-    for kind in conflict badpbzx; do
+    for kind in conflict badpbzx; do (
+        export DPREFIX="$DPREFIX-$fmt-$kind"
+        trap 'darling shutdown || true' EXIT
         name="$fmt-$kind"
         dest="$work/install-$name"
         mkdir "$dest"
@@ -45,5 +49,5 @@ for fmt in odc newc; do
         timeout -k 5s 60 darling shell /bin/sh -c \
             "test ! -e /private/var/db/receipts/org.darling.test.archive.$name.plist" </dev/null
         echo "PASS: $name rejected without installed payload or receipt"
-    done
+    ); done
 done

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Test candidates without altering the real submodules or the guest build.
+# Qualify the pinned default implementations without modifying submodules.
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 root=$(CDPATH= cd -- "$here/../.." && pwd)
@@ -14,17 +14,20 @@ cp -R "$installer" "$work/installer"
 rm -rf "$work/bomutils/.git" "$work/installer/.git"
 cxx=${CXX:-c++}
 
-# The writer and original CLI are built from precisely the pinned input.
+# Compare the unchanged writer and the new CLI with the historical upstream reader.
 "$cxx" -std=c++11 "$bomutils/src/mkbom.cpp" "$bomutils/src/printnode.cpp" "$bomutils/src/crc32.cpp" -o "$work/mkbom"
-"$cxx" -std=c++11 "$bomutils/src/lsbom.cpp" -o "$work/lsbom-old"
-(cd "$work/bomutils" && git apply "$here/patches/bomutils.patch")
-(cd "$work/installer" && git apply "$here/patches/installer.patch")
+if [ -n "${BASELINE_LSBOM_SOURCE:-}" ]; then
+    cp "$BASELINE_LSBOM_SOURCE" "$work/lsbom-baseline.cpp"
+else
+    git -C "$bomutils" show c2796cb074aa81e122b16a42164b62945de9a293:src/lsbom.cpp > "$work/lsbom-baseline.cpp"
+fi
+"$cxx" -std=c++11 -I"$bomutils/src" "$work/lsbom-baseline.cpp" -o "$work/lsbom-old"
 "$cxx" -std=c++11 -Wall -Wextra -Werror -I"$here" -I"$work/bomutils/src" \
-    "$work/bomutils/src/lsbom.cpp" "$here/BomReader.cpp" -o "$work/lsbom-shared"
-"$cxx" -std=c++11 -Wall -Wextra -Werror -DDARLING_INSTALLER_SHARED_BOM \
+    "$work/bomutils/src/lsbom.cpp" "$work/bomutils/src/BomReader.cpp" -o "$work/lsbom-shared"
+"$cxx" -std=c++11 -Wall -Wextra -Werror \
     -I"$here" -I"$work/installer/src" -I"$bomutils/src" \
     "$work/installer/tests/receipt-lookup.cpp" "$work/installer/src/archive/FileReader.cpp" \
-    "$here/BomReader.cpp" "$here/InstallerBomAdapter.cpp" -o "$work/receipt-lookup"
+    "$work/bomutils/src/BomReader.cpp" "$here/InstallerBomAdapter.cpp" -o "$work/receipt-lookup"
 
 # Multiple leaves, permissions, ownership, symbolic links and recursive names.
 mkdir -p "$work/root/bin" "$work/empty"
@@ -106,9 +109,9 @@ mkdir "$work/receipts"
 "$work/installer-journal" status | grep -Fx "No unresolved installation"
 
 if [ "${BENCHMARK:-0}" = 1 ]; then
-    "$cxx" -O2 -std=c++11 "$bomutils/src/lsbom.cpp" -o "$work/old-opt"
+    "$cxx" -O2 -std=c++11 -I"$bomutils/src" "$work/lsbom-baseline.cpp" -o "$work/old-opt"
     "$cxx" -O2 -std=c++11 -I"$here" -I"$bomutils/src" \
-        "$work/bomutils/src/lsbom.cpp" "$here/BomReader.cpp" -o "$work/new-opt"
+        "$work/bomutils/src/lsbom.cpp" "$work/bomutils/src/BomReader.cpp" -o "$work/new-opt"
     mkdir "$work/large"
     python3 - "$work/large" <<'PY'
 import pathlib, sys
