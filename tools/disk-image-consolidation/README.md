@@ -499,3 +499,26 @@ passed returning-exec [424](https://github.com/burdettadam/darling/actions/runs/
 full sudo acceptance [183](https://github.com/burdettadam/darling/actions/runs/50913077070)
 is pending. These are independent acceptance gates; the guest pass and
 fixture correction do not establish selected runtime or full sudo acceptance.
+
+### Follow-up: selected caller transport and diagnostic controls
+
+Run [430](https://github.com/burdettadam/darling/actions/runs/50914153244)
+passed the repaired startup and Server startup prerequisites in both disk
+generations but failed before initial Mach-O completion. The next
+[qualification](https://github.com/burdettadam/darling/actions/runs/50919802230)
+reached the parser in generation A, with a read-only descriptor control
+returning status 6; generation B stopped at the selected metadata check.
+The active branch at
+`c27d53f38caf547fb8e8633192bc4a3eef9e2fff` includes the assembly and
+generation-specific receipt fixes and the XNU plain-write-open refusal
+correction. [Run 435](https://github.com/burdettadam/darling/actions/runs/50926383211)
+is qualifying both lanes with the existing acceptance criteria.
+
+The parser qualification harness now distinguishes unexpected read-only
+open and write outcomes, retaining the exact successful and malformed
+image transcripts. Local native and snapshot tests include missing-path
+diagnostics, an independently writable-object refusal with no byte
+mutation, and preservation of the other two parser results after a source
+failure. These are diagnostic/test-only changes, not new selected runtime
+qualification, and no additional hosted build is needed while run 435 is
+in progress. The independent integrated sudo acceptance gate remains open.

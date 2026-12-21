@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Qualify the actual darling-dmg raw constructors with the native adapter."""
 import argparse
+import errno
 import os
 from pathlib import Path
 import runpy
@@ -47,6 +48,16 @@ def main():
                                "AppleDisk", "FileReader", "Reader", "SubReader")],
                             "-o", binary, *flags(args.libs, "--libs")], check=True)
             prefix = [binary]
+
+        if not args.guest_binary:
+            # Missing-source errors must be distinguishable from malformed
+            # partition rejection and must never emit partition rows.
+            missing = work / "missing-source.img"
+            failure = subprocess.run([binary, missing], capture_output=True)
+            check(failure.returncode == 2 and not failure.stdout and
+                  failure.stderr == f"open image read-only (errno={errno.ENOENT})\n".encode(),
+                  f"missing image diagnostic differs: {failure}")
+            print("PASS integrated missing image transport diagnostic")
 
         def read(path, expected=None, reject=False):
             image = "/Volumes/SystemRoot" + str(path) if args.guest_binary else str(path)
@@ -161,6 +172,42 @@ def main():
                 check(transcript.endswith(b"\n"), "incomplete selected corpus transcript")
                 selected["validate_transcript"](generation, transcript[:-1].split(b"\n"))
                 print(f"PASS in-process selected corpus {generation} (read-only; no authority claim)")
+                if not args.guest_binary:
+                    # A caller must not qualify a writable object as selected
+                    # read-only. Prove the denial gate is still enforced and
+                    # that the unexpected writable open leaves bytes untouched.
+                    writable = directory / "selected-disk-gpt.img"
+                    before = writable.read_bytes()
+                    writable.chmod(0o600)
+                    failure = subprocess.run([binary, writable, "--read-only"], capture_output=True)
+                    check(failure.returncode == 6 and not failure.stdout and
+                          failure.stderr == b"write-only open unexpectedly succeeded (errno=0)\n" and
+                          writable.read_bytes() == before,
+                          f"selected writable control did not fail without mutation: {failure}")
+                    print(f"PASS in-process selected corpus {generation} writable refusal control")
+
+                    # A controlled missing path fails the in-process selected
+                    # corpus without changing the successful or malformed
+                    # transcript of the remaining independent images.
+                    missing = directory / "selected-disk-gpt.img"
+                    missing.unlink()
+                    failure = subprocess.run([binary, "--selected-corpus-root", directory],
+                                             capture_output=True)
+                    lines = failure.stdout.splitlines()
+                    diagnostic = f"open image read-only (errno={errno.ENOENT})\n".encode()
+                    expected_first = (b"MACH_DISK_PARSER_CASE\tdata/selected-disk-gpt.img\t2\t\t" +
+                                      diagnostic.hex().encode())
+                    check(failure.returncode == 9 and len(lines) == 3 and lines[0] == expected_first and
+                          failure.stderr == (b"FAIL selected disk selected-disk-gpt.img: expected status 0, got 2: " +
+                                             diagnostic), f"selected corpus fault diagnostic differs: {failure}")
+                    valid = selected["declarations"](generation)
+                    for line, (name, wanted) in zip(lines[1:], list(valid.items())[1:]):
+                        expected_line = (b"MACH_DISK_PARSER_CASE\t" + name.encode() + b"\t" +
+                            str(wanted["returncode"]).encode() + b"\t" + wanted["stdout"].hex().encode() +
+                            b"\t" + wanted["stderr"].hex().encode())
+                        check(line == expected_line, "independent parser result changed after source failure")
+                    print(f"PASS in-process selected corpus {generation} source failure control")
+
 
 
 if __name__ == "__main__":

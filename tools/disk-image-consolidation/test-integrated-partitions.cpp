@@ -20,14 +20,22 @@ static void hex(std::ostream& output, const std::string& value) {
     output << std::dec;
 }
 
+// Keep successful and malformed-image receipts unchanged. An unexpected
+// transport failure must identify its failing operation instead of returning
+// only a status shared by several independent descriptor checks.
+static int transportFailure(std::ostream& diagnostic, int status, const char* operation, int error) {
+    diagnostic << operation << " (errno=" << error << ")\n";
+    return status;
+}
+
 static int probe(const char* path, bool readOnly, std::ostream& output, std::ostream& diagnostic) {
 #ifndef DARLING_DMG_GUEST_BLKID
     (void)readOnly;
 #endif
     int fd = open(path, O_RDONLY | O_CLOEXEC);
-    if (fd < 0) return 2;
+    if (fd < 0) return transportFailure(diagnostic, 2, "open image read-only", errno);
     struct Close { int fd; ~Close() { close(fd); } } closeFd{fd};
-    if (lseek(fd, 7, SEEK_SET) != 7) return 2;
+    if (lseek(fd, 7, SEEK_SET) != 7) return transportFailure(diagnostic, 2, "seek image", errno);
     try {
         auto reader = std::make_shared<FileReader>(fd);
 #ifdef DARLING_DMG_GUEST_BLKID
@@ -39,21 +47,27 @@ static int probe(const char* path, bool readOnly, std::ostream& output, std::ost
         if (readOnly) {
             // A selected read-only object must not require a successful
             // writable open merely to qualify its partition reader.
-            if (writeOnlyFd >= 0) { close(writeOnlyFd); return 6; }
+            if (writeOnlyFd >= 0) {
+                close(writeOnlyFd);
+                return transportFailure(diagnostic, 6, "write-only open unexpectedly succeeded", 0);
+            }
             if (writeOpenError != EACCES && writeOpenError != EROFS && writeOpenError != EPERM)
-                return 6;
+                return transportFailure(diagnostic, 6, "write-only open returned unexpected error", writeOpenError);
             char value = 0;
             errno = 0;
-            if (write(fd, &value, 1) != -1 || errno != EBADF) return 6;
+            const ssize_t written = write(fd, &value, 1);
+            const int writeError = errno;
+            if (written != -1 || writeError != EBADF)
+                return transportFailure(diagnostic, 6, "write on read-only descriptor returned unexpected result", writeError);
         } else {
-            if (writeOnlyFd < 0) return 6;
+            if (writeOnlyFd < 0) return transportFailure(diagnostic, 6, "open write-only control", writeOpenError);
             Close closeWrite{writeOnlyFd};
             auto writeOnly = std::make_shared<FileReader>(writeOnlyFd);
             std::vector<PartitionedDisk::Partition> deniedRows;
             bool denied = false;
             try { guestPartitionMap(writeOnly, DMG_SNAPSHOT_GPT, deniedRows); }
             catch (const io_error&) { denied = true; }
-            if (!denied || !deniedRows.empty()) return 6;
+            if (!denied || !deniedRows.empty()) return transportFailure(diagnostic, 6, "write-only snapshot was not rejected", 0);
         }
         // Reject an invalid input before writing any output rows.
         dmg_snapshot_partition sentinel{};
@@ -125,7 +139,16 @@ static int selectedCorpus(const std::string& directory) {
         if (rows.size() > 4096 || error.size() > 1024) return 9;
         std::cout << "MACH_DISK_PARSER_CASE\tdata/" << names[i] << '\t' << status << '\t';
         hex(std::cout, rows); std::cout << '\t'; hex(std::cout, error); std::cout << '\n';
-        if (status != expected[i]) outcome = 9;
+        if (status != expected[i]) {
+            // This transcript is captured separately from parser stdout.
+            // Report only if the expected status fails; valid images and
+            // malformed-image rejection retain their exact receipt bytes.
+            std::cerr << "FAIL selected disk " << names[i] << ": expected status "
+                      << expected[i] << ", got " << status;
+            if (!error.empty()) std::cerr << ": " << error;
+            else std::cerr << '\n';
+            outcome = 9;
+        }
     }
     std::cout.flush();
     return std::cout && outcome == 0 ? 0 : 9;
