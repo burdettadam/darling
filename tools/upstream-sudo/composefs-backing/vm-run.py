@@ -1592,7 +1592,9 @@ def run(args):
                 os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
                 approved_workflow,
                 'VM requires the approved fork, branch and workflow')
-        if os.environ.get('GITHUB_REF') == DISK_IMAGE_REF:
+        disk_profile = (os.environ.get('GITHUB_REF') == DISK_IMAGE_REF or
+                        os.environ.get('MANAGED_EXEC_PROFILE') in ('disk-a', 'disk-b'))
+        if disk_profile:
             require(initial_mode and os.environ.get('MANAGED_EXEC_PROFILE') in ('disk-a', 'disk-b') and
                     server_origin is None and crate_origin is None and not reuse_initrd and not reuse_helpers,
                     'disk-image qualification requires a fresh selected test VM')
@@ -1620,8 +1622,8 @@ def run(args):
             require(core_profile.get('root_commit') == commit and
                     ('selected_fork' not in core_profile or selected_fork),
                     'selected native Server build profile differs from its bound core receipt')
-            if os.environ.get('GITHUB_REF') == DISK_IMAGE_REF:
-                require(core_profile.get('disk_image_generation') == os.environ['MANAGED_EXEC_PROFILE'][-1] and
+            if disk_profile or 'disk_image_generation' in core_profile:
+                require(disk_profile and core_profile.get('disk_image_generation') == os.environ['MANAGED_EXEC_PROFILE'][-1] and
                         not selected_fork, 'selected disk generation differs from the explicit hosted profile')
         reuse_primary = 'sudo_version'
         if server_origin is not None:

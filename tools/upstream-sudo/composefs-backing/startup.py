@@ -1327,8 +1327,8 @@ def gc_observation(probe, repo, selected, parts, images, *, retained):
     image_presence = {label: {'object': Path(row['object_path']).is_file(),
         'registration': os.path.lexists(repo / 'images' / row['digest'])}
         for label, row in images.items()}
-    require(presence[parts['a_only']['digest']] is retained and
-            presence[parts['b_only']['digest']] is True and
+    require(all(presence[row['digest']] is retained for row in backing.unique_rows(parts, 'a')) and
+            all(presence[row['digest']] is True for row in backing.unique_rows(parts, 'b')) and
             all(presence[row['digest']] is True for row in parts['shared']) and
             all(flag is retained for flag in image_presence['a'].values()) and
             all(flag is True for flag in image_presence['b'].values()),
@@ -1380,6 +1380,8 @@ def collection_view(subject, preserved, parts, images):
             'invalid collection generations')
     selected_parts = ({**parts, 'a_only': parts['b_only'], 'b_only': parts['a_only']}
                       if subject == 'b' else parts)
+    if subject == 'b' and 'a_additional' in parts:
+        selected_parts.update(a_additional=parts['b_additional'], b_additional=parts['a_additional'])
     return selected_parts, {'a': images[subject], 'b': images[preserved]}
 
 

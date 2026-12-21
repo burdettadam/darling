@@ -203,19 +203,57 @@ def partition(repo, build, fixture):
     a_only = set(objects['a']) - set(objects['b'])
     b_only = set(objects['b']) - set(objects['a'])
     common = set(objects['a']) & set(objects['b'])
-    require(len(a_only) == len(b_only) == 1 and common, 'external object sharing partition differs')
-    a_row, b_row = objects['a'][next(iter(a_only))], objects['b'][next(iter(b_only))]
+    # Only the explicitly authored selected disk corpus adds generation-
+    # unique objects. Keep the original one-witness contract for all other
+    # profiles. Use source declarations and metadata, not reads of live CAS
+    # objects, so the actor still performs the first selected payload open.
+    expected = {label: fixture['generations'][label]['expected'] for label in ('a', 'b')}
+    disk_paths = {label: {name for name in rows if name.startswith('data/selected-disk-')}
+                  for label, rows in expected.items()}
+    additional_sizes = {'a': [], 'b': []}
+    if any(disk_paths.values()):
+        corpus = load('selected_disk_partition_inventory',
+                      HERE.parents[1] / 'disk-image-consolidation/selected-corpus.py')
+        for label in ('a', 'b'):
+            authored = corpus.declarations(label)
+            require(disk_paths[label] == set(authored), 'selected disk object declaration differs')
+            for path, entry in authored.items():
+                row = expected[label][path]
+                require(row.get('type') == 'file' and row.get('size') == entry['bytes'] and
+                        row.get('sha256') == entry['sha256'], 'selected disk object declaration differs')
+                additional_sizes[label].append(entry['bytes'])
+        require(all(corpus.declarations('a')[path]['sha256'] !=
+                    corpus.declarations('b')[path]['sha256'] for path in disk_paths['a']),
+                'selected disk object generation identity differs')
+    require(common and len(a_only) == 1 + len(additional_sizes['a']) and
+            len(b_only) == 1 + len(additional_sizes['b']), 'external object sharing partition differs')
+    unique, additional = {}, {}
+    for label, digests, witness in (('a', a_only, fixture_module.A_ONLY),
+                                    ('b', b_only, fixture_module.B_ONLY)):
+        rows = [objects[label][digest] for digest in sorted(digests)]
+        witness_size = expected[label][witness]['size']
+        candidates = [row for row in rows if row['size'] == witness_size]
+        require(len(candidates) == 1, 'external fixture object sizes differ')
+        unique[label] = candidates[0]
+        additional[label] = [row for row in rows if row is not unique[label]]
+        require(sorted(row['size'] for row in additional[label]) == sorted(additional_sizes[label]),
+                'selected disk external object sizes differ')
     shared_rows = [objects['a'][digest] for digest in sorted(common)]
-    shared_a = fixture['generations']['a']['expected'][fixture_module.SHARED]['size']
-    shared_b = fixture['generations']['b']['expected'][fixture_module.SHARED]['size']
+    shared_a = expected['a'][fixture_module.SHARED]['size']
+    shared_b = expected['b'][fixture_module.SHARED]['size']
     require(type(shared_a) is int and type(shared_b) is int and shared_a > 0 and shared_a == shared_b,
             'authored shared fixture sizes differ')
-    require(a_row['size'] == fixture['generations']['a']['expected'][fixture_module.A_ONLY]['size'] and
-            b_row['size'] == fixture['generations']['b']['expected'][fixture_module.B_ONLY]['size'] and
-            any(row['size'] == shared_a for row in shared_rows), 'external fixture object sizes differ')
-    return {'a_only': a_row, 'b_only': b_row, 'shared': shared_rows,
-            'distinct_external_objects': len(set(objects['a']) | set(objects['b'])),
-            'per_generation_external_objects': {key: len(value) for key, value in objects.items()}}
+    require(any(row['size'] == shared_a for row in shared_rows), 'external fixture object sizes differ')
+    result = {'a_only': unique['a'], 'b_only': unique['b'], 'shared': shared_rows,
+              'distinct_external_objects': len(set(objects['a']) | set(objects['b'])),
+              'per_generation_external_objects': {key: len(value) for key, value in objects.items()}}
+    if any(additional.values()):
+        result.update(a_additional=additional['a'], b_additional=additional['b'])
+    return result
+
+
+def unique_rows(parts, label):
+    return [parts[label + '_only'], *parts.get(label + '_additional', [])]
 
 
 def fd_observer(initial, tree):
@@ -363,7 +401,7 @@ def run_actor(tree, expected, uid, gid, *, observer=None, identity_only=False, r
 
 
 def object_presence(parts):
-    rows = [parts['a_only'], parts['b_only'], *parts['shared']]
+    rows = [*unique_rows(parts, 'a'), *unique_rows(parts, 'b'), *parts['shared']]
     # Metadata only: this must not open A-only data before the live-GC actor.
     return {row['digest']: Path(row['path']).is_file() for row in rows}
 
@@ -584,7 +622,8 @@ def namespace_run(root, fixture, uid, gid):
             observed['remove_ref'] = probe.call('remove-ref', repo, 'a')
             observed['gc'] = probe.call('gc', repo)
             observed['presence_after_gc_before_first_open'] = object_presence(parts)
-            observed['a_only_retained'] = observed['presence_after_gc_before_first_open'][parts['a_only']['digest']]
+            observed['a_only_retained'] = all(observed['presence_after_gc_before_first_open'][row['digest']]
+                                                      for row in unique_rows(parts, 'a'))
             require(observed['a_only_retained'], 'upstream GC collected the live mount A-only object before first open')
             return observed
 
@@ -609,7 +648,8 @@ def namespace_run(root, fixture, uid, gid):
         presence = object_presence(parts)
         result['presence_after_retired_gc'] = presence
         result['live_gc_gate'] = (result['actor_a']['sibling']['image_lock']['locked'] is True and
-            not presence[parts['a_only']['digest']] and presence[parts['b_only']['digest']] and
+            all(not presence[row['digest']] for row in unique_rows(parts, 'a')) and
+            all(presence[row['digest']] for row in unique_rows(parts, 'b')) and
             all(presence[row['digest']] for row in parts['shared']))
         result['verify_b'] = probe.call('verify', repo, built['images']['b']['digest'])
         second = root / 'mounted-b'

@@ -470,3 +470,32 @@ The legacy reader paths remain necessary for compressed, oversized or
 otherwise unsupported inputs. Selected-authority generations still
 require their independent runtime receipts; default activation is not
 itself evidence that either lane has passed.
+
+### Default guest qualification and selected startup fixture
+
+Run [22](https://github.com/burdettadam/darling/actions/runs/50901562344)
+passed both native and real Mach-O guest jobs at
+`b005f652599d69f466cd779b89f9fcbdd10b697f`, including the clean
+recursive pin, implicit adapter default, guest parser regressions, measured
+runtime closure, and loader preflight.
+
+Both generation lanes of run
+[413](https://github.com/burdettadam/darling/actions/runs/50897770357)
+built the core and passed the native message queue contracts, but the VM
+stopped in the startup fixture before parser execution. The fixture had
+three additional external disk objects per generation; the preexisting
+object partition allowed only the one unique data witness. The updated
+check requires the exact authored disk corpus and bounded external object
+size inventory. GC observes every generation-specific object, including
+when the selected and preserved generation roles swap. Other profiles
+still require exactly one unique data witness. No runtime gate is bypassed.
+The active sudo branch now schedules both disk lanes with the explicit
+disk-selected marker and retains the fresh VM and exact generation checks.
+
+Run [171](https://github.com/burdettadam/darling/actions/runs/50899954812)
+failed independent credential/entry, authentication and delivery contracts.
+The active branch has since incorporated the Server completion fix that
+passed returning-exec [424](https://github.com/burdettadam/darling/actions/runs/50909071851);
+full sudo acceptance [183](https://github.com/burdettadam/darling/actions/runs/50913077070)
+is pending. These are independent acceptance gates; the guest pass and
+fixture correction do not establish selected runtime or full sudo acceptance.
