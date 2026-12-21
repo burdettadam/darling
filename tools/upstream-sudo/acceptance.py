@@ -219,7 +219,25 @@ COMPONENT_HOST_CASES = (
     "complete_image_envelope",
     "native_image_publication_control",
 )
-REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
+# The pinned Arm astcenc migration retired four private decoder-internal
+# test targets. Keep the historical baseline intact for audit, but qualify
+# its replacement through the live public decode/file/image, fuzz and
+# reference-vector targets. The default vector suite requires all 104 files,
+# including varied endpoints, partition counts and trit/quint/bit encodings.
+# See src/libtexturecodec/tests/{vectors,vectors-random}/README.md.
+ASTC_RETIRED_INTERNAL_CASES = frozenset((
+    "texturecodec_astc_block",
+    "texturecodec_astc_endpoint",
+    "texturecodec_astc_ise",
+    "texturecodec_astc_partition",
+))
+ASTC_PUBLIC_CASES = (
+    "texturecodec_astc_decode", "texturecodec_astc_file",
+    "texturecodec_astc_image", "texturecodec_fuzz", "texturecodec_vectors",
+)
+REQUIRED_HOST_CASES = tuple(name for name in BASELINE_HOST_CASES
+                           if name not in ASTC_RETIRED_INTERNAL_CASES) + COMPONENT_HOST_CASES
+assert set(ASTC_PUBLIC_CASES).issubset(REQUIRED_HOST_CASES)
 
 # Both installation layouts must exercise every registered recipe control and
 # the actual pinned-source input/build cases. A matching count is insufficient.

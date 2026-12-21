@@ -31,6 +31,7 @@ INITIAL_MACHO_REF = 'refs/heads/test/sudo-directory-enumeration-linux73'
 INITIAL_MACHO_WORKFLOW = 'Initial directory enumeration on Linux 7.3'
 MANAGED_EXEC_REF = 'refs/heads/work/sudo-managed-exec'
 XAR_INTEGRATION_REF = 'refs/heads/work/sudo-xar-integration'
+DISK_IMAGE_REF = 'refs/heads/work/disk-image-consolidation'
 MANAGED_EXEC_WORKFLOW = 'Managed exec validation on Linux 7.3'
 SELECTED_FORK_REF = 'refs/heads/work/selected-ci-profile-20261217'
 SELECTED_MERGE_REF = 'refs/heads/work/selected-upstream-merge-20261217'
@@ -142,6 +143,7 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
     return (ref, workflow) == expected or (initial_macho and
         (ref, workflow) in ((MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW),
                             (XAR_INTEGRATION_REF, MANAGED_EXEC_WORKFLOW),
+                            (DISK_IMAGE_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_FORK_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_MERGE_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_CHILD_EXEC_REF, MANAGED_EXEC_WORKFLOW)))
@@ -1547,6 +1549,10 @@ def run(args):
                 os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
                 approved_workflow,
                 'VM requires the approved fork, branch and workflow')
+        if os.environ.get('GITHUB_REF') == DISK_IMAGE_REF:
+            require(initial_mode and os.environ.get('MANAGED_EXEC_PROFILE') == 'selected' and
+                    server_origin is None and crate_origin is None and not reuse_initrd and not reuse_helpers,
+                    'disk-image qualification requires a fresh selected test VM')
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
                 'VM requires isolated Python on x86_64')
         uids, gids = os.getresuid(), os.getresgid()

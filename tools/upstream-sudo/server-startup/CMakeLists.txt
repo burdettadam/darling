@@ -170,7 +170,7 @@ if (BURDETTIE_CI_CORE_CACHE)
     if (NOT EXISTS "${BURDETTIE_CI_CORE_CACHE}" OR NOT EXISTS "/usr/bin/ccache")
         message(FATAL_ERROR "Private compiler cache missing")
     endif()
-    foreach(ci_target IN ITEMS darlingserver server_common)
+    foreach(ci_target IN ITEMS darlingserver server_common darlingserver_duct_tape)
         set_target_properties("${ci_target}" PROPERTIES
             C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;CCACHE_CONFIGPATH=${BURDETTIE_CI_CORE_CACHE};/usr/bin/ccache"
             CXX_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;CCACHE_CONFIGPATH=${BURDETTIE_CI_CORE_CACHE};/usr/bin/ccache")

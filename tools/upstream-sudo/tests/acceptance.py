@@ -152,8 +152,8 @@ class LedgerControls(unittest.TestCase):
 
     def test_recovered_component_controls_are_required_with_baseline(self):
         self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 59)
-        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 187)
-        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 187)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 183)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 183)
         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('guest_cctools_metadata', ledger.COMPONENT_HOST_CASES)
@@ -189,7 +189,7 @@ class LedgerControls(unittest.TestCase):
         fake = (required[0], required[1], ('control',), 'results/control.xml', required[4], required[5])
         self.write_cases(ledger.REQUIRED_HOST_CASES)
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'passed')
-        for missing in ledger.COMPONENT_HOST_CASES:
+        for missing in ledger.COMPONENT_HOST_CASES + ledger.ASTC_PUBLIC_CASES:
             with self.subTest(missing=missing):
                 self.write_cases(tuple(name for name in ledger.REQUIRED_HOST_CASES if name != missing)
                                  + ('unrelated-control',))

@@ -794,11 +794,12 @@ class ContractTests(unittest.TestCase):
                     'Initial directory enumeration on Linux 7.3')
         managed = ('refs/heads/work/sudo-managed-exec', 'Managed exec validation on Linux 7.3')
         xar = ('refs/heads/work/sudo-xar-integration', managed[1])
+        disk_image = (api.DISK_IMAGE_REF, managed[1])
         selected = (api.SELECTED_FORK_REF, api.MANAGED_EXEC_WORKFLOW)
         merged = (api.SELECTED_MERGE_REF, api.MANAGED_EXEC_WORKFLOW)
         childexec = (api.SELECTED_CHILD_EXEC_REF, api.MANAGED_EXEC_WORKFLOW)
         initial = {'authority': True, 'server_startup': True, 'initial_macho': True}
-        for pair in (original, managed, xar, selected, merged, childexec):
+        for pair in (original, managed, xar, disk_image, selected, merged, childexec):
             with self.subTest(pair=pair):
                 self.assertTrue(api.workflow_allowed(*pair, **initial))
         for pair in ((original[0], managed[1]), (managed[0], original[1]),
@@ -807,6 +808,7 @@ class ContractTests(unittest.TestCase):
                      (childexec[0], original[1]),
                      (api.AUTHORITY_REF, managed[1]), (managed[0], api.AUTHORITY_WORKFLOW),
                      (xar[0], original[1]), (xar[0] + '-copy', managed[1]),
+                     (disk_image[0], original[1]), (disk_image[0] + '-copy', managed[1]),
                      ('refs/tags/work/sudo-xar-integration', managed[1]),
                      ('refs/heads/work/sudo-managed-exec-other', managed[1]),
                      ('refs/tags/work/sudo-managed-exec', managed[1]),
@@ -820,6 +822,7 @@ class ContractTests(unittest.TestCase):
                 self.assertTrue(api.workflow_allowed(*expected, **options))
                 self.assertFalse(api.workflow_allowed(*managed, **options))
                 self.assertFalse(api.workflow_allowed(*xar, **options))
+                self.assertFalse(api.workflow_allowed(*disk_image, **options))
                 self.assertFalse(api.workflow_allowed(*selected, **options))
                 self.assertFalse(api.workflow_allowed(*merged, **options))
                 self.assertFalse(api.workflow_allowed(*childexec, **options))
@@ -853,7 +856,7 @@ class ContractTests(unittest.TestCase):
         self.assertIsNotNone(name)
         self.assertIsNotNone(branch)
         refs = ['refs/heads/' + item.strip() for item in branch.group(1).split(',')]
-        self.assertEqual(refs, [api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF])
+        self.assertEqual(refs, [api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF, api.DISK_IMAGE_REF])
         pair = (refs[0], name.group(1))
         self.assertEqual(pair, (api.MANAGED_EXEC_REF, api.MANAGED_EXEC_WORKFLOW))
         self.assertTrue(api.workflow_allowed(*pair, authority=True, server_startup=True, initial_macho=True))
@@ -1044,6 +1047,9 @@ class ContractTests(unittest.TestCase):
             row = next(line for line in workflow.splitlines() if line.startswith(prefix))
             return row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ').replace('!contains', 'not contains')
         base = '[ci optimization-round] [ci selected-group]'
+        six = '[ci six-optimization-benchmark] [ci selected-group]'
+        six_lanes = ['six-baseline', 'icu-pipe', 'cmake-cache', 'server-cache',
+                     'vm-overlap', 'source-workers', 'rust-overlap']
         lanes = ['make', 'ninja', 'link1', 'inventory', 'host-tail', 'pristine', 'source-priority', 'crate-prefetch']
         for event, message, expected in (
                 ('push', base, lanes), ('push', '[ci selected-group]', ['']),
@@ -1060,6 +1066,13 @@ class ContractTests(unittest.TestCase):
                 ('push', '[ci native-image-benchmark] [ci selected-group] [ci ordinary-group]', ['']),
                 ('push', '[ci vm-prep-benchmark] [ci selected-group] [ci ordinary-group]', ['']),
                 ('push', '[ci returning-and-user] [ci returning-generator-benchmark] [ci selected-group]', ['']),
+                ('push', six, six_lanes),
+                ('push', six + ' [ci cache-targets-only]', ['cmake-cache', 'server-cache']),
+                ('push', '[ci six-optimization-benchmark]', ['']),
+                ('push', six + ' [ci ordinary-group]', ['']),
+                ('push', six + ' [ci core-jobs-benchmark]', ['']),
+                ('push', six + ' [ci native-image-benchmark]', ['vm-baseline', 'vm-io2', 'vm-packed', 'vm-native-cache']),
+                ('workflow_dispatch', six, ['']),
                 ('workflow_dispatch', base, [''])):
             context = {'__builtins__': {}, 'fromJSON': json.loads, 'contains': lambda v, f: f in v,
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(head_commit=SimpleNamespace(message=message))),
@@ -1083,13 +1096,13 @@ class ContractTests(unittest.TestCase):
 
     def test_validated_full_generator_and_host_batch_defaults(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
-        def evaluate(key, event, profile, *, pair=False, group=False, generator='auto', message=''):
-            row = next(line for line in workflow.splitlines() if line.startswith('      ' + key + ':'))
+        def evaluate(key, event, profile, *, pair=False, group=False, generator='auto', message='', lane=''):
+            row = next(line for line in workflow.splitlines() if line.lstrip().startswith(key + ':'))
             expression = row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
             context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
                 'fromJSON': json.loads,
-                'matrix': SimpleNamespace(profile=profile, core_generator='', optimization=''),
-                'inputs': SimpleNamespace(profile=profile, pair_parser=pair, group_related=group, generator=generator),
+                'matrix': SimpleNamespace(profile=profile, core_generator='', optimization=lane),
+                'inputs': SimpleNamespace(profile=profile, pair_parser=pair, group_related=group, generator=generator, wide_source_batches=False),
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                     head_commit=SimpleNamespace(message=message)))}
             return eval(expression, context)
@@ -1111,6 +1124,20 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'push', 'ordinary', message='[ci ordinary-group]'), 'false')
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'workflow_dispatch', 'selected'), 'false')
         self.assertEqual(evaluate('OVERLAP_VM_BUILD', 'push', 'selected', message='[ci selected-group]'), 'false')
+        for lane in ('six-baseline', 'icu-pipe', 'cmake-cache', 'server-cache',
+                     'vm-overlap', 'source-workers', 'rust-overlap'):
+            with self.subTest(lane=lane):
+                def selected(key):
+                    return evaluate(key, 'push', 'selected',
+                        message='[ci six-optimization-benchmark] [ci selected-group]', lane=lane)
+                self.assertEqual(selected('CORE_GENERATOR'), 'ninja')
+                self.assertEqual(selected('NATIVE_COMPILER_CACHE'), 'true')
+                self.assertEqual(selected('NATIVE_TAIL_BATCH'), 'true')
+                self.assertEqual(selected('NATIVE_CONTRACT_BATCH'), 'true')
+                self.assertTrue(selected('WIDE_SOURCE_BATCHES'))
+                self.assertEqual(selected('OVERLAP_VM_BUILD'), 'true' if lane == 'vm-overlap' else 'false')
+                self.assertEqual(selected('CI_SOURCE_WORKERS'), '6' if lane == 'source-workers' else '4')
+                self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
         report = workflow.split('      - name: Report fresh Ninja target timings', 1)[1].split('      - name:', 1)[0]
         self.assertIn("steps.core.outcome == 'success' && env.CORE_GENERATOR == 'ninja'", report)
         self.assertIn('--ninja-timings', report)
