@@ -260,3 +260,22 @@ compiles the real staged source instead. The original GPT/APM readers
 are still necessary for unsupported sizes, geometries and build targets.
 
 Synchronized candidate to sudo-managed-exec at c5a37f7247568bd52b5b00134bd4e226754ec7dc; both disk-image dependency pins are unchanged.
+
+
+### Qualification and selected runtime follow-up
+
+Run 50823168521 completed both native and guest jobs successfully, including
+the previously blocked volume xattr suite and all 16 guest partition cases.
+The qualified opt-in candidate d095623e2ef9575db10d37ffab758968b28a99ae is
+already an ancestor of active sudo-managed-exec.
+
+The selected Linux 7.3 VM fixture now checks the FileReader descriptor
+contract on the existing read-only managed file: F_DUPFD_CLOEXEC, fstat
+identity, complete bounded positioned read with independently authored bytes,
+unchanged shared cursor, EOF, refusal of writes and descriptor retirement.
+Its exact receipt requires snapshot_pread=1. This is a selected runtime
+transport prerequisite, not an end-to-end disk image parser result. The
+minimal selected Mach-O payload does not include the disk-image library,
+C++ runtime and host ELF wrapper; packaging and exercising those together
+on a selected image is a separate gate. Keep the adapter opt-in and do not
+remove the fallback parser based on the transport-only result.
