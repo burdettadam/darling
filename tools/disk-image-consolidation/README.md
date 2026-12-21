@@ -260,3 +260,43 @@ compiles the real staged source instead. The original GPT/APM readers
 are still necessary for unsupported sizes, geometries and build targets.
 
 Synchronized candidate to sudo-managed-exec at c5a37f7247568bd52b5b00134bd4e226754ec7dc; both disk-image dependency pins are unchanged.
+
+
+### Qualification and selected runtime follow-up
+
+Run 50823168521 completed both native and guest jobs successfully, including
+the previously blocked volume xattr suite and all 16 guest partition cases.
+The qualified opt-in candidate d095623e2ef9575db10d37ffab758968b28a99ae is
+already an ancestor of active sudo-managed-exec.
+
+The selected Linux 7.3 VM fixture now checks the FileReader descriptor
+contract on the existing read-only managed file: F_DUPFD_CLOEXEC, fstat
+identity, complete bounded positioned read with independently authored bytes,
+unchanged shared cursor, EOF, refusal of writes and descriptor retirement.
+Its exact receipt requires snapshot_pread=1. This is a selected runtime
+transport prerequisite, not an end-to-end disk image parser result. The
+minimal selected Mach-O payload does not include the disk-image library,
+C++ runtime and host ELF wrapper; packaging and exercising those together
+on a selected image is a separate gate. Keep the adapter opt-in and do not
+remove the fallback parser based on the transport-only result.
+
+
+Run 50837192574 passed the selected descriptor prerequisite in the real
+Linux 7.3 VM (snapshot_pread=1 and regular_file_read_qualified=true).
+Active sudo-managed-exec already contains that selected test and passed
+its independent run 50837706829. Run 50832145452 also passed ordinary guest
+disk-image regressions; neither establishes full selected parser execution.
+
+The actual guest parser qualification executable now supports a read-only
+image input without a successful writable open, verifies write refusal,
+invokes guestPartitionMap directly (no legacy fallback), and compares the
+constructor rows. The local Linux ABI test passes all 16 cases, including
+eight read-only fixtures. The full CLI workflow adds the guest-created
+read-only copy for each case and records the signed Mach-O parser, its
+private dylib, the generated ELF wrapper, and host bridge imports and
+hashes as the first selected-payload packaging evidence. These receipts
+do not authorize any new runtime library, privilege or default change.
+The fork write attempt still returned HTTP 403; the patch stays staged
+against the existing darling-dmg pin until that access is available.
+
+Run 50852787840 passed native qualification and all 24 guest parser routes, including the eight read-only guest inputs. The existing selected descriptor transport gate also passed on the integration branch. The actual parser is still opt-in. The new test harness and packaging observations are safe to carry to the integration branch independently of the selected payload work.

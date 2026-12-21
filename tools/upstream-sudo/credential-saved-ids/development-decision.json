@@ -7,7 +7,7 @@
   },
   "bound_sources": {
     "tools/upstream-sudo/contracts/run-contract.sh": "2dbf0dd4a8448b28b13e6c0e75277c069f036d731186a069f32466ae901c7415",
-    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "0d5196e6eec1fb12ad1b91f6a3e62a80babccf63c4339f567c71e226276086fc",
+    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "08f4aa48d94199d4345824d614b62078c3c0696d18a75b9e669b470d100a345b",
     "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194",
     "tools/upstream-sudo/credential-saved-ids/README.md": "f88ca962054e5b6a16b99dcb3e570fbf6011ec03f03a27d69e724e8359e8124d",
     "tools/upstream-sudo/credential-saved-ids/credential-saved-ids.c": "1d6dd606ebc9dcfe26818a4a04c64f53f8548809fbacd9ef35fce38398d7fcbe",
@@ -15,7 +15,7 @@
     "tools/upstream-sudo/credential-saved-ids/inputs.py": "a8e0a46ec916633727f4abc54f866d7bb3fd2951d49d403d5ef0e3698d7628e8",
     "tools/upstream-sudo/darling-clang": "fc2b1dfa598a763c58351bf42c034fc0deb989a1348a5d33144ea92c09a0a22b",
     "tools/upstream-sudo/ordinary-ipc/build.sh": "d99c0582a4428e551850194a734e48808e11945b49d3b9a360a6d0c74b8017ab",
-    "tools/upstream-sudo/run-privilege-contracts.sh": "3add22f163fabff7a67f0ce886874368f3b0be18e5716b8ace3121b0bba7b22a"
+    "tools/upstream-sudo/run-privilege-contracts.sh": "57b5ad7f0a3adbb41f133eb463f824a56ca8f345048984be142ffeb412762567"
   },
   "component_bound_sources": {
     "src/external/darlingserver": {

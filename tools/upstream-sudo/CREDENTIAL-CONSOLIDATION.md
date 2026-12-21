@@ -142,3 +142,45 @@ nothing here selects a privileged executable policy.
 Run a single matching full guest candidate on the standard free hosted runner
 to capture the new observations. Do not merge based on the host controls or
 the unrelated active run. No private Apple code was used.
+
+
+## Shared installed-group observations (21 December 2026)
+
+[Full candidate run 146](https://github.com/burdettadam/darling/actions/runs/50852996284)
+at `a52eb75c9761ce4e57d6196ff8459d255b3f005e` completed the source build,
+all 367 host CTests and all 35 sudo recipe tests. Its integrated ledger
+still reports NOT_QUALIFIED (9 passed, 11 failed, 4 not run). The ordinary
+guest public process snapshots identify the observed process and agree
+with all four scalar ID readers. The observed saved IDs and history
+survive fork, failed exec and rejected operations, but the ordinary entry
+history is already set and the expected set-ID entry does not occur.
+The normalized fork diagnostic agrees with its structured error.
+
+The earlier observation of twelve groups in the privilege fixture versus
+zero installed groups in the separate strict-POSIX fixture was a comparison
+of different public group interfaces. Compile the existing strict-POSIX
+installed-group adapter once and link it into both credential fixtures.
+Observe the actual installed count and compare the complete multiset at
+existing stable barriers, independently of the saved-ID projection.
+Retain every existing assertion; an unreadable group list is a failure.
+No authorization, startup behavior, trust selection, credential
+mutation or acceptance policy is changed.
+
+Local protocol/source checks passed (10/10), including the separately
+compiled reader and rejection of both incompatible feature macros.
+The complete guest fixture passed a strict host syntax check with
+mock Darwin declarations; eight extracted observation controls passed
+(including reordered groups, modified membership/count, invalid
+observations and independent saved-ID changes). The nineteen native
+controller cases could not execute in the local sandbox (Unix socket
+creation is prohibited); actual guest execution and native controller
+qualification remain required. The decision tests (17), all 25 exact
+source bindings and the ledger tests (79) passed. Both qualification
+flags remain false.
+
+Synchronize the active sudo swap at `3aea4d5319ee63cbcc4ce7be68d9ae94dce04a4d` (four disk image
+qualification files; no overlapping credential paths, unchanged XNU pin).
+Keep the independently reviewed execution-identity prerequisite and all
+guest gates mandatory. Request one full matching candidate on the
+standard public GitHub-hosted runner; do not merge until qualification
+actually passes. No paid runners or private Apple code were used.

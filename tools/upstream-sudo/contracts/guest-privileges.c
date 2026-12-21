@@ -23,11 +23,13 @@
 #include <string.h>
 #include <sys/proc_info.h>
 #include <sys/stat.h>
+#include <sys/syslimits.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
 #include "contract-ids.h"
+#include "../credential-boundaries/installed-groups.h"
 
 static unsigned checks;
 static unsigned failures;
@@ -56,23 +58,37 @@ static void check_taint_after(const char *point, bool expected, int before, cons
     check(after == before, description);
 }
 
-struct saved_id_observation {
+struct credential_observation {
     bool valid;
     uint32_t uid, gid;
+    bool groups_valid;
+    int group_count;
+    gid_t groups[NGROUPS_MAX];
 };
+
+static int compare_gid(const void *left, const void *right)
+{
+    const gid_t a = *(const gid_t *)left, b = *(const gid_t *)right;
+    return (a > b) - (a < b);
+}
 
 /* At stable barriers, compare independent public readers. Keep the scalar
  * contract even on a failed process query; a missing projection must not
  * invent saved IDs. The extra receipt is diagnostic, not execution authority. */
-static struct saved_id_observation check_ids(uid_t ruid, uid_t euid, gid_t rgid, gid_t egid)
+static struct credential_observation check_ids(uid_t ruid, uid_t euid, gid_t rgid, gid_t egid)
 {
     const uid_t actual_ruid = getuid(), actual_euid = geteuid();
     const gid_t actual_rgid = getgid(), actual_egid = getegid();
     const pid_t pid = getpid();
-    const int group_count = getgroups(0, NULL);
     const int taint = issetugid();
     struct proc_bsdshortinfo info = {0};
-    struct saved_id_observation saved = {0};
+    struct credential_observation saved = {0};
+
+    saved.group_count = darling_installed_groups(NGROUPS_MAX, saved.groups);
+    saved.groups_valid = saved.group_count >= 0 && saved.group_count <= NGROUPS_MAX;
+    check(saved.groups_valid, "installed supplementary groups can be read independently of directory membership");
+    if (saved.groups_valid)
+        qsort(saved.groups, (size_t)saved.group_count, sizeof(saved.groups[0]), compare_gid);
 
     printf("Observed IDs: ruid=%ju euid=%ju rgid=%ju egid=%ju\n",
         (uintmax_t)actual_ruid, (uintmax_t)actual_euid,
@@ -86,17 +102,17 @@ static struct saved_id_observation check_ids(uid_t ruid, uid_t euid, gid_t rgid,
     const int size = proc_pidinfo(pid, PROC_PIDT_SHORTBSDINFO, 0, &info, sizeof(info));
     const int error = errno;
     if (pid <= 0 || size != (int)sizeof(info) || info.pbsi_pid != (uint32_t)pid) {
-        printf("CREDENTIAL_OBSERVATION pid=%jd projection=unavailable size=%d errno=%d groups=%d taint=%d\n",
-            (intmax_t)pid, size, error, group_count, taint);
+        printf("CREDENTIAL_OBSERVATION pid=%jd projection=unavailable size=%d errno=%d installed_groups=%d taint=%d\n",
+            (intmax_t)pid, size, error, saved.group_count, taint);
         check(false, "public process credential projection identifies this process");
         return saved;
     }
     check(true, "public process credential projection identifies this process");
     printf("CREDENTIAL_OBSERVATION pid=%jd ruid=%" PRIu32 " euid=%" PRIu32 " suid=%" PRIu32
-        " rgid=%" PRIu32 " egid=%" PRIu32 " sgid=%" PRIu32 " groups=%d taint=%d\n",
+        " rgid=%" PRIu32 " egid=%" PRIu32 " sgid=%" PRIu32 " installed_groups=%d taint=%d\n",
         (intmax_t)pid, (uint32_t)info.pbsi_ruid, (uint32_t)info.pbsi_uid,
         (uint32_t)info.pbsi_svuid, (uint32_t)info.pbsi_rgid, (uint32_t)info.pbsi_gid,
-        (uint32_t)info.pbsi_svgid, group_count, taint);
+        (uint32_t)info.pbsi_svgid, saved.group_count, taint);
     saved.valid = info.pbsi_ruid == actual_ruid && info.pbsi_uid == actual_euid &&
         info.pbsi_rgid == actual_rgid && info.pbsi_gid == actual_egid;
     check(saved.valid, "public process credentials agree with the scalar ID readers");
@@ -107,11 +123,14 @@ static struct saved_id_observation check_ids(uid_t ruid, uid_t euid, gid_t rgid,
     return saved;
 }
 
-static void check_saved_ids(struct saved_id_observation before, struct saved_id_observation after,
+static void check_preserved_state(struct credential_observation before, struct credential_observation after,
     const char *description)
 {
     check(before.valid && after.valid && before.uid == after.uid && before.gid == after.gid,
         description);
+    check(before.groups_valid && after.groups_valid && before.group_count == after.group_count &&
+        memcmp(before.groups, after.groups, (size_t)before.group_count * sizeof(before.groups[0])) == 0,
+        "observed installed supplementary group multiset is unchanged");
 }
 
 static void check_file(const char *path, mode_t mode)
@@ -152,7 +171,7 @@ static void check_read(const char *path, bool allowed)
 }
 
 static void check_native_child(const char *path, const char *uid, const char *gid,
-    struct saved_id_observation parent_saved)
+    struct credential_observation parent_saved)
 {
     pid_t child, waited;
     int status = 0;
@@ -165,8 +184,8 @@ static void check_native_child(const char *path, const char *uid, const char *gi
     child = fork();
     if (child == 0) {
         unsigned inherited_failures = failures;
-        struct saved_id_observation child_saved = check_ids(ruid, euid, rgid, egid);
-        check_saved_ids(parent_saved, child_saved, "fork preserves the observed saved UID and GID");
+        struct credential_observation child_saved = check_ids(ruid, euid, rgid, egid);
+        check_preserved_state(parent_saved, child_saved, "fork preserves the observed saved UID and GID");
         check(issetugid() == tainted, "fork preserves guest taint state");
         fflush(NULL);
         if (failures != inherited_failures)
@@ -217,7 +236,7 @@ int main(int argc, char **argv)
     if (egid != rgid)
         mode |= S_ISGID;
 
-    const struct saved_id_observation entry_saved = check_ids(ruid, euid, rgid, egid);
+    const struct credential_observation entry_saved = check_ids(ruid, euid, rgid, egid);
     check(entry_saved.valid && entry_saved.uid == euid && entry_saved.gid == egid,
         "completed entry records the expected effective IDs as saved IDs");
     check(observe_taint("entry", tainted) == (tainted ? 1 : 0),
@@ -238,7 +257,7 @@ int main(int argc, char **argv)
     execv("", missing_arguments);
     error = errno;
     check(error == ENOENT, "failed exec reports ENOENT");
-    check_saved_ids(entry_saved, check_ids(ruid, euid, rgid, egid),
+    check_preserved_state(entry_saved, check_ids(ruid, euid, rgid, egid),
         "failed exec preserves the observed saved UID and GID");
     check_taint_after("after-exec", tainted, before, "failed exec preserves taint state");
 
@@ -252,7 +271,7 @@ int main(int argc, char **argv)
     error = errno;
     check(result == -1 && error == EPERM,
         "unprivileged effective-UID change to an unrelated UID is rejected");
-    check_saved_ids(entry_saved, check_ids(ruid, ruid, rgid, egid),
+    check_preserved_state(entry_saved, check_ids(ruid, ruid, rgid, egid),
         "rejected UID change preserves the observed saved UID and GID");
     check_taint_after("after-uid", tainted, before, "rejected UID change preserves taint state");
 
@@ -265,7 +284,7 @@ int main(int argc, char **argv)
     error = errno;
     check(result == -1 && error == EPERM,
         "unprivileged effective-GID change to an unrelated GID is rejected");
-    check_saved_ids(entry_saved, check_ids(ruid, ruid, rgid, rgid),
+    check_preserved_state(entry_saved, check_ids(ruid, ruid, rgid, rgid),
         "rejected GID change preserves the observed saved UID and GID");
     check_taint_after("after-gid", tainted, before, "rejected GID change preserves taint state");
     check(setegid(egid) == 0, "saved effective GID can be restored without root UID");

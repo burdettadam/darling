@@ -234,3 +234,25 @@ sign-off, a new native observation, an executable-identity approval, or
 runtime qualification. The existing saved-ID and full acceptance gates remain
 mandatory; privileged execution and production selection are unchanged.
 
+## Installed-group observation consolidation, 21 December 2026
+
+Run 146 confirmed the public process credential projection agrees with
+ordinary scalar IDs, including preserved saved IDs at stable barriers.
+The privilege and fork fixtures were using different group interfaces:
+the Darwin-extension reader reports directory membership, while the
+strict POSIX reader reports the installed supplementary list.
+
+Under the existing delegated development scope, the implementing agent
+reviewed the runner change. A shared strict POSIX object is compiled once
+and linked into both fixtures; the Darwin-extension flags on the other
+translation units are unchanged. The observation checks compare complete
+installed group multisets at the same existing barriers, independently of
+saved IDs. No credential mutation, acceptance gate, or authorization rule
+has changed. Local protocol/source tests passed (10/10), as did the
+declaration-only fixture syntax check and eight synthetic observation
+controls. The native socket controller requires the hosted runner.
+
+Refresh the exact runner and review digests only. This is a diagnostic
+development review, not independent approval, a native observation or
+runtime qualification. Existing acceptance and activation requirements
+remain mandatory.
