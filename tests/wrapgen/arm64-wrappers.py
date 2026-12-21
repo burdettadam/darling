@@ -216,13 +216,21 @@ int main(int argc, char **argv)
 """
 
 
-def exec_checks(cc, source, tmp):
-    darwin = sys.platform == "darwin"
-    literals = asm_literals(source)
+def arm64_runtime_assembly(source):
+    # The wrapper also contains a PowerPC common trampoline with the same
+    # label. Extract only asm from the generated ARM64 conditional branches.
+    sections = re.findall(
+        r"(?ms)^#if defined\(__arm64__\)\n(.*?)^#(?:elif|else|endif)\b", source)
+    literals = asm_literals("\n".join(sections))
     common = [l for l in literals if "___elf_lazy_common:" in l]
     adapters = [l for l in literals if "___elf_abi_" in l]
     check(len(common) == 1 and len(adapters) == len(GL_UPLOADS),
           "found the generated trampoline and adapters")
+    return common, adapters
+
+
+def exec_checks(cc, common, adapters, tmp):
+    darwin = sys.platform == "darwin"
     if failures:
         return
 
@@ -406,8 +414,9 @@ def main():
 
         structural_checks(source)
         compile_checks(cc, wrapper, elfcalls, tmp)
+        common, adapters = arm64_runtime_assembly(source)
         if platform.machine() in ("aarch64", "arm64"):
-            exec_checks(cc, source, tmp)
+            exec_checks(cc, common, adapters, tmp)
         else:
             print("SKIP execution checks: not an arm64 host")
 
