@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// One implementation for the host qualification library and guest vDSP.
-#if !defined(DARLING_ACCELERATE_DIRECT_POCKETFFT) || defined(__x86_64__)
+// Private adapter for the bundled vDSP dependency.
 #include "pocketfft-adapter.h"
 #define POCKETFFT_NO_MULTITHREADING
 #define POCKETFFT_USE_POSIX_MEMALIGN
@@ -71,4 +70,3 @@ int da_fft_real(size_t n, ptrdiff_t stride, int forward,
         return 1;
     } catch (...) { return 0; }
 }
-#endif

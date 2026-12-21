@@ -3,7 +3,6 @@
 #define DARLING_ACCELERATE_BACKEND_H
 #include <stddef.h>
 #include <stdint.h>
-#include "pocketfft-adapter.h"
 #ifdef __cplusplus
 extern "C" {
 #endif

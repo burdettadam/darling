@@ -8,7 +8,7 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import stat
 import sys
@@ -62,13 +62,22 @@ def policy_bytes():
 
 
 def plain_path(root, name):
-    path = root
+    """Resolve a normalized relative PAM staging/input path under its root.
+
+    Retain both the production stage root check and the fixture receipt's
+    relative-path check. A missing final path is valid during preparation.
+    """
+    relative = PurePosixPath(name)
+    if (not name or relative.is_absolute() or '..' in relative.parts or
+            str(relative) != name or not relative.parts):
+        raise ValueError('PAM paths must be normalized relative paths')
     if root.is_symlink() or not root.is_dir():
-        raise ValueError('Expected a regular system stage directory')
-    for part in name.split('/'):
+        raise ValueError('Expected an existing regular PAM directory')
+    path = root
+    for part in relative.parts:
         path = path / part
         if path.is_symlink():
-            raise ValueError('Production PAM stage paths must not traverse symlinks')
+            raise ValueError('PAM paths must not traverse symbolic links')
     return path
 
 

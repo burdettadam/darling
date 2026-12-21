@@ -13,7 +13,8 @@ permissions:
   contents: read
 concurrency:
   group: disk-image-snapshot-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve long-running qualification evidence when a new candidate queues.
+  cancel-in-progress: false
 jobs:
   native:
     if: >-
@@ -37,13 +38,15 @@ jobs:
           python3 tools/configure-submodule-remotes.py
           git submodule update --init --depth 1 src/external/darling-dmg src/external/darlingserver
           d=src/external/darling-dmg
-          git -C "$d" apply --check "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
-          git -C "$d" apply "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
+          test "$(git -C "$d" rev-parse HEAD)" = "$(git rev-parse HEAD:src/external/darling-dmg)"
+          test -z "$(git -C "$d" status --porcelain --untracked-files=no)"
           cmake -S tools/disk-image-consolidation/native-build-test -B "$RUNNER_TEMP/dmg-host-isolation"
           cmake --build "$RUNNER_TEMP/dmg-host-isolation" --target darling-dmg-probe-elf --parallel 2
           file "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
           test "$(nm -D --defined-only "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | awk '{print $3}')" = darling_dmg_probe_snapshot
           python3 tools/disk-image-consolidation/test-inspect-parser-runtime.py --host-bridge "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so"
+          python3 tools/disk-image-consolidation/test-selected-corpus.py
+          python3 tools/disk-image-consolidation/test-selected-runtime-plan.py
           python3 tools/disk-image-consolidation/qualify-native.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --snapshot --dmg-source "$d"
@@ -74,7 +77,7 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev libblkid-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs attr
+          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build patchelf libssl-dev libblkid-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs attr
           command -v getfattr
           if (( $(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}') < 80 * 1024 * 1024 )); then
             sudo rm -rf /usr/share/dotnet /usr/local/lib/android
@@ -89,10 +92,12 @@ jobs:
           bash tools/upstream-sudo/pull-submodule-lfs.sh
           git submodule status --recursive | tee "$RUNNER_TEMP/disk-image-submodules.txt"
           if grep -E '^[-+U]' "$RUNNER_TEMP/disk-image-submodules.txt"; then exit 1; fi
-      - name: Stage the adapter and guest snapshot transport
+      - name: Verify the clean pinned adapter and guest snapshot transport
         run: |
-          git -C src/external/darling-dmg apply --check "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
-          git -C src/external/darling-dmg apply "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
+          set -euo pipefail
+          d=src/external/darling-dmg
+          test "$(git -C "$d" rev-parse HEAD)" = "$(git rev-parse HEAD:src/external/darling-dmg)"
+          test -z "$(git -C "$d" status --porcelain --untracked-files=no)"
       - name: Install project build dependencies
         run: |
           set -euo pipefail
@@ -110,7 +115,7 @@ jobs:
             -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
           cmake --build "$RUNNER_TEMP/disk-image-build" --target darling-dmg-probe-elf --parallel 2
           file "$RUNNER_TEMP/disk-image-build/src/disk-image-probe/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
-          cmake --build "$RUNNER_TEMP/disk-image-build" --target guest-dmg-partitions --parallel 4 >"$RUNNER_TEMP/dmg-probe-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-probe-build.log"; exit 1; }
+          cmake --build "$RUNNER_TEMP/disk-image-build" --target guest-dmg-partitions guest-dmg-selected-caller --parallel 4 >"$RUNNER_TEMP/dmg-probe-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-probe-build.log"; exit 1; }
           cmake --build "$RUNNER_TEMP/disk-image-build" --parallel 4 >"$RUNNER_TEMP/dmg-cli-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-cli-build.log"; exit 1; }
           sudo cmake --install "$RUNNER_TEMP/disk-image-build" >"$RUNNER_TEMP/dmg-install.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-install.log"; exit 1; }
       - name: Qualify the actual Mach-O snapshot bridge and disk-image regressions
@@ -127,9 +132,14 @@ jobs:
           binary="$DARLING_BUILD/src/external/darling-dmg/guest-dmg-partitions"
           file "$binary" | grep -F "Mach-O 64-bit x86_64"
           "$DARLING_BUILD/src/buildtools/adhoc-sign" "$binary"
+          caller="$DARLING_BUILD/src/guest-dmg-selected-caller"
+          file "$caller" | grep -F "Mach-O 64-bit x86_64"
+          "$DARLING_BUILD/src/buildtools/adhoc-sign" "$caller"
+          # This caller requires actual selected authority. Inspect it, but do
+          # not substitute ordinary guest execution for selected admission.
           # Record exact inputs and direct imports needed by a future selected VM
           # payload. This records packaging evidence, not selected execution.
-          for image in "$binary" \
+          for image in "$binary" "$caller" \
             "$DARLING_ROOT/usr/lib/darling/libdarling-dmg.dylib" \
             "$DARLING_ROOT/usr/lib/native/libdarling-dmg-probe.dylib"; do
             test -f "$image"
@@ -165,6 +175,39 @@ jobs:
             | tee "$RUNNER_TEMP/dmg-parser-inventory.json"
           # The staged files are not an admitted selected-runtime payload.
           python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); print("Guest closure complete:", v["guest"]["complete"]); assert v["guest"]["complete"] and v["staging"]["selected_runtime_qualified"] is False and v["selected_runtime_qualified"] is False' "$RUNNER_TEMP/dmg-parser-inventory.json"
+      - name: Preflight the same-build selected-shaped loader and parser runtime
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/dmg-selected-preflight"
+          python3 tools/disk-image-consolidation/prepare-selected-runtime.py \
+            --runtime-root /usr/libexec/darling \
+            --build-root "$RUNNER_TEMP/disk-image-build" \
+            --parser "$RUNNER_TEMP/disk-image-build/src/guest-dmg-selected-caller" --stage "$stage" \
+            | tee "$RUNNER_TEMP/dmg-selected-preflight.json"
+          cc -Wall -Wextra -Werror -O2 -Isrc/external/darling-dmg/src \
+            -Isrc/startup/mldr/elfcalls \
+            tools/disk-image-consolidation/test-staged-native-loader.c \
+            src/startup/mldr/elfcalls/dlopen_host.c -ldl -o "$RUNNER_TEMP/dmg-staged-native-loader"
+          native="$stage/native"
+          # Run the actual host wrapper lookup with the staged loader and
+          # dependencies. Verify before and after the missing-library control.
+          smoke() {
+            env -i LC_ALL=C LD_BIND_NOW=1 "$native/ld-linux-x86-64.so.2" \
+              --inhibit-cache --library-path "$native" "$RUNNER_TEMP/dmg-staged-native-loader" "$native"
+          }
+          smoke
+          missing="$stage/libblkid-control.so"
+          mv "$native/libblkid.so.1" "$missing"
+          trap 'mv "$missing" "$native/libblkid.so.1"' EXIT
+          status=0
+          smoke >"$RUNNER_TEMP/dmg-missing-native.log" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/dmg-missing-native.log"
+          test "$status" = 4
+          grep -F 'ELF dependency outside staged runtime:' "$RUNNER_TEMP/dmg-missing-native.log"
+          mv "$missing" "$native/libblkid.so.1"
+          trap - EXIT
+          smoke
+          python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["selected_runtime_qualified"] is False' "$RUNNER_TEMP/dmg-selected-preflight.json"
       - name: Stop the disposable guest
         if: always()
         run: |

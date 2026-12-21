@@ -832,11 +832,12 @@ class ContractTests(unittest.TestCase):
                     'Initial directory enumeration on Linux 7.3')
         managed = ('refs/heads/work/sudo-managed-exec', 'Managed exec validation on Linux 7.3')
         xar = ('refs/heads/work/sudo-xar-integration', managed[1])
+        disk_image = (api.DISK_IMAGE_REF, managed[1])
         selected = (api.SELECTED_FORK_REF, api.MANAGED_EXEC_WORKFLOW)
         merged = (api.SELECTED_MERGE_REF, api.MANAGED_EXEC_WORKFLOW)
         childexec = (api.SELECTED_CHILD_EXEC_REF, api.MANAGED_EXEC_WORKFLOW)
         initial = {'authority': True, 'server_startup': True, 'initial_macho': True}
-        for pair in (original, managed, xar, selected, merged, childexec):
+        for pair in (original, managed, xar, disk_image, selected, merged, childexec):
             with self.subTest(pair=pair):
                 self.assertTrue(api.workflow_allowed(*pair, **initial))
         for pair in ((original[0], managed[1]), (managed[0], original[1]),
@@ -845,6 +846,7 @@ class ContractTests(unittest.TestCase):
                      (childexec[0], original[1]),
                      (api.AUTHORITY_REF, managed[1]), (managed[0], api.AUTHORITY_WORKFLOW),
                      (xar[0], original[1]), (xar[0] + '-copy', managed[1]),
+                     (disk_image[0], original[1]), (disk_image[0] + '-copy', managed[1]),
                      ('refs/tags/work/sudo-xar-integration', managed[1]),
                      ('refs/heads/work/sudo-managed-exec-other', managed[1]),
                      ('refs/tags/work/sudo-managed-exec', managed[1]),
@@ -858,6 +860,7 @@ class ContractTests(unittest.TestCase):
                 self.assertTrue(api.workflow_allowed(*expected, **options))
                 self.assertFalse(api.workflow_allowed(*managed, **options))
                 self.assertFalse(api.workflow_allowed(*xar, **options))
+                self.assertFalse(api.workflow_allowed(*disk_image, **options))
                 self.assertFalse(api.workflow_allowed(*selected, **options))
                 self.assertFalse(api.workflow_allowed(*merged, **options))
                 self.assertFalse(api.workflow_allowed(*childexec, **options))
@@ -891,7 +894,7 @@ class ContractTests(unittest.TestCase):
         self.assertIsNotNone(name)
         self.assertIsNotNone(branch)
         refs = ['refs/heads/' + item.strip() for item in branch.group(1).split(',')]
-        self.assertEqual(refs, [api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF])
+        self.assertEqual(refs, [api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF, api.DISK_IMAGE_REF])
         pair = (refs[0], name.group(1))
         self.assertEqual(pair, (api.MANAGED_EXEC_REF, api.MANAGED_EXEC_WORKFLOW))
         self.assertTrue(api.workflow_allowed(*pair, authority=True, server_startup=True, initial_macho=True))
@@ -924,6 +927,12 @@ class ContractTests(unittest.TestCase):
                 cases += ['fork', 'version', 'parser']
             self.assertEqual(eval(expression, {'__builtins__': {}, 'fromJSON': json.loads,
                 'contains': lambda value, fragment: fragment in value, 'github': github}), cases)
+        for ref in (api.MANAGED_EXEC_REF, api.DISK_IMAGE_REF):
+            github = SimpleNamespace(ref=ref, event_name='push', event=SimpleNamespace(
+                head_commit=SimpleNamespace(message='Qualify disk-image selected transport [ci disk-selected]')))
+            self.assertEqual(eval(expression, {'__builtins__': {}, 'fromJSON': json.loads,
+                'contains': lambda value, fragment: fragment in value, 'github': github}),
+                ['disk-a', 'disk-b'] if ref == api.DISK_IMAGE_REF else ['ordinary', 'inverse', 'refusal'])
         for event, choice, message, expected in (
                 ('push', '', '[ci managed-exec]', ['ordinary', 'inverse', 'refusal']),
                 ('push', '', '[ci returning-exec]', ['returning']),
@@ -965,7 +974,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(eval(expression, context), grouped)
         self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, returning-and-user, parser, version, fork, birth, selected, childexec, refusal]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
-        self.assertIn("timeout-minutes: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
+        self.assertIn("timeout-minutes: ${{ (matrix.profile == 'disk-a' || matrix.profile == 'disk-b') && 180 || ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci visudo-parser]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci sudo-version]')", workflow)
@@ -1109,6 +1118,7 @@ class ContractTests(unittest.TestCase):
                 ('push', critical + ' [ci timing-profile-only]', ['timing-profile']),
                 ('push', critical + ' [ci authority-cache-only]', ['authority-cache']),
                 ('push', critical + ' [ci initrd-fast-only]', ['initrd-fast']),
+                ('push', critical + ' [ci core-targets-only]', ['server-all-cache', 'icu-unity2']),
                 ('push', '[ci critical-path-benchmark]', ['']),
                 ('push', critical + ' [ci ordinary-group]', ['']),
                 ('workflow_dispatch', critical, ['']),
@@ -1232,7 +1242,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in ('icu-pipe', 'cmake-cache', 'server-cache') else '')
                 self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
         for lane in ('critical-baseline', 'icu-pch', 'libcxx-cache', 'server-objects',
-                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache', 'initrd-fast'):
+                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache', 'initrd-fast', 'server-all-cache', 'icu-unity2'):
             with self.subTest(critical_lane=lane):
                 def selected(key):
                     return evaluate(key, 'push', 'selected',
@@ -1245,11 +1255,26 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('NATIVE_CONTRACT_BATCH'), 'true')
                 self.assertTrue(selected('WIDE_SOURCE_BATCHES'))
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in
-                    ('icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache') else 'cmake-cache')
+                    ('icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache', 'server-all-cache', 'icu-unity2') else 'cmake-cache')
         report = workflow.split('      - name: Report fresh Ninja target timings', 1)[1].split('      - name:', 1)[0]
         self.assertIn("steps.core.outcome == 'success' && env.CORE_GENERATOR == 'ninja'", report)
         self.assertIn('--ninja-timings', report)
         self.assertIn('|| echo', report)
+
+    def test_core_target_benchmarks_preserve_independent_defaults(self):
+        root = HERE.parents[2]
+        cmake = (root / 'CMakeLists.txt').read_text()
+        server = cmake.split('STREQUAL "server-all-cache"', 1)[1].split('elseif (', 1)[0]
+        self.assertIn('PROPERTY BUILDSYSTEM_TARGETS', server)
+        self.assertIn('TYPE', server)
+        self.assertIn('STREQUAL "EXECUTABLE"', server)
+        self.assertIn('^dserver_.+_test$', server)
+        self.assertNotIn('EXCLUDE_FROM_ALL', server)
+        self.assertNotIn('target_compile_options', server)
+        icu = cmake.split('STREQUAL "icu-unity2"', 1)[1].split('elseif (', 1)[0]
+        self.assertIn('set_target_properties(icucore PROPERTIES UNITY_BUILD ON', icu)
+        self.assertIn('UNITY_BUILD_BATCH_SIZE 2', icu)
+        self.assertNotIn('target_compile_options', icu)
 
     def test_validated_native_compiler_default_keeps_benchmark_controls_isolated(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
@@ -1513,7 +1538,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn("'[\\\"ordinary\\\"]'".replace('\\\"', '"'), matrix)
         self.assertIn("'[\\\"selected\\\"]'".replace('\\\"', '"'), matrix)
         for line in (next(line for line in workflow.splitlines() if 'RELATED_PROFILES:' in line),
-                     next(line for line in workflow.splitlines() if 'timeout-minutes: ${{ ((github.event_name' in line),
+                     next(line for line in workflow.splitlines() if 'timeout-minutes: ${{' in line and '[ci ordinary-group]' in line),
                      next(line for line in workflow.splitlines() if 'group: managed-exec-validation-' in line)):
             self.assertIn('[ci ordinary-group]', line)
             self.assertIn('[ci selected-group]', line)

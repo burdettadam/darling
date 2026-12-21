@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stopped-prefix backing-file controls; these do not assert guest ownership."""
 import argparse
+import functools
 import hashlib
 import importlib.util
 import json
@@ -49,15 +50,32 @@ def named_file(root, guest):
     return path
 
 
+@functools.lru_cache(maxsize=1)
+def publisher_module():
+    spec = importlib.util.spec_from_file_location('ownership_publisher', PUBLISHER)
+    publisher = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(publisher)
+    return publisher
+
+
 def metadata(path):
-    before = path.stat()
-    value = path.read_bytes()
-    after = path.stat()
+    """Record metadata and payload from one bounded, held regular file."""
+    publisher = publisher_module()
     fields = ('st_dev', 'st_ino', 'st_uid', 'st_gid', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns')
-    if any(getattr(before, key) != getattr(after, key) for key in fields):
-        raise ValueError('Backing object changed during inspection')
-    return {**{key: getattr(after, key) for key in fields},
-            'sha256': hashlib.sha256(value).hexdigest()}
+    limit = max(len(LOWER), len(CHANGED))
+    with publisher.opened(path.parent, publisher.DIRECTORY) as parent:
+        with publisher.opened(path.name, publisher.READ, parent) as fd:
+            before = os.fstat(fd)
+            if not stat.S_ISREG(before.st_mode) or not 0 <= before.st_size <= limit:
+                raise ValueError('Backing fixture is not a bounded regular file')
+            size, sha256 = publisher.hash_descriptor(fd, limit)
+            # Reuse the installer's descriptor/name consistency contract.
+            # Include ctime in the within-read comparisons without changing
+            # the persisted receipt schema or treating it as guest metadata.
+            publisher.same_named(parent, path.name, fd, before)
+            if size != before.st_size or publisher.observation(path.lstat()) != publisher.observation(before):
+                raise ValueError('Backing object changed during inspection')
+            return {**{key: getattr(before, key) for key in fields}, 'sha256': sha256}
 
 
 def snapshot(runtime, guest, *, expected_owner=(0, 0)):
@@ -67,7 +85,7 @@ def snapshot(runtime, guest, *, expected_owner=(0, 0)):
     info = metadata(path)
     if info['st_nlink'] != 1:
         raise ValueError('The single lower fixture must have exactly one name')
-    if path.read_bytes() != LOWER or (info['st_uid'], info['st_gid'],
+    if info['sha256'] != hashlib.sha256(LOWER).hexdigest() or (info['st_uid'], info['st_gid'],
             stat.S_IMODE(info['st_mode'])) != (*expected_owner, 0o666):
         raise ValueError('Lower fixture must contain the recorded payload at native 0:0:0666')
     return {'format': 1, 'runtime': str(Path(runtime).absolute()),
@@ -118,7 +136,7 @@ def verify(runtime, prefix, guest, recorded, selection, *, expected_owner=(0, 0)
     info = metadata(upper)
     if (info['st_dev'], info['st_ino']) == (recorded['lower']['st_dev'], recorded['lower']['st_ino']):
         raise ValueError('Upper fixture aliases the lower object')
-    if upper.read_bytes() != CHANGED:
+    if info['sha256'] != hashlib.sha256(CHANGED).hexdigest():
         raise ValueError('No independently changed upper fixture is present')
     return {'format': 1, 'filesystem_mode': mode, 'guest': guest,
             'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
@@ -185,9 +203,7 @@ def check_declarations(evidence):
 
 
 def verify_lower_tree(runtime, declarations, owner):
-    spec = importlib.util.spec_from_file_location('ownership_publisher', PUBLISHER)
-    publisher = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(publisher)
+    publisher = publisher_module()
     root = contained_path(runtime, '/' + FIXTURE)
     with publisher.opened(root, publisher.DIRECTORY) as fd:
         rows = publisher.inventory(fd, owner, publisher.mount_id(fd), contents=True,

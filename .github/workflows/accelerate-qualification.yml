@@ -23,7 +23,7 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libopenblas0-pthread liblapacke libyuv0
+          sudo apt-get install -y --no-install-recommends cmake dpkg-dev libopenblas0-pthread liblapacke libyuv0
       - name: Qualify actual dependencies and compatibility facades
         run: tools/accelerate/qualify-host.sh
       - name: Compare selected and legacy performance

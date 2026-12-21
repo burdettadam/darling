@@ -45,19 +45,6 @@ def json_input(path, private=False):
     return json.loads(data), hashlib.sha256(data).hexdigest()
 
 
-def plain_path(root, name):
-    relative = PurePosixPath(name)
-    if (not name or relative.is_absolute() or ".." in relative.parts or
-            str(relative) != name or not relative.parts):
-        raise ValueError("Fixture paths must be normalized relative paths")
-    path = root
-    for part in relative.parts:
-        path = path / part
-        if path.is_symlink():
-            raise ValueError("Private fixture paths must not traverse symbolic links")
-    return path
-
-
 def visible_file(roots, name):
     """Resolve the merged guest namespace without following native symlinks."""
     relative = PurePosixPath(name)
@@ -117,7 +104,7 @@ def public_file(roots, name):
 
 
 def installed_fixture(stage, prefix, roots):
-    manifest_path = plain_path(stage, "manifest.json")
+    manifest_path = pam_policy.plain_path(stage, "manifest.json")
     manifest, checksum = json_input(manifest_path, private=True)
     if (not isinstance(manifest, dict) or type(manifest.get("format")) is not int or
             manifest["format"] != 1 or manifest.get("installed") is not False or
@@ -140,7 +127,7 @@ def installed_fixture(stage, prefix, roots):
     if not isinstance(files, list) or len(files) != len(expected):
         raise ValueError("The account manifest omits or adds a fixture payload")
     seen, services = set(), {}
-    payload = plain_path(stage, "stage")
+    payload = pam_policy.plain_path(stage, "stage")
     for item in files:
         name = item["path"]
         if name in seen or name not in expected:
@@ -153,7 +140,7 @@ def installed_fixture(stage, prefix, roots):
                 raise ValueError("The account manifest contains an invalid private file digest")
             wanted["sha256"] = item["sha256"]
         for root in (payload, prefix):
-            if delivery.entry(plain_path(root, name)) != wanted:
+            if delivery.entry(pam_policy.plain_path(root, name)) != wanted:
                 raise ValueError("Staged or installed fixture differs: " + name)
         if kind == "file":
             guest = "/" + (name[len("private/"):] if name.startswith("private/etc/") else name)
@@ -196,17 +183,17 @@ def service_modules(roots, name):
 
 
 def signed_sudo_inputs(build, runtime_digest, roots):
-    configuration, checksum = json_input(plain_path(build, "build-configuration.json"))
+    configuration, checksum = json_input(pam_policy.plain_path(build, "build-configuration.json"))
     if (not isinstance(configuration, dict) or configuration.get("format") != 1 or
             configuration.get("layout") != "isolated"):
         raise ValueError("The direct PAM receipt requires the isolated sudo build")
     for key, name in (("inputs_sha256", "input-manifest.json"),
             ("config_sha256", "config.h"), ("signing_sha256", "signing-manifest.json")):
-        if configuration.get(key) != delivery.digest(plain_path(build, name)):
+        if configuration.get(key) != delivery.digest(pam_policy.plain_path(build, name)):
             raise ValueError("The sudo build receipt no longer matches " + name)
     if configuration["inputs_sha256"] != runtime_digest:
         raise ValueError("The sudo build belongs to a different source/runtime receipt")
-    config = plain_path(build, "config.h").read_text()
+    config = pam_policy.plain_path(build, "config.h").read_text()
     if "#define HAVE_PAM 1" not in config or "#define NO_PAM_SESSION 1" in config:
         raise ValueError("The sudo build must enable real PAM authentication and sessions")
     expected = configuration.get("sudo_configuration")
@@ -219,7 +206,7 @@ def signed_sudo_inputs(build, runtime_digest, roots):
     if delivery.entry(path) != {"kind": "file", "mode": expected["mode"], "sha256": expected["sha256"]}:
         raise ValueError("The guest-visible sudo.conf differs from the isolated build's plugin configuration")
     sudo_configuration["mode"] = expected["mode"]
-    signed, unused_digest = json_input(plain_path(build, "signing-manifest.json"))
+    signed, unused_digest = json_input(pam_policy.plain_path(build, "signing-manifest.json"))
     images = signed.get("images") if isinstance(signed, dict) else None
     if not isinstance(images, list) or not images:
         raise ValueError("The sudo build has no signed image receipt")

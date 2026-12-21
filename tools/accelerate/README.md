@@ -149,3 +149,48 @@ measurement while still substantially faster than legacy. All benchmark
 checksums matched within the test tolerances. No default change for
 OpenBLAS/libyuv, or removal of fallback source for unqualified slices,
 has been made. The overall Accelerate selection remains opt-in.
+
+## Milestone 4 — package selection and remove superseded DFT code
+
+Host qualification #5 on b354d7a0 passed its real-provider, facade, direct
+PocketFFT and benchmark steps. Guest qualification #3 was still building
+when this candidate was prepared; it had not reached guest acceptance.
+
+PocketFFT now lives under vDSP and is linked privately for every enabled
+Mach-O slice. The temporary direct-mode switch, old general mixed-radix
+kernels, and the duplicate FFT entry points in libdarling-accelerate.so
+have been removed. Exact-size compatibility and realtime FFT setup/kernel
+paths remain unchanged. The guest workflow compiles the adapter for i386
+and arm64 as well as exercising the real x86_64 guest; the other slices
+are compile-only checks, not claimed runtime acceptance.
+
+OpenBLAS and libyuv are selected by default in this **candidate**. The
+native companion is installed only in core_native; the architecture-
+independent frameworks do not condition their x86_64 selection on which
+host generated them. Unsupported slices, missing libraries and
+numerically non-equivalent operations retain their existing compatible
+paths. Debian's shlibdeps cannot discover dlopen dependencies, so
+darling-core-native gets explicit libopenblas0-pthread, liblapacke and
+libyuv0 dependencies if and only if the companion was staged. This works
+for both source and prebuilt packaging, including the opt-out. PocketFFT's
+license and copyright notices are installed with vDSP.
+
+Local qualification passed actual CMake core_native installation, real
+dpkg-gencontrol metadata (selected, prebuilt, absent, and independent),
+OpenBLAS/LAPACKE/libyuv direct and compatibility tests, the single direct
+PocketFFT implementation, previous vDSP goldens, lengths/packing,
+thread/fork/in-place tests and benchmark checksums. The benchmark no
+longer reports a DFT speedup against a deleted kernel; historical
+measurements remain in milestones 2 and 3.
+
+The branch is enabled for source-coherent integrated sudo acceptance
+using its existing public-fork-only standard runner. Publication is not
+permission to merge: verify the exact SHA passed host, guest and
+integrated sudo acceptance (including the real acceptance steps),
+then verify the current active branch is an ancestor before updating
+with a lease. Reconcile and requalify if the active branch moves.
+
+Provenance: the pinned BSD-3-Clause PocketFFT header and public numerical
+contracts, existing Darling tests and independently evaluated transforms;
+no private Apple code was used. OpenBLAS/LAPACKE and libyuv remain external
+system libraries.

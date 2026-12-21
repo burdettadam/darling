@@ -12,17 +12,19 @@
 #include <unistd.h>
 #include <iostream>
 #include <iomanip>
+#include <sstream>
 
-static void hex(const std::string& value) {
+static void hex(std::ostream& output, const std::string& value) {
     for (unsigned char c : value)
-        std::cout << std::hex << std::setw(2) << std::setfill('0') << unsigned(c);
-    std::cout << std::dec;
+        output << std::hex << std::setw(2) << std::setfill('0') << unsigned(c);
+    output << std::dec;
 }
 
-int main(int argc, char** argv) {
-    const bool readOnly = argc == 3 && std::strcmp(argv[2], "--read-only") == 0;
-    if (argc != 2 && !readOnly) return 2;
-    int fd = open(argv[1], O_RDONLY | O_CLOEXEC);
+static int probe(const char* path, bool readOnly, std::ostream& output, std::ostream& diagnostic) {
+#ifndef DARLING_DMG_GUEST_BLKID
+    (void)readOnly;
+#endif
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
     if (fd < 0) return 2;
     struct Close { int fd; ~Close() { close(fd); } } closeFd{fd};
     if (lseek(fd, 7, SEEK_SET) != 7) return 2;
@@ -32,7 +34,7 @@ int main(int argc, char** argv) {
         // A native parser must never upgrade a write-only guest descriptor into
         // a readable host fd. Test the transport itself before parsing.
         errno = 0;
-        const int writeOnlyFd = open(argv[1], O_WRONLY | O_CLOEXEC);
+        const int writeOnlyFd = open(path, O_WRONLY | O_CLOEXEC);
         const int writeOpenError = errno;
         if (readOnly) {
             // A selected read-only object must not require a successful
@@ -94,12 +96,57 @@ int main(int argc, char** argv) {
                 sub->read(&a, 1, 0) != 1 ||
                 pread(fd, &b, 1, part.offset) != 1 || a != b ||
                 sub->read(&a, 1, part.size) != 0) return 5;
-            std::cout << part.offset << '\t' << part.size << '\t';
-            hex(part.type); std::cout << '\t'; hex(part.name); std::cout << '\n';
+            output << part.offset << '\t' << part.size << '\t';
+            hex(output, part.type); output << '\t'; hex(output, part.name); output << '\n';
         }
         if (lseek(fd, 0, SEEK_CUR) != 7) return 4;
     } catch (const std::exception& error) {
-        std::cerr << error.what() << '\n';
+        diagnostic << error.what() << '\n';
         return 1;
     }
+    return 0;
 }
+
+#ifdef DARLING_DMG_GUEST_BLKID
+// Test-only caller integration. Each parse uses the same implementation as
+// the ordinary Mach-O executable, with a read-only descriptor and no fallback.
+// The selected caller always uses its managed /data paths. Only the standalone
+// qualification CLI can point at a separately authored fixture directory.
+static int selectedCorpus(const std::string& directory) {
+    const char* names[] = {"selected-disk-gpt.img", "selected-disk-apm.img",
+                           "selected-disk-invalid.img"};
+    const int expected[] = {0, 0, 1};
+    int outcome = 0;
+    for (size_t i = 0; i < 3; ++i) {
+        std::ostringstream output, diagnostic;
+        const std::string path = directory + "/" + names[i];
+        const int status = probe(path.c_str(), true, output, diagnostic);
+        const std::string rows = output.str(), error = diagnostic.str();
+        if (rows.size() > 4096 || error.size() > 1024) return 9;
+        std::cout << "MACH_DISK_PARSER_CASE\tdata/" << names[i] << '\t' << status << '\t';
+        hex(std::cout, rows); std::cout << '\t'; hex(std::cout, error); std::cout << '\n';
+        if (status != expected[i]) outcome = 9;
+    }
+    std::cout.flush();
+    return std::cout && outcome == 0 ? 0 : 9;
+}
+
+// A C linkage entry point lets the source-bound initial Mach-O caller
+// exercise the actual C++ parser in the same managed instance, without a
+// second launch, native descriptor export, or a separate fallback reader.
+extern "C" int darling_selected_disk_parser(void) {
+    return selectedCorpus("/data");
+}
+#endif
+
+#ifndef DARLING_DMG_SELECTED_LINK
+int main(int argc, char** argv) {
+#ifdef DARLING_DMG_GUEST_BLKID
+    if (argc == 3 && std::strcmp(argv[1], "--selected-corpus-root") == 0)
+        return selectedCorpus(argv[2]);
+#endif
+    const bool readOnly = argc == 3 && std::strcmp(argv[2], "--read-only") == 0;
+    if (argc != 2 && !readOnly) return 2;
+    return probe(argv[1], readOnly, std::cout, std::cerr);
+}
+#endif

@@ -352,3 +352,16 @@ GPL-2.0-or-later, copyright 2013 Fabian Renn; initial work Joseph Coffland and
 Julian Devlin, further improvements Baron Roberts. The candidate uses the
 pinned submodule rather than copying its header. The installer patch retains
 existing Darling installer code; the journal uses the existing SQLite library.
+
+## PocketFFT (vDSP)
+
+- Source: <https://github.com/mreineck/pocketfft>, cpp branch, revision
+  `2b80f5e8f323e5c5f5aa8f4f579265d9c364728d`; the header is unmodified.
+- Copyright: Max-Planck-Society (2010–2024), Peter Bell (2019–2020), and
+  the additional copyright holders listed in the vendored header and NOTICE.
+- License: BSD-3-Clause, see
+  `src/frameworks/Accelerate/vecLib/vDSP/pocketfft/vendor/{LICENSE.md,NOTICE}`.
+  Both notices are installed under `usr/share/licenses/darling-pocketfft`.
+- Use: privately linked into vDSP for general complex and real DFTs.
+  OpenBLAS, LAPACKE and libyuv are separately packaged host dependencies;
+  their source is not vendored here.

@@ -22,10 +22,10 @@ HFS = "48465300-0000-11aa-aa11-00306543ecac"
 APFS = "7c3457ef-0000-11aa-aa11-00306543ecac"
 
 
-def gpt(path, entries, corrupt=False, primary_table=2, primary_only=False, sector_size=SECTOR):
-    disk = bytearray(SECTORS * sector_size)
+def gpt_bytes(entries, corrupt=False, primary_table=2, primary_only=False, sector_size=SECTOR, sectors=SECTORS):
+    disk = bytearray(sectors * sector_size)
     disk[510:512] = b"\x55\xaa"
-    struct.pack_into("<B3xB3xII", disk, 446, 0, 0xee, 1, SECTORS-1)
+    struct.pack_into("<B3xB3xII", disk, 446, 0, 0xee, 1, sectors-1)
     table = bytearray(128 * 128)
     for slot, at, length, typ, name in entries:
         name_bytes = name.encode("utf-16-le")
@@ -34,30 +34,40 @@ def gpt(path, entries, corrupt=False, primary_table=2, primary_only=False, secto
                          at, at+length-1, 0, name_bytes)
     table_crc = zlib.crc32(table)
     table_sectors = len(table) // sector_size
-    for current, backup, entry_lba in [(1, SECTORS-1, primary_table),
-                                       (SECTORS-1, 1, SECTORS-1-table_sectors)]:
+    for current, backup, entry_lba in [(1, sectors-1, primary_table),
+                                       (sectors-1, 1, sectors-1-table_sectors)]:
         offset = entry_lba * sector_size
         disk[offset:offset+len(table)] = table
         header = bytearray(sector_size)
         struct.pack_into("<8sIIIIQQQQ16sQIII", header, 0, b"EFI PART",
-                         0x10000, 92, 0, 0, current, backup, primary_table+table_sectors, SECTORS-2-table_sectors,
+                         0x10000, 92, 0, 0, current, backup, primary_table+table_sectors, sectors-2-table_sectors,
                          uuid.UUID(int=1000).bytes_le, entry_lba, 128, 128, table_crc)
         struct.pack_into("<I", header, 16, zlib.crc32(header[:92]) ^ int(corrupt and (not primary_only or current == 1)))
         disk[current*sector_size:(current+1)*sector_size] = header
-    path.write_bytes(disk)
+    return bytes(disk)
+
+
+def gpt(path, entries, **options):
+    path.write_bytes(gpt_bytes(entries, **options))
+
+
+def apm_bytes(block_size=SECTOR, sectors=SECTORS, partitions=None):
+    disk = bytearray(sectors * block_size)
+    struct.pack_into(">HHI", disk, 0, 0x4552, block_size, sectors)
+    if partitions is None:
+        partitions = [
+            (1, 63, b"Apple", b"Apple_partition_map"),
+            (64, 1024, b"Classic", b"Apple_HFS"),
+            (1088, sectors-1088, b"Free", b"Apple_Free"),
+        ]
+    for i, (start, count, name, kind) in enumerate(partitions, 1):
+        struct.pack_into(">HHIII32s32sIII", disk, i*block_size, 0x504d, 0,
+                         len(partitions), start, count, name, kind, 0, count, 0x33)
+    return bytes(disk)
 
 
 def apm(path, block_size=SECTOR):
-    disk = bytearray(SECTORS * block_size)
-    struct.pack_into(">HHI", disk, 0, 0x4552, block_size, SECTORS)
-    for i, (start, count, name, kind) in enumerate([
-        (1, 63, b"Apple", b"Apple_partition_map"),
-        (64, 1024, b"Classic", b"Apple_HFS"),
-        (1088, SECTORS-1088, b"Free", b"Apple_Free"),
-    ], 1):
-        struct.pack_into(">HHIII32s32sIII", disk, i*block_size, 0x504d, 0,
-                         3, start, count, name, kind, 0, count, 0x33)
-    path.write_bytes(disk)
+    path.write_bytes(apm_bytes(block_size))
 
 
 class Blkid:

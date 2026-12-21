@@ -31,6 +31,7 @@ INITIAL_MACHO_REF = 'refs/heads/test/sudo-directory-enumeration-linux73'
 INITIAL_MACHO_WORKFLOW = 'Initial directory enumeration on Linux 7.3'
 MANAGED_EXEC_REF = 'refs/heads/work/sudo-managed-exec'
 XAR_INTEGRATION_REF = 'refs/heads/work/sudo-xar-integration'
+DISK_IMAGE_REF = 'refs/heads/work/disk-image-consolidation'
 MANAGED_EXEC_WORKFLOW = 'Managed exec validation on Linux 7.3'
 SELECTED_FORK_REF = 'refs/heads/work/selected-ci-profile-20261217'
 SELECTED_MERGE_REF = 'refs/heads/work/selected-upstream-merge-20261217'
@@ -101,6 +102,8 @@ AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
     MODULE + '/server.py', MODULE + '/test-server-contract.py',
     MODULE + '/native-exec-observer.py', MODULE + '/test-native-exec-observer.py',
     'tools/install/select-composefs-installation.py',
+    'tools/disk-image-consolidation/selected-corpus.py',
+    'tools/disk-image-consolidation/qualify-partitions.py',
 ))))
 SERVER_STARTUP_SOURCE_NAMES = tuple(sorted(set(AUTHORITY_SOURCE_NAMES + (
     SERVER_STARTUP + '/build.py', SERVER_STARTUP + '/CMakeLists.txt',
@@ -142,6 +145,7 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
     return (ref, workflow) == expected or (initial_macho and
         (ref, workflow) in ((MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW),
                             (XAR_INTEGRATION_REF, MANAGED_EXEC_WORKFLOW),
+                            (DISK_IMAGE_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_FORK_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_MERGE_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_CHILD_EXEC_REF, MANAGED_EXEC_WORKFLOW)))
@@ -477,6 +481,8 @@ def initial_macho_runtime_matches(binding, directory, runtime=None, reader=read_
     require(len(raw) == reference['bytes'] and sha256(raw) == reference['sha256'],
             'Initial Mach-O native runtime reference differs')
     native_runtime = json.loads(raw)
+    disk = binding.get('disk_image_generation') is not None
+    purposes = {'mldr', 'disk-image-bridge'} if disk else {'mldr'}
     require(isinstance(native_runtime, dict) and
             set(native_runtime) == {'format', 'libraries', 'ldd_output_sha256'} and
             type(native_runtime['format']) is int and native_runtime['format'] == 1 and
@@ -484,10 +490,18 @@ def initial_macho_runtime_matches(binding, directory, runtime=None, reader=read_
             0 < len(native_runtime['libraries']) <= 32 and
             'ld-linux-x86-64.so.2' in native_runtime['libraries'] and
             isinstance(native_runtime['ldd_output_sha256'], dict) and
-            set(native_runtime['ldd_output_sha256']) == {'mldr'} and
-            isinstance(native_runtime['ldd_output_sha256']['mldr'], str) and
-            re.fullmatch('[0-9a-f]{64}', native_runtime['ldd_output_sha256']['mldr']),
+            set(native_runtime['ldd_output_sha256']) == purposes and
+            all(isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest)
+                for digest in native_runtime['ldd_output_sha256'].values()),
             'Initial Mach-O native runtime manifest differs')
+    bridge = initial_macho_api().DISK_BRIDGE
+    if disk:
+        libraries = native_runtime['libraries']
+        require(bridge in libraries and 'libblkid.so.1' in libraries and
+                {key: libraries[bridge].get(key) for key in ('bytes', 'sha256')} == binding['disk_bridge'],
+                'Selected disk bridge or libblkid is absent from the exact native runtime')
+    else:
+        require(bridge not in native_runtime['libraries'], 'Unrequested selected disk bridge')
     total = 0
     for name, entry in native_runtime['libraries'].items():
         require(isinstance(name, str) and re.fullmatch('[A-Za-z0-9_.+-]+', name) and
@@ -786,7 +800,7 @@ def tool_inventory(cargo, rustc, *, authority=False):
     return result
 
 
-def pack_runtime(target, work, commands, additional=()):
+def pack_runtime(target, work, commands, additional=(), *, bound_bridge=None):
     runtime = work / 'probe-runtime'
     runtime.mkdir(mode=0o700)
     inventory, inventories = {}, {}
@@ -818,6 +832,18 @@ def pack_runtime(target, work, commands, additional=()):
                 output.write(contents)
             (runtime / name).chmod(0o444)
             inventory[name] = entry
+    if bound_bridge is not None:
+        path, expected = bound_bridge
+        name = initial_macho_api().DISK_BRIDGE
+        require(path.name == name and path.is_absolute() and path.resolve(strict=True) == path and
+                name not in inventory and not path.is_symlink(), 'invalid bound native disk bridge path')
+        contents = read_file(path, MAX_PROBE)
+        require(contents.startswith(b'\x7fELF') and {'bytes': len(contents), 'sha256': sha256(contents)} == expected,
+                'native disk bridge differs from its selected build')
+        with (runtime / name).open('xb') as output:
+            output.write(contents)
+        (runtime / name).chmod(0o444)
+        inventory[name] = {'source_path': str(path), **expected}
     require(len(inventory) <= 32 and sum(item['bytes'] for item in inventory.values()) <= MAX_RUNTIME,
             'combined runtime exceeds its bound')
     write_json(work / 'probe-runtime.json', RUNTIME_MANIFEST)
@@ -1155,8 +1181,14 @@ def build_runtime(checkout, work, commands, consumer, server_sources, initial_co
                                       work / INITIAL_MACHO_PAYLOAD)
             additional += (work / SERVER_PAYLOAD / 'initial-macho-test',
                            initial_api.runtime_loader(initial_binding, initial_core))
+    bound_bridge = None
+    if initial_binding is not None and 'disk_image_generation' in initial_binding:
+        bridge = initial_api.disk_bridge(initial_binding, initial_core)
+        additional += (bridge,)
+        bound_bridge = (bridge, initial_binding['disk_bridge'])
     build, probe_hash = probe.result()
-    inventory, build['runtime_ldd_sha256'] = pack_runtime(work / 'composefs-probe', work, commands, additional)
+    inventory, build['runtime_ldd_sha256'] = pack_runtime(work / 'composefs-probe', work, commands, additional,
+                                                       bound_bridge=bound_bridge)
     write_json(work / 'build-report.json', build)
     return build, inventory, probe_hash, server_binding, initial_binding
 
@@ -1560,6 +1592,10 @@ def run(args):
                 os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
                 approved_workflow,
                 'VM requires the approved fork, branch and workflow')
+        if os.environ.get('GITHUB_REF') == DISK_IMAGE_REF:
+            require(initial_mode and os.environ.get('MANAGED_EXEC_PROFILE') in ('disk-a', 'disk-b') and
+                    server_origin is None and crate_origin is None and not reuse_initrd and not reuse_helpers,
+                    'disk-image qualification requires a fresh selected test VM')
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
                 'VM requires isolated Python on x86_64')
         uids, gids = os.getresuid(), os.getresgid()
@@ -1584,6 +1620,9 @@ def run(args):
             require(core_profile.get('root_commit') == commit and
                     ('selected_fork' not in core_profile or selected_fork),
                     'selected native Server build profile differs from its bound core receipt')
+            if os.environ.get('GITHUB_REF') == DISK_IMAGE_REF:
+                require(core_profile.get('disk_image_generation') == os.environ['MANAGED_EXEC_PROFILE'][-1] and
+                        not selected_fork, 'selected disk generation differs from the explicit hosted profile')
         reuse_primary = 'sudo_version'
         if server_origin is not None:
             paired = (initial_mode and server_mode and not selected_fork and

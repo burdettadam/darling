@@ -3,7 +3,7 @@ name: Sudo replacement integration
 
 on:
   push:
-    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/credential-consolidation]
+    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/credential-consolidation, work/accelerate-consolidation]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   # Unrelated pushes can skip this job but still cancel a ref-scoped workflow.
-  group: sudo-replacement-${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.sha || github.ref }}
+  group: sudo-replacement-${{ (github.ref == 'refs/heads/work/sudo-managed-exec' || github.ref == 'refs/heads/work/accelerate-consolidation') && github.sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -22,6 +22,9 @@ jobs:
        github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-acceptance]'))) &&
       (github.ref != 'refs/heads/work/credential-consolidation' ||
+       github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-acceptance]'))) &&
+      (github.ref != 'refs/heads/work/accelerate-consolidation' ||
        github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-acceptance]'))) &&
       (github.ref != 'refs/heads/work/sudo-xar-integration' ||
@@ -87,6 +90,14 @@ jobs:
             printf 'SUDO_DARLING_EXPERIMENT=%s\n' "$work"
             printf 'DARLING_SRC=%s\n' "$GITHUB_WORKSPACE"
           } >> "$GITHUB_ENV"
+
+      - name: Validate native ownership receipts before the source build
+        id: ownership_controls
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          # Checks native fixture receipts only; no guest or privilege gate.
+          timeout -s KILL 120 python3 -I -B tools/upstream-sudo/ownership-persistence/tests.py </dev/null
 
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
@@ -174,6 +185,7 @@ jobs:
         env:
           BOUNDARY_CONTROLS_OUTCOME: ${{ steps.boundary_controls.outcome }}
           LIFECYCLE_CONTROLS_OUTCOME: ${{ steps.lifecycle_controls.outcome }}
+          OWNERSHIP_CONTROLS_OUTCOME: ${{ steps.ownership_controls.outcome }}
           PACKAGE_ISOLATION_OUTCOME: ${{ steps.package_isolation_controls.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
@@ -193,6 +205,7 @@ jobs:
             printf '| Native fork controller controls before source preparation | %s |\n' "$BOUNDARY_CONTROLS_OUTCOME"
             printf '| Lifecycle result controls before source preparation | %s |\n' "$LIFECYCLE_CONTROLS_OUTCOME"
             printf '| Native package isolation capability; no package transaction | %s |\n' "$PACKAGE_ISOLATION_OUTCOME"
+            printf '| Native ownership receipt controls before the source build | %s |\n' "$OWNERSHIP_CONTROLS_OUTCOME"
             printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"

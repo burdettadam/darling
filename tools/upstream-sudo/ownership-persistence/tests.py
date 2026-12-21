@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parent
@@ -347,6 +348,52 @@ class BackingReceipts(unittest.TestCase):
         self.assertTrue(value['lower_unchanged'])
         self.assertTrue(value['distinct_upper_present'])
         self.assertFalse(value['guest_ownership_qualified'])
+
+    def test_receipt_uses_held_payload_not_a_second_path_read(self):
+        with mock.patch.object(Path, 'read_bytes', side_effect=AssertionError('unexpected path reread')):
+            self.assertEqual(backing.snapshot(self.runtime, self.guest,
+                expected_owner=self.owner), self.receipt)
+
+    def test_replacement_during_held_payload_read_is_rejected(self):
+        publisher = backing.publisher_module()
+        hash_descriptor = publisher.hash_descriptor
+
+        def replace_after_read(fd, limit):
+            result = hash_descriptor(fd, limit)
+            self.lower.rename(self.lower.with_name('old'))
+            self.lower.write_bytes(backing.LOWER)
+            self.lower.chmod(0o666)
+            return result
+
+        with mock.patch.object(publisher, 'hash_descriptor', side_effect=replace_after_read):
+            with self.assertRaises(ValueError):
+                backing.snapshot(self.runtime, self.guest, expected_owner=self.owner)
+
+    def test_in_place_change_during_held_payload_read_is_rejected(self):
+        publisher = backing.publisher_module()
+        hash_descriptor = publisher.hash_descriptor
+
+        def change_after_read(fd, limit):
+            result = hash_descriptor(fd, limit)
+            self.lower.write_bytes(backing.CHANGED)
+            return result
+
+        with mock.patch.object(publisher, 'hash_descriptor', side_effect=change_after_read):
+            with self.assertRaises(ValueError):
+                backing.snapshot(self.runtime, self.guest, expected_owner=self.owner)
+
+    def test_held_metadata_rejects_unbounded_nonregular_and_link_objects(self):
+        self.lower.write_bytes(b'x' * 65536)
+        with self.assertRaises(ValueError):
+            backing.metadata(self.lower)
+        self.lower.unlink()
+        os.mkfifo(self.lower)
+        with self.assertRaises(ValueError):
+            backing.metadata(self.lower)
+        self.lower.unlink()
+        self.lower.symlink_to(self.upper)
+        with self.assertRaises(OSError):
+            backing.metadata(self.lower)
 
     def test_single_lower_requires_one_link(self):
         os.link(self.lower, self.lower.with_name('extra'))

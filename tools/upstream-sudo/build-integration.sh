@@ -9,7 +9,7 @@ ulimit -c 0
 case ${GITHUB_REF:-} in
     refs/heads/integration/sudo-replacement|refs/heads/test/sudo-milestones-2-6|refs/heads/work/sudo-managed-exec) ;;
     refs/heads/work/sudo-xar-integration) [[ "${GITHUB_EVENT_NAME:-}" == push ]] ;;
-    refs/heads/work/credential-consolidation) [[ "${GITHUB_EVENT_NAME:-}" == push || "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]] ;;
+    refs/heads/work/credential-consolidation|refs/heads/work/accelerate-consolidation) [[ "${GITHUB_EVENT_NAME:-}" == push || "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]] ;;
     *) printf 'Use an authorized fork integration branch\n' >&2; exit 1 ;;
 esac
 [[ $(uname -m) == x86_64 && $(id -u) != 0 ]]
@@ -115,7 +115,8 @@ install_build_dependencies() (
         -t 'apt-get --no-install-recommends -y' "$DARLING_SRC/debian/control"
     run_logged host-test-dependencies sudo -n apt-get install -y --no-install-recommends --no-remove \
         binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev \
-        libboost-thread-dev libboost-regex-dev libboost-program-options-dev
+        libboost-thread-dev libboost-regex-dev libboost-program-options-dev \
+        libopenblas0-pthread liblapacke libyuv0
 )
 install_build_dependencies &
 packages_pid=$!

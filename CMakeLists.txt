@@ -275,8 +275,7 @@ option(DEBIAN_PACKAGING "Packaging for Debian" OFF)
 option(ENABLE_TESTS "Install in-prefix unit tests" OFF)
 option(REGENERATE_SDK "Regenerate Header Files For Open Source SDK" OFF)
 option(ADHOC_CODESIGN "Ad-hoc sign every Mach-O image Darling builds" ON)
-option(DARLING_ACCELERATE_BACKENDS "Trial OpenBLAS, PocketFFT and libyuv adapters (x86_64 only)" OFF)
-option(DARLING_ACCELERATE_DIRECT_POCKETFFT "Link bundled PocketFFT directly into selected vDSP (x86_64 only)" ON)
+option(DARLING_ACCELERATE_BACKENDS "Use native OpenBLAS and libyuv adapters (x86_64 only)" ON)
 option(DARLING_PPC "Build a 32-bit PowerPC slice of a whitelist of libraries (needs the GCC toolchain in DARLING_PPC_TOOLCHAIN)" OFF)
 # Declared here for CLI builds, which do not add cocotron; cocotron declares it too for cocotron-only configures, and a
 # second option() is a no-op.
@@ -647,7 +646,7 @@ if (BURDETTIE_CI_CORE_OPT STREQUAL "icu-pipe")
         message(FATAL_ERROR "ICU benchmark target missing")
     endif()
     target_compile_options(icucore PRIVATE "$<$<COMPILE_LANGUAGE:C,CXX>:-pipe>")
-elseif (BURDETTIE_CI_CORE_OPT MATCHES "^(cmake-cache|server-cache|icu-pch|libcxx-cache|server-objects|expanded-native-cache)$")
+elseif (BURDETTIE_CI_CORE_OPT MATCHES "^(cmake-cache|server-cache|icu-pch|libcxx-cache|server-objects|expanded-native-cache|server-all-cache|icu-unity2)$")
     if (NOT EXISTS "${BURDETTIE_CI_CORE_CACHE}" OR NOT EXISTS "/usr/bin/ccache")
         message(FATAL_ERROR "Private compiler cache missing")
     endif()
@@ -664,6 +663,31 @@ elseif (BURDETTIE_CI_CORE_OPT MATCHES "^(cmake-cache|server-cache|icu-pch|libcxx
         # Independent static/dynamic objects retain distinct flags; ccache may
         # only hit when its exact preprocessed compiler inputs match.
         list(APPEND ci_cache_targets cxx_obj cxx_static)
+    elseif (BURDETTIE_CI_CORE_OPT STREQUAL "server-all-cache")
+        # Do not omit any test or change its definitions/flags/link inputs.
+        # Cache only actual Server test executables, not custom build recipes.
+        get_property(ci_server_targets DIRECTORY "${CMAKE_SOURCE_DIR}/src/external/darlingserver/tests"
+            PROPERTY BUILDSYSTEM_TARGETS)
+        set(ci_cache_targets "")
+        foreach(ci_server_target IN LISTS ci_server_targets)
+            get_target_property(ci_server_type "${ci_server_target}" TYPE)
+            if (ci_server_target MATCHES "^dserver_.+_test$" AND ci_server_type STREQUAL "EXECUTABLE")
+                list(APPEND ci_cache_targets "${ci_server_target}")
+            endif()
+        endforeach()
+        list(LENGTH ci_cache_targets ci_server_test_count)
+        if (ci_server_test_count LESS 8)
+            message(FATAL_ERROR "Server compiler cache candidate has incomplete coverage")
+        endif()
+        message(STATUS "Server same-job compiler cache target count: ${ci_server_test_count}")
+    elseif (BURDETTIE_CI_CORE_OPT STREQUAL "icu-unity2")
+        # Experiment only; keep independent compilation as the ordinary default.
+        # Small batches limit memory pressure and identify source-level conflicts.
+        if (NOT TARGET icucore)
+            message(FATAL_ERROR "ICU benchmark target missing")
+        endif()
+        set_target_properties(icucore PROPERTIES UNITY_BUILD ON
+            UNITY_BUILD_MODE BATCH UNITY_BUILD_BATCH_SIZE 2)
     elseif (BURDETTIE_CI_CORE_OPT STREQUAL "icu-pch")
         # C++ only; no altered ICU macros, sources, visibility, or link flags.
         target_precompile_headers(icucore PRIVATE

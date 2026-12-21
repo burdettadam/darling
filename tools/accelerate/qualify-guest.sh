@@ -14,6 +14,8 @@ ld=$(find "$build/src/external/cctools-port/cctools/ld64/src" -maxdepth 1 -name 
 test -x "$ld"
 ln -s "$ld" "$out/ld"
 test -f "$root/lib/libdarling-accelerate.so"
+tools/accelerate/qualify-package.sh "$root/lib/libdarling-accelerate.so"
+if nm -D --defined-only "$root/lib/libdarling-accelerate.so" | grep -E ' da_fft_'; then exit 1; fi
 test -f "$root/System/Library/Frameworks/Accelerate.framework/Accelerate"
 # Direct vDSP must not import the guest-to-ELF loader. The vDSP public
 # suites below then demonstrate that the linked PocketFFT path actually runs.

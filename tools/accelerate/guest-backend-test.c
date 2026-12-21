@@ -3,8 +3,6 @@
 // loader; the public API tests run separately.
 #define DARLING_ACCELERATE_BACKENDS 1
 #include "../../src/frameworks/Accelerate/accelerate_backend.h"
-#define da_fft_complex(...) DA_TRY(fft_complex, __VA_ARGS__)
-#define da_fft_real(...) DA_TRY(fft_real, __VA_ARGS__)
 #define da_sposv(...) DA_TRY(sposv, __VA_ARGS__)
 #define da_ssyev(...) DA_TRY(ssyev, __VA_ARGS__)
 #define da_dsysv(...) DA_TRY(dsysv, __VA_ARGS__)

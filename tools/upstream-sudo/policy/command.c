@@ -5,6 +5,15 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#ifdef DARLING_POLICY_DISK_IMAGE_PARSER
+#if !defined(DARLING_POLICY_PUBLIC_PATH_QUERIES) || defined(DARLING_POLICY_SELECTED_FORK) || \
+    defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)
+#error "Selected disk parser requires the separately bound initial path-query profile"
+#endif
+/* Linked only by the opt-in qualification caller, never the production sudo. */
+extern int darling_selected_disk_parser(void);
+#endif
+
 #if (defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)) && !defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
 #include <libproc.h>
 #include <sys/proc_info.h>
@@ -2537,6 +2546,9 @@ int main(int argc, char **argv)
 #endif
 #ifdef DARLING_POLICY_PUBLIC_PATH_QUERIES
         if (!result && path_queries) result = path_query_command();
+#ifdef DARLING_POLICY_DISK_IMAGE_PARSER
+        if (!result && path_queries) result = darling_selected_disk_parser();
+#endif
 #ifdef DARLING_POLICY_SELECTED_FORK
         if (!result && path_queries) result = selected_fork_command();
 #endif

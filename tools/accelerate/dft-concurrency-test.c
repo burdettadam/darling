@@ -60,7 +60,45 @@ static void *run(void *arg) {
     w->failed = exercise(w->s, w->id);
     return NULL;
 }
+// Cover the full supported family of lengths, including odd complex lengths
+// and small mixed-radix real lengths that used to use the general fallback.
+static int sweep_lengths(void) {
+    static const int lengths[] = {4, 5, 8, 10, 12, 15, 16, 20, 24, 30, 48, 60, 80, 96, 120, 240, 480, 960};
+    float r[N], i[N], a[N], b[N];
+    for (size_t t = 0; t < sizeof(lengths)/sizeof(lengths[0]); ++t) {
+        const int n = lengths[t];
+        for (int j = 0; j < n; ++j) {
+            r[j] = sinf(.23f*j);
+            i[j] = cosf(.37f*j);
+            a[j] = b[j] = -1234;
+        }
+        vDSP_DFT_Setup f = vDSP_DFT_zop_CreateSetup(NULL,n,vDSP_DFT_FORWARD);
+        vDSP_DFT_Setup z = vDSP_DFT_zop_CreateSetup(NULL,n,vDSP_DFT_INVERSE);
+        CHECK(f && z);
+        vDSP_DFT_Execute(f,r,i,a,b);
+        vDSP_DFT_Execute(z,a,b,a,b);
+        for (int j = 0; j < n; ++j)
+            CHECK(fabs(a[j]/n-r[j]) < 1e-4 && fabs(b[j]/n-i[j]) < 1e-4);
+        vDSP_DFT_DestroySetup(f); vDSP_DFT_DestroySetup(z);
+        if (n < 8 || n % 2) {
+            CHECK(!vDSP_DFT_zrop_CreateSetup(NULL,n,vDSP_DFT_FORWARD));
+            continue;
+        }
+        f = vDSP_DFT_zrop_CreateSetup(NULL,n,vDSP_DFT_FORWARD);
+        z = vDSP_DFT_zrop_CreateSetup(NULL,n,vDSP_DFT_INVERSE);
+        CHECK(f && z);
+        vDSP_DFT_Execute(f,r,i,a,b);
+        vDSP_DFT_Execute(z,a,b,a,b);
+        for (int j = 0; j < n/2; ++j)
+            CHECK(fabs(a[j]/(2*n)-r[j]) < 1e-4 && fabs(b[j]/(2*n)-i[j]) < 1e-4);
+        vDSP_DFT_DestroySetup(f); vDSP_DFT_DestroySetup(z);
+    }
+    CHECK(!vDSP_DFT_zop_CreateSetup(NULL,0,vDSP_DFT_FORWARD));
+    CHECK(!vDSP_DFT_zop_CreateSetup(NULL,14,vDSP_DFT_FORWARD));
+    return 0;
+}
 int main(void) {
+    CHECK(!sweep_lengths());
     struct setups s = {
         vDSP_DFT_zop_CreateSetup(NULL,N,vDSP_DFT_FORWARD),
         vDSP_DFT_zop_CreateSetup(NULL,N,vDSP_DFT_INVERSE),
