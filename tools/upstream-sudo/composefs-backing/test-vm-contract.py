@@ -1087,6 +1087,7 @@ class ContractTests(unittest.TestCase):
             row = next(line for line in workflow.splitlines() if line.startswith('      ' + key + ':'))
             expression = row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
             context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
+                'fromJSON': json.loads,
                 'matrix': SimpleNamespace(profile=profile, core_generator='', optimization=''),
                 'inputs': SimpleNamespace(profile=profile, pair_parser=pair, group_related=group, generator=generator),
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
