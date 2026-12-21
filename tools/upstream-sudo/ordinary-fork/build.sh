@@ -154,13 +154,17 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$SIGNER" "$work/command-probe"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -c \
         "$recipe/ordinary-fork/program.c" -o "$work/program.o"
+    account_sources=(
+        "$recipe/account-contracts/"{installed-groups,account-directory,account-pam}.c
+        "$recipe/credential-boundaries/installed-groups.c"
+    )
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ordinary-fork/account.c" \
-        "$recipe/account-contracts/"{installed-groups,account-directory,account-pam}.c \
+        "${account_sources[@]}" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -framework CoreFoundation -framework OpenDirectory -lpam \
         -o "$work/account"
     "$SIGNER" "$work/account"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
-        "$recipe/account-contracts/"{account-contract,installed-groups,account-directory,account-pam,account-reentrant}.c \
+        "$recipe/account-contracts/"{account-contract,account-reentrant}.c "${account_sources[@]}" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -framework CoreFoundation -framework OpenDirectory -lpam \
         -o "$work/account-contract"
     "$SIGNER" "$work/account-contract"
