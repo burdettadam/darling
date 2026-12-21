@@ -2,6 +2,7 @@
 #ifndef DARLING_INSTALLER_JOURNAL_ATTEMPT_H
 #define DARLING_INSTALLER_JOURNAL_ATTEMPT_H
 #include "ReceiptTransaction.h"
+#include <stdexcept>
 
 namespace installerinfra {
 // Integrator holds one instance for the component install. A destructor cannot
@@ -9,26 +10,38 @@ namespace installerinfra {
 class JournalAttempt {
 public:
     JournalAttempt(const std::string& database,const std::string& id,
-                   const std::string& target,const std::string& version)
-        : lease(database), journal(database), attempt(journal.begin(id,target,version)) {}
+                   const std::string& target,const std::string& version, Operation operation=Operation::Install)
+        : lease(database), journal(database), attempt(journal.begin(id,target,version,operation)) {}
     ~JournalAttempt() noexcept {
         try {
             if (phase==Phase::Prepared)
                 journal.advance(attempt,phase,Phase::Failed,"Stopped before applying");
             else if (phase==Phase::Applying || phase==Phase::Publishing)
-                journal.advance(attempt,phase,Phase::NeedsReview,"Installation stopped after applying began");
+                journal.advance(attempt,phase,Phase::NeedsReview,"Package operation stopped after applying began");
         } catch (...) {
             // A committed phase remains durable, or an unresolved attempt will
             // prevent silently starting a second install. Never mask original error.
         }
     }
+    // Persist the before/after native pair before irreversible payload actions.
+    // The lease covers all cooperating package operations and recovery.
+    void stage(const std::string& directory,const std::string& identifier,
+               const ReceiptPair& after,bool requireExisting=false) {
+        ReceiptSnapshot snapshot;
+        snapshot.before=readReceiptPair(directory,identifier);
+        if(requireExisting && !snapshot.before.plist.present && !snapshot.before.bom.present)
+            throw std::runtime_error("No such package is installed");
+        snapshot.after=after;
+        journal.stageReceipts(attempt,snapshot);
+    }
     void applying(){advance(Phase::Applying);}
     void publishing(){advance(Phase::Publishing);}
-    void publish(const std::string& directory,const std::string& identifier,const ReceiptPair& after) {
+    void publish(const std::string& directory,const std::string& identifier) {
+        if(phase!=Phase::Publishing) throw std::runtime_error("Receipt publication is not ready");
         ReceiptSnapshot snapshot;
-        snapshot.before=readReceiptPair(directory,identifier);snapshot.after=after;
-        journal.stageReceipts(attempt,snapshot);
-        publishReceiptPair(directory,identifier,after);
+        if(!journal.loadReceipts(attempt,snapshot))
+            throw std::runtime_error("Missing staged receipt pair");
+        replayReceiptPair(directory,identifier,snapshot,true);
     }
     void committed(){advance(Phase::Committed);}
 private:

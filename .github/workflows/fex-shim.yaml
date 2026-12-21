@@ -29,6 +29,7 @@ on:
     - 'tests/mldr/run-emu-unit-tests.sh'
     - 'tests/mldr/run-emu-guest-tests.sh'
     - 'tests/mldr/build-emu-i386-run.sh'
+    - 'tests/mldr/guest_elf.h'
     - 'tests/mldr/emu_i386_run.c'
     - 'tests/mldr/emu_i386_guest.c'
     - 'tests/mldr/emu_i386_macho_run.c'
@@ -47,7 +48,7 @@ on:
     - 'tests/mldr/emu_x86_64_guest.c'
     - '.github/workflows/fex-shim.yaml'
   push:
-    branches: [master]
+    branches: [master, work/elf-core-emulators]
     paths:
     - 'src/startup/mldr/emu/**'
     - 'src/startup/mldr/include/**'
@@ -66,6 +67,7 @@ on:
     - 'tests/mldr/run-emu-unit-tests.sh'
     - 'tests/mldr/run-emu-guest-tests.sh'
     - 'tests/mldr/build-emu-i386-run.sh'
+    - 'tests/mldr/guest_elf.h'
     - 'tests/mldr/emu_i386_run.c'
     - 'tests/mldr/emu_i386_guest.c'
     - 'tests/mldr/emu_i386_macho_run.c'
@@ -100,7 +102,7 @@ env:
 
 jobs:
   fex-shim:
-    if: github.repository == 'darlinghq/darling'
+    if: github.repository == 'darlinghq/darling' || (github.repository == 'burdettadam/darling' && !github.event.repository.private && github.ref == 'refs/heads/work/elf-core-emulators')
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     steps:
@@ -123,7 +125,7 @@ jobs:
         echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
     - name: Install build dependencies
-      run: sudo apt-get update && sudo apt-get install --no-install-recommends -y clang lld cmake ninja-build python3 libxxhash-dev libx11-dev
+      run: sudo apt-get update && sudo apt-get install --no-install-recommends -y clang lld libelf-dev cmake ninja-build python3 libxxhash-dev libx11-dev
 
     # The archives are cached, so the key names the compiler that built them.
     - name: Identify the compiler
@@ -167,7 +169,7 @@ jobs:
         export FEXCORE_SOURCE_DIR=$FEX_SOURCE_DIR FEXCORE_BUILD_DIR=$FEX_BUILD_DIR
         tests/mldr/build-fexcore-shim.py "$RUNNER_TEMP/shim"
 
-    # With FEXCORE_SHIM the script also runs the guest programs (an i386 ELF, an i386 Mach-O started by mldr's loader and
+    # With EMU_BACKEND_LIB the script also runs the guest programs (an i386 ELF, an i386 Mach-O started by mldr's loader and
     # stack code, and an x86_64 ELF) through the shim just built; they need 4 KiB pages and lld (to link the i386 guests).
     # The script exits 77 and says so when the runner's page size is not 4096, which this job reports as a pass.
     # The shim links the shared libfmt that build-fex-for-shim.sh installs into $FEX_BUILD_DIR/fmt-prefix, and carries no
@@ -181,4 +183,4 @@ jobs:
           exit 1
         fi
         export LD_LIBRARY_PATH=$(dirname "$fmt_lib")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
-        FEXCORE_SOURCE_DIR=$FEX_SOURCE_DIR FEXCORE_SHIM=$RUNNER_TEMP/shim/libdarling-fexcore.so tests/mldr/run-emu-unit-tests.sh
+        FEXCORE_SOURCE_DIR=$FEX_SOURCE_DIR EMU_BACKEND_LIB=$RUNNER_TEMP/shim/libdarling-fexcore.so tests/mldr/run-emu-unit-tests.sh

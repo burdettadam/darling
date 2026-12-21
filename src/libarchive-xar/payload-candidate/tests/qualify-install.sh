@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 root=$(CDPATH= cd -- "$here/../../.." && pwd)
 release="$root/src/external/installer"
-test "$(git -C "$release" rev-parse HEAD)" = b1f6f61d49e3041c7417f72e7a4bbff663b7106b
+test "$(git -C "$release" rev-parse HEAD)" = cabda3266368fc014e588a27f745d104e54728d5
 src="$release/src/archive"
 for legacy in CPIOArchive GzipReader PbzxReader; do
     test ! -e "$src/$legacy.cpp"

@@ -133,7 +133,7 @@ jobs:
           trap 'darling shutdown || true' EXIT
           binary="/Volumes/SystemRoot$RUNNER_TEMP/build/src/external/installer/installer-receipt-pair-test"
           timeout -k 5s 180 darling shell /bin/sh -c 'd=$(mktemp -d /tmp/receipt-pair.XXXXXX) || exit 1; trap "rm -rf \"$d\"" EXIT; "$1" "$d"' sh "$binary" </dev/null
-      - name: Verify BOM receipts and changed-payload upgrade
+      - name: Verify BOM receipts, upgrade, forget and uninstall lifecycle
         run: |
           export DPREFIX="$RUNNER_TEMP/installer-bom-prefix"
           bash src/installer-infrastructure/qualify-guest-receipts.sh

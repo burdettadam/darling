@@ -14,6 +14,8 @@
 #include <atomic>
 #include <cerrno>
 #include <cstring>
+#include <cstdio>
+#include <unistd.h>
 #include <mutex>
 #include <sys/socket.h>
 #include <sys/un.h>
@@ -67,6 +69,31 @@ struct Observer {
     bool returnBindSentPending = false;
 };
 Observer observer;
+NativeSubmissionObserver::InitialReplyGate initialReplyGate;
+std::atomic<int> initialReplyPid{0};
+
+// pushCallReply has not acquired the Thread or MessageQueue lock yet.
+// The actual Checkin implementation publishes the initial filesystem and
+// memory owner before _sendReply. While the guest still awaits its reply,
+// let the independent fixture observer finish its existing live checks.
+void beforeInitialReply(Thread* thread, const std::shared_ptr<Call>& call, Message& reply) noexcept {
+    const int pid = initialReplyPid.load(std::memory_order_acquire);
+    if (!pid || !thread || thread->id() != pid || !call ||
+            static_cast<dserver_callnum_t>(call->number()) != dserver_callnum_checkin) return;
+    dserver_rpc_replyhdr_t header{};
+    if (reply.data().size() < sizeof(header)) {
+        std::fputs("FAIL initial check-in observation: incomplete reply\n", stderr);
+        _exit(1);
+    }
+    std::memcpy(&header, reply.data().data(), sizeof(header));
+    if (header.number != dserver_callnum_checkin || header.code != 0) return;
+    if (call->thread().get() != thread || thread->nsid() != 1 ||
+            !initialReplyGate.wait(std::chrono::seconds(5))) {
+        std::fputs("FAIL initial check-in observation: live owner gate did not complete\n", stderr);
+        _exit(1);
+    }
+}
+
 void fail(Failure failure) noexcept {
     uint32_t expected = 0;
     observer.failure.compare_exchange_strong(expected, failure, std::memory_order_relaxed);
@@ -784,6 +811,13 @@ bool returningOwnersExpired() noexcept {
         value.attempt_b.weak_attempt_expired && value.attempt_b.weak_domain_expired &&
         observer.process.expired() && observer.thread.expired();
 }
+bool armInitialReplyGate(int nativePid) noexcept {
+    if (nativePid <= 0 || !initialReplyGate.arm()) return false;
+    initialReplyPid.store(nativePid, std::memory_order_release);
+    return true;
+}
+bool releaseInitialReplyGate() noexcept { return initialReplyGate.release(); }
+bool initialReplyGatePassed() noexcept { return initialReplyGate.passed(); }
 } // namespace NativeSubmissionObserver
 
 // The builder checks exact ABI names, object relocations and final calls in
@@ -817,6 +851,7 @@ void wrappedPushCallReply(Thread*, std::shared_ptr<Call>, Message&&)
     asm("__wrap__ZN13DarlingServer6Thread13pushCallReplyESt10shared_ptrINS_4CallEEONS_7MessageE");
 void wrappedPushCallReply(Thread* thread, std::shared_ptr<Call> call, Message&& reply) {
     const int entryError = errno;
+    beforeInitialReply(thread, call, reply);
     beforeReturningReply(thread, call, reply);
     errno = entryError;
     realPushCallReply(thread, std::move(call), std::move(reply));

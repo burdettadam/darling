@@ -13,7 +13,10 @@
 #include <libgen.h>
 
 #include <mach-o/loader.h>
-#include <elf.h>
+#include <gelf.h>
+#include <memory>
+#include <vector>
+#include <climits>
 
 #include <linux/time_types.h>
 
@@ -144,31 +147,6 @@ struct thread_info {
 	union nt_prstatus* prstatus;
 };
 
-struct elf_universal_header {
-	unsigned char e_ident[EI_NIDENT];	/* Magic number and other info */
-	/* Elf32_Half/Elf64_Half -> uint16_t */
-	uint16_t e_type;			/* Object file type */
-	/* Elf32_Half/Elf64_Half -> uint16_t */
-	uint16_t e_machine;		/* Architecture */
-	/* Elf32_Word/Elf64_Word ->  uint32_t */
-	uint32_t e_version;		/* Object file version */
-};
-
-union Elf_Ehdr {
-	Elf32_Ehdr elf32;
-	Elf64_Ehdr elf64;
-};
-
-union Elf_Phdr {
-	Elf32_Phdr elf32;
-	Elf64_Phdr elf64;
-};
-
-union Elf_Nhdr {
-	Elf32_Nhdr elf32;
-	Elf64_Nhdr elf64;
-};
-
 #define cprm_elf(_is64, _expr, _member) ({ \
 		__typeof__((_expr)) tmp = _expr; \
 		/* cast to the bigger type (Elf64) */ \
@@ -180,12 +158,7 @@ struct coredump_params {
 	int output_corefile;
 	size_t input_corefile_size;
 	const void* input_corefile_mapping;
-	const struct elf_universal_header *universal_header;
-	const union Elf_Ehdr* input_header;
-	const union Elf_Phdr* input_program_headers;
-	const union Elf_Phdr* input_program_headers_end;
-	const union Elf_Nhdr* input_notes;
-	size_t input_notes_size;
+	uint16_t machine;
 	struct vm_area* vm_areas;
 	size_t vm_area_count;
 	union nt_file_header* nt_file;
@@ -211,19 +184,6 @@ static uint64_t round_down_pow2(uint64_t number, uint64_t multiple) {
 	return (number) & -multiple;
 };
 
-static const char* note_name(const struct coredump_params* cprm, const union Elf_Nhdr* note) {
-	return (const char*)note + (cprm->is_64_bit ? sizeof(note->elf64) : sizeof(note->elf64));
-};
-
-static const void* note_data(const struct coredump_params* cprm, const union Elf_Nhdr* note) {
-	return note_name(cprm, note) + round_up_pow2(cprm_elf(cprm->is_64_bit, note, n_namesz), 4);
-};
-
-static const union Elf_Nhdr* find_next_note(const struct coredump_params* cprm, const union Elf_Nhdr* note) {
-	uint64_t length = sizeof(*note) + round_up_pow2(cprm_elf(cprm->is_64_bit, note, n_namesz), 4) + round_up_pow2(cprm_elf(cprm->is_64_bit, note, n_descsz), 4);
-	return (const union Elf_Nhdr*)((char*)note + length);
-};
-
 static size_t nt_file_entry_size(const struct coredump_params* cprm) {
 	return cprm->is_64_bit ? sizeof(struct elf64_nt_file_entry) : sizeof(struct elf32_nt_file_entry);
 };
@@ -237,7 +197,7 @@ static const union nt_file_entry* nt_file_get_entry(const struct coredump_params
 };
 
 static uint16_t get_elf_machine_type(const struct coredump_params* cprm) {
-	return cprm->universal_header->e_machine;
+	return cprm->machine;
 }
 
 // first tries to open the file directly, then tries to open the file in the lower layer of the overlay
@@ -333,76 +293,100 @@ int main(int argc, char** argv) {
 		return 1;
 	}
 
-	cprm.universal_header = (const struct elf_universal_header*)cprm.input_corefile_mapping;
-
-	if (
-		cprm.universal_header->e_ident[EI_MAG0] != ELFMAG0 ||
-		cprm.universal_header->e_ident[EI_MAG1] != ELFMAG1 ||
-		cprm.universal_header->e_ident[EI_MAG2] != ELFMAG2 ||
-		cprm.universal_header->e_ident[EI_MAG3] != ELFMAG3 ||
-		cprm.universal_header->e_ident[EI_VERSION] != EV_CURRENT ||
-		cprm.universal_header->e_version != EV_CURRENT ||
-		cprm.universal_header->e_type != ET_CORE
-	) {
-		fprintf(stderr, "Input file is not a valid corefile\n");
+	if (cprm.input_corefile_mapping == MAP_FAILED || elf_version(EV_CURRENT) == EV_NONE) {
+		fprintf(stderr, "Cannot map core or initialize libelf\n");
+		return 1;
+	}
+	std::unique_ptr<Elf, decltype(&elf_end)> input(
+		elf_begin(cprm.input_corefile, ELF_C_READ, nullptr), elf_end);
+	GElf_Ehdr header;
+	size_t count;
+	if (!input || !gelf_getehdr(input.get(), &header) || header.e_type != ET_CORE ||
+	    header.e_ident[EI_DATA] != ELFDATA2LSB || header.e_version != EV_CURRENT ||
+	    elf_getphdrnum(input.get(), &count) || count > INT_MAX) {
+		fprintf(stderr, "Invalid ELF core header\n");
+		return 1;
+	}
+	cprm.is_64_bit = gelf_getclass(input.get()) == ELFCLASS64;
+	cprm.machine = header.e_machine;
+	if (cprm.machine != (cprm.is_64_bit ? EM_X86_64 : EM_386)) {
+		fprintf(stderr, "Unsupported ELF core architecture\n");
 		return 1;
 	}
 
-	if (cprm.universal_header->e_ident[EI_CLASS] == ELFCLASS64) {
-		cprm.is_64_bit = true;
-	} else if (cprm.universal_header->e_ident[EI_CLASS] == ELFCLASS32) {
-		cprm.is_64_bit = false;
-	} else {
-		fprintf(stderr, "Input file is not a valid corefile (invalid ELF class)\n");
-		return 1;
-	}
-
-	switch (get_elf_machine_type(&cprm)) {
-		case EM_X86_64:
-		case EM_386:
-			cprm.input_header = (const union Elf_Ehdr*)cprm.input_corefile_mapping;
-			break;
-		default:
-			fprintf(stderr, "Unexpected e_machine (%d) detected, aborting.\n", cprm.universal_header->e_machine);
+	std::vector<GElf_Phdr> programs;
+	Elf_Data* notes = nullptr;
+	for (size_t i = 0; i < count; ++i) {
+		GElf_Phdr ph;
+		if (!gelf_getphdr(input.get(), i, &ph) ||
+		    (ph.p_filesz && (ph.p_offset > cprm.input_corefile_size ||
+		     ph.p_filesz > cprm.input_corefile_size - ph.p_offset))) {
+			fprintf(stderr, "Invalid ELF program header\n");
 			return 1;
+		}
+		programs.push_back(ph);
 	}
-
-	cprm.input_program_headers = (const union Elf_Phdr*)((const char*)cprm.input_corefile_mapping + cprm_elf(cprm.is_64_bit, cprm.input_header, e_phoff));
-	cprm.input_program_headers_end = (const union Elf_Phdr*)((const char*)cprm.input_program_headers + (cprm_elf(cprm.is_64_bit, cprm.input_header, e_phentsize) * cprm_elf(cprm.is_64_bit, cprm.input_header, e_phnum)));
 
 	// first, count how many VM areas we have
-	for (const union Elf_Phdr* program_header = cprm.input_program_headers; program_header < cprm.input_program_headers_end; program_header = (const union Elf_Phdr*)((const char*)program_header + cprm_elf(cprm.is_64_bit, cprm.input_header, e_phentsize))) {
-		if (cprm_elf(cprm.is_64_bit, program_header, p_type) == PT_LOAD) {
+	for (const auto& program_header : programs) {
+		if (program_header.p_type == PT_LOAD) {
 			++cprm.vm_area_count;
-		} else if (cprm_elf(cprm.is_64_bit, program_header, p_type) == PT_NOTE) {
+		} else if (program_header.p_type == PT_NOTE) {
 			// while we're at it, also load the NOTE segment
 
 			// XXX: ignoring it is probably not the best choice
-			if (cprm.input_notes) {
+			if (notes) {
 				printf("warning: ignoring extra PT_NOTE segment\n");
 				continue;
 			}
 
-			cprm.input_notes = (const union Elf_Nhdr*)((const char*)cprm.input_corefile_mapping + cprm_elf(cprm.is_64_bit, program_header, p_offset)); 
-			cprm.input_notes_size = cprm_elf(cprm.is_64_bit, program_header, p_filesz);
+			notes = elf_getdata_rawchunk(input.get(), program_header.p_offset,
+				program_header.p_filesz, ELF_T_NHDR);
+			if (!notes) {
+				fprintf(stderr, "Cannot read ELF notes\n");
+				return 1;
+			}
 		}
 	}
 
-	if (!cprm.input_notes) {
+	if (!notes) {
 		fprintf(stderr, "Input corefile does not contain PT_NOTE segment\n");
 		return 1;
 	}
 
-	for (const union Elf_Nhdr* note_header = cprm.input_notes; note_header < (const union Elf_Nhdr*)((const char*)cprm.input_notes + cprm.input_notes_size); note_header = find_next_note(&cprm, note_header)) {
-		if (cprm_elf(cprm.is_64_bit, note_header, n_type) == NT_FILE) {
+	struct CoreNote {
+		GElf_Nhdr header;
+		const char* data;
+	};
+	std::vector<CoreNote> records;
+	for (size_t pos = 0; pos < notes->d_size;) {
+		GElf_Nhdr nh;
+		size_t name, desc;
+		size_t next = gelf_getnote(notes, pos, &nh, &name, &desc);
+		if (next <= pos || desc > notes->d_size || nh.n_descsz > notes->d_size - desc) {
+			fprintf(stderr, "Invalid ELF note\n");
+			return 1;
+		}
+		if (nh.n_type == NT_FILE || nh.n_type == NT_PRSTATUS)
+			records.push_back({nh, static_cast<const char*>(notes->d_buf) + desc});
+		pos = next;
+	}
+
+	for (const auto& note : records) {
+		if (note.header.n_type == NT_FILE) {
 			// allocate a copy for alignment purposes
-			cprm.nt_file = (union nt_file_header*)malloc(cprm_elf(cprm.is_64_bit, note_header, n_descsz));
+			if (cprm.nt_file || note.header.n_descsz < nt_file_header_size(&cprm))
+				return 1;
+			cprm.nt_file = (union nt_file_header*)malloc(note.header.n_descsz);
 			if (!cprm.nt_file) {
 				perror("malloc");
 				return 1;
 			}
-			memcpy(cprm.nt_file, note_data(&cprm, note_header), cprm_elf(cprm.is_64_bit, note_header, n_descsz));
+			memcpy(cprm.nt_file, note.data, note.header.n_descsz);
 
+			if (cprm_elf(cprm.is_64_bit, cprm.nt_file, count) >
+			    (note.header.n_descsz - nt_file_header_size(&cprm)) / nt_file_entry_size(&cprm))
+				return 1;
 			cprm.nt_file_filenames = (const char**)malloc(cprm_elf(cprm.is_64_bit, cprm.nt_file, count) * sizeof(const char*));
 			if (!cprm.nt_file_filenames) {
 				perror("malloc");
@@ -412,9 +396,15 @@ int main(int argc, char** argv) {
 			const char* filenames = (const char*)nt_file_get_entry(&cprm, cprm.nt_file, cprm_elf(cprm.is_64_bit, cprm.nt_file, count));
 			for (size_t i = 0, offset = 0; i < cprm_elf(cprm.is_64_bit, cprm.nt_file, count); ++i) {
 				cprm.nt_file_filenames[i] = &filenames[offset];
-				offset += strlen(&filenames[offset]) + 1;
+				const char* end = (const char*)cprm.nt_file + note.header.n_descsz;
+				const char* nul = (const char*)memchr(filenames + offset, 0, end - (filenames + offset));
+				if (!nul)
+					return 1;
+				offset = nul - filenames + 1;
 			}
-		} else if (cprm_elf(cprm.is_64_bit, note_header, n_type) == NT_PRSTATUS) {
+		} else if (note.header.n_type == NT_PRSTATUS) {
+			if (note.header.n_descsz < (cprm.is_64_bit ? sizeof(elf64_nt_prstatus) : sizeof(elf32_nt_prstatus)))
+				return 1;
 			++cprm.thread_info_count;
 		} else {
 			continue;
@@ -433,16 +423,16 @@ int main(int argc, char** argv) {
 	}
 
 	size_t thread_info_index = 0;
-	for (const union Elf_Nhdr* note_header = cprm.input_notes; note_header < (const union Elf_Nhdr*)((const char*)cprm.input_notes + cprm.input_notes_size); note_header = find_next_note(&cprm, note_header)) {
-		if (cprm_elf(cprm.is_64_bit, note_header, n_type) == NT_PRSTATUS) {
+	for (const auto& note : records) {
+		if (note.header.n_type == NT_PRSTATUS) {
 			// allocate a copy for alignment purposes
-			union nt_prstatus* prstatus = (union nt_prstatus*)malloc(cprm_elf(cprm.is_64_bit, note_header, n_descsz));
+			union nt_prstatus* prstatus = (union nt_prstatus*)malloc(note.header.n_descsz);
 			if (!prstatus) {
 				perror("malloc");
 				return 1;
 			}
 			cprm.thread_infos[thread_info_index++].prstatus = prstatus;
-			memcpy(prstatus, note_data(&cprm, note_header), cprm_elf(cprm.is_64_bit, note_header, n_descsz));
+			memcpy(prstatus, note.data, note.header.n_descsz);
 		} else {
 			continue;
 		}
@@ -476,12 +466,12 @@ int main(int argc, char** argv) {
 			}
 		}
 
-		for (const union Elf_Phdr* program_header = cprm.input_program_headers; program_header < cprm.input_program_headers_end; program_header = (const union Elf_Phdr*)((const char*)program_header + cprm_elf(cprm.is_64_bit, cprm.input_header, e_phentsize))) {
-			if (cprm_elf(cprm.is_64_bit, program_header, p_type) != PT_LOAD) {
+		for (const auto& program_header : programs) {
+			if (program_header.p_type != PT_LOAD) {
 				continue;
 			}
 		
-			if (cprm_elf(cprm.is_64_bit, entry, start) == cprm_elf(cprm.is_64_bit, program_header, p_vaddr)) {
+			if (cprm_elf(cprm.is_64_bit, entry, start) == program_header.p_vaddr) {
 				found = true;
 				break;
 			}
@@ -507,14 +497,14 @@ int main(int argc, char** argv) {
 
 	// now load up the VM area array
 	size_t vm_area_index = 0;
-	for (const union Elf_Phdr* program_header = cprm.input_program_headers; program_header < cprm.input_program_headers_end; program_header = (const union Elf_Phdr*)((const char*)program_header + cprm_elf(cprm.is_64_bit, cprm.input_header, e_phentsize))) {
-		if (cprm_elf(cprm.is_64_bit, program_header, p_type) == PT_LOAD) {
+	for (const auto& program_header : programs) {
+		if (program_header.p_type == PT_LOAD) {
 			struct vm_area* vm_area = &cprm.vm_areas[vm_area_index++];
 
 			vm_area->valid = true;
-			vm_area->memory_address = cprm_elf(cprm.is_64_bit, program_header, p_vaddr);
-			vm_area->memory_size = cprm_elf(cprm.is_64_bit, program_header, p_memsz);
-			vm_area->file_offset = cprm_elf(cprm.is_64_bit, program_header, p_offset);
+			vm_area->memory_address = program_header.p_vaddr;
+			vm_area->memory_size = program_header.p_memsz;
+			vm_area->file_offset = program_header.p_offset;
 
 			if (!cprm.main_executable_path && vm_area->memory_address == 0) {
 				// if this is PAGEZERO and we don't yet have a main executable registered,
@@ -525,13 +515,13 @@ int main(int argc, char** argv) {
 			}
 
 			vm_area->protection = 0;
-			if (cprm_elf(cprm.is_64_bit, program_header, p_flags) & PF_R) {
+			if (program_header.p_flags & PF_R) {
 				vm_area->protection |= PROT_READ;
 			}
-			if (cprm_elf(cprm.is_64_bit, program_header, p_flags) & PF_W) {
+			if (program_header.p_flags & PF_W) {
 				vm_area->protection |= PROT_WRITE;
 			}
-			if (cprm_elf(cprm.is_64_bit, program_header, p_flags) & PF_X) {
+			if (program_header.p_flags & PF_X) {
 				vm_area->protection |= PROT_EXEC;
 			}
 
@@ -541,7 +531,7 @@ int main(int argc, char** argv) {
 				vm_area->valid = false;
 			}
 
-			if (cprm_elf(cprm.is_64_bit, program_header, p_filesz) == 0) {
+			if (program_header.p_filesz == 0) {
 				// contents contained within original file
 
 				// in this case, the file size *should* be the same as the size in memory
@@ -581,7 +571,7 @@ int main(int argc, char** argv) {
 				// contents contained within this corefile
 				vm_area->filename = NULL;
 				vm_area->filename_length = 0;
-				vm_area->file_size = cprm_elf(cprm.is_64_bit, program_header, p_filesz);
+				vm_area->file_size = program_header.p_filesz;
 			}
 		}
 	}
@@ -592,12 +582,12 @@ int main(int argc, char** argv) {
 		const char* filename = cprm.nt_file_filenames[i];
 		bool found = false;
 
-		for (const union Elf_Phdr* program_header = cprm.input_program_headers; program_header < cprm.input_program_headers_end; program_header = (const union Elf_Phdr*)((const char*)program_header + cprm_elf(cprm.is_64_bit, cprm.input_header, e_phentsize))) {
-			if (cprm_elf(cprm.is_64_bit, program_header, p_type) != PT_LOAD) {
+		for (const auto& program_header : programs) {
+			if (program_header.p_type != PT_LOAD) {
 				continue;
 			}
 		
-			if (cprm_elf(cprm.is_64_bit, entry, start) == cprm_elf(cprm.is_64_bit, program_header, p_vaddr)) {
+			if (cprm_elf(cprm.is_64_bit, entry, start) == program_header.p_vaddr) {
 				found = true;
 				break;
 			}
@@ -821,7 +811,7 @@ bool macho_dump_headers32(struct coredump_params* cprm)
 
 	for (size_t i = 0; i < cprm->vm_area_count; ++i) {
 		struct vm_area* vma = &cprm->vm_areas[i];
-		struct segment_command sc;
+		struct segment_command sc = {};
 
 		if (!vma->valid) {
 			// ignore inaccessible/invalid regions (like the __PAGEZERO segment, which may be really large)
@@ -967,7 +957,7 @@ bool macho_dump_headers64(struct coredump_params* cprm)
 
 	for (size_t i = 0; i < cprm->vm_area_count; ++i) {
 		struct vm_area* vma = &cprm->vm_areas[i];
-		struct segment_command_64 sc;
+		struct segment_command_64 sc = {};
 
 		if (!vma->valid) {
 			// ignore inaccessible/invalid regions (like the __PAGEZERO segment, which may be really large)

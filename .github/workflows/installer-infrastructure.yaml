@@ -1,7 +1,7 @@
 name: Installer infrastructure guest smoke
 on:
   push:
-    branches: [work/installer-infrastructure]
+    branches: [work/installer-infrastructure, work/installer-lifecycle]
     paths:
       - .github/workflows/installer-infrastructure.yaml
       - src/installer-infrastructure/**
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   guest:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/installer-infrastructure'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/work/installer-infrastructure' || github.ref == 'refs/heads/work/installer-lifecycle')
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 240
@@ -200,7 +200,7 @@ jobs:
           trap 'darling shutdown || true' EXIT
           binary="/Volumes/SystemRoot$RUNNER_TEMP/build/src/external/installer/installer-receipt-pair-test"
           timeout -k 5s 180 darling shell /bin/sh -c 'd=$(mktemp -d /tmp/receipt-pair.XXXXXX) || exit 1; trap "rm -rf \"$d\"" EXIT; "$1" "$d"' sh "$binary" </dev/null
-      - name: Test BOM receipts and a changed-payload upgrade
+      - name: Test BOM receipts, upgrade, forget and uninstall lifecycle
         run: |
           export DPREFIX="$RUNNER_TEMP/installer-bom-prefix"
           bash src/installer-infrastructure/qualify-guest-receipts.sh

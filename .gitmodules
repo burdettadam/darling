@@ -554,3 +554,7 @@
 [submodule "src/external/lz4"]
 	path = src/external/lz4
 	url = https://github.com/lz4/lz4.git
+[submodule "src/external/astcenc"]
+	path = src/external/astcenc
+	url = https://github.com/ARM-software/astc-encoder.git
+	shallow = true

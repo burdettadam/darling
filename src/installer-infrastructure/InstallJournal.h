@@ -12,10 +12,13 @@ namespace installerinfra {
 // remain authoritative, and scripts/payload changes are not SQLite transactions.
 enum class Phase { Prepared=0, Applying=1, Publishing=2, Committed=3,
                    Failed=4, NeedsReview=5, Reconciled=6 };
+std::string phaseName(Phase phase);
+enum class Operation { Install=0, Uninstall=1, Forget=2 };
 struct Attempt {
     int64_t id=0;
     std::string identifier, target, version, detail;
     Phase phase=Phase::Prepared;
+    Operation operation=Operation::Install;
 };
 struct ReceiptImage {
     bool present=false;
@@ -37,10 +40,11 @@ public:
 
     // One unresolved attempt across a receipt domain; do not clear it on open.
     int64_t begin(const std::string& identifier, const std::string& target,
-                  const std::string& version);
+                  const std::string& version, Operation operation=Operation::Install);
     // Compare-and-set transition. Never convert an ambiguous attempt to committed.
     void advance(int64_t id, Phase expected, Phase next, const std::string& detail="");
     bool unresolved(Attempt& result) const;
+    void requireResolved() const;
     void stageReceipts(int64_t id,const ReceiptSnapshot& snapshot);
     bool loadReceipts(int64_t id,ReceiptSnapshot& snapshot) const;
 private:

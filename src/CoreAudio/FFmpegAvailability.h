@@ -47,6 +47,16 @@ inline void ffmpegSilenceLog()
 	std::call_once(once, [] { av_log_set_level(AV_LOG_QUIET); });
 }
 
+// Linear PCM rate conversion does not require a codec or container.
+static inline bool ffmpegResamplingAvailable()
+{
+	if (!darling_avutil_available() || !darling_swresample_available())
+		return false;
+
+	ffmpegSilenceLog();
+	return true;
+}
+
 // Decoding, encoding and sample format conversion
 static inline bool ffmpegCodecsAvailable()
 {

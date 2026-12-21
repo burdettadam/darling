@@ -1,22 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Host tests of the ASTC decoder, run with ctest. They are built with the build machine's
-# compiler from the same sources as darling_texturecodec, and need no Darling build.
-project(texturecodec-tests C)
-
+project(texturecodec-tests C CXX)
 set(DTC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/..)
+include(../sources.cmake)
+find_package(Threads REQUIRED)
+add_library(dtc_host STATIC ${codec_sources})
+target_include_directories(dtc_host PUBLIC ${DTC_DIR}/include PRIVATE ${arm_dir})
+target_compile_features(dtc_host PRIVATE cxx_std_14)
+target_compile_options(dtc_host PRIVATE -ffp-contract=off)
+target_link_libraries(dtc_host PUBLIC Threads::Threads)
 
-add_library(dtc_host STATIC
-	${DTC_DIR}/src/astc_block.c
-	${DTC_DIR}/src/astc_decode.c
-	${DTC_DIR}/src/astc_endpoint.c
-	${DTC_DIR}/src/astc_file.c
-	${DTC_DIR}/src/astc_ise.c
-	${DTC_DIR}/src/astc_partition.c
-)
-target_include_directories(dtc_host PUBLIC ${DTC_DIR}/include PRIVATE ${DTC_DIR}/src)
-target_compile_options(dtc_host PRIVATE -std=c99 -Wall -Wextra -Wpedantic -Wconversion -Wno-sign-conversion)
-
-foreach(name astc_block astc_decode astc_endpoint astc_file astc_image astc_ise astc_partition fuzz vectors)
+foreach(name astc_decode astc_file astc_image fuzz vectors)
 	add_executable(test_${name} ${CMAKE_CURRENT_SOURCE_DIR}/test_${name}.c)
 	target_include_directories(test_${name} PRIVATE ${DTC_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
 	target_compile_options(test_${name} PRIVATE -std=c99 -Wall -Wextra -Wpedantic -Wconversion -Wno-sign-conversion)

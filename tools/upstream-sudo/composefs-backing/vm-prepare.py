@@ -227,6 +227,9 @@ class Preparation(shared.Preparation):
                     'shared ext4 preparation command changed')
             arguments[4] = 'composefs-vm-root'
             arguments[1:1] = ['-O', 'verity']
+            if getattr(self.args, 'packed_ext4_metadata', False):
+                arguments[1:1] = ['-E', 'packed_meta_blocks=1']
+                self.report['packed_ext4_metadata'] = True
             self.extras_staged = True
         return super().command(name, arguments, seconds)
 
@@ -241,6 +244,8 @@ class Preparation(shared.Preparation):
         features = re.findall(r'^Filesystem features:\s*(.+)$', text, re.MULTILINE)
         require(len(features) == 1 and 'verity' in features[0].split(),
                 'created ext4 image does not have its verity feature enabled')
+        if getattr(self.args, 'packed_ext4_metadata', False):
+            require('flex_bg' in features[0].split(), 'packed metadata requires ext4 flex_bg')
         self.report.update(ext4_verity_feature=True, ext4_features=features[0].split())
 
 
@@ -411,6 +416,7 @@ if __name__ == '__main__':
     parser.add_argument('--input-sha256', required=True)
     parser.add_argument('--owner-uid', type=int, required=True)
     parser.add_argument('--owner-gid', type=int, required=True)
+    parser.add_argument('--packed-ext4-metadata', action='store_true')
     parser.add_argument('--package-archive-experiment', action='store_true')
     parser.add_argument('--package-archive-seed-sha256')
     parser.add_argument('--pristine-packages-first', action='store_true',

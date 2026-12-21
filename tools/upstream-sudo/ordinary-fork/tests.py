@@ -30,6 +30,34 @@ def serial(rows):
 
 
 class ForkTest(unittest.TestCase):
+    def test_interrupted_wait_output_precedes_service_checks(self):
+        interrupted = ROWS[:3 + 28] + ['echo: write error: Interrupted system call', 'FORK_DONE 1']
+        with self.assertRaisesRegex(ValueError, 'fork overlap incomplete.*28/32 waits reported'):
+            validate(BOOT, serial(interrupted), DIGEST, prefix=True)
+
+    def test_refusal_requires_matching_launcher_and_guest_exits(self):
+        # Exercise the real wrapper, including its normalization of launcher exits.
+        with tempfile.TemporaryDirectory() as directory:
+            launcher = Path(directory) / 'launcher'
+            launcher.write_text(r"""#!/bin/sh
+echo 'sudo: expected refusal'
+if [ "$RECORD" != missing ]; then
+    echo "$RECORD" >"${6#/Volumes/SystemRoot}"
+fi
+exit "$RESULT"
+""")
+            launcher.chmod(0o755)
+            for status, record in [(1, '1'), (124, '1'), (2, '1'), (1, 'missing'), (1, '0'), (0, '1')]:
+                with self.subTest(status=status, record=record):
+                    result = subprocess.run(['/bin/sh', '-ec', """
+                        . ./expected-refusal.sh
+                        guest() { /bin/sh ../contracts/run-contract.sh "$@"; }
+                        expected_refusal "$1/log" 'sudo: expected refusal' "$1/launcher" -V
+                    """, 'sh', directory], cwd=HERE, capture_output=True,
+                        env=dict(os.environ, RESULT=str(status), RECORD=record))
+                    self.assertEqual(result.returncode, 0 if (status, record) == (1, '1') else 1,
+                                     result.stdout + result.stderr)
+
     def test_system_recipe_requires_build_inputs_and_both_delivery_statuses(self):
         inspect = api['system_recipe_results']
         cases = runpy.run_path(str(HERE.parent / 'acceptance.py'))['SUDO_RECIPE_CASES']
@@ -244,9 +272,10 @@ entry_probe "$1" launch "$2" || exit $?
             records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
             records.extend(['INDEXED_RETAINED_CONFIG ' + phase, 'INDEXED_SYSTEM_PACKAGE ' + phase])
             if phase == 'verify':
-                records.extend(['INDEXED_RETAINED_CONFIG reject', 'INDEXED_SYSTEM_PACKAGE reject'])
                 records.append('INDEXED_SYSTEM_PBZX_UPGRADE')
-                for action in ('upgrade', 'restore', 'remove'):
+                for action in ('upgrade', 'restore', 'remove', 'reinstall', 'reject'):
+                    if action == 'reject':
+                        records.append('INDEXED_JOURNAL_REMOVAL_REFUSED')
                     records.extend(['INDEXED_RETAINED_CONFIG ' + action, 'INDEXED_SYSTEM_PACKAGE ' + action])
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
                             f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links',
@@ -297,6 +326,8 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE verify', b''),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE remove', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG upgrade', b''),
+                        complete.replace(b'INDEXED_SYSTEM_PACKAGE reinstall', b''),
+                        complete.replace(b'INDEXED_JOURNAL_REMOVAL_REFUSED', b''),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE reject', b''),
                         complete.replace(b'INDEXED_SYSTEM_PBZX_UPGRADE', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG remove', b''),
@@ -365,7 +396,7 @@ entry_probe "$1" launch "$2" || exit $?
             'FORK_IPC_port-sets', 'FORK_IPC_out-of-line',
             'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
             'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore',
-            'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED',
+            'FORK_FORGET_RETAINED_PAYLOAD', 'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED',
             'FORK_ACCOUNT_lookup', 'FORK_ACCOUNT_groups', 'FORK_ACCOUNT_opendirectory', 'FORK_ACCOUNT_pam-same-user',
             'FORK_ACCOUNT_pam-denied-shell', 'FORK_ACCOUNT_pam-unknown', 'FORK_ACCOUNT_reentrant-concurrent',
             'FORK_ACCOUNT_reentrant-buffers', 'FORK_ACCOUNTS_STOPPED']
@@ -403,6 +434,7 @@ entry_probe "$1" launch "$2" || exit $?
                          ('FORK_DIRECT_signal-pty', 'FORK_DIRECT_signal'),
                          ('FORK_DIRECT_pty_exit', 'FORK_DIRECT_pty'),
                          ('FORK_LINKED_explicit', 'FORK_LINKED_automatic'),
+                         ('FORK_FORGET_RETAINED_PAYLOAD', ''),
                          ('FORK_PACKAGE_remove', 'FORK_PACKAGE_restore'),
                          ('FORK_PACKAGE_upgrade', 'FORK_PACKAGE_restore'),
                          ('FORK_SUDO_PACKAGE_restore', 'FORK_SUDO_PACKAGE_upgrade'),

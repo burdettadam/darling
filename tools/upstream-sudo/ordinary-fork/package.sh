@@ -5,7 +5,7 @@ umask 022
 d=/opt/cli-install
 phase=$1
 case "$phase" in
-    prepare|verify|reject|restore|remove) revision=1 ;;
+    prepare|verify|reject|restore|remove|reinstall) revision=1 ;;
     upgrade) revision=2 ;;
     *) exit 64 ;;
 esac
@@ -55,7 +55,9 @@ install_payload() (
         # Reuse the first package's payload and BOM. The flat package's
         # preinstall must still see v1 and reject before any files are removed.
         test "$target" = /opt/system-package
-        size=$(/usr/bin/wc -c <"$work/archive")
+        # Use the original v1 payload size even after building the v2 archive.
+        /usr/bin/gzip -dc "$work/package-1/Payload" >"$work/v1.cpio"
+        size=$(/usr/bin/wc -c <"$work/v1.cpio")
         mkdir "$work/reject"
         (
             cd "$work/reject"
@@ -70,11 +72,47 @@ install_payload() (
             printf '<pkg-info format-version="2" identifier="%s" version="2" install-location="/" auth="none"><payload installKBytes="%s" numberOfFiles="%s"/><scripts><preinstall file="./preinstall"/></scripts></pkg-info>\n' "$id" "$(((size + 1023) / 1024))" "$count" >PackageInfo
             /usr/bin/xar -cf rejected.pkg PackageInfo Payload Scripts Bom
         )
+        receipts=/private/var/db/receipts
+        for ext in plist bom; do
+            /bin/cp "$receipts/$id.$ext" "$work/reject/before.$ext"
+        done
         rc=0
         /usr/sbin/installer -pkg "$work/reject/rejected.pkg" -target "$target" >"$work/reject/log" 2>&1 || rc=$?
         /bin/cat "$work/reject/log"
         test "$rc" -ne 0
         /usr/bin/grep -qF 'The script has terminated with exit code 42' "$work/reject/log"
+        # A script may have side effects even when the old files are intact.
+        # Keep this attempt unresolved in the disposable prefix.
+        status="$work/reject/status"
+        /usr/sbin/installer-journal status >"$status"
+        /usr/bin/grep -qxE 'Attempt: [1-9][0-9]*' "$status"
+        for field in "Package: $id" "Target: $target" 'Version: 2' 'Phase: needs-review' \
+            'Receipt snapshot: unavailable'; do
+            /usr/bin/grep -qxF "$field" "$status"
+        done
+        read -r label attempt <"$status"
+        test "$label" = Attempt:
+        rc=0
+        /usr/sbin/installer -pkg "$work/application-2.pkg" -target "$target" >"$work/reject/retry" 2>&1 || rc=$?
+        test "$rc" = 1
+        /usr/bin/grep -Fx "installer: Unresolved installation attempt $attempt (needs-review). Run installer-journal status" "$work/reject/retry"
+        # Both standalone mutations must stop before touching the payload or
+        # either half of the receipt. Queries remain available for review.
+        for action in forget uninstall; do
+            rc=0
+            case "$action" in
+                forget) /usr/bin/pkgutil --forget "$id" >"$work/reject/$action" 2>&1 || rc=$? ;;
+                uninstall) /usr/bin/uninstaller "$id" >"$work/reject/$action" 2>&1 || rc=$? ;;
+            esac
+            test "$rc" = 1
+            /usr/bin/grep -Fx "Unresolved installation attempt $attempt (needs-review). Run installer-journal status" "$work/reject/$action"
+            for ext in plist bom; do
+                /usr/bin/cmp "$receipts/$id.$ext" "$work/reject/before.$ext"
+            done
+        done
+        /usr/sbin/installer-journal status >"$work/reject/after"
+        /usr/bin/cmp "$status" "$work/reject/after"
+        echo INDEXED_JOURNAL_REMOVAL_REFUSED
     elif [ "$phase" != verify ] && [ "$phase" != remove ]; then
         echo "package: $phase $id revision $revision"
         /usr/sbin/installer -pkg "$work/application-$revision.pkg" -target "$target"
@@ -135,6 +173,10 @@ if [ "${2-}" = system ]; then
     fi
     install_payload "$id" "$target" "$(($# + 3))" bin sbin libexec libexec/sudo \
         bin/sudo bin/sudoedit etc etc/sudoers.dist "$@"
+    if [ "$phase" != reject ]; then
+        /usr/sbin/installer-journal status >"$d/$id/journal"
+        printf 'No unresolved installation\n' | /usr/bin/cmp - "$d/$id/journal"
+    fi
     # Check the receipt independently of the Linux backing file checks.
     receipt="$d/$id/file-info"
     /usr/bin/pkgutil --file-info "$target/etc/sudoers" >"$receipt"
@@ -181,6 +223,21 @@ install_payload "$sudo_id" /opt/sudo-upstream 18 \
     libexec/sudo/libsudo_util.0.dylib libexec/sudo/libsudo_util.dylib libexec/sudo/sudoers.so \
     libexec/sudo/audit_json.so libexec/sudo/group_file.so libexec/sudo/system_group.so \
     libexec/sudo/sudo_intercept.so libexec/sudo/sudo_noexec.so
+if [ "$phase" = remove ]; then
+    # Forget the development package's receipt only. Its linked input stays.
+    /usr/bin/pkgutil --pkg-info "$object" >/dev/null
+    /usr/bin/pkgutil --forget "$object"
+    rc=0
+    /usr/bin/pkgutil --pkg-info "$object" >"$d/forgotten" 2>&1 || rc=$?
+    test "$rc" = 1
+    /usr/bin/grep -Fx 'No such package is installed' "$d/forgotten"
+    for ext in plist bom; do
+        path="/private/var/db/receipts/$object.$ext"
+        test ! -e "$path" && test ! -L "$path" || exit 1
+    done
+    /usr/bin/cmp /Volumes/SystemRoot/trial/program.o "$d/target/program.o"
+    echo FORK_FORGET_RETAINED_PAYLOAD
+fi
 echo "FORK_PACKAGE_$1"
 if [ "$1" = verify ]; then
     test "$(/usr/bin/xcrun --find ld)" = /Library/Developer/DarlingCLT/usr/bin/ld

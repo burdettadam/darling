@@ -1523,7 +1523,8 @@ def run(args):
             report['overlapped_host_builds'] = True
         convert_jobs = getattr(args, 'vm_convert_jobs', None)
         package_experiment = getattr(args, 'package_archive_experiment', False)
-        if convert_jobs is not None or package_experiment:
+        packed_metadata = getattr(args, 'packed_ext4_metadata', False)
+        if convert_jobs is not None or package_experiment or packed_metadata:
             require(initial_mode and authority_mode and server_mode and
                     os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
                     os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
@@ -1749,6 +1750,8 @@ def run(args):
         seed_args = []
         if reuse_initrd:
             seed_args = ['--initrd-seed-sha256', stage_paired_initrd(work, server_origin, commit, before, kernel)]
+        if packed_metadata:
+            seed_args.append('--packed-ext4-metadata')
         if package_experiment:
             if server_origin is None:
                 seed_args.append('--package-archive-experiment')
@@ -1775,6 +1778,9 @@ def run(args):
             report['pristine_packages_first'] = True
         if reuse_initrd:
             report['same_run_initrd_reused'] = preparation.get('same_run_initrd_reused') is True
+        if packed_metadata:
+            require(preparation.get('packed_ext4_metadata') is True, 'packed ext4 metadata lane not observed')
+            report['packed_ext4_metadata'] = True
         if package_experiment:
             report['package_archive_export_count'] = len(preparation.get('package_archive_export', {}))
             report['package_archives_seeded'] = preparation.get('package_archives_seeded', 0)
@@ -1882,6 +1888,8 @@ if __name__ == '__main__':
                         help='benchmark bounded Server compilation parallelism')
     parser.add_argument('--related-boot-lock', type=Path,
                         help='serialize KVM boot while related VM preparation overlaps')
+    parser.add_argument('--packed-ext4-metadata', action='store_true',
+                        help='benchmark fresh ext4 metadata placement without changing features or capacity')
     parser.add_argument('--vm-convert-jobs', type=int, choices=(2, 4),
                         help='experiment with bounded qemu-img conversion concurrency')
     parser.add_argument('--package-archive-experiment', action='store_true',

@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import shutil
 import signal
 import struct
 import subprocess
@@ -31,6 +32,46 @@ def load(name, path):
 
 c = load('initial_contract_controls', HERE / 'contract.py')
 f = load('initial_fixture_controls', HERE / 'fixture.py')
+
+
+class InitialReplyGateControls(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('c++'), 'native C++ compiler unavailable')
+    def test_initial_refusal_gate_is_one_shot_and_fails_closed(self):
+        program = r"""
+#include "native-submission-observer.hpp"
+#include <cassert>
+using namespace NativeSubmissionObserver;
+using namespace std::chrono_literals;
+int main() {
+    InitialReplyGate unarmed;
+    assert(!unarmed.release() && !unarmed.wait(0ms) && !unarmed.passed());
+    InitialReplyGate missing;
+    assert(missing.arm() && !missing.arm());
+    assert(!missing.wait(0ms) && !missing.passed() && !missing.release());
+    InitialReplyGate early;
+    assert(early.arm() && early.release() && !early.release());
+    assert(early.wait(100ms) && early.passed() && !early.wait(0ms));
+    InitialReplyGate concurrent;
+    assert(concurrent.arm());
+    std::atomic<bool> entering{false};
+    bool passed = false;
+    std::thread sender([&] {
+        entering.store(true);
+        passed = concurrent.wait(2s);
+    });
+    while (!entering.load()) std::this_thread::yield();
+    assert(!concurrent.passed());
+    assert(concurrent.release());
+    sender.join();
+    assert(passed && concurrent.passed() && !concurrent.release());
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / 'initial-reply-gate'
+            subprocess.run(['c++', '-std=c++17', '-pthread', '-Wall', '-Wextra',
+                            '-Werror', '-I', str(HERE), '-x', 'c++', '-',
+                            '-o', str(binary)], input=program, text=True, check=True, timeout=30)
+            subprocess.run([str(binary)], check=True, timeout=5)
 
 
 class PairedCoreControls(unittest.TestCase):

@@ -32,6 +32,7 @@ int main(int argc,char** argv) {
             if(!pending){std::cout<<"No unresolved installation\n";return 0;}
             ReceiptSnapshot snapshot;
             std::cout<<"Attempt: "<<attempt.id<<"\nPackage: "<<attempt.identifier
+                     <<"\nOperation: "<<(attempt.operation==Operation::Install?"install":attempt.operation==Operation::Uninstall?"uninstall":"forget")
                      <<"\nTarget: "<<attempt.target<<"\nVersion: "<<attempt.version
                      <<"\nPhase: "<<phaseName(attempt.phase)
                      <<"\nDetail: "<<attempt.detail

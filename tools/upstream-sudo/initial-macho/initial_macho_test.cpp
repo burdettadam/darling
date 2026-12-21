@@ -1088,6 +1088,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         uint64_t initialSigningGeneration = 0;
         bool credentialsObserved = false;
         bool memoryObserved = false;
+        const bool initialRefusalGate = regularRead && (caseName == "unsigned" || caseName == "tampered");
+        bool initialRefusalReleased = false;
         RetainedImageMemoryFixture::InitialOwnerObservation memory{};
         std::weak_ptr<const RetainedImageMemory> memoryLifetime;
         RetainedImageMemoryFixture::SelectedExecObservation initialExec{}, completedExec{};
@@ -1129,6 +1131,12 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                         "initial guest identity comes from actual dtape task");
                     credentialsObserved = true;
                 }
+            }
+            if (initialRefusalGate && !initialRefusalReleased && process && thread &&
+                    credentialsObserved && memoryObserved) {
+                require(NativeSubmissionObserver::releaseInitialReplyGate(),
+                    "release initial refusal only after the live owner and credentials were observed");
+                initialRefusalReleased = true;
             }
             if (pipeStreams) streams.drain();
             if (returningExec && preReleased) {
@@ -1369,6 +1377,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             signing = process->codeSigningState();
         }
         require(!regularRead || memoryObserved, "initial memory owner was observed before child retirement");
+        require(!initialRefusalGate || (initialRefusalReleased && NativeSubmissionObserver::initialReplyGatePassed()),
+            "short-lived initial refusal passed the actual check-in reply observation gate");
         require(signing.code_signing_policy == dserver_code_signing_policy_enforce &&
             initialSigningGeneration > 0 && (ordinaryReplacement && !captureRefused ?
                 postReleased && signing.generation == completedExec.signing.generation &&
@@ -1751,6 +1761,9 @@ int main(int argc, char** argv) {
                 require(flags >= 0 && fcntl(descriptor, F_SETFL, flags | O_NONBLOCK) == 0, "nonblocking supervisor stream collection");
             }
         }
+        if (regularRead && (caseName == "unsigned" || caseName == "tampered"))
+            require(NativeSubmissionObserver::armInitialReplyGate(childPid),
+                "arm one-shot native fixture gate before the original child is released");
         std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, regularRead,
             ordinaryReplacement, closedStderr, contextLifecycle, inverseLifetime, refusalProfile, returningExec,
             selectedChildExec,

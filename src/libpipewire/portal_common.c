@@ -23,22 +23,16 @@
 
 #include "portal_common.h"
 
+#include <fcntl.h>
 #include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <unistd.h>
 
 #define DEFAULT_TIMEOUT_MS 10000
 #define MAX_ADDRESS_LENGTH 1024
-
-enum
-{
-	DARLING_PORTAL_RESULT_OK = 0,
-	DARLING_PORTAL_RESULT_FAILED = -1,
-	DARLING_PORTAL_RESULT_DENIED = -2,
-	DARLING_PORTAL_RESULT_CANCELLED = -4,
-};
 
 int darling_portal_api_complete(const struct darling_portal_api* api)
 {
@@ -348,4 +342,58 @@ int darling_portal_wait_response(const struct darling_portal_api* api,
 		}
 	}
 	return result;
+}
+
+int darling_portal_open_remote(const struct darling_portal_api* api, DBusConnection* connection,
+	const char* interface, const char* session_handle, int* fd_out)
+{
+	const struct darling_dbus* dbus = api->dbus;
+	DBusMessage* call;
+	DBusMessage* reply;
+	DBusMessageIter args;
+	DBusError error;
+	int fd = -1;
+	int unavailable;
+
+	call = dbus->message_new_method_call(DARLING_PORTAL_NAME, DARLING_PORTAL_PATH,
+		interface, "OpenPipeWireRemote");
+	if (!call)
+		return DARLING_PORTAL_RESULT_FAILED;
+	dbus->message_iter_init_append(call, &args);
+	if (session_handle && !dbus->message_iter_append_basic(&args, DBUS_TYPE_OBJECT_PATH, &session_handle))
+	{
+		dbus->message_unref(call);
+		return DARLING_PORTAL_RESULT_FAILED;
+	}
+	darling_portal_append_empty_options(api, &args);
+
+	dbus->error_init(&error);
+	reply = dbus->connection_send_with_reply_and_block(connection, call,
+		darling_portal_timeout_ms(api), &error);
+	dbus->message_unref(call);
+	if (reply)
+	{
+		if (dbus->message_iter_init(reply, &args)
+			&& dbus->message_iter_get_arg_type(&args) == DBUS_TYPE_UNIX_FD)
+		{
+			int received = -1;
+			dbus->message_iter_get_basic(&args, &received);
+			if (received >= 0)
+			{
+				/* libdbus hands us a new fd for the received message; the
+				 * stream needs a close-on-exec copy and the original must
+				 * not be leaked. */
+				fd = fcntl(received, F_DUPFD_CLOEXEC, 0);
+				close(received);
+			}
+		}
+		dbus->message_unref(reply);
+	}
+	unavailable = darling_portal_unavailable(error.name);
+	dbus->error_free(&error);
+
+	if (fd < 0)
+		return unavailable ? DARLING_PORTAL_RESULT_NOT_AVAILABLE : DARLING_PORTAL_RESULT_FAILED;
+	*fd_out = fd;
+	return DARLING_PORTAL_RESULT_OK;
 }

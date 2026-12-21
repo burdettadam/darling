@@ -23,6 +23,13 @@ target_include_directories(darling-coredump PRIVATE
 install(TARGETS darling-coredump DESTINATION bin)
 
 find_package(PkgConfig REQUIRED)
+pkg_check_modules(CORE_ELF REQUIRED libelf)
+list(REMOVE_ITEM CORE_ELF_INCLUDE_DIRS "/usr/include" ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
+target_include_directories(darling-coredump SYSTEM PRIVATE ${CORE_ELF_INCLUDE_DIRS})
+target_compile_options(darling-coredump PRIVATE ${CORE_ELF_CFLAGS_OTHER})
+target_link_libraries(darling-coredump PRIVATE ${CORE_ELF_LINK_LIBRARIES})
+target_link_options(darling-coredump PRIVATE ${CORE_ELF_LDFLAGS_OTHER})
+
 pkg_check_modules(DBUS1 REQUIRED dbus-1)
 
 add_executable(corebluetooth_wire_test

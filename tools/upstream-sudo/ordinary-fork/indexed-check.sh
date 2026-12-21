@@ -6,6 +6,7 @@ test "$(awk '/^NoNewPrivs:/ {print $2}' /proc/self/status)" = 1
 export DPREFIX=/trial/home/prefix DARLING_NONROOT=1 GUEST_TEST_TIMEOUT=95
 guest() { /bin/sh /trial/run-contract.sh /usr/bin/darling "$@"; }
 stop() { /usr/bin/timeout -k 5 40 /usr/bin/darling shutdown </dev/null; }
+. /trial/expected-refusal.sh
 check_command() (
     candidate="$DPREFIX$1"
     test -d "$candidate" && test ! -L "$candidate" || exit 1
@@ -14,11 +15,9 @@ check_command() (
     test "$(readlink "$candidate/sudoedit")" = sudo
     cmp /trial/system-command/sudo "$candidate/sudo"
     for name in sudo sudoedit; do
-        rc=0
-        guest "$1/$name" -V >"$log" 2>&1 || rc=$?
-        test "$rc" = 1 && grep -qxF 'Guest exit record: 1' "$log" &&
-            grep -qxF "$name: $1/$name must be owned by uid 0 and have the setuid bit set" "$log" ||
-            { cat "$log"; exit 1; }
+        expected_refusal "$log" \
+            "$name: $1/$name must be owned by uid 0 and have the setuid bit set" \
+            "$1/$name" -V || exit 1
     done
 )
 # This guest-created local file is outside the package BOM and active /etc.
@@ -132,7 +131,7 @@ check_phase() {
     echo "INDEXED_SYSTEM_XAR_REFUSAL $phase"
     check_package "$phase"
     if [ "$phase" = verify ]; then
-        for action in reject upgrade restore remove; do check_package "$action"; done
+        for action in upgrade restore remove reinstall reject; do check_package "$action"; done
     fi
     # Compare the same lower mode with and without a pre-existing mirror.
     # The strict ownership contract below still requires 0:0 on links.

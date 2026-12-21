@@ -500,6 +500,16 @@ class ContractTests(unittest.TestCase):
                         self.assertEqual(tuple(result), families)
                 self.assertTrue(all((Path(tmp) / 'downloads' / name).is_file() for name in names))
 
+    def test_managed_exec_packed_ext4_retains_fresh_image_contract(self):
+        prepare = (HERE / 'vm-prepare.py').read_text()
+        self.assertIn("arguments[1:1] = ['-O', 'verity']", prepare)
+        self.assertIn("arguments[1:1] = ['-E', 'packed_meta_blocks=1']", prepare)
+        self.assertIn("require('flex_bg' in features[0].split()", prepare)
+        self.assertIn("getattr(self.args, 'packed_ext4_metadata', False)", prepare)
+        shared = (HERE.parent / 'erofs-backing/vm-prepare.py').read_text()
+        self.assertIn('IMAGE_BYTES = 4 * 1024**3', shared)
+        self.assertIn('os.ftruncate(descriptor, IMAGE_BYTES)', shared)
+
     def test_managed_exec_vm_conversion_only_changes_scheduling(self):
         with patch.object(api.shared, 'extract_guest') as shared_extract:
             def invoke(work, transport):
@@ -1045,6 +1055,9 @@ class ContractTests(unittest.TestCase):
                 ('push', '[ci returning-generator-benchmark]', ['']),
                 ('push', '[ci vm-prep-benchmark] [ci selected-group]', ['vm-baseline', 'vm-io2', 'vm-apt']),
                 ('push', '[ci vm-prep-benchmark]', ['']),
+                ('push', '[ci native-image-benchmark] [ci selected-group]', ['vm-baseline', 'vm-io2', 'vm-packed', 'vm-native-cache']),
+                ('push', '[ci native-image-benchmark]', ['']),
+                ('push', '[ci native-image-benchmark] [ci selected-group] [ci ordinary-group]', ['']),
                 ('push', '[ci vm-prep-benchmark] [ci selected-group] [ci ordinary-group]', ['']),
                 ('push', '[ci returning-and-user] [ci returning-generator-benchmark] [ci selected-group]', ['']),
                 ('workflow_dispatch', base, [''])):
@@ -1101,6 +1114,43 @@ class ContractTests(unittest.TestCase):
         self.assertIn("steps.core.outcome == 'success' && env.CORE_GENERATOR == 'ninja'", report)
         self.assertIn('--ninja-timings', report)
         self.assertIn('|| echo', report)
+
+    def test_validated_native_compiler_default_keeps_benchmark_controls_isolated(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        def evaluate(key, event, profile, lane='', group=False, message='', choice=None):
+            row = next(line for line in workflow.splitlines() if line.startswith('      ' + key + ':'))
+            expr = row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
+            return eval(expr, {'__builtins__': {}, 'contains': lambda v, f: f in v,
+                'matrix': SimpleNamespace(profile=profile, optimization=lane),
+                'inputs': SimpleNamespace(profile=choice or profile, group_related=group),
+                'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
+                    head_commit=SimpleNamespace(message=message)))})
+        for event, profile, group, message, choice, expected in (
+                ('push', 'selected', False, '[ci selected-group]', None, 'true'),
+                ('workflow_dispatch', 'selected', True, '', None, 'true'),
+                ('workflow_dispatch', 'selected', False, '', None, 'false'),
+                ('workflow_dispatch', 'selected', True, '', 'all', 'false'),
+                ('push', 'selected', False, '', None, 'false'),
+                ('push', 'childexec', False, '[ci selected-group]', None, 'false'),
+                ('push', 'ordinary', False, '[ci ordinary-group]', None, 'false'),
+                ('push', 'returning', False, '[ci returning-and-user]', None, 'false'),
+                ('push', 'version', False, '[ci sudo-version] [ci paired-programs]', None, 'false')):
+            with self.subTest(profile=profile, event=event, group=group):
+                self.assertEqual(evaluate('NATIVE_COMPILER_CACHE', event, profile,
+                    group=group, message=message, choice=choice), expected)
+                self.assertEqual(evaluate('VM_PACKED_METADATA', event, profile,
+                    group=group, message=message, choice=choice), 'false')
+                self.assertEqual(evaluate('VM_CONVERT_JOBS', event, profile,
+                    group=group, message=message, choice=choice), '0')
+        for lane in ('vm-baseline', 'vm-io2', 'vm-apt', 'vm-packed', 'vm-native-cache',
+                     'make', 'ninja', 'host-tail', 'inventory'):
+            with self.subTest(lane=lane):
+                args = ('push', 'selected', lane, False, '[ci selected-group] [ci native-image-benchmark]')
+                self.assertEqual(evaluate('NATIVE_COMPILER_CACHE', *args),
+                                 'true' if lane == 'vm-native-cache' else 'false')
+                self.assertEqual(evaluate('VM_PACKED_METADATA', *args),
+                                 'true' if lane == 'vm-packed' else 'false')
+                self.assertEqual(evaluate('VM_CONVERT_JOBS', *args), '2' if lane == 'vm-io2' else '0')
 
     def test_native_worker_budget_only_applies_to_fresh_server_build(self):
         self.assertEqual(api.native_server_worker_options(None, None), [])
