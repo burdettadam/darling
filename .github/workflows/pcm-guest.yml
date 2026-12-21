@@ -49,7 +49,7 @@ jobs:
           set -euo pipefail
           # Build the production audio frameworks without unrelated GUI apps.
           sed -i '/^darling_declare_external_program_metadata()/i add_subdirectory(CoreAudio)' src/CMakeLists.txt
-          sed -i -E '/^add_subdirectory\\((CoreAudioComponent|AFAVFormatComponent|AudioFileTools)\\)/d' src/CoreAudio/CMakeLists.txt
+          sed -i -E '/^add_subdirectory\((CoreAudioComponent|AFAVFormatComponent|AudioFileTools)\)/d' src/CoreAudio/CMakeLists.txt
           cmake -S . -B "$RUNNER_TEMP/pcm-build" -G Ninja \
             -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
