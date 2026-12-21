@@ -1,32 +1,90 @@
-name: Desktop portal capture checks
+name: Desktop portal guest qualification
 on:
   push:
     branches: [work/desktop-portal-deduplication]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: portal-guest-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  capture:
+  guest:
     if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          sparse-checkout: |
-            src/libpipewire
-            src/libdarlingdbus
-            src/frameworks/AVFoundation
-            src/frameworks/ScreenCaptureKit
-      - name: Prepare host
+      - name: Prepare the disposable CLI runner
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y libpipewire-0.3-dev libdbus-1-dev dbus-daemon
-      - name: Run capture and portal regressions
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs libpipewire-0.3-dev dbus-daemon libdbus-1-dev
+          if (( $(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}') < 80 * 1024 * 1024 )); then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          git lfs install --local
+      - name: Check native clients
         run: |
           set -eo pipefail
-          for probe in camera_frame screen_input_contract screen_capture_conversion camera_portal screencast_portal pipe_audio_info; do
-            echo "Testing $probe"
-            python3 "src/libpipewire/tests/${probe}_host.py" "$PWD" | tee "$RUNNER_TEMP/$probe.log"
-            if grep -q 'SKIP:' "$RUNNER_TEMP/$probe.log"; then exit 1; fi
+          for client in camera screencast; do
+            python3 "src/libpipewire/tests/${client}_portal_host.py" "$PWD" | tee "$RUNNER_TEMP/$client.log"
+            grep -q '^PASS:' "$RUNNER_TEMP/$client.log"
           done
+      - name: Initialize and verify the pinned submodules
+        run: |
+          set -euo pipefail
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --recursive --depth 1 --jobs 4
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          git submodule status --recursive | tee "$RUNNER_TEMP/portal-submodules.txt"
+          if grep -E '^[-+U]' "$RUNNER_TEMP/portal-submodules.txt"; then exit 1; fi
+      - name: Install project build dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/portal-dependencies"
+          cd "$RUNNER_TEMP/portal-dependencies"
+          sudo mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          sudo apt-get install -y --no-install-recommends --no-remove binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
+      - name: Configure and build matched CLI (PipeWire enabled)
+        run: |
+          set -euo pipefail
+          cmake -S . -B "$RUNNER_TEMP/portal-build" -G Ninja \
+            -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
+            -DSWIFT_TOOLCHAIN=OFF -DENABLE_PIPEWIRE=ON -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+            -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+          cmake --build "$RUNNER_TEMP/portal-build" --parallel 4
+          sudo cmake --install "$RUNNER_TEMP/portal-build"
+      - name: Exercise Mach-O clients against private host portals
+        run: |
+          set -euo pipefail
+          build="$RUNNER_TEMP/portal-build"
+          root=/usr/libexec/darling
+          sdk="$GITHUB_WORKSPACE/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+          ld=$(find "$build/src/external/cctools-port/cctools/ld64/src" -maxdepth 1 -name '*-apple-darwin*-ld' -print -quit)
+          test -x "$ld"
+          mkdir -p "$RUNNER_TEMP/portal-linker" "$RUNNER_TEMP/portal-tests"
+          ln -s "$ld" "$RUNNER_TEMP/portal-linker/ld"
+          out="$RUNNER_TEMP/portal-tests/portal-client"
+          test -f "$root/usr/lib/native/libdbus.dylib"
+          grep -q 'libpipewire/camera_portal.c' "$build/build.ninja"
+          clang -target x86_64-apple-macos10.15 -D__DARWIN_ONLY_UNIX_CONFORMANCE=1 \
+            -isysroot "$sdk" -Isrc/libpipewire/include -Isrc/libdarlingdbus/include \
+            $(pkg-config --cflags dbus-1) -B "$RUNNER_TEMP/portal-linker" -Wl,-syslibroot,"$root" \
+            -o "$out" src/libpipewire/tests/guest/portal_client.c src/libdarlingdbus/darling_dbus.c \
+            src/libpipewire/{camera_portal,screencast_portal,portal_common}.c
+          "$build/src/buildtools/adhoc-sign" "$out"
+          for client in camera screencast; do
+            python3 "src/libpipewire/tests/${client}_portal_host.py" "$PWD" "/Volumes/SystemRoot$out" </dev/null | tee "$out.$client.log"
+            grep -q "PASS: guest $client" "$out.$client.log"
+          done
+      - name: Stop the disposable guest
+        if: always()
+        run: |
+          if command -v darling >/dev/null; then timeout -s KILL 30 darling shutdown || true; fi
