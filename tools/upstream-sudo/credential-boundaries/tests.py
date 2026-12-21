@@ -125,10 +125,54 @@ class ProtocolAndSources(unittest.TestCase):
                 compiled = subprocess.run(command + extra + [str(ROOT / name)],
                                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
                 self.assertEqual(compiled.returncode, 0, compiled.stderr.decode())
-            rejected = subprocess.run(command + ["-D_DARWIN_C_SOURCE=1", str(ROOT / "installed-groups.c")],
-                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            self.assertNotEqual(rejected.returncode, 0)
-            self.assertIn(b"installed groups", rejected.stderr)
+            for macro in ("_DARWIN_C_SOURCE", "_DARWIN_UNLIMITED_GETGROUPS"):
+                with self.subTest(macro=macro):
+                    rejected = subprocess.run(command + [f"-D{macro}=1", str(ROOT / "installed-groups.c")],
+                                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                    self.assertNotEqual(rejected.returncode, 0)
+                    self.assertIn(b"installed groups", rejected.stderr)
+
+    def test_shared_installed_group_reader_is_read_only(self):
+        # Build the adapter separately from a Darwin-extension consumer. The
+        # host has no Darwin directory-membership extension; it independently
+        # checks the adapter's count and complete list without changing groups.
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            source = work / "consumer.c"
+            source.write_text("""#define _DARWIN_C_SOURCE 1
+#include "installed-groups.h"
+#include <inttypes.h>
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
+    int count = darling_installed_groups(0, NULL);
+    if (count < 0) return 1;
+    gid_t *groups = calloc(count ? (size_t)count : 1, sizeof(*groups));
+    if (!groups) return 2;
+    if (darling_installed_groups(count, groups) != count) {
+        free(groups);
+        return 3;
+    }
+    printf("%d\\n", count);
+    for (int i = 0; i < count; ++i)
+        printf("%ju\\n", (uintmax_t)groups[i]);
+    free(groups);
+    return 0;
+}
+""")
+            command = [os.environ.get("CC_FOR_BUILD", "cc"), "-std=c11",
+                       "-Wall", "-Wextra", "-Werror"]
+            adapter = work / "installed-groups.o"
+            executable = work / "consumer"
+            subprocess.run(command + ["-c", str(ROOT / "installed-groups.c"), "-o", str(adapter)],
+                           check=True)
+            subprocess.run(command + ["-I", str(ROOT), str(source), str(adapter), "-o", str(executable)],
+                           check=True)
+            before = os.getgroups()
+            output = subprocess.check_output([str(executable)], text=True).splitlines()
+            self.assertEqual(int(output[0]), len(before))
+            self.assertEqual(sorted(map(int, output[1:])), sorted(before))
+            self.assertEqual(os.getgroups(), before)
 
 
 class NativeController(unittest.TestCase):

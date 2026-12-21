@@ -10,9 +10,10 @@ It is separate from the privileged PAM and unchanged-sudo suites.
 Every case first requires the four real/effective user/group IDs to match the
 expected nonzero caller IDs. It captures the installed process group list before
 the operation and requires all four IDs and that complete group list to remain
-unchanged afterward. `installed-groups.c` deliberately compiles without Darwin's
-unlimited-getgroups extension: directory membership discovery and the installed
-process group list are different observations.
+unchanged afterward. The account snapshot owns its allocated list and calls
+the shared [strict POSIX installed-group reader](../credential-boundaries/installed-groups.c),
+compiled without Darwin's unlimited-getgroups extension. Directory membership
+discovery and the installed process group list are different observations.
 
 | CTest case | Actual interfaces and assertions |
 | --- | --- |
@@ -69,7 +70,8 @@ password access, or credential changes.
 ## Build and integration
 
 The source-SDK integration compiles `account-contract.c`, `account-pam.c`, `installed-groups.c`,
-`account-directory.c`, and `account-reentrant.c`, links `CoreFoundation`,
+`account-directory.c`, `account-reentrant.c`, and the shared strict POSIX reader
+in `../credential-boundaries/installed-groups.c`, links `CoreFoundation`,
 `OpenDirectory` and `pam`, signs the image,
 and installs it as mode `0755` at:
 
@@ -130,7 +132,10 @@ They exercise positive and failing result paths, exact status handling,
 unchanged credentials/groups, positive prerequisites for rejection cases, and
 actual CTest registration/execution. Sentinel password strings must never be
 printed. The control backend cannot be selected by the production sources and
-is never installed or used as guest evidence.
+is never installed or used as guest evidence. A separate native control compiles
+the actual OpenDirectory hash comparison wrapper against the pinned Libc
+implementation and checks exact string equality on synthetic inputs. It does
+not look up accounts, invoke authentication, or qualify guest linking.
 
 Reentrant controls supply proper caller-owned public storage, then separately
 inject wrong statuses, short-buffer guard writes, shared result objects,

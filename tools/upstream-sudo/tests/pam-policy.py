@@ -25,6 +25,20 @@ class Policy(unittest.TestCase):
         self.config.write_text('#define HAVE_PAM 1\n/* #undef HAVE_PAM_LOGIN */\n')
         self.receipt = self.root / 'pam-policy.json'
 
+    def test_required_modules_are_unique_and_preserve_reviewed_order(self):
+        # Independent contract: do not derive expected paths from STACK.
+        self.assertEqual(pam_policy.required_modules(), (
+            '/usr/lib/pam/pam_opendirectory.so.2',
+            '/usr/lib/pam/pam_deny.so.2',
+            '/usr/lib/pam/pam_uwtmp.so.2',
+        ))
+        receipt = self.prepare()
+        self.assertEqual(receipt['modules'], [
+            '/usr/lib/pam/pam_deny.so.2',
+            '/usr/lib/pam/pam_opendirectory.so.2',
+            '/usr/lib/pam/pam_uwtmp.so.2',
+        ])
+
     def prepare(self):
         return pam_policy.stage_policy(self.stage, self.config, self.receipt)
 

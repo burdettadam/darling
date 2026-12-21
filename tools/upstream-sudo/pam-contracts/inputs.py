@@ -22,11 +22,11 @@ sys.path.insert(0, str(RECIPE))
 import acceptance
 import delivery
 import pam_fixture_metadata
+import pam_policy
 
 
 SERVICE = "darling-sudo-test"
-MODULES = tuple("/usr/lib/pam/" + name for name in
-    ("pam_opendirectory.so.2", "pam_deny.so.2", "pam_uwtmp.so.2"))
+MODULES = pam_policy.required_modules()
 SUDO_IMAGES = ("/opt/sudo-upstream/bin/sudo", "/opt/sudo-upstream/sbin/visudo",
     "/opt/sudo-upstream/libexec/sudo/sudoers.so")
 SUDO_CONFIGURATION = "/opt/sudo-upstream/etc/sudo.conf"

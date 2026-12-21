@@ -26,6 +26,7 @@ class Driver(unittest.TestCase):
             '-DDARLING_ACCOUNT_CONTROL=1', '-DDARLING_PAM_DRIVER_CONTROL=1',
             '-I' + str(ROOT.parent / 'pam-contracts/tests/include'),
             str(ROOT / 'account-contract.c'), str(ROOT / 'account-pam.c'), str(ROOT / 'installed-groups.c'), str(ROOT / 'account-reentrant.c'),
+            str(ROOT.parent / 'credential-boundaries/installed-groups.c'),
             str(ROOT / 'tests/backend.c'), '-o', str(cls.binary)], check=True)
 
     @classmethod
@@ -182,6 +183,57 @@ class Driver(unittest.TestCase):
                                 text=True, capture_output=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('GUEST_RUNNER is required', result.stdout + result.stderr)
+
+
+class OpenDirectoryHashComparison(unittest.TestCase):
+    def test_native_libc_comparison_matches_exact_string_equality(self):
+        # Exercise the real OD comparison wrapper and the selected Libc
+        # implementation on synthetic inputs. No account lookup or auth call.
+        repo = ROOT.parents[2]
+        source = repo / 'src/frameworks/OpenDirectory/CFOpenDirectory/src/CFOpenDirectoryLocal.c'
+        libc = repo / 'src/external/libc/string/FreeBSD/timingsafe_bcmp.c'
+        function = re.search(r'^static bool constantTimeEquals\([^\n]+\)\n\{\n.*?^\}',
+                             source.read_text(), re.MULTILINE | re.DOTALL)
+        self.assertIsNotNone(function, 'OD hash comparison wrapper not found')
+        with tempfile.TemporaryDirectory(prefix='od-hash-comparison-') as directory:
+            work = Path(directory)
+            control = work / 'control.c'
+            control.write_text(
+                '#include <assert.h>\n#include <stdbool.h>\n#include <string.h>\n'
+                'int timingsafe_bcmp(const void *, const void *, size_t);\n'
+                + function.group(0) + r"""
+int main(void) {
+    char a[65], b[65];
+    for (size_t n = 0; n < sizeof(a); ++n) {
+        memset(a, 'a', n);
+        a[n] = '\0';
+        memcpy(b, a, n + 1);
+        assert(constantTimeEquals(a, b));
+        for (size_t i = 0; i < n; ++i) {
+            b[i] = 'b';
+            assert(!constantTimeEquals(a, b));
+            assert(!constantTimeEquals(b, a));
+            b[i] = 'a';
+        }
+        if (n) {
+            b[n - 1] = '\0';
+            assert(!constantTimeEquals(a, b));
+            assert(!constantTimeEquals(b, a));
+        }
+    }
+    return 0;
+}
+""")
+            compiler = os.environ.get('CC_FOR_BUILD', 'cc')
+            adapter = work / 'timingsafe.o'
+            # The selected BSD source uses a source-identification macro
+            # absent in Linux cdefs; this supplies only that host build shim.
+            subprocess.run([compiler, '-std=c11', '-Wall', '-Wextra', '-Werror',
+                            '-D__FBSDID(x)=', '-c', str(libc), '-o', str(adapter)], check=True)
+            binary = work / 'control'
+            subprocess.run([compiler, '-std=c11', '-Wall', '-Wextra', '-Werror',
+                            str(control), str(adapter), '-o', str(binary)], check=True)
+            subprocess.run([str(binary)], check=True)
 
 
 if __name__ == '__main__':
