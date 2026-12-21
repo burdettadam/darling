@@ -78,7 +78,7 @@ def final_observation(row):
     value['replacement_submission'] = {'attempt': 2, 'image_sequence': 2, 'exec_sequence': 2,
         'capture_count': 1, 'admission_observed': 1, 'seal_attempted': False,
         **dict.fromkeys(('active_call_matches_request', 'current_selection_observed', 'capture_unpublished',
-                        'supplied_domain_matches_selected', 'domain_idle_before', 'completed'), True)}
+                        'supplied_domain_matches_selected', 'domain_idle_before', 'completed', 'pre_completion_credentials_same'), True)}
     return value
 
 
@@ -395,6 +395,8 @@ class ReturningExecModeledControls(unittest.TestCase):
                 (('checkpoint', 'memory_owner_same'), False),
                 (('attempt_a', 'source_size'), self.row['replacement_image']['bytes'] + 1),
                 (('attempt_b', 'source_sha256'), 'f' * 64),
+                (('replacement_submission', 'pre_completion_credentials_same'), False),
+                (('replacement_submission', 'pre_completion_credentials_same'), 1),
                 (('replacement_submission', 'seal_attempted'), True)):
             with self.subTest(path=path):
                 changed = copy.deepcopy(self.result)

@@ -652,7 +652,7 @@ def validate_returning_exec_observation(value, native, controls=None):
     submission = value['replacement_submission']
     integers = {'attempt', 'image_sequence', 'exec_sequence', 'capture_count', 'admission_observed'}
     flags = {'active_call_matches_request', 'current_selection_observed', 'capture_unpublished',
-             'supplied_domain_matches_selected', 'domain_idle_before', 'completed'}
+             'supplied_domain_matches_selected', 'domain_idle_before', 'completed', 'pre_completion_credentials_same'}
     require(isinstance(submission, dict) and set(submission) == integers | flags | {'seal_attempted'} and
             all(type(submission[key]) is int for key in integers) and
             submission['attempt'] == submission['image_sequence'] == submission['exec_sequence'] == 2 and

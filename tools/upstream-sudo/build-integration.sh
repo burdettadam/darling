@@ -71,6 +71,15 @@ run_logged() {
             if (( status == 0 )); then
                 tail -n 15 "$work/logs/$label.log"
             else
+                # A parallel build can keep emitting unrelated warnings after
+                # the failing target exits. Preserve the first actual errors
+                # as well as the final tail, without dumping the entire log.
+                if [[ "$label" == darling-build ]]; then
+                    printf '\nFirst build error diagnostics (bounded):\n'
+                    LC_ALL=C grep -n -m 24 -B 3 -A 5 -E -- \
+                        '(^|[[:space:]])(fatal error:|error:|CMake Error|FAILED:|undefined reference|No rule to make target|[Ss]egmentation fault|[Kk]illed|[Aa]borted)|(^|[[:space:]])(ld|ld64|llvm-[[:alnum:]_-]+):|(^|[[:space:]])g?make(\[[0-9]+\])?: \*\*\*' \
+                        "$work/logs/$label.log" || true
+                fi
                 tail -n 180 "$work/logs/$label.log"
             fi
             ;;

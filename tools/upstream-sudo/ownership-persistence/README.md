@@ -155,6 +155,33 @@ older backend, ACL behavior, symlink ownership rules, privileged `chown`, or
 concurrent ownership mutation. The other independent suites and milestone 1
 remain required.
 
+## Qualification follow-up (21 December 2026)
+
+[Integrated run 149](https://github.com/burdettadam/darling/actions/runs/50863704071)
+passed ordinary persistence and single-file copy-up. The hard-link fixture's
+parent failed its identity precondition, despite both lower file names
+identifying one live object. The guest probe correctly returned before its
+writable open and rename. The subsequent absent upper names therefore do not
+establish that a successful copy-up was lost on restart.
+
+The pinned server (`ed1f61147529`) still calls the eager directory mirror in
+its startup path. Its separate fresh/resume overlay directory helpers have
+a physical read-only lower mount prerequisite; they are not called by that
+startup path. Do not treat an OverlayFS lower layer as proof of the underlying
+mount's read-only flag or substitute a different fixture owner to pass the
+guest assertion.
+
+The stopped-prefix helper now emits the lower mount's observed read-only flag
+alongside the existing upper-parent observation. This is diagnostic output
+only: the receipt schema, independent guest preconditions, lower tree
+integrity and distinct upper-pair requirements remain unchanged. The new
+native controls check that either parent observation preserves the selection
+and that a bad parent precondition stops before a write.
+
+A supported production directory ownership policy and its matched
+fresh-prefix, restart and alias-mutation results remain required. Do not
+promote execution identity or the ownership gate from this diagnostic.
+
 ## Build and validation
 
 The root integration runner compiles this source through the matched source SDK
