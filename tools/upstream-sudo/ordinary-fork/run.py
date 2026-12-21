@@ -22,6 +22,8 @@ IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-
 ACCOUNT_CASES = ('lookup', 'groups', 'opendirectory', 'pam-same-user', 'pam-denied-shell', 'pam-unknown',
                  'reentrant-concurrent', 'reentrant-buffers')
 INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links', 'fresh-links', 'resumed-links')
+PARENT_MODES = {'links': '40777', 'control/links': '40777', 'control/retry/nested': '40750', 'fresh/links': '40777',
+                'resume/links': '40777'}
 ORDINARY_BOOT = 'boot ordinary CLI fork guest'
 INDEXED_BOOT = 'boot indexed ordinary CLI guest'
 
@@ -142,14 +144,12 @@ def verify_signed_package(package, receipt):
 
 def parent_views(serial):
     rows = [line for line in serial.splitlines() if line.startswith(b'PARENT_VIEW')]
-    modes = {'links': '40777', 'control/links': '40777', 'control/retry/nested': '40750', 'fresh/links': '40777',
-             'resume/links': '40777'}
-    expected = [(phase, name) for phase in ('prepare', 'verify') for name in modes]
+    expected = [(phase, name) for phase in ('prepare', 'verify') for name in PARENT_MODES]
     require(len(rows) == len(expected), 'incomplete or repeated parent observations')
     result = {}
     for row, (phase, name) in zip(rows, expected):
         match = re.fullmatch(rb'PARENT_VIEW ' + phase.encode() +
-                             rb' ([0-9]{1,10}):([0-9]{1,10}):0?' + modes[name].encode() +
+                             rb' ([0-9]{1,10}):([0-9]{1,10}):0?' + PARENT_MODES[name].encode() +
                              rb' /opt/darling-ownership-contracts/' +
                              name.encode(), row)
         require(match is not None, 'unexpected guest directory observation')
@@ -161,7 +161,6 @@ def validate_indexed(boot, serial):
     require(boot['exit_code'] == 0 and boot['process_reaped'] is True,
             'indexed guest QEMU failed or was not reaped')
     lines = serial.decode('utf-8').splitlines()
-    views = parent_views(serial)
     markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PARENT_VIEW'))]
     expected = [re.escape('INDEXED_BOOT ' + vm.RELEASE), 'INDEXED_RUNTIME_INITIAL', 'INDEXED_REFRESH_RETAINED', 'INDEXED_WARM_STOPPED',
                 'INDEXED_LOWER_READONLY initial', 'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_REFRESH_RETRIED', 'INDEXED_ATTACHED_STAT']
@@ -179,15 +178,27 @@ def validate_indexed(boot, serial):
             if action == 'reject':
                 expected.append('INDEXED_JOURNAL_REMOVAL_REFUSED')
             expected.extend(['INDEXED_RETAINED_CONFIG ' + action, 'INDEXED_SYSTEM_PACKAGE ' + action])
-        expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
+        expected.extend([f'PARENT_VIEW {phase} .*'] * len(PARENT_MODES))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
     expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_UNMOUNTED verify', 'INDEXED_LOWER_READONLY verify',
                      'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                      'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_ORDINARY_EDIT', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
-    require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
+    # Check progress before requiring both sets of parent observations. A guest
+    # failure during the package checks prevents the second stat from running.
+    # Only report fixed contract text and a bounded exit code from the console.
+    terminal = [row for row in markers if row.startswith('INDEXED_DONE')]
+    require(len(terminal) == 1 and terminal[0] == markers[-1] and
+            re.fullmatch(r'INDEXED_DONE (0|[1-9][0-9]{0,2})', terminal[0]) and
+            int(terminal[0].split()[1]) <= 255,
+            'missing, misplaced or malformed indexed guest exit record')
     for line, pattern in zip(markers, expected):
-        require(re.fullmatch(pattern, line) is not None, 'expected indexed guest marker ' + pattern)
+        if not re.fullmatch(pattern, line):
+            if line == terminal[0] and line != 'INDEXED_DONE 0':
+                raise ValueError(f'indexed guest exited {line.split()[1]} before {pattern}')
+            raise ValueError('expected indexed guest marker ' + pattern)
+    require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
+    views = parent_views(serial)
     # The lower is a distinct, persistent read-only bind of the disposable
     # ext4 image. Do not infer its mount flags from the merged layer.
     lower_mounts = [i for i, line in enumerate(lines) if line.split()[4:5] == ['/mnt/lo']]
