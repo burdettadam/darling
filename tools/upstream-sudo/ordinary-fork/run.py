@@ -163,7 +163,8 @@ def validate_indexed(boot, serial):
                 'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_ATTACHED_STAT']
     for phase in ('prepare', 'verify'):
         if phase == 'verify':
-            expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
+            expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_UNMOUNTED prepare',
+                             'INDEXED_LAYER_CHECK prepare', 'INDEXED_RESUMED_STAT'])
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
@@ -175,26 +176,30 @@ def validate_indexed(boot, serial):
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
-    expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
+    expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_UNMOUNTED verify',
+                     'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                      'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
     require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
     for line, pattern in zip(markers, expected):
         require(re.fullmatch(pattern, line) is not None, 'expected indexed guest marker ' + pattern)
     point = '/trial/home/prefix/opt/darling-ownership-contracts'
-    mounts = [line for line in lines if line.split()[4:5] == [point]]
-    require(len(mounts) == 1, 'expected one indexed mount observation')
-    left, _, right = mounts[0].partition(' - ')
-    fields = right.split()
-    require(left.split()[3] == '/' and len(fields) == 3 and fields[:2] == ['overlay', 'overlay'],
-            'unexpected indexed mount type or root')
+    # Linux may reuse mount IDs. Bind each observation to its own phase.
+    mounts = [i for i, line in enumerate(lines) if line.split()[4:5] == [point]]
+    require(len(mounts) == 2, 'expected one indexed mount observation per phase')
+    require(lines.index('INDEXED_MIRROR_READY') < mounts[0] < lines.index('INDEXED_ATTACHED_STAT') and
+            lines.index('INDEXED_LAYER_CHECK prepare') < mounts[1] < lines.index('INDEXED_RESUMED_STAT'),
+            'expected separate mounts around stopped layer checks')
     backend = vm.load('indexed_backend', HERE.parent / 'managed-volume-backend/run.py')
-    require(backend.observed_overlay_options(fields[2])['index'] == 'on',
-            'overlay indexing was not observed')
-    for key, path in (('lowerdir', '/mnt/lo'), ('upperdir', '/mnt/upper'), ('workdir', '/mnt/work')):
-        values = [opt.partition('=')[2] for opt in fields[2].split(',') if opt.startswith(key + '=')]
-        require(values == [path], 'unexpected indexed mount ' + key)
-    require(lines.index('INDEXED_MIRROR_READY') < lines.index(mounts[0]) < lines.index('INDEXED_ATTACHED_STAT'),
-            'expected mirror setup, mount and guest observations in order')
+    for position in mounts:
+        left, _, right = lines[position].partition(' - ')
+        fields = right.split()
+        require(left.split()[3] == '/' and len(fields) == 3 and fields[:2] == ['overlay', 'overlay'],
+                'unexpected indexed mount type or root')
+        require(backend.observed_overlay_options(fields[2])['index'] == 'on',
+                'overlay indexing was not observed')
+        for key, path in (('lowerdir', '/mnt/lo'), ('upperdir', '/mnt/upper'), ('workdir', '/mnt/work')):
+            values = [opt.partition('=')[2] for opt in fields[2].split(',') if opt.startswith(key + '=')]
+            require(values == [path], 'unexpected indexed mount ' + key)
     require(lines and lines[-1].endswith('reboot: Power down') and b'FAIL:' not in serial,
             'indexed guest failed or did not power down')
     require(views['prepare']['control/retry/nested'] == [1000, 1000],
@@ -543,6 +548,8 @@ def main():
             report['private_sudoers_stat_and_read_refusal'] = True
             report['private_system_state_after_restart'] = True
             report['indexed_ownership_prepare_verify'] = True
+            report['indexed_guest_after_overlay_remount'] = True
+            report['stopped_layer_checks'] = ['prepare', 'verify']
         report.update(status='passed', shutdown=True)
     finally:
         retain_interrupted_boot(report, commands.receipts, serial, indexed_serial)

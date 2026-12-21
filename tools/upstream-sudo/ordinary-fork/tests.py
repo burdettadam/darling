@@ -231,11 +231,14 @@ entry_probe "$1" launch "$2" || exit $?
                                           indexed_serial_sha256=hashlib.sha256(raw).hexdigest()))
 
     def test_indexed_guest_requires_mount_and_both_phases(self):
+        mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
+                 '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
         records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_RUNTIME_INITIAL', 'INDEXED_WARM_STOPPED',
                    'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY']
         for phase in ('prepare', 'verify'):
             if phase == 'verify':
-                records.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
+                records.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_UNMOUNTED prepare',
+                                'INDEXED_LAYER_CHECK prepare', mount, 'INDEXED_RESUMED_STAT'])
             records.append('INDEXED_SYSTEM_TOOLS ' + phase)
             records.append('INDEXED_SYSTEM_BUNDLES ' + phase)
             records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
@@ -252,10 +255,9 @@ entry_probe "$1" launch "$2" || exit $?
             for case in ('persistence', 'copy-up', 'copy-up-links', 'fresh-links', 'resumed-links'):
                 records.append('OWNERSHIP_PERSISTENCE_RESULT case=%s phase=%s checks=13 failures=0' %
                                (case, phase))
-        mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
-                 '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
         complete = serial([*records[:6], mount, 'INDEXED_ATTACHED_STAT', *records[6:],
-                           'INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
+                           'INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_UNMOUNTED verify',
+                           'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                            'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
         views = validate_indexed(BOOT, complete)
@@ -272,6 +274,14 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_MIRROR_READY', b''),
                         complete.replace(b'INDEXED_ATTACHED_STAT', b''),
                         complete.replace(b'INDEXED_PREPARE_STOPPED', b''),
+                        complete.replace(b'INDEXED_UNMOUNTED prepare', b''),
+                        complete.replace(b'INDEXED_LAYER_CHECK verify', b''),
+                        complete.replace(b'INDEXED_LAYER_CHECK prepare\r\n' + mount.encode(),
+                                         b'INDEXED_LAYER_CHECK prepare'),
+                        complete.replace(mount.encode() + b'\r\nINDEXED_RESUMED_STAT',
+                                         b'INDEXED_RESUMED_STAT\r\n' + mount.encode()),
+                        complete.replace(b'index=on\r\nINDEXED_RESUMED_STAT',
+                                         b'index=off\r\nINDEXED_RESUMED_STAT'),
                         complete.replace(b'INDEXED_RESUMED_STAT', b''),
                         complete.replace(b'INDEXED_RESUMED_STAT', b'INDEXED_ATTACHED_STAT'),
                         complete.replace(b'INDEXED_RESUMED_STAT\r\n', b'').replace(

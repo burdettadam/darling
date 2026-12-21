@@ -76,13 +76,16 @@ check_package() (
     echo "INDEXED_SYSTEM_PACKAGE $action"
 )
 trap 'stop || :' EXIT
-guest /usr/bin/id
-guest /opt/ownership attached-stat
-for phase in prepare verify; do
-    if [ "$phase" = verify ]; then
-        echo INDEXED_PREPARE_STOPPED
-        guest /opt/ownership resumed-stat
-    fi
+phase=$1
+case "$phase" in
+    prepare)
+        guest /usr/bin/id
+        guest /opt/ownership attached-stat
+        ;;
+    verify) guest /opt/ownership resumed-stat ;;
+    *) exit 64 ;;
+esac
+check_phase() {
     for file in usr/bin/sudo usr/sbin/visudo usr/bin/cvtsudoers usr/bin/sudoreplay usr/sbin/sudo_logsrvd \
         usr/sbin/sudo_sendlog usr/libexec/sudo/libsudo_util.0.dylib usr/libexec/sudo/sudoers.so \
         usr/libexec/sudo/audit_json.so usr/libexec/sudo/group_file.so usr/libexec/sudo/system_group.so; do
@@ -141,9 +144,14 @@ for phase in prepare verify; do
         esac
         guest /opt/ownership "$phase" "$case" /opt/persist "$lower" 1000 1000 0 0
     done
-    stop
-done
+}
+check_phase
+stop
 trap - EXIT
+if [ "$phase" = prepare ]; then
+    echo INDEXED_PREPARE_STOPPED
+    exit 0
+fi
 /bin/sh /trial/copied-runtime.sh
 echo INDEXED_RUNTIME_FINAL
 echo INDEXED_PROBES_DONE
