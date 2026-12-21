@@ -3,22 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "astc_internal.h"
 #include "check.h"
 #include "texturecodec/texturecodec.h"
 
 /* DTC_VECTOR_DIR overrides the directories, to run a larger scratch set. */
 static const char *default_dirs[] = { "tests/vectors", "tests/vectors-random" };
 
-typedef struct coverage {
-	uint32_t kind[3];
-	uint32_t parts[5];
-	uint32_t dual;
-	uint32_t cem[16];
-	uint32_t wtrit, wquint, wbits;
-	uint32_t ctrit, cquint, cbits;
-	uint32_t wmax[256], cmax[256];
-} coverage;
 
 static void *slurp(const char *path, size_t *len)
 {
@@ -39,32 +29,6 @@ static void *slurp(const char *path, size_t *len)
 	fclose(f);
 	*len = (size_t)n;
 	return buf;
-}
-
-static void note_blocks(const uint8_t *data, size_t nblocks, uint32_t bw,
-			uint32_t bh, coverage *cv)
-{
-	size_t i;
-	uint32_t k;
-	astc_block b;
-
-	for (i = 0; i < nblocks; i++) {
-		cv->kind[astc_parse_block(data + 16 * i, bw, bh, &b)]++;
-		if (b.kind != ASTC_BLOCK_NORMAL)
-			continue;
-		cv->parts[b.nparts]++;
-		cv->dual += b.dual;
-		for (k = 0; k < b.nparts; k++)
-			cv->cem[b.cem[k]]++;
-		cv->wtrit += b.wrange.trit;
-		cv->wquint += b.wrange.quint;
-		cv->wbits += !b.wrange.trit && !b.wrange.quint;
-		cv->ctrit += b.crange.trit;
-		cv->cquint += b.crange.quint;
-		cv->cbits += !b.crange.trit && !b.crange.quint;
-		cv->wmax[b.wrange.max]++;
-		cv->cmax[b.crange.max]++;
-	}
 }
 
 static uint64_t fnv1a64(const uint8_t *p, size_t n)
@@ -123,7 +87,7 @@ static void check_output(const vector *v, const uint8_t *out, const char *dir)
 	free(ref);
 }
 
-static void run_vector(const vector *v, const char *dir, coverage *cv)
+static void run_vector(const vector *v, const char *dir)
 {
 	char path[512];
 	size_t alen;
@@ -145,7 +109,6 @@ static void run_vector(const vector *v, const char *dir, coverage *cv)
 	check_output(v, out, dir);
 	if (!v->random_blocks)
 		CHECK_EQ(rep.error_blocks, 0);	/* an encoder emits none */
-	note_blocks(astc + 16, (alen - 16) / 16, v->bw, v->bh, cv);
 	free(out);
 	free(astc);
 }
@@ -169,32 +132,7 @@ static int parse_line(char *line, vector *v)
 	return 0;
 }
 
-static void report_coverage(const coverage *cv, unsigned nvec)
-{
-	int i;
-
-	printf("%u vectors; blocks: normal %u, void %u, error %u\n", nvec,
-	       cv->kind[ASTC_BLOCK_NORMAL], cv->kind[ASTC_BLOCK_VOID],
-	       cv->kind[ASTC_BLOCK_ERROR]);
-	printf("partitions 1..4: %u %u %u %u; dual-plane %u\n", cv->parts[1],
-	       cv->parts[2], cv->parts[3], cv->parts[4], cv->dual);
-	printf("weights trit/quint/bits: %u %u %u; colours trit/quint/bits: %u %u %u\n",
-	       cv->wtrit, cv->wquint, cv->wbits, cv->ctrit, cv->cquint, cv->cbits);
-	printf("weight ranges 0..N seen:");
-	for (i = 0; i < 256; i++)
-		if (cv->wmax[i])
-			printf(" %d", i);
-	printf("\ncolour ranges 0..N seen:");
-	for (i = 0; i < 256; i++)
-		if (cv->cmax[i])
-			printf(" %d", i);
-	printf("\ncem uses:");
-	for (i = 0; i < 16; i++)
-		printf(" %d:%u", i, cv->cem[i]);
-	printf("\n");
-}
-
-static unsigned run_dir(const char *dir, coverage *cv)
+static unsigned run_dir(const char *dir)
 {
 	char tsv_path[512];
 	char *tsv, *line, *eol;
@@ -222,7 +160,7 @@ static unsigned run_dir(const char *dir, coverage *cv)
 		CHECK_EQ(n, 0);
 		if (n)
 			continue;
-		run_vector(&v, dir, cv);
+		run_vector(&v, dir);
 		nvec++;
 	}
 	free(tsv);
@@ -232,16 +170,15 @@ static unsigned run_dir(const char *dir, coverage *cv)
 int main(void)
 {
 	const char *env = getenv("DTC_VECTOR_DIR");
-	coverage cv;
 	unsigned nvec = 0;
 	size_t i;
 
-	memset(&cv, 0, sizeof(cv));
 	if (env)
-		nvec = run_dir(env, &cv);
+		nvec = run_dir(env);
 	else
 		for (i = 0; i < sizeof(default_dirs) / sizeof(default_dirs[0]); i++)
-			nvec += run_dir(default_dirs[i], &cv);
-	report_coverage(&cv, nvec);
+			nvec += run_dir(default_dirs[i]);
+	CHECK(nvec > 0);
+	printf("%u reference vectors\n", nvec);
 	CHECK_DONE();
 }

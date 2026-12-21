@@ -444,9 +444,9 @@ static void test_non_interleaved(void)
 		planarOut.header.mBuffers[0].mNumberChannels = 1;
 		planarOut.header.mBuffers[0].mData = l2;
 		planarOut.header.mBuffers[0].mDataByteSize = sizeof(l2);
-		planarOut.header.mBuffers[1].mNumberChannels = 1;
-		planarOut.header.mBuffers[1].mData = r2;
-		planarOut.header.mBuffers[1].mDataByteSize = sizeof(r2);
+		planarOut.extra.mNumberChannels = 1;
+		planarOut.extra.mData = r2;
+		planarOut.extra.mDataByteSize = sizeof(r2);
 		n = 4;
 		CHECK_EQ(AudioConverterFillComplexBuffer(c, feedProc, &f, &n, &planarOut.header, NULL), noErr);
 		CHECK_EQ(n, 4);
@@ -836,6 +836,68 @@ static void test_sample_rate_conversion(void)
 	}
 }
 
+static void test_resampling_boundaries(void)
+{
+	static float input[6000], small[8000], large[8000];
+	for (int i = 0; i < 6000; ++i)
+		input[i] = 0.25f * cosf(i * 0.1f);
+
+	// A clip shorter than the filter still has a rounded output duration.
+	CHECK_EQ(resampledLength(44100, 48000, 0, 1, small, 8000, input), 0);
+	CHECK_EQ(resampledLength(44100, 48000, 1, 1, small, 8000, input), 1);
+	CHECK(isfinite(small[0]) && small[0] > 0.1f);
+	CHECK_EQ(resampledLength(48000, 8000, 2, 1, small, 8000, input), 0);
+	CHECK_EQ(resampledLength(48000, 8000, 3, 1, small, 8000, input), 1);
+	CHECK_EQ(resampledLength(8000, 192000, 1, 1, small, 8000, input), 24);
+	CHECK_EQ(resampledLength(44100.5, 48000, 441, 7, small, 8000, input), 480);
+
+	// Cross the internal processing chunk and drain the tail one frame at a time.
+	CHECK_EQ(resampledLength(44100, 48000, 6000, 1, small, 8000, input), 6531);
+	CHECK_EQ(resampledLength(44100, 48000, 6000, 8000, large, 8000, input), 6531);
+	for (int i = 0; i < 6531; ++i)
+	{
+		if (!(fabsf(small[i] - large[i]) < 1e-6f))
+		{
+			CHECK(0);
+			break;
+		}
+	}
+}
+
+static void test_multichannel_pcm(void)
+{
+	// Distinct values in every channel expose unintended remixing. Nine
+	// channels also exercises the portable path above the FFmpeg layout set.
+	for (int channels = 1; channels <= 9; ++channels)
+	{
+		short input[441 * 9];
+		float output[512 * 9];
+		double wide[9];
+		SInt32 integers[9];
+		for (int i = 0; i < channels; ++i)
+		{
+			integers[i] = (i - 4) * 123456789 + 1;
+			for (int f = 0; f < 441; ++f)
+				input[f * channels + i] = (i - 4) * 3000;
+		}
+		AudioStreamBasicDescription src = s16(channels), dst = f32(channels);
+		CHECK_EQ(convert(src, dst, input, 441, output, 512), 441);
+		for (int i = 0; i < channels; ++i)
+			CHECK(output[i] == input[i] / 32768.0f);
+
+		dst.mSampleRate = 48000;
+		CHECK_EQ(convert(src, dst, input, 441, output, 512), 480);
+		for (int i = 0; i < channels; ++i)
+			CHECK(fabs(output[240 * channels + i] - input[i] / 32768.0) < 0.001);
+
+		src = fmt(44100, channels, 32, 0, 1, 0, 1);
+		dst = fmt(44100, channels, 64, 1, 0, 0, 1);
+		CHECK_EQ(convert(src, dst, integers, 1, wide, 1), 1);
+		for (int i = 0; i < channels; ++i)
+			CHECK(wide[i] == integers[i] / 2147483648.0);
+	}
+}
+
 static void test_reset(void)
 {
 	static float input[200], output[400];
@@ -889,6 +951,8 @@ int main(void)
 	test_properties();
 	test_convert_buffer();
 	test_sample_rate_conversion();
+	test_resampling_boundaries();
+	test_multichannel_pcm();
 	test_reset();
 
 	if (g_failures)

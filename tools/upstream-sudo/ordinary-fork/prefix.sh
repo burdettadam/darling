@@ -1,5 +1,6 @@
 # Sourced by the ordinary fork runner after the first shutdown.
 # Use only the disposable nonroot prefix. Never replace the installed provider.
+. /trial/expected-refusal.sh
 assert_stopped() {
     for exe in /proc/[0-9]*/exe; do
         case "$(readlink "$exe" || :)" in
@@ -165,17 +166,13 @@ for phase in prepare verify; do
             { cat "$HOME/valid.log"; exit 1; }
         grep -Fx "$app/etc/sudoers: parsed OK" "$HOME/valid.log"
         echo FORK_POLICY_VALID
-        rc=0
-        guest "$app/sbin/visudo" -c -f /opt/invalid-sudoers >"$HOME/invalid.log" 2>&1 || rc=$?
-        test "$rc" = 1 && grep -qxF 'Guest exit record: 1' "$HOME/invalid.log" &&
-            grep -qxF '/opt/invalid-sudoers:1:14: syntax error' "$HOME/invalid.log" ||
-            { cat "$HOME/invalid.log"; exit 1; }
+        expected_refusal "$HOME/invalid.log" \
+            '/opt/invalid-sudoers:1:14: syntax error' \
+            "$app/sbin/visudo" -c -f /opt/invalid-sudoers || exit 1
         echo FORK_POLICY_INVALID
-        rc=0
-        guest "$app/bin/sudo" -V >"$HOME/version.log" 2>&1 || rc=$?
-        test "$rc" = 1 && grep -qxF 'Guest exit record: 1' "$HOME/version.log" &&
-            grep -qxF "sudo: $app/bin/sudo must be owned by uid 0 and have the setuid bit set" "$HOME/version.log" ||
-            { cat "$HOME/version.log"; exit 1; }
+        expected_refusal "$HOME/version.log" \
+            "sudo: $app/bin/sudo must be owned by uid 0 and have the setuid bit set" \
+            "$app/bin/sudo" -V || exit 1
         echo FORK_SUDO_REFUSED
         # Only query the version. Never start a service or connect to a log server.
         failed_tool=0

@@ -31,12 +31,14 @@ add_framework(ImageIO
     DEPENDENCIES
         system
         objc
+        cxx
         Foundation
 	    CoreFoundation
 	    Onyx2D # Should be independent?
 	    darling_texturecodec # the ASTC decoder, static and not exported
 )
 
+target_link_options(ImageIO PRIVATE "-Wl,-dead_strip")
 target_include_directories(ImageIO PRIVATE ${heif_includes})
 
 # The ppc slice (opt-in, see cmake/darling_ppc.cmake). ImageIO was part of ApplicationServices on Mac OS X 10.4 and
@@ -72,7 +74,7 @@ if (DARLING_PPC)
 		INSTALL_NAME /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO
 		COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION}
 		CURRENT_VERSION ${DYLIB_CURRENT_VERSION}
-		LIBRARIES system objc Foundation CoreFoundation Onyx2D darling_texturecodec
+		LIBRARIES system objc cxx Foundation CoreFoundation Onyx2D darling_texturecodec
 		STATIC_LIBGCC)
 	add_dependencies(ImageIO_ppc imageio_ppc_mirror_target coregraphics_ppc_mirror_target onyx2d_ppc_mirror_target
 		cf_ppc_mirror foundation_ppc_mirror_target)

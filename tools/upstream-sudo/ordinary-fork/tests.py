@@ -30,6 +30,34 @@ def serial(rows):
 
 
 class ForkTest(unittest.TestCase):
+    def test_interrupted_wait_output_precedes_service_checks(self):
+        interrupted = ROWS[:3 + 28] + ['echo: write error: Interrupted system call', 'FORK_DONE 1']
+        with self.assertRaisesRegex(ValueError, 'fork overlap incomplete.*28/32 waits reported'):
+            validate(BOOT, serial(interrupted), DIGEST, prefix=True)
+
+    def test_refusal_requires_matching_launcher_and_guest_exits(self):
+        # Exercise the real wrapper, including its normalization of launcher exits.
+        with tempfile.TemporaryDirectory() as directory:
+            launcher = Path(directory) / 'launcher'
+            launcher.write_text(r"""#!/bin/sh
+echo 'sudo: expected refusal'
+if [ "$RECORD" != missing ]; then
+    echo "$RECORD" >"${6#/Volumes/SystemRoot}"
+fi
+exit "$RESULT"
+""")
+            launcher.chmod(0o755)
+            for status, record in [(1, '1'), (124, '1'), (2, '1'), (1, 'missing'), (1, '0'), (0, '1')]:
+                with self.subTest(status=status, record=record):
+                    result = subprocess.run(['/bin/sh', '-ec', """
+                        . ./expected-refusal.sh
+                        guest() { /bin/sh ../contracts/run-contract.sh "$@"; }
+                        expected_refusal "$1/log" 'sudo: expected refusal' "$1/launcher" -V
+                    """, 'sh', directory], cwd=HERE, capture_output=True,
+                        env=dict(os.environ, RESULT=str(status), RECORD=record))
+                    self.assertEqual(result.returncode, 0 if (status, record) == (1, '1') else 1,
+                                     result.stdout + result.stderr)
+
     def test_system_recipe_requires_build_inputs_and_both_delivery_statuses(self):
         inspect = api['system_recipe_results']
         cases = runpy.run_path(str(HERE.parent / 'acceptance.py'))['SUDO_RECIPE_CASES']

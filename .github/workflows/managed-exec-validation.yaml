@@ -143,7 +143,9 @@ jobs:
       VM_CONVERT_JOBS: ${{ matrix.optimization == 'vm-io2' && '2' || '0' }}
       VM_PACKAGE_EXPERIMENT: ${{ matrix.optimization == 'vm-apt' && 'true' || 'false' }}
       VM_PACKED_METADATA: ${{ matrix.optimization == 'vm-packed' && 'true' || 'false' }}
-      NATIVE_COMPILER_CACHE: ${{ matrix.optimization == 'vm-native-cache' && 'true' || 'false' }}
+      # Run 50754741238: 35/70 cache hits, native pair 34s vs 54s, both checks passed independently.
+      # Keep the explicit benchmark lanes isolated and other profile defaults unchanged.
+      NATIVE_COMPILER_CACHE: ${{ (matrix.optimization == 'vm-native-cache' || (matrix.optimization == '' && matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && 'true' || 'false' }}
       CORE_LINK_JOBS: ${{ matrix.optimization == 'link1' && '1' || '0' }}
       CI_SOURCE_PRIORITY: ${{ matrix.optimization == 'source-priority' && '1' || '0' }}
       NATIVE_TAIL_BATCH: ${{ (matrix.optimization == 'host-tail' || (matrix.optimization == 'vm-baseline' || matrix.optimization == 'vm-io2' || matrix.optimization == 'vm-apt' || matrix.optimization == 'vm-packed' || matrix.optimization == 'vm-native-cache') || (matrix.optimization == '' && (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')))))) && 'true' || 'false' }}

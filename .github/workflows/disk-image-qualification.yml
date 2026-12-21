@@ -65,7 +65,8 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev libblkid-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs
+          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev libblkid-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs attr
+          command -v getfattr
           if (( $(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}') < 80 * 1024 * 1024 )); then
             sudo rm -rf /usr/share/dotnet /usr/local/lib/android
           fi

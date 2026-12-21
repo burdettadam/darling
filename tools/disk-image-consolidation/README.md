@@ -245,3 +245,10 @@ The local native compiler and all eight snapshot constructor cases passed
 again. Guest execution and selected-authority transport are not yet qualified.
 Synchronized to sudo-managed-exec at `9f349c62003bba2309445a0628d00c70d38ad9c3`;
 both dependency pins remain unchanged.
+
+Run 50757087638 confirmed the host isolation fix: the full CLI build and
+native suite passed, all 16 actual Mach-O raw-partition cases passed (host
+path and guest copy), and attachment/detachment and license regressions
+passed. Volume xattr tests failed because getfattr was not installed.
+Install the runner's attr package, check getfattr before the build, and
+repeat the complete guest gate. This is not yet selected-authority proof.
