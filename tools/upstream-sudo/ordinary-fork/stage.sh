@@ -9,7 +9,7 @@ mkdir -m1777 tmp
 install -m755 "$here/init.sh" init
 install -m755 /bin/busybox bin/
 install -m755 /usr/bin/{timeout,setpriv} usr/bin/
-install -m644 "$here"/{check,stress}.sh "$here/../contracts/run-contract.sh" trial/
+install -m644 "$here"/{check,stress,expected-refusal}.sh "$here/../contracts/run-contract.sh" trial/
 printf 'root:x:0:0:root:/root:/bin/sh\nubuntu:x:1000:1000:ubuntu:/trial/home:/bin/sh\n' >etc/passwd
 printf 'root:x:0:\nubuntu:x:1000:\n' >etc/group
 mkdir -p usr/lib/x86_64-linux-gnu
