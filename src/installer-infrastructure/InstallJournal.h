@@ -12,6 +12,7 @@ namespace installerinfra {
 // remain authoritative, and scripts/payload changes are not SQLite transactions.
 enum class Phase { Prepared=0, Applying=1, Publishing=2, Committed=3,
                    Failed=4, NeedsReview=5, Reconciled=6 };
+std::string phaseName(Phase phase);
 struct Attempt {
     int64_t id=0;
     std::string identifier, target, version, detail;

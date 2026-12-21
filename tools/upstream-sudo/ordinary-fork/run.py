@@ -169,7 +169,7 @@ def validate_indexed(boot, serial):
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
-        actions = (phase,) if phase == 'prepare' else (phase, 'reject', 'upgrade', 'restore', 'remove')
+        actions = (phase,) if phase == 'prepare' else (phase, 'upgrade', 'restore', 'remove', 'reinstall', 'reject')
         for action in actions:
             if action == 'upgrade':
                 expected.append('INDEXED_SYSTEM_PBZX_UPGRADE')
@@ -549,6 +549,8 @@ def main():
             report['system_package_revisions'] = [1, 2, 1]
             report['system_package_upgrade_payload'] = 'pbzx-stored'
             report['system_package_removed'] = True
+            report['system_package_after_reinstall'] = dict(revision=1, retry_refused=True,
+                                                            journal='needs-review')
             report['disposable_package_retained_local_configuration'] = True
             report['system_package_receipt_file_info'] = True
             report['indexed_mirror_retry'] = True
