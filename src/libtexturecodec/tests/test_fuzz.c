@@ -7,7 +7,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "astc_internal.h"
 #include "check.h"
 #include "texturecodec/texturecodec.h"
 
@@ -60,20 +59,17 @@ static void one_block(const uint8_t *src, uint32_t bw, uint32_t bh, int srgb)
 	free(c);
 }
 
-static uint64_t kinds[3];
+
 
 static void test_random_blocks(uint32_t iters)
 {
 	uint8_t blk[16];
-	astc_block b;
 	uint32_t f, n, s;
 
 	for (f = 0; f < 14; f++)
 		for (s = 0; s < 2; s++)
 			for (n = 0; n < iters; n++) {
 				rnd_bytes(blk, 16);
-				kinds[astc_parse_block(blk, foot[f][0],
-						       foot[f][1], &b)]++;
 				one_block(blk, foot[f][0], foot[f][1], (int)s);
 			}
 }
@@ -85,14 +81,14 @@ static void test_all_block_modes(uint32_t reps)
 	uint8_t blk[16];
 	uint32_t bm, np, r, f;
 
-	for (bm = 0; bm < 2048; bm++)
+	for (r = 0; r < reps; r++)
 		for (np = 0; np < 4; np++)
-			for (r = 0; r < reps; r++) {
+			for (bm = 0; bm < 2048; bm++) {
 				rnd_bytes(blk, 16);
 				blk[0] = (uint8_t)bm;
 				blk[1] = (uint8_t)((blk[1] & ~0x1Fu) | (bm >> 8) |
 						   (np << 3));
-				f = (uint32_t)(rnd() % 14);
+				f = (bm / 128 + r + np) % 14;
 				one_block(blk, foot[f][0], foot[f][1], (int)(r & 1));
 			}
 }
@@ -109,8 +105,8 @@ static void test_bit_flips_of_valid_blocks(uint32_t iters)
 		memcpy(blk, base, 16);
 		for (k = (uint32_t)(rnd() % 4) + 1; k > 0; k--)
 			blk[rnd() % 16] ^= (uint8_t)(1u << (rnd() % 8));
-		f = (uint32_t)(rnd() % 14);
-		one_block(blk, foot[f][0], foot[f][1], (int)(n & 1));
+		f = (n / 128) % 14;
+		one_block(blk, foot[f][0], foot[f][1], (int)((n / 1792) & 1));
 	}
 }
 
@@ -193,9 +189,5 @@ int main(void)
 	test_truncated_images(iters);
 	test_header_fuzz(iters);
 	printf("iterations per footprint and profile: %u\n", iters);
-	printf("random blocks: normal %llu, void-extent %llu, illegal %llu\n",
-	       (unsigned long long)kinds[ASTC_BLOCK_NORMAL],
-	       (unsigned long long)kinds[ASTC_BLOCK_VOID],
-	       (unsigned long long)kinds[ASTC_BLOCK_ERROR]);
 	CHECK_DONE();
 }

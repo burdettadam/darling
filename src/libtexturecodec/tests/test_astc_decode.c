@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include <string.h>
 
-#include "astc_internal.h"
 #include "blockbuild.h"
 #include "check.h"
 #include "texturecodec/texturecodec.h"
@@ -193,7 +192,8 @@ static void test_error_blocks(void)
  * the others decode normally (spec 23.23, last paragraph). */
 static void test_hdr_partition_is_error_only_there(void)
 {
-	uint8_t blk[16], out[64], map[16];
+	uint8_t blk[16], out[64];
+	static const uint8_t map[16] = {0,1,1,0, 1,1,1,0, 1,1,0,0, 1,1,0,0};
 	const uint8_t v[6] = { 10, 200, 1, 2, 3, 4 };
 	int i, err = 0, n0 = 0, n1 = 0;
 	uint32_t bm;
@@ -210,7 +210,6 @@ static void test_hdr_partition_is_error_only_there(void)
 	for (i = 0; i < 6; i++)
 		put(blk, 29 + 8 * i, 8, v[i]);
 	put_weights(blk, 0, 16, 2, wpat);
-	astc_partition_map(1, 2, 4, 4, map);
 	dtc_astc_decode_block(blk, 4, 4, 0, out, &err);
 	CHECK_EQ(err, 1);
 	for (i = 0; i < 16; i++) {

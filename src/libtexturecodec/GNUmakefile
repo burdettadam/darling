@@ -1,29 +1,34 @@
-# Plain C99, no dependencies. `make test` runs the unit tests; `make test-san`
-# rebuilds everything with AddressSanitizer and UndefinedBehaviorSanitizer.
-CC ?= cc
-CFLAGS ?= -O2 -g
-WARN = -std=c99 -Wall -Wextra -Wpedantic -Wconversion -Wno-sign-conversion
-ALL_CFLAGS = $(WARN) -fvisibility=hidden -Iinclude $(CFLAGS)
-
-LIB_SRC = $(wildcard src/*.c)
-TESTS = $(patsubst tests/%.c,%,$(wildcard tests/test_*.c))
+# SPDX-License-Identifier: GPL-3.0-or-later
+ARM := ../external/astcenc/Source
 BUILD ?= build
-
+CFLAGS ?= -O2 -g
+CPPFLAGS += -Iinclude -I$(ARM)
+ARM_OBJ := $(patsubst $(ARM)/%.cpp,$(BUILD)/%.o,$(wildcard $(ARM)/astcenc_*.cpp))
+TESTS := astc_decode astc_file astc_image fuzz vectors
 .PHONY: all test test-san clean
-
 all: $(BUILD)/libdtc.a
 
-$(BUILD)/%.o: src/%.c $(wildcard src/*.h) include/texturecodec/texturecodec.h
-	@mkdir -p $(BUILD)
-	$(CC) $(ALL_CFLAGS) -c $< -o $@
+$(BUILD):
+	mkdir -p $@
 
-$(BUILD)/libdtc.a: $(patsubst src/%.c,$(BUILD)/%.o,$(LIB_SRC))
+$(BUILD)/%.o: $(ARM)/%.cpp | $(BUILD)
+	$(CXX) $(CPPFLAGS) $(CFLAGS) -MMD -std=c++14 -ffp-contract=off -pthread -c $< -o $@
+
+$(BUILD)/astc_arm.o: src/astc_arm.cpp | $(BUILD)
+	$(CXX) $(CPPFLAGS) $(CFLAGS) -MMD -std=c++14 -pthread -c $< -o $@
+
+$(BUILD)/astc_file.o: src/astc_file.c | $(BUILD)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -std=c99 -c $< -o $@
+
+$(BUILD)/libdtc.a: $(BUILD)/astc_file.o $(BUILD)/astc_arm.o $(ARM_OBJ)
+	rm -f $@
 	$(AR) rcs $@ $^
 
-$(BUILD)/test_%: tests/test_%.c tests/check.h $(BUILD)/libdtc.a
-	$(CC) $(ALL_CFLAGS) -Isrc -Itests $< $(BUILD)/libdtc.a -o $@
+$(BUILD)/test_%: tests/test_%.c $(wildcard tests/*.h) $(BUILD)/libdtc.a
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c99 -c $< -o $@.o
+	$(CXX) $(CFLAGS) -pthread $@.o $(BUILD)/libdtc.a -o $@
 
-test: $(patsubst %,$(BUILD)/%,$(TESTS))
+test: $(addprefix $(BUILD)/test_,$(TESTS))
 	@set -e; for t in $^; do echo "== $$t"; ./$$t; done
 
 test-san:
@@ -31,3 +36,5 @@ test-san:
 
 clean:
 	rm -rf build build-san
+
+-include $(wildcard $(BUILD)/*.d)
