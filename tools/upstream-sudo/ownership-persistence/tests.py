@@ -674,6 +674,43 @@ class LinkBackingReceipts(unittest.TestCase):
         self.assertEqual(selection, self.selection)
         self.assertFalse(selection['guest_ownership_qualified'])
 
+    def test_initial_parent_observation_distinguishes_uncreated_prefix_and_upper(self):
+        prefix = self.work / 'not-started'
+        before = backing.observe_link_parent(self.runtime, prefix, self.guest)
+        self.assertFalse(before['prefix_present'])
+        self.assertIsNone(before['upper_parent'])
+        self.assertFalse(prefix.exists())
+        prefix.mkdir()
+        empty = backing.observe_link_parent(self.runtime, prefix, self.guest)
+        self.assertTrue(empty['prefix_present'])
+        self.assertIsNone(empty['upper_parent'])
+        directory = prefix / self.guest.lstrip('/')
+        directory.mkdir(parents=True)
+        directory.chmod(0o777)
+        original = directory.stat()
+        after = backing.observe_link_parent(self.runtime, prefix, self.guest)
+        self.assertEqual(before['lower_parent'], after['lower_parent'])
+        self.assertEqual(after['upper_parent']['st_ino'], original.st_ino)
+        self.assertEqual(after['upper_parent']['st_mode'], original.st_mode)
+        self.assertFalse(after['guest_ownership_qualified'])
+        self.assertEqual(list(directory.iterdir()), [])
+
+    def test_initial_parent_observation_refuses_symlink_and_non_directory(self):
+        prefix = self.work / 'not-started'
+        prefix.symlink_to(self.prefix, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            backing.observe_link_parent(self.runtime, prefix, self.guest)
+        prefix.unlink()
+        directory = prefix / self.guest.lstrip('/')
+        directory.parent.mkdir(parents=True)
+        directory.symlink_to(self.upper, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            backing.observe_link_parent(self.runtime, prefix, self.guest)
+        directory.unlink()
+        directory.write_text('not a directory')
+        with self.assertRaises(OSError):
+            backing.observe_link_parent(self.runtime, prefix, self.guest)
+
     def test_stopped_parent_observation_does_not_change_selection(self):
         (self.upper / 'source').unlink()
         (self.upper / 'renamed').unlink()
@@ -717,6 +754,58 @@ class LinkBackingReceipts(unittest.TestCase):
         self.mode['unrecorded_change'] = True
         with self.assertRaises(ValueError):
             self.verify()
+
+
+class InitialParentSequence(unittest.TestCase):
+    """The initial observation must bracket only first startup, not later suites."""
+
+    def run_initial(self, *, ownership_build_status=0, observe_status=0, startup_status=0):
+        with tempfile.TemporaryDirectory(prefix='ownership-initial-sequence-') as tmp:
+            work = Path(tmp)
+            (work / 'logs').mkdir()
+            (work / 'contracts').mkdir()
+            runner = work / 'contracts/run-contract.sh'
+            runner.write_text('#!/bin/bash\nprintf "startup\\n" >>"$EVENTS"\nexit "$STARTUP_STATUS"\n')
+            runner.chmod(0o755)
+            source = (ROOT.parent / 'run-privilege-contracts.sh').read_text()
+            fragment = source[source.index('observe_initial_ownership_parent() {'):
+                              source.index('# These public-API cases')]
+            script = '''set -euo pipefail
+work=$1
+contracts=$work/contracts
+recipe=$work/recipe
+launcher=/mock/launcher
+DARLING_ROOT=$work/runtime
+DPREFIX=$work/prefix
+ownership_guest_dir=/opt/darling-ownership-contracts
+ownership_build_status=$OWNERSHIP_BUILD_STATUS
+python3() { printf 'observe\\n' >>"$EVENTS"; return "$OBSERVE_STATUS"; }
+''' + fragment
+            environment = dict(os.environ, EVENTS=str(work / 'events'),
+                               OWNERSHIP_BUILD_STATUS=str(ownership_build_status),
+                               OBSERVE_STATUS=str(observe_status), STARTUP_STATUS=str(startup_status))
+            result = subprocess.run(['bash', '-c', script, 'initial', str(work)],
+                                    env=environment, text=True, capture_output=True, timeout=5)
+            return result, (work / 'events').read_text().splitlines()
+
+    def test_initial_observations_bracket_first_start(self):
+        result, events = self.run_initial()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(events, ['observe', 'startup', 'observe'])
+        self.assertIn('before-first-start', result.stdout)
+        self.assertIn('after-first-start', result.stdout)
+
+    def test_missing_diagnostics_do_not_change_startup_outcome(self):
+        result, events = self.run_initial(observe_status=1)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(events, ['observe', 'startup', 'observe'])
+        self.assertEqual(result.stdout.count('unavailable'), 2)
+        result, events = self.run_initial(startup_status=7)
+        self.assertEqual(result.returncode, 7)
+        self.assertEqual(events, ['observe', 'startup'])
+        result, events = self.run_initial(ownership_build_status=1)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(events, ['startup'])
 
 
 class Sequence(unittest.TestCase):
