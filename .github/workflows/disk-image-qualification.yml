@@ -1,7 +1,7 @@
 name: Disk image qualification
 on:
   push:
-    branches: [work/disk-image-consolidation]
+    branches: [work/disk-image-consolidation, work/sudo-managed-exec]
     paths:
       - 'tools/disk-image-consolidation/**'
       - '.github/workflows/disk-image-qualification.yml'
@@ -16,7 +16,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   native:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      (github.ref == 'refs/heads/work/disk-image-consolidation' ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' &&
+        (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci disk-qualification]'))))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -53,7 +57,11 @@ jobs:
           "$RUNNER_TEMP/scheme" tests/fixtures/unmount-test.dmg tests/fixtures/apm.dmg tests/fixtures/nolayout.dmg "$RUNNER_TEMP/apm-udrw.dmg" "$RUNNER_TEMP/nolayout-udrw.dmg"
   guest-snapshot:
     needs: native
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      (github.ref == 'refs/heads/work/disk-image-consolidation' ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' &&
+        (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci disk-qualification]'))))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 120
