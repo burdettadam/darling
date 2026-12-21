@@ -8,7 +8,7 @@ bomutils="$root/src/external/bomutils"
 check() {
     test "$(git -C "$1" rev-parse HEAD)" = "$2" || { echo "Unexpected pin: $1" >&2; exit 1; }
     test -z "$(git -C "$1" status --porcelain)" || { echo "Dirty submodule: $1" >&2; exit 1; }
-    git -C "$1" apply --check "$here/patches/$3"
+    git -C "$1" apply --check --index "$here/patches/$3"
 }
 check "$installer" f9074dc8bb430b1815f1ae0d151ce3f78cc94bf8 installer.patch
 check "$bomutils" c2796cb074aa81e122b16a42164b62945de9a293 bomutils.patch
