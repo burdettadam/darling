@@ -50,6 +50,21 @@ DA_API int da_dasum(int n, const double *x, int incx, double *result);
 DA_API int da_dnrm2(int n, const double *x, int incx, double *result);
 DA_API int da_dsdot(int n, const float *x, int incx, const float *y, int incy, double *result);
 DA_API int da_sdsdot(int n, float alpha, const float *x, int incx, const float *y, int incy, float *result);
+// Complex CBLAS uses opaque pointers to interleaved real/imaginary elements.
+DA_API int da_caxpy(int n, const void *alpha, const void *x, int incx, void *y, int incy);
+DA_API int da_ccopy(int n, const void *x, int incx, void *y, int incy);
+DA_API int da_cscal(int n, const void *alpha, void *x, int incx);
+DA_API int da_csscal(int n, float alpha, void *x, int incx);
+DA_API int da_cswap(int n, void *x, int incx, void *y, int incy);
+DA_API int da_dzasum(int n, const void *x, int incx, double *result);
+DA_API int da_dznrm2(int n, const void *x, int incx, double *result);
+DA_API int da_scasum(int n, const void *x, int incx, float *result);
+DA_API int da_scnrm2(int n, const void *x, int incx, float *result);
+DA_API int da_zaxpy(int n, const void *alpha, const void *x, int incx, void *y, int incy);
+DA_API int da_zcopy(int n, const void *x, int incx, void *y, int incy);
+DA_API int da_zdscal(int n, double alpha, void *x, int incx);
+DA_API int da_zscal(int n, const void *alpha, void *x, int incx);
+DA_API int da_zswap(int n, void *x, int incx, void *y, int incy);
 DA_API int da_scale_plane_half(const uint8_t *src, int src_stride,
     uint8_t *dst, int dst_stride, int dst_width, int dst_height);
 DA_API int da_fill_argb(uint8_t *dst, int stride, int width, int height, const uint8_t color[4]);

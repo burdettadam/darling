@@ -160,6 +160,23 @@ DA_LEVEL1_VALUE(p##asum, t, (int n,const t *x,int incx,t *result), (n,x,incx), (
 DA_LEVEL1_VALUE(p##nrm2, t, (int n,const t *x,int incx,t *result), (n,x,incx), (int,const t*,int))
 DA_LEVEL1_REAL(s, float)
 DA_LEVEL1_REAL(d, double)
+// Complex CBLAS vectors use pointer-based pairs, not C++ complex values.
+#define DA_LEVEL1_COMPLEX(p, real_scale, t) \
+DA_LEVEL1_VOID(p##axpy, (int n,const void *alpha,const void *x,int incx,void *y,int incy), (n,alpha,x,incx,y,incy), (int,const void*,const void*,int,void*,int)) \
+DA_LEVEL1_VOID(p##copy, (int n,const void *x,int incx,void *y,int incy), (n,x,incx,y,incy), (int,const void*,int,void*,int)) \
+DA_LEVEL1_VOID(p##swap, (int n,void *x,int incx,void *y,int incy), (n,x,incx,y,incy), (int,void*,int,void*,int)) \
+DA_LEVEL1_VOID(p##scal, (int n,const void *alpha,void *x,int incx), (n,alpha,x,incx), (int,const void*,void*,int)) \
+DA_LEVEL1_VOID(real_scale, (int n,t alpha,void *x,int incx), (n,alpha,x,incx), (int,t,void*,int))
+DA_LEVEL1_COMPLEX(c, csscal, float)
+DA_LEVEL1_COMPLEX(z, zdscal, double)
+#undef DA_LEVEL1_COMPLEX
+#define DA_COMPLEX_REAL(name, t) \
+DA_LEVEL1_VALUE(name, t, (int n,const void *x,int incx,t *result), (n,x,incx), (int,const void*,int))
+DA_COMPLEX_REAL(scasum, float)
+DA_COMPLEX_REAL(scnrm2, float)
+DA_COMPLEX_REAL(dzasum, double)
+DA_COMPLEX_REAL(dznrm2, double)
+#undef DA_COMPLEX_REAL
 namespace {
 auto resolve_dsdot() {
     static auto fn = symbol<double(*)(int,const float*,int,const float*,int)>(openblas(), "cblas_dsdot");

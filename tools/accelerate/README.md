@@ -297,3 +297,37 @@ used the Ubuntu packages. These are not new installed-guest or full sudo
 results for the merged tree. Requalify all three gates together after a
 concrete shared runtime correction is available. Do not request repeating
 full builds solely because the active branch advances.
+
+## Milestone 8 — complex vector operations
+
+[Host #9](https://github.com/burdettadam/darling/actions/runs/50927995022)
+passed all provider, package and benchmark steps on the reconciled tree
+`3c1035e6fc0a9938aa03e8ef03d6f0551f2b0bc6`. Guest and integrated
+sudo were not requested on that intermediate reconciliation.
+
+Remove fourteen untyped complex CBLAS stubs (84 stub lines): complex
+AXPY, COPY, SWAP, complex and real SCAL, ASUM and NRM2 for both precisions.
+Use the existing LP64 OpenBLAS resolver, typed C ABI and NEWLAPACK
+aliases, sharing the same dispatch and status machinery as the real
+level-1 implementations. Complex vectors are passed as interleaved
+real/imaginary elements; no new numerical kernel is introduced.
+Tests exercise actual provider status, complex multiplication, conjugate-free
+AXPY, negative and padded complex-element strides, neutral unary increments,
+and both public aliases. Unsupported slices and absent providers keep
+their explicitly unsupported behavior.
+
+Source contract: OpenBLAS's public CBLAS header (v0.3.30), existing
+Darling facade and independently calculated complex fixtures; no private
+Apple code used. The public facade test also runs via the installed Mach-O guest
+qualification script; local host results alone cannot establish this ABI
+on guest slices. Retain the full sudo merge gate.
+
+Reconcile through `94606180863dee4c3d846c33ab76fdc9035e0a5c`, including
+the active saved-ID review/source-binding preflight correction, typed
+DarlingServer BSD credential readers, and the active CI/ICU configuration
+changes. The active [sudo #195](https://github.com/burdettadam/darling/actions/runs/50928737965)
+is qualifying the updated reader pin; that is not yet evidence of a fixed
+guest set-ID or hard-link ownership path. Request host and real installed
+guest qualification for the new complex operations. Keep integrated sudo
+acceptance mandatory before promotion, without duplicating pending full
+runtime builds on speculative fixes.

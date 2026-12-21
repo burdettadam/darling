@@ -111,6 +111,20 @@ jobs:
           timeout -s KILL 60 python3 -I -B tools/upstream-sudo/tests/pam-policy.py </dev/null
           timeout -s KILL 90 python3 -I -B tools/upstream-sudo/pam-contracts/test-inputs.py </dev/null
 
+      - name: Verify saved-ID development source bindings before the source build
+        id: saved_id_preflight
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          # Run the existing exact-source review against the two committed
+          # component gitlinks before compiling the full CLI. The later
+          # recipe CTest and independent guest checks still run as before.
+          git submodule update --init --depth 1 --jobs 2 -- src/external/darlingserver src/external/xnu
+          timeout -s KILL 90 python3 -I -B tools/upstream-sudo/credential-saved-ids/decision.py \
+            --source-root "$GITHUB_WORKSPACE" --source-sha "$GITHUB_SHA" \
+            > "$SUDO_DARLING_EXPERIMENT/logs/saved-id-development-preflight.json"
+
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
         run: |
@@ -199,6 +213,7 @@ jobs:
           LIFECYCLE_CONTROLS_OUTCOME: ${{ steps.lifecycle_controls.outcome }}
           OWNERSHIP_CONTROLS_OUTCOME: ${{ steps.ownership_controls.outcome }}
           ACCEPTANCE_CONTROLS_OUTCOME: ${{ steps.acceptance_controls.outcome }}
+          SAVED_ID_PREFLIGHT_OUTCOME: ${{ steps.saved_id_preflight.outcome }}
           PACKAGE_ISOLATION_OUTCOME: ${{ steps.package_isolation_controls.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
@@ -220,6 +235,7 @@ jobs:
             printf '| Native package isolation capability; no package transaction | %s |\n' "$PACKAGE_ISOLATION_OUTCOME"
             printf '| Native ownership receipt controls before the source build | %s |\n' "$OWNERSHIP_CONTROLS_OUTCOME"
             printf '| Acceptance ledger and PAM fixture controls before the source build | %s |\n' "$ACCEPTANCE_CONTROLS_OUTCOME"
+            printf '| Saved-ID development source bindings before source build | %s |\n' "$SAVED_ID_PREFLIGHT_OUTCOME"
             printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"

@@ -13,14 +13,16 @@ that a configuration is faster. No acceptance steps are removed.
 | Post-merge selected qualification | [50895351783](https://github.com/burdettadam/darling/actions/runs/50895351783): 21s authority contract, 11/20 hits; both independent VM qualifications passed. | Keep the default. |
 | Lower-compression initramfs | [50895883237](https://github.com/burdettadam/darling/actions/runs/50895883237): baseline 15.570s and 14.836s; candidate 15.526s and 15.599s; qualification passed. | Keep existing compression. |
 | Expanded same-job Server test compiler cache | [50899622755](https://github.com/burdettadam/darling/actions/runs/50899622755): 83 test targets, 135/294 cache hits, core build 386.15s; qualification passed. Comparable [50879993331](https://github.com/burdettadam/darling/actions/runs/50879993331) core build 389.55s; median compiler calibration 0.0321s in both runs. Different revisions and runners, so the 3.4s difference is not sufficient evidence. | Keep the existing narrower default. |
-| ICU two-file unity batches | [50899622755](https://github.com/burdettadam/darling/actions/runs/50899622755): time-unit macros leaked between sources; [50904427259](https://github.com/burdettadam/darling/actions/runs/50904427259): duplicate private time-zone helper. | Opt-in only; isolate both offending source pairs and requalify. |
+| ICU two-file unity batches | [50899622755](https://github.com/burdettadam/darling/actions/runs/50899622755): time-unit macros leaked between sources; [50904427259](https://github.com/burdettadam/darling/actions/runs/50904427259): duplicate private time-zone helper. | Retired after [50912760954](https://github.com/burdettadam/darling/actions/runs/50912760954) found another duplicate file-local lock; independent ICU compilation remains the default. |
 
-The ICU experiment retains independent compilation as the default. If further
-source-level conflicts appear, prefer retiring the unity candidate over
-changing ICU source semantics or repeatedly consuming qualification capacity.
-A future candidate must have a clear speedup, pass the normal full selected
-qualification and preserve production behavior; successful compilation alone
-is insufficient.
+The repeated ICU unity conflicts establish that this source set is not
+suitable for blanket unity builds. The failed lane and its build settings are
+removed; no ICU source semantics are changed.
+
+Next benchmark: compare direct and preprocessed modes for the same-job private
+filesystem-authority cache using an ABBA sequence. The existing strict
+preprocessor default remains unchanged. Validate the normal independent VM
+qualifications in addition to the four individual host contract runs.
 
 ## Comparing future measurements
 

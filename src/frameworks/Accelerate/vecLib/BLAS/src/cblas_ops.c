@@ -505,6 +505,23 @@ CBLAS_LEVEL1_VALUE(p##asum, t, (int n,const t *x,int incx), (n,x,incx), 0, (n<=0
 CBLAS_LEVEL1_VALUE(p##nrm2, t, (int n,const t *x,int incx), (n,x,incx), 0, (n<=0 || incx<=0), (!x))
 CBLAS_LEVEL1_REAL(s, float)
 CBLAS_LEVEL1_REAL(d, double)
+// Reuse the same provider/status/alias path for interleaved complex vectors.
+#define CBLAS_LEVEL1_COMPLEX(p, real_scale, t) \
+CBLAS_LEVEL1_VOID(p##axpy, (int n,const void *alpha,const void *x,int incx,void *y,int incy), (n,alpha,x,incx,y,incy), (n<=0 || !incx || !incy), (!alpha || !x || !y)) \
+CBLAS_LEVEL1_VOID(p##copy, (int n,const void *x,int incx,void *y,int incy), (n,x,incx,y,incy), (n<=0 || !incx || !incy), (!x || !y)) \
+CBLAS_LEVEL1_VOID(p##swap, (int n,void *x,int incx,void *y,int incy), (n,x,incx,y,incy), (n<=0 || !incx || !incy), (!x || !y)) \
+CBLAS_LEVEL1_VOID(p##scal, (int n,const void *alpha,void *x,int incx), (n,alpha,x,incx), (n<=0 || incx<=0), (!alpha || !x)) \
+CBLAS_LEVEL1_VOID(real_scale, (int n,t alpha,void *x,int incx), (n,alpha,x,incx), (n<=0 || incx<=0), (!x))
+CBLAS_LEVEL1_COMPLEX(c, csscal, float)
+CBLAS_LEVEL1_COMPLEX(z, zdscal, double)
+#undef CBLAS_LEVEL1_COMPLEX
+#define CBLAS_COMPLEX_REAL(name, t) \
+CBLAS_LEVEL1_VALUE(name, t, (int n,const void *x,int incx), (n,x,incx), 0, (n<=0 || incx<=0), (!x))
+CBLAS_COMPLEX_REAL(scasum, float)
+CBLAS_COMPLEX_REAL(scnrm2, float)
+CBLAS_COMPLEX_REAL(dzasum, double)
+CBLAS_COMPLEX_REAL(dznrm2, double)
+#undef CBLAS_COMPLEX_REAL
 CBLAS_LEVEL1_VALUE(dsdot, double, (int n,const float *x,int incx,const float *y,int incy), (n,x,incx,y,incy), 0, (n<=0 || !incx || !incy), (!x || !y))
 CBLAS_LEVEL1_VALUE(sdsdot, float, (int n,float alpha,const float *x,int incx,const float *y,int incy), (n,alpha,x,incx,y,incy), alpha, (n<=0 || !incx || !incy), (!x || !y))
 #undef CBLAS_LEVEL1_REAL

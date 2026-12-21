@@ -648,7 +648,7 @@ if (BURDETTIE_CI_CORE_OPT STREQUAL "icu-pipe")
         message(FATAL_ERROR "ICU benchmark target missing")
     endif()
     target_compile_options(icucore PRIVATE "$<$<COMPILE_LANGUAGE:C,CXX>:-pipe>")
-elseif (BURDETTIE_CI_CORE_OPT MATCHES "^(cmake-cache|server-cache|icu-pch|libcxx-cache|server-objects|expanded-native-cache|server-all-cache|icu-unity2)$")
+elseif (BURDETTIE_CI_CORE_OPT MATCHES "^(cmake-cache|server-cache|icu-pch|libcxx-cache|server-objects|expanded-native-cache|server-all-cache)$")
     if (NOT EXISTS "${BURDETTIE_CI_CORE_CACHE}" OR NOT EXISTS "/usr/bin/ccache")
         message(FATAL_ERROR "Private compiler cache missing")
     endif()
@@ -682,33 +682,6 @@ elseif (BURDETTIE_CI_CORE_OPT MATCHES "^(cmake-cache|server-cache|icu-pch|libcxx
             message(FATAL_ERROR "Server compiler cache candidate has incomplete coverage")
         endif()
         message(STATUS "Server same-job compiler cache target count: ${ci_server_test_count}")
-    elseif (BURDETTIE_CI_CORE_OPT STREQUAL "icu-unity2")
-        # Experiment only; keep independent compilation as the ordinary default.
-        # Small batches limit memory pressure and identify source-level conflicts.
-        if (NOT TARGET icucore)
-            message(FATAL_ERROR "ICU benchmark target missing")
-        endif()
-        # Run 50899622755: utmscale.cpp leaks time-unit macros into utrans.cpp.
-        # Run 50904427259: uatimezone.cpp and ucal.cpp define the same helper.
-        # Compile both members of each pair separately; other batch ordering
-        # remains stable. Do not rewrite ICU or rename their private symbols.
-        get_target_property(ci_icu_sources icucore SOURCES)
-        get_target_property(ci_icu_directory icucore SOURCE_DIR)
-        set(ci_icu_separate_count 0)
-        foreach(ci_icu_source IN LISTS ci_icu_sources)
-            if (ci_icu_source MATCHES "(^|/)i18n/(utmscale|utrans|uatimezone|ucal)[.]cpp$")
-                get_filename_component(ci_icu_absolute "${ci_icu_source}" ABSOLUTE
-                    BASE_DIR "${ci_icu_directory}")
-                set_property(SOURCE "${ci_icu_absolute}" TARGET_DIRECTORY icucore
-                    PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
-                math(EXPR ci_icu_separate_count "${ci_icu_separate_count} + 1")
-            endif()
-        endforeach()
-        if (NOT ci_icu_separate_count EQUAL 4)
-            message(FATAL_ERROR "ICU unity conflict pairs not found")
-        endif()
-        set_target_properties(icucore PROPERTIES UNITY_BUILD ON
-            UNITY_BUILD_MODE BATCH UNITY_BUILD_BATCH_SIZE 2)
     elseif (BURDETTIE_CI_CORE_OPT STREQUAL "icu-pch")
         # C++ only; no altered ICU macros, sources, visibility, or link flags.
         target_precompile_headers(icucore PRIVATE

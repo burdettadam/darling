@@ -1943,18 +1943,6 @@ void* caxpy_(void)
     return NULL;
 }
 
-void* cblas_caxpy(void)
-{
-    if (verbose) puts("STUB: cblas_caxpy called");
-    return NULL;
-}
-
-void* cblas_ccopy(void)
-{
-    if (verbose) puts("STUB: cblas_ccopy called");
-    return NULL;
-}
-
 void* cblas_cdotc_sub(void)
 {
     if (verbose) puts("STUB: cblas_cdotc_sub called");
@@ -2063,27 +2051,9 @@ void* cblas_crotg(void)
     return NULL;
 }
 
-void* cblas_cscal(void)
-{
-    if (verbose) puts("STUB: cblas_cscal called");
-    return NULL;
-}
-
 void* cblas_csrot(void)
 {
     if (verbose) puts("STUB: cblas_csrot called");
-    return NULL;
-}
-
-void* cblas_csscal(void)
-{
-    if (verbose) puts("STUB: cblas_csscal called");
-    return NULL;
-}
-
-void* cblas_cswap(void)
-{
-    if (verbose) puts("STUB: cblas_cswap called");
     return NULL;
 }
 
@@ -2279,18 +2249,6 @@ void* cblas_dtrsv(void)
     return NULL;
 }
 
-void* cblas_dzasum(void)
-{
-    if (verbose) puts("STUB: cblas_dzasum called");
-    return NULL;
-}
-
-void* cblas_dznrm2(void)
-{
-    if (verbose) puts("STUB: cblas_dznrm2 called");
-    return NULL;
-}
-
 void* cblas_errprn(void)
 {
     if (verbose) puts("STUB: cblas_errprn called");
@@ -2318,18 +2276,6 @@ void* cblas_isamax(void)
 void* cblas_izamax(void)
 {
     if (verbose) puts("STUB: cblas_izamax called");
-    return NULL;
-}
-
-void* cblas_scasum(void)
-{
-    if (verbose) puts("STUB: cblas_scasum called");
-    return NULL;
-}
-
-void* cblas_scnrm2(void)
-{
-    if (verbose) puts("STUB: cblas_scnrm2 called");
     return NULL;
 }
 
@@ -2465,18 +2411,6 @@ void* cblas_xerbla(void)
     return NULL;
 }
 
-void* cblas_zaxpy(void)
-{
-    if (verbose) puts("STUB: cblas_zaxpy called");
-    return NULL;
-}
-
-void* cblas_zcopy(void)
-{
-    if (verbose) puts("STUB: cblas_zcopy called");
-    return NULL;
-}
-
 void* cblas_zdotc_sub(void)
 {
     if (verbose) puts("STUB: cblas_zdotc_sub called");
@@ -2492,12 +2426,6 @@ void* cblas_zdotu_sub(void)
 void* cblas_zdrot(void)
 {
     if (verbose) puts("STUB: cblas_zdrot called");
-    return NULL;
-}
-
-void* cblas_zdscal(void)
-{
-    if (verbose) puts("STUB: cblas_zdscal called");
     return NULL;
 }
 
@@ -2594,18 +2522,6 @@ void* cblas_zhpr2(void)
 void* cblas_zrotg(void)
 {
     if (verbose) puts("STUB: cblas_zrotg called");
-    return NULL;
-}
-
-void* cblas_zscal(void)
-{
-    if (verbose) puts("STUB: cblas_zscal called");
-    return NULL;
-}
-
-void* cblas_zswap(void)
-{
-    if (verbose) puts("STUB: cblas_zswap called");
     return NULL;
 }
 

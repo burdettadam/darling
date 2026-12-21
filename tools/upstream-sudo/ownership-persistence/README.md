@@ -300,5 +300,21 @@ without creating anything, and reports the actual lower mount read-only flag.
 These diagnostic observations distinguish startup mirroring from subsequent
 guest writes; they never substitute for the independent guest ownership gate.
 
+[Integrated run 187](https://github.com/burdettadam/darling/actions/runs/50915067512)
+confirmed the timing: before the first ordinary startup the prefix was absent
+and its lower link parent reported native owner/group `0:0`, mode `0777`, and
+a writable physical mount. Immediately after startup, the same lower directory
+retained its metadata, but a new upper parent reported the runner's owner/group
+`1001:1001`. The subsequent guest pathname and descriptor agreed with that
+upper owner rather than the independent installation expectation. No linked
+fixture write took place. The failure is therefore at fresh prefix directory
+initialization, not proof of lost data after restart.
+
+The development source-binding failure in the same run is separate from that
+ownership result. The full-build script now runs the existing exact root and
+component decision checker just after source checkout and before compilation.
+The subsequent recipe CTest and all guest acceptance requirements remain
+unchanged; an early success qualifies source inputs only.
+
 Provenance: existing Darling installation and qualification code. No private
 Apple code was used.

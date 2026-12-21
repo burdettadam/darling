@@ -60,12 +60,27 @@ static int blas(void) {
     CHECK_L1(s,float);
     CHECK_L1(d,double);
 #undef CHECK_L1
+    // Confirm each complex provider symbol executed (no guest facade fallback).
+#define CHECK_COMPLEX(p,t,scale,asum,nrm2) do { \
+    t x[]={3,4}, y[]={0,0}, alpha[]={0,1}, result=-1; \
+    CHECK(da_##p##copy(1,x,1,y,1) && y[0]==3 && y[1]==4); \
+    CHECK(da_##p##axpy(1,alpha,x,1,y,1) && y[0]==-1 && y[1]==7); \
+    CHECK(da_##p##swap(1,x,1,y,1) && y[0]==3 && y[1]==4); \
+    CHECK(da_##p##scal(1,alpha,y,1) && y[0]==-4 && y[1]==3); \
+    CHECK(da_##scale(1,2,y,1) && y[0]==-8 && y[1]==6); \
+    CHECK(da_##asum(1,y,1,&result) && result==14); \
+    CHECK(da_##nrm2(1,y,1,&result) && fabs(result-10)<1e-6); \
+} while(0)
+    CHECK_COMPLEX(c,float,csscal,scasum,scnrm2);
+    CHECK_COMPLEX(z,double,zdscal,dzasum,dznrm2);
+#undef CHECK_COMPLEX
     double dot=-1;
     float sdot=-1;
     CHECK(da_dsdot(3,loss,1,ones,1,&dot) && dot==1);
     CHECK(da_sdsdot(3,.5f,loss,1,ones,1,&sdot) && sdot==1.5f);
     puts("PASS OpenBLAS: GEMM, GEMV, SYRK, precise float cancellation, SPOSV, SSYEV, DSYSV, DGESVD");
     puts("PASS OpenBLAS: typed level-1 real copy, AXPY, SCAL, DOT, ASUM, NRM2, SWAP, ROT, ROTG and mixed precision");
+    puts("PASS OpenBLAS: complex copy, AXPY, SWAP, complex/real SCAL, ASUM and NRM2");
     return 0;
 }
 static int yuv(void) {

@@ -17,3 +17,13 @@ No paid runners were requested or used. No private Apple code was used.
 - Request a full integrated candidate with the newer Server pin and current active branch. Keep all runtime, review, acceptance and release requirements unchanged.
 
 Provenance: public fork runs and existing project controls. No private Apple code or paid runners were used.
+
+## Integrated hard-link and source-review follow-up
+
+- [Indexed ordinary fork #427](https://github.com/burdettadam/darling/actions/runs/50913565246) at `77f159cfb65f050236b6efd264d00879a17efb31` passed the ordinary and indexed guests with the exact read-only lower mount, prepare and restart observations, stopped layer checks and persistent link contract. The successful candidate is an ancestor of the active branch. This is isolated guest backing evidence, not production prefix adoption: the receipt still explicitly declines production copy-up, selected fork, active policy, authentication, command execution and sudo qualification.
+- [Full acceptance #185](https://github.com/burdettadam/darling/actions/runs/50913699911) built the matched CLI and unmodified upstream sudo. Its full ledger remained NOT_QUALIFIED: ordinary ownership and copy-up passed, but the integrated hard-link directory precondition and execution identity gates did not. Downstream policy, PAM and delivery remain unqualified.
+- [Full acceptance #187](https://github.com/burdettadam/darling/actions/runs/50915067512) stopped in the source-build phase at the saved-ID development receipt's source digest. [Host check #174](https://github.com/burdettadam/darling/actions/runs/50921200155) then passed with the scoped reviewed digest correction. All 25 bound root and component source hashes match independently at `c27d53f38caf547fb8e8633192bc4a3eef9e2fff`.
+- Run the existing candidate-bound development decision check before the full build, after runner preparation and before the expensive source compilation. The preflight records only its development receipt under the diagnostic logs, not any guest status; keep the existing post-build tests and all independent acceptance gates intact.
+- [Selected disk validation #435](https://github.com/burdettadam/darling/actions/runs/50926383211) is still qualifying the managed-authority parser generation. Do not change the default adapter or remove fallback coverage from incomplete evidence.
+
+Request a single fresh full acceptance run on the current active branch via the existing standard public hosted workflow. No paid runners or changes to release gates, privileges, or runtime admission.
