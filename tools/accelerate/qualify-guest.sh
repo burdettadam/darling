@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Run after installing an x86_64 Darling build configured with
+# -DDARLING_ACCELERATE_BACKENDS=ON and its SDK.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+build=$(realpath "${1:?pass the installed Darling build directory}")
+root=${DARLING_GUEST_ROOT:-/usr/libexec/darling}
+sdk="$PWD/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+# Match existing ASTC qualification's Mach-O linker/adhoc signing path.
+ld=$(find "$build/src/external/cctools-port/cctools/ld64/src" -maxdepth 1 -name '*-apple-darwin*-ld' -print -quit)
+test -x "$ld"
+ln -s "$ld" "$out/ld"
+test -f "$root/lib/libdarling-accelerate.so"
+test -f "$root/System/Library/Frameworks/Accelerate.framework/Accelerate"
+A="$PWD/src/frameworks/Accelerate/vecLib"
+compile_run() {
+  local name=$1 source=$2
+  shift 2
+  clang -target x86_64-apple-macos10.15 -D__DARWIN_ONLY_UNIX_CONFORMANCE=1 \
+    -isysroot "$sdk" -B "$out" -Wl,-syslibroot,"$root" \
+    -I"$A/BLAS/include" -I"$A/vDSP/include" -I"$A/LAPACK/include" \
+    -I"$PWD/src/startup/mldr/host-accelerate" -I"$PWD/src/startup/mldr/elfcalls" \
+    -o "$out/$name" "$source" -framework Accelerate "$@"
+  "$build/src/buildtools/adhoc-sign" "$out/$name"
+  timeout 150 darling shell "/Volumes/SystemRoot$out/$name" </dev/null | tee "$out/$name.log"
+  grep -E 'PASS|: OK' "$out/$name.log"
+}
+compile_run backend tools/accelerate/guest-backend-test.c
+compile_run gemm-dft tools/accelerate/public-test.c
+compile_run lapack "$A/LAPACK/tests/lapack_newlapack.c"
+compile_run blas "$A/BLAS/tests/blas_newlapack.c"
+compile_run vdsp "$A/vDSP/tests/vDSPTest.c"
+compile_run vimage tools/accelerate/guest-vimage-test.c
+compile_run vimage-fill tests/src/vimage_buffer_fill_argb8888.c
+compile_run vimage-legacy tests/src/vimage_legacy_convert.c
+echo 'PASS selected Mach-O Accelerate public suites'

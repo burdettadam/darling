@@ -57,3 +57,15 @@ Before merging:
 GitHub qualification #1 on Ubuntu 24.04 exposed its split OpenBLAS LAPACK
 shared objects. The provider check now also recognizes the matching canonical
 OpenBLAS flavor directory, rather than requiring identical symbol addresses.
+
+GitHub [host qualification #2](https://github.com/burdettadam/darling/actions/runs/50891706333)
+passed on the standard public Ubuntu 24.04 runner, including actual OpenBLAS,
+PocketFFT and libyuv checks and the selected/legacy API suites.
+
+Guest gate: `tools/accelerate/qualify-guest.sh BUILD_DIRECTORY` runs the
+dependency-backed checks through mldr's ELF loader (no fallback allowed),
+the public GEMM, DFT, alias and vImage tests, plus existing vDSP and vImage
+regressions against the installed x86_64 frameworks. The branch-only guest
+workflow runs on standard public Ubuntu, can be dispatched manually, or
+triggered by a commit containing `[ci accelerate-guest]`. It does not enable
+the default or merge into the sudo branch.
