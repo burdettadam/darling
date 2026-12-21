@@ -43,13 +43,18 @@ done
 "$work/mkbom" "$work/root" "$work/test.bom"
 "$work/mkbom" "$work/empty" "$work/empty.bom"
 for fixture in "$work/test.bom" "$work/empty.bom"; do
-    for flags in '' '-s' '-f' '-d' '-l' '-x' '-p Fm/tscl' '-p fgu' '-p flL' '-p f012'; do
+    for flags in '' '-D1' '-s' '-f' '-d' '-l' '-x' '-p Fm/tscl' '-p fgu' '-p flL' '-p f012'; do
         # flags intentionally split into individual CLI tokens.
         "$work/lsbom-old" $flags "$fixture" > "$work/old"
         "$work/lsbom-shared" $flags "$fixture" > "$work/new"
         cmp "$work/old" "$work/new"
     done
 done
+"$work/lsbom-shared" -D2 "$work/test.bom" > "$work/blocks"
+grep -q '^DEBUG(2): BOMVar .* Paths:' "$work/blocks"
+grep -q '^DEBUG(2): @ index=' "$work/blocks"
+"$work/lsbom-shared" -D4 "$work/test.bom" > "$work/raw"
+grep -q '^0x[0-9a-f][0-9a-f] ' "$work/raw"
 "$work/receipt-lookup" "$work/test.bom"
 cat > "$work/tree-test.cpp" <<'CPP'
 #include "archive/FileReader.h"
@@ -143,7 +148,7 @@ for bad in "$work/"*.bad; do
         exit 1
     fi
 done
-echo "Shared BOM: ten CLI modes, empty + multi-leaf fixtures, installer lookup, alternate root IDs and seven malformed cases passed."
+echo "Shared BOM: eleven CLI modes, raw diagnostics, empty + multi-leaf fixtures, installer lookup, alternate root IDs and seven malformed cases passed."
 
 # Use host SQLite, but compile against the actual guest-pinned header.
 # SQLITE_LIBS may select a host library when pkg-config is unavailable.
