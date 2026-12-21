@@ -302,3 +302,35 @@ this native storage result for actual guest ownership or change the
 reviewed acceptance criteria. Requalify the combined candidate on the
 standard public runner before considering any merge. No paid runners or
 private Apple code were used.
+
+## Runs 162 and 163: entry versus persistence evidence (21 December 2026)
+
+[Run 162](https://github.com/burdettadam/darling/actions/runs/50885148208)
+and [run 163](https://github.com/burdettadam/darling/actions/runs/50885923394)
+both tested `6fd54833bfbfb35fa3feca5fa4be05c0b436bd03`. Each passed
+367 host regressions, 35 sudo recipe tests and eight ordinary guest account
+cases. Each final acceptance ledger is nine passed, eleven failed and four
+not run. Neither qualifies the runtime.
+
+The hard-link preparation reported both original names present but rejected
+the independent parent metadata before attempting the writable open. The
+subsequent missing renamed name is a failed verification, not evidence that a
+successfully copied and renamed link disappeared across restart. The ordinary
+fixture now reports explicit progress checkpoints without relaxing any
+precondition, assertion or result. The PAM metadata and positive command
+prerequisites also remain failed; the password fixtures did not reach a real
+authentication transaction.
+
+The fork controller previously reported a connection stage even when it had
+received an explicit fixture entry rejection. Report the actual rejection stage
+and distinguish assertion failure from API error, while retaining failure or
+not-reached status, the same failed JUnit case and existing cleanup. Invalid
+error records remain failures. The expanded 13 protocol/source controls and
+all 68 ownership controls pass locally. The native socket/fork controls could
+not execute in the restricted local workspace; the public hosted qualification
+must run those. No saved-ID source binding, ownership expectation,
+privileged activation, authentication policy or acceptance gate has changed.
+
+The separate indexed-overlay and ordinary-fork validation work remains on the
+active branch. Its results cannot substitute for a complete integrated cohort.
+The existing execution-identity review requirements remain controlling.

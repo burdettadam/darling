@@ -380,8 +380,13 @@ static void copy_up_links(const char *path, uid_t uid, gid_t gid, bool prepare)
      * ordinary users rename permission. No guest-root entry is involved. */
     valid = linked_pair(dir, prepare ? "alias" : "renamed", -1, uid, gid,
         prepare ? lower_bytes : NULL) && valid;
-    if (!valid)
+    if (!valid) {
+        /* A restart verification after failed preparation is still a failed
+         * case, but it cannot establish loss of a successfully copied link. */
+        if (prepare)
+            puts("COPY_UP_LINKS checkpoint=precondition-rejected");
         goto out;
+    }
     if (prepare) {
         errno = 0;
         if (!check(fstatat(dir, "renamed", &status, AT_SYMLINK_NOFOLLOW) == -1 && errno == ENOENT,
@@ -389,17 +394,20 @@ static void copy_up_links(const char *path, uid_t uid, gid_t gid, bool prepare)
             goto out;
         /* This open itself can trigger copy-up. All lower-owner and alias
          * preconditions above must pass before it is attempted. */
+        puts("COPY_UP_LINKS checkpoint=preconditions-passed");
         fd = openat(dir, "source", O_RDWR | O_NOFOLLOW | O_CLOEXEC);
         if (!check(fd >= 0, "one trusted lower hard link opens for an ordinary write"))
             goto out;
         if (!linked_pair(dir, "alias", fd, uid, gid, NULL) || !bytes_match(fd, lower_bytes) ||
             !write_bytes(fd, changed_bytes))
             goto out;
+        puts("COPY_UP_LINKS checkpoint=write-completed");
         valid = linked_pair(dir, "alias", fd, uid, gid, NULL);
         if (!linked_contents(dir, "alias", uid, gid) || !valid)
             goto out;
-        check(renameat(dir, "alias", dir, "renamed") == 0,
-            "the second hard link can be renamed in the writable fixture directory");
+        if (check(renameat(dir, "alias", dir, "renamed") == 0,
+            "the second hard link can be renamed in the writable fixture directory"))
+            puts("COPY_UP_LINKS checkpoint=rename-completed");
         check(close(fd) == 0, "the written copy-up descriptor closes");
         fd = -1;
     }
