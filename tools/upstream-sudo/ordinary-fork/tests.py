@@ -30,6 +30,11 @@ def serial(rows):
 
 
 class ForkTest(unittest.TestCase):
+    def test_interrupted_wait_output_precedes_service_checks(self):
+        interrupted = ROWS[:3 + 28] + ['echo: write error: Interrupted system call', 'FORK_DONE 1']
+        with self.assertRaisesRegex(ValueError, 'fork overlap incomplete.*28/32 waits reported'):
+            validate(BOOT, serial(interrupted), DIGEST, prefix=True)
+
     def test_refusal_requires_matching_launcher_and_guest_exits(self):
         # Exercise the real wrapper, including its normalization of launcher exits.
         with tempfile.TemporaryDirectory() as directory:

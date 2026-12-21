@@ -78,6 +78,9 @@ def validate(boot, serial, images, *, prefix=False):
     lines = serial.decode('utf-8').splitlines()
     rows = [line for line in lines if line.startswith(('FORK_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PAM_PTY_'))]
     if prefix:
+        if 'FORK_OVERLAP_COMPLETE' not in rows:
+            reported = sum(line.startswith('FORK_WAIT ') for line in rows)
+            raise ValueError(f'fork overlap incomplete before prefix checks ({reported}/32 waits reported)')
         service = [line for line in rows if line.startswith('FORK_PAM_SERVICE_')]
         require(service in (['FORK_PAM_SERVICE_installed'], ['FORK_PAM_SERVICE_preserved']),
                 'missing or ambiguous packaged PAM service result')
