@@ -180,3 +180,79 @@ Two reviewers compared the saved-ID inputs from XNU
 change adds syscall 530 for kqueue_workloop_ctl. Paired-ID entries 126
 and 127 and their implementations are unchanged. This retains the
 development decision only. Guest and production review remain open.
+
+## Credential comparison development review, 21 December 2026
+
+Under the owner's delegated development review, the implementing agent reviewed
+the exact 24 bound inputs at Darling `8c62355acf99d5dd04ea0a7f56a91905a607ffc1`,
+DarlingServer `5ffc8fee37335501e95a1ba1e2254a5a54eacda2` and XNU
+`fe5a53f93e44a5f601fbcfe6caf4b0d017f399eb`. All ten root and eleven XNU
+inputs and two of three Server inputs still matched the previous committed
+digests. The sole changed component source was `task-credentials.c`. Its
+old field-by-field inequality is exactly the logical negation of the shared
+field-by-field equality in `credentials.h`; all three uses retain the
+original test, state updates and call order. The paired-ID operation and
+its authorization are unchanged. The independent numeric equality and 650
+paired-ID checks passed; the existing taint, exec-plan, and token host
+controls passed. This review permits only continued development of the
+same reviewed rule. It is not an independent reviewer sign-off, fresh
+native measurement, guest qualification, or production activation. The
+existing guest test and full acceptance requirements remain mandatory.
+
+The shared comparison now lives in the internal task credential header.
+Bind that header as an additional required component input so later drift of
+the moved comparison cannot escape the saved-ID development decision. The
+header's new function compares exactly the same six values, field by field,
+without considering padding, tokens, groups or history. The rule, original
+approval scope and independent runtime requirement remain unchanged.
+
+
+## Exec saved-ID finalization development review, 21 December 2026
+
+Under the existing delegated development rule, the implementing agent
+reviewed the DarlingServer change from `5ffc8fee37335501e95a1ba1e2254a5a54eacda2`
+to `9925a22b07d6531a2fad4b692b6d12e4afa5ddcf` and the new selected XNU pin
+`0377fc71e1d2c4a44e64d0e0f1283ea60072af83`. The XNU changes since the previous
+bound cohort do not modify any of the eleven reviewed XNU inputs.
+
+In `task-credentials.c`, both existing completion routes assign the resulting
+effective UID and GID to their corresponding saved fields via one private
+value-only helper. The planned path still edits its staged tuple; the legacy
+path still edits the current tuple under its existing lock. Their validation,
+authority selection, history semantics and notification ordering are unchanged.
+The paired-ID setter and its authorization are byte-for-byte unchanged.
+Six ordinary input tuples, each with both known-history states, produced the
+independent expected tuple with identical tokens and notification behavior
+through both existing paths (24 assertions). All fourteen selected local
+host invocations passed; the new controls passed byte-identically when
+linked to the preceding production source. Twenty repeats of the 59-check
+exec-plan suite passed.
+
+Refresh only the reviewed documentation and the changed component source
+digest. This is a delegated development-only review, not a second reviewer
+sign-off, a new native observation, an executable-identity approval, or
+runtime qualification. The existing saved-ID and full acceptance gates remain
+mandatory; privileged execution and production selection are unchanged.
+
+## Installed-group observation consolidation, 21 December 2026
+
+Run 146 confirmed the public process credential projection agrees with
+ordinary scalar IDs, including preserved saved IDs at stable barriers.
+The privilege and fork fixtures were using different group interfaces:
+the Darwin-extension reader reports directory membership, while the
+strict POSIX reader reports the installed supplementary list.
+
+Under the existing delegated development scope, the implementing agent
+reviewed the runner change. A shared strict POSIX object is compiled once
+and linked into both fixtures; the Darwin-extension flags on the other
+translation units are unchanged. The observation checks compare complete
+installed group multisets at the same existing barriers, independently of
+saved IDs. No credential mutation, acceptance gate, or authorization rule
+has changed. Local protocol/source tests passed (10/10), as did the
+declaration-only fixture syntax check and eight synthetic observation
+controls. The native socket controller requires the hosted runner.
+
+Refresh the exact runner and review digests only. This is a diagnostic
+development review, not independent approval, a native observation or
+runtime qualification. Existing acceptance and activation requirements
+remain mandatory.

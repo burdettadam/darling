@@ -1,14 +1,9 @@
-/* Observe the installed process list, independently of directory discovery.
- * The public core getgroups API is also used by ../groups/guest-groups.c.
- */
-#define _POSIX_C_SOURCE 200809L
-#if defined(_DARWIN_C_SOURCE) || defined(_DARWIN_UNLIMITED_GETGROUPS)
-#error "The installed-group observation must use the core process getgroups API"
-#endif
+/* Own the dynamically allocated snapshot, using the shared strict POSIX
+ * installed-group reader independently of directory discovery. */
 #include "account-check.h"
+#include "../credential-boundaries/installed-groups.h"
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
 
 static int compare_group(const void *left, const void *right)
 {
@@ -18,14 +13,14 @@ static int compare_group(const void *left, const void *right)
 
 bool account_groups_read(struct account_groups *groups)
 {
-    groups->count = getgroups(0, NULL);
+    groups->count = darling_installed_groups(0, NULL);
     groups->values = NULL;
     if (groups->count < 0 || groups->count > 65536)
         return false;
     groups->values = calloc(groups->count ? (size_t)groups->count : 1, sizeof(gid_t));
     if (groups->values == NULL)
         return false;
-    if (getgroups(groups->count, groups->values) != groups->count) {
+    if (darling_installed_groups(groups->count, groups->values) != groups->count) {
         account_groups_free(groups);
         return false;
     }

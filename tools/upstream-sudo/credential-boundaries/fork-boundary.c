@@ -15,6 +15,7 @@
 #include <string.h>
 #include <unistd.h>
 #include "protocol.h"
+#include "installed-groups.h"
 
 static const char *endpoint;
 static unsigned char nonce[CB_NONCE];
@@ -37,7 +38,7 @@ static int observe(struct cb_observation *value, uint32_t tid)
     value->euid = geteuid();
     value->rgid = getgid();
     value->egid = getegid();
-    value->count = cb_installed_groups(CB_GROUPS, value->groups);
+    value->count = darling_installed_groups(CB_GROUPS, value->groups);
     value->pid = getpid();
     value->tid = tid ? tid : value->pid;
     return value->count < 0 ? -1 : 0;
@@ -132,7 +133,9 @@ static int fail_record(int fd, unsigned stage, int error)
     struct cb_observation value;
     unsigned char data[CB_SIZE];
     (void)observe(&value, 0);
-    record(data, CB_ERROR, error ? error : EINVAL, stage, &value);
+    /* An assertion can reject entry without a syscall setting errno. */
+    error = error ? error : EINVAL;
+    record(data, CB_ERROR, error, stage, &value);
     (void)send_record(fd, data);
     fprintf(stderr, "FAIL: fork-boundary fixture stage %u, errno %d\n", stage, error);
     return 1;

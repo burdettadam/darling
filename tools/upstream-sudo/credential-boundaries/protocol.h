@@ -32,7 +32,4 @@ struct cb_observation {
     gid_t groups[CB_GROUPS];
 };
 
-/* This implementation is in a separate POSIX-only translation unit. */
-int cb_installed_groups(int capacity, gid_t *groups);
-
 #endif
