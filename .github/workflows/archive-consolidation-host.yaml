@@ -1,0 +1,25 @@
+name: Archive consolidation host qualification
+on:
+  push:
+    branches: [work/archive-sudo-qualification]
+    paths:
+      - src/libarchive-xar/payload-candidate/**
+      - .github/workflows/archive-consolidation-host.yaml
+      - src/external/libarchive-upstream
+      - src/external/installer
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-host:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-qualification'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out only the two pinned dependencies
+        run: git submodule update --init src/external/libarchive-upstream src/external/installer
+      - name: Qualify the pinned gzip filter and CPIO adapter
+        run: sh src/libarchive-xar/payload-candidate/qualify-pinned.sh

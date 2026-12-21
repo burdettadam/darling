@@ -1,0 +1,87 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -23,9 +23,8 @@
+ 	src/archive/FileReader.cpp
+ 	src/archive/XARArchive.cpp
+ 	src/archive/SubReader.cpp
+-	src/archive/GzipReader.cpp
+-	src/archive/CPIOArchive.cpp
+-	src/archive/PbzxReader.cpp
++	src/archive/LibarchivePayload.cpp
++	src/archive/PayloadHardlinks.cpp
+ 	src/bom/BOMStore.cpp
+ 	src/bom/BOMBTree.cpp
+ 	src/bom/BOMFilesBTree.cpp
+diff --git a/src/pkg/Installer.cpp b/src/pkg/Installer.cpp
+--- a/src/pkg/Installer.cpp
++++ b/src/pkg/Installer.cpp
+@@ -14,9 +14,8 @@
+ #include <cstdlib>
+ #include "archive/XARArchive.h"
+ #include "archive/FileReader.h"
+-#include "archive/GzipReader.h"
+-#include "archive/PbzxReader.h"
+-#include "archive/CPIOArchive.h"
++#include "archive/LibarchivePayload.h"
++#include "archive/PayloadHardlinks.h"
+ #include "DistributionXml.h"
+ #include "PackageInfoXml.h"
+ #include "ReceiptsDb.h"
+@@ -1202,7 +1201,7 @@
+ {
+ 	std::string path, name;
+ 	std::shared_ptr<Reader> cpioFile;
+-	std::unique_ptr<CPIOArchive> cpio;
++	std::unique_ptr<LibarchivePayload> cpio;
+ 	struct stat st;
+ 	size_t basePathLen;
+ 	
+@@ -1213,12 +1212,10 @@
+ 	if (!cpioFile)
+ 		return; // Not an error - packages don't need to have a Payload
+ 
+-	if (GzipReader::isGzip(cpioFile))
+-		cpioFile.reset(new GzipReader(cpioFile));
+-	else if (PbzxReader::isPbzx(cpioFile))
+-		cpioFile.reset(new PbzxReader(cpioFile));
+-	
+-	cpio.reset(new CPIOArchive(cpioFile));
++	cpio.reset(new LibarchivePayload(cpioFile));
++	if (destinationDir.empty())
++		throw std::runtime_error("Missing payload destination");
++	PayloadHardlinks links(destinationDir);
+ 	
+ 	if (destinationDir[destinationDir.length()-1] != '/')
+ 		destinationDir += '/';
+@@ -1229,12 +1226,20 @@
+ 	{
+ 		// The final path is a concatenation of target, pkgInfo->installLocation()
+ 		// and name.
+-		if (!isSafeArchivePath(name))
++		if (name.empty() || name[0] == '/' || name.find('\0') != std::string::npos || !isSafeArchivePath(name))
+ 			throw std::runtime_error("Refusing to install payload entry outside the destination: " + name);
+ 
+ 		path.resize(basePathLen);
+ 		path += name;
+ 		
++		if (!cpio->hardlinkTarget().empty())
++		{
++			if (!S_ISREG(st.st_mode))
++				throw std::runtime_error("Non-regular hardlink payload entry");
++			links.create(name, cpio->hardlinkTarget());
++			continue;
++		}
++
+ 		mkParentDirs(path.c_str(), st.st_mode & 0777);
+ 
+ 		if (S_ISDIR(st.st_mode))
+@@ -1278,6 +1283,8 @@
+ 		{
+ 			extractFile(cpioFile, path.c_str(), &st);
+ 			applyMtime(path.c_str(), st, 0);
++			if (S_ISREG(st.st_mode) && st.st_nlink > 1)
++				links.remember(name);
+ 		}
+ 	}
+ }

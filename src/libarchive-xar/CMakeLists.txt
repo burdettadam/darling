@@ -2,7 +2,7 @@
 # libarchive.2 and bsdtar/cpio still belong to the system component.
 include(darling_lib)
 include(darling_exe)
-set(upstream "${CMAKE_CURRENT_SOURCE_DIR}/../external/libarchive-upstream")
+get_filename_component(upstream "${CMAKE_CURRENT_SOURCE_DIR}/../external/libarchive-upstream" ABSOLUTE)
 set(reader "${upstream}/libarchive")
 if(NOT EXISTS "${reader}/archive.h")
     message(FATAL_ERROR "Initialize the pinned src/external/libarchive-upstream submodule")
@@ -31,34 +31,58 @@ endforeach()
 foreach(format IN LISTS formats)
     configure_file("${stage}/libarchive/${format}" "${format}" COPYONLY)
 endforeach()
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    "${reader}/CMakeLists.txt" "${reader}/archive.h")
+
+# Opt-in until the guest payload suite and installer cutover pass.
+option(DARLING_ARCHIVE_CONSOLIDATION "Enable experimental PBZX guest backend" OFF)
+set(manifest_path "${reader}/CMakeLists.txt")
+set(consolidation_sources)
+set(consolidation_include)
+set(expected_sources 123)
+if(DARLING_ARCHIVE_CONSOLIDATION)
+    include("${CMAKE_CURRENT_SOURCE_DIR}/pbzx-qualification/StagePBZX.cmake")
+    darling_stage_pbzx("${upstream}" "${CMAKE_CURRENT_BINARY_DIR}/pbzx-stage"
+        "${CMAKE_CURRENT_SOURCE_DIR}/pbzx-qualification/pbzx-chunk-decoding.patch"
+        consolidation_sources consolidation_include manifest_path)
+    set(expected_sources 124)
+else()
+    # With PBZX enabled configure_file already tracks these normalized inputs.
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+        "${reader}/CMakeLists.txt" "${reader}/archive.h")
+endif()
 
 # Read the release's common source list without running host feature checks.
-file(READ "${reader}/CMakeLists.txt" manifest)
+file(READ "${manifest_path}" manifest)
 string(REGEX MATCH "SET\\(libarchive_SOURCES[^)]*\\)" common "${manifest}")
 string(REGEX MATCHALL "[a-zA-Z0-9_]+\\.c" sources "${common}")
 list(LENGTH sources count)
-if(NOT count EQUAL 123 OR NOT "archive_read_support_format_xar.c" IN_LIST sources)
+if(NOT count EQUAL expected_sources OR NOT "archive_read_support_format_xar.c" IN_LIST sources)
     message(FATAL_ERROR "Unexpected upstream libarchive source list")
 endif()
 # The common RAR5 reader references the upstream portable BLAKE2 implementation.
 list(APPEND sources archive_disk_acl_darwin.c archive_blake2sp_ref.c archive_blake2s_ref.c)
-list(REMOVE_ITEM sources ${formats})
+list(REMOVE_ITEM sources ${formats} ${consolidation_sources})
+list(TRANSFORM consolidation_sources PREPEND "${consolidation_include}/")
 list(TRANSFORM formats PREPEND "${CMAKE_CURRENT_BINARY_DIR}/")
 list(TRANSFORM sources PREPEND "${reader}/")
 
 # Keep the guest ABI and libSystem feature choices from the existing port.
-set(config "${CMAKE_CURRENT_SOURCE_DIR}/../external/libarchive/config.h")
+get_filename_component(config "${CMAKE_CURRENT_SOURCE_DIR}/../external/libarchive/config.h" ABSOLUTE)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${config}")
 file(READ "${config}" features)
 string(REPLACE "3.3.2" "3.8.11" features "${features}")
 string(REPLACE "3003002" "3008011" features "${features}")
+if(DARLING_ARCHIVE_CONSOLIDATION)
+    foreach(feature HAVE_LZMA_H HAVE_LIBLZMA)
+        if(NOT features MATCHES "#define[ \t]+${feature}[ \t]+1")
+            message(FATAL_ERROR "PBZX guest backend requires ${feature}")
+        endif()
+    endforeach()
+endif()
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/config.h" "${features}\n#define HAVE_EXPAT_H 1\n#define HAVE_LIBXML_XMLWRITER_H 1\n")
 
 set(DYLIB_INSTALL_NAME "/usr/lib/libdarling_xar_archive.dylib")
-add_darling_library(darling_xar_archive SHARED ${sources} ${formats})
-target_include_directories(darling_xar_archive BEFORE PUBLIC "${reader}" "${CMAKE_CURRENT_SOURCE_DIR}"
+add_darling_library(darling_xar_archive SHARED ${sources} ${formats} ${consolidation_sources})
+target_include_directories(darling_xar_archive BEFORE PUBLIC ${consolidation_include} "${reader}" "${CMAKE_CURRENT_SOURCE_DIR}"
     PRIVATE "${CMAKE_SOURCE_DIR}/src/external/icu/icuSources/common")
 target_compile_options(darling_xar_archive PRIVATE -nostdinc)
 target_compile_definitions(darling_xar_archive PRIVATE PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h")
@@ -96,5 +120,15 @@ if(DARLING_XAR_TESTS AND COMPONENT_cli AND NOT DARLING_NO_EXECUTABLES)
     target_compile_options(guest-xar-reader PRIVATE -nostdinc -nostdinc++ -std=c++11)
     target_compile_definitions(guest-xar-reader PRIVATE _FILE_OFFSET_BITS=64)
     target_link_libraries(guest-xar-reader darling_xar_archive cxx)
-    set_target_properties(guest-xar-probe guest-xar-reader guest-xar-writer guest-libxar-test PROPERTIES EXCLUDE_FROM_ALL TRUE)
+    # Reuse the same qualification executable on the actual Mach-O backend.
+    set(payload "${CMAKE_CURRENT_SOURCE_DIR}/payload-candidate")
+    add_darling_executable(guest-payload-probe "${payload}/tests/payload-probe.cpp"
+        "${payload}/src/archive/LibarchivePayload.cpp")
+    target_include_directories(guest-payload-probe PRIVATE "${payload}/src/archive" "${port}")
+    target_compile_options(guest-payload-probe PRIVATE -nostdinc -nostdinc++ -std=c++11)
+    target_compile_definitions(guest-payload-probe PRIVATE _FILE_OFFSET_BITS=64)
+    target_link_libraries(guest-payload-probe darling_xar_archive cxx)
+
+    set_target_properties(guest-xar-probe guest-xar-reader guest-xar-writer guest-libxar-test
+        guest-payload-probe PROPERTIES EXCLUDE_FROM_ALL TRUE)
 endif()
