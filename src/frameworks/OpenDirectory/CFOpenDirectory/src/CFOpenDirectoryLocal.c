@@ -707,12 +707,8 @@ static pthread_mutex_t cryptLock = PTHREAD_MUTEX_INITIALIZER;
 
 static bool constantTimeEquals(const char* a, const char* b)
 {
-	size_t la = strlen(a), lb = strlen(b);
-	unsigned char diff = (la != lb);
-
-	for (size_t i = 0; i < la && i < lb; i++)
-		diff |= (unsigned char) (a[i] ^ b[i]);
-	return diff == 0;
+	const size_t length = strlen(a);
+	return length == strlen(b) && timingsafe_bcmp(a, b, length) == 0;
 }
 
 // Checks the password against the hash Libinfo returns for the account. An

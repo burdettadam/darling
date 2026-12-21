@@ -9,6 +9,7 @@ ulimit -c 0
 case ${GITHUB_REF:-} in
     refs/heads/integration/sudo-replacement|refs/heads/test/sudo-milestones-2-6|refs/heads/work/sudo-managed-exec) ;;
     refs/heads/work/sudo-xar-integration|refs/heads/work/host-llvm-toolchain-consolidation) [[ "${GITHUB_EVENT_NAME:-}" == push ]] ;;
+    refs/heads/work/credential-consolidation) [[ "${GITHUB_EVENT_NAME:-}" == push || "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]] ;;
     *) printf 'Use an authorized fork integration branch\n' >&2; exit 1 ;;
 esac
 [[ $(uname -m) == x86_64 && $(id -u) != 0 ]]

@@ -96,12 +96,12 @@ find_package(FLEX)
 set(DARLING_SDK_RELATIVE_PATH "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk")
 set(DARLING_ROOT_RELATIVE_TO_SDK "../../../../../..")
 
+include(darling_host_llvm)
 if (NOT DARLING_CROSS_BUILD)
 	add_subdirectory(external/cctools-port/cctools/ld64/src)
 	add_subdirectory(external/cctools-port/cctools/ar)
 	add_subdirectory(external/cctools-port/cctools/misc)
 	if (DARLING_LLVM_HOST_COMMANDS)
-		include(darling_host_llvm)
 		darling_add_llvm_host_commands(
 			"${CMAKE_CURRENT_BINARY_DIR}/external/cctools-port/cctools/ar"
 			"${CMAKE_CURRENT_BINARY_DIR}/external/cctools-port/cctools/misc")
@@ -116,23 +116,11 @@ if (NOT DARLING_CROSS_BUILD)
 else()
 	add_subdirectory(hosttools)
 
-	# Exact cache identity: old LLVM bundles contained the incompatible editor.
-	set(llvm_host_commands_receipt "LLVM lipo/otool; cctools install-name-tool\n")
 	if (DARLING_PREBUILT_TOOLS_DIR)
 		# The tools were built by an earlier configure and build with the same DARLING_ARCHS (a restored
 		# CI artifact): use them as they are.
 		set(HOST_TOOLS_BUILD_DIR "${DARLING_PREBUILT_TOOLS_DIR}")
-		if (DARLING_LLVM_HOST_COMMANDS)
-			if (NOT EXISTS "${HOST_TOOLS_BUILD_DIR}/llvm-host-commands")
-				message(FATAL_ERROR "Prebuilt host tools do not declare the selected LLVM command backend")
-			endif()
-			file(READ "${HOST_TOOLS_BUILD_DIR}/llvm-host-commands" cached_host_commands)
-			if (NOT cached_host_commands STREQUAL llvm_host_commands_receipt)
-				message(FATAL_ERROR "Prebuilt host tools use an incompatible host command backend; rebuild the host tools")
-			endif()
-		elseif (EXISTS "${HOST_TOOLS_BUILD_DIR}/llvm-host-commands")
-			message(FATAL_ERROR "Prebuilt host tools use LLVM commands; select DARLING_LLVM_HOST_COMMANDS=ON")
-		endif()
+		darling_host_commands_marker("${HOST_TOOLS_BUILD_DIR}" verify)
 		# every tool that is copied or imported below: a missing one would otherwise be skipped by a copy
 		# that is not checked, or fail much later in the build
 		foreach(tool
@@ -228,11 +216,7 @@ else()
 		if (NOT host_tools_build_res EQUAL 0)
 			message(FATAL_ERROR "Failed to build host tools for cross-compilation")
 		endif()
-		if (DARLING_LLVM_HOST_COMMANDS)
-			file(WRITE "${HOST_TOOLS_BUILD_DIR}/llvm-host-commands" "${llvm_host_commands_receipt}")
-		else()
-			file(REMOVE "${HOST_TOOLS_BUILD_DIR}/llvm-host-commands")
-		endif()
+		darling_host_commands_marker("${HOST_TOOLS_BUILD_DIR}" write)
 	endif()
 
 	file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ld64/src")

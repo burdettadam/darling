@@ -1,7 +1,7 @@
 # Build-machine command adapters. Keep Darling's existing tool names and paths
 # (including Clang's -B search), but invoke the LLVM tools under their real names:
-# llvm-ranlib and llvm-otool are multicall executables. The existing cctools
-# install-name editor remains responsible for all host Mach-O edits.
+# llvm-ranlib is a multicall executable. Keep the cctools install-name editor:
+# LLVM 22 rejects LC_SEGMENT_SPLIT_INFO in the prebuilt Swift dylibs.
 function(darling_add_llvm_host_commands ar_dir misc_dir)
     cmake_parse_arguments(HOST "THIN_ARCHIVES" "" "" ${ARGN})
     if (DARLING_HOST_LLVM_DIR)
@@ -63,5 +63,33 @@ function(darling_add_llvm_host_commands ar_dir misc_dir)
     # cctools misc provides the real compiled install_name_tool_host target.
     if (NOT TARGET install_name_tool_host)
         message(FATAL_ERROR "Missing retained cctools host install-name editor")
+    endif()
+endfunction()
+
+# Distinguish the corrected mixed toolchain from older artifacts whose
+# install-name editor is the incompatible LLVM adapter.
+function(darling_host_commands_marker directory operation)
+    set(marker "${directory}/llvm-host-commands")
+    set(identity "LLVM lipo/otool; cctools install-name-tool\n")
+    if (operation STREQUAL "write")
+        if (DARLING_LLVM_HOST_COMMANDS)
+            file(WRITE "${marker}" "${identity}")
+        else()
+            file(REMOVE "${marker}")
+        endif()
+    elseif (operation STREQUAL "verify")
+        if (DARLING_LLVM_HOST_COMMANDS)
+            if (NOT EXISTS "${marker}")
+                message(FATAL_ERROR "Prebuilt host tools do not declare the selected LLVM command backend")
+            endif()
+            file(READ "${marker}" actual)
+            if (NOT "${actual}" STREQUAL "${identity}")
+                message(FATAL_ERROR "Prebuilt host tools use an obsolete host command selection; rebuild the host tools")
+            endif()
+        elseif (EXISTS "${marker}")
+            message(FATAL_ERROR "Prebuilt host tools use LLVM commands; select DARLING_LLVM_HOST_COMMANDS=ON")
+        endif()
+    else()
+        message(FATAL_ERROR "Unknown host command marker operation: ${operation}")
     endif()
 endfunction()

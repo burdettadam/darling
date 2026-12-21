@@ -7,12 +7,14 @@
   first matching ELF dependency and optional/required output remain the same.
   Malformed, truncated and unterminated inputs now fail without partial output.
 - Host `lipo` selects LLVM by default; `llvm-otool` is exposed for inspection.
-  Keep the existing cctools host install-name editor for all inputs: LLVM's
-  editor passed synthetic fixtures but rejected a load command in the full
-  Swift prebuilt build. The pinned cctools-port fork skips only legacy host
-  lipo, retaining `stuff` for `ranlib` and the editor. Old mixed-backend tool
-  caches are rejected and must be rebuilt. No guest executable or linker is
-  switched.
+  The pinned cctools-port fork skips building the superseded host lipo, keeping
+  `stuff` for `ranlib` and the retained install-name editor. The full CLI build
+  in [sudo integration run #160](https://github.com/burdettadam/darling/actions/runs/50883906047)
+  showed that LLVM 22 rejects `LC_SEGMENT_SPLIT_INFO` (`0x1e`) when rewriting
+  prebuilt Swift dylibs. Keep `install_name_tool_host` on cctools until an LLVM
+  editor can preserve that command and its payload. Do not strip the command
+  or retry failed edits on possibly modified inputs. No guest executable or
+  linker is switched.
 - **Archive migration is not ready for production.** LLVM 19.1.7 correctly
   creates and indexes thin Darwin archives; lipo can assemble them into a fat
   archive. In contrast, feeding a fat object to `llvm-ar qc` followed by
@@ -28,8 +30,9 @@
   production linking. The adapters preserve argv[0] for LLVM multicall tools.
 - Cross-built host tools are configured by the separate host compiler and use
   its LLVM package; a prebuilt-tools directory must match the selected backend
-  and the host's installed LLVM tool paths. Reconfigure in a fresh build dir
-  when changing the backend.
+  and the host's installed LLVM tool paths. The exact backend marker rejects
+  older artifacts with the incompatible LLVM install-name adapter. Reconfigure
+  in a fresh build dir when changing the backend.
 
 ## Host qualification
 
@@ -48,13 +51,14 @@ python3 tools/host-llvm-toolchain/qualify.py --build build-host-llvm \
   --linker "$PWD/build-host-llvm/ld64/x86_64-apple-darwin-ld"
 ```
 
-The harness builds the same pinned ld64, archive tools, and LLVM misc adapters
-used by the production build. Test-only thin LLVM archive adapters are isolated
+The harness builds the same pinned ld64, archive tools, retained install-name
+editor, and LLVM misc adapters used by the production build. Test-only thin LLVM archive adapters are isolated
 from the cctools archive paths. The generated fixtures cover x86_64, i386,
 arm64, fat32/fat64 and synthetic big-endian Mach-O inputs. They use locally
 compiled objects and synthetic load commands, not Apple binaries. The tests
-also exercise the retained linker and the multiarch Clang driver. The optional
-`--baseline` path is a directory containing the old inspectors compiled at the
+also exercise the retained linker, multiarch Clang driver, and edits to a
+synthetic dylib carrying real segment-split metadata emitted by the pinned
+linker. The optional `--baseline` path is a directory containing the old inspectors compiled at the
 base commit; it checks exact legacy outputs for valid old-format fixtures.
 
 Host tests are not a substitute for a complete Darwin CLI build, packaging and

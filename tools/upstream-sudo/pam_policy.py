@@ -24,6 +24,11 @@ STACK = (
 )
 
 
+def required_modules():
+    """Ordered unique module inventory of the reviewed service stack."""
+    return tuple(dict.fromkeys(row[2] for row in STACK))
+
+
 def checksum(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -78,7 +83,7 @@ def expected_receipt(config):
         'configured_services': services,
         'services': {'etc/pam.d/' + name: {'sha256': checksum(data), 'mode': 0o644}
                      for name in services},
-        'modules': sorted({row[2] for row in STACK}),
+        'modules': sorted(required_modules()),
         'session_scope': 'utmpx accounting when PAM_TTY is supplied; no nonterminal accounting',
     }
 

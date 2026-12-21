@@ -1068,6 +1068,8 @@ class ContractTests(unittest.TestCase):
                 ('push', '[ci returning-and-user] [ci returning-generator-benchmark] [ci selected-group]', ['']),
                 ('push', six, six_lanes),
                 ('push', critical, critical_lanes),
+                ('push', critical + ' [ci timing-profile-only]', ['timing-profile']),
+                ('push', critical + ' [ci authority-cache-only]', ['authority-cache']),
                 ('push', '[ci critical-path-benchmark]', ['']),
                 ('push', critical + ' [ci ordinary-group]', ['']),
                 ('workflow_dispatch', critical, ['']),
@@ -1105,6 +1107,15 @@ class ContractTests(unittest.TestCase):
                  '"0x3" [label="all"]\n"0x1" -> "0x2"\n"0x2" -> "0x3"\n}')
         self.assertEqual(diagnostic['critical_path'](graph, {'a': 2, 'b': 3}),
                          (5, [('a', 2), ('b', 3)]))
+        # Real Ninja GraphViz emits a sibling output without a node label.
+        graph = ('digraph ninja {\n"0x1" [label="input"]\n"0x2" [label="rule", shape=ellipse]\n'
+                 '"0x3" [label="out"]\n"0x4" [label="all"]\n'
+                 '"0x1" -> "0x2" [arrowhead=none]\n"0x2" -> "0x3"\n'
+                 '"0x2" -> "0x5"\n"0x3" -> "0x4" [label=" phony"]\n}')
+        self.assertEqual(diagnostic['critical_path'](graph, {'input': 2, 'out': 7, 'rule': 99}),
+                         (9, [('input', 2), ('out', 7)]))
+        with self.assertRaises(ValueError):
+            diagnostic['critical_path'](graph.replace('"0x1" ->', '"0x6" ->'), {'out': 7})
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'guest-input.json').write_bytes(b'input')
@@ -1182,7 +1193,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in ('icu-pipe', 'cmake-cache', 'server-cache') else '')
                 self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
         for lane in ('critical-baseline', 'icu-pch', 'libcxx-cache', 'server-objects',
-                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile'):
+                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache'):
             with self.subTest(critical_lane=lane):
                 def selected(key):
                     return evaluate(key, 'push', 'selected',
