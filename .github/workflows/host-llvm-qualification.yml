@@ -23,12 +23,17 @@ jobs:
             src/buildtools
             src/external/cctools-port
             tools/host-llvm-toolchain
+            src/libelfloader/wrapgen
+            src/startup/mldr/elfcalls
+            tools/debian
+            tools/ci
+            tests
       - name: Prepare native compiler and pinned linker
         run: |
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo -n apt-get update
-          sudo -n apt-get install --no-install-recommends -y clang llvm-dev cmake make python3
+          sudo -n apt-get install --no-install-recommends -y clang llvm-dev cmake make python3 libelf-dev libavcodec-dev pkg-config dpkg-dev zlib1g-dev
           git submodule update --init --depth 1 src/external/cctools-port
           llvm-config --version
           clang --version
@@ -46,3 +51,8 @@ jobs:
           python3 tools/host-llvm-toolchain/qualify.py \
             --build "$RUNNER_TEMP/host-llvm" --clang "$(command -v clang)" \
             --linker "$RUNNER_TEMP/host-llvm/ld64/x86_64-apple-darwin-ld"
+      - name: Qualify Debian dependency metadata and split-build cache
+        run: |
+          set -euo pipefail
+          CC=clang CXX=clang++ DARLING_HOST_LLVM_DIR="$(llvm-config --cmakedir)" tools/debian/test-elf-wrapper-deps
+          python3 tests/subrepo-ci.py Modes

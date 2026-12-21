@@ -563,15 +563,25 @@ class Modes(unittest.TestCase):
         self.assertEqual([ci.layer_of(self.UNITS, u) for u in ("tools", "core", "app")], [0, 1, 2])
 
     def test_the_tools_job_builds_the_tools_in_a_cross_build(self):
-        self.assertEqual(self.args(["tools"]), ["-G", "Ninja", "-DDARLING_ARCHS=a", "-DDARLING_CROSS_BUILD=ON"])
+        self.assertEqual(self.args(["tools"]), ["-G", "Ninja", "-DDARLING_ARCHS=a", "-DDARLING_CROSS_BUILD=ON", "-DDARLING_LLVM_HOST_COMMANDS=ON"])
 
     def test_the_core_job_uses_the_tools_and_exports_itself(self):
         self.assertEqual(self.args(["core"]), ["-G", "Ninja", "-DDARLING_ARCHS=a", "-DDARLING_CROSS_BUILD=ON",
+                                              "-DDARLING_LLVM_HOST_COMMANDS=ON",
                                               "-DDARLING_PREBUILT_TOOLS_DIR=/t", "-DDARLING_EXPORT_UNITS=c"])
 
     def test_a_consumer_imports_the_core(self):
         self.assertEqual(self.args(["app"]), ["-G", "Ninja", "-DDARLING_ARCHS=a", "-DDARLING_CROSS_BUILD=ON",
+                                              "-DDARLING_LLVM_HOST_COMMANDS=ON",
                                              "-DDARLING_PREBUILT_TOOLS_DIR=/t", "-DDARLING_PREBUILT_UNITS=c"])
+
+    def test_host_tool_cache_carries_llvm_backend(self):
+        for triple in ci.TRIPLES.values():
+            names = {name.format(t=triple) for name in ci.HOST_TOOLS}
+            self.assertIn("llvm-host-commands", names)
+            self.assertIn("misc/" + triple + "-otool", names)
+            self.assertIn("misc/lipo", names)
+            self.assertIn("misc/" + triple + "-install_name_tool", names)
 
     def test_the_build_tree_pack_drops_objects_and_keeps_listed_ones(self):
         with tempfile.TemporaryDirectory() as root:
