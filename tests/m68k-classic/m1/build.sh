@@ -3,7 +3,7 @@
 # Builds the M1 fixture, a classic Mac OS application written in 68k assembly (our own source), and checks its
 # structure on the host. Running it needs Launch68kApp (plan row L5) and is not part of this script yet.
 #
-#   build.sh [OUTDIR]
+#   build.sh [OUTDIR] (requires Python 3 with pyelftools)
 #
 # OUTDIR (default $M68K_BUILD_DIR/m1, then $HOME/.cache/m68k-build/m1) receives codeN.bin (the raw segments), m1.rsrc
 # (the resource fork as a plain file, which Darling's Resource Manager opens) and m1 (the empty data fork).
@@ -32,15 +32,7 @@ OUT=$(cd "$OUT" && pwd)
 # .text (an empty .data or .bss is allowed) or any content outside .text is a bug.
 for n in 0 1 2 3; do
 	"$TC/m68k-elf-as" -m68030 --register-prefix-optional -I "$HERE" -o "$OUT/code$n.o" "$HERE/code$n.s"
-	command -v readelf > /dev/null || die "readelf (host binutils) not found"
-	[[ $(readelf -r "$OUT/code$n.o") != *"Relocation section"* ]] || die "code$n.o has relocations"
-	readelf -SW "$OUT/code$n.o" | sed -nE 's/^ *\[ *[0-9]+\] +//p' | while read -r name type addr off size rest; do
-		case $name in
-		NULL | .text | .symtab | .strtab | .shstrtab) ;;
-		.data | .bss) [[ $((16#$size)) -eq 0 ]] || die "code$n.o has a non-empty $name" ;;
-		*) die "code$n.o has an unexpected section $name" ;;
-		esac
-	done
+	python3 -I "$HERE/check-object.py" "$OUT/code$n.o"
 	"$TC/m68k-elf-ld" -Ttext=0 --entry=0 -o "$OUT/code$n.elf" "$OUT/code$n.o"
 	"$TC/m68k-elf-objcopy" -O binary -j .text "$OUT/code$n.elf" "$OUT/code$n.bin"
 	"$TC/m68k-elf-objcopy" -O binary "$OUT/code$n.elf" "$OUT/code$n.all"

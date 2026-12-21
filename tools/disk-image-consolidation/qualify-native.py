@@ -17,9 +17,12 @@ check = fixtures["check"]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dmg-source", type=Path, required=True,
+                        help="directory of the pinned darling-dmg source with the candidate patch applied")
     parser.add_argument("--cflags", default=None)
     parser.add_argument("--libs", default=None)
     args = parser.parse_args()
+    src = args.dmg_source.resolve() / "src"
     def flags(value, kind):
         if value is not None:
             return shlex.split(value)
@@ -30,7 +33,7 @@ def main():
         binary = work / "probe"
         subprocess.run([os.environ.get("CXX", "c++"), "-std=c++17", "-Wall",
                         "-Wextra", "-Werror", *flags(args.cflags, "--cflags"),
-                        HERE / "native-partitions.cpp", HERE / "test-native-partitions.cpp",
+                        "-I", src, src / "native-partitions.cpp", HERE / "test-native-partitions.cpp",
                         "-o", binary, *flags(args.libs, "--libs")], check=True)
 
         def read(path, *, offset=0, length=None, sector=512, unlink=False, reject=False):

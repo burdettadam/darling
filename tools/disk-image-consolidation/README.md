@@ -86,8 +86,9 @@ References:
 
 ## Native adapter milestone
 
-The C++ implementation in `native-partitions.cpp` is a host-side candidate,
-not wired into the production guest library. It uses the public libblkid
+The C++ adapter is staged in the pinned darling-dmg source via
+`darling-dmg-native.patch`; all native and guest tests now exercise that
+same implementation. It uses the public libblkid
 API directly (LGPL-2.1-or-later, dynamically linked). It owns its probe and
 an independent read-only description of the admitted regular file, preserves
 the caller's file position, returns on-disk partition numbers and UTF-8
@@ -96,7 +97,7 @@ names, and bounds every returned byte range to the admitted image.
 With development files installed (Debian: libblkid-dev and pkg-config):
 
 ```sh
-python3 tools/disk-image-consolidation/qualify-native.py
+python3 tools/disk-image-consolidation/qualify-native.py --dmg-source src/external/darling-dmg
 ```
 
 On Debian 13 the native test used libblkid 2.41.5, the corresponding upstream
@@ -252,3 +253,10 @@ path and guest copy), and attachment/detachment and license regressions
 passed. Volume xattr tests failed because getfattr was not installed.
 Install the runner's attr package, check getfattr before the build, and
 repeat the complete guest gate. This is not yet selected-authority proof.
+
+The standalone probe prototype was byte-identical to the staged adapter.
+Remove both duplicate prototype source files; native qualification now
+compiles the real staged source instead. The original GPT/APM readers
+are still necessary for unsupported sizes, geometries and build targets.
+
+Synchronized candidate to sudo-managed-exec at c5a37f7247568bd52b5b00134bd4e226754ec7dc; both disk-image dependency pins are unchanged.

@@ -39,7 +39,7 @@ jobs:
           cmake --build "$RUNNER_TEMP/dmg-host-isolation" --target darling-dmg-probe-elf --parallel 2
           file "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
           test "$(nm -D --defined-only "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | awk '{print $3}')" = darling_dmg_probe_snapshot
-          python3 tools/disk-image-consolidation/qualify-native.py
+          python3 tools/disk-image-consolidation/qualify-native.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --snapshot --dmg-source "$d"
           bash tools/disk-image-consolidation/qualify-managed.sh src/external/darlingserver "$d"
