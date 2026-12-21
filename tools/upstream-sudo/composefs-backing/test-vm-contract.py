@@ -788,7 +788,7 @@ class ContractTests(unittest.TestCase):
         merged = (api.SELECTED_MERGE_REF, api.MANAGED_EXEC_WORKFLOW)
         childexec = (api.SELECTED_CHILD_EXEC_REF, api.MANAGED_EXEC_WORKFLOW)
         initial = {'authority': True, 'server_startup': True, 'initial_macho': True}
-        for pair in (original, managed, xar, selected, merged, childexec):
+        for pair in (original, managed, xar, (api.ELF_CORE_REF, managed[1]), selected, merged, childexec):
             with self.subTest(pair=pair):
                 self.assertTrue(api.workflow_allowed(*pair, **initial))
         for pair in ((original[0], managed[1]), (managed[0], original[1]),
@@ -843,7 +843,7 @@ class ContractTests(unittest.TestCase):
         self.assertIsNotNone(name)
         self.assertIsNotNone(branch)
         refs = ['refs/heads/' + item.strip() for item in branch.group(1).split(',')]
-        self.assertEqual(refs, [api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF])
+        self.assertEqual(refs, [api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF, api.ELF_CORE_REF])
         pair = (refs[0], name.group(1))
         self.assertEqual(pair, (api.MANAGED_EXEC_REF, api.MANAGED_EXEC_WORKFLOW))
         self.assertTrue(api.workflow_allowed(*pair, authority=True, server_startup=True, initial_macho=True))
