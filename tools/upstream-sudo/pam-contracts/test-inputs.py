@@ -135,6 +135,15 @@ class Inputs(unittest.TestCase):
         self.receipt.write_text(json.dumps(result, sort_keys=True) + "\n")
         return result
 
+    def test_module_inventory_matches_reviewed_service(self):
+        # Keep a literal independent expected set; installed input inspection
+        # still resolves and hashes actual modules and their dependencies.
+        self.assertEqual(inputs.MODULES, (
+            "/usr/lib/pam/pam_opendirectory.so.2",
+            "/usr/lib/pam/pam_deny.so.2",
+            "/usr/lib/pam/pam_uwtmp.so.2",
+        ))
+
     def test_exact_public_receipt_covers_profiles_signed_plugins_and_transitive_frameworks(self):
         result = self.snapshot()
         self.assertEqual(inputs.verify(*self.arguments, self.receipt), result)

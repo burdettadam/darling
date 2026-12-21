@@ -86,9 +86,8 @@ References:
 
 ## Native adapter milestone
 
-The C++ adapter is staged in the pinned darling-dmg source via
-`darling-dmg-native.patch`; all native and guest tests now exercise that
-same implementation. It uses the public libblkid
+The C++ adapter now lives in the pinned darling-dmg fork. Native and guest
+tests exercise the same clean, committed implementation. It uses the public libblkid
 API directly (LGPL-2.1-or-later, dynamically linked). It owns its probe and
 an independent read-only description of the admitted regular file, preserves
 the caller's file position, returns on-disk partition numbers and UTF-8
@@ -134,12 +133,12 @@ installed in this environment, so this is source/API evaluation, not
 runtime equivalence.
 
 The fork `https://github.com/burdettadam/darling-dmg` has been created.
-Until its write access is available, keep the independent host candidate
-on this branch; do not repin the production submodule to unqualified code.
+Initially, missing write access kept the independent host candidate
+on this branch. The durable fork delivery section records the resolved pin.
 
 ### Raw constructor integration candidate
 
-The staged patch is against darling-dmg commit
+The original staging patch was against darling-dmg commit
 `9d7746732abe719245ecec4e1155fb37e4e5ff22`. It integrates libblkid into the
 native standalone raw GPT/APM constructors behind `WITH_NATIVE_BLKID=ON`.
 The guest build explicitly rejects that option; a separate opt-in snapshot
@@ -159,12 +158,12 @@ standalone build and existing guest disk-image regressions. A guest regression
 pass does **not** qualify the native backend inside Darling: passing a
 guest descriptor to native libblkid is invalid for managed authority files.
 The separately qualified snapshot transport below avoids native descriptor
-export entirely. No production submodule pin change
-or removal of the legacy code is proposed by this candidate.
+export entirely. That original candidate did not change the production
+submodule pin or remove the legacy code.
 
-The patch is a temporary integration staging mechanism while the upstream
-fork cannot be written through the GitHub integration. Apply it only to the
-pinned commit, and remove it after the equivalent fork commit is published.
+The temporary integration patch was removed after the equivalent fork
+commit was published. Historical qualification logs bind that former patch;
+current logs bind the clean gitlink and the complete disk source tree.
 
 
 ### Guest snapshot transport candidate
@@ -198,8 +197,7 @@ managed-authority lease routing; that needs a selected-authority VM gate.
 **Optional build requirements:** on Debian/Ubuntu use the host
 `libblkid-dev` and `pkg-config` packages (the native adapter was qualified
 on Ubuntu 24.04 and Debian 13; the guest workflow uses Ubuntu 26.04).
-After initializing the pinned submodule, apply this branch's
-`darling-dmg-native.patch` inside it before configuring the optional
+After initializing the pinned fork submodule, configure the optional
 CMake flag. The default build remains dependency-free with respect to
 libblkid. No private Apple code was used; implementation uses the existing
 Darling Reader interface, public libblkid and Linux memfd interfaces.
@@ -210,7 +208,7 @@ Qualification base synchronized to active sudo work: `work/sudo-managed-exec` at
 ### Managed-authority component qualification
 
 Run `bash tools/disk-image-consolidation/qualify-managed.sh src/external/darlingserver src/external/darling-dmg`
-after the candidate patch is applied. This compiles the exact pinned
+from the clean pinned fork. This compiles the exact pinned
 DarlingServer authority sources and real snapshot adapter, with no substitute
 filesystem implementation. The test uses a seeded read-only authority,
 recorded guest permissions, and an admitted object reference; a Reader
@@ -296,8 +294,8 @@ read-only copy for each case and records the signed Mach-O parser, its
 private dylib, the generated ELF wrapper, and host bridge imports and
 hashes as the first selected-payload packaging evidence. These receipts
 do not authorize any new runtime library, privilege or default change.
-The fork write attempt still returned HTTP 403; the patch stays staged
-against the existing darling-dmg pin until that access is available.
+At that qualification checkpoint, the fork write attempt returned HTTP 403;
+the durable fork delivery section records how it was subsequently resolved.
 
 Run 50852787840 passed both jobs and all 24 direct guest parser cases,
 including a guest-created read-only copy for each fixture. This evidence
@@ -378,3 +376,20 @@ libblkid correctly refused the host fallback. Eight local packaging controls
 passed. Real same-build CLI packaging is covered by the subsequent hosted
 guest job. This preflight still does not admit the joined payload, bind the
 selected execution profile, or qualify the parser under managed authority.
+
+
+### Durable fork delivery
+
+The connector access issue was resolved on 2026-12-21. The fork branch
+`work/disk-image-consolidation` now contains
+`d9f37b243bbf01e68504d585444d9b6538a133ff`. Its tree
+`9aa1143f363748fc086c33c9ece0028f4f201929` is exactly the tree obtained
+by applying the previously qualified adapter patch to the old
+`9d7746732abe719245ecec4e1155fb37e4e5ff22` gitlink. The main repository
+selects the fork explicitly, pins that commit and no longer applies
+or maintains a duplicate patch. Dependency receipts require a clean
+checkout matching the actual gitlink and include its commit and tree.
+This makes the parser eligible for the initial-Mach-O clean source
+inventory without bypassing repository checks. The opt-in setting and
+legacy compatibility fallbacks remain unchanged pending selected parser
+runtime qualification.

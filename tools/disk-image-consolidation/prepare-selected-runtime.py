@@ -146,8 +146,7 @@ def main():
                        args.build_root.resolve(strict=True), args.stage, Path(patchelf))
     checkout = HERE.parents[1]
     receipt.update(source_sha=inspector.git_commit(checkout),
-                   disk_source_sha=inspector.git_commit(checkout / 'src/external/darling-dmg'),
-                   adapter_patch=inspector.record(HERE / 'darling-dmg-native.patch'))
+                   **inspector.pinned_disk_source(checkout))
     print(json.dumps(receipt, sort_keys=True, indent=2))
 
 

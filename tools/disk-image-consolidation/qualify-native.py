@@ -18,7 +18,7 @@ check = fixtures["check"]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dmg-source", type=Path, required=True,
-                        help="directory of the pinned darling-dmg source with the candidate patch applied")
+                        help="directory of the pinned darling-dmg fork source")
     parser.add_argument("--cflags", default=None)
     parser.add_argument("--libs", default=None)
     args = parser.parse_args()

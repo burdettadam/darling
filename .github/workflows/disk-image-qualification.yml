@@ -38,8 +38,8 @@ jobs:
           python3 tools/configure-submodule-remotes.py
           git submodule update --init --depth 1 src/external/darling-dmg src/external/darlingserver
           d=src/external/darling-dmg
-          git -C "$d" apply --check "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
-          git -C "$d" apply "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
+          test "$(git -C "$d" rev-parse HEAD)" = "$(git rev-parse HEAD:src/external/darling-dmg)"
+          test -z "$(git -C "$d" status --porcelain --untracked-files=no)"
           cmake -S tools/disk-image-consolidation/native-build-test -B "$RUNNER_TEMP/dmg-host-isolation"
           cmake --build "$RUNNER_TEMP/dmg-host-isolation" --target darling-dmg-probe-elf --parallel 2
           file "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
@@ -92,10 +92,12 @@ jobs:
           bash tools/upstream-sudo/pull-submodule-lfs.sh
           git submodule status --recursive | tee "$RUNNER_TEMP/disk-image-submodules.txt"
           if grep -E '^[-+U]' "$RUNNER_TEMP/disk-image-submodules.txt"; then exit 1; fi
-      - name: Stage the adapter and guest snapshot transport
+      - name: Verify the clean pinned adapter and guest snapshot transport
         run: |
-          git -C src/external/darling-dmg apply --check "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
-          git -C src/external/darling-dmg apply "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
+          set -euo pipefail
+          d=src/external/darling-dmg
+          test "$(git -C "$d" rev-parse HEAD)" = "$(git rev-parse HEAD:src/external/darling-dmg)"
+          test -z "$(git -C "$d" status --porcelain --untracked-files=no)"
       - name: Install project build dependencies
         run: |
           set -euo pipefail

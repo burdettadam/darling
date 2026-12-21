@@ -85,8 +85,13 @@ trap cleanup EXIT
 assert_stopped
 
 ln -s "$DARLING_ROOT/Library/Developer/DarlingCLT/usr/bin/ld" "$work/build/toolchain/ld"
+# A single strict-POSIX object supplies the installed-group reader to the
+# privilege and fork fixtures. The Darwin-extension callers must not compile
+# that translation unit with their own feature macros.
+BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
+    -c "$recipe/credential-boundaries/installed-groups.c" -o "$work/bin/installed-groups.o"
 BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
-    "$contracts/guest-privileges.c" -Wl,-syslibroot,"$DARLING_ROOT" \
+    "$contracts/guest-privileges.c" "$work/bin/installed-groups.o" -Wl,-syslibroot,"$DARLING_ROOT" \
     -o "$work/bin/guest-privileges"
 "$SIGNER" "$work/bin/guest-privileges"
 BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
@@ -322,7 +327,7 @@ prepare_fork_boundary() {
     [[ ! -e "$DARLING_ROOT$fork_boundary_guest_dir" && ! -L "$DARLING_ROOT$fork_boundary_guest_dir" ]] || return 1
     BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
         "$recipe/credential-boundaries/fork-boundary.c" \
-        "$recipe/credential-boundaries/installed-groups.c" \
+        "$work/bin/installed-groups.o" \
         -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/fork-boundary" || return
     "$SIGNER" "$work/bin/fork-boundary" || return
     sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$fork_boundary_guest_dir" || return
