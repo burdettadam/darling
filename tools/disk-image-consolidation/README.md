@@ -202,3 +202,5 @@ After initializing the pinned submodule, apply this branch's
 CMake flag. The default build remains dependency-free with respect to
 libblkid. No private Apple code was used; implementation uses the existing
 Darling Reader interface, public libblkid and Linux memfd interfaces.
+
+Qualification base synchronized to active sudo work: `work/sudo-managed-exec` at `789af77599202b7fd7108c9a85204bc67d7e8516`. The darling-dmg pin remains unchanged.

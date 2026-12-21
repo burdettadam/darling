@@ -19,6 +19,5 @@ void publishReceiptPair(const std::string& directory,const std::string& identifi
                         const ReceiptPair& pair);
 void replayReceiptPair(const std::string& directory,const std::string& identifier,
                        const ReceiptSnapshot& snapshot,bool finish);
-std::string phaseName(Phase phase);
 }
 #endif

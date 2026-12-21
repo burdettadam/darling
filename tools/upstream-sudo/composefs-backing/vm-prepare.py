@@ -44,6 +44,24 @@ def matching_initrd_seed(work, value, seed_sha, packages):
     return image
 
 
+def package_catalog(raw):
+    """Project exact SHA-256 identities from this guest's refreshed APT indexes."""
+    result = {}
+    for paragraph in raw.decode('utf-8').split('\n\n'):
+        fields = {}
+        for line in paragraph.splitlines():
+            if ': ' in line and not line.startswith((' ', '\t')):
+                name, value = line.split(': ', 1)
+                fields[name] = value
+        if not all(key in fields for key in ('Package', 'Version', 'Architecture', 'Size', 'SHA256')):
+            continue
+        if not fields['Size'].isdigit() or not re.fullmatch('[0-9a-f]{64}', fields['SHA256']):
+            continue
+        identity = tuple(fields[key] for key in ('Package', 'Version', 'Architecture'))
+        result.setdefault(identity, set()).add((int(fields['Size']), fields['SHA256']))
+    return result
+
+
 class Preparation(shared.Preparation):
     """Adapt only the fixed payload, packages and ext4 feature of shared staging."""
     def __init__(self, args, report, value, probe, runtime, consumer, helper,
@@ -62,6 +80,54 @@ class Preparation(shared.Preparation):
             name = 'opt/composefs-input.json'
         return super().inside(name)
 
+    def import_package_archives(self, seed_sha):
+        seed = self.work / 'apt-seed'
+        raw = regular(seed / 'manifest.json', shared.MAX_SOURCE, contents=True)
+        require(digest(raw) == seed_sha, 'package seed manifest differs')
+        rows = json.loads(raw)
+        contract_api.validate_package_archive_manifest(rows)
+        if not rows:
+            return 0
+        names = sorted({contract_api.package_archive_identity(name)[0] for name in rows})
+        # APT has just completed its independently authenticated index update.
+        # Do not trust the previous run's package catalog or even its hashes
+        # unless the fresh package version, architecture, size and SHA-256 match.
+        super().chroot('apt-seed-catalog', ['/usr/bin/apt-cache', 'show', *names], 60)
+        log = self.work / self.report['commands'][-1]['log']
+        catalog = package_catalog(regular(log, shared.MAX_LOG, contents=True))
+        reused = 0
+        for name, value in rows.items():
+            identity = contract_api.package_archive_identity(name)
+            expected = (value['bytes'], value['sha256'])
+            if catalog.get(identity) != {expected}:
+                continue
+            data = regular(seed / name, contract_api.MAX_PACKAGE_ARCHIVE, contents=True)
+            require(value == {'bytes': len(data), 'sha256': digest(data)}, 'seed package archive differs')
+            destination = self.inside('var/cache/apt/archives/' + name)
+            if not destination.exists() and not destination.is_symlink():
+                shared.write_new(destination, data, 0o644)
+                reused += 1
+        return reused
+
+    def export_package_archives(self):
+        destination = self.work / 'apt-export'
+        destination.mkdir(mode=0o700)
+        archives = self.inside('var/cache/apt/archives')
+        require(archives.resolve(strict=True) == archives and archives.is_dir(), 'noncanonical APT archive directory')
+        rows, total = {}, 0
+        for path in sorted(archives.glob('*.deb')):
+            contract_api.package_archive_identity(path.name)
+            require(len(rows) < contract_api.MAX_PACKAGE_COUNT, 'too many guest package archives')
+            data = regular(path, contract_api.MAX_PACKAGE_ARCHIVE, contents=True)
+            total += len(data)
+            require(total <= contract_api.MAX_PACKAGE_ARCHIVES, 'guest package archive bytes exceed bound')
+            shared.write_new(destination / path.name, data, 0o444)
+            os.chown(destination / path.name, self.args.owner_uid, self.args.owner_gid)
+            rows[path.name] = {'bytes': len(data), 'sha256': digest(data)}
+        os.chown(destination, self.args.owner_uid, self.args.owner_gid)
+        contract_api.validate_package_archive_manifest(rows)
+        return rows
+
     def chroot(self, name, arguments, seconds=60):
         if name == 'apt-update':
             # Skip translations, AppStream catalogs and command suggestions.
@@ -79,6 +145,15 @@ class Preparation(shared.Preparation):
             # The compiler and runtime archives can take longer than the
             # indexes on slow mirrors. Keep the outer preparation deadline.
             seconds = max(seconds, 420)
+            if getattr(self.args, 'package_archive_experiment', False):
+                seed_sha = getattr(self.args, 'package_archive_seed_sha256', None)
+                if seed_sha:
+                    self.report['package_archives_seeded'] = self.import_package_archives(seed_sha)
+                else:
+                    # Export only the downloaded .deb bytes, never the fresh
+                    # guest root, indexes, keyrings, dpkg state or receipts.
+                    super().chroot('apt-download-only', arguments + ['--download-only'], seconds)
+                    self.report['package_archive_export'] = self.export_package_archives()
         elif name == 'dracut' and getattr(self.args, 'initrd_seed_sha256', None):
             inventories = [row for row in self.report['commands'] if row.get('name') == 'package-inventory']
             require(len(inventories) == 1 and inventories[0].get('exit_code') == 0,
@@ -188,6 +263,9 @@ def invocation(args):
     require(stat.S_ISDIR(state.st_mode) and (state.st_uid, state.st_gid) == (args.owner_uid, args.owner_gid) and
             stat.S_IMODE(state.st_mode) == 0o700, 'work must be private to its ordinary owner')
     require(re.fullmatch('[0-9a-f]{64}', args.input_sha256), 'invalid invocation digest')
+    require(not getattr(args, 'package_archive_seed_sha256', None) or
+            (getattr(args, 'package_archive_experiment', False) and
+             re.fullmatch('[0-9a-f]{64}', args.package_archive_seed_sha256)), 'invalid package archive experiment seed')
     shared.mount_paths()
     require(all(not (args.work / name).exists() and not (args.work / name).is_symlink()
                 for name in ('rootfs', 'base.raw', 'kernel', 'initrd', 'kernel.config', 'prepare-report.json')) and
@@ -333,6 +411,8 @@ if __name__ == '__main__':
     parser.add_argument('--input-sha256', required=True)
     parser.add_argument('--owner-uid', type=int, required=True)
     parser.add_argument('--owner-gid', type=int, required=True)
+    parser.add_argument('--package-archive-experiment', action='store_true')
+    parser.add_argument('--package-archive-seed-sha256')
     parser.add_argument('--pristine-packages-first', action='store_true',
                         help='prepare fresh guest packages before staging any invocation payload')
     parser.add_argument('--initrd-seed-sha256', help='same-run boot archive manifest digest; fresh package inventory must match')
