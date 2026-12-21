@@ -20,8 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sudo apt-get update
-          sudo apt-get install -y python3-pyelftools binutils-m68k-linux-gnu bison cmake ninja-build libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
+          # This check needs only Ubuntu packages, even when an unrelated
+          # preconfigured runner repository is unavailable.
+          apt_options=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources
+                       -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
+          sudo apt-get "${apt_options[@]}" update
+          sudo apt-get "${apt_options[@]}" install -y python3-pyelftools binutils-m68k-linux-gnu bison cmake ninja-build libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
           git fetch --depth=1 origin 1b8a6f70e62b3bf554cddd19e9be363b5de7b155
           git show FETCH_HEAD:tests/mldr/make-i386-macho.py > "$RUNNER_TEMP/original.py"
           printf '.globl _start\n_start: nop\n.data\n.long 42\n.bss\n.space 8192\n' | as --32 -o fixture.o
