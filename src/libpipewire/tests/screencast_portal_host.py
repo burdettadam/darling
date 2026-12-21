@@ -32,7 +32,7 @@ PROBE = r"""
 #include <sys/wait.h>
 #include <unistd.h>
 
-enum { PORTAL_OK, PORTAL_DENY, PORTAL_CANCEL, PORTAL_NO_STREAMS };
+enum { PORTAL_OK, PORTAL_DENY, PORTAL_CANCEL, PORTAL_SILENT, PORTAL_NO_STREAMS };
 
 #define SCREENCAST_IFACE "org.freedesktop.portal.ScreenCast"
 #define REQUEST_IFACE "org.freedesktop.portal.Request"
@@ -305,7 +305,7 @@ static void serve_portal(int mode, int ready_fd)
 				{
 					if (mode == PORTAL_DENY) send_response(connection, 2, NULL);
 					else if (mode == PORTAL_CANCEL) send_response(connection, 1, NULL);
-					else send_response(connection, 0, build_create_response);
+					else if (mode != PORTAL_SILENT) send_response(connection, 0, build_create_response);
 				}
 				else if (dbus_message_is_method_call(message, SCREENCAST_IFACE, "SelectSources"))
 					send_response(connection, 0, NULL);
@@ -416,7 +416,8 @@ int main(int argc, char **argv)
 		if (session)
 		{
 			CHECK(darling_screencast_session_fd(session) >= 0);
-			CHECK(fcntl(darling_screencast_session_fd(session), F_GETFD) >= 0);
+			int flags = fcntl(darling_screencast_session_fd(session), F_GETFD);
+			CHECK(flags >= 0 && (flags & FD_CLOEXEC));
 			streams = darling_screencast_session_streams(session, &stream_count);
 			CHECK(stream_count == 1);
 			if (stream_count == 1)
@@ -445,6 +446,13 @@ int main(int argc, char **argv)
 		CHECK(strcmp(lines[6], "OpenPipeWireRemote\t" SESSION_PATH) == 0);
 		CHECK(strcmp(lines[7], "Close\t" SESSION_PATH) == 0);
 	}
+	stop_portal(portal);
+
+	reset();
+	portal = start_portal(PORTAL_SILENT);
+	CHECK(portal > 0);
+	CHECK(darling_screencast_session_create(&api, &config,
+		&(struct darling_screencast_session *) { NULL }) == DARLING_SCREENCAST_NOT_AVAILABLE);
 	stop_portal(portal);
 
 	reset();

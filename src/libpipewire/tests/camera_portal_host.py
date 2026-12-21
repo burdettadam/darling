@@ -31,7 +31,7 @@ PROBE = r"""
 #include <sys/wait.h>
 #include <unistd.h>
 
-enum { PORTAL_PRESENT, PORTAL_ABSENT, PORTAL_DENY, PORTAL_CANCEL, PORTAL_ERROR };
+enum { PORTAL_PRESENT, PORTAL_ABSENT, PORTAL_DENY, PORTAL_CANCEL, PORTAL_SILENT, PORTAL_ERROR };
 
 static const char *bus_address;
 static char record_path[4096];
@@ -179,7 +179,8 @@ static void serve_portal(int mode, int ready_fd)
 						code = 1;
 					else if (mode == PORTAL_DENY)
 						code = 2;
-					send_response(connection, handle, code);
+					if (mode != PORTAL_SILENT)
+						send_response(connection, handle, code);
 				}
 				dbus_message_unref(reply);
 			}
@@ -271,7 +272,8 @@ int main(int argc, char **argv)
 	{
 		int fd = -1;
 		CHECK(darling_camera_portal_open_remote(&api, &fd) == DARLING_CAMERA_PORTAL_OK);
-		CHECK(fd >= 0 && fcntl(fd, F_GETFD) >= 0);
+		int flags = fcntl(fd, F_GETFD);
+		CHECK(fd >= 0 && flags >= 0 && (flags & FD_CLOEXEC));
 		if (fd >= 0) close(fd);
 	}
 	count = record_lines(lines, 8);
@@ -280,9 +282,17 @@ int main(int argc, char **argv)
 	{
 		CHECK(strcmp(lines[0], "Get\torg.freedesktop.portal.Camera\tIsCameraPresent") == 0);
 		CHECK(strncmp(lines[1], "AccessCamera\t", 13) == 0);
+		CHECK(strstr(lines[1], "_camera_") != NULL);
 		CHECK(strstr(lines[1], "a{sv}") != NULL && strlen(lines[1]) > 14);
 		CHECK(strcmp(lines[2], "OpenPipeWireRemote\ta{sv}") == 0);
 	}
+	stop_portal(portal);
+
+	/* A request handle without a Response is a failed call, not an absent portal. */
+	reset();
+	portal = start_portal(PORTAL_SILENT);
+	CHECK(portal > 0);
+	CHECK(darling_camera_portal_request_access(&api) == DARLING_CAMERA_PORTAL_FAILED);
 	stop_portal(portal);
 
 	/* A cancelled Request.Response is reported as cancellation. */
@@ -349,6 +359,7 @@ with tempfile.TemporaryDirectory(prefix="camera-portal-") as tmp:
         f"-I{os.path.join(root, 'src/libpipewire/include')}",
         f"-I{os.path.join(root, 'src/libdarlingdbus/include')}",
         probe_c,
+        os.path.join(root, "src/libpipewire/portal_common.c"),
         os.path.join(root, "src/libpipewire/camera_portal.c"),
         os.path.join(root, "src/libdarlingdbus/darling_dbus.c"),
         *flags.stdout.split(), "-ldl", "-lpthread", "-o", os.path.join(tmp, "probe"),
