@@ -184,3 +184,12 @@ jobs:
         fi
         export LD_LIBRARY_PATH=$(dirname "$fmt_lib")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
         FEXCORE_SOURCE_DIR=$FEX_SOURCE_DIR EMU_BACKEND_LIB=$RUNNER_TEMP/shim/libdarling-fexcore.so tests/mldr/run-emu-unit-tests.sh
+
+    - name: Compare guest failure with original ELF readers
+      if: failure() && github.ref == 'refs/heads/work/elf-core-emulators'
+      run: |
+        git fetch --depth=1 origin 3f6b0e21a1924249d641ed07cca0d11f4d4ffee1
+        git restore --source=FETCH_HEAD tests/mldr/{emu_i386_run.c,emu_x86_64_run.c,build-emu-i386-run.sh}
+        fmt_lib=$(find "$FEX_BUILD_DIR/fmt-prefix" -name 'libfmt.so*' -print -quit)
+        export LD_LIBRARY_PATH=$(dirname "$fmt_lib")
+        tests/mldr/run-emu-guest-tests.sh "$RUNNER_TEMP/shim/libdarling-fexcore.so"
