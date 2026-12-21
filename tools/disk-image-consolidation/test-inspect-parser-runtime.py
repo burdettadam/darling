@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Regression tests for the disk parser dependency inventory."""
+import argparse
 import importlib.util
+import os
 from pathlib import Path
+import shutil
 import struct
 import tempfile
 from types import SimpleNamespace
 import unittest
 
 spec = importlib.util.spec_from_file_location('disk_inventory', Path(__file__).with_name('inspect-parser-runtime.py'))
+ACTUAL_BRIDGE = None
 inventory = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(inventory)
 
@@ -78,10 +82,110 @@ class DependencyInventory(unittest.TestCase):
         self.assertFalse(result['complete'])
         self.assertTrue(any('escapes its root' in s for s in result['unresolved']))
 
+    def test_inventory_rejects_nonregular_inputs(self):
+        directory = Path(self.tmp.name)
+        alias = directory / 'parser-link'
+        alias.symlink_to(self.parser)
+        fifo = directory / 'pipe'
+        os.mkfifo(fifo)
+        empty = directory / 'empty'
+        empty.touch()
+        for path in (alias, fifo, empty, directory):
+            with self.subTest(path=path), self.assertRaises((OSError, ValueError)):
+                inventory.record(path)
+
     def test_wrong_parser_rejected(self):
         self.parser.write_bytes(image(2, command(14, '/usr/lib/dyld')))
         with self.assertRaisesRegex(ValueError, 'actual guest disk parser'):
             inventory.inspect_guest(self.root, self.parser)
+
+    def test_stage_guest_closure_and_alias(self):
+        observed = inventory.inspect_guest(self.root, self.parser)
+        destination = Path(self.tmp.name) / 'candidate'
+        result = inventory.stage_guest(self.root, self.parser, observed, destination)
+        self.assertEqual(result['files'], 5)
+        self.assertEqual(result['aliases'], 1)
+        self.assertEqual(inventory.inspect_guest(destination, destination / inventory.PARSER[1:]), observed)
+        self.assertEqual((destination / self.dep[1:]).readlink().as_posix(), self.target)
+        self.assertEqual((destination.stat().st_mode & 0o777), 0o700)
+
+    def test_incomplete_closure_refuses_staging(self):
+        (self.root / self.target[1:]).unlink()
+        observed = inventory.inspect_guest(self.root, self.parser)
+        destination = Path(self.tmp.name) / 'candidate'
+        with self.assertRaisesRegex(ValueError, 'Incomplete guest'):
+            inventory.stage_guest(self.root, self.parser, observed, destination)
+        self.assertFalse(destination.exists())
+
+    def test_changed_input_refuses_staging(self):
+        observed = inventory.inspect_guest(self.root, self.parser)
+        self.write(self.target, image(6, command(13, self.dep), command(12, self.wrapper)))
+        destination = Path(self.tmp.name) / 'candidate'
+        with self.assertRaisesRegex(ValueError, 'differs from inventory'):
+            inventory.stage_payload(self.root, self.parser, observed, {}, destination)
+        self.assertFalse(destination.exists())
+
+    def test_alias_mutation_refuses_staging(self):
+        observed = inventory.inspect_guest(self.root, self.parser)
+        alias = self.root / self.dep[1:]
+        alias.unlink()
+        alias.symlink_to(self.wrapper)
+        destination = Path(self.tmp.name) / 'candidate'
+        with self.assertRaisesRegex(ValueError, 'Guest alias changed'):
+            inventory.stage_payload(self.root, self.parser, observed, {}, destination)
+        self.assertFalse(destination.exists())
+
+    def test_existing_destination_is_not_overwritten(self):
+        observed = inventory.inspect_guest(self.root, self.parser)
+        destination = Path(self.tmp.name) / 'candidate'
+        destination.mkdir()
+        (destination / 'sentinel').write_text('keep')
+        with self.assertRaises(FileExistsError):
+            inventory.stage_payload(self.root, self.parser, observed, {}, destination)
+        self.assertEqual((destination / 'sentinel').read_text(), 'keep')
+
+    def test_incomplete_native_closure_refuses_whole_payload(self):
+        observed = inventory.inspect_guest(self.root, self.parser)
+        host = {'needed': ['libblkid.so.1'], 'closure': {'libraries': {}}}
+        destination = Path(self.tmp.name) / 'candidate'
+        with self.assertRaisesRegex(ValueError, 'Incomplete native'):
+            inventory.stage_payload(self.root, self.parser, observed, host, destination)
+        self.assertFalse(destination.exists())
+
+    def test_guest_directory_alias_chain(self):
+        physical = self.root / 'usr/lib/physical'
+        physical.mkdir()
+        self.write('/usr/lib/physical/libfixture.1.dylib', image(6, command(13, self.dep)))
+        (self.root / 'usr/lib/alias').symlink_to('physical')
+        alias = self.root / self.dep[1:]
+        alias.unlink()
+        alias.symlink_to('alias/libfixture.1.dylib')
+        observed = inventory.inspect_guest(self.root, self.parser)
+        destination = Path(self.tmp.name) / 'candidate'
+        result = inventory.stage_guest(self.root, self.parser, observed, destination)
+        self.assertEqual(result['aliases'], 2)
+        self.assertEqual((destination / 'usr/lib/alias').readlink().as_posix(), 'physical')
+        self.assertEqual(inventory.inspect_guest(destination, destination / inventory.PARSER[1:]), observed)
+
+    def test_actual_host_bridge_stages_exact_closure(self):
+        if ACTUAL_BRIDGE is None:
+            self.skipTest('requires the real freshly built host bridge and protected system libraries')
+        bridge = self.root / inventory.HOST_BRIDGE[1:]
+        bridge.parent.mkdir()
+        shutil.copyfile(ACTUAL_BRIDGE, bridge)
+        observed = inventory.inspect_host(self.root, ACTUAL_BRIDGE, inventory.load_native())
+        destination = Path(self.tmp.name) / 'candidate'
+        result = inventory.stage_host(self.root, observed, destination)
+        self.assertEqual(result['files'], len(observed['closure']['libraries']) + 1)
+        self.assertEqual(inventory.record(destination / bridge.name), observed['bridge'])
+        for name, row in observed['closure']['libraries'].items():
+            self.assertEqual(inventory.record(destination / name),
+                             {key: row[key] for key in ('bytes', 'sha256')})
+
+    def test_noncanonical_payload_path_refused(self):
+        for name in ('../outside', '/usr/../outside', '/usr//lib', '/usr/./lib', '/'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                inventory.staged_path(self.root, name)
 
     def test_host_mismatch_rejected_before_inspector(self):
         self.write(inventory.HOST_BRIDGE, b'installed')
@@ -95,4 +199,8 @@ class DependencyInventory(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument('--host-bridge', type=Path)
+    args, remaining = parser.parse_known_args()
+    ACTUAL_BRIDGE = args.host_bridge.resolve(strict=True) if args.host_bridge else None
+    unittest.main(argv=[__file__, *remaining])

@@ -311,3 +311,18 @@ adapter patch. Unresolved guest imports are recorded as packaging blockers;
 they cannot be treated as a complete closure. The inventory is printed in
 the guest qualification job's log and does not authorize execution or
 change the selected VM's runtime packaging or the adapter default.
+
+### Unadmitted parser payload staging
+
+The inventory's optional `--stage` mode stages only a complete measured
+guest closure and the separately inspected native ELF bridge and library
+closure into a fresh private directory. It copies exact bounded files,
+recreates only the observed guest symlink chain after copying the real
+files, re-inspects the resulting guest closure, and verifies each native
+copy against its digest. Missing, changed or conflicting source files,
+unresolved imports, an existing destination or an incomplete native
+closure refuse staging. Failure removes the newly created partial tree.
+The hosted native job also tests the actual compiled host bridge against
+the protected Linux system libraries. The guest job stages after the
+existing parser regressions. Neither operation admits files to the
+selected authority or changes the selected VM, parser default or fallback.

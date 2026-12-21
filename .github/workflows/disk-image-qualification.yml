@@ -1,7 +1,7 @@
 name: Disk image qualification
 on:
   push:
-    branches: [work/disk-image-consolidation, work/sudo-managed-exec]
+    branches: [work/disk-image-consolidation, work/sudo-managed-exec, work/disk-image-payload-staging]
     paths:
       - 'tools/disk-image-consolidation/**'
       - '.github/workflows/disk-image-qualification.yml'
@@ -19,6 +19,7 @@ jobs:
     if: >-
       github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
       (github.ref == 'refs/heads/work/disk-image-consolidation' ||
+       github.ref == 'refs/heads/work/disk-image-payload-staging' ||
        (github.ref == 'refs/heads/work/sudo-managed-exec' &&
         (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci disk-qualification]'))))
     runs-on: ubuntu-24.04
@@ -43,7 +44,7 @@ jobs:
           cmake --build "$RUNNER_TEMP/dmg-host-isolation" --target darling-dmg-probe-elf --parallel 2
           file "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
           test "$(nm -D --defined-only "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | awk '{print $3}')" = darling_dmg_probe_snapshot
-          python3 tools/disk-image-consolidation/test-inspect-parser-runtime.py
+          python3 tools/disk-image-consolidation/test-inspect-parser-runtime.py --host-bridge "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so"
           python3 tools/disk-image-consolidation/qualify-native.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --snapshot --dmg-source "$d"
@@ -60,6 +61,7 @@ jobs:
     if: >-
       github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
       (github.ref == 'refs/heads/work/disk-image-consolidation' ||
+       github.ref == 'refs/heads/work/disk-image-payload-staging' ||
        (github.ref == 'refs/heads/work/sudo-managed-exec' &&
         (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci disk-qualification]'))))
     runs-on: ubuntu-26.04
@@ -154,16 +156,17 @@ jobs:
             echo "::endgroup::"
           done
           test "$failed" = 0
-      - name: Inventory the installed parser dependency closure
+      - name: Inventory and stage the installed parser dependency closure
         run: |
           set -euo pipefail
           python3 tools/disk-image-consolidation/inspect-parser-runtime.py \
             --runtime-root /usr/libexec/darling \
             --parser "$RUNNER_TEMP/disk-image-build/src/external/darling-dmg/guest-dmg-partitions" \
             --built-bridge "$RUNNER_TEMP/disk-image-build/src/disk-image-probe/libdarling-dmg-probe.so" \
+            --stage "$RUNNER_TEMP/dmg-parser-staged" \
             | tee "$RUNNER_TEMP/dmg-parser-inventory.json"
-          # Incomplete inventories are actionable packaging evidence only.
-          python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); print("Guest closure complete:", v["guest"]["complete"]); assert v["selected_runtime_qualified"] is False' "$RUNNER_TEMP/dmg-parser-inventory.json"
+          # The staged files are not an admitted selected-runtime payload.
+          python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); print("Guest closure complete:", v["guest"]["complete"]); assert v["guest"]["complete"] and v["staging"]["selected_runtime_qualified"] is False and v["selected_runtime_qualified"] is False' "$RUNNER_TEMP/dmg-parser-inventory.json"
       - name: Stop the disposable guest
         if: always()
         run: |
