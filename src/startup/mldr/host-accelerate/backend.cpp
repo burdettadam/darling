@@ -151,6 +151,9 @@ int da_##name params { \
 #define DA_LEVEL1_REAL(p, t) \
 DA_LEVEL1_VOID(p##axpy, (int n,t alpha,const t *x,int incx,t *y,int incy), (n,alpha,x,incx,y,incy), (int,t,const t*,int,t*,int)) \
 DA_LEVEL1_VOID(p##copy, (int n,const t *x,int incx,t *y,int incy), (n,x,incx,y,incy), (int,const t*,int,t*,int)) \
+DA_LEVEL1_VOID(p##swap, (int n,t *x,int incx,t *y,int incy), (n,x,incx,y,incy), (int,t*,int,t*,int)) \
+DA_LEVEL1_VOID(p##rot, (int n,t *x,int incx,t *y,int incy,t c,t s), (n,x,incx,y,incy,c,s), (int,t*,int,t*,int,t,t)) \
+DA_LEVEL1_VOID(p##rotg, (t *a,t *b,t *c,t *s), (a,b,c,s), (t*,t*,t*,t*)) \
 DA_LEVEL1_VOID(p##scal, (int n,t alpha,t *x,int incx), (n,alpha,x,incx), (int,t,t*,int)) \
 DA_LEVEL1_VALUE(p##dot, t, (int n,const t *x,int incx,const t *y,int incy,t *result), (n,x,incx,y,incy), (int,const t*,int,const t*,int)) \
 DA_LEVEL1_VALUE(p##asum, t, (int n,const t *x,int incx,t *result), (n,x,incx), (int,const t*,int)) \

@@ -234,3 +234,34 @@ semantics merely to delete lines.
 Local host-only qualification and benchmark do not satisfy the guest
 and integrated sudo merge gates. Report those on the exact published
 candidate, using standard public GitHub-hosted runners only.
+
+## Milestone 6 — reconcile sudo acceptance and consolidate real swaps/rotations
+
+Host qualification #7 passed actual OpenBLAS/LAPACKE, libyuv, direct
+PocketFFT, package metadata and benchmark checks on ac746be6. Guest #5
+was still building when this candidate was prepared. Integrated sudo
+#177 failed its host acceptance-ledger fixture (declared lower mode did
+not match the synthetic native payload) and guest credential/ownership
+contracts; downstream direct, delivery and Debian gates did not run.
+
+Reconcile sudo-managed-exec through bd757ff9934bf994d5bb1218b752232136d3a60a,
+including 0fc839587 (explicit modes in the synthetic acceptance fixture),
+the updated DarlingServer blocking-work completion pin, indexed guest
+exit diagnostics and ICU benchmark corrections. All 79 ledger controls
+and 75 native ownership controls pass locally. This does not establish
+that the real guest credential transitions or copy-up links now pass.
+
+Replace six additional untyped CBLAS stubs (36 lines): SWAP, ROT and ROTG
+in both precisions. The existing shared facade/provider macros implement
+the public calls and LP64 NEWLAPACK aliases without numerical duplication.
+Direct and public tests verify negative strides, untouched gaps, inverse
+rotations, rotation parameter generation and zero-size calls. Legacy
+vImage scaling now uses the identical shared rounding helper instead of
+its private duplicate. Preserve compatible fallback, exact/realtime FFT,
+modified rotations, and unsupported slices pending their own qualification.
+
+Local host and benchmark checksum qualification passed using the available
+LP64 OpenBLAS and system libyuv; real Mach-O and integrated runtime gates
+remain required. No paid runners or upstream changes. Do not merge until
+the exact combined SHA passes all three required gates and the active
+sudo ref is still its ancestor.

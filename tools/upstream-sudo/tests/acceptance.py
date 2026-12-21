@@ -802,7 +802,12 @@ class AdditionalEvidenceControls(unittest.TestCase):
             (lower / 'lower').write_bytes(backing.LOWER)
             (lower / 'links/source').write_bytes(backing.LOWER)
             os.link(lower / 'links/source', lower / 'links/alias')
+            # Declare explicit native fixture modes, independent of the test
+            # process's umask and matching the separate lower-tree catalog.
             lower.chmod(0o755)
+            (lower / 'links').chmod(0o777)
+            (lower / 'lower').chmod(0o666)
+            (lower / 'links/source').chmod(0o666)
             cls.declarations, _ = backing.lower_declarations(runtime, expected_owner=(os.getuid(), os.getgid()))
 
     def setUp(self):

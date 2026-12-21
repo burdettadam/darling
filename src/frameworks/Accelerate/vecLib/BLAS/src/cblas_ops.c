@@ -496,6 +496,9 @@ t cblas_##name##_newlapack params { return cblas_##name args; }
 #define CBLAS_LEVEL1_REAL(p,t) \
 CBLAS_LEVEL1_VOID(p##axpy, (int n,t alpha,const t *x,int incx,t *y,int incy), (n,alpha,x,incx,y,incy), (n<=0 || alpha==0 || !incx || !incy), (!x || !y)) \
 CBLAS_LEVEL1_VOID(p##copy, (int n,const t *x,int incx,t *y,int incy), (n,x,incx,y,incy), (n<=0 || !incx || !incy), (!x || !y)) \
+CBLAS_LEVEL1_VOID(p##swap, (int n,t *x,int incx,t *y,int incy), (n,x,incx,y,incy), (n<=0 || !incx || !incy), (!x || !y)) \
+CBLAS_LEVEL1_VOID(p##rot, (int n,t *x,int incx,t *y,int incy,t c,t s), (n,x,incx,y,incy,c,s), (n<=0 || !incx || !incy), (!x || !y)) \
+CBLAS_LEVEL1_VOID(p##rotg, (t *a,t *b,t *c,t *s), (a,b,c,s), (0), (!a || !b || !c || !s)) \
 CBLAS_LEVEL1_VOID(p##scal, (int n,t alpha,t *x,int incx), (n,alpha,x,incx), (n<=0 || incx<=0), (!x)) \
 CBLAS_LEVEL1_VALUE(p##dot, t, (int n,const t *x,int incx,const t *y,int incy), (n,x,incx,y,incy), 0, (n<=0 || !incx || !incy), (!x || !y)) \
 CBLAS_LEVEL1_VALUE(p##asum, t, (int n,const t *x,int incx), (n,x,incx), 0, (n<=0 || incx<=0), (!x)) \

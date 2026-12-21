@@ -2165,18 +2165,6 @@ void* cblas_dger(void)
     return NULL;
 }
 
-void* cblas_drot(void)
-{
-    if (verbose) puts("STUB: cblas_drot called");
-    return NULL;
-}
-
-void* cblas_drotg(void)
-{
-    if (verbose) puts("STUB: cblas_drotg called");
-    return NULL;
-}
-
 void* cblas_drotm(void)
 {
     if (verbose) puts("STUB: cblas_drotm called");
@@ -2210,12 +2198,6 @@ void* cblas_dspr(void)
 void* cblas_dspr2(void)
 {
     if (verbose) puts("STUB: cblas_dspr2 called");
-    return NULL;
-}
-
-void* cblas_dswap(void)
-{
-    if (verbose) puts("STUB: cblas_dswap called");
     return NULL;
 }
 
@@ -2363,18 +2345,6 @@ void* cblas_sger(void)
     return NULL;
 }
 
-void* cblas_srot(void)
-{
-    if (verbose) puts("STUB: cblas_srot called");
-    return NULL;
-}
-
-void* cblas_srotg(void)
-{
-    if (verbose) puts("STUB: cblas_srotg called");
-    return NULL;
-}
-
 void* cblas_srotm(void)
 {
     if (verbose) puts("STUB: cblas_srotm called");
@@ -2408,12 +2378,6 @@ void* cblas_sspr(void)
 void* cblas_sspr2(void)
 {
     if (verbose) puts("STUB: cblas_sspr2 called");
-    return NULL;
-}
-
-void* cblas_sswap(void)
-{
-    if (verbose) puts("STUB: cblas_sswap called");
     return NULL;
 }
 

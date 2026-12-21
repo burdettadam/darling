@@ -13,7 +13,8 @@
 #define DECLARE_ALIAS(p,op) extern __typeof__(cblas_##p##op) p##op##_alias NEW_ALIAS(cblas_##p##op)
 #define DECLARE_REAL(p) \
     DECLARE_ALIAS(p,axpy); DECLARE_ALIAS(p,copy); DECLARE_ALIAS(p,scal); \
-    DECLARE_ALIAS(p,dot); DECLARE_ALIAS(p,asum); DECLARE_ALIAS(p,nrm2)
+    DECLARE_ALIAS(p,dot); DECLARE_ALIAS(p,asum); DECLARE_ALIAS(p,nrm2); \
+    DECLARE_ALIAS(p,swap); DECLARE_ALIAS(p,rot); DECLARE_ALIAS(p,rotg)
 DECLARE_REAL(s);
 DECLARE_REAL(d);
 extern __typeof__(cblas_dsdot) dsdot_alias NEW_ALIAS(cblas_dsdot);
@@ -40,6 +41,24 @@ extern __typeof__(cblas_sdsdot) sdsdot_alias NEW_ALIAS(cblas_sdsdot);
     CHECK(cblas_##p##asum(3,x,-1)==0 && cblas_##p##nrm2(3,x,-1)==0); \
     cblas_##p##scal(3,9,x,-1); \
     CHECK(x[0]==1 && x[1]==-2 && x[2]==3); \
+    t u[]={1,99,2,99,3}, v[]={4,98,5,98,6}; \
+    cblas_##p##swap(3,u,-2,v,2); \
+    CHECK(u[0]==6 && u[2]==5 && u[4]==4 && v[0]==3 && v[2]==2 && v[4]==1); \
+    p##swap##_alias(3,u,-2,v,2); \
+    CHECK(u[0]==1 && u[2]==2 && u[4]==3 && v[0]==4 && v[2]==5 && v[4]==6); \
+    cblas_##p##rot(3,u,2,v,-2,0,1); \
+    CHECK(u[0]==6 && u[2]==5 && u[4]==4 && v[0]==-3 && v[2]==-2 && v[4]==-1); \
+    p##rot##_alias(3,u,2,v,-2,0,-1); \
+    CHECK(u[0]==1 && u[2]==2 && u[4]==3 && v[0]==4 && v[2]==5 && v[4]==6); \
+    CHECK(u[1]==99 && u[3]==99 && v[1]==98 && v[3]==98); \
+    cblas_##p##swap(0,NULL,1,NULL,1); \
+    cblas_##p##rot(0,NULL,1,NULL,1,0,1); \
+    t ra=3, rb=4, rc=0, rs=0; \
+    cblas_##p##rotg(&ra,&rb,&rc,&rs); \
+    CHECK(fabs(ra-5)<1e-6 && fabs(rb-5.0/3)<1e-6 && fabs(rc-.6)<1e-6 && fabs(rs-.8)<1e-6); \
+    ra=3; rb=4; rc=0; rs=0; \
+    p##rotg##_alias(&ra,&rb,&rc,&rs); \
+    CHECK(fabs(ra-5)<1e-6 && fabs(rb-5.0/3)<1e-6 && fabs(rc-.6)<1e-6 && fabs(rs-.8)<1e-6); \
 } while(0)
 int main(void) {
     TEST_REAL(s,float);

@@ -19,6 +19,7 @@
 
 
 #include <Accelerate/vImage.h>
+#include "vImageInternal.h"
 #include "../../accelerate_backend.h"
 #include <stdlib.h>
 #include <string.h>
@@ -46,12 +47,6 @@ typedef struct {
     float wx;
     float one_minus_wx;
 } vImage_ColumnSample;
-
-static inline uint8_t clamp_u8(float val) {
-    if (val <= 0.0f) return 0;
-    if (val >= 255.0f) return 255;
-    return (uint8_t)(val + 0.5f);
-}
 
 vImage_Error vImageBufferFill_ARGB8888(
     const vImage_Buffer *dest,
@@ -441,10 +436,10 @@ vImage_Error vImageScale_ARGB8888(
                     float w11 = col->wx * wy;
 
                     uint8_t *dst_pixel = dst_row + x * 4;
-                    dst_pixel[0] = clamp_u8(p00[0] * w00 + p10[0] * w10 + p01[0] * w01 + p11[0] * w11);
-                    dst_pixel[1] = clamp_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
-                    dst_pixel[2] = clamp_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
-                    dst_pixel[3] = clamp_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
+                    dst_pixel[0] = clamp_round_u8(p00[0] * w00 + p10[0] * w10 + p01[0] * w01 + p11[0] * w11);
+                    dst_pixel[1] = clamp_round_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
+                    dst_pixel[2] = clamp_round_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
+                    dst_pixel[3] = clamp_round_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
                 }
             }
         } else {
@@ -483,9 +478,9 @@ vImage_Error vImageScale_ARGB8888(
                     float w11 = col->wx * wy;
 
                     uint8_t *dst_pixel = dst_row + x * 4;
-                    dst_pixel[1] = clamp_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
-                    dst_pixel[2] = clamp_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
-                    dst_pixel[3] = clamp_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
+                    dst_pixel[1] = clamp_round_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
+                    dst_pixel[2] = clamp_round_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
+                    dst_pixel[3] = clamp_round_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
                 }
             }
         }
@@ -543,11 +538,11 @@ vImage_Error vImageScale_ARGB8888(
 
                 uint8_t *dst_pixel = dst_row + x * 4;
                 if (!(flags & kvImageLeaveAlphaUnchanged)) {
-                    dst_pixel[0] = clamp_u8(p00[0] * w00 + p10[0] * w10 + p01[0] * w01 + p11[0] * w11);
+                    dst_pixel[0] = clamp_round_u8(p00[0] * w00 + p10[0] * w10 + p01[0] * w01 + p11[0] * w11);
                 }
-                dst_pixel[1] = clamp_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
-                dst_pixel[2] = clamp_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
-                dst_pixel[3] = clamp_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
+                dst_pixel[1] = clamp_round_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
+                dst_pixel[2] = clamp_round_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
+                dst_pixel[3] = clamp_round_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
             }
         }
     }

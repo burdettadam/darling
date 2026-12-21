@@ -292,6 +292,19 @@ entry_probe "$1" launch "$2" || exit $?
                            lower, 'INDEXED_LOWER_READONLY verify', 'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                            'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_ORDINARY_EDIT', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
+        # A rejected upgrade stopped the guest before the verify-phase stat.
+        # QEMU still powered down normally and returned zero.
+        prefix = complete.split(b'INDEXED_JOURNAL_REMOVAL_REFUSED', 1)[0]
+        stopped = prefix + b'Guest exit record: 1\r\nINDEXED_DONE 1\r\n[ 15.0] reboot: Power down\r\n'
+        with self.assertRaisesRegex(ValueError, 'guest exited 1 before INDEXED_JOURNAL_REMOVAL_REFUSED'):
+            validate_indexed(BOOT, stopped)
+        for broken in (prefix, complete + b'INDEXED_DONE 1\r\n',
+                       prefix + b'INDEXED_DONE 256', prefix + b'INDEXED_DONE 1 trailing',
+                       b'INDEXED_DONE 0\r\n' + prefix):
+            with self.assertRaisesRegex(ValueError, 'indexed guest exit record'):
+                validate_indexed(BOOT, broken)
+        with self.assertRaisesRegex(ValueError, 'expected indexed guest marker'):
+            validate_indexed(BOOT, stopped.replace(b'INDEXED_DONE 1', b'INDEXED_DONE 0'))
         views = validate_indexed(BOOT, complete)
         self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000],
                                            'control/retry/nested': [1000, 1000], 'fresh/links': [0, 0], 'resume/links': [0, 0]})

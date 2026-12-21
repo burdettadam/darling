@@ -47,6 +47,15 @@ static int blas(void) {
     CHECK(da_##p##nrm2(3,x,1,&result) && fabs(result-sqrt(14.0))<1e-6); \
     CHECK(da_##p##scal(3,.5,y,2) && y[0]==8 && y[2]==8 && y[4]==16 && y[1]==99); \
     CHECK(da_##p##copy(3,x,-1,y,2) && y[0]==3 && y[2]==-2 && y[4]==1 && y[3]==99); \
+    t u[]={1,99,2,99,3}, v[]={4,98,5,98,6}; \
+    CHECK(da_##p##swap(3,u,-2,v,2)); \
+    CHECK(u[0]==6 && u[2]==5 && u[4]==4 && v[0]==3 && v[2]==2 && v[4]==1); \
+    CHECK(da_##p##rot(3,u,2,v,-2,0,1)); \
+    CHECK(u[0]==1 && u[2]==2 && u[4]==3 && v[0]==-4 && v[2]==-5 && v[4]==-6); \
+    CHECK(u[1]==99 && u[3]==99 && v[1]==98 && v[3]==98); \
+    t ra=3, rb=4, rc=0, rs=0; \
+    CHECK(da_##p##rotg(&ra,&rb,&rc,&rs)); \
+    CHECK(fabs(ra-5)<1e-6 && fabs(rb-5.0/3)<1e-6 && fabs(rc-.6)<1e-6 && fabs(rs-.8)<1e-6); \
 } while(0)
     CHECK_L1(s,float);
     CHECK_L1(d,double);
@@ -56,7 +65,7 @@ static int blas(void) {
     CHECK(da_dsdot(3,loss,1,ones,1,&dot) && dot==1);
     CHECK(da_sdsdot(3,.5f,loss,1,ones,1,&sdot) && sdot==1.5f);
     puts("PASS OpenBLAS: GEMM, GEMV, SYRK, precise float cancellation, SPOSV, SSYEV, DSYSV, DGESVD");
-    puts("PASS OpenBLAS: typed level-1 real copy, AXPY, SCAL, DOT, ASUM, NRM2 and mixed precision");
+    puts("PASS OpenBLAS: typed level-1 real copy, AXPY, SCAL, DOT, ASUM, NRM2, SWAP, ROT, ROTG and mixed precision");
     return 0;
 }
 static int yuv(void) {
