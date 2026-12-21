@@ -184,3 +184,40 @@ Keep the independently reviewed execution-identity prerequisite and all
 guest gates mandatory. Request one full matching candidate on the
 standard public GitHub-hosted runner; do not merge until qualification
 actually passes. No paid runners or private Apple code were used.
+
+## Next credential/authentication maintenance candidate (21 December 2026)
+
+[Full candidate run 148](https://github.com/burdettadam/darling/actions/runs/50863528709)
+at `9fc4c7b3480c1e04bbbf52ab923d429ef9daee3b` has passed its native
+pre-build fork, lifecycle and package-isolation control steps and is still
+building at the time of this checkpoint. Do not infer its runtime verdict
+or cancel it by updating its branch. Keep this follow-up on a separate
+staging ref until its result can be evaluated.
+
+The ordinary account fixture now uses the same strict POSIX installed-group
+reader as the privilege and fork fixtures. Its allocation, sorting, count
+limits and before/after assertions remain unchanged. The ordinary case
+suite checks the same full process group list around account and PAM
+account-only calls. The separate group contract still independently calls
+the public core API to measure group behavior.
+
+Replace the local OpenDirectory comparison loop with the existing
+`timingsafe_bcmp` from the selected
+[Libc source](https://github.com/burdettadam/darling-Libc/blob/5271e83b47c4fa3bee59986bf2f2a3c7ed41e17d/string/FreeBSD/timingsafe_bcmp.c).
+The wrapper still requires identical lengths and exact equality. The
+existing password lookup, crypt implementation, locking, status and
+authentication policy are unchanged. The selected Libc header declares
+the routine and its build includes the implementation. No dependency
+or private Apple code was added.
+
+All 18 native account controls passed; this includes the actual revised
+comparison wrapper linked with the selected Libc implementation and
+synthetic matching and differing inputs. All eight direct runner controls
+passed and its shell syntax check passed. This is host-level and source
+evidence only: run 148 covers the preceding candidate, not this change.
+The actual guest framework and account fixture must be built against the
+matched SDK in a subsequent qualification.
+
+No privileges are enabled, no gate criteria or release default changes,
+and no paid runners were used. The independent execution-identity review
+and same-cohort full acceptance remain prerequisites.
