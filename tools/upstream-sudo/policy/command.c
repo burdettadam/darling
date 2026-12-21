@@ -8,6 +8,7 @@
 #if (defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)) && !defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
 #include <libproc.h>
 #include <sys/proc_info.h>
+#include <sys/sysctl.h>
 #endif
 
 #if defined(DARLING_POLICY_PUBLIC_DIRECTORY) && \
@@ -1819,6 +1820,23 @@ static int replacement_credentials(uid_t uid, gid_t gid, int taint)
             info.pbsi_ruid != uid || info.pbsi_uid != uid || info.pbsi_svuid != uid ||
             info.pbsi_rgid != gid || info.pbsi_gid != gid || info.pbsi_svgid != gid) {
         fprintf(stderr, "FAIL ordinary replacement: process snapshot PID or credential mismatch\n");
+        return 0;
+    }
+    /* sudo uses KERN_PROC_PID for terminal lookup and process start time.
+     * On a missing process sysctl can succeed with a zero length. */
+    int mib[] = { CTL_KERN, KERN_PROC, KERN_PROC_PID, pid };
+    struct kinfo_proc record;
+    size_t length = sizeof(record);
+    if (sysctl(mib, 4, &record, &length, NULL, 0) != 0 || length != sizeof(record)) {
+        fprintf(stderr, "FAIL ordinary replacement: KERN_PROC_PID length=%zu errno=%d\n", length, errno);
+        return 0;
+    }
+    if (record.kp_proc.p_pid != pid || record.kp_eproc.e_ppid != (pid_t)info.pbsi_ppid ||
+            record.kp_eproc.e_pgid != (pid_t)info.pbsi_pgid ||
+            record.kp_proc.p_starttime.tv_sec <= 0 || record.kp_proc.p_starttime.tv_usec < 0 ||
+            record.kp_proc.p_starttime.tv_usec >= 1000000 ||
+            (record.kp_eproc.e_tdev != (dev_t)-1) != !!(info.pbsi_flags & PROC_FLAG_CONTROLT)) {
+        fprintf(stderr, "FAIL ordinary replacement: inconsistent KERN_PROC_PID record\n");
         return 0;
     }
     return getuid() == uid && geteuid() == uid && getgid() == gid && getegid() == gid &&
