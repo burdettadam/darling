@@ -23,7 +23,7 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs libpipewire-0.3-dev dbus-daemon libdbus-1-dev
+          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs libheif-dev libpipewire-0.3-dev dbus-daemon libdbus-1-dev
           if (( $(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}') < 80 * 1024 * 1024 )); then
             sudo rm -rf /usr/share/dotnet /usr/local/lib/android
           fi
@@ -54,12 +54,12 @@ jobs:
         run: |
           set -euo pipefail
           cmake -S . -B "$RUNNER_TEMP/astc-build" -G Ninja \
-            -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli,gui -DDARLING_ASTCENC_SOURCE_DIR="$RUNNER_TEMP/arm/Source" -DDARLING_ARCHS=x86_64 \
+            -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli,gui_frameworks,gui_stubs -DDARLING_ASTCENC_SOURCE_DIR="$RUNNER_TEMP/arm/Source" -DDARLING_ARCHS=x86_64 \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
             -DSWIFT_TOOLCHAIN=OFF -DENABLE_PIPEWIRE=ON -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
             -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
           cmake --build "$RUNNER_TEMP/astc-build" --target darling_texturecodec --parallel 4
-          cmake --build "$RUNNER_TEMP/astc-build" --parallel 4
+          cmake --build "$RUNNER_TEMP/astc-build" --parallel 4 -- -k 5
           sudo cmake --install "$RUNNER_TEMP/astc-build"
       - name: Run guest ImageIO ASTC tests
         run: |
