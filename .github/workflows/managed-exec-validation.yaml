@@ -235,7 +235,9 @@ jobs:
           # Most hosted images already include Git LFS. Only serialize the
           # package index refresh when checkout actually needs that package.
           if [[ "$RELATED_PROFILES" == true ]]; then
-            [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]]
+            if [[ "$GITHUB_REF" != refs/heads/work/sudo-managed-exec ]]; then
+              [[ "$GITHUB_REF" == refs/heads/work/disk-image-consolidation && "$MANAGED_EXEC_PROFILE" == selected ]]
+            fi
             case "$MANAGED_EXEC_PROFILE" in ordinary|returning|selected) ;; *) exit 64 ;; esac
             [[ "$PAIR_PARSER" == false ]]
           fi
