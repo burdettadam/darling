@@ -3,7 +3,7 @@ name: Sudo replacement integration
 
 on:
   push:
-    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration]
+    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/integrated-sudo-acceptance-20261221]
   workflow_dispatch:
 
 permissions:
