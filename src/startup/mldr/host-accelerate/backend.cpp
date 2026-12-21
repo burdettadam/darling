@@ -7,6 +7,8 @@
 #include <limits>
 #include <vector>
 #include <complex>
+#include <cstdlib>
+#include <string>
 
 namespace {
 template<typename T> T symbol(void *lib, const char *name) {
@@ -25,13 +27,38 @@ void *openblas() {
     }();
     return lib;
 }
+// Debian/Ubuntu also ship split liblapack and libopenblas binaries in the
+// same OpenBLAS flavor directory. Their identical implementations have
+// different ELF symbol addresses. Require canonical object paths in that
+// exact flavor directory, not merely a generic liblapack SONAME.
+std::string object_path(void *address) {
+    Dl_info info{};
+    if (!address || !dladdr(address, &info) || !info.dli_fname) return {};
+    char *path = realpath(info.dli_fname, nullptr);
+    std::string result = path ? path : "";
+    free(path);
+    return result;
+}
+bool same_openblas_provider(void *expected, void *actual) {
+    if (!expected || !actual) return false;
+    if (expected == actual) return true;
+    auto a = object_path(expected), b = object_path(actual);
+    auto ai = a.rfind('/'), bi = b.rfind('/');
+    if (ai == std::string::npos || bi == std::string::npos) return false;
+    auto dir = a.substr(0, ai);
+    auto flavor = dir.substr(dir.rfind('/') + 1);
+    return flavor.rfind("openblas-", 0) == 0 && dir == b.substr(0, bi) &&
+           a.compare(ai+1, 11, "libopenblas") == 0 &&
+           b.compare(bi+1, 12, "liblapack.so") == 0;
+}
 template<typename T> T lapacke(const char *name, const char *fortran) {
     void *blas = openblas();
     if (auto fn = symbol<T>(blas, name)) return fn;
     if (!blas) return nullptr;
     static void *lib = dlopen("liblapacke.so.3", RTLD_NOW | RTLD_LOCAL);
     void *expected = symbol<void*>(blas, fortran);
-    if (!expected || symbol<void*>(lib, fortran) != expected) return nullptr;
+    if (!expected) expected = symbol<void*>(blas, "openblas_get_config");
+    if (!same_openblas_provider(expected, symbol<void*>(lib, fortran))) return nullptr;
     return symbol<T>(lib, name);
 }
 void *yuv() {

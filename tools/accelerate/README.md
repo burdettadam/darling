@@ -19,8 +19,9 @@ is **off by default** until guest qualification; other slices keep legacy behavi
 
 The selected OpenBLAS must advertise LP64. LAPACKE uses its ordinary C ABI
 (no Fortran hidden CHARACTER lengths). If packaged separately, its resolved
-Fortran entry point must match the selected OpenBLAS; otherwise use the
-legacy path. There is no generic BLAS-provider fallback or ILP64 adaptation.
+Fortran entry point must match the selected OpenBLAS, or belong to the same
+canonical Debian/Ubuntu OpenBLAS flavor directory (separate shared objects);
+otherwise use the legacy path. There is no generic BLAS-provider fallback or ILP64 adaptation.
 
 PocketFFT is the unmodified BSD-licensed upstream header, pinned in
 `src/startup/mldr/host-accelerate/vendor/README.md`. libyuv and OpenBLAS
@@ -52,3 +53,7 @@ Before merging:
    indefinitely; select the default only after dependency/packaging and
    integrated sudo acceptance pass. Scale/color conversion cannot be swapped
    wholesale without matching rounding, flags, alpha and overlap behavior.
+
+GitHub qualification #1 on Ubuntu 24.04 exposed its split OpenBLAS LAPACK
+shared objects. The provider check now also recognizes the matching canonical
+OpenBLAS flavor directory, rather than requiring identical symbol addresses.

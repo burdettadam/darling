@@ -8,6 +8,7 @@ A=src/frameworks/Accelerate
 B=src/startup/mldr/host-accelerate
 export LD_LIBRARY_PATH="$out${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export OPENBLAS_NUM_THREADS=1
+if command -v ldconfig >/dev/null; then ldconfig -p | grep -E "lib(openblas|lapacke|lapack|yuv)\.so" || true; fi
 cc=${CC:-cc}
 cxx=${CXX:-c++}
 "$cxx" -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -pthread \
