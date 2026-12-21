@@ -685,6 +685,24 @@ elseif (BURDETTIE_CI_CORE_OPT MATCHES "^(cmake-cache|server-cache|icu-pch|libcxx
         if (NOT TARGET icucore)
             message(FATAL_ERROR "ICU benchmark target missing")
         endif()
+        # Run 50899622755: utmscale.cpp leaks time-unit macros into utrans.cpp.
+        # Compile both members separately to keep the remaining batch ordering
+        # stable. Do not change the ICU sources or undefine their macros.
+        get_target_property(ci_icu_sources icucore SOURCES)
+        get_target_property(ci_icu_directory icucore SOURCE_DIR)
+        set(ci_icu_separate_count 0)
+        foreach(ci_icu_source IN LISTS ci_icu_sources)
+            if (ci_icu_source MATCHES "(^|/)i18n/(utmscale|utrans)[.]cpp$")
+                get_filename_component(ci_icu_absolute "${ci_icu_source}" ABSOLUTE
+                    BASE_DIR "${ci_icu_directory}")
+                set_property(SOURCE "${ci_icu_absolute}" TARGET_DIRECTORY icucore
+                    PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
+                math(EXPR ci_icu_separate_count "${ci_icu_separate_count} + 1")
+            endif()
+        endforeach()
+        if (NOT ci_icu_separate_count EQUAL 2)
+            message(FATAL_ERROR "ICU macro-isolation pair not found")
+        endif()
         set_target_properties(icucore PROPERTIES UNITY_BUILD ON
             UNITY_BUILD_MODE BATCH UNITY_BUILD_BATCH_SIZE 2)
     elseif (BURDETTIE_CI_CORE_OPT STREQUAL "icu-pch")

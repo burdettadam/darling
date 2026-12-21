@@ -1119,6 +1119,7 @@ class ContractTests(unittest.TestCase):
                 ('push', critical + ' [ci authority-cache-only]', ['authority-cache']),
                 ('push', critical + ' [ci initrd-fast-only]', ['initrd-fast']),
                 ('push', critical + ' [ci core-targets-only]', ['server-all-cache', 'icu-unity2']),
+                ('push', critical + ' [ci icu-unity-only]', ['icu-unity2']),
                 ('push', '[ci critical-path-benchmark]', ['']),
                 ('push', critical + ' [ci ordinary-group]', ['']),
                 ('workflow_dispatch', critical, ['']),
@@ -1274,6 +1275,9 @@ class ContractTests(unittest.TestCase):
         icu = cmake.split('STREQUAL "icu-unity2"', 1)[1].split('elseif (', 1)[0]
         self.assertIn('set_target_properties(icucore PROPERTIES UNITY_BUILD ON', icu)
         self.assertIn('UNITY_BUILD_BATCH_SIZE 2', icu)
+        self.assertIn('(utmscale|utrans)', icu)
+        self.assertIn('SKIP_UNITY_BUILD_INCLUSION ON', icu)
+        self.assertIn('ci_icu_separate_count EQUAL 2', icu)
         self.assertNotIn('target_compile_options', icu)
 
     def test_validated_native_compiler_default_keeps_benchmark_controls_isolated(self):
