@@ -298,3 +298,16 @@ hashes as the first selected-payload packaging evidence. These receipts
 do not authorize any new runtime library, privilege or default change.
 The fork write attempt still returned HTTP 403; the patch stays staged
 against the existing darling-dmg pin until that access is available.
+
+Run 50852787840 passed both jobs and all 24 direct guest parser cases,
+including a guest-created read-only copy for each fixture. This evidence
+has been integrated into the active sudo replacement branch at 3aea4d53.
+
+The installed parser inventory now reuses the sudo delivery Mach-O resolver
+and the native Server host dependency inventory. It binds the parser,
+resolved guest dependencies and confined symlink aliases, the exact
+newly built host bridge and its native library closure to the source and
+adapter patch. Unresolved guest imports are recorded as packaging blockers;
+they cannot be treated as a complete closure. The inventory is printed in
+the guest qualification job's log and does not authorize execution or
+change the selected VM's runtime packaging or the adapter default.

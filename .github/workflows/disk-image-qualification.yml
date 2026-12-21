@@ -39,6 +39,7 @@ jobs:
           cmake --build "$RUNNER_TEMP/dmg-host-isolation" --target darling-dmg-probe-elf --parallel 2
           file "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
           test "$(nm -D --defined-only "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | awk '{print $3}')" = darling_dmg_probe_snapshot
+          python3 tools/disk-image-consolidation/test-inspect-parser-runtime.py
           python3 tools/disk-image-consolidation/qualify-native.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --snapshot --dmg-source "$d"
@@ -145,6 +146,16 @@ jobs:
             echo "::endgroup::"
           done
           test "$failed" = 0
+      - name: Inventory the installed parser dependency closure
+        run: |
+          set -euo pipefail
+          python3 tools/disk-image-consolidation/inspect-parser-runtime.py \
+            --runtime-root /usr/libexec/darling \
+            --parser "$RUNNER_TEMP/disk-image-build/src/external/darling-dmg/guest-dmg-partitions" \
+            --built-bridge "$RUNNER_TEMP/disk-image-build/src/disk-image-probe/libdarling-dmg-probe.so" \
+            | tee "$RUNNER_TEMP/dmg-parser-inventory.json"
+          # Incomplete inventories are actionable packaging evidence only.
+          python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); print("Guest closure complete:", v["guest"]["complete"]); assert v["selected_runtime_qualified"] is False' "$RUNNER_TEMP/dmg-parser-inventory.json"
       - name: Stop the disposable guest
         if: always()
         run: |
