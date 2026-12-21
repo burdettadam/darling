@@ -25,6 +25,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <vector>
 
 class PCMResampler;
+class FFmpegPCMResampler;
 
 // Converts between linear PCM formats without a mandatory codec dependency: sample format,
 // byte order, packing and alignment, interleaving, channel count (optionally with
@@ -81,7 +82,7 @@ private:
 	void convertOne(const uint8_t* in, uint8_t* out) const;
 
 	void rebuildMap();
-	void convertFrames(const std::vector<uint8_t*>& in, UInt32 inFrame, std::vector<uint8_t*>& out, UInt32 outFrame, UInt32 frames) const;
+	void convertFrames(const std::vector<uint8_t*>& in, UInt32 inFrame, std::vector<uint8_t*>& out, UInt32 outFrame, UInt32 frames);
 	OSStatus prepareOutput(AudioBufferList* list, std::vector<uint8_t*>& base, UInt32& capacityFrames) const;
 	static void finishOutput(const Layout& l, AudioBufferList* list, UInt32 frames);
 	OSStatus fillWithResampling(AudioConverterRef owner, AudioConverterComplexInputDataProc proc, void* opaque,
@@ -97,6 +98,7 @@ private:
 	UInt32 m_complexity = kAudioConverterSampleRateConverterComplexity_Normal;
 	UInt32 m_primeMethod = kConverterPrimeMethod_Normal;
 	std::unique_ptr<PCMResampler> m_resampler;
+	std::unique_ptr<FFmpegPCMResampler> m_formatConverter;
 };
 
 #endif

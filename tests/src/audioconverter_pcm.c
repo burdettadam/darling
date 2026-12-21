@@ -864,6 +864,40 @@ static void test_resampling_boundaries(void)
 	}
 }
 
+static void test_multichannel_pcm(void)
+{
+	// Distinct values in every channel expose unintended remixing. Nine
+	// channels also exercises the portable path above the FFmpeg layout set.
+	for (int channels = 1; channels <= 9; ++channels)
+	{
+		short input[441 * 9];
+		float output[512 * 9];
+		double wide[9];
+		SInt32 integers[9];
+		for (int i = 0; i < channels; ++i)
+		{
+			integers[i] = (i - 4) * 123456789 + 1;
+			for (int f = 0; f < 441; ++f)
+				input[f * channels + i] = (i - 4) * 3000;
+		}
+		AudioStreamBasicDescription src = s16(channels), dst = f32(channels);
+		CHECK_EQ(convert(src, dst, input, 441, output, 512), 441);
+		for (int i = 0; i < channels; ++i)
+			CHECK(output[i] == input[i] / 32768.0f);
+
+		dst.mSampleRate = 48000;
+		CHECK_EQ(convert(src, dst, input, 441, output, 512), 480);
+		for (int i = 0; i < channels; ++i)
+			CHECK(fabs(output[240 * channels + i] - input[i] / 32768.0) < 0.001);
+
+		src = fmt(44100, channels, 32, 0, 1, 0, 1);
+		dst = fmt(44100, channels, 64, 1, 0, 0, 1);
+		CHECK_EQ(convert(src, dst, integers, 1, wide, 1), 1);
+		for (int i = 0; i < channels; ++i)
+			CHECK(wide[i] == integers[i] / 2147483648.0);
+	}
+}
+
 static void test_reset(void)
 {
 	static float input[200], output[400];
@@ -918,6 +952,7 @@ int main(void)
 	test_convert_buffer();
 	test_sample_rate_conversion();
 	test_resampling_boundaries();
+	test_multichannel_pcm();
 	test_reset();
 
 	if (g_failures)

@@ -29,7 +29,7 @@ extern "C" {
 #include <vector>
 
 // The caller has already mapped the channels. Use identical input/output
-// layouts so swresample only changes the rate, never the mix or packing.
+// layouts so swresample never applies a speaker rematrix.
 class __attribute__((visibility("hidden"))) FFmpegPCMResampler
 {
 public:
@@ -42,17 +42,21 @@ public:
 			swr_free(&m_context);
 	}
 
-	bool start(double from, double to, unsigned channels, unsigned lobes, int beta)
+	bool start(double from, double to, unsigned channels, unsigned lobes, int beta,
+		int inputFormat = AV_SAMPLE_FMT_DBLP, int outputFormat = AV_SAMPLE_FMT_DBLP)
 	{
-		// Keep fractional, unusual and multichannel formats on the portable path.
-		if (channels < 1 || channels > 2 || !(from >= 8000 && from <= 192000)
+		static const char* const layouts[] = {
+			"mono", "stereo", "3.0", "quad", "5.0", "5.1", "6.1", "7.1"
+		};
+		static_assert(sizeof(layouts) / sizeof(layouts[0]) == maxChannels, "channel layouts");
+		if (channels < 1 || channels > maxChannels || !(from >= 8000 && from <= 192000)
 			|| !(to >= 8000 && to <= 192000) || from != std::floor(from) || to != std::floor(to))
 			return false;
 
 		m_context = swr_alloc();
 		if (!m_context)
 			return false;
-		const char* layout = channels == 1 ? "mono" : "stereo";
+		const char* layout = layouts[channels - 1];
 #if LIBAVUTIL_VERSION_MAJOR >= 59
 		const char* inputLayout = "in_chlayout";
 		const char* outputLayout = "out_chlayout";
@@ -64,8 +68,8 @@ public:
 			|| av_opt_set(m_context, outputLayout, layout, 0) < 0
 			|| av_opt_set_int(m_context, "in_sample_rate", int(from), 0) < 0
 			|| av_opt_set_int(m_context, "out_sample_rate", int(to), 0) < 0
-			|| av_opt_set_int(m_context, "in_sample_fmt", AV_SAMPLE_FMT_DBLP, 0) < 0
-			|| av_opt_set_int(m_context, "out_sample_fmt", AV_SAMPLE_FMT_DBLP, 0) < 0
+			|| av_opt_set_int(m_context, "in_sample_fmt", inputFormat, 0) < 0
+			|| av_opt_set_int(m_context, "out_sample_fmt", outputFormat, 0) < 0
 			|| av_opt_set_int(m_context, "filter_size", 2 * lobes, 0) < 0
 			|| av_opt_set_int(m_context, "kaiser_beta", beta, 0) < 0
 			|| swr_init(m_context) < 0)
@@ -91,8 +95,8 @@ public:
 				channel.resize(channel.size() + m_padding, 0.0);
 			m_padded = true;
 		}
-		const uint8_t* src[2] = {};
-		uint8_t* dst[2] = {};
+		const uint8_t* src[maxChannels] = {};
+		uint8_t* dst[maxChannels] = {};
 		const double silence = 0;
 		for (size_t c = 0; c < input.size(); ++c)
 		{
@@ -106,7 +110,14 @@ public:
 		return n;
 	}
 
+	// Equal rates and identical layouts have no filter delay or buffered tail.
+	bool convertPacked(const uint8_t* src, uint8_t* dst, int frames)
+	{
+		return swr_convert(m_context, &dst, frames, &src, frames) == frames;
+	}
+
 private:
+	static constexpr unsigned maxChannels = 8;
 	SwrContext* m_context = nullptr;
 	int m_padding = 0;
 	bool m_padded = false;

@@ -277,6 +277,22 @@ PCMConverter::PCMConverter(const AudioStreamBasicDescription* src, const AudioSt
 	m_resample = src->mSampleRate > 0 && dst->mSampleRate > 0 && src->mSampleRate != dst->mSampleRate;
 
 	rebuildMap();
+
+	// Normalizing signed 16/32-bit PCM to floating point is exact up to the
+	// destination precision. Keep Darwin-specific integer rounding in convertOne.
+	const bool hostBigEndian = __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__;
+	if (!m_resample && m_src.kind == Kind::Int && m_src.isSigned && m_dst.kind == Kind::Float
+		&& (m_src.bits == 16 || m_src.bits == 32) && m_src.bits == 8 * m_src.container
+		&& m_src.bigEndian == hostBigEndian && m_dst.bigEndian == hostBigEndian
+		&& m_src.buffers == 1 && m_dst.buffers == 1 && m_src.channels == m_dst.channels
+		&& ffmpegResamplingAvailable())
+	{
+		auto converter = std::make_unique<FFmpegPCMResampler>();
+		if (converter->start(src->mSampleRate, dst->mSampleRate, m_src.channels, 16, 8,
+			m_src.bits == 16 ? AV_SAMPLE_FMT_S16 : AV_SAMPLE_FMT_S32,
+			m_dst.bits == 32 ? AV_SAMPLE_FMT_FLT : AV_SAMPLE_FMT_DBL))
+			m_formatConverter = std::move(converter);
+	}
 }
 
 PCMConverter::~PCMConverter() = default;
@@ -535,8 +551,21 @@ void PCMConverter::convertOne(const uint8_t* in, uint8_t* out) const
 	writeInt(m_dst, out, std::max(-hi - 1, std::min(hi, rounded)));
 }
 
-void PCMConverter::convertFrames(const std::vector<uint8_t*>& in, UInt32 inFrame, std::vector<uint8_t*>& out, UInt32 outFrame, UInt32 frames) const
+void PCMConverter::convertFrames(const std::vector<uint8_t*>& in, UInt32 inFrame, std::vector<uint8_t*>& out, UInt32 outFrame, UInt32 frames)
 {
+	if (m_formatConverter && !m_customMap && frames && frames <= 0x7fffffffU)
+	{
+		const uint8_t* src = sample(m_src, in, inFrame, 0);
+		uint8_t* dst = sample(m_dst, out, outFrame, 0);
+		if (src != dst && reinterpret_cast<uintptr_t>(src) % m_src.container == 0
+			&& reinterpret_cast<uintptr_t>(dst) % m_dst.container == 0)
+		{
+			if (m_formatConverter->convertPacked(src, dst, int(frames)))
+				return;
+			m_formatConverter.reset();
+		}
+	}
+
 	for (UInt32 f = 0; f < frames; f++)
 	{
 		for (UInt32 c = 0; c < m_dst.channels; c++)
