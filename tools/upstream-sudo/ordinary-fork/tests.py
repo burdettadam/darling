@@ -233,7 +233,7 @@ entry_probe "$1" launch "$2" || exit $?
     def test_indexed_guest_requires_mount_and_both_phases(self):
         mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
                  '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
-        records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_RUNTIME_INITIAL', 'INDEXED_WARM_STOPPED',
+        records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_RUNTIME_INITIAL', 'INDEXED_REFRESH_RETAINED', 'INDEXED_WARM_STOPPED',
                    'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY']
         for phase in ('prepare', 'verify'):
             if phase == 'verify':
@@ -244,6 +244,7 @@ entry_probe "$1" launch "$2" || exit $?
             records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
             records.extend(['INDEXED_RETAINED_CONFIG ' + phase, 'INDEXED_SYSTEM_PACKAGE ' + phase])
             if phase == 'verify':
+                records.extend(['INDEXED_RETAINED_CONFIG reject', 'INDEXED_SYSTEM_PACKAGE reject'])
                 records.append('INDEXED_SYSTEM_PBZX_UPGRADE')
                 for action in ('upgrade', 'restore', 'remove'):
                     records.extend(['INDEXED_RETAINED_CONFIG ' + action, 'INDEXED_SYSTEM_PACKAGE ' + action])
@@ -255,7 +256,7 @@ entry_probe "$1" launch "$2" || exit $?
             for case in ('persistence', 'copy-up', 'copy-up-links', 'fresh-links', 'resumed-links'):
                 records.append('OWNERSHIP_PERSISTENCE_RESULT case=%s phase=%s checks=13 failures=0' %
                                (case, phase))
-        complete = serial([*records[:6], mount, 'INDEXED_ATTACHED_STAT', *records[6:],
+        complete = serial([*records[:7], mount, 'INDEXED_REFRESH_RETRIED', 'INDEXED_ATTACHED_STAT', *records[7:],
                            'INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_UNMOUNTED verify',
                            'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                            'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_ORDINARY_EDIT', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
@@ -294,8 +295,11 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE verify', b''),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE remove', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG upgrade', b''),
+                        complete.replace(b'INDEXED_SYSTEM_PACKAGE reject', b''),
                         complete.replace(b'INDEXED_SYSTEM_PBZX_UPGRADE', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG remove', b''),
+                        complete.replace(b'INDEXED_REFRESH_RETAINED', b''),
+                        complete.replace(b'INDEXED_REFRESH_RETRIED', b''),
                         complete.replace(b'INDEXED_RUNTIME_INITIAL', b''),
                         complete.replace(b'INDEXED_RUNTIME_FINAL', b''),
                         complete.replace(b'INDEXED_SYSTEM_XAR_REFUSAL verify', b'INDEXED_SYSTEM_XAR_REFUSAL prepare'),

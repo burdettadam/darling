@@ -80,6 +80,10 @@ phase=$1
 case "$phase" in
     prepare)
         guest /usr/bin/id
+        tool="$DPREFIX/usr/bin/cvtsudoers"
+        test -f "$tool" && test ! -L "$tool" || exit 1
+        test "$(stat -c '%u:%g:%a:%Y' "$tool")" = "1000:1000:755:$(stat -c %Y /usr/libexec/darling/usr/bin/cvtsudoers)"
+        echo INDEXED_REFRESH_RETRIED
         guest /opt/ownership attached-stat
         ;;
     verify) guest /opt/ownership resumed-stat ;;
@@ -128,7 +132,7 @@ check_phase() {
     echo "INDEXED_SYSTEM_XAR_REFUSAL $phase"
     check_package "$phase"
     if [ "$phase" = verify ]; then
-        for action in upgrade restore remove; do check_package "$action"; done
+        for action in reject upgrade restore remove; do check_package "$action"; done
     fi
     # Compare the same lower mode with and without a pre-existing mirror.
     # The strict ownership contract below still requires 0:0 on links.

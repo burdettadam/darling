@@ -160,8 +160,8 @@ def validate_indexed(boot, serial):
     lines = serial.decode('utf-8').splitlines()
     views = parent_views(serial)
     markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PARENT_VIEW'))]
-    expected = [re.escape('INDEXED_BOOT ' + vm.RELEASE), 'INDEXED_RUNTIME_INITIAL', 'INDEXED_WARM_STOPPED',
-                'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_ATTACHED_STAT']
+    expected = [re.escape('INDEXED_BOOT ' + vm.RELEASE), 'INDEXED_RUNTIME_INITIAL', 'INDEXED_REFRESH_RETAINED', 'INDEXED_WARM_STOPPED',
+                'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_REFRESH_RETRIED', 'INDEXED_ATTACHED_STAT']
     for phase in ('prepare', 'verify'):
         if phase == 'verify':
             expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_UNMOUNTED prepare',
@@ -169,7 +169,7 @@ def validate_indexed(boot, serial):
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
-        actions = (phase,) if phase == 'prepare' else (phase, 'upgrade', 'restore', 'remove')
+        actions = (phase,) if phase == 'prepare' else (phase, 'reject', 'upgrade', 'restore', 'remove')
         for action in actions:
             if action == 'upgrade':
                 expected.append('INDEXED_SYSTEM_PBZX_UPGRADE')
@@ -187,7 +187,7 @@ def validate_indexed(boot, serial):
     # Linux may reuse mount IDs. Bind each observation to its own phase.
     mounts = [i for i, line in enumerate(lines) if line.split()[4:5] == [point]]
     require(len(mounts) == 2, 'expected one indexed mount observation per phase')
-    require(lines.index('INDEXED_MIRROR_READY') < mounts[0] < lines.index('INDEXED_ATTACHED_STAT') and
+    require(lines.index('INDEXED_MIRROR_READY') < mounts[0] < lines.index('INDEXED_REFRESH_RETRIED') < lines.index('INDEXED_ATTACHED_STAT') and
             lines.index('INDEXED_LAYER_CHECK prepare') < mounts[1] < lines.index('INDEXED_RESUMED_STAT'),
             'expected separate mounts around stopped layer checks')
     backend = vm.load('indexed_backend', HERE.parent / 'managed-volume-backend/run.py')
@@ -534,10 +534,12 @@ def main():
             report['indexed_serial_sha256'] = vm.sha256(indexed_raw)
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
             report['stopped_prefix_runtime_before_and_after'] = runtime_inputs
+            report['ordinary_cvtsudoers_refresh_after_interruption'] = True
             report['system_tools_after_restart'] = True
             report['system_bundle_abi_after_restart'] = True
             report['system_xar_command_refusal_after_restart'] = True
             report['system_package_disposable_target'] = '/opt/system-package'
+            report['system_package_rejected_upgrade_preserved'] = True
             report['system_package_revisions'] = [1, 2, 1]
             report['system_package_upgrade_payload'] = 'pbzx-stored'
             report['system_package_removed'] = True

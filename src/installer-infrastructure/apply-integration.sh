@@ -10,7 +10,7 @@ check() {
     test -z "$(git -C "$1" status --porcelain)" || { echo "Dirty submodule: $1" >&2; exit 1; }
     git -C "$1" apply --check --index "$here/patches/$3"
 }
-check "$installer" f9074dc8bb430b1815f1ae0d151ce3f78cc94bf8 installer.patch
+check "$installer" 4f79181c4cb2e4a1ec2a72fbfaa0198034e8580d installer.patch
 check "$bomutils" c2796cb074aa81e122b16a42164b62945de9a293 bomutils.patch
 git -C "$installer" apply "$here/patches/installer.patch"
 git -C "$bomutils" apply "$here/patches/bomutils.patch"

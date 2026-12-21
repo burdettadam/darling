@@ -16,7 +16,7 @@ when DARLING_INSTALLER_SHARED_BOM is enabled. No native receipt format changes.
 The writer remains upstream bomutils mkbom.
 
 Pinned bomutils: c2796cb074aa81e122b16a42164b62945de9a293.
-Pinned installer: f9074dc8bb430b1815f1ae0d151ce3f78cc94bf8.
+Pinned installer: 4f79181c4cb2e4a1ec2a72fbfaa0198034e8580d.
 
 Compatibility boundaries before adoption:
 

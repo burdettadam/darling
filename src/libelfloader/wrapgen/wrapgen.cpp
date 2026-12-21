@@ -121,11 +121,16 @@ void parse_elf(const char* elf, std::string& soname, std::set<std::string>& symb
 	if (header.e_machine != EM_X86_64 && header.e_machine != EM_AARCH64)
 		throw std::runtime_error(std::string(elf) + " is not a supported 64-bit ELF (expected x86-64 or aarch64)");
 
+	size_t sections;
+	if (elf_getshdrnum(file.get(), &sections) != 0)
+		throw std::runtime_error("Cannot read ELF section count");
+
 	// Each table identifies its own string section through sh_link.
-	for (Elf_Scn* section = nullptr; (section = elf_nextscn(file.get(), section)); )
+	for (size_t index = 1; index < sections; ++index)
 	{
+		Elf_Scn* section = elf_getscn(file.get(), index);
 		GElf_Shdr sh;
-		if (!gelf_getshdr(section, &sh))
+		if (!section || !gelf_getshdr(section, &sh))
 			throw std::runtime_error("Cannot read ELF section header");
 		if (sh.sh_type != SHT_DYNAMIC && sh.sh_type != SHT_DYNSYM)
 			continue;
@@ -133,7 +138,8 @@ void parse_elf(const char* elf, std::string& soname, std::set<std::string>& symb
 		Elf_Data* data = elf_getdata(section, nullptr);
 		const auto type = sh.sh_type == SHT_DYNAMIC ? ELF_T_DYN : ELF_T_SYM;
 		const size_t size = gelf_fsize(file.get(), type, 1, EV_CURRENT);
-		if (!data || !size || sh.sh_entsize != size || data->d_size % size || data->d_size / size > INT_MAX)
+		if (!data || !size || sh.sh_entsize != size || data->d_size != sh.sh_size ||
+		    data->d_size % size || data->d_size / size > INT_MAX)
 			throw std::runtime_error("Invalid ELF dynamic or symbol table");
 
 		auto name = [&](size_t offset) {
