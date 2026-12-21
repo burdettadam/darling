@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+#include "InstallJournal.h"
+#include "JournalAttempt.h"
+#include <sqlite3.h>
+#include <cassert>
+#include <iostream>
+#include <stdexcept>
+#include <sys/wait.h>
+#include <unistd.h>
+using namespace installerinfra;
+
+template<class F> void rejects(F f) {
+    bool caught=false;
+    try { f(); } catch(const std::exception&) { caught=true; }
+    assert(caught);
+}
+int main(int argc,char** argv) {
+    assert(argc==2);
+    std::string db=argv[1];
+    int64_t first;
+    {
+        InstallJournal journal(db);
+        first=journal.begin("org.darling.test", "/", "1");
+        Attempt a;
+        assert(journal.unresolved(a) && a.id==first && a.phase==Phase::Prepared);
+        InstallJournal other(db);
+        rejects([&]{other.begin("second","/","1");});
+        rejects([&]{journal.advance(first,Phase::Prepared,Phase::Committed);});
+        journal.advance(first,Phase::Prepared,Phase::Applying);
+        rejects([&]{journal.advance(first,Phase::Prepared,Phase::Failed,"wrong state");});
+        rejects([&]{journal.advance(first,Phase::Applying,Phase::Failed,"payload touched");});
+        journal.advance(first,Phase::Applying,Phase::Publishing);
+        journal.advance(first,Phase::Publishing,Phase::Committed);
+        assert(!other.unresolved(a));
+    }
+    // Independent process exits while an attempt is applying, without cleanup.
+    pid_t kid=fork();
+    assert(kid>=0);
+    if(!kid) {
+        try {
+            InstallJournal journal(db);
+            auto id=journal.begin("org.darling.interrupted","/","2");
+            journal.advance(id,Phase::Prepared,Phase::Applying);
+            _exit(0);
+        } catch (...) { _exit(1); }
+    }
+    int status=0;
+    assert(waitpid(kid,&status,0)==kid && WIFEXITED(status) && WEXITSTATUS(status)==0);
+    {
+        InstallJournal journal(db);
+        Attempt a;
+        assert(journal.unresolved(a) && a.phase==Phase::Applying &&
+            a.identifier=="org.darling.interrupted" && a.id!=first);
+        rejects([&]{journal.begin("blocked","/","1");});
+        journal.advance(a.id,Phase::Applying,Phase::NeedsReview,"interrupted");
+        rejects([&]{journal.advance(a.id,Phase::NeedsReview,Phase::Committed);});
+        rejects([&]{journal.begin("blocked","/","1");});
+        journal.advance(a.id,Phase::NeedsReview,Phase::Reconciled,"operator verified");
+        assert(!journal.unresolved(a));
+        auto id=journal.begin("org.darling.next","/","3");
+        rejects([&]{journal.advance(id,Phase::Prepared,Phase::Failed);});
+        journal.advance(id,Phase::Prepared,Phase::Failed,"no changes");
+    }
+    {
+        InstallJournal journal(db);
+        Attempt a;
+        assert(!journal.unresolved(a));
+    }
+    // Destructor records an unresolved mutation failure rather than success.
+    {
+        JournalAttempt attempt(db,"exception","/","1");
+        attempt.applying();
+    }
+    {
+        InstallJournal journal(db);
+        Attempt a;
+        assert(journal.unresolved(a) && a.phase==Phase::NeedsReview);
+        journal.advance(a.id,Phase::NeedsReview,Phase::Reconciled,"checked");
+    }
+    {
+        JournalAttempt attempt(db,"preflight","/","1");
+    }
+    {
+        InstallJournal journal(db);
+        Attempt a;
+        assert(!journal.unresolved(a));
+    }
+    std::cout<<"SQLite "<<sqlite3_libversion()<<": ";
+    std::cout<<"Journal transition, writer exclusion and interrupted attempt tests passed\n";
+}
+
