@@ -164,3 +164,15 @@ endif()
 add_server_startup_binaries()
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/server-startup-targets.json" CONTENT
     "{\"production\":\"$<TARGET_FILE:darlingserver>\",\"fixture\":\"$<TARGET_FILE:server-startup-test>\",\"production_source_count\":${production_source_count}${initial_fixture_json}}\n")
+
+# The fresh standalone build still links and verifies its own binaries.
+if (BURDETTIE_CI_CORE_CACHE)
+    if (NOT EXISTS "${BURDETTIE_CI_CORE_CACHE}" OR NOT EXISTS "/usr/bin/ccache")
+        message(FATAL_ERROR "Private compiler cache missing")
+    endif()
+    foreach(ci_target IN ITEMS darlingserver server_common)
+        set_target_properties("${ci_target}" PROPERTIES
+            C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;CCACHE_CONFIGPATH=${BURDETTIE_CI_CORE_CACHE};/usr/bin/ccache"
+            CXX_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;CCACHE_CONFIGPATH=${BURDETTIE_CI_CORE_CACHE};/usr/bin/ccache")
+    endforeach()
+endif()

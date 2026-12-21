@@ -21,3 +21,11 @@ The previous saved-ID development decision binds the exact earlier `duct-tape/sr
 Before merge: complete a full component build, test the filesystem-selection integration and current guest lifecycle on one matching cohort, re-review the source-bound decision, and obtain the existing acceptance evidence. Continue diagnosing initial ordinary guest identity/history and direct policy/PAM entry separately; the refactor does not fix those failures by itself.
 
 Provenance: existing public Darling/DarlingServer code and host tests. No private Apple code was used.
+
+## Follow-up (21 December 2026)
+
+Synced the branch with sudo-swap `8c62355acf99d5dd04ea0a7f56a91905a607ffc1`. The XNU self-process query update retains all eleven reviewed XNU source digests. Twenty-three of 24 saved-ID inputs were unchanged, and the only changed bound component input was the numeric comparison refactor. A delegated development-only review refreshes its digest, without granting runtime qualification or native qualification. The underlying required guest gates are unchanged.
+
+PAM packaging and fixture input code now share the ordered unique module inventory of the existing reviewed stack. Both keep actual installed module and dependency verification, with independent expected module lists in tests. The policy stack and guest routes are unchanged. Local host-only policy (11), receipt input (28), PAM driver (34), and acceptance ledger (79) controls passed (152 total). No guest credential or actual authentication result is inferred.
+
+The existing full integration workflow now accepts an explicit full-acceptance marker on this one development branch, still using its existing public-repository check, standard GitHub-hosted runner and environment approval. Do not merge on the strength of host controls alone.

@@ -180,3 +180,21 @@ Two reviewers compared the saved-ID inputs from XNU
 change adds syscall 530 for kqueue_workloop_ctl. Paired-ID entries 126
 and 127 and their implementations are unchanged. This retains the
 development decision only. Guest and production review remain open.
+
+## Credential comparison development review, 21 December 2026
+
+Under the owner's delegated development review, the implementing agent reviewed
+the exact 24 bound inputs at Darling `8c62355acf99d5dd04ea0a7f56a91905a607ffc1`,
+DarlingServer `5ffc8fee37335501e95a1ba1e2254a5a54eacda2` and XNU
+`fe5a53f93e44a5f601fbcfe6caf4b0d017f399eb`. All ten root and eleven XNU
+inputs and two of three Server inputs still matched the previous committed
+digests. The sole changed component source was `task-credentials.c`. Its
+old field-by-field inequality is exactly the logical negation of the shared
+field-by-field equality in `credentials.h`; all three uses retain the
+original test, state updates and call order. The paired-ID operation and
+its authorization are unchanged. The independent numeric equality and 650
+paired-ID checks passed; the existing taint, exec-plan, and token host
+controls passed. This review permits only continued development of the
+same reviewed rule. It is not an independent reviewer sign-off, fresh
+native measurement, guest qualification, or production activation. The
+existing guest test and full acceptance requirements remain mandatory.
