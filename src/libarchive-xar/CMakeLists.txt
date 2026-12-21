@@ -65,7 +65,7 @@ endforeach()
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/config.h" "${features}\n#define HAVE_EXPAT_H 1\n#define HAVE_LIBXML_XMLWRITER_H 1\n")
 
 set(DYLIB_INSTALL_NAME "/usr/lib/libdarling_xar_archive.dylib")
-add_darling_library(darling_xar_archive SHARED ${sources} ${formats} ${consolidation_sources})
+add_darling_library(darling_xar_archive SHARED ${sources} ${formats})
 target_include_directories(darling_xar_archive BEFORE PUBLIC "${reader}" "${CMAKE_CURRENT_SOURCE_DIR}"
     PRIVATE "${CMAKE_SOURCE_DIR}/src/external/icu/icuSources/common")
 target_compile_options(darling_xar_archive PRIVATE -nostdinc)

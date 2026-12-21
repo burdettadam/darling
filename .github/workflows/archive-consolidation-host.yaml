@@ -1,7 +1,7 @@
 name: Archive consolidation host qualification
 on:
   push:
-    branches: [work/archive-sudo-cleanup]
+    branches: [work/archive-sudo-cleanup, work/sudo-managed-exec]
     paths:
       - src/libarchive-xar/payload-candidate/**
       - .github/workflows/archive-consolidation-host.yaml
@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   pinned-host:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-cleanup'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/work/archive-sudo-cleanup' || github.ref == 'refs/heads/work/sudo-managed-exec')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -23,3 +23,5 @@ jobs:
         run: git submodule update --init src/external/libarchive-upstream src/external/installer
       - name: Qualify the pinned gzip filter and CPIO adapter
         run: sh src/libarchive-xar/payload-candidate/qualify-pinned.sh
+      - name: Verify installer infrastructure patch compatibility
+        run: git -C src/external/installer apply --check --index "$GITHUB_WORKSPACE/src/installer-infrastructure/patches/installer.patch"

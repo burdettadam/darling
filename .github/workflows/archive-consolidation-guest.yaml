@@ -1,7 +1,7 @@
 name: Guest archive consolidation
 on:
   push:
-    branches: [work/archive-sudo-cleanup]
+    branches: [work/archive-sudo-cleanup, work/sudo-managed-exec]
     paths:
       - .github/workflows/archive-consolidation-guest.yaml
       - src/libarchive-xar/CMakeLists.txt
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   guest:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-cleanup'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/work/archive-sudo-cleanup' || github.ref == 'refs/heads/work/sudo-managed-exec')
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 240

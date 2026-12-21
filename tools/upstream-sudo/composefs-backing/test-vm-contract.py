@@ -786,8 +786,8 @@ class ContractTests(unittest.TestCase):
         self.assertIn('      fail-fast: false\n', workflow)
         self.assertIn('      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{', workflow)
         self.assertIn("&& '-ninja' || '' }}", workflow)
-        self.assertIn("options: [make, ninja]", workflow)
-        self.assertIn("default: make", workflow)
+        self.assertIn("options: [auto, make, ninja]", workflow)
+        self.assertIn("default: auto", workflow)
         self.assertIn('lifetime_options+=(--generator ninja)', workflow)
         self.assertIn("        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected' || matrix.profile == 'childexec'\n", workflow)
 
@@ -943,14 +943,47 @@ class ContractTests(unittest.TestCase):
                                head_commit=SimpleNamespace(message=message)))}
                 self.assertEqual(eval(expression(row), context), expected)
                 for value in expected:
-                    context['matrix'] = SimpleNamespace(core_generator=value)
+                    selected = ('selected' if '[ci selected-group]' in message else
+                                'user' if '[ci user-exec]' in message else 'version')
+                    context['matrix'] = SimpleNamespace(core_generator=value, profile=selected)
+                    context['inputs'] = SimpleNamespace(generator='make', profile='version', pair_parser=False)
                     result = eval(expression(generator), context)
-                    self.assertEqual(result, value or ('ninja' if '[ci qualification-ninja]' in message else 'make'))
+                    paired = (event == 'push' and selected == 'version' and '[ci sudo-version]' in message
+                              and '[ci paired-programs]' in message)
+                    self.assertEqual(result, value or ('ninja' if event == 'push' and
+                        (paired or '[ci qualification-ninja]' in message) else 'make'))
         self.assertIn("format('-generator-benchmark-{0}', matrix.core_generator)", workflow)
         self.assertIn('Core build generator: %s', workflow)
         self.assertIn('Primary VM elapsed:', workflow)
         self.assertIn('Paired parser VM elapsed:', workflow)
         self.assertIn('export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"', workflow)
+
+    def test_validated_full_generator_and_host_batch_defaults(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        def evaluate(key, event, profile, *, pair=False, group=False, generator='auto', message=''):
+            row = next(line for line in workflow.splitlines() if line.startswith('      ' + key + ':'))
+            expression = row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
+            context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
+                'matrix': SimpleNamespace(profile=profile, core_generator=''),
+                'inputs': SimpleNamespace(profile=profile, pair_parser=pair, group_related=group, generator=generator),
+                'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
+                    head_commit=SimpleNamespace(message=message)))}
+            return eval(expression, context)
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'version', pair=True), 'ninja')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'version', pair=True, generator='make'), 'make')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'user', generator='ninja'), 'ninja')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'workflow_dispatch', 'version'), 'make')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'version', message='[ci sudo-version] [ci paired-programs]'), 'ninja')
+        self.assertEqual(evaluate('CORE_GENERATOR', 'push', 'selected', message='[ci selected-group]'), 'make')
+        self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'workflow_dispatch', 'selected', group=True), 'true')
+        self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'push', 'selected', message='[ci selected-group]'), 'true')
+        self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'push', 'ordinary', message='[ci ordinary-group]'), 'false')
+        self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'workflow_dispatch', 'selected'), 'false')
+        self.assertEqual(evaluate('OVERLAP_VM_BUILD', 'push', 'selected', message='[ci selected-group]'), 'false')
+        report = workflow.split('      - name: Report fresh Ninja target timings', 1)[1].split('      - name:', 1)[0]
+        self.assertIn("steps.core.outcome == 'success' && env.CORE_GENERATOR == 'ninja'", report)
+        self.assertIn('--ninja-timings', report)
+        self.assertIn('|| echo', report)
 
     def test_native_worker_budget_only_applies_to_fresh_server_build(self):
         self.assertEqual(api.native_server_worker_options(None, None), [])
@@ -1294,14 +1327,10 @@ class ContractTests(unittest.TestCase):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         scoped = "inputs.profile == 'version' && inputs.pair_parser"
         push_scoped = "contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')"
-        for name in ('PREFETCH_ARCHIVES', 'SHARE_NATIVE', 'SHARE_CRATES'):
+        for name in ('PREFETCH_ARCHIVES', 'SHARE_NATIVE', 'SHARE_CRATES', 'SHARE_HELPERS', 'SHARE_INITRD'):
             line = next(row for row in workflow.splitlines() if row.startswith('      ' + name + ':'))
             self.assertIn(scoped, line)
             self.assertIn(push_scoped, line)
-        for name in ('SHARE_HELPERS', 'SHARE_INITRD'):
-            line = next(row for row in workflow.splitlines() if row.startswith('      ' + name + ':'))
-            self.assertNotIn(scoped, line)
-            self.assertNotIn(push_scoped, line)
 
     def test_managed_exec_pair_keeps_separate_vm_invocations_and_diagnostics(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
@@ -1451,7 +1480,9 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(evaluate(validation, key, 'push', message='[ci sudo-version] [ci paired-programs]'), 'true')
             self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'version'), 'false')
         for key in ('SHARE_HELPERS', 'SHARE_INITRD'):
-            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'version', pair=True), 'false')
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'version', pair=True), 'true')
+            self.assertEqual(evaluate(validation, key, 'push', message='[ci sudo-version] [ci paired-programs]'), 'true')
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'version'), 'false')
         self.assertEqual(evaluate(validation, 'SHARE_UPSTREAM', 'workflow_dispatch', 'version',
                                   pair=True, shared_upstream=False), 'false')
         self.assertEqual(evaluate(validation, 'PARALLEL_HOST_CHECKS', 'workflow_dispatch', 'user'), 'true')
@@ -1487,7 +1518,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn("contains(github.event.head_commit.message, '[ci cached-cli-ninja]')", workflow)
         self.assertIn("inputs.generator == 'make'", workflow)
         self.assertIn("default: ninja", workflow)
-        self.assertIn("default: make", validation)
+        self.assertIn("default: auto", validation)
         self.assertIn("os.environ.get('BUILD_GENERATOR', 'ninja')", workflow)
         self.assertIn('    BUILD_GENERATOR: ${{', workflow)
         self.assertIn('            -e BUILD_GENERATOR="$BUILD_GENERATOR"', workflow)

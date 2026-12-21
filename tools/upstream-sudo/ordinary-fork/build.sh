@@ -101,7 +101,7 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
     # Upstream regression programs stay outside both installed packages.
     (
-        for program in plugins/sudoers/testsudoers lib/util/closefrom_test plugins/sudoers/check_starttime; do
+        for program in plugins/sudoers/testsudoers lib/util/closefrom_test plugins/sudoers/check_starttime src/check_ttyname; do
             cd "$BUILD_DIR/${program%/*}"
             name=${program##*/}
             if [[ $name == check_starttime ]]; then
@@ -121,10 +121,12 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         "$DARLING_SRC/src/external/xnu/darling/tests/proc-info-listfds.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/proc-info-listfds"
     "$SIGNER" "$work/proc-info-listfds"
-    "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
-        "$DARLING_SRC/tests/src/proc_start_cpu_time.c" \
-        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/proc-start-cpu-time"
-    "$SIGNER" "$work/proc-start-cpu-time"
+    for test_source in proc_start_cpu_time posix_spawn_exec_complete mincore_unaligned; do
+        output="$work/${test_source//_/-}"
+        "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
+            "$DARLING_SRC/tests/src/$test_source.c" -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$output"
+        "$SIGNER" "$output"
+    done
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -DTEST_UNATTACHED_STAT=1 "$recipe/ownership-persistence/ownership-persistence.c" \
         "$recipe/policy/legacy-stat.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"

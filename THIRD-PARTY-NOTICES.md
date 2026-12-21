@@ -342,3 +342,13 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
+
+## Installer infrastructure trial BOM reader and patch
+
+The trial reader builds against the existing bomutils submodule format header and
+extracts the path traversal from its lsbom implementation. Patch context and
+retained CLI formatting derive from [bomutils lsbom.cpp](https://github.com/darlinghq/bomutils/blob/c2796cb074aa81e122b16a42164b62945de9a293/src/lsbom.cpp),
+GPL-2.0-or-later, copyright 2013 Fabian Renn; initial work Joseph Coffland and
+Julian Devlin, further improvements Baron Roberts. The candidate uses the
+pinned submodule rather than copying its header. The installer patch retains
+existing Darling installer code; the journal uses the existing SQLite library.

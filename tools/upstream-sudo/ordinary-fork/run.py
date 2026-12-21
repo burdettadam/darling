@@ -91,8 +91,9 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_SUDO_PACKAGE_verify', 'FORK_XAR_CONFIG_ROUNDTRIP',
             'FORK_DESCRIPTOR_proc-info-listfds', 'FORK_DESCRIPTOR_closefrom_test',
             'FORK_TIME_proc-start-cpu-time', 'FORK_TIME_check_starttime',
+            'FORK_DARWIN_posix-spawn-exec-complete', 'FORK_DARWIN_mincore-unaligned',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
-            'FORK_DIRECT_signal-pty', 'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
+            'FORK_DIRECT_signal-pty', 'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit', 'FORK_TTY_check_ttyname',
             'FORK_VISUDO_EDIT', 'FORK_VISUDO_LOCK_REEDIT',
             'FORK_VISUDO_WRONG_OWNER', 'FORK_VISUDO_WRONG_MODE',
             'FORK_TESTSUDOERS_allowed', 'FORK_TESTSUDOERS_denied', 'FORK_TESTSUDOERS_unmatched',
@@ -168,7 +169,7 @@ def validate_indexed(boot, serial):
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
-        actions = (phase,) if phase == 'prepare' else (phase, 'upgrade', 'restore', 'remove')
+        actions = (phase,) if phase == 'prepare' else (phase, 'reject', 'upgrade', 'restore', 'remove')
         for action in actions:
             if action == 'upgrade':
                 expected.append('INDEXED_SYSTEM_PBZX_UPGRADE')
@@ -461,6 +462,7 @@ def main():
                           testsudoers_sha256=vm.file_digest(work / 'stage/trial/testsudoers'),
                           sparse_descriptor_list_and_alias_flags=True, upstream_closefrom_test=True,
                           proc_start_and_task_cpu_mach_time=True, upstream_check_starttime=True,
+                          spawn_exec_checkin=True, mincore_unaligned=True, upstream_check_ttyname=True,
                           testsudoers_argument_matches=['allowed', 'denied', 'unmatched'],
                           ordinary_pty_accounting=True, authentication_qualified=False,
                           package_receipt_after_restart=True,
@@ -481,6 +483,7 @@ def main():
                                         for name in ('attributes', 'file-identity', 'guest-groups', 'native-credentials',
                                                      'proc-info-listfds', 'closefrom_test',
                                                      'proc-start-cpu-time', 'check_starttime',
+                                                     'posix-spawn-exec-complete', 'mincore-unaligned', 'check_ttyname',
                                                      'mach-ipc-contract', 'mach-portsets', 'mach-ool-descriptors')},
                           pam_account_cases=['same-user', 'unknown'],
                           ordinary_account_contracts=list(ACCOUNT_CASES),
@@ -535,6 +538,7 @@ def main():
             report['system_bundle_abi_after_restart'] = True
             report['system_xar_command_refusal_after_restart'] = True
             report['system_package_disposable_target'] = '/opt/system-package'
+            report['system_package_rejected_upgrade_preserved'] = True
             report['system_package_revisions'] = [1, 2, 1]
             report['system_package_upgrade_payload'] = 'pbzx-stored'
             report['system_package_removed'] = True

@@ -244,6 +244,7 @@ entry_probe "$1" launch "$2" || exit $?
             records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
             records.extend(['INDEXED_RETAINED_CONFIG ' + phase, 'INDEXED_SYSTEM_PACKAGE ' + phase])
             if phase == 'verify':
+                records.extend(['INDEXED_RETAINED_CONFIG reject', 'INDEXED_SYSTEM_PACKAGE reject'])
                 records.append('INDEXED_SYSTEM_PBZX_UPGRADE')
                 for action in ('upgrade', 'restore', 'remove'):
                     records.extend(['INDEXED_RETAINED_CONFIG ' + action, 'INDEXED_SYSTEM_PACKAGE ' + action])
@@ -294,6 +295,7 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE verify', b''),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE remove', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG upgrade', b''),
+                        complete.replace(b'INDEXED_SYSTEM_PACKAGE reject', b''),
                         complete.replace(b'INDEXED_SYSTEM_PBZX_UPGRADE', b''),
                         complete.replace(b'INDEXED_RETAINED_CONFIG remove', b''),
                         complete.replace(b'INDEXED_RUNTIME_INITIAL', b''),
@@ -343,8 +345,9 @@ entry_probe "$1" launch "$2" || exit $?
             'FORK_SUDO_PACKAGE_verify', 'FORK_XAR_CONFIG_ROUNDTRIP',
             'FORK_DESCRIPTOR_proc-info-listfds', 'FORK_DESCRIPTOR_closefrom_test',
             'FORK_TIME_proc-start-cpu-time', 'FORK_TIME_check_starttime',
+            'FORK_DARWIN_posix-spawn-exec-complete', 'FORK_DARWIN_mincore-unaligned',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
-            'FORK_DIRECT_signal-pty', 'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
+            'FORK_DIRECT_signal-pty', 'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit', 'FORK_TTY_check_ttyname',
             'FORK_VISUDO_EDIT', 'FORK_VISUDO_LOCK_REEDIT',
             'FORK_VISUDO_WRONG_OWNER', 'FORK_VISUDO_WRONG_MODE',
             'FORK_TESTSUDOERS_allowed', 'FORK_TESTSUDOERS_denied', 'FORK_TESTSUDOERS_unmatched',
@@ -378,6 +381,9 @@ entry_probe "$1" launch "$2" || exit $?
                          ('FORK_DESCRIPTOR_closefrom_test', 'FORK_DESCRIPTOR_proc-info-listfds'),
                          ('FORK_TIME_proc-start-cpu-time', 'FORK_DESCRIPTOR_closefrom_test'),
                          ('FORK_TIME_check_starttime', 'FORK_TIME_proc-start-cpu-time'),
+                         ('FORK_DARWIN_posix-spawn-exec-complete', 'FORK_TIME_check_starttime'),
+                         ('FORK_DARWIN_mincore-unaligned', 'FORK_DARWIN_posix-spawn-exec-complete'),
+                         ('FORK_TTY_check_ttyname', 'FORK_DIRECT_pty_exit'),
                          ('checks=18', 'checks=17'), ('checks=21', 'checks=20'), ('checks=36', 'checks=30'), ('checks=25', 'checks=19'),
                          ('FORK_IPC_cross-process', 'FORK_IPC_port-sets'),
                          ('FORK_GROUPS_NORMAL_OK', 'FORK_ATTRIBUTES_OK'),

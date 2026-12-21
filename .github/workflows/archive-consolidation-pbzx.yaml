@@ -1,7 +1,7 @@
 name: Pinned PBZX qualification
 on:
   push:
-    branches: [work/archive-sudo-cleanup]
+    branches: [work/archive-sudo-cleanup, work/sudo-managed-exec]
     paths:
       - src/libarchive-xar/pbzx-qualification/**
       - src/libarchive-xar/payload-candidate/**
@@ -14,7 +14,7 @@ permissions:
   contents: read
 jobs:
   pbzx-host:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-cleanup'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/work/archive-sudo-cleanup' || github.ref == 'refs/heads/work/sudo-managed-exec')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
