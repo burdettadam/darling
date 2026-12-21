@@ -90,6 +90,7 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_SUDO_PACKAGE_verify', 'FORK_XAR_CONFIG_ROUNDTRIP',
             'FORK_DESCRIPTOR_proc-info-listfds', 'FORK_DESCRIPTOR_closefrom_test',
+            'FORK_TIME_proc-start-cpu-time', 'FORK_TIME_check_starttime',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
             'FORK_DIRECT_signal-pty', 'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
             'FORK_VISUDO_EDIT', 'FORK_VISUDO_LOCK_REEDIT',
@@ -454,6 +455,7 @@ def main():
                           active_policy_qualified=False,
                           testsudoers_sha256=vm.file_digest(work / 'stage/trial/testsudoers'),
                           sparse_descriptor_list_and_alias_flags=True, upstream_closefrom_test=True,
+                          proc_start_and_task_cpu_mach_time=True, upstream_check_starttime=True,
                           testsudoers_argument_matches=['allowed', 'denied', 'unmatched'],
                           ordinary_pty_accounting=True, authentication_qualified=False,
                           package_receipt_after_restart=True,
@@ -473,6 +475,7 @@ def main():
                           probe_hashes={name: vm.file_digest(work / 'stage/trial' / name)
                                         for name in ('attributes', 'file-identity', 'guest-groups', 'native-credentials',
                                                      'proc-info-listfds', 'closefrom_test',
+                                                     'proc-start-cpu-time', 'check_starttime',
                                                      'mach-ipc-contract', 'mach-portsets', 'mach-ool-descriptors')},
                           pam_account_cases=['same-user', 'unknown'],
                           ordinary_account_contracts=list(ACCOUNT_CASES),

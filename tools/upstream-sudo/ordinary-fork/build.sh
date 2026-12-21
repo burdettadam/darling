@@ -101,10 +101,17 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
     # Upstream regression programs stay outside both installed packages.
     (
-        for program in plugins/sudoers/testsudoers lib/util/closefrom_test; do
+        for program in plugins/sudoers/testsudoers lib/util/closefrom_test plugins/sudoers/check_starttime; do
             cd "$BUILD_DIR/${program%/*}"
             name=${program##*/}
-            make -j4 "$name"
+            if [[ $name == check_starttime ]]; then
+                # starttime.c defines this privately. Without it the upstream
+                # regression compiles an empty main even on 4.4BSD platforms.
+                grep -qx '#define HAVE_KINFO_PROC_44BSD 1' "$BUILD_DIR/config.h"
+                make -j4 --eval='check_starttime.o: private CPPFLAGS += -Dsudo_kinfo_proc=kinfo_proc' "$name"
+            else
+                make -j4 "$name"
+            fi
             /bin/sh "$BUILD_DIR/libtool" --mode=install /usr/bin/install -m 0755 "$name" "$work/$name"
             "$SIGNER" "$work/$name"
         done
@@ -114,6 +121,10 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         "$DARLING_SRC/src/external/xnu/darling/tests/proc-info-listfds.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/proc-info-listfds"
     "$SIGNER" "$work/proc-info-listfds"
+    "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
+        "$DARLING_SRC/tests/src/proc_start_cpu_time.c" \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/proc-start-cpu-time"
+    "$SIGNER" "$work/proc-start-cpu-time"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -DTEST_UNATTACHED_STAT=1 "$recipe/ownership-persistence/ownership-persistence.c" \
         "$recipe/policy/legacy-stat.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"

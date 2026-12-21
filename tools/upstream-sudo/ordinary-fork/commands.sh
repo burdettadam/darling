@@ -53,19 +53,21 @@ mkdir "$out"
     /usr/bin/cmp /opt/sudo-upstream/etc/sudo.conf xar-output/sudo.conf
 )
 echo FORK_XAR_CONFIG_ROUNDTRIP
-# Check sparse descriptor enumeration independently of sudo's fallback loop.
-for name in proc-info-listfds closefrom_test; do
-    case "$name" in
-        proc-info-listfds) expected='PASS: sparse descriptor list and alias flags' ;;
-        closefrom_test) expected='closefrom_test: 5 tests run, 0 errors, 100% success rate' ;;
-    esac
+run_regression() (
+    name=$1 expected=$2
     if ! "/Volumes/SystemRoot/trial/$name" >"$out/$name" 2>&1 ||
         [ "$(cat "$out/$name")" != "$expected" ]; then
         cat "$out/$name" >&2
         exit 1
     fi
-    echo "FORK_DESCRIPTOR_$name"
-done
+    echo "FORK_${3}_$name"
+)
+# Check sparse descriptor enumeration independently of sudo's fallback loop.
+run_regression proc-info-listfds 'PASS: sparse descriptor list and alias flags' DESCRIPTOR
+run_regression closefrom_test 'closefrom_test: 5 tests run, 0 errors, 100% success rate' DESCRIPTOR
+# Exercise both the Mach clock API and the wall-clock sysctl path used by sudo.
+run_regression proc-start-cpu-time PASS TIME
+run_regression check_starttime 'check_starttime: 3 tests run, 0 errors, 100% success rate' TIME
 check_result() {
     test "$(cat "$out/$1")" = "COMMAND_PROBE_RESULT case=$1 failures=0"
     echo "FORK_DIRECT_$1"
