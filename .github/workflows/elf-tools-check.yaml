@@ -1,19 +1,27 @@
 name: ELF fixture checks
 on:
   push:
-    branches: [work/elf-python-tools]
+    branches: [work/elf-python-tools, work/sudo-managed-exec]
+    paths:
+      - '.github/workflows/elf-tools-check.yaml'
+      - 'tests/mldr/make-i386-macho.py'
+      - 'tests/m68k-classic/m1/**'
+      - 'tests/m68k-classic/common/**'
+      - 'src/buildtools/Rez/**'
+      - 'tools/i386-map'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   fixtures:
     if: github.repository == 'burdettadam/darling' && !github.event.repository.private
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update
-          sudo apt-get install -y python3-pyelftools binutils-m68k-linux-gnu
+          sudo apt-get install -y python3-pyelftools binutils-m68k-linux-gnu bison cmake ninja-build libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
           git fetch --depth=1 origin 1b8a6f70e62b3bf554cddd19e9be363b5de7b155
           git show FETCH_HEAD:tests/mldr/make-i386-macho.py > "$RUNNER_TEMP/original.py"
           printf '.globl _start\n_start: nop\n.data\n.long 42\n.bss\n.space 8192\n' | as --32 -o fixture.o
@@ -22,12 +30,34 @@ jobs:
           python3 -I tests/mldr/make-i386-macho.py fixture new.macho
           cmp old.macho new.macho
           if python3 -I tests/mldr/make-i386-macho.py fixture.o invalid; then exit 1; fi
+          head -c 40 fixture > truncated
+          if python3 -I tests/mldr/make-i386-macho.py truncated invalid; then exit 1; fi
+          if python3 -I tests/mldr/make-i386-macho.py /bin/true invalid; then exit 1; fi
           for source in tests/m68k-classic/m1/code[0-3].s; do
             m68k-linux-gnu-as -m68030 --register-prefix-optional -I tests/m68k-classic/m1 -o code.o "$source"
             python3 -I tests/m68k-classic/m1/check-object.py code.o
           done
+          # Run the full fixture builder with distro binutils and the in-tree Rez.
+          mkdir -p "$RUNNER_TEMP/cross/bin"
+          for tool in as ld objcopy; do
+            ln -s "$(command -v m68k-linux-gnu-$tool)" "$RUNNER_TEMP/cross/bin/m68k-elf-$tool"
+          done
+          export M68K_TC_PREFIX="$RUNNER_TEMP/cross"
+          bash tests/m68k-classic/m1/build.sh "$RUNNER_TEMP/m1"
+          # Reuse exactly the same Rez for the old reader.
+          git show FETCH_HEAD:tests/m68k-classic/m1/build.sh > tests/m68k-classic/m1/baseline-build.sh
+          REZ="$RUNNER_TEMP/m1/rez-build/rez/Rez" bash tests/m68k-classic/m1/baseline-build.sh "$RUNNER_TEMP/m1-original"
+          for n in 0 1 2 3; do
+            cmp "$RUNNER_TEMP/m1/code$n.bin" "$RUNNER_TEMP/m1-original/code$n.bin"
+          done
+          cmp "$RUNNER_TEMP/m1/m1.rsrc" "$RUNNER_TEMP/m1-original/m1.rsrc"
+          cmp "$RUNNER_TEMP/m1/m1" "$RUNNER_TEMP/m1-original/m1"
+          echo 'Complete M1 fixture is byte-identical'
           echo '.long external' | m68k-linux-gnu-as -o reloc.o
           if python3 -I tests/m68k-classic/m1/check-object.py reloc.o; then exit 1; fi
+          printf '.data\n.long 42\n' | m68k-linux-gnu-as -o wrong-section.o
+          if python3 -I tests/m68k-classic/m1/check-object.py wrong-section.o; then exit 1; fi
+          if python3 -I tests/m68k-classic/m1/check-object.py fixture.o; then exit 1; fi
           echo 'void symjj(void) {}' > export.c
           echo 'V1 { global: symjj; };' > export.map
           gcc -m32 -nostdlib -shared -Wl,--version-script=export.map export.c -o libfixture.so

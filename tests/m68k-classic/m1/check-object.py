@@ -10,6 +10,9 @@ except ImportError:
 
 with open(sys.argv[1], "rb") as stream:
     image = ELFFile(stream)
+    if (image.elfclass != 32 or image.little_endian or
+            image["e_type"] != "ET_REL" or image["e_machine"] != "EM_68K"):
+        sys.exit(f"{stream.name} is not a relocatable m68k ELF32 object")
     for section in image.iter_sections():
         kind = section["sh_type"]
         if kind in ("SHT_REL", "SHT_RELA", "SHT_RELR"):

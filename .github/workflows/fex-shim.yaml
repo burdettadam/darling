@@ -48,7 +48,7 @@ on:
     - 'tests/mldr/emu_x86_64_guest.c'
     - '.github/workflows/fex-shim.yaml'
   push:
-    branches: [master, work/elf-core-emulators, work/elf-python-tools]
+    branches: [master, work/elf-core-emulators, work/elf-python-tools, work/sudo-managed-exec]
     paths:
     - 'src/startup/mldr/emu/**'
     - 'src/startup/mldr/include/**'
@@ -102,7 +102,7 @@ env:
 
 jobs:
   fex-shim:
-    if: github.repository == 'darlinghq/darling' || (github.repository == 'burdettadam/darling' && !github.event.repository.private && (github.ref == 'refs/heads/work/elf-core-emulators' || github.ref == 'refs/heads/work/elf-python-tools'))
+    if: github.repository == 'darlinghq/darling' || (github.repository == 'burdettadam/darling' && !github.event.repository.private && (github.ref == 'refs/heads/work/elf-core-emulators' || github.ref == 'refs/heads/work/elf-python-tools' || github.ref == 'refs/heads/work/sudo-managed-exec'))
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     steps:
