@@ -598,7 +598,12 @@ if (COMPONENT_cli)
 			target_include_directories(guest-dmg-selected-caller PRIVATE
 				${CMAKE_SOURCE_DIR}/src/external/darling-dmg/src
 				${CMAKE_SOURCE_DIR}/src/external/darling-dmg/include)
-			target_compile_options(guest-dmg-selected-caller PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:-std=c++17>")
+			# Match the standalone darling-clang policy caller. It snapshots installed
+			# groups for setgroups, while Darwin's extended getgroups queries accounts.
+			# Leaving _POSIX_C_SOURCE alone would hide Darwin filesystem declarations.
+			target_compile_options(guest-dmg-selected-caller PRIVATE
+				"$<$<COMPILE_LANGUAGE:C>:-U_DARWIN_C_SOURCE;-U_DARWIN_UNLIMITED_GETGROUPS;-U_POSIX_C_SOURCE>"
+				"$<$<COMPILE_LANGUAGE:CXX>:-std=c++17>")
 			target_compile_definitions(guest-dmg-selected-caller PRIVATE
 				DARLING_DMG_GUEST_BLKID DARLING_DMG_SELECTED_LINK
 				DARLING_POLICY_MACH_VM=1 DARLING_POLICY_READONLY_STAT=1

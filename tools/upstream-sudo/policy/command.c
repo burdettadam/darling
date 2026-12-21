@@ -6,6 +6,9 @@
 #include <unistd.h>
 
 #ifdef DARLING_POLICY_DISK_IMAGE_PARSER
+#if defined(_DARWIN_C_SOURCE) || defined(_DARWIN_UNLIMITED_GETGROUPS)
+#error "Path queries require installed process groups, not directory membership"
+#endif
 #if !defined(DARLING_POLICY_PUBLIC_PATH_QUERIES) || defined(DARLING_POLICY_SELECTED_FORK) || \
     defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)
 #error "Selected disk parser requires the separately bound initial path-query profile"
