@@ -6,6 +6,8 @@
 #include "GuestPartitionMap.h"
 #include "exceptions.h"
 #endif
+#include <cerrno>
+#include <cstring>
 #include <fcntl.h>
 #include <unistd.h>
 #include <iostream>
@@ -18,7 +20,8 @@ static void hex(const std::string& value) {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 2) return 2;
+    const bool readOnly = argc == 3 && std::strcmp(argv[2], "--read-only") == 0;
+    if (argc != 2 && !readOnly) return 2;
     int fd = open(argv[1], O_RDONLY | O_CLOEXEC);
     if (fd < 0) return 2;
     struct Close { int fd; ~Close() { close(fd); } } closeFd{fd};
@@ -28,15 +31,28 @@ int main(int argc, char** argv) {
 #ifdef DARLING_DMG_GUEST_BLKID
         // A native parser must never upgrade a write-only guest descriptor into
         // a readable host fd. Test the transport itself before parsing.
+        errno = 0;
         const int writeOnlyFd = open(argv[1], O_WRONLY | O_CLOEXEC);
-        if (writeOnlyFd < 0) return 6;
-        Close closeWrite{writeOnlyFd};
-        auto writeOnly = std::make_shared<FileReader>(writeOnlyFd);
-        std::vector<PartitionedDisk::Partition> deniedRows;
-        bool denied = false;
-        try { guestPartitionMap(writeOnly, DMG_SNAPSHOT_GPT, deniedRows); }
-        catch (const io_error&) { denied = true; }
-        if (!denied || !deniedRows.empty()) return 6;
+        const int writeOpenError = errno;
+        if (readOnly) {
+            // A selected read-only object must not require a successful
+            // writable open merely to qualify its partition reader.
+            if (writeOnlyFd >= 0) { close(writeOnlyFd); return 6; }
+            if (writeOpenError != EACCES && writeOpenError != EROFS && writeOpenError != EPERM)
+                return 6;
+            char value = 0;
+            errno = 0;
+            if (write(fd, &value, 1) != -1 || errno != EBADF) return 6;
+        } else {
+            if (writeOnlyFd < 0) return 6;
+            Close closeWrite{writeOnlyFd};
+            auto writeOnly = std::make_shared<FileReader>(writeOnlyFd);
+            std::vector<PartitionedDisk::Partition> deniedRows;
+            bool denied = false;
+            try { guestPartitionMap(writeOnly, DMG_SNAPSHOT_GPT, deniedRows); }
+            catch (const io_error&) { denied = true; }
+            if (!denied || !deniedRows.empty()) return 6;
+        }
         // Reject an invalid input before writing any output rows.
         dmg_snapshot_partition sentinel{};
         sentinel.number = 123;
@@ -48,11 +64,28 @@ int main(int argc, char** argv) {
 #endif
 
         std::unique_ptr<PartitionedDisk> disk;
-        if (GPTDisk::isGPTDisk(reader)) disk.reset(new GPTDisk(reader));
-        else if (AppleDisk::isAppleDisk(reader)) disk.reset(new AppleDisk(reader));
-        else return 3;
+        const bool gpt = GPTDisk::isGPTDisk(reader);
+        if (!gpt && !AppleDisk::isAppleDisk(reader)) return 3;
+#ifdef DARLING_DMG_GUEST_BLKID
+        // Exercise the actual adapter directly, not just a constructor which
+        // may fall back on a legacy reader for unsupported inputs.
+        std::vector<PartitionedDisk::Partition> adapterRows;
+        if (!guestPartitionMap(reader, gpt ? DMG_SNAPSHOT_GPT : DMG_SNAPSHOT_APM, adapterRows))
+            return 8;
+#endif
+        if (gpt) disk.reset(new GPTDisk(reader));
+        else disk.reset(new AppleDisk(reader));
         if (lseek(fd, 0, SEEK_CUR) != 7) return 4;
         const auto& partitions = disk->partitions();
+#ifdef DARLING_DMG_GUEST_BLKID
+        if (adapterRows.size() != partitions.size()) return 8;
+        for (size_t i = 0; i < partitions.size(); ++i) {
+            const auto& a = adapterRows[i];
+            const auto& b = partitions[i];
+            if (a.offset != b.offset || a.size != b.size || a.type != b.type || a.name != b.name)
+                return 8;
+        }
+#endif
         for (size_t i = 0; i < partitions.size(); ++i) {
             const auto& part = partitions[i];
             auto sub = disk->readerForPartition(i);
