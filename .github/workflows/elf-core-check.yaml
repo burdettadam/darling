@@ -17,9 +17,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang libelf-dev
           git config submodule.src/external/cctools.url https://github.com/darlinghq/darling-cctools.git
-          git submodule update --init --depth 1 src/external/cctools src/external/xnu
+          git config submodule.src/external/architecture.url https://github.com/darlinghq/darling-architecture.git
+          git submodule update --init --depth 1 src/external/cctools src/external/xnu src/external/architecture
           echo '#define LIBEXEC_PATH "/usr/libexec/darling"' > "$RUNNER_TEMP/darling-config.h"
-          flags=(-std=c++17 -I"$RUNNER_TEMP" -Isrc/hosttools/include -Isrc/startup/mldr/include)
+          flags=(-std=c++17 -I"$RUNNER_TEMP" -Ibasic-headers -Isrc/hosttools/include -Isrc/startup/mldr/include)
           source=src/hosttools/src/coredump/main.cpp
           git show 3f6b0e21a1924249d641ed07cca0d11f4d4ffee1:"$source" > "$RUNNER_TEMP/original.cpp"
           clang++ "${flags[@]}" "$RUNNER_TEMP/original.cpp" -o "$RUNNER_TEMP/old"
