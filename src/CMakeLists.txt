@@ -308,6 +308,28 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/tools/macfork ${CMAKE_CURRENT_BINARY_DIR}/m
 # host tests of the classic 68k image builder (src/frameworks/Carbon/Classic): plain C, they need no Darling build
 add_subdirectory(${CMAKE_SOURCE_DIR}/src/frameworks/Carbon/Classic ${CMAKE_CURRENT_BINARY_DIR}/classic-image-tests)
 
+# Experimental disk-image snapshot bridge; intentionally opt-in until guest
+# authority and compatibility qualification completes.
+option(WITH_GUEST_BLKID_SNAPSHOT "Qualify bounded raw disk-image snapshots in the x86_64 guest" OFF)
+if (WITH_GUEST_BLKID_SNAPSHOT)
+    if (NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64)$"
+        OR NOT DARLING_ARCHS STREQUAL "x86_64" OR NOT COMPONENT_cli OR NOT DARLING_BUILD_MACHO)
+        message(FATAL_ERROR "WITH_GUEST_BLKID_SNAPSHOT requires a native x86_64 Linux CLI/guest build")
+    endif ()
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(DMG_BLKID REQUIRED IMPORTED_TARGET blkid)
+    add_library(darling-dmg-probe-elf SHARED
+        external/darling-dmg/src/PartitionSnapshot.cpp
+        external/darling-dmg/src/native-partitions.cpp)
+    set_target_properties(darling-dmg-probe-elf PROPERTIES OUTPUT_NAME darling-dmg-probe
+        CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+    target_compile_features(darling-dmg-probe-elf PRIVATE cxx_std_17)
+    target_link_libraries(darling-dmg-probe-elf PRIVATE PkgConfig::DMG_BLKID)
+    set(snapshot_map "${CMAKE_CURRENT_SOURCE_DIR}/external/darling-dmg/src/PartitionSnapshot.map")
+    set_property(TARGET darling-dmg-probe-elf APPEND PROPERTY LINK_DEPENDS "${snapshot_map}")
+    target_link_options(darling-dmg-probe-elf PRIVATE -Wl,--no-undefined "-Wl,--version-script=${snapshot_map}")
+    install(TARGETS darling-dmg-probe-elf DESTINATION libexec/darling/lib)
+endif ()
 add_subdirectory(startup)
 add_subdirectory(desktop-integration)
 add_subdirectory(appinfo)

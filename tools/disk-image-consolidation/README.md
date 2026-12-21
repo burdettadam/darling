@@ -141,8 +141,9 @@ on this branch; do not repin the production submodule to unqualified code.
 The staged patch is against darling-dmg commit
 `9d7746732abe719245ecec4e1155fb37e4e5ff22`. It integrates libblkid into the
 native standalone raw GPT/APM constructors behind `WITH_NATIVE_BLKID=ON`.
-The guest build explicitly rejects that option. Compressed UDIF split-table
-constructors and all existing guest readers remain unchanged. APFS GPT type
+The guest build explicitly rejects that option; a separate opt-in snapshot
+bridge is described below. Compressed UDIF split-table constructors and
+default guest readers remain unchanged. APFS GPT type
 is normalized to the Apple_APFS identifier expected by volume selection.
 Sparse GPT slots are omitted; the candidate must not be enabled by default
 until partition numbering and malformed-table behavior are qualified.
@@ -156,10 +157,48 @@ The free public standard-hosted workflow separately qualifies the full
 standalone build and existing guest disk-image regressions. A guest regression
 pass does **not** qualify the native backend inside Darling: passing a
 guest descriptor to native libblkid is invalid for managed authority files.
-A separately qualified authority-mediated native descriptor transport is
-required before any guest activation. No production submodule pin change
+The separately qualified snapshot transport below avoids native descriptor
+export entirely. No production submodule pin change
 or removal of the legacy code is proposed by this candidate.
 
 The patch is a temporary integration staging mechanism while the upstream
 fork cannot be written through the GitHub integration. Apply it only to the
 pinned commit, and remove it after the equivalent fork commit is published.
+
+
+### Guest snapshot transport candidate
+
+The optional `WITH_GUEST_BLKID_SNAPSHOT=ON` build is restricted to an
+x86_64 Linux host and x86_64 CLI guest. The existing guest FileReader
+performs the entire admitted positioned read, using guest fstat and pread;
+the host function receives only a bounded byte buffer. It creates a
+private close-on-exec, sealed memfd and probes the snapshot with libblkid.
+No guest descriptor number, host pathname or authority claim crosses the
+ELF wrapper. The single private C ABI returns fixed-width, caller-owned
+records; it never exports host pointers or credentials.
+
+This transport supports regular, sector-aligned raw images up to 64 MiB.
+Larger or unsupported geometries continue through the legacy reader.
+Read/probe failures for eligible images fail closed. The copy is a
+partition-discovery snapshot, not immutable semantics for subsequent
+volume reads. The bounded copy adds memory and read cost; benchmark it
+and qualify strict malformed-table policy and partition identity before
+any default change. Compressed UDIF and filesystem readers remain intact.
+
+Qualification so far: prior standalone job
+[156595352763](https://github.com/burdettadam/darling/actions/runs/50747116735/job/156595352763)
+passed. The new bridge passed eight constructor cases using the Linux ABI,
+including write-only denial, bounds and unchanged descriptor position.
+The ELF bridge exports only `darling_dmg_probe_snapshot`. The actual
+Mach-O qualification runs the same fixtures from both the existing host
+path view and a guest-created copy. These tests are not proof of selected
+managed-authority lease routing; that needs a selected-authority VM gate.
+
+**Optional build requirements:** on Debian/Ubuntu use the host
+`libblkid-dev` and `pkg-config` packages (the native adapter was qualified
+on Ubuntu 24.04 and Debian 13; the guest workflow uses Ubuntu 26.04).
+After initializing the pinned submodule, apply this branch's
+`darling-dmg-native.patch` inside it before configuring the optional
+CMake flag. The default build remains dependency-free with respect to
+libblkid. No private Apple code was used; implementation uses the existing
+Darling Reader interface, public libblkid and Linux memfd interfaces.

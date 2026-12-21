@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 517c2a9..01637d9 100644
+index 517c2a9..2b6e30d 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -2,6 +2,12 @@ cmake_minimum_required(VERSION 3.13)
@@ -35,11 +35,32 @@ index 517c2a9..01637d9 100644
  target_compile_features(dmg PRIVATE cxx_std_11)
  target_link_libraries(dmg -licuuc -lcrypto -lz -lbz2 ${LIBXML2_LIBRARY})
  if (APFS_FUSE_SOURCE_DIR)
+@@ -181,6 +200,20 @@ else (NOT DARLING)
+ 		${dmg_sources}
+ 		src/darling_dmg.cpp
+ 	)
++	if (WITH_GUEST_BLKID_SNAPSHOT)
++        wrap_elf(darling-dmg-probe $<TARGET_FILE:darling-dmg-probe-elf>)
++        target_sources(darling-dmg PRIVATE src/GuestPartitionMap.cpp)
++        target_compile_definitions(darling-dmg PRIVATE DARLING_DMG_GUEST_BLKID)
++        target_link_libraries(darling-dmg PRIVATE darling-dmg-probe)
++
++        # Qualification program runs the actual linked guest constructors.
++        add_darling_executable(guest-dmg-partitions
++            "${CMAKE_SOURCE_DIR}/tools/disk-image-consolidation/test-integrated-partitions.cpp")
++        target_include_directories(guest-dmg-partitions PRIVATE src)
++        target_compile_definitions(guest-dmg-partitions PRIVATE DARLING_DMG_GUEST_BLKID)
++        target_link_libraries(guest-dmg-partitions darling-dmg darling-dmg-probe cxx)
++        set_target_properties(guest-dmg-partitions PROPERTIES EXCLUDE_FROM_ALL TRUE)
++    endif ()
+ 	# links the LibreSSL 2.8.3 libcrypto.44, so compile against its headers
+ 	target_include_directories(darling-dmg BEFORE PRIVATE ${CMAKE_SOURCE_DIR}/src/external/libressl-2.8.3/include)
+ 	target_link_libraries(darling-dmg PRIVATE system cxx icucore z bz2 crypto44 xml2 iconv lzfse)
 diff --git a/src/AppleDisk.cpp b/src/AppleDisk.cpp
-index 80dfac0..490addb 100644
+index 80dfac0..2bc9f32 100644
 --- a/src/AppleDisk.cpp
 +++ b/src/AppleDisk.cpp
-@@ -4,10 +4,20 @@
+@@ -4,10 +4,26 @@
  #include "exceptions.h"
  #include <iostream>
  #include "SubReader.h"
@@ -47,10 +68,16 @@ index 80dfac0..490addb 100644
 +#include "NativePartitionMap.h"
 +#include "FileReader.h"
 +#endif
++#ifdef DARLING_DMG_GUEST_BLKID
++#include "GuestPartitionMap.h"
++#endif
  
  AppleDisk::AppleDisk(std::shared_ptr<Reader> reader)
  	: m_reader(reader)
  {
++#ifdef DARLING_DMG_GUEST_BLKID
++	if (guestPartitionMap(m_reader, DMG_SNAPSHOT_APM, m_partitions)) return;
++#endif
 +#ifdef DARLING_DMG_NATIVE_BLKID
 +	if (std::dynamic_pointer_cast<FileReader>(m_reader)) {
 +		m_partitions = nativePartitionMap(m_reader, disk_image::Scheme::APM);
@@ -61,10 +88,10 @@ index 80dfac0..490addb 100644
  }
  
 diff --git a/src/GPTDisk.cpp b/src/GPTDisk.cpp
-index ac6ef9b..7d902a8 100644
+index ac6ef9b..327ea1c 100644
 --- a/src/GPTDisk.cpp
 +++ b/src/GPTDisk.cpp
-@@ -5,11 +5,21 @@
+@@ -5,11 +5,27 @@
  #include <cstring>
  #include "gpt.h"
  #include "SubReader.h"
@@ -72,11 +99,17 @@ index ac6ef9b..7d902a8 100644
 +#include "NativePartitionMap.h"
 +#include "FileReader.h"
 +#endif
++#ifdef DARLING_DMG_GUEST_BLKID
++#include "GuestPartitionMap.h"
++#endif
  #include "exceptions.h"
  
  GPTDisk::GPTDisk(std::shared_ptr<Reader> reader)
  : m_reader(reader)
  {
++#ifdef DARLING_DMG_GUEST_BLKID
++	if (guestPartitionMap(m_reader, DMG_SNAPSHOT_GPT, m_partitions)) return;
++#endif
 +#ifdef DARLING_DMG_NATIVE_BLKID
 +	if (std::dynamic_pointer_cast<FileReader>(m_reader)) {
 +		m_partitions = nativePartitionMap(m_reader, disk_image::Scheme::GPT);
@@ -86,6 +119,87 @@ index ac6ef9b..7d902a8 100644
  	loadPartitions(nullptr);
  }
  
+diff --git a/src/GuestPartitionMap.cpp b/src/GuestPartitionMap.cpp
+new file mode 100644
+index 0000000..9ae598d
+--- /dev/null
++++ b/src/GuestPartitionMap.cpp
+@@ -0,0 +1,60 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++#include "GuestPartitionMap.h"
++#include "FileReader.h"
++#include "exceptions.h"
++#include <sys/stat.h>
++#include <unistd.h>
++#include <algorithm>
++#include <cstring>
++#include <vector>
++
++bool guestPartitionMap(const std::shared_ptr<Reader>& reader, uint32_t scheme,
++    std::vector<PartitionedDisk::Partition>& result)
++{
++    auto file = std::dynamic_pointer_cast<FileReader>(reader);
++    if (!file) return false;
++    // All descriptor operations here use the guest ABI, including the fstat.
++    const int fd = file->duplicateDescriptor();
++    if (fd < 0) throw io_error("Could not retain guest image");
++    struct Close { int fd; ~Close() { close(fd); } } closeFd{fd};
++    struct stat info{};
++    if (fstat(fd, &info) < 0) throw io_error("Could not determine guest image geometry");
++    if (!S_ISREG(info.st_mode) || info.st_size <= 0 ||
++        static_cast<uint64_t>(info.st_size) > DMG_SNAPSHOT_MAX_BYTES || info.st_size % 512)
++        return false;
++    auto length = static_cast<uint64_t>(info.st_size);
++    std::vector<unsigned char> snapshot(length);
++    uint64_t offset = 0;
++    while (offset < length) {
++        const auto chunk = static_cast<int32_t>(std::min<uint64_t>(length - offset, 1024 * 1024));
++        auto n = reader->read(snapshot.data() + offset, chunk, offset);
++        if (n <= 0 || n > chunk) throw io_error("Could not read complete guest image");
++        offset += n;
++    }
++    // No host operation can inspect a guest descriptor or original pathname.
++    std::vector<dmg_snapshot_partition> rows(DMG_SNAPSHOT_MAX_PARTITIONS);
++    uint32_t count = 0;
++    if (darling_dmg_probe_snapshot(snapshot.data(), length, scheme, rows.data(), rows.size(), &count) != 0 ||
++        count > rows.size())
++        throw io_error("Guest partition snapshot was rejected");
++    std::vector<PartitionedDisk::Partition> partitions;
++    uint32_t previous = 0;
++    for (uint32_t i = 0; i < count; ++i) {
++        const auto& row = rows[i];
++        if (row.number <= previous || !row.size || row.offset > length || row.size > length - row.offset ||
++            !memchr(row.name, 0, sizeof(row.name)) || !memchr(row.type, 0, sizeof(row.type)))
++            throw io_error("Invalid native partition response");
++        previous = row.number;
++        std::string type(row.type);
++        if (scheme == DMG_SNAPSHOT_GPT) {
++            std::transform(type.begin(), type.end(), type.begin(), [](unsigned char c) {
++                return c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c;
++            });
++            if (type == "48465300-0000-11AA-AA11-00306543ECAC") type = "Apple_HFS";
++            else if (type == "7C3457EF-0000-11AA-AA11-00306543ECAC") type = "Apple_APFS";
++        }
++        partitions.push_back({row.name, type, row.offset, row.size});
++    }
++    result = std::move(partitions);
++    return true;
++}
+diff --git a/src/GuestPartitionMap.h b/src/GuestPartitionMap.h
+new file mode 100644
+index 0000000..978424b
+--- /dev/null
++++ b/src/GuestPartitionMap.h
+@@ -0,0 +1,9 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++#pragma once
++#include "PartitionedDisk.h"
++#include "PartitionSnapshot.h"
++
++// False only when the opt-in backend cannot serve the image size/geometry;
++// a failed authorized guest read or native parse propagates as an error.
++bool guestPartitionMap(const std::shared_ptr<Reader>& reader, uint32_t scheme,
++    std::vector<PartitionedDisk::Partition>& result);
 diff --git a/src/NativePartitionMap.cpp b/src/NativePartitionMap.cpp
 new file mode 100644
 index 0000000..a8983ef
@@ -156,6 +270,116 @@ index 0000000..6e9bf3e
 +// The split-table Reader constructors used by UDIF stay independent.
 +std::vector<PartitionedDisk::Partition> nativePartitionMap(
 +    const std::shared_ptr<Reader>& reader, disk_image::Scheme scheme);
+diff --git a/src/PartitionSnapshot.cpp b/src/PartitionSnapshot.cpp
+new file mode 100644
+index 0000000..a295f7f
+--- /dev/null
++++ b/src/PartitionSnapshot.cpp
+@@ -0,0 +1,62 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++#include "PartitionSnapshot.h"
++#include "native-partitions.h"
++#include <sys/mman.h>
++#include <unistd.h>
++#include <fcntl.h>
++#include <cerrno>
++#include <cstring>
++#include <vector>
++#include <stdexcept>
++
++extern "C" __attribute__((visibility("default")))
++int darling_dmg_probe_snapshot(const void* bytes, uint64_t length, uint32_t scheme,
++    struct dmg_snapshot_partition* rows, uint32_t capacity, uint32_t* count)
++{
++    if (!count) return 1;
++    *count = 0;
++    if (!bytes || !rows || !length || length > DMG_SNAPSHOT_MAX_BYTES ||
++        length % 512 || !capacity || capacity > DMG_SNAPSHOT_MAX_PARTITIONS ||
++        (scheme != DMG_SNAPSHOT_GPT && scheme != DMG_SNAPSHOT_APM))
++        return 1;
++    const int fd = memfd_create("darling-dmg-partitions", MFD_CLOEXEC | MFD_ALLOW_SEALING);
++    if (fd < 0) return 2;
++    struct Close { int fd; ~Close() { close(fd); } } closeFd{fd};
++    // The native parser can only see this private copy, never an arbitrary FD.
++    const auto* input = static_cast<const unsigned char*>(bytes);
++    uint64_t written = 0;
++    while (written < length) {
++        auto n = write(fd, input + written, length - written);
++        if (n < 0 && errno == EINTR) continue;
++        if (n <= 0) return 2;
++        written += n;
++    }
++    if (fcntl(fd, F_ADD_SEALS, F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_GROW | F_SEAL_SEAL) < 0)
++        return 2;
++    try {
++        const auto expected = scheme == DMG_SNAPSHOT_GPT ? disk_image::Scheme::GPT : disk_image::Scheme::APM;
++        auto table = disk_image::discoverPartitions(fd, 0, length);
++        if (expected == disk_image::Scheme::GPT && table.scheme == disk_image::Scheme::None && length % 4096 == 0)
++            table = disk_image::discoverPartitions(fd, 0, length, 4096);
++        if (table.scheme != expected || table.partitions.size() > capacity) return 1;
++        std::vector<dmg_snapshot_partition> output;
++        for (const auto& part : table.partitions) {
++            dmg_snapshot_partition row{};
++            if (part.type.size() >= sizeof(row.type) || part.name.size() >= sizeof(row.name)) return 1;
++            row.offset = part.offset;
++            row.size = part.size;
++            row.number = part.number;
++            memcpy(row.type, part.type.c_str(), part.type.size() + 1);
++            memcpy(row.name, part.name.c_str(), part.name.size() + 1);
++            output.push_back(row);
++        }
++        if (!output.empty())
++            memcpy(rows, output.data(), output.size() * sizeof(output[0]));
++        *count = output.size();
++        return 0;
++    } catch (const std::invalid_argument&) {
++        return 1;
++    } catch (...) {
++        return 2;
++    }
++}
+diff --git a/src/PartitionSnapshot.h b/src/PartitionSnapshot.h
+new file mode 100644
+index 0000000..788edfe
+--- /dev/null
++++ b/src/PartitionSnapshot.h
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Private, fixed-width byte transport. No guest FD or pathname crosses the ABI.
++#pragma once
++#include <stdint.h>
++#ifdef __cplusplus
++extern "C" {
++#endif
++#define DMG_SNAPSHOT_MAX_BYTES (64u * 1024u * 1024u)
++#define DMG_SNAPSHOT_MAX_PARTITIONS 1024u
++#define DMG_SNAPSHOT_GPT 1u
++#define DMG_SNAPSHOT_APM 2u
++
++struct dmg_snapshot_partition {
++    uint64_t offset, size;
++    uint32_t number;
++    char type[64];
++    char name[256];
++};
++
++// Returns 0 for success, 1 for a rejected table, 2 for a resource/I/O failure.
++// Output is published only on success. The caller owns every buffer.
++int darling_dmg_probe_snapshot(const void* bytes, uint64_t length, uint32_t scheme,
++    struct dmg_snapshot_partition* rows, uint32_t capacity, uint32_t* count);
++#ifdef __cplusplus
++}
++#endif
+diff --git a/src/PartitionSnapshot.map b/src/PartitionSnapshot.map
+new file mode 100644
+index 0000000..942ac2d
+--- /dev/null
++++ b/src/PartitionSnapshot.map
+@@ -0,0 +1,4 @@
++{
++    global: darling_dmg_probe_snapshot;
++    local: *;
++};
 diff --git a/src/native-partitions.cpp b/src/native-partitions.cpp
 new file mode 100644
 index 0000000..85b6660
