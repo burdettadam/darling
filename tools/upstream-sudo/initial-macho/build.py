@@ -186,7 +186,7 @@ def source_inventory(checkout, *, jobs=1, wide=False):
     """
     if jobs == 1:
         return collect_sources(checkout, None, wide=wide)
-    with ProcessPoolExecutor(max_workers=min(jobs, 4), mp_context=multiprocessing.get_context('fork')) as pool:
+    with ProcessPoolExecutor(max_workers=min(jobs, 6), mp_context=multiprocessing.get_context('fork')) as pool:
         return collect_sources(checkout, pool, wide=wide)
 
 
@@ -406,7 +406,7 @@ def compiled_inventory(checkout, build, sources, *, jobs=1, generator='make', lo
     directories = ninja_dependency_directories(build) if generator == 'ninja' else None
     depfiles = sorted(build.rglob('*.d'))
     require(depfiles, 'core compiler dependency files are absent')
-    workers = min(jobs, len(depfiles), 4)
+    workers = min(jobs, len(depfiles), 6)
     if workers == 1:
         project, generated, system, mappings = scan_dependencies(checkout, build, sources, depfiles, directories)
     else:
@@ -866,7 +866,8 @@ def main():
     parser.add_argument('--local-dependency-batches', action='store_true',
                         help='experimental target-local dependency inventory partitions')
     parser.add_argument('--wide-source-batches', action='store_true', help='experiment with interleaved sibling source hashing')
-    parser.add_argument('--ci-core-optimization', choices=('icu-pipe', 'cmake-cache', 'server-cache'))
+    parser.add_argument('--ci-core-optimization', choices=('icu-pipe', 'cmake-cache', 'server-cache', 'icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache'))
+    parser.add_argument('--inventory-workers', type=int, choices=(6,))
     parser.add_argument('--ci-core-cache', type=Path)
     parser.add_argument('--profile-compiles', action='store_true', help='report aggregate compiler CPU by target')
     parser.add_argument('--startup-pipe-streams', action='store_true',
@@ -968,7 +969,7 @@ def build(args, *, shared=None):
             not work.is_relative_to(output) and not output.is_relative_to(work), 'fresh ordinary out-of-source core build required')
     optimization = getattr(args, 'ci_core_optimization', None)
     cache = getattr(args, 'ci_core_cache', None)
-    require(bool(cache) == (optimization in ('cmake-cache', 'server-cache')), 'invalid experimental cache selection')
+    require(bool(cache) == (optimization in ('cmake-cache', 'server-cache', 'icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache')), 'invalid experimental cache selection')
     if optimization:
         require(os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and args.selected_fork,
                 'experimental optimization requires selected hosted qualification')
@@ -978,6 +979,11 @@ def build(args, *, shared=None):
                     cache.resolve(strict=True) == cache and cache.is_file() and cache.stat().st_uid == os.getuid() and
                     not cache.stat().st_mode & 0o077, 'private fresh compiler cache required')
             configuration += ('-DBURDETTIE_CI_CORE_CACHE=' + str(cache),)
+    inventory_workers = getattr(args, 'inventory_workers', None)
+    require(inventory_workers is None or (inventory_workers == 6 and args.selected_fork and
+            os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'), 'inventory experiment requires selected hosted qualification')
+    inventory_jobs = inventory_workers or min(args.jobs, 4)
+    print(f'Inventory workers: {inventory_jobs}', flush=True)
     work.mkdir(parents=True, mode=0o755); output.mkdir(parents=True, mode=0o755)
     commands = Commands(work)
     report = {'format': 1, 'kind': 'darling-initial-macho-core-build', 'status': 'failed',
@@ -1013,7 +1019,7 @@ def build(args, *, shared=None):
         report['selected_child_exec'] = True
     started = time.monotonic()
     try:
-        sources = source_inventory(checkout, jobs=args.jobs, wide=getattr(args, 'wide_source_batches', False))
+        sources = source_inventory(checkout, jobs=inventory_jobs, wide=getattr(args, 'wide_source_batches', False))
         print(f'Core initial source inventory took {time.monotonic() - started:.2f}s', flush=True)
         repositories = sources['repositories']
         report.update(root_commit=repositories['.']['commit'],
@@ -1135,10 +1141,10 @@ def build(args, *, shared=None):
             report['pam_service'] = contract.read_regular(work / 'system-stage/etc/pam.d/sudo', 8192).decode()
             contract.pam_inputs(report['pam_rows'], report['pam_service'], runtime_manifest, runtime_path)
         recheck_start = time.monotonic()
-        require(sources == source_inventory(checkout, jobs=args.jobs, wide=getattr(args, 'wide_source_batches', False)), 'core source changed during compilation or signing')
+        require(sources == source_inventory(checkout, jobs=inventory_jobs, wide=getattr(args, 'wide_source_batches', False)), 'core source changed during compilation or signing')
         print(f'Core source recheck took {time.monotonic() - recheck_start:.2f}s', flush=True)
         scan_start = time.monotonic()
-        compiled = compiled_inventory(checkout, build, sources, jobs=args.jobs, generator=args.generator,
+        compiled = compiled_inventory(checkout, build, sources, jobs=inventory_jobs, generator=args.generator,
                                       local_batches=getattr(args, 'local_dependency_batches', False))
         print(f'Core dependency inventory took {time.monotonic() - scan_start:.2f}s', flush=True)
         require(tools == tool_inventory(args.generator), 'native build tools changed during core build')

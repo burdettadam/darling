@@ -645,15 +645,27 @@ if (BURDETTIE_CI_CORE_OPT STREQUAL "icu-pipe")
         message(FATAL_ERROR "ICU benchmark target missing")
     endif()
     target_compile_options(icucore PRIVATE "$<$<COMPILE_LANGUAGE:C,CXX>:-pipe>")
-elseif (BURDETTIE_CI_CORE_OPT MATCHES "^(cmake-cache|server-cache)$")
+elseif (BURDETTIE_CI_CORE_OPT MATCHES "^(cmake-cache|server-cache|icu-pch|libcxx-cache|server-objects|expanded-native-cache)$")
     if (NOT EXISTS "${BURDETTIE_CI_CORE_CACHE}" OR NOT EXISTS "/usr/bin/ccache")
         message(FATAL_ERROR "Private compiler cache missing")
     endif()
-    if (BURDETTIE_CI_CORE_OPT STREQUAL "cmake-cache")
-        set(ci_cache_targets dserver_process_filesystem_test dserver_open_file_description_test
-            dserver_composefs_authority_test)
-    else()
+    set(ci_cache_targets dserver_process_filesystem_test dserver_open_file_description_test
+        dserver_composefs_authority_test)
+    if (BURDETTIE_CI_CORE_OPT STREQUAL "server-cache")
         set(ci_cache_targets darlingserver darlingserver_duct_tape)
+    elseif (BURDETTIE_CI_CORE_OPT STREQUAL "server-objects")
+        list(APPEND ci_cache_targets darlingserver darlingserver_duct_tape)
+    elseif (BURDETTIE_CI_CORE_OPT STREQUAL "expanded-native-cache")
+        list(APPEND ci_cache_targets dserver_image_generation_authority_test dserver_protected_generation_test
+            dserver_message_recv_reuse_test dserver_message_send_stall_test)
+    elseif (BURDETTIE_CI_CORE_OPT STREQUAL "libcxx-cache")
+        # Independent static/dynamic objects retain distinct flags; ccache may
+        # only hit when its exact preprocessed compiler inputs match.
+        list(APPEND ci_cache_targets cxx_obj cxx_static)
+    elseif (BURDETTIE_CI_CORE_OPT STREQUAL "icu-pch")
+        # C++ only; no altered ICU macros, sources, visibility, or link flags.
+        target_precompile_headers(icucore PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/src/external/icu/icu/icu4c/source/common/unicode/utypes.h>")
     endif()
     foreach(ci_target IN LISTS ci_cache_targets)
         if (NOT TARGET "${ci_target}")
