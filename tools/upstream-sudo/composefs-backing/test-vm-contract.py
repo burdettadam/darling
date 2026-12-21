@@ -1069,6 +1069,7 @@ class ContractTests(unittest.TestCase):
                 ('push', six, six_lanes),
                 ('push', critical, critical_lanes),
                 ('push', critical + ' [ci timing-profile-only]', ['timing-profile']),
+                ('push', critical + ' [ci authority-cache-only]', ['authority-cache']),
                 ('push', '[ci critical-path-benchmark]', ['']),
                 ('push', critical + ' [ci ordinary-group]', ['']),
                 ('workflow_dispatch', critical, ['']),
@@ -1192,7 +1193,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in ('icu-pipe', 'cmake-cache', 'server-cache') else '')
                 self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
         for lane in ('critical-baseline', 'icu-pch', 'libcxx-cache', 'server-objects',
-                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile'):
+                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache'):
             with self.subTest(critical_lane=lane):
                 def selected(key):
                     return evaluate(key, 'push', 'selected',
