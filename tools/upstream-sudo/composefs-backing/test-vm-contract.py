@@ -704,8 +704,8 @@ class ContractTests(unittest.TestCase):
         self.assertIn('"$NATIVE_CONTRACT_BATCH" == true', batch)
         self.assertIn('available_kib >= 8*1024*1024', batch)
         self.assertIn('$(nproc) >= 4', batch)
-        parallel = re.findall(r'queue_check (server-[^ ]+) sh (.+)', batch)
-        serial = re.findall(r'run_check (server-[^ ]+) sh (.+)', batch)
+        parallel = re.findall(r'queue_check (server-[^ ]+) (?:"\$\{authority_env\[@\]\}" )?sh (.+)', batch)
+        serial = re.findall(r'run_check (server-[^ ]+) (?:"\$\{authority_env\[@\]\}" )?sh (.+)', batch)
         self.assertEqual(len(parallel), 8)
         self.assertEqual(len(serial), 8)
         self.assertEqual(sorted(parallel), sorted(serial))
@@ -713,6 +713,22 @@ class ContractTests(unittest.TestCase):
         self.assertIn('join_checks', batch)
         self.assertIn('Native contract batch elapsed:', batch)
         self.assertIn('if (( status != 0 )); then failed=1; fi', focused)
+
+    def test_authority_compiler_reuse_isolated_from_benchmarks(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        focused = workflow.split('      - name: Run focused Server', 1)[1].split('      - name:', 1)[0]
+        setup = focused.split('authority_env=()', 1)[1].split('batch_started=$SECONDS', 1)[0]
+        self.assertIn(' "$NATIVE_COMPILER_CACHE" == true', setup)
+        self.assertIn('"$OPTIMIZATION_LANE" == ""', setup)
+        self.assertIn('authority-cache.XXXXXXXX', setup)
+        self.assertIn('compiler_check = content', setup)
+        self.assertIn('direct_mode = false', setup)
+        self.assertIn('hard_link = false', setup)
+        self.assertIn('sloppiness =', setup)
+        for worker in ('run_check', 'queue_check'):
+            self.assertIn(worker + ' server-filesystem-authority "${authority_env[@]}" sh', focused)
+        self.assertEqual(focused.count('"${authority_env[@]}" sh'), 2)
+        self.assertIn('rm -rf -- "$authority_cache"', focused)
 
     def test_managed_exec_host_inputs_preserve_kernel_binding(self):
         config = (b'CONFIG_FS_VERITY=y\nCONFIG_OVERLAY_FS=m\nCONFIG_EROFS_FS=m\n'

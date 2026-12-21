@@ -502,11 +502,25 @@ jobs:
             done
             run_check authority-baseline-last sh "$server_source/tests/run-filesystem-authority.sh"
           fi
+          # Enable the measured reuse only in the ordinary selected-group lane.
+          # Keep all explicit benchmark lanes uncached as comparison controls.
+          authority_env=()
+          if [[ "$OPTIMIZATION_LANE" == "" && "$NATIVE_COMPILER_CACHE" == true ]]; then
+            run_check authority-cache-wrapper-contract python3 -I -B tools/upstream-sudo/test-ci-native-compiler.py
+            authority_cache=$(mktemp -d "$RUNNER_TEMP/authority-cache.XXXXXXXX")
+            (umask 077; printf '%s\n' "cache_dir = $authority_cache/objects" 'max_size = 1G' \
+              'compiler_check = content' 'direct_mode = false' 'hard_link = false' \
+              'file_clone = false' 'sloppiness =' > "$authority_cache/ccache.conf")
+            printf '#!/bin/bash\nexec /usr/bin/python3 -I -B "%s/tools/upstream-sudo/ci-native-compiler.py" cxx "$@"\n' \
+              "$GITHUB_WORKSPACE" > "$authority_cache/cxx"
+            chmod 0700 "$authority_cache/cxx"
+            authority_env=(env CXX="$authority_cache/cxx" CI_NATIVE_CACHE_CONFIG="$authority_cache/ccache.conf")
+          fi
           batch_started=$SECONDS
           available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
           if [[ "$NATIVE_CONTRACT_BATCH" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
             echo 'Native contract batch mode: two workers'
-            queue_check server-filesystem-authority sh "$server_source/tests/run-filesystem-authority.sh"
+            queue_check server-filesystem-authority "${authority_env[@]}" sh "$server_source/tests/run-filesystem-authority.sh"
             queue_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
             queue_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
             queue_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
@@ -521,10 +535,14 @@ jobs:
             run_check server-native-work sh "$server_source/tests/run-native-work.sh"
             run_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
             run_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
-            run_check server-filesystem-authority sh "$server_source/tests/run-filesystem-authority.sh"
+            run_check server-filesystem-authority "${authority_env[@]}" sh "$server_source/tests/run-filesystem-authority.sh"
             run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
             run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
             run_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+          fi
+          if (( ${#authority_env[@]} )); then
+            CCACHE_CONFIGPATH="$authority_cache/ccache.conf" /usr/bin/ccache --show-stats
+            rm -rf -- "$authority_cache"
           fi
           printf 'Native contract batch elapsed: %ss\n' "$((SECONDS - batch_started))"
           # The five run-host invocations use separate scratch roots.
