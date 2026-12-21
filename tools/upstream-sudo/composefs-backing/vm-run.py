@@ -102,6 +102,8 @@ AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
     MODULE + '/server.py', MODULE + '/test-server-contract.py',
     MODULE + '/native-exec-observer.py', MODULE + '/test-native-exec-observer.py',
     'tools/install/select-composefs-installation.py',
+    'tools/disk-image-consolidation/selected-corpus.py',
+    'tools/disk-image-consolidation/qualify-partitions.py',
 ))))
 SERVER_STARTUP_SOURCE_NAMES = tuple(sorted(set(AUTHORITY_SOURCE_NAMES + (
     SERVER_STARTUP + '/build.py', SERVER_STARTUP + '/CMakeLists.txt',
@@ -884,12 +886,14 @@ def verify_prefetched_crates(parent, origin, lock, commit):
                        'lock_sha256': file_digest(lock)}, 'prefetched crate archive identity differs')
 
 
-def compile_probe(checkout, work, commands, tools, consumer, *, crate_origin=None, overlap_builds=False):
+def compile_probe(checkout, work, commands, tools, consumer, *, crate_origin=None, overlap_builds=False, rust_jobs=None):
     cargo, rustc = (tools['rust'][name]['path'] for name in ('cargo', 'rustc'))
     environment = ['/usr/bin/env', 'CARGO_HOME=' + str(work / 'cargo-home'),
                    'CARGO_TARGET_DIR=' + str(work / 'cargo-target'), 'RUSTC=' + rustc]
-    if overlap_builds:
-        environment.append('CARGO_BUILD_JOBS=2')
+    require(rust_jobs is None or rust_jobs == 3, 'invalid Cargo worker budget')
+    require(not (rust_jobs and overlap_builds), 'conflicting Cargo scheduling experiments')
+    if overlap_builds or rust_jobs:
+        environment.append('CARGO_BUILD_JOBS=' + str(rust_jobs or 2))
     manifest = checkout / MODULE / 'probe/Cargo.toml'
     dependency_source, patch_contract, patch_receipt = dependency.stage(HERE, work, commands)
     patch_config = dependency.cargo_config(dependency_source, work)
@@ -1200,7 +1204,7 @@ def record_boot_result(work, report, boot, stderr):
     report.update(serial_sha256=file_digest(serial), serial_bytes=serial.stat().st_size)
 
 
-def verify_preparation(work, report, contract):
+def verify_preparation(work, report, contract, *, parallel_artifacts=False):
     require(report.get('kind') == 'darling-composefs-vm-prepare' and report.get('status') == 'passed' and
             report.get('native_executed') is False and all(report.get(key) is True for key in
                 ('rootfs_removed', 'mounts_removed', 'ext4_verity_feature')) and
@@ -1237,7 +1241,8 @@ def verify_preparation(work, report, contract):
     # The shared validator owns artifact bounds, ownership, hashes and kernel
     # binding. Its two old source digest fields both bind our one complete map.
     adapted = dict(contract, vm_source_digest=contract['source_digest'])
-    shared.verify_preparation(work, dict(report, vm_source_digest=report['source_digest']), adapted)
+    shared.verify_preparation(work, dict(report, vm_source_digest=report['source_digest']), adapted,
+                              **({'parallel_artifacts': True} if parallel_artifacts else {}))
 
 
 def extract_guest(work, commands, *, convert_jobs=None):
@@ -1515,6 +1520,15 @@ def run(args):
         reuse_helpers = getattr(args, 'reuse_host_helpers', False)
         require(not reuse_helpers or (server_origin is not None and authority_mode and initial_mode),
                 'helper reuse requires validated same-run Server reuse')
+        rust_jobs = getattr(args, 'rust_jobs', None)
+        parallel_artifacts = getattr(args, 'parallel_image_verification', False)
+        if rust_jobs or parallel_artifacts:
+            require(initial_mode and server_mode and authority_mode and
+                    os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
+                    os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
+                    os.environ.get('MANAGED_EXEC_PROFILE') in ('selected', 'childexec'),
+                    'critical path experiment requires selected hosted qualification')
+        require(not rust_jobs or server_origin is None, 'Cargo budget requires a fresh producer')
         overlap_builds = getattr(args, 'overlap_host_builds', False)
         require(not overlap_builds or (initial_mode and server_mode and authority_mode and
                 server_origin is None and os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
@@ -1673,6 +1687,7 @@ def run(args):
         archive_origin = crate_origin or prefetched_crates
         build_probe = partial(compile_probe, checkout, work, commands, tools_before, consumer,
                               **({'crate_origin': archive_origin} if archive_origin is not None else {}),
+                              **({'rust_jobs': rust_jobs} if rust_jobs else {}),
                               **({'overlap_builds': True} if overlap_builds else {}))
         if reuse_helpers:
             shared_probe = reuse_paired_helpers(work, server_origin, commit, before, tools_before, authority_before)
@@ -1788,7 +1803,7 @@ def run(args):
              '--work', str(work), '--input-sha256', input_sha, '--owner-uid', str(uids[0]),
              '--owner-gid', str(gids[0]), *seed_args], 920, restores_work_owner=True)
         preparation = json.loads(read_file(work / 'prepare-report.json'))
-        verify_preparation(work, preparation, contract)
+        verify_preparation(work, preparation, contract, **({'parallel_artifacts': True} if parallel_artifacts else {}))
         if pristine:
             require(preparation.get('pristine_packages_first') is True, 'pristine preparation not observed')
             report['pristine_packages_first'] = True
@@ -1833,7 +1848,7 @@ def run(args):
         if not authority_mode:
             report.update(identity_gate=native.get('identity_gate'), adoption_eligible=native.get('adoption_eligible'),
                           candidate_status=native.get('candidate_status'))
-        verify_preparation(work, preparation, contract)
+        verify_preparation(work, preparation, contract, **({'parallel_artifacts': True} if parallel_artifacts else {}))
         require(file_digest(payload) == contract['payload_sha256'] and file_digest(work / 'composefs-probe') == probe_hash and
                 file_digest(work / 'guest-input.json') == input_sha and
                 file_digest(work / 'probe-runtime.json') == contract['probe_runtime_sha256'] and all(
@@ -1898,6 +1913,8 @@ if __name__ == '__main__':
                         help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
+    parser.add_argument('--rust-jobs', type=int, choices=(3,))
+    parser.add_argument('--parallel-image-verification', action='store_true')
     parser.add_argument('--overlap-host-builds', action='store_true',
                         help='experiment with bounded concurrent fresh VM host compilers')
     parser.add_argument('--native-compiler-cache', type=Path)

@@ -156,7 +156,7 @@ def selected_policy(generation, destination):
 
 def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumeration=False, path_queries=False,
                          replacement_image=None, installed_library=None, installed_config=None,
-                         installed_policy=None, visudo_parser=False, sudo_version=False):
+                         installed_policy=None, visudo_parser=False, sudo_version=False, disk_image_parser=False):
     """Budget outer cleanup from authored growth before any fixture is created."""
     limit = native.OBJECT_LIMIT
     baseline_contents, selected_contents = set(), set()
@@ -167,7 +167,8 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
             path_queries=path_queries, replacement_image=replacement_image,
             installed_library=installed_library, installed_config=installed_config,
-            installed_policy=installed_policy, visudo_parser=visudo_parser, sudo_version=sudo_version)
+            installed_policy=installed_policy, visudo_parser=visudo_parser, sudo_version=sudo_version,
+            disk_image_parser=disk_image_parser)
         growth = len(selected['entries']) - len(baseline['entries'])
         require(growth >= 0, 'negative authored fixture growth')
         # Every generation has a stage and publication; a/b also project a
@@ -201,7 +202,7 @@ def cleanup_roots(root, pin, generations, generation_pin, limit):
 def prepare(root, checkout, payload, commands, *, generation_root=None,
             regular_file_read=False, directory_enumeration=False,
             path_queries=False, replacement_image=None, installed_library=None, installed_config=None,
-            installed_policy=None, visudo_parser=False, sudo_version=False):
+            installed_policy=None, visudo_parser=False, sudo_version=False, disk_image_parser=False):
     code = root / 'code'
     code.mkdir(mode=0o700)
     for name in shared.spec.PROGRAMS:
@@ -217,7 +218,8 @@ def prepare(root, checkout, payload, commands, *, generation_root=None,
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
             path_queries=path_queries, replacement_image=replacement_image,
             installed_library=installed_library, installed_config=installed_config,
-            installed_policy=installed_policy, visudo_parser=visudo_parser, sudo_version=sudo_version)
+            installed_policy=installed_policy, visudo_parser=visudo_parser, sudo_version=sudo_version,
+            disk_image_parser=disk_image_parser)
         if label == 'policy-only':
             for entry in policy['entries']:
                 if entry['path'] == 'private/config':

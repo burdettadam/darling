@@ -336,7 +336,7 @@ def download_families(work, commands, pins, families, *, cache=None):
         return dict(pool.map(fetch_family, families))
 
 
-def verify_preparation(work, report, contract):
+def verify_preparation(work, report, contract, *, parallel_artifacts=False):
     require(report.get('status') == 'passed' and report.get('native_executed') is False and
             report.get('rootfs_removed') is True and report.get('mounts_removed') is True,
             'root preparation or its cleanup did not pass')
@@ -348,12 +348,20 @@ def verify_preparation(work, report, contract):
         require(report.get('authority') == contract['authority'], 'preparation authority binding differs')
     require(set(report['artifacts']) == {'base.raw', 'kernel', 'initrd', 'kernel.config'},
             'prepared artifact set differs')
-    for name, value in report['artifacts'].items():
+    def verify_artifact(item):
+        name, value = item
         path = work / name
         info = path.lstat()
         require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_uid == os.getuid() and
                 stat.S_IMODE(info.st_mode) == 0o444 and info.st_size == value['bytes'] and
                 file_digest(path) == value['sha256'], 'prepared artifact differs: ' + name)
+    items = list(report['artifacts'].items())
+    if parallel_artifacts:
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            list(executor.map(verify_artifact, items))
+    else:
+        for item in items:
+            verify_artifact(item)
     require(report['artifacts']['kernel']['sha256'] == contract['kernel']['image_sha256'] and
             report['artifacts']['kernel.config']['sha256'] == contract['kernel']['config_sha256'],
             'prepared kernel artifacts differ from the boot request')

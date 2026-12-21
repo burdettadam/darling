@@ -44,6 +44,7 @@ jobs:
           file "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
           test "$(nm -D --defined-only "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | awk '{print $3}')" = darling_dmg_probe_snapshot
           python3 tools/disk-image-consolidation/test-inspect-parser-runtime.py
+          python3 tools/disk-image-consolidation/test-selected-corpus.py
           python3 tools/disk-image-consolidation/qualify-native.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --snapshot --dmg-source "$d"

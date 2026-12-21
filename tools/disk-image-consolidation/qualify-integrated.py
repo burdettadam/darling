@@ -118,6 +118,15 @@ def main():
             read(path, [(block, 63*block, "Apple_partition_map", "Apple"),
                         (64*block, 1024*block, "Apple_HFS", "Classic"),
                         (1088*block, (4096-1088)*block, "Apple_Free", "Free")])
+        if args.snapshot or args.guest_binary:
+            # Qualify the exact generation-distinct bytes planned for selected
+            # authority, first through the existing ordinary guest routes.
+            selected = runpy.run_path(str(HERE / "selected-corpus.py"))
+            for generation in ("a", "b"):
+                for name, (raw, expected) in selected["cases"](generation).items():
+                    path = work / (generation + "-" + Path(name).name)
+                    path.write_bytes(raw)
+                    read(path, expected, reject=expected is None)
 
 
 if __name__ == "__main__":

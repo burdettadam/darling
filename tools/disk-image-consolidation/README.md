@@ -311,3 +311,27 @@ adapter patch. Unresolved guest imports are recorded as packaging blockers;
 they cannot be treated as a complete closure. The inventory is printed in
 the guest qualification job's log and does not authorize execution or
 change the selected VM's runtime packaging or the adapter default.
+
+### Selected-generation parser inputs
+
+The selected fixture author can now supply three 128 KiB, immutable disk
+images per generation: valid GPT, valid APM, and a deliberately invalid GPT.
+The author reuses the existing independent format constructors, with
+generation-distinct names and digests. Expected rows, exit status and
+diagnostics are independently declared; results from the other generation
+and generic startup failures are rejected. The authority fixture's existing
+object accounting includes all added files and content identities. The
+source-bound VM inventory includes the two fixture source files.
+
+The new fixture profile is **not selected by any runtime binding yet**. No
+existing authority profile, default, or permission is changed. The native
+snapshot qualification passed all 28 cases (the original 16 and 12 new
+selected-corpus routes); all six direct read-only calls matched exact rows or
+the expected parser rejection. The three new local authoring/receipt tests
+and 17 existing fixture tests passed. The normal CLI qualification will
+exercise the same bytes through each existing guest route.
+
+Next: close the installed dependency inventory, publish the qualified patch
+to the pinned disk submodule, then add an explicit selected build and
+execution binding for these inputs. Do not enable the adapter or remove
+legacy readers based on these local tests.

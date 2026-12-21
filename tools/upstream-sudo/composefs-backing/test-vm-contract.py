@@ -1054,6 +1054,9 @@ class ContractTests(unittest.TestCase):
             return row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ').replace('!contains', 'not contains')
         base = '[ci optimization-round] [ci selected-group]'
         six = '[ci six-optimization-benchmark] [ci selected-group]'
+        critical = '[ci critical-path-benchmark] [ci selected-group]'
+        critical_lanes = ['critical-baseline', 'icu-pch', 'libcxx-cache', 'server-objects',
+                          'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile']
         six_lanes = ['six-baseline', 'icu-pipe', 'cmake-cache', 'server-cache',
                      'vm-overlap', 'source-workers', 'rust-overlap']
         lanes = ['make', 'ninja', 'link1', 'inventory', 'host-tail', 'pristine', 'source-priority', 'crate-prefetch']
@@ -1073,6 +1076,10 @@ class ContractTests(unittest.TestCase):
                 ('push', '[ci vm-prep-benchmark] [ci selected-group] [ci ordinary-group]', ['']),
                 ('push', '[ci returning-and-user] [ci returning-generator-benchmark] [ci selected-group]', ['']),
                 ('push', six, six_lanes),
+                ('push', critical, critical_lanes),
+                ('push', '[ci critical-path-benchmark]', ['']),
+                ('push', critical + ' [ci ordinary-group]', ['']),
+                ('workflow_dispatch', critical, ['']),
                 ('push', six + ' [ci cache-targets-only]', ['cmake-cache', 'server-cache']),
                 ('push', '[ci six-optimization-benchmark]', ['']),
                 ('push', six + ' [ci ordinary-group]', ['']),
@@ -1099,6 +1106,35 @@ class ContractTests(unittest.TestCase):
         serial = re.findall(r'run_check (server-[^ ]+) (.+)', focused)
         self.assertEqual(len(parallel), 5)
         self.assertEqual(sorted(parallel), sorted(serial))
+
+    def test_critical_path_diagnostic_and_parallel_image_hashes(self):
+        import runpy
+        diagnostic = runpy.run_path(str(HERE.parent / 'ci-critical-path.py'))
+        graph = ('digraph ninja {\n"0x1" [label="a"]\n"0x2" [label="b"]\n'
+                 '"0x3" [label="all"]\n"0x1" -> "0x2"\n"0x2" -> "0x3"\n}')
+        self.assertEqual(diagnostic['critical_path'](graph, {'a': 2, 'b': 3}),
+                         (5, [('a', 2), ('b', 3)]))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'guest-input.json').write_bytes(b'input')
+            artifacts = {}
+            for name in ('base.raw', 'kernel', 'initrd', 'kernel.config'):
+                path = root / name
+                path.write_bytes(name.encode())
+                path.chmod(0o444)
+                artifacts[name] = {'bytes': len(name), 'sha256': api.sha256(name.encode())}
+            contract = dict(root_commit='a', source_digest='b', vm_source_digest='c',
+                kernel={'image_sha256': artifacts['kernel']['sha256'],
+                        'config_sha256': artifacts['kernel.config']['sha256']})
+            report = {**contract, 'status': 'passed', 'native_executed': False,
+                      'rootfs_removed': True, 'mounts_removed': True, 'artifacts': artifacts,
+                      'input_sha256': api.sha256(b'input')}
+            for parallel in (False, True):
+                api.shared.verify_preparation(root, report, contract, parallel_artifacts=parallel)
+            (root / 'base.raw').chmod(0o644)
+            for parallel in (False, True):
+                with self.assertRaises(ValueError):
+                    api.shared.verify_preparation(root, report, contract, parallel_artifacts=parallel)
 
     def test_validated_full_generator_and_host_batch_defaults(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
@@ -1154,6 +1190,21 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('CI_SOURCE_WORKERS'), '6' if lane == 'source-workers' else '4')
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in ('icu-pipe', 'cmake-cache', 'server-cache') else '')
                 self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
+        for lane in ('critical-baseline', 'icu-pch', 'libcxx-cache', 'server-objects',
+                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile'):
+            with self.subTest(critical_lane=lane):
+                def selected(key):
+                    return evaluate(key, 'push', 'selected',
+                        message='[ci critical-path-benchmark] [ci selected-group]', lane=lane)
+                self.assertEqual(selected('CI_CRITICAL_BENCHMARK'), 'true')
+                self.assertEqual(selected('CORE_GENERATOR'), 'ninja')
+                self.assertEqual(selected('CI_SOURCE_WORKERS'), '6')
+                self.assertEqual(selected('NATIVE_COMPILER_CACHE'), 'true')
+                self.assertEqual(selected('NATIVE_TAIL_BATCH'), 'true')
+                self.assertEqual(selected('NATIVE_CONTRACT_BATCH'), 'true')
+                self.assertTrue(selected('WIDE_SOURCE_BATCHES'))
+                self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in
+                    ('icu-pch', 'libcxx-cache', 'server-objects', 'expanded-native-cache') else 'cmake-cache')
         report = workflow.split('      - name: Report fresh Ninja target timings', 1)[1].split('      - name:', 1)[0]
         self.assertIn("steps.core.outcome == 'success' && env.CORE_GENERATOR == 'ninja'", report)
         self.assertIn('--ninja-timings', report)
