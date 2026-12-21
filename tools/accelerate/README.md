@@ -69,3 +69,49 @@ regressions against the installed x86_64 frameworks. The branch-only guest
 workflow runs on standard public Ubuntu, can be dispatched manually, or
 triggered by a commit containing `[ci accelerate-guest]`. It does not enable
 the default or merge into the sudo branch.
+
+## Milestone 2 — measured expansion
+
+* Host qualification #3 on `4433466d` passed all dependency and facade steps.
+  Guest qualification #1 was still building when this milestone was prepared.
+* Double GEMV and SYRK replace two more untyped stubs; GEMM/GEMV/SYRK also export
+  the LP64 `$NEWLAPACK` aliases from the common facade. No duplicate numerical
+  implementation is introduced for the aliases.
+* Float GEMV uses OpenBLAS DSDOT (float operands, double accumulator);
+  float SYRK widens once and uses OpenBLAS DSYRK, with a 64 MiB scratch ceiling.
+  Existing double-accumulation golden tests pass in the forced profile,
+  including cancellation, row/column layouts, negative vector increments,
+  and untouched matrix triangles. The normal candidate uses GEMV only for
+  contiguous dots of length >=32 with unit vector increments, and SYRK when
+  both dimensions >=32. Small/strided paths and missing providers retain
+  the legacy kernels.
+* Libyuv ScalePlane replaces the exact planar two-axis half-size case
+  (including non-overlap checks after guest overlap staging). A seeded
+  comparison on the installed libyuv found 0 / 307742 planar pixel differences
+  versus the existing rounded 2x2 average. General packed ARGB resizing
+  was **not** selected: 461534 / 1230968 packed bytes differed by up to one
+  unit in the initial comparison. Pixel compatibility takes precedence.
+* `tools/accelerate/benchmark-host.sh` reports median ns/call from five
+  warmed samples per operation, comparing legacy, normal selected and
+  force-selected policies in separate processes, single-thread OpenBLAS.
+  It also verifies output checksums. Host CI runs it after real qualification.
+  Local representative selected/legacy ratios (not a guaranteed guest speedup):
+  contiguous 32/128/256 GEMV: 1.28x / 1.72x / 1.67x;
+  32/128/256 SYRK: 3.05x / 8.27x / 6.26x;
+  general complex DFT 120/960/3840: 24.52x / 37.49x / 39.26x.
+  Forced small and strided GEMV regressed, hence the conservative dispatch.
+  These are host measurements, not real-time or guest benchmarks.
+* All local direct backend, legacy, selected, forced and public facade tests
+  passed, including the newly added alias and planar tests. Mach-O guest
+  qualification remains outstanding; the feature is still opt-in. The active
+  sudo swap branch has moved since our base, so reconcile and requalify the
+  combined candidate before any merge.
+
+The final local run also measured general real DFT (120/960/3840: about
+14.9x, 27.7x, 34.3x). Legacy, selected, and forced public-suite tests and
+the direct backend checks passed on the final milestone tree. To avoid
+cancelling a distinct still-running guest candidate, guest workflow
+concurrency is now scoped to the tested SHA. This milestone deliberately
+does not request another expensive guest build against a superseded sudo
+base; reconcile with the active sudo branch and run the combined guest
+gate next.

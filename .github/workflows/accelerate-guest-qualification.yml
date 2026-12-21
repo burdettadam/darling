@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: accelerate-guest-${{ github.ref }}
+  group: accelerate-guest-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   guest:

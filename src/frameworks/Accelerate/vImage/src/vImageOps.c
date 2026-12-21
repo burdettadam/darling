@@ -21,6 +21,7 @@
 #define VIMAGE_NON_NULL(...)
 #include <Accelerate/vImage.h>
 #include "vImageInternal.h"
+#include "../../accelerate_backend.h"
 #include <limits.h>
 #include <math.h>
 #include <stdbool.h>
@@ -157,6 +158,17 @@ vImage_Error vImageScale_Planar8(const vImage_Buffer *src, const vImage_Buffer *
             if (d != s)
                 memmove(d, s, dest->width);
         }
+        free(src_copy);
+        return kvImageNoError;
+    }
+
+    // Libyuv's general/packed resamplers have different rounding. The two-axis
+    // half-size planar box is exactly the existing center-sampled bilinear
+    // average. Overlapping input was already staged above.
+    if (src->width == 2*dest->width && src->height == 2*dest->height &&
+        src_stride <= INT_MAX && dest->rowBytes <= INT_MAX &&
+        DA_TRY(scale_plane_half, src_base, (int)src_stride, dest->data,
+               (int)dest->rowBytes, (int)dest->width, (int)dest->height)) {
         free(src_copy);
         return kvImageNoError;
     }

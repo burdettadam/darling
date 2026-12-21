@@ -179,6 +179,81 @@ DA_GEMM(sgemm, float)
 DA_GEMM(dgemm, double)
 #undef DA_GEMM
 
+// Validated BLAS inputs are provided by the guest facade. CBLAS calls are
+// resolved by handle to avoid interposing Mach-O names or other providers.
+int da_dgemv(int order, int trans, int m, int n, double alpha,
+    const double *a, int lda, const double *x, int incx, double beta, double *y, int incy) {
+    static auto fn = symbol<void(*)(int,int,int,int,double,const double*,int,const double*,int,double,double*,int)>(openblas(), "cblas_dgemv");
+    if (!fn) return 0;
+    fn(order,trans,m,n,alpha,a,lda,x,incx,beta,y,incy);
+    return 1;
+}
+int da_dsyrk(int order, int uplo, int trans, int n, int k, double alpha,
+    const double *a, int lda, double beta, double *c, int ldc) {
+    static auto fn = symbol<void(*)(int,int,int,int,int,double,const double*,int,double,double*,int)>(openblas(), "cblas_dsyrk");
+    if (!fn) return 0;
+    fn(order,uplo,trans,n,k,alpha,a,lda,beta,c,ldc);
+    return 1;
+}
+// Apple's/Darling's float compatibility tests require double accumulation.
+// DS(D)OT is a real OpenBLAS kernel with float inputs and a double result;
+// retain layout, stride and alpha/beta adaptation, not a custom dot product.
+int da_sgemv_precise(int order, int trans, int m, int n, float alpha,
+    const float *a, int lda, const float *x, int incx, float beta, float *y, int incy) {
+    static auto dot = symbol<double(*)(int,const float*,int,const float*,int)>(openblas(), "cblas_dsdot");
+    if (!dot || m <= 0 || n <= 0 || !a || !x || !y || !incx || !incy) return 0;
+    const bool col = order == 102, no_trans = trans == 111;
+    const int rows = no_trans ? m : n, cols = no_trans ? n : m;
+    const ptrdiff_t row_step = col == no_trans ? 1 : lda;
+    const int col_step = col == no_trans ? lda : 1;
+    const ptrdiff_t y0 = incy < 0 ? -ptrdiff_t(rows-1)*incy : 0;
+    for (int i = 0; i < rows; ++i) {
+        auto &out = y[y0 + ptrdiff_t(i)*incy];
+        double result = double(alpha)*dot(cols,a+ptrdiff_t(i)*row_step,col_step,x,incx);
+        out = beta == 0 ? float(result) : float(result + double(beta)*out);
+    }
+    return 1;
+}
+// Widen only once and delegate the O(N*N*K) kernel. This is qualified
+// independently of the float OpenBLAS SYRK (which loses cancellation bits).
+// Bound temporary memory; the caller retains its legacy path if refused.
+int da_ssyrk_precise(int order, int uplo, int trans, int n, int k, float alpha,
+    const float *a, int lda, float beta, float *c, int ldc) {
+    if (n <= 0 || k <= 0 || !a || !c || !openblas()) return 0;
+    constexpr size_t max_elements = (64u*1024u*1024u) / sizeof(double);
+    if (size_t(n) > max_elements/size_t(k) || size_t(n) > max_elements/size_t(n)) return 0;
+    const size_t na = size_t(n)*k, nc = size_t(n)*n;
+    if (na > max_elements-nc) return 0;
+    try {
+        const bool col = order == 102, nt = trans == 111, upper = uplo == 121;
+        auto index = [col](int i,int j,int ld) -> size_t { return col ? size_t(j)*ld+i : size_t(i)*ld+j; };
+        std::vector<double> work_a(na), work_c(nc);
+        for (int j=0;j<k;++j) for (int i=0;i<n;++i)
+            work_a[size_t(j)*n+i] = a[nt ? index(i,j,lda) : index(j,i,lda)];
+        if (beta != 0)
+            for (int j=0;j<n;++j) for (int i=upper?0:j;i<(upper?j+1:n);++i)
+                work_c[size_t(j)*n+i] = c[index(i,j,ldc)];
+        if (!da_dsyrk(102,uplo,111,n,k,alpha,work_a.data(),n,beta,work_c.data(),n)) return 0;
+        for (int j=0;j<n;++j) for (int i=upper?0:j;i<(upper?j+1:n);++i)
+            c[index(i,j,ldc)] = float(work_c[size_t(j)*n+i]);
+        return 1;
+    } catch (...) { return 0; }
+}
+
+int da_scale_plane_half(const uint8_t *src, int ss, uint8_t *dst, int ds, int w, int h) {
+    // ScalePlane's historical void return became int in newer libyuv; the
+    // x86_64 C ABI permits ignoring the return. Exact half-size positive
+    // dimensions select its no-allocation 2x2 filter; no general scaling.
+    static auto fn = symbol<void(*)(const uint8_t*,int,int,int,uint8_t*,int,int,int,int)>(yuv(), "ScalePlane");
+    if (!fn || !src || !dst || w <= 0 || h <= 0 || w > INT32_MAX/2 || h > INT32_MAX/2 ||
+        ss < 2*w || ds < w || ss > INT32_MAX/(2*h) || ds > INT32_MAX/h) return 0;
+    // Refuse overlap; callers that support overlap stage the input first.
+    const uintptr_t a = reinterpret_cast<uintptr_t>(src), b = reinterpret_cast<uintptr_t>(dst);
+    const size_t an = size_t(2*h-1)*ss+2*w, bn = size_t(h-1)*ds+w;
+    if ((a <= b && b-a < an) || (b < a && a-b < bn)) return 0;
+    fn(src,ss,2*w,2*h,dst,ds,w,h,3); // kFilterBox: (a+b+c+d+2)/4.
+    return 1;
+}
 int da_fill_argb(uint8_t *dst, int stride, int width, int height, const uint8_t color[4]) {
     static auto fn = symbol<int(*)(uint8_t*,int,int,int,int,int,uint32_t)>(yuv(), "ARGBRect");
     if (!fn || !dst || !color || width <= 0 || height <= 0 || width > INT32_MAX/4 || stride < 4*width || stride > INT32_MAX/height)

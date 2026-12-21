@@ -25,6 +25,16 @@ DA_API int da_sgemm(int order, int ta, int tb, int m, int n, int k,
     float alpha, const float *a, int lda, const float *b, int ldb, float beta, float *c, int ldc);
 DA_API int da_dgemm(int order, int ta, int tb, int m, int n, int k,
     double alpha, const double *a, int lda, const double *b, int ldb, double beta, double *c, int ldc);
+DA_API int da_dgemv(int order, int trans, int m, int n, double alpha,
+    const double *a, int lda, const double *x, int incx, double beta, double *y, int incy);
+DA_API int da_dsyrk(int order, int uplo, int trans, int n, int k, double alpha,
+    const double *a, int lda, double beta, double *c, int ldc);
+DA_API int da_sgemv_precise(int order, int trans, int m, int n, float alpha,
+    const float *a, int lda, const float *x, int incx, float beta, float *y, int incy);
+DA_API int da_ssyrk_precise(int order, int uplo, int trans, int n, int k, float alpha,
+    const float *a, int lda, float beta, float *c, int ldc);
+DA_API int da_scale_plane_half(const uint8_t *src, int src_stride,
+    uint8_t *dst, int dst_stride, int dst_width, int dst_height);
 DA_API int da_fill_argb(uint8_t *dst, int stride, int width, int height, const uint8_t color[4]);
 DA_API int da_permute_argb(const uint8_t *src, int src_stride, uint8_t *dst, int dst_stride,
     int width, int height, const uint8_t map[4]);

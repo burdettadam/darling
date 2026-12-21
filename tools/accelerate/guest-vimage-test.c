@@ -22,6 +22,20 @@ int main(void) {
     }
     uint8_t bad[4]={0,1,2,4};
     CHECK(vImagePermuteChannels_ARGB8888(&s,&d,bad,kvImageNoFlags)==kvImageInvalidParameter);
-    puts("PASS guest vImage libyuv fill and permutation");
+    enum { HW=17, HH=13, SROW=2*HW+3, DROW=HW+5 };
+    uint8_t plane[SROW*HH*2], down[DROW*HH];
+    uint32_t state=0x286713;
+    for(size_t j=0;j<sizeof plane;++j) { state=1664525u*state+1013904223u; plane[j]=(uint8_t)(state>>24); }
+    memset(down,0xa5,sizeof down);
+    vImage_Buffer ps={plane,HH*2,HW*2,SROW}, pd={down,HH,HW,DROW};
+    CHECK(vImageScale_Planar8(&ps,&pd,NULL,kvImageNoFlags)==kvImageNoError);
+    for(int y=0;y<HH;++y) {
+        for(int x=0;x<HW;++x) {
+            const uint8_t *p=plane+2*y*SROW+2*x;
+            CHECK(down[y*DROW+x]==(p[0]+p[1]+p[SROW]+p[SROW+1]+2)/4);
+        }
+        for(int x=HW;x<DROW;++x) CHECK(down[y*DROW+x]==0xa5);
+    }
+    puts("PASS guest vImage libyuv fill, permutation and exact half-size planar scaling");
     return 0;
 }

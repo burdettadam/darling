@@ -22,9 +22,10 @@ V="$A/vecLib/vDSP"
 # Test both selected and legacy builds. Load the LAPACK facade RTLD_LOCAL,
 # not exported from the executable: Linux ELF symbol interposition would
 # otherwise redirect OpenBLAS's own Fortran calls to the facade.
-for profile in legacy selected; do
+for profile in legacy selected forced; do
   flags=()
-  [[ $profile != selected ]] || flags=("${inc[@]}")
+  [[ $profile == legacy ]] || flags=("${inc[@]}")
+  [[ $profile != forced ]] || flags+=(-DDARLING_ACCELERATE_GEMV_MIN=0 -DDARLING_ACCELERATE_SYRK_MIN=0)
   "$cc" -O2 "${flags[@]}" -I"$BLAS/include" -rdynamic "$BLAS/src/cblas_ops.c" \
     "$BLAS/tests/blas_newlapack.c" -lm -ldl -pthread -o "$out/blas"
   "$out/blas"

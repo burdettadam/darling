@@ -392,7 +392,8 @@ void* cblas_dgbmv(void);
 void cblas_dgemm(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE ta, enum CBLAS_TRANSPOSE tb,
     int m, int n, int k, double alpha, const double *a, int lda, const double *b, int ldb,
     double beta, double *c, int ldc);
-void* cblas_dgemv(void);
+void cblas_dgemv(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE trans, int m, int n,
+    double alpha, const double *a, int lda, const double *x, int incx, double beta, double *y, int incy);
 void* cblas_dger(void);
 void* cblas_dnrm2(void);
 void* cblas_drot(void);
@@ -411,7 +412,8 @@ void* cblas_dsymv(void);
 void* cblas_dsyr(void);
 void* cblas_dsyr2(void);
 void* cblas_dsyr2k(void);
-void* cblas_dsyrk(void);
+void cblas_dsyrk(enum CBLAS_ORDER order, enum CBLAS_UPLO uplo, enum CBLAS_TRANSPOSE trans,
+    int n, int k, double alpha, const double *a, int lda, double beta, double *c, int ldc);
 void* cblas_dtbmv(void);
 void* cblas_dtbsv(void);
 void* cblas_dtpmv(void);

@@ -51,6 +51,17 @@ static int blas(void) {
     double ad[]={1,4,2,5,3,6}, bd[]={7,9,11,8,10,12}, cd[]={0,0,0,0};
     CHECK(da_dgemm(102,111,111,2,2,3,1,ad,2,bd,3,0,cd,2));
     CHECK(cd[0]==58 && cd[1]==139 && cd[2]==64 && cd[3]==154);
+    double dv[]={0,99,0}, dx[]={1,2,3};
+    CHECK(da_dgemv(101,111,2,3,1, (double[]){1,2,3,4,5,6},3,dx,-1,0,dv,2));
+    CHECK(dv[0]==10 && dv[1]==99 && dv[2]==28);
+    double dc[]={0,0,99,0,0,99};
+    CHECK(da_dsyrk(101,121,111,2,3,1,(double[]){1,2,3,4,5,6},3,0,dc,3));
+    CHECK(dc[0]==14 && dc[1]==32 && dc[2]==99 && dc[3]==0 && dc[4]==77 && dc[5]==99);
+    float loss[]={1e7f,1,-1e7f}, ones[]={1,1,1}, res[]={0};
+    CHECK(da_sgemv_precise(101,111,1,3,1,loss,3,ones,1,0,res,1) && res[0]==1);
+    float pair[]={1e7f,1,1e7f,1,1,-1}, triangle[]={0,0,99,0};
+    CHECK(da_ssyrk_precise(101,121,111,2,3,1,pair,3,0,triangle,2));
+    CHECK(triangle[1]==1 && triangle[2]==99);
     int info=-99, piv[2]; float p[]={4,1,1,3}, rhs[]={1,2};
     CHECK(da_sposv('L',2,1,p,2,rhs,2,&info) && info==0);
     CHECK(fabs(rhs[0]-1.0/11)<1e-6 && fabs(rhs[1]-7.0/11)<1e-6);
@@ -63,7 +74,7 @@ static int blas(void) {
     double diag[]={3,0,0,2}, sing[2], u[4], vt[4];
     CHECK(da_dgesvd('A','A',2,2,diag,2,sing,u,2,vt,2,dw,64,&info) && info==0);
     CHECK(fabs(sing[0]-3)<1e-12 && fabs(sing[1]-2)<1e-12);
-    puts("PASS OpenBLAS: SGEMM, DGEMM, SPOSV, SSYEV, DSYSV, DGESVD");
+    puts("PASS OpenBLAS: GEMM, GEMV, SYRK, precise float cancellation, SPOSV, SSYEV, DSYSV, DGESVD");
     return 0;
 }
 static int yuv(void) {
@@ -82,7 +93,22 @@ static int yuv(void) {
         for(int x=0;x<W;x++) for(int k=0;k<4;k++) CHECK(dst[y*ROW+4*x+k]==src[y*ROW+4*x+map[k]]);
         for(int x=4*W;x<ROW;x++) CHECK(dst[y*ROW+x]==0x5a);
     }
-    puts("PASS libyuv: ARGB byte order, odd width, shuffle, row padding");
+    // Exact half-size planar dimensions and padding, including SIMD/tail widths.
+    enum { HW=79, HH=23, SROW=2*HW+13, DROW=HW+9 };
+    uint8_t plane[SROW*HH*2], down[DROW*HH];
+    uint32_t state=0x286713;
+    for(size_t j=0;j<sizeof plane;++j) { state=1664525u*state+1013904223u; plane[j]=(uint8_t)(state>>24); }
+    memset(down,0xa5,sizeof down);
+    CHECK(da_scale_plane_half(plane,SROW,down,DROW,HW,HH));
+    for(int y=0;y<HH;++y) {
+        for(int x=0;x<HW;++x) {
+            const uint8_t *p=plane+2*y*SROW+2*x;
+            CHECK(down[y*DROW+x]==(p[0]+p[1]+p[SROW]+p[SROW+1]+2)/4);
+        }
+        for(int x=HW;x<DROW;++x) CHECK(down[y*DROW+x]==0xa5);
+    }
+    CHECK(!da_scale_plane_half(plane,1,down,DROW,HW,HH));
+    puts("PASS libyuv: ARGB byte order, odd width, shuffle, row padding, exact 2:1 planar scaling");
     return 0;
 }
 int main(void) { return fft() || blas() || yuv(); }

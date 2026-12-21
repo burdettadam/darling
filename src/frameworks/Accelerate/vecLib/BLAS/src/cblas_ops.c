@@ -107,6 +107,13 @@ static inline void blas_axpy_elem(float* dst, float alpha, double sum, float bet
 		*dst = (float)(scaled + (double)beta * (double)(*dst));
 }
 
+/* Candidate threshold is kept explicit so the benchmark can test both paths. */
+#ifndef DARLING_ACCELERATE_GEMV_MIN
+#define DARLING_ACCELERATE_GEMV_MIN 32
+#endif
+#ifndef DARLING_ACCELERATE_SYRK_MIN
+#define DARLING_ACCELERATE_SYRK_MIN 32
+#endif
 static void sgemv_core(enum CBLAS_ORDER Order, enum CBLAS_TRANSPOSE TransA,
                        int M, int N, float alpha, const float* A, int lda,
                        const float* X, int incX, float beta, float* Y, int incY)
@@ -185,6 +192,14 @@ static void sgemv_core(enum CBLAS_ORDER Order, enum CBLAS_TRANSPOSE TransA,
 		blas_report_null_error("cblas_sgemv", "X");
 		return;
 	}
+
+    /* Unit-stride dot vectors are the benchmarked fast case. The forced
+     * qualification build uses MIN=0 and exercises all valid layouts. */
+    if (lenX >= DARLING_ACCELERATE_GEMV_MIN &&
+        (DARLING_ACCELERATE_GEMV_MIN == 0 ||
+         (incX == 1 && incY == 1 && ((Order == CblasRowMajor) == (TransA == CblasNoTrans)))) &&
+        DA_TRY(sgemv_precise, Order, TransA, M, N, alpha, A, lda, X, incX, beta, Y, incY))
+        return;
 
 	for (int i = 0; i < lenY; i++)
 	{
@@ -279,6 +294,10 @@ static void ssyrk_core(enum CBLAS_ORDER Order, enum CBLAS_UPLO Uplo,
 		return;
 	}
 
+    if (N >= DARLING_ACCELERATE_SYRK_MIN && K >= DARLING_ACCELERATE_SYRK_MIN &&
+        DA_TRY(ssyrk_precise, Order, Uplo, Trans, N, K, alpha, A, lda, beta, C, ldc))
+        return;
+
 	for (int i = 0; i < N; i++)
 	{
 		int j_begin = (Uplo == CblasUpper) ? i : 0;
@@ -372,3 +391,77 @@ void cblas_##prefix##gemm(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE ta, enum 
 GEMM_IMPL(s, float)
 GEMM_IMPL(d, double)
 #undef GEMM_IMPL
+
+/* Double-precision GEMV/SYRK were unimplemented; validate the public CBLAS
+ * dimensions before dispatch. Inactive operations still require no backend. */
+void cblas_dgemv(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE trans, int m, int n,
+    double alpha, const double *a, int lda, const double *x, int incx, double beta, double *y, int incy)
+{
+    if (!blas_valid_order(order) || !blas_valid_trans(trans) || m < 0 || n < 0 ||
+        !incx || !incy || lda < blas_max1(order == CblasColMajor ? m : n)) {
+        blas_report_param_error("cblas_dgemv","dimensions/stride", -1); return;
+    }
+    if (!m || !n || (alpha == 0 && beta == 1)) return;
+    if (!y || (alpha != 0 && (!a || !x))) { blas_report_null_error("cblas_dgemv","matrix/vector"); return; }
+    if (alpha == 0) {
+        int ny = trans == CblasNoTrans ? m : n;
+        ptrdiff_t y0 = blas_vec_start(ny, incy);
+        for (int i=0; i<ny; ++i) {
+            double *p = y+y0+(ptrdiff_t)i*incy;
+            *p = beta == 0 ? 0 : beta * *p;
+        }
+        return;
+    }
+    if (!DA_TRY(dgemv,order,trans == CblasConjTrans ? CblasTrans : trans,m,n,alpha,a,lda,x,incx,beta,y,incy))
+        fprintf(stderr,"vecLib BLAS: cblas_dgemv requires the OpenBLAS backend\n");
+}
+void cblas_dsyrk(enum CBLAS_ORDER order, enum CBLAS_UPLO uplo, enum CBLAS_TRANSPOSE trans,
+    int n, int k, double alpha, const double *a, int lda, double beta, double *c, int ldc)
+{
+    const int rows = order == CblasColMajor ? (trans == CblasNoTrans ? n : k) : (trans == CblasNoTrans ? k : n);
+    if (!blas_valid_order(order) || !blas_valid_uplo(uplo) || !blas_valid_trans(trans) ||
+        n < 0 || k < 0 || lda < blas_max1(rows) || ldc < blas_max1(n)) {
+        blas_report_param_error("cblas_dsyrk","dimensions/stride", -1); return;
+    }
+    if (!n || ((alpha == 0 || !k) && beta == 1)) return;
+    if (!c || (alpha != 0 && k && !a)) { blas_report_null_error("cblas_dsyrk","matrix"); return; }
+    if (alpha == 0 || !k) {
+        for (int i=0; i<n; ++i) for (int j=uplo == CblasUpper ? i : 0; j<(uplo == CblasUpper ? n : i+1); ++j) {
+            double *p = c+(order == CblasColMajor ? (ptrdiff_t)j*ldc+i : (ptrdiff_t)i*ldc+j);
+            *p = beta == 0 ? 0 : beta * *p;
+        }
+        return;
+    }
+    if (!DA_TRY(dsyrk,order,uplo,trans == CblasConjTrans ? CblasTrans : trans,n,k,alpha,a,lda,beta,c,ldc))
+        fprintf(stderr,"vecLib BLAS: cblas_dsyrk requires the OpenBLAS backend\n");
+}
+
+/* The newer SDK's LP64 entry points use these Mach-O symbol spellings.
+ * Forward to the same validated facade; never introduce a second kernel. */
+#define GEMM_NEW_ALIAS(prefix, type) \
+void cblas_##prefix##gemm_newlapack(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE ta, enum CBLAS_TRANSPOSE tb, \
+    int m, int n, int k, type alpha, const type *a, int lda, const type *b, int ldb, \
+    type beta, type *c, int ldc) BLAS_NEWLAPACK_ASM(cblas_##prefix##gemm); \
+void cblas_##prefix##gemm_newlapack(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE ta, enum CBLAS_TRANSPOSE tb, \
+    int m, int n, int k, type alpha, const type *a, int lda, const type *b, int ldb, \
+    type beta, type *c, int ldc) { \
+    cblas_##prefix##gemm(order,ta,tb,m,n,k,alpha,a,lda,b,ldb,beta,c,ldc); \
+}
+GEMM_NEW_ALIAS(s,float)
+GEMM_NEW_ALIAS(d,double)
+#undef GEMM_NEW_ALIAS
+
+void cblas_dgemv_newlapack(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE trans, int m, int n,
+    double alpha, const double *a, int lda, const double *x, int incx, double beta,
+    double *y, int incy) BLAS_NEWLAPACK_ASM(cblas_dgemv);
+void cblas_dgemv_newlapack(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE trans, int m, int n,
+    double alpha, const double *a, int lda, const double *x, int incx, double beta, double *y, int incy) {
+    cblas_dgemv(order,trans,m,n,alpha,a,lda,x,incx,beta,y,incy);
+}
+void cblas_dsyrk_newlapack(enum CBLAS_ORDER order, enum CBLAS_UPLO uplo, enum CBLAS_TRANSPOSE trans,
+    int n, int k, double alpha, const double *a, int lda, double beta,
+    double *c, int ldc) BLAS_NEWLAPACK_ASM(cblas_dsyrk);
+void cblas_dsyrk_newlapack(enum CBLAS_ORDER order, enum CBLAS_UPLO uplo, enum CBLAS_TRANSPOSE trans,
+    int n, int k, double alpha, const double *a, int lda, double beta, double *c, int ldc) {
+    cblas_dsyrk(order,uplo,trans,n,k,alpha,a,lda,beta,c,ldc);
+}
