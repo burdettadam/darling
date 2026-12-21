@@ -168,6 +168,21 @@ class Preparation(shared.Preparation):
                 self.report['same_run_initrd_reused'] = True
                 return
             self.report['same_run_initrd_reused'] = False
+        if name == 'dracut' and getattr(self.args, 'initrd_fast_benchmark', False):
+            config = regular(self.inside('boot/config-' + shared.RELEASE), shared.MAX_SOURCE, contents=True)
+            require(b'CONFIG_RD_ZSTD=y' in config.splitlines(), 'kernel lacks zstd initramfs support')
+            require(arguments[0] == '/usr/bin/dracut' and '--compress' not in arguments,
+                    'unexpected initramfs baseline arguments')
+            # Keep the same guest root, module set, command and output. Only the
+            # compressor changes; the last candidate is the image actually booted.
+            fast = [*arguments[:-1], '--compress', 'zstd -1 -q -T2', arguments[-1]]
+            for label, command in (('dracut-baseline-first', arguments),
+                                   ('dracut-fast-first', fast),
+                                   ('dracut-baseline-second', arguments),
+                                   ('dracut', fast)):
+                super().chroot(label, command, seconds)
+            self.report['initrd_fast_benchmark'] = True
+            return
         return super().chroot(name, arguments, seconds)
 
     def command(self, name, arguments, seconds):
@@ -416,6 +431,7 @@ if __name__ == '__main__':
     parser.add_argument('--input-sha256', required=True)
     parser.add_argument('--owner-uid', type=int, required=True)
     parser.add_argument('--owner-gid', type=int, required=True)
+    parser.add_argument('--initrd-fast-benchmark', action='store_true')
     parser.add_argument('--packed-ext4-metadata', action='store_true')
     parser.add_argument('--package-archive-experiment', action='store_true')
     parser.add_argument('--package-archive-seed-sha256')
