@@ -6,10 +6,13 @@
   slices. Their command names, UUID formatting, exit status for absent UUIDs,
   first matching ELF dependency and optional/required output remain the same.
   Malformed, truncated and unterminated inputs now fail without partial output.
-- Host `lipo` and `install_name_tool_host` select LLVM by default in this
-  candidate branch; `llvm-otool` is exposed for inspection. The pinned
-  cctools-port fork skips building the superseded host misc executables, keeping
-  `stuff` for `ranlib`. No guest executable or linker is switched.
+- Host `lipo` selects LLVM by default; `llvm-otool` is exposed for inspection.
+  Keep the existing cctools host install-name editor for all inputs: LLVM's
+  editor passed synthetic fixtures but rejected a load command in the full
+  Swift prebuilt build. The pinned cctools-port fork skips only legacy host
+  lipo, retaining `stuff` for `ranlib` and the editor. Old mixed-backend tool
+  caches are rejected and must be rebuilt. No guest executable or linker is
+  switched.
 - **Archive migration is not ready for production.** LLVM 19.1.7 correctly
   creates and indexes thin Darwin archives; lipo can assemble them into a fat
   archive. In contrast, feeding a fat object to `llvm-ar qc` followed by

@@ -38,7 +38,7 @@ else()
 	set(_DARLING_CROSS_DEFAULT OFF)
 endif()
 option(DARLING_CROSS_BUILD "Build the build-time tools for the build machine separately" ${_DARLING_CROSS_DEFAULT})
-option(DARLING_LLVM_HOST_COMMANDS "Use LLVM for build-machine lipo and install-name editing" ON)
+option(DARLING_LLVM_HOST_COMMANDS "Use LLVM for build-machine lipo and otool" ON)
 set(DARLING_HOST_LLVM_DIR "" CACHE PATH "LLVM CMake package for build-machine tools")
 # A directory holding the build-time tools of an earlier build (the host-tools-build directory of a
 # DARLING_CROSS_BUILD, for the same DARLING_ARCHS), to use instead of building them again.

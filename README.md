@@ -82,12 +82,12 @@ For build instructions, visit [Darling Docs](https://docs.darlinghq.org/build-in
 The build-machine Mach-O inspectors (`getuuid` and `elfdep`) require the host
 LLVM development package (LLVM 16 or newer; Debian/Ubuntu `llvm-dev`, Fedora
 `llvm-devel`). This checkout also uses the matching LLVM command-line tools
-(`llvm-lipo`, `llvm-install-name-tool` and `llvm-otool`) by default. On
+(`llvm-lipo` and `llvm-otool`) by default. On
 Debian/Ubuntu `llvm-dev` depends on the matching LLVM tools package. Set
 `-DDARLING_HOST_LLVM_DIR=/path/to/lib/cmake/llvm` to select a particular host
 LLVM installation (including for a cross build). Use a fresh build directory
-when switching `-DDARLING_LLVM_HOST_COMMANDS=OFF` to restore the legacy host
-lipo/install-name tooling. The old linker, archive and ranlib tools remain in
+when switching `-DDARLING_LLVM_HOST_COMMANDS=OFF` to restore legacy host
+lipo. The existing linker, archive, ranlib and install-name editor remain in
 use, as do the guest tools. See [host LLVM qualification](tools/host-llvm-toolchain/README.md).
 
 The native `wrapgen` build tool requires the Linux host libelf development

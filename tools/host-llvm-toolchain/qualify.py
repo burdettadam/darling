@@ -178,7 +178,10 @@ class Qualification(unittest.TestCase):
         inspect = self.tool("otool")
         self.assertIn(b"@rpath/libtest.dylib", self.call(inspect, "-D", lib))
         before = self.call(ARGS.build / "getuuid", lib)
-        self.call(self.tool("install_name_tool"), "-id", "/usr/lib/libtest.dylib", lib)
+        editor = self.tool("install_name_tool")
+        with editor.open("rb") as stream:
+            self.assertEqual(stream.read(4), b"\x7fELF", "expected compiled cctools editor")
+        self.call(editor, "-id", "/usr/lib/libtest.dylib", lib)
         self.assertIn(b"/usr/lib/libtest.dylib", self.call(inspect, "-D", lib))
         self.assertEqual(self.call(ARGS.build / "getuuid", lib), before)
         self.call(self.tool("install_name_tool"), "-add_rpath", "/usr/lib", lib)

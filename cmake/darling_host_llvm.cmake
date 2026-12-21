@@ -1,6 +1,7 @@
 # Build-machine command adapters. Keep Darling's existing tool names and paths
 # (including Clang's -B search), but invoke the LLVM tools under their real names:
-# llvm-ranlib and llvm-install-name-tool are multicall executables.
+# llvm-ranlib and llvm-otool are multicall executables. The existing cctools
+# install-name editor remains responsible for all host Mach-O edits.
 function(darling_add_llvm_host_commands ar_dir misc_dir)
     cmake_parse_arguments(HOST "THIN_ARCHIVES" "" "" ${ARGN})
     if (DARLING_HOST_LLVM_DIR)
@@ -11,7 +12,7 @@ function(darling_add_llvm_host_commands ar_dir misc_dir)
         message(FATAL_ERROR "Darling host commands require LLVM 16 or newer")
     endif()
     file(MAKE_DIRECTORY "${ar_dir}" "${misc_dir}")
-    set(tools llvm-lipo llvm-install-name-tool llvm-otool)
+    set(tools llvm-lipo llvm-otool)
     # LLVM ar/ranlib do not partition fat object members into universal
     # archives. Only use them for the explicit thin-archive qualification path.
     if (HOST_THIN_ARCHIVES)
@@ -33,8 +34,6 @@ function(darling_add_llvm_host_commands ar_dir misc_dir)
             set(path "${ar_dir}/${APPLE_TARGET_TRIPLET_PRIMARY}-ranlib")
         elseif (tool STREQUAL "llvm-lipo")
             set(path "${misc_dir}/lipo")
-        elseif (tool STREQUAL "llvm-install-name-tool")
-            set(path "${misc_dir}/${APPLE_TARGET_TRIPLET_PRIMARY}-install_name_tool")
         else()
             set(path "${misc_dir}/${APPLE_TARGET_TRIPLET_PRIMARY}-otool")
         endif()
@@ -61,7 +60,8 @@ function(darling_add_llvm_host_commands ar_dir misc_dir)
     # Existing build dependencies continue to refer to these names. The tools
     # are provided at configure time rather than compiled in the build graph.
     add_custom_target(lipo)
-    add_executable(install_name_tool_host IMPORTED GLOBAL)
-    set_target_properties(install_name_tool_host PROPERTIES
-        IMPORTED_LOCATION "${misc_dir}/${APPLE_TARGET_TRIPLET_PRIMARY}-install_name_tool")
+    # cctools misc provides the real compiled install_name_tool_host target.
+    if (NOT TARGET install_name_tool_host)
+        message(FATAL_ERROR "Missing retained cctools host install-name editor")
+    endif()
 endfunction()
