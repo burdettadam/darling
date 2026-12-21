@@ -54,10 +54,11 @@ jobs:
         run: |
           set -euo pipefail
           cmake -S . -B "$RUNNER_TEMP/astc-build" -G Ninja \
-            -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=stock -DDARLING_ASTCENC_SOURCE_DIR="$RUNNER_TEMP/arm/Source" -DDARLING_ARCHS=x86_64 \
+            -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli,gui -DDARLING_ASTCENC_SOURCE_DIR="$RUNNER_TEMP/arm/Source" -DDARLING_ARCHS=x86_64 \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
             -DSWIFT_TOOLCHAIN=OFF -DENABLE_PIPEWIRE=ON -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
             -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+          cmake --build "$RUNNER_TEMP/astc-build" --target darling_texturecodec --parallel 4
           cmake --build "$RUNNER_TEMP/astc-build" --parallel 4
           sudo cmake --install "$RUNNER_TEMP/astc-build"
       - name: Run guest ImageIO ASTC tests

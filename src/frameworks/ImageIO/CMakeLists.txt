@@ -42,6 +42,10 @@ add_framework(ImageIO
 	    darling_texturecodec # the ASTC decoder, static and not exported
 )
 
+if(DARLING_ASTCENC_SOURCE_DIR)
+    target_link_options(ImageIO PRIVATE "-Wl,-dead_strip")
+endif()
+
 target_include_directories(ImageIO PRIVATE ${heif_includes})
 
 # The ppc slice (opt-in, see cmake/darling_ppc.cmake). ImageIO was part of ApplicationServices on Mac OS X 10.4 and

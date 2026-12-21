@@ -88,9 +88,9 @@ to the Darling CMake configuration. Leave the path empty for the default C
 decoder. No dependency is downloaded during configuration. Retain Arm's
 Apache-2.0 license and notices when distributing a build with this option.
 
-This path allocates a single-threaded context per image, including single
-block calls. It uses the full library for block metadata and a decode-only
-context for pixels. The extra metadata pass distinguishes valid magenta
+This path allocates a single-threaded context per thread and reuses it
+while the footprint and profile match. It uses the full library for block metadata and a decode-only
+context for pixels. A metadata query on cropped or potentially invalid blocks distinguishes valid magenta
 from illegal blocks for ImageIO. Context creation failures return
 DTC_E_UNSUPPORTED. Guest linking, ImageIO behavior, size and throughput
 must be qualified before changing the default.

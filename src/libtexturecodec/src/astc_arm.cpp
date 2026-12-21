@@ -39,7 +39,21 @@ void constant(const uint8_t* block, uint8_t* out, size_t stride,
 			memcpy(out + y * stride + 4*x, color, 4);
 }
 
+// In LDR mode every invalid texel becomes opaque magenta. Only a
+// complete block without that color can skip the metadata query. Cropped
+// blocks may have an invalid partition entirely outside the output.
+bool possible_error(const uint8_t* pixels, size_t stride, unsigned w, unsigned h)
+{
+	for (unsigned y = 0; y < h; ++y)
+		for (unsigned x = 0; x < w; ++x)
+			if (!memcmp(pixels + y*stride + 4*x, "\xff\0\xff\xff", 4))
+				return true;
+	return false;
+}
+
 struct Decoder {
+	unsigned width = 0, height = 0;
+	astcenc_profile mode = ASTCENC_PRF_LDR;
 	astcenc_context* ctx = nullptr;
 	~Decoder() { if (ctx) astcenc_context_free(ctx); }
 };
@@ -61,14 +75,25 @@ try
 	if (count > len / 16)
 		return DTC_E_TRUNCATED;
 
-	Decoder decoder;
-	astcenc_config config;
+	// A context owns mutable decompression state. Keep just the most
+	// recent configuration on each calling thread.
+	static thread_local Decoder decoder;
 	auto profile = flags & DTC_SRGB ? ASTCENC_PRF_LDR_SRGB : ASTCENC_PRF_LDR;
-	if (astcenc_config_init(profile, bw, bh, 1, ASTCENC_PRE_FASTEST,
-	        ASTCENC_FLG_DECOMPRESS_ONLY | ASTCENC_FLG_USE_DECODE_UNORM8,
-	        &config) != ASTCENC_SUCCESS ||
-	    astcenc_context_alloc(&config, 1, &decoder.ctx, nullptr) != ASTCENC_SUCCESS)
-		return DTC_E_UNSUPPORTED;
+	if (!decoder.ctx || decoder.width != bw || decoder.height != bh || decoder.mode != profile) {
+		astcenc_config config;
+		astcenc_context* next = nullptr;
+		if (astcenc_config_init(profile, bw, bh, 1, ASTCENC_PRE_FASTEST,
+		        ASTCENC_FLG_DECOMPRESS_ONLY | ASTCENC_FLG_USE_DECODE_UNORM8,
+		        &config) != ASTCENC_SUCCESS ||
+		    astcenc_context_alloc(&config, 1, &next, nullptr) != ASTCENC_SUCCESS)
+			return DTC_E_UNSUPPORTED;
+		if (decoder.ctx)
+			astcenc_context_free(decoder.ctx);
+		decoder.ctx = next;
+		decoder.width = bw;
+		decoder.height = bh;
+		decoder.mode = profile;
+	}
 
 	void* slice = out;
 	astcenc_image image{w, h, 1, ASTCENC_TYPE_U8, &slice};
@@ -80,12 +105,12 @@ try
 	size_t errors = 0;
 	for (size_t i = 0; i < count && (report || (flags & DTC_COMPAT)); ++i) {
 		const uint8_t* b = data + 16*i;
+		uint32_t x = uint32_t(i % nx) * bw, y = uint32_t(i / nx) * bh;
+		const size_t stride = size_t(w) * 4;
+		uint8_t* pixels = out + y * stride + size_t(x) * 4;
 		if ((flags & DTC_COMPAT) && b[0] == 0xfc && (b[1] & 3) == 1) {
-			uint32_t x = uint32_t(i % nx) * bw, y = uint32_t(i / nx) * bh;
-			const size_t stride = size_t(w) * 4;
-			constant(b, out + y * stride + size_t(x) * 4, stride,
-			         w-x < bw ? w-x : bw, h-y < bh ? h-y : bh);
-		} else if (report) {
+			constant(b, pixels, stride, w-x < bw ? w-x : bw, h-y < bh ? h-y : bh);
+		} else if (report && (w-x < bw || h-y < bh || possible_error(pixels, stride, bw, bh))) {
 			astcenc_block_info info;
 			if (astcenc_get_block_info(decoder.ctx, b, &info) != ASTCENC_SUCCESS)
 				return DTC_E_UNSUPPORTED;

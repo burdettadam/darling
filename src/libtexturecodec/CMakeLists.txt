@@ -23,11 +23,8 @@ endif()
 add_darling_static_library(darling_texturecodec FAT SOURCES ${codec_sources})
 if(DARLING_ASTCENC_SOURCE_DIR)
 	target_include_directories(darling_texturecodec PRIVATE "${DARLING_ASTCENC_SOURCE_DIR}")
-	# Use the scalar backend for all slices. Keep the full library because
-	# ASTCENC_DECOMPRESS_ONLY disables astcenc_get_block_info.
-	target_compile_definitions(darling_texturecodec PRIVATE
-		ASTCENC_SSE=0 ASTCENC_AVX=0 ASTCENC_POPCNT=0 ASTCENC_F16C=0
-		ASTCENC_NEON=0 ASTCENC_SVE=0)
+	# Use the compiler's baseline ISA. ASTCENC_DECOMPRESS_ONLY disables
+	# the block metadata API required by ImageIO.
 	target_compile_options(darling_texturecodec PRIVATE
 		$<$<COMPILE_LANGUAGE:CXX>:-std=c++14>
 		$<$<COMPILE_LANGUAGE:CXX>:-fexceptions>
