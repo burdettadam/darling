@@ -8,3 +8,12 @@
 - Request one full integrated acceptance run of the updated active branch on the existing standard public hosted workflow. Do not change activation, isolation, policy, gate criteria, or release defaults based on the above independent runs.
 
 No paid runners were requested or used. No private Apple code was used.
+
+## Full acceptance and returning-exec follow-up
+
+- [Run 178](https://github.com/burdettadam/darling/actions/runs/50904327627) at `0fc839587d8bc1c2346449517b3259dee6855c11` completed the source build, 367 host regressions, 35 upstream sudo recipe tests, ownership preflight, and eight ordinary account cases. Its sealed ledger is still NOT_QUALIFIED (9 passed, 11 failed, 4 not run). The independent guest ownership, entry/transition and downstream authentication and delivery gates remain unqualified.
+- [Run 424](https://github.com/burdettadam/darling/actions/runs/50909071851) at `3ffcb34861f0d0c530b84cdc78efdcd0927126fc` passed focused Server/XNU/loader controls, the production core build, native message queue controls, and ordinary replacement cases in the fixed VM. It includes Server `db98d20582c02f1de0bfa0736b051f98dec8cfe1`; all 25 existing reviewed source digests matched on that candidate. This is independent ordinary-path evidence, not full guest acceptance or a new approval.
+- Run the acceptance-ledger and PAM fixture controls alongside the native ownership controls before the source build. All 79 ledger, 13 policy, and 29 PAM input controls passed locally under isolated Python. They remain synthetic host controls, never a substitute for actual guest tests. The preflight specifically catches inconsistencies between the shared ownership inventory and the acceptance fixture before the expensive build.
+- Request a full integrated candidate with the newer Server pin and current active branch. Keep all runtime, review, acceptance and release requirements unchanged.
+
+Provenance: public fork runs and existing project controls. No private Apple code or paid runners were used.
