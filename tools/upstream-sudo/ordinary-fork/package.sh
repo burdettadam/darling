@@ -5,7 +5,7 @@ umask 022
 d=/opt/cli-install
 phase=$1
 case "$phase" in
-    prepare|verify|restore|remove) revision=1 ;;
+    prepare|verify|reject|restore|remove) revision=1 ;;
     upgrade) revision=2 ;;
     *) exit 64 ;;
 esac
@@ -51,7 +51,31 @@ install_payload() (
         echo "package: create XAR"
         (cd "$work/package-$revision"; /usr/bin/xar -cf "$work/application-$revision.pkg" PackageInfo Payload Bom)
     fi
-    if [ "$phase" != verify ] && [ "$phase" != remove ]; then
+    if [ "$phase" = reject ]; then
+        # Reuse the first package's payload and BOM. The flat package's
+        # preinstall must still see v1 and reject before any files are removed.
+        test "$target" = /opt/system-package
+        size=$(/usr/bin/wc -c <"$work/archive")
+        mkdir "$work/reject"
+        (
+            cd "$work/reject"
+            /bin/cp ../package-1/Bom ../package-1/Payload .
+            printf '%s\n' '#!/bin/sh' 'set -eu' \
+                'test "$DSTVOLUME" = /opt/system-package' \
+                'test "$(/bin/cat "$DSTVOLUME/revision")" = "revision 1"' \
+                'test -x "$DSTVOLUME/bin/sudo"' 'exit 42' >preinstall
+            chmod 755 preinstall
+            printf 'preinstall\n' | /usr/bin/cpio -o -H odc >scripts.cpio
+            /usr/bin/gzip -c scripts.cpio >Scripts
+            printf '<pkg-info format-version="2" identifier="%s" version="2" install-location="/" auth="none"><payload installKBytes="%s" numberOfFiles="%s"/><scripts><preinstall file="./preinstall"/></scripts></pkg-info>\n' "$id" "$(((size + 1023) / 1024))" "$count" >PackageInfo
+            /usr/bin/xar -cf rejected.pkg PackageInfo Payload Scripts Bom
+        )
+        rc=0
+        /usr/sbin/installer -pkg "$work/reject/rejected.pkg" -target "$target" >"$work/reject/log" 2>&1 || rc=$?
+        /bin/cat "$work/reject/log"
+        test "$rc" -ne 0
+        /usr/bin/grep -qF 'The script has terminated with exit code 42' "$work/reject/log"
+    elif [ "$phase" != verify ] && [ "$phase" != remove ]; then
         echo "package: $phase $id revision $revision"
         /usr/sbin/installer -pkg "$work/application-$revision.pkg" -target "$target"
     fi
