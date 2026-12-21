@@ -84,17 +84,19 @@ InstallJournal::InstallJournal(const std::string& database) {
         if (sqlite3_busy_timeout(db,5000)!=SQLITE_OK) fail(db,"Set journal timeout");
         execute(db,"PRAGMA synchronous=FULL");
         execute(db,"BEGIN IMMEDIATE");
+        int v;
         {
             Statement version(db,"PRAGMA user_version");
             if (version.step()!=SQLITE_ROW) fail(db,"Read journal schema version");
-            int v=sqlite3_column_int(version.stmt,0);
-            if (v!=0 && v!=1 && v!=2) throw std::runtime_error("Unsupported journal schema version");
+            v=sqlite3_column_int(version.stmt,0);
+            if (v!=0 && v!=1 && v!=2 && v!=3) throw std::runtime_error("Unsupported journal schema version");
         }
         execute(db,
             "CREATE TABLE IF NOT EXISTS install_attempt("
             "id INTEGER PRIMARY KEY, identifier TEXT NOT NULL, target TEXT NOT NULL,"
             "version TEXT NOT NULL, phase INTEGER NOT NULL CHECK(phase BETWEEN 0 AND 6),"
             "detail TEXT NOT NULL DEFAULT '',"
+            "operation INTEGER NOT NULL DEFAULT 0 CHECK(operation BETWEEN 0 AND 2),"
             "created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,"
             "updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);"
             // A partial unique index makes admission atomic across processes.
@@ -106,7 +108,9 @@ InstallJournal::InstallJournal(const std::string& database) {
             "CREATE TRIGGER IF NOT EXISTS drop_terminal_snapshot AFTER UPDATE OF phase "
             "ON install_attempt WHEN NEW.phase IN (3,4,6) BEGIN "
             "DELETE FROM receipt_snapshot WHERE attempt_id=NEW.id; END;"
-            "PRAGMA user_version=2;");
+            "");
+        if(v==1 || v==2) execute(db,"ALTER TABLE install_attempt ADD COLUMN operation INTEGER NOT NULL DEFAULT 0 CHECK(operation BETWEEN 0 AND 2)");
+        execute(db,"PRAGMA user_version=3");
         execute(db,"COMMIT");
     } catch (...) {
         if (db) { sqlite3_exec(db,"ROLLBACK",nullptr,nullptr,nullptr); sqlite3_close(db); db=nullptr; }
@@ -116,11 +120,12 @@ InstallJournal::InstallJournal(const std::string& database) {
 InstallJournal::~InstallJournal(){if(db) sqlite3_close(db);}
 
 int64_t InstallJournal::begin(const std::string& identifier,const std::string& target,
-                              const std::string& version) {
-    if(identifier.empty() || target.empty() || target.front()!='/')
+                              const std::string& version,Operation operation) {
+    if(identifier.empty() || target.empty() || target.front()!='/' ||
+            static_cast<int>(operation)<0 || static_cast<int>(operation)>2)
         throw std::invalid_argument("Expected package id and absolute target");
-    Statement insert(db,"INSERT INTO install_attempt(identifier,target,version,phase) VALUES(?,?,?,0)");
-    insert.text(1,identifier); insert.text(2,target); insert.text(3,version);
+    Statement insert(db,"INSERT INTO install_attempt(identifier,target,version,phase,operation) VALUES(?,?,?,0,?)");
+    insert.text(1,identifier); insert.text(2,target); insert.text(3,version); insert.integer(4,static_cast<int>(operation));
     insert.step(); // unique index rejects a second active attempt
     return sqlite3_last_insert_rowid(db);
 }
@@ -138,20 +143,21 @@ void InstallJournal::advance(int64_t id,Phase expected,Phase next,const std::str
 }
 
 bool InstallJournal::unresolved(Attempt& result) const {
-    Statement query(db,"SELECT id,identifier,target,version,phase,detail FROM install_attempt "
+    Statement query(db,"SELECT id,identifier,target,version,phase,detail,operation FROM install_attempt "
                        "WHERE phase IN (0,1,2,5)");
     if(query.step()==SQLITE_DONE) return false;
     Attempt a;
     a.id=sqlite3_column_int64(query.stmt,0);
     a.identifier=query.getText(1); a.target=query.getText(2); a.version=query.getText(3);
     a.phase=static_cast<Phase>(sqlite3_column_int(query.stmt,4)); a.detail=query.getText(5);
+    a.operation=static_cast<Operation>(sqlite3_column_int(query.stmt,6));
     result=std::move(a);
     return true;
 }
 void InstallJournal::stageReceipts(int64_t id,const ReceiptSnapshot& snapshot) {
     Statement insert(db,"INSERT INTO receipt_snapshot "
         "(attempt_id,before_plist,before_bom,after_plist,after_bom) "
-        "SELECT id,?,?,?,? FROM install_attempt WHERE id=? AND phase=2");
+        "SELECT id,?,?,?,? FROM install_attempt WHERE id=? AND phase=0");
     insert.image(1,snapshot.before.plist); insert.image(2,snapshot.before.bom);
     insert.image(3,snapshot.after.plist); insert.image(4,snapshot.after.bom);
     insert.integer(5,id);

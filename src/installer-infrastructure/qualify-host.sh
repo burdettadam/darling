@@ -51,6 +51,31 @@ for fixture in "$work/test.bom" "$work/empty.bom"; do
     done
 done
 "$work/receipt-lookup" "$work/test.bom"
+cat > "$work/tree-test.cpp" <<'CPP'
+#include "archive/FileReader.h"
+#include "bom/BOMFilesBTree.h"
+#include <cassert>
+int main(int argc,char** argv) {
+    assert(argc==2);
+    auto store=std::make_shared<BOMStore>(std::make_shared<FileReader>(argv[1]));
+    auto tree=store->getFilesTree();
+    std::map<uint32_t,BOMPathElement> children;
+    tree->listDirectory(BOMFilesBTree::kRootDirectory,children);
+    for(const auto& child:children) {
+        if(child.second.name()=="bin") {
+            assert(child.first!=BOMFilesBTree::kRootDirectory);
+            std::map<uint32_t,BOMPathElement> entries;
+            tree->listDirectory(child.first,entries);
+            for(const auto& entry:entries) if(entry.second.name()=="tool") return 0;
+            return 1;
+        }
+    }
+    return 1;
+}
+CPP
+"$cxx" -std=c++11 -Wall -Wextra -Werror -I"$work/installer/src" -I"$bomutils/src" \
+    "$work/tree-test.cpp" "$work/installer/src/archive/FileReader.cpp" \
+    "$work/bomutils/src/BomReader.cpp" "$here/InstallerBomAdapter.cpp" -o "$work/tree-test"
 
 # Negative artifacts: malformed headers, block table, and Paths tree.
 python3 - "$work/test.bom" "$work" <<'PY'
@@ -77,18 +102,48 @@ for _ in range(count):
         tree = u32(index + 4 + 8*block)
         mutate("tree-child", tree + 8, 0xffffffff)
         mutate("path-count", tree + 16, 0)
+        # Swap the canonical root ID with another existing ID. This exercises
+        # alternate root numbering across leaf boundaries, without changing paths.
+        block_offset = lambda i: u32(index + 4 + 8*i)
+        u16 = lambda off: struct.unpack_from(">H", good, off)[0]
+        node = block_offset(u32(tree+8))
+        while u16(node)==0:
+            node=block_offset(u32(node+12))
+        rows=[]
+        while True:
+            for j in range(u16(node+2)):
+                off=node+12+8*j
+                rows.append((block_offset(u32(off)),block_offset(u32(off+4))))
+            nxt=u32(node+4)
+            if not nxt: break
+            node=block_offset(nxt)
+        root_id=next(u32(info) for info,file in rows if u32(file)==0)
+        child_id=next(u32(info) for info,file in rows if u32(file)==root_id)
+        assert root_id==1
+        alt=bytearray(good)
+        swap=lambda v: child_id if v==root_id else root_id if v==child_id else v
+        for info,file in rows:
+            struct.pack_into(">I",alt,info,swap(u32(info)))
+            struct.pack_into(">I",alt,file,swap(u32(file)))
+        (work/"alternate-root.bom").write_bytes(alt)
         break
     pos += 5 + n
 else:
     raise AssertionError("Fixture lacks Paths tree")
 PY
+"$work/receipt-lookup" "$work/alternate-root.bom"
+"$work/tree-test" "$work/test.bom"
+"$work/tree-test" "$work/alternate-root.bom"
+"$work/lsbom-shared" -s "$work/test.bom" > "$work/normal-paths"
+"$work/lsbom-shared" -s "$work/alternate-root.bom" > "$work/alternate-paths"
+cmp "$work/normal-paths" "$work/alternate-paths"
 for bad in "$work/"*.bad; do
     if "$work/lsbom-shared" "$bad" > "$work/negative" 2>&1; then
         echo "Malformed fixture accepted: $bad" >&2
         exit 1
     fi
 done
-echo "Shared BOM: ten CLI modes, empty + multi-leaf fixtures, installer lookup, seven malformed cases passed."
+echo "Shared BOM: ten CLI modes, empty + multi-leaf fixtures, installer lookup, alternate root IDs and seven malformed cases passed."
 
 # Use host SQLite, but compile against the actual guest-pinned header.
 # SQLITE_LIBS may select a host library when pkg-config is unavailable.

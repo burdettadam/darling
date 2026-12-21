@@ -2,7 +2,7 @@
 
 The shared BOM reader is maintained in the pinned bomutils fork and used by both lsbom and the installer engine. mkbom retains the upstream writer. The installer builds the SQLite journal and recovery utility by default; native BOM and plist receipts remain authoritative.
 
-Guest qualification run #2 passed the opt-in implementation on the previous installer pin, including BOM upgrade, SQLite VFS replay and GUI installation. This promotion integrates the same implementations with the newer pre-upgrade ordering and removes their build switches. Qualification of these exact default pins is required before merging into the active sudo branch.
+Guest qualification run #2 passed the opt-in implementation on the previous installer pin, including BOM upgrade, SQLite VFS replay and GUI installation. This promotion integrates the same implementations with the newer pre-upgrade ordering and removes their build switches. Guest runs #3 and #4 validated the default implementation; the result is integrated into the active sudo branch. The lifecycle follow-up shares journal admission, preflight snapshots and native publication across install, uninstall and forget. Schema v3 migrates existing v2 journals, defaulting historical operations to install.
 
 ## Recovery
 
@@ -12,7 +12,7 @@ Guest qualification run #2 passed the opt-in implementation on the previous inst
 
 Run `sh src/installer-infrastructure/qualify-host.sh` from a checkout with the pinned components. The script compares all ten supported CLI modes against the original pinned lsbom, tests malformed and large multi-leaf fixtures and exercises the journal and receipt replay. Enable only `DARLING_INSTALLER_INFRA_TESTS` to build the guest test executable. No runtime selection switches are required.
 
-Limitations: debug-only raw BOM block dumps, alternate tree variants, large receipt limits and coordination with standalone uninstall/forget still require follow-up. All six superseded installer parser files are physically removed, and the standalone receipt lookup test now builds the common reader. The final pin contains these deletions of unused files and the regression script update; host qualification passed again after removal. The final qualification also packages the isolated signed upstream sudo stage, verifies the installed entries and native receipt, and requires a resolved journal. The staged executables are not run.
+The lifecycle tests cover alternate root numbering, removal replay, schema migration, oversized receipt refusal before payload mutation, and guest forget/uninstall including failure. Uninstall requires a BOM; forget removes only native receipts. Receipts remain bounded at 64 MiB per image until streaming snapshots are implemented; other BOM tree layouts and raw debug dumps require fixtures. Journaling cannot undo arbitrary payload or script effects. Filesystem snapshots must not be assumed to cover external install targets or other guest processes. All six superseded installer parser files are physically removed, and the standalone receipt lookup test now builds the common reader. The final pin contains these deletions of unused files and the regression script update; host qualification passed again after removal. The final qualification also packages the isolated signed upstream sudo stage, verifies the installed entries and native receipt, and requires a resolved journal. The staged executables are not run.
 
 ## Provenance
 

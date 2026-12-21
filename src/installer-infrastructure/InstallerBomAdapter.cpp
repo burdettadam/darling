@@ -32,18 +32,22 @@ std::shared_ptr<BOMFilesBTree> BOMStore::getFilesTree() {
 
 BOMFilesBTree::BOMFilesBTree(std::shared_ptr<BOMStore> store):m_store(std::move(store)) {
     for (const auto& entry:m_store->m_entries) {
-        // Existing callers reserve 1 for root; qualify only this format.
         if (!entry.parent) m_root=entry.id;
     }
-    if(m_root!=kRootDirectory) throw std::runtime_error("Unsupported installer BOM root id");
+    // Preserve the established root sentinel even for a noncanonical root ID.
+    // Swap IDs if the real ID 1 belongs to a child.
+    auto remap=[this](uint32_t id) {
+        return id==m_root ? uint32_t(kRootDirectory) :
+               id==kRootDirectory ? m_root : id;
+    };
     for (const auto& entry:m_store->m_entries) {
-        m_children[entry.parent].emplace(entry.id,BOMPathElement(entry));
+        m_children[remap(entry.parent)].emplace(remap(entry.id),BOMPathElement(entry));
         m_paths.emplace(entry.path.size()>2 ? entry.path.substr(2) : std::string(),
                         BOMPathElement(entry));
     }
 }
 void BOMFilesBTree::listDirectory(uint32_t parentID,std::map<uint32_t,BOMPathElement>& contents) {
-    auto found=m_children.find(parentID==kRootDirectory ? m_root : parentID);
+    auto found=m_children.find(parentID);
     if(found==m_children.end()) contents.clear();
     else contents=found->second;
 }
