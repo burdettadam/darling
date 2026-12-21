@@ -99,14 +99,21 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         sha256sum "$INPUT_MANIFEST" >"$work/results/runtime-inputs.sha256"
     fi
     "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
-    # Upstream's parser test is a VM probe only, never a package member.
+    # Upstream regression programs stay outside both installed packages.
     (
-        cd "$BUILD_DIR/plugins/sudoers"
-        make -j4 testsudoers
-        /bin/sh "$BUILD_DIR/libtool" --mode=install /usr/bin/install -m 0755 testsudoers "$work/testsudoers"
-        "$SIGNER" "$work/testsudoers"
+        for program in plugins/sudoers/testsudoers lib/util/closefrom_test; do
+            cd "$BUILD_DIR/${program%/*}"
+            name=${program##*/}
+            make -j4 "$name"
+            /bin/sh "$BUILD_DIR/libtool" --mode=install /usr/bin/install -m 0755 "$name" "$work/$name"
+            "$SIGNER" "$work/$name"
+        done
         test -z "$(git -C "$SUDO_SRC" status --porcelain)"
     ) >>"$work/build.log" 2>&1
+    "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
+        "$DARLING_SRC/src/external/xnu/darling/tests/proc-info-listfds.c" \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/proc-info-listfds"
+    "$SIGNER" "$work/proc-info-listfds"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -DTEST_UNATTACHED_STAT=1 "$recipe/ownership-persistence/ownership-persistence.c" \
         "$recipe/policy/legacy-stat.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"

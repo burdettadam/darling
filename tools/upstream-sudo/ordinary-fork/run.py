@@ -89,6 +89,7 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_UNATTACHED_STAT_REFUSED', 'FORK_NATIVE_OWNER',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_SUDO_PACKAGE_verify', 'FORK_XAR_CONFIG_ROUNDTRIP',
+            'FORK_DESCRIPTOR_proc-info-listfds', 'FORK_DESCRIPTOR_closefrom_test',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
             'FORK_DIRECT_signal-pty', 'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
             'FORK_VISUDO_EDIT', 'FORK_VISUDO_LOCK_REEDIT',
@@ -452,6 +453,7 @@ def main():
                           visudo_explicit_metadata_rejections=['wrong-owner', 'wrong-mode'],
                           active_policy_qualified=False,
                           testsudoers_sha256=vm.file_digest(work / 'stage/trial/testsudoers'),
+                          sparse_descriptor_list_and_alias_flags=True, upstream_closefrom_test=True,
                           testsudoers_argument_matches=['allowed', 'denied', 'unmatched'],
                           ordinary_pty_accounting=True, authentication_qualified=False,
                           package_receipt_after_restart=True,
@@ -470,6 +472,7 @@ def main():
                           native_child_ids_and_groups_unchanged=True,
                           probe_hashes={name: vm.file_digest(work / 'stage/trial' / name)
                                         for name in ('attributes', 'file-identity', 'guest-groups', 'native-credentials',
+                                                     'proc-info-listfds', 'closefrom_test',
                                                      'mach-ipc-contract', 'mach-portsets', 'mach-ool-descriptors')},
                           pam_account_cases=['same-user', 'unknown'],
                           ordinary_account_contracts=list(ACCOUNT_CASES),

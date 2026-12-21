@@ -53,6 +53,19 @@ mkdir "$out"
     /usr/bin/cmp /opt/sudo-upstream/etc/sudo.conf xar-output/sudo.conf
 )
 echo FORK_XAR_CONFIG_ROUNDTRIP
+# Check sparse descriptor enumeration independently of sudo's fallback loop.
+for name in proc-info-listfds closefrom_test; do
+    case "$name" in
+        proc-info-listfds) expected='PASS: sparse descriptor list and alias flags' ;;
+        closefrom_test) expected='closefrom_test: 5 tests run, 0 errors, 100% success rate' ;;
+    esac
+    if ! "/Volumes/SystemRoot/trial/$name" >"$out/$name" 2>&1 ||
+        [ "$(cat "$out/$name")" != "$expected" ]; then
+        cat "$out/$name" >&2
+        exit 1
+    fi
+    echo "FORK_DESCRIPTOR_$name"
+done
 check_result() {
     test "$(cat "$out/$1")" = "COMMAND_PROBE_RESULT case=$1 failures=0"
     echo "FORK_DIRECT_$1"
