@@ -533,6 +533,20 @@ entry_probe "$1" launch "$2" || exit $?
                         self.assertEqual(eval(guard, context), expected)
                         self.assertEqual(api['admitted'](ref, event, profile), expected)
 
+    def test_fork_account_fixtures_link_shared_posix_group_reader(self):
+        build = (HERE / 'build.sh').read_text()
+        calls = build.replace('\\\n', ' ').splitlines()
+        reader = [row for row in calls if 'credential-boundaries/installed-groups.c' in row]
+        self.assertEqual(len(reader), 1)
+        for flag in ('-U_DARWIN_C_SOURCE', '-U_DARWIN_UNLIMITED_GETGROUPS', '-c',
+                     '"$work/installed-groups.o"'):
+            self.assertIn(flag, reader[0])
+        for source in ('ordinary-fork/account.c', '{account-contract,account-reentrant'):
+            links = [row for row in calls if source in row]
+            self.assertEqual(len(links), 1)
+            self.assertIn('"$work/installed-groups.o"', links[0])
+            self.assertGreater(calls.index(links[0]), calls.index(reader[0]))
+
     def test_compiled_profiles_require_matching_server_and_xnu(self):
         with tempfile.TemporaryDirectory() as directory:
             build = Path(directory)
