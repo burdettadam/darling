@@ -75,6 +75,7 @@ int main(int argc,char** argv) {
         InstallJournal journal(db);
         Attempt a;
         assert(journal.unresolved(a) && a.phase==Phase::NeedsReview);
+        rejects([&]{journal.requireResolved();});
         const auto original=a.id;
         try {
             journal.begin("exception", "/", "2");
@@ -85,6 +86,7 @@ int main(int argc,char** argv) {
         }
         assert(journal.unresolved(a) && a.id==original && a.phase==Phase::NeedsReview);
         journal.advance(a.id,Phase::NeedsReview,Phase::Reconciled,"checked");
+        journal.requireResolved();
     }
     {
         JournalAttempt attempt(db,"preflight","/","1");

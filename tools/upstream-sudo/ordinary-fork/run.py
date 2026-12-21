@@ -106,7 +106,7 @@ def validate(boot, serial, images, *, prefix=False):
             *('FORK_IPC_' + case for case in IPC_CASES),
             'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
             'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore',
-            'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED',
+            'FORK_FORGET_RETAINED_PAYLOAD', 'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED',
             *('FORK_ACCOUNT_' + case for case in ACCOUNT_CASES), 'FORK_ACCOUNTS_STOPPED']
         # Early failures can omit the shutdown marker. Do not truncate the
         # last successful probe when locating the first missing result.
@@ -173,6 +173,8 @@ def validate_indexed(boot, serial):
         for action in actions:
             if action == 'upgrade':
                 expected.append('INDEXED_SYSTEM_PBZX_UPGRADE')
+            if action == 'reject':
+                expected.append('INDEXED_JOURNAL_REMOVAL_REFUSED')
             expected.extend(['INDEXED_RETAINED_CONFIG ' + action, 'INDEXED_SYSTEM_PACKAGE ' + action])
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
@@ -459,7 +461,7 @@ def main():
             require(complete, 'missing, duplicate or malformed ordinary entry history')
             report.update(persistence_across_restart=True, visudo_valid_invalid=True,
                           unattached_stat_refused=True, writable_attachment_qualified=False,
-                          xar_config_roundtrip=True,
+                          xar_config_roundtrip=True, forget_retained_payload=True,
                           visudo_ordinary_edit=True, visudo_lock_and_reedit=True, ordinary_sudo_refusal=True, copy_up_qualified=False,
                           visudo_explicit_metadata_rejections=['wrong-owner', 'wrong-mode'],
                           active_policy_qualified=False,
@@ -550,6 +552,7 @@ def main():
             report['system_package_upgrade_payload'] = 'pbzx-stored'
             report['system_package_removed'] = True
             report['system_package_after_reinstall'] = dict(revision=1, retry_refused=True,
+                                                            forget_refused=True, uninstall_refused=True,
                                                             journal='needs-review')
             report['disposable_package_retained_local_configuration'] = True
             report['system_package_receipt_file_info'] = True

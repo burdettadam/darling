@@ -375,6 +375,7 @@ function(darling_declare_external_program_metadata)
         hpftodit indxbib lkbib lookbib pfbtops pic post-grohtml pre-grohtml refer soelim tbl tfmtodit
         troff)
     _darling_external_programs(cli installer usr/bin installer)
+    _darling_external_programs(cli installer usr/sbin installer-journal)
     _darling_external_programs(cli less usr/bin less lessecho)
     _darling_external_programs(cli lsof usr/sbin lsof)
     _darling_external_programs(cli mail_cmds usr/bin biff comsat mail msgs)
