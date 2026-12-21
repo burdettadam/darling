@@ -1,14 +1,34 @@
 // Disposable indexed VM only. Exercise Server's actual directory setup as
-// the ordinary user, before mounting the overlay. Never copy payload files.
+// the ordinary user before mounting the overlay.
 #include <darlingserver/prefix-setup.hpp>
 #include <fcntl.h>
 #include <cstring>
 #include <unistd.h>
+#include <signal.h>
+#include <sys/resource.h>
+#include <sys/wait.h>
 
 int main(int argc, char** argv) {
     if (getuid() != 1000 || geteuid() != 1000 || getgid() != 1000 || getegid() != 1000)
         return 1;
     constexpr int flags = O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC;
+    if (argc == 2 && !std::strcmp(argv[1], "interrupt-refresh")) {
+        // Limit only the copier. The next real NonRoot startup must retry.
+        pid_t child = fork();
+        if (child == 0) {
+            int lower = open("/trial/home/update", flags);
+            int upper = open("/trial/home/prefix/usr/bin", flags);
+            const rlimit limit = {1, 1}, noCore = {0, 0};
+            if (lower < 0 || upper < 0 || setrlimit(RLIMIT_CORE, &noCore) ||
+                signal(SIGXFSZ, SIG_DFL) == SIG_ERR || setrlimit(RLIMIT_FSIZE, &limit))
+                _exit(2);
+            DarlingServer::PrefixSetup::copyTree(lower, upper, false);
+            _exit(3);
+        }
+        int status = 0;
+        return child > 0 && waitpid(child, &status, 0) == child &&
+            WIFSIGNALED(status) && WTERMSIG(status) == SIGXFSZ ? 0 : 1;
+    }
     if (argc == 2 && !std::strcmp(argv[1], "resume")) {
         int lower = open("/mnt/lo/resume", flags);
         int upper = open("/mnt/upper/resume", flags);
