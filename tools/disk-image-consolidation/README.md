@@ -335,3 +335,26 @@ Next: close the installed dependency inventory, publish the qualified patch
 to the pinned disk submodule, then add an explicit selected build and
 execution binding for these inputs. Do not enable the adapter or remove
 legacy readers based on these local tests.
+
+
+### Unadmitted parser payload staging
+
+The inventory's optional `--stage` mode stages only a complete measured
+guest closure and the separately inspected native ELF bridge and library
+closure into a fresh private directory. It copies exact bounded files,
+recreates only the observed guest symlink chain after copying the real
+files, re-inspects the resulting guest closure, and verifies each native
+copy against its digest. Missing, changed or conflicting source files,
+unresolved imports, an existing destination or an incomplete native
+closure refuse staging. Failure removes the newly created partial tree.
+The hosted native job also tests the actual compiled host bridge against
+the protected Linux system libraries. The guest job stages after the
+existing parser regressions. Neither operation admits files to the
+selected authority or changes the selected VM, parser default or fallback.
+
+Run 50862267358 passed post-merge native and guest regression coverage. Run
+50863306943 passed with a complete guest dependency inventory. Run
+50866108942 passed all 17 inventory and staging controls and the full guest
+qualification workflow. Its staging receipt binds 52 guest files (24,564,768
+bytes) and 7 native files (6,831,696 bytes). Selected runtime execution remains
+unqualified, so adapter activation and fallback removal remain gated.

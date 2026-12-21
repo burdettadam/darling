@@ -35,22 +35,38 @@ HOST_BRIDGE = '/lib/libdarling-dmg-probe.so'
 MAX_FILE = 256 * 1024**2
 
 
+def identity(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def open_regular(path):
+    """Open the literal file, not a replacement symlink, device or FIFO."""
+    descriptor = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        info = os.fstat(descriptor)
+        if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= MAX_FILE:
+            raise ValueError(f'Not a bounded regular file: {path}')
+        return os.fdopen(descriptor, 'rb')
+    except (OSError, ValueError):
+        os.close(descriptor)
+        raise
+
+
 def record(path):
-    info = path.lstat()
-    if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= MAX_FILE:
-        raise ValueError(f'Not a bounded regular file: {path}')
     sha = hashlib.sha256()
     size = 0
-    with path.open('rb') as stream:
-        for chunk in iter(lambda: stream.read(1024**2), b''):
+    with open_regular(path) as stream:
+        info = os.fstat(stream.fileno())
+        while size < info.st_size:
+            chunk = stream.read(min(info.st_size - size, 1024**2))
+            if not chunk:
+                raise ValueError(f'File truncated during read: {path}')
             size += len(chunk)
-            if size > MAX_FILE:
-                raise ValueError(f'File grew during read: {path}')
             sha.update(chunk)
-    after = path.lstat()
-    if (size != info.st_size or (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_ctime_ns) !=
-            (after.st_dev, after.st_ino, after.st_mtime_ns, after.st_ctime_ns)):
-        raise ValueError(f'File changed: {path}')
+        if stream.read(1):
+            raise ValueError(f'File grew during read: {path}')
+        if identity(info) != identity(os.fstat(stream.fileno())) or identity(info) != identity(path.lstat()):
+            raise ValueError(f'File changed: {path}')
     return {'bytes': size, 'sha256': sha.hexdigest()}
 
 
@@ -114,6 +130,123 @@ def inspect_host(root, built, native):
     return {'bridge': actual, 'needed': imports, 'closure': closure}
 
 
+MAX_GUEST_STAGE = 512 * 1024**2
+MAX_HOST_STAGE = 128 * 1024**2
+
+
+def staged_path(root, name):
+    """Only literal absolute guest paths may become paths in the fresh tree."""
+    parts = name.split('/')
+    if parts[0] != '' or len(parts) < 2 or any(
+            part in ('', '.', '..') or '\0' in part for part in parts[1:]):
+        raise ValueError(f'Noncanonical payload path: {name}')
+    return delivery.target_path(root, '/'.join(parts[1:]))
+
+
+def checked_copy(source, destination, expected, mode):
+    if record(source) != expected:
+        raise ValueError(f'Payload input differs from inventory: {source}')
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with open_regular(source) as input_file, destination.open('xb') as output_file:
+        if os.fstat(input_file.fileno()).st_size != expected['bytes']:
+            raise ValueError(f'Payload input size changed: {source}')
+        remaining = expected['bytes']
+        while remaining:
+            chunk = input_file.read(min(remaining, 1024**2))
+            if not chunk:
+                raise ValueError(f'Payload input truncated: {source}')
+            output_file.write(chunk)
+            remaining -= len(chunk)
+        if input_file.read(1):
+            raise ValueError(f'Payload input grew: {source}')
+    destination.chmod(mode)
+    if record(destination) != expected or record(source) != expected:
+        raise ValueError(f'Payload bytes changed during staging: {source}')
+
+
+def stage_guest(root, parser, observed, destination):
+    """Copy only the inspected closure into an isolated, unadmitted guest tree."""
+    if not observed['complete'] or observed['unresolved']:
+        raise ValueError('Incomplete guest dependency closure')
+    files = {PARSER: (parser, observed['parser'], 0o555)}
+    for name, row in observed['dependencies'].items():
+        expected = {key: row[key] for key in ('bytes', 'sha256')}
+        if name == PARSER:
+            if row['source'] != 'fixture' or row['path'] != PARSER or expected != observed['parser']:
+                raise ValueError('Parser receipt differs')
+            continue
+        if row['source'] != 'runtime':
+            raise ValueError(f'Unexpected dependency source: {name}')
+        source, resolved = delivery.resolve_in_root(root, name)
+        if resolved != row['path']:
+            raise ValueError(f'Guest alias changed: {name}')
+        entry = (source, expected, 0o555 if name == '/usr/lib/dyld' else 0o444)
+        if resolved in files and files[resolved] != entry:
+            raise ValueError(f'Conflicting payload entries: {resolved}')
+        files[resolved] = entry
+    if sum(entry[1]['bytes'] for entry in files.values()) > MAX_GUEST_STAGE:
+        raise ValueError('Guest payload exceeds staging bound')
+    destination.mkdir(mode=0o700)
+    for name, (source, expected, mode) in sorted(files.items()):
+        checked_copy(source, staged_path(destination, name), expected, mode)
+    # All real files are written first. No copy operation traverses an alias.
+    for name, target in sorted(observed['aliases'].items()):
+        path = staged_path(destination, name)
+        original = staged_path(root, name)
+        if not original.is_symlink() or os.readlink(original) != target:
+            raise ValueError(f'Guest symlink changed: {name}')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.symlink_to(target)
+    staged = inspect_guest(destination, staged_path(destination, PARSER))
+    if staged != observed:
+        raise ValueError('Staged guest dependency closure differs')
+    return {'files': len(files), 'aliases': len(observed['aliases']),
+            'bytes': sum(entry[1]['bytes'] for entry in files.values())}
+
+
+def stage_host(root, observed, destination):
+    """Keep the native bridge and its separately bound ELF dependencies apart."""
+    libraries = observed['closure']['libraries']
+    if not set(observed['needed']) <= set(libraries) or not libraries:
+        raise ValueError('Incomplete native dependency closure')
+    if sum(row['bytes'] for row in libraries.values()) + observed['bridge']['bytes'] > MAX_HOST_STAGE:
+        raise ValueError('Native payload exceeds staging bound')
+    destination.mkdir(mode=0o700)
+    bridge, resolved = delivery.resolve_in_root(root, HOST_BRIDGE)
+    if resolved != HOST_BRIDGE:
+        raise ValueError('Host bridge alias changed')
+    checked_copy(bridge, destination / Path(HOST_BRIDGE).name, observed['bridge'], 0o444)
+    for name, row in sorted(libraries.items()):
+        if not re.fullmatch(r'[A-Za-z0-9_.+-]+', name) or name in ('.', '..'):
+            raise ValueError(f'Invalid native library spelling: {name}')
+        source = Path(row['source_path'])
+        info = source.lstat()
+        if (not source.is_absolute() or source.resolve(strict=True) != source or
+                info.st_uid != 0 or info.st_mode & 0o022):
+            raise ValueError(f'Native library source changed: {name}')
+        expected = {key: row[key] for key in ('bytes', 'sha256')}
+        checked_copy(source, destination / name, expected,
+                     0o555 if name == 'ld-linux-x86-64.so.2' else 0o444)
+    return {'files': len(libraries) + 1,
+            'bytes': sum(row['bytes'] for row in libraries.values()) + observed['bridge']['bytes']}
+
+
+def stage_payload(root, parser, guest, host, destination):
+    """An isolated staging check; no admission, VM launch or runtime changes."""
+    if not guest['complete'] or guest['unresolved']:
+        raise ValueError('Incomplete guest dependency closure')
+    destination.mkdir(mode=0o700)
+    try:
+        guest_stage = stage_guest(root, parser, guest, destination / 'guest')
+        host_stage = stage_host(root, host, destination / 'native')
+    except (OSError, ValueError):
+        shutil.rmtree(destination)
+        raise
+    return {'guest': guest_stage, 'native': host_stage,
+            'scope': 'unadmitted dependency staging only',
+            'selected_runtime_qualified': False}
+
+
 def git_commit(checkout):
     sha = subprocess.run(['git', '-C', str(checkout), 'rev-parse', 'HEAD'],
                          check=True, capture_output=True, text=True, timeout=20).stdout.strip()
@@ -127,12 +260,13 @@ def main():
     p.add_argument('--runtime-root', required=True, type=Path)
     p.add_argument('--parser', required=True, type=Path)
     p.add_argument('--built-bridge', required=True, type=Path)
+    p.add_argument('--stage', type=Path, help='stage the complete closure in a fresh private directory')
     args = p.parse_args()
     root = args.runtime_root.resolve(strict=True)
     checkout = HERE.parents[1]
     guest = inspect_guest(root, args.parser.resolve(strict=True))
     host = inspect_host(root, args.built_bridge.resolve(strict=True), load_native())
-    print(json.dumps({
+    receipt = {
         'format': 1, 'kind': 'disk-image-parser-dependency-inventory',
         'source_sha': git_commit(checkout),
         'disk_source_sha': git_commit(checkout / 'src/external/darling-dmg'),
@@ -140,7 +274,13 @@ def main():
         'guest': guest, 'host': host,
         'scope': 'installed CLI dependency inspection',
         'selected_runtime_qualified': False,
-    }, sort_keys=True, indent=2))
+    }
+    try:
+        if args.stage is not None:
+            receipt['staging'] = stage_payload(root, args.parser.resolve(strict=True), guest, host, args.stage)
+    finally:
+        # Retain inspection evidence even when staging is refused.
+        print(json.dumps(receipt, sort_keys=True, indent=2), flush=True)
 
 
 if __name__ == '__main__':
