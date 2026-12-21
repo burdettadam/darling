@@ -238,7 +238,7 @@ entry_probe "$1" launch "$2" || exit $?
         for phase in ('prepare', 'verify'):
             if phase == 'verify':
                 records.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_UNMOUNTED prepare',
-                                'INDEXED_LAYER_CHECK prepare', mount, 'INDEXED_RESUMED_STAT'])
+                                'INDEXED_RESUME_AFTER_COPY_UP', 'INDEXED_LAYER_CHECK prepare', mount, 'INDEXED_RESUMED_STAT'])
             records.append('INDEXED_SYSTEM_TOOLS ' + phase)
             records.append('INDEXED_SYSTEM_BUNDLES ' + phase)
             records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
@@ -276,6 +276,8 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_ATTACHED_STAT', b''),
                         complete.replace(b'INDEXED_PREPARE_STOPPED', b''),
                         complete.replace(b'INDEXED_UNMOUNTED prepare', b''),
+                        complete.replace(b'INDEXED_RESUME_AFTER_COPY_UP', b''),
+                        complete.replace(b'index=on', b'index=on,xino=on', 1),
                         complete.replace(b'INDEXED_LAYER_CHECK verify', b''),
                         complete.replace(b'INDEXED_LAYER_CHECK prepare\r\n' + mount.encode(),
                                          b'INDEXED_LAYER_CHECK prepare'),

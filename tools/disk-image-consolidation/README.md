@@ -83,3 +83,55 @@ References:
 - https://github.com/util-linux/util-linux/blob/master/libfdisk/src/libfdisk.h.in
 - https://github.com/libyal/libmodi
 - https://github.com/libyal/libfshfs
+
+## Native adapter milestone
+
+The C++ implementation in `native-partitions.cpp` is a host-side candidate,
+not wired into the production guest library. It uses the public libblkid
+API directly (LGPL-2.1-or-later, dynamically linked). It owns its probe and
+an independent read-only description of the admitted regular file, preserves
+the caller's file position, returns on-disk partition numbers and UTF-8
+names, and bounds every returned byte range to the admitted image.
+
+With development files installed (Debian: libblkid-dev and pkg-config):
+
+```sh
+python3 tools/disk-image-consolidation/qualify-native.py
+```
+
+On Debian 13 the native test used libblkid 2.41.5, the corresponding upstream
+public header, and `-l:libblkid.so.1` because the development package was
+not present; the header was not vendored into Darling.
+Ten image cases plus six invalid geometry cases passed:
+GPT (including sparse slots, HFS+, APFS and Unicode), relocated GPT entries,
+backup GPT, 4096-byte logical sectors, bounded/unlinked descriptor, invalid
+GPT, APM with both 512 and 2048 byte blocks, out-of-range extent, and an
+empty image. The previous eight comparison cases still pass.
+
+An important limitation: libblkid may omit an invalid GPT entry rather than
+reject the whole table. The native adapter checks returned ranges, but
+does not claim to detect every malformed table. A guest integration must
+decide whether partition enumeration is sufficient or strict integrity
+validation is required. Do not enable this path by default until that
+policy, partition numbering, error behavior and host-to-guest transport
+are qualified. It also requires Linux procfs for reopening an independent
+descriptor without relying on the original image pathname.
+
+### Next dependency decisions
+
+The upstream libmodi public file-I/O handle interface supports positioned
+reads and decoded media size. This is a possible fit behind the existing
+Reader abstraction, but the documented format gaps (encrypted, NDIF,
+multi-segment UDIF) and the lack of a public resource-fork enumeration API
+prevent a wholesale parser replacement. Retain metadata/SLA handling until
+a compatible interface is proven. The libfshfs API exposes file identity,
+directory enumeration, symlink targets, resource forks and extended
+attributes, but explicitly excludes classic HFS, HFS-wrapped HFS+, older
+HFS+/HFSX variants and some compression/attribute cases. Qualify only
+supported HFS+ subtypes; retain other readers. Neither library was
+installed in this environment, so this is source/API evaluation, not
+runtime equivalence.
+
+The fork `https://github.com/burdettadam/darling-dmg` has been created.
+Until its write access is available, keep the independent host candidate
+on this branch; do not repin the production submodule to unqualified code.

@@ -620,7 +620,7 @@ class ContractTests(unittest.TestCase):
     def test_native_batch_retains_every_serial_contract(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         focused = workflow.split('      - name: Run focused Server', 1)[1].split('      - name:', 1)[0]
-        batch = focused.split('batch_started=$SECONDS', 1)[1].split('run_check server-fork-completion', 1)[0]
+        batch = focused.split('batch_started=$SECONDS', 1)[1].split('# The five run-host invocations', 1)[0]
         self.assertIn('"$NATIVE_CONTRACT_BATCH" == true', batch)
         self.assertIn('available_kib >= 8*1024*1024', batch)
         self.assertIn('$(nproc) >= 4', batch)
@@ -945,7 +945,7 @@ class ContractTests(unittest.TestCase):
                 for value in expected:
                     selected = ('selected' if '[ci selected-group]' in message else
                                 'user' if '[ci user-exec]' in message else 'version')
-                    context['matrix'] = SimpleNamespace(core_generator=value, profile=selected)
+                    context['matrix'] = SimpleNamespace(core_generator=value, optimization='', profile=selected)
                     context['inputs'] = SimpleNamespace(generator='make', profile='version', pair_parser=False)
                     result = eval(expression(generator), context)
                     paired = (event == 'push' and selected == 'version' and '[ci sudo-version]' in message
@@ -958,13 +958,45 @@ class ContractTests(unittest.TestCase):
         self.assertIn('Paired parser VM elapsed:', workflow)
         self.assertIn('export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"', workflow)
 
+    def test_managed_exec_optimization_round_is_scoped_and_independent(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        def expression(prefix):
+            row = next(line for line in workflow.splitlines() if line.startswith(prefix))
+            return row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ').replace('!contains', 'not contains')
+        base = '[ci optimization-round] [ci selected-group]'
+        lanes = ['make', 'ninja', 'link1', 'inventory', 'host-tail', 'pristine', 'source-priority', 'crate-prefetch']
+        for event, message, expected in (
+                ('push', base, lanes), ('push', '[ci selected-group]', ['']),
+                ('push', '[ci optimization-round] [ci sudo-version]', ['']),
+                ('push', base + ' [ci ordinary-group]', ['']),
+                ('push', base + ' [ci core-jobs-benchmark]', ['']),
+                ('push', base + ' [ci qualification-ninja]', ['']),
+                ('workflow_dispatch', base, [''])):
+            context = {'__builtins__': {}, 'fromJSON': json.loads, 'contains': lambda v, f: f in v,
+                'github': SimpleNamespace(event_name=event, event=SimpleNamespace(head_commit=SimpleNamespace(message=message))),
+                'inputs': SimpleNamespace(generator='auto', profile='selected', pair_parser=False)}
+            self.assertEqual(eval(expression('        optimization:'), context), expected)
+            for lane in expected:
+                context['matrix'] = SimpleNamespace(optimization=lane, core_generator='', profile='selected')
+                self.assertEqual(eval(expression('      CORE_GENERATOR:'), context),
+                                 'make' if lane in ('', 'make') and '[ci qualification-ninja]' not in message else 'ninja')
+        self.assertIn("format('-opt-{0}', matrix.optimization)", workflow)
+        self.assertIn('runs-on: ubuntu-26.04', workflow)
+        focused = workflow.split('# The five run-host invocations', 1)[1].split('# Both suites compile', 1)[0]
+        self.assertIn('available_kib >= 8*1024*1024', focused)
+        self.assertIn('join_checks', focused)
+        parallel = re.findall(r'queue_check (server-[^ ]+) (.+)', focused)
+        serial = re.findall(r'run_check (server-[^ ]+) (.+)', focused)
+        self.assertEqual(len(parallel), 5)
+        self.assertEqual(sorted(parallel), sorted(serial))
+
     def test_validated_full_generator_and_host_batch_defaults(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         def evaluate(key, event, profile, *, pair=False, group=False, generator='auto', message=''):
             row = next(line for line in workflow.splitlines() if line.startswith('      ' + key + ':'))
             expression = row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
             context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
-                'matrix': SimpleNamespace(profile=profile, core_generator=''),
+                'matrix': SimpleNamespace(profile=profile, core_generator='', optimization=''),
                 'inputs': SimpleNamespace(profile=profile, pair_parser=pair, group_related=group, generator=generator),
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                     head_commit=SimpleNamespace(message=message)))}

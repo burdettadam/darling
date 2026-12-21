@@ -2292,6 +2292,10 @@ class CoreDependencyControls(unittest.TestCase):
             parallel = self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files},
                                                        generator='ninja', jobs=4)
         self.assertEqual(result['compiled_project_inputs'], parallel['compiled_project_inputs'])
+        with mock.patch.dict(sys.modules, {self.builder.__name__: self.builder}):
+            local = self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files},
+                                                    generator='ninja', jobs=4, local_batches=True)
+        self.assertEqual(parallel, local)
         self.assertIn('lib/custom.d', parallel['generated_inputs'])
         custom.write_text('custom: generated.h\n')
         with self.assertRaisesRegex(RuntimeError, 'unknown Ninja relative dependency working directory'):

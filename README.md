@@ -74,6 +74,10 @@ For a list of community packages, see the [Community Packages](https://docs.darl
 
 For build instructions, visit [Darling Docs](https://docs.darlinghq.org/build-instructions.html).
 
+The native `wrapgen` build tool requires the Linux host libelf development
+headers and pkg-config metadata (`libelf-dev` on Debian and Ubuntu,
+`elfutils-libelf-devel` on Fedora). See the [host-only wrapper tests](tests/wrapgen/README.md).
+
 This checkout's resource installer also requires Python 3.7 or later and the
 native libarchive shared library on the build host. See the
 [resource installation dependencies](cmake/guest-install.md#dependency-provenance-and-scope)

@@ -1,0 +1,50 @@
+name: ELF wrapper qualification
+
+on:
+  push:
+    branches: [work/elf-consolidation]
+    paths:
+      - .github/workflows/elf-qualification.yaml
+      - src/libelfloader/wrapgen/**
+      - src/startup/mldr/elfcalls/**
+      - tests/wrapgen/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: elf-qualification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wrapgen:
+    # The public fork uses only GitHub's free standard runners.
+    if: github.repository == 'burdettadam/darling' && !github.event.repository.private
+    name: wrapgen (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          persist-credentials: false
+          sparse-checkout: |
+            src/libelfloader/wrapgen
+            src/startup/mldr/elfcalls
+            tests/wrapgen
+      - name: Install host compiler and libelf
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y clang libelf-dev pkg-config
+          pkg-config --modversion libelf
+      - name: Configure and build isolated wrapgen target
+        run: |
+          cmake -S tests/wrapgen -B build-wrapgen -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-wrapgen --parallel 2
+      - name: Run ELF and Mach-O wrapper regression tests
+        run: ctest --test-dir build-wrapgen --output-on-failure --verbose

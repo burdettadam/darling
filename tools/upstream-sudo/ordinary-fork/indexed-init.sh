@@ -120,8 +120,14 @@ for phase in prepare verify; do
     for dir in /trial/home/prefix /trial/home/prefix/opt "$point"; do
         test -d "$dir" && test ! -L "$dir" || exit 1
     done
-    mount -t overlay overlay -o lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on "$point"
-    grep -F " $point " /proc/self/mountinfo
+    /trial/indexed-mount
+    # Linux may accept the request but disable indexing on an unsupported
+    # backing filesystem. Require the option before starting the caller.
+    awk -v target="$point" '$5 == target {
+        print
+        count++
+        if ($(NF-2) == "overlay" && $NF ~ /(^|,)index=on(,|$)/) indexed++
+    } END { exit !(count == 1 && indexed == 1) }' /proc/self/mountinfo
     /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
         env -i HOME=/trial/home USER=ubuntu LOGNAME=ubuntu PATH="$PATH" LC_ALL=C \
         /bin/sh /trial/indexed-check.sh "$phase" </dev/null
@@ -129,7 +135,7 @@ for phase in prepare verify; do
     awk -v target="$point" '$5 == target { found=1 } END { exit found+0 }' /proc/self/mountinfo
     echo "INDEXED_UNMOUNTED $phase"
     /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
-        /bin/sh /trial/indexed-backing.sh </dev/null
+        /bin/sh /trial/indexed-backing.sh "$phase" </dev/null
     echo "INDEXED_LAYER_CHECK $phase"
 done
 test "$(stat -c '%u:%g:%a' /mnt/upper/fresh/links)" = 0:0:777
