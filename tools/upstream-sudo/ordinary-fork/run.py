@@ -520,6 +520,7 @@ def main():
                     'private policy differs from system installation')
             report['private_system_policy_sha256'] = policy['sha256']
             report['mirror_sha256'] = vm.file_digest(work / 'stage/trial/mirror')
+            report['indexed_mount_helper_sha256'] = vm.file_digest(work / 'stage/trial/indexed-mount')
             report['mirrored_parent_qualified'] = False
             commands.run('refresh hosted KVM access before indexed guest',
                          ['/usr/bin/env', 'RUNNER_ENVIRONMENT=github-hosted',
