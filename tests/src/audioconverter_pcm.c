@@ -444,9 +444,9 @@ static void test_non_interleaved(void)
 		planarOut.header.mBuffers[0].mNumberChannels = 1;
 		planarOut.header.mBuffers[0].mData = l2;
 		planarOut.header.mBuffers[0].mDataByteSize = sizeof(l2);
-		planarOut.header.mBuffers[1].mNumberChannels = 1;
-		planarOut.header.mBuffers[1].mData = r2;
-		planarOut.header.mBuffers[1].mDataByteSize = sizeof(r2);
+		planarOut.extra.mNumberChannels = 1;
+		planarOut.extra.mData = r2;
+		planarOut.extra.mDataByteSize = sizeof(r2);
 		n = 4;
 		CHECK_EQ(AudioConverterFillComplexBuffer(c, feedProc, &f, &n, &planarOut.header, NULL), noErr);
 		CHECK_EQ(n, 4);

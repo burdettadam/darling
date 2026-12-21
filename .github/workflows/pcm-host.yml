@@ -72,7 +72,8 @@ jobs:
           __attribute__((destructor)) static void verify(){printf("swr initializations: %d\n",starts);if((starts>0)==!!getenv("DISABLE"))abort();}
           EOF
           cp src/CoreAudio/include/AudioToolbox/AudioConverter.h "$tmp/AudioToolbox/"
-          flags=(-Wno-multichar -I"$tmp" -I"$tmp/AudioToolbox" -Isrc/CoreAudio)
+          export UBSAN_OPTIONS=halt_on_error=1 ASAN_OPTIONS=detect_leaks=1
+          flags=(-fsanitize=address,undefined -fno-omit-frame-pointer -Wno-multichar -I"$tmp" -I"$tmp/AudioToolbox" -Isrc/CoreAudio)
           cc "${flags[@]}" -c tests/src/audioconverter_pcm.c -o "$tmp/test.o"
           c++ -std=c++17 -O2 -fvisibility=hidden "${flags[@]}" "$tmp/bridge.cpp" src/CoreAudio/AudioToolbox/PCMConverter.cpp "$tmp/test.o" $(pkg-config --cflags --libs libswresample libavutil) -Wl,--wrap=swr_init -o "$tmp/test"
           pkg-config --modversion libswresample libavutil
