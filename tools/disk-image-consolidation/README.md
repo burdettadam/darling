@@ -279,3 +279,22 @@ minimal selected Mach-O payload does not include the disk-image library,
 C++ runtime and host ELF wrapper; packaging and exercising those together
 on a selected image is a separate gate. Keep the adapter opt-in and do not
 remove the fallback parser based on the transport-only result.
+
+
+Run 50837192574 passed the selected descriptor prerequisite in the real
+Linux 7.3 VM (snapshot_pread=1 and regular_file_read_qualified=true).
+Active sudo-managed-exec already contains that selected test and passed
+its independent run 50837706829. Run 50832145452 also passed ordinary guest
+disk-image regressions; neither establishes full selected parser execution.
+
+The actual guest parser qualification executable now supports a read-only
+image input without a successful writable open, verifies write refusal,
+invokes guestPartitionMap directly (no legacy fallback), and compares the
+constructor rows. The local Linux ABI test passes all 16 cases, including
+eight read-only fixtures. The full CLI workflow adds the guest-created
+read-only copy for each case and records the signed Mach-O parser, its
+private dylib, the generated ELF wrapper, and host bridge imports and
+hashes as the first selected-payload packaging evidence. These receipts
+do not authorize any new runtime library, privilege or default change.
+The fork write attempt still returned HTTP 403; the patch stays staged
+against the existing darling-dmg pin until that access is available.

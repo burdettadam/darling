@@ -154,7 +154,10 @@ jobs:
       NATIVE_TAIL_BATCH: ${{ (contains(fromJSON('["six-baseline","icu-pipe","cmake-cache","server-cache","vm-overlap","source-workers","rust-overlap"]'), matrix.optimization) || (matrix.optimization == 'host-tail' || (matrix.optimization == 'vm-baseline' || matrix.optimization == 'vm-io2' || matrix.optimization == 'vm-apt' || matrix.optimization == 'vm-packed' || matrix.optimization == 'vm-native-cache') || (matrix.optimization == '' && (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))))) && 'true' || 'false' }}
       NATIVE_CONTRACT_BATCH: ${{ ((matrix.profile == 'selected' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-contract-batch]')) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && 'true' || 'false' }}
       OVERLAP_VM_BUILD: ${{ (matrix.optimization == 'vm-overlap' || (matrix.profile == 'selected' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-vm-build]'))) && 'true' || 'false' }}
-      CI_SOURCE_WORKERS: ${{ matrix.optimization == 'source-workers' && '6' || '4' }}
+      # Runs 50833938101 / 50834216028: six workers reduced source preparation from 92s to 76s;
+      # the native test target cache returned 39/72 hits. Keep benchmark lanes independent.
+      CI_SOURCE_WORKERS: ${{ (matrix.optimization == 'source-workers' || (matrix.optimization == '' && (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')))))) && '6' || '4' }}
+      CI_CORE_OPTIMIZATION: ${{ (matrix.optimization == 'icu-pipe' || matrix.optimization == 'server-cache' || matrix.optimization == 'cmake-cache') && matrix.optimization || (matrix.optimization == '' && (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')))) && matrix.core_generator != 'make' && (github.event_name != 'workflow_dispatch' || inputs.generator != 'make')) && 'cmake-cache' || '' }}
       RUST_OVERLAP: ${{ matrix.optimization == 'rust-overlap' && 'true' || 'false' }}
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
@@ -594,14 +597,14 @@ jobs:
           set -euo pipefail
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
           core_opt=()
-          if [[ "$OPTIMIZATION_LANE" == icu-pipe ]]; then
+          if [[ "$CI_CORE_OPTIMIZATION" == icu-pipe ]]; then
             core_opt=(--ci-core-optimization icu-pipe)
-          elif [[ "$OPTIMIZATION_LANE" == cmake-cache || "$OPTIMIZATION_LANE" == server-cache ]]; then
+          elif [[ "$CI_CORE_OPTIMIZATION" == cmake-cache || "$CI_CORE_OPTIMIZATION" == server-cache ]]; then
             cache_root="$RUNNER_TEMP/ci-core-cache"
             (umask 077; mkdir "$cache_root"; printf '%s\n' "cache_dir = $cache_root/objects" \
               'max_size = 1G' 'compiler_check = content' 'direct_mode = false' \
               'hard_link = false' 'file_clone = false' 'sloppiness =' > "$cache_root/ccache.conf")
-            core_opt=(--ci-core-optimization "$OPTIMIZATION_LANE" --ci-core-cache "$cache_root/ccache.conf")
+            core_opt=(--ci-core-optimization "$CI_CORE_OPTIMIZATION" --ci-core-cache "$cache_root/ccache.conf")
           fi
           core_seconds=8100
           core_jobs="$CORE_BUILD_JOBS"
@@ -797,8 +800,8 @@ jobs:
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" </dev/null
 
-      - name: Record experimental compiler cache statistics
-        if: ${{ !cancelled() && (matrix.optimization == 'cmake-cache' || matrix.optimization == 'server-cache') }}
+      - name: Record native core compiler cache statistics
+        if: ${{ !cancelled() && (env.CI_CORE_OPTIMIZATION == 'cmake-cache' || env.CI_CORE_OPTIMIZATION == 'server-cache') }}
         run: |
           if [[ -f "$RUNNER_TEMP/ci-core-cache/ccache.conf" ]]; then
             CCACHE_CONFIGPATH="$RUNNER_TEMP/ci-core-cache/ccache.conf" /usr/bin/ccache --show-stats

@@ -1130,6 +1130,15 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'push', 'ordinary', message='[ci ordinary-group]'), 'false')
         self.assertEqual(evaluate('NATIVE_CONTRACT_BATCH', 'workflow_dispatch', 'selected'), 'false')
         self.assertEqual(evaluate('OVERLAP_VM_BUILD', 'push', 'selected', message='[ci selected-group]'), 'false')
+        self.assertEqual(evaluate('CI_SOURCE_WORKERS', 'push', 'selected', message='[ci selected-group]'), '6')
+        self.assertEqual(evaluate('CI_SOURCE_WORKERS', 'workflow_dispatch', 'selected', group=True), '6')
+        self.assertEqual(evaluate('CI_SOURCE_WORKERS', 'workflow_dispatch', 'selected'), '4')
+        self.assertEqual(evaluate('CI_SOURCE_WORKERS', 'push', 'ordinary', message='[ci ordinary-group]'), '4')
+        self.assertEqual(evaluate('CI_CORE_OPTIMIZATION', 'push', 'selected', message='[ci selected-group]'), 'cmake-cache')
+        self.assertEqual(evaluate('CI_CORE_OPTIMIZATION', 'workflow_dispatch', 'selected', group=True), 'cmake-cache')
+        self.assertEqual(evaluate('CI_CORE_OPTIMIZATION', 'workflow_dispatch', 'selected', group=True, generator='make'), '')
+        self.assertEqual(evaluate('CI_CORE_OPTIMIZATION', 'workflow_dispatch', 'selected'), '')
+        self.assertEqual(evaluate('CI_CORE_OPTIMIZATION', 'push', 'ordinary', message='[ci ordinary-group]'), '')
         for lane in ('six-baseline', 'icu-pipe', 'cmake-cache', 'server-cache',
                      'vm-overlap', 'source-workers', 'rust-overlap'):
             with self.subTest(lane=lane):
@@ -1143,6 +1152,7 @@ class ContractTests(unittest.TestCase):
                 self.assertTrue(selected('WIDE_SOURCE_BATCHES'))
                 self.assertEqual(selected('OVERLAP_VM_BUILD'), 'true' if lane == 'vm-overlap' else 'false')
                 self.assertEqual(selected('CI_SOURCE_WORKERS'), '6' if lane == 'source-workers' else '4')
+                self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in ('icu-pipe', 'cmake-cache', 'server-cache') else '')
                 self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
         report = workflow.split('      - name: Report fresh Ninja target timings', 1)[1].split('      - name:', 1)[0]
         self.assertIn("steps.core.outcome == 'success' && env.CORE_GENERATOR == 'ninja'", report)

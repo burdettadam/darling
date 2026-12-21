@@ -50,7 +50,8 @@ def main():
 
         def read(path, expected=None, reject=False):
             image = "/Volumes/SystemRoot" + str(path) if args.guest_binary else str(path)
-            routes = ("host-path", "guest-copy") if args.guest_binary else ("local",)
+            routes = (("host-path", "guest-copy", "guest-readonly") if args.guest_binary else
+                      ("local", "local-readonly") if args.snapshot else ("local",))
             for route in routes:
                 if args.guest_binary:
                     guest = "/Volumes/SystemRoot" + str(binary)
@@ -60,10 +61,13 @@ def main():
                     q = shlex.quote
                     setup = ""
                     argument = q(image)
-                    if route == "guest-copy":
+                    if route in ("guest-copy", "guest-readonly"):
                         setup = ("d=$(mktemp -d) || exit 90; trap 'rm -rf \"$d\"' EXIT; "
                                  f'cp {q(image)} "$d/image" || exit 91; ')
                         argument = '"$d/image"'
+                        if route == "guest-readonly":
+                            setup += 'chmod 444 "$d/image" || exit 92; '
+                            argument += ' --read-only'
                     script = (setup + f"{q(guest)} {argument} >{q('/Volumes/SystemRoot' + str(output))}; "
                               f"echo $? >{q('/Volumes/SystemRoot' + str(status))}")
                     run = subprocess.run([*prefix, "/bin/sh", "-c", script], capture_output=True,
@@ -72,7 +76,15 @@ def main():
                           f"guest transport failed: {run}")
                     result = subprocess.CompletedProcess(run.args, int(status.read_text()), output.read_text(), run.stderr)
                 else:
-                    result = subprocess.run([*prefix, image], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+                    command = [*prefix, image]
+                    if route == "local-readonly":
+                        path.chmod(0o444)
+                        command.append("--read-only")
+                    try:
+                        result = subprocess.run(command, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+                    finally:
+                        if route == "local-readonly":
+                            path.chmod(0o600)
                 if reject:
                     check(result.returncode == 1, f"expected rejection: {result}")
                 else:
