@@ -263,6 +263,21 @@ t() { local d=$1; shift; if "$@" >/dev/null 2>&1; then pass "$d"; else fail "$d"
 nt() { local d=$1; shift; if "$@" >/dev/null 2>&1; then fail "$d"; else pass "$d"; fi; }
 eq() { if [ "$2" = "$3" ]; then pass "$1"; else fail "$1 (got '$2', want '$3')"; fi; }
 
+# Persistent journal qualification runs destructive failure fixtures separately.
+case "${4:-all}" in
+traversal)
+mkdir dst2
+nt "an entry with '..' makes the install fail" "$INSTALLER" -pkg "$DIR/traversal.pkg" -target "$T/dst2"
+if [ ! -e "$T/escaped" ] && [ ! -e "$T/dst2/../escaped" ]; then pass "nothing is written outside the destination"; else fail "nothing is written outside the destination"; fi
+    [ "$fails" -eq 0 ] && echo "all passed"; exit "$fails" ;;
+badscript)
+mkdir dst4
+nt "a script that cannot be executed fails the install" "$INSTALLER" -pkg "$DIR/badscript.pkg" -target "$T/dst4"
+    [ "$fails" -eq 0 ] && echo "all passed"; exit "$fails" ;;
+all|positive) ;;
+*) exit 2 ;;
+esac
+
 mkdir dst1
 t "plain package installs" "$INSTALLER" -pkg "$DIR/plain.pkg" -target "$T/dst1"
 eq "file contents are extracted" "$(cat dst1/dir/file 2>/dev/null)" data
@@ -270,17 +285,21 @@ eq "file mode is kept" "$(stat -f '%Lp' dst1/dir/file 2>/dev/null)" 640
 eq "file modification time is kept" "$(stat -f '%m' dst1/dir/file 2>/dev/null)" 978310860
 eq "a symlink target longer than 255 bytes is kept whole" "$(readlink dst1/longlink 2>/dev/null | tr -d '\n' | wc -c | tr -d ' ')" 300
 
+if [ "${4:-all}" = all ]; then
 mkdir dst2
 nt "an entry with '..' makes the install fail" "$INSTALLER" -pkg "$DIR/traversal.pkg" -target "$T/dst2"
 if [ ! -e "$T/escaped" ] && [ ! -e "$T/dst2/../escaped" ]; then pass "nothing is written outside the destination"; else fail "nothing is written outside the destination"; fi
+fi
 
 mkdir dst3
 rm -f "$DIR/victim"
 "$INSTALLER" -pkg "$DIR/linkwrite.pkg" -target "$T/dst3" >/dev/null 2>&1
 if [ ! -e "$DIR/victim" ]; then pass "a regular file replaces an earlier link instead of following it"; else fail "a regular file replaces an earlier link instead of following it"; rm -f "$DIR/victim"; fi
 
+if [ "${4:-all}" = all ]; then
 mkdir dst4
 nt "a script that cannot be executed fails the install" "$INSTALLER" -pkg "$DIR/badscript.pkg" -target "$T/dst4"
+fi
 
 # ---- packages in the bundle format -------------------------------------------
 B="$DIR/bundle.pkg"
