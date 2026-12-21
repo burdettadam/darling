@@ -2,6 +2,8 @@
 #pragma once
 #include <gelf.h>
 #include <limits.h>
+#include <stddef.h>
+#include <stdint.h>
 #include <sys/stat.h>
 
 struct guest_elf {
