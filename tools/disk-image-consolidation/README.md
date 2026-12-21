@@ -224,8 +224,9 @@ at guest CMake configuration because Darling's default Linux processor
 spelling is `x86-64`. Normalize it with the shared architecture helper
 before applying the x86_64 guest/host guard. Build failures now print
 bounded diagnostic tails and each guest regression has its own bounded log.
-Run 50747116735's legacy guest regression step failed; its full log
-could not be retrieved, so its failure has not been diagnosed.
+Run 50747116735's CLI build passed. The guest regression never reached the
+image tests because the startup check invoked the nonexistent /bin/true
+(exit 127). Use the installed /bin/sh with a shell builtin instead.
 
 Local Debian authority component results: 7/7 controls passed with the
 real DarlingServer pin `ed1f611475295a5c5370e5df075c05d71b33a8f1` and

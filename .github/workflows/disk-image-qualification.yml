@@ -106,7 +106,7 @@ jobs:
           export DARLING_SRC="$GITHUB_WORKSPACE"
           export DARLING_BUILD="$RUNNER_TEMP/disk-image-build"
           export DARLING_ROOT=/usr/libexec/darling
-          timeout -s KILL 120 darling shell /bin/true </dev/null
+          timeout -s KILL 120 darling shell /bin/sh -c 'exit 0' </dev/null
           binary="$DARLING_BUILD/src/external/darling-dmg/guest-dmg-partitions"
           file "$binary" | grep -F "Mach-O 64-bit x86_64"
           "$DARLING_BUILD/src/buildtools/adhoc-sign" "$binary"
