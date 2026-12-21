@@ -506,7 +506,7 @@ entry_probe "$1" launch "$2" || exit $?
 
     def test_review_branch_only_accepts_birth_dispatch(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
-        self.assertIn('    branches: [work/sudo-managed-exec, work/sudo-xar-integration, work/disk-image-consolidation]\n', workflow)
+        self.assertIn('    branches: [work/sudo-managed-exec, work/sudo-xar-integration, work/disk-image-consolidation, work/immutable-ownership-qualification]\n', workflow)
         guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
         guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
         branches = ('refs/heads/work/ordinary-birth-integration-20261217',
@@ -532,6 +532,45 @@ entry_probe "$1" launch "$2" || exit $?
                                    'contains': lambda source, value: value in source}
                         self.assertEqual(eval(guard, context), expected)
                         self.assertEqual(api['admitted'](ref, event, profile), expected)
+
+    def test_immutable_candidate_only_accepts_explicit_fork(self):
+        workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
+        guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
+        guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
+        ref = api['IMMUTABLE_REF']
+        for branch in (ref, ref + '-copy'):
+            for event in ('push', 'workflow_dispatch'):
+                for message in ('[ci ordinary-fork]', '[ci immutable-ownership]'):
+                    for profile in ('fork', 'birth', 'selected'):
+                        for default in (False, True):
+                            for indexed in (False, True):
+                                github = SimpleNamespace(repository='burdettadam/darling', ref=branch,
+                                    event_name=event, event=SimpleNamespace(repository=SimpleNamespace(private=False),
+                                    head_commit=SimpleNamespace(message=message)))
+                                context = {'__builtins__': {}, 'github': github, 'false': False,
+                                           'inputs': SimpleNamespace(profile=profile, default_fork=default, indexed_copy_up=indexed),
+                                           'contains': lambda source, value: value in source}
+                                with self.subTest(branch=branch, event=event, message=message, profile=profile, default=default, indexed=indexed):
+                                    push = event == 'push' and message == '[ci immutable-ownership]'
+                                    expected = branch == ref and (push or
+                                        (event == 'workflow_dispatch' and profile == 'fork' and default and indexed))
+                                    self.assertEqual(eval(guard, context), expected)
+                                    self.assertEqual(api['admitted'](branch, event, profile, message),
+                                        branch == ref and profile == 'fork' and (push or event == 'workflow_dispatch'))
+
+    def test_fork_account_fixtures_link_shared_posix_group_reader(self):
+        build = (HERE / 'build.sh').read_text()
+        calls = build.replace('\\\n', ' ').splitlines()
+        reader = [row for row in calls if 'credential-boundaries/installed-groups.c' in row]
+        self.assertEqual(len(reader), 1)
+        for flag in ('-U_DARWIN_C_SOURCE', '-U_DARWIN_UNLIMITED_GETGROUPS', '-c',
+                     '"$work/installed-groups.o"'):
+            self.assertIn(flag, reader[0])
+        for source in ('ordinary-fork/account.c', '{account-contract,installed-groups'):
+            links = [row for row in calls if source in row]
+            self.assertEqual(len(links), 1)
+            self.assertIn('"$work/installed-groups.o"', links[0])
+            self.assertGreater(calls.index(links[0]), calls.index(reader[0]))
 
     def test_compiled_profiles_require_matching_server_and_xnu(self):
         with tempfile.TemporaryDirectory() as directory:

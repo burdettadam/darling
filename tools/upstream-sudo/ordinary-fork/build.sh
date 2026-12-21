@@ -8,13 +8,22 @@ case "$MANAGED_EXEC_PROFILE" in
     birth) birth=ON ;;
     *) exit 64 ;;
 esac
+immutable_push=false
+if [[ $GITHUB_REF == refs/heads/work/immutable-ownership-qualification && $GITHUB_EVENT_NAME == push ]]; then
+    [[ $(git log -1 --format=%B) == *'[ci immutable-ownership]'* ]]
+    immutable_push=true
+fi
 case "${DEFAULT_FORK:-false}" in
     false) fork_options=(-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON) ;;
     true)
-        [[ $MANAGED_EXEC_PROFILE == fork && $GITHUB_EVENT_NAME == workflow_dispatch ]]
+        [[ $MANAGED_EXEC_PROFILE == fork && ( $GITHUB_EVENT_NAME == workflow_dispatch || $immutable_push == true ) ]]
         fork_options=() ;;
     *) exit 64 ;;
 esac
+if [[ $GITHUB_REF == refs/heads/work/immutable-ownership-qualification ]]; then
+    [[ $MANAGED_EXEC_PROFILE == fork && ( $GITHUB_EVENT_NAME == workflow_dispatch || $immutable_push == true ) &&
+        ${DEFAULT_FORK:-false} == true && ${INDEXED_COPY_UP:-false} == true ]]
+fi
 test "$(id -u)" != 0
 work="$RUNNER_TEMP/ordinary-fork"
 mkdir -m700 "$work"
@@ -51,7 +60,7 @@ echo "Ordinary CLI generator: $cmake_generator"
 entry_trace=OFF
 attached_stat=OFF
 if [[ ${INDEXED_COPY_UP:-false} == true ]]; then
-    [[ $MANAGED_EXEC_PROFILE == fork && $GITHUB_EVENT_NAME == workflow_dispatch ]]
+    [[ $MANAGED_EXEC_PROFILE == fork && ( $GITHUB_EVENT_NAME == workflow_dispatch || $immutable_push == true ) ]]
     attached_stat=ON
 fi
 if [[ $MANAGED_EXEC_PROFILE == fork ]]; then entry_trace=ON; fi
@@ -154,17 +163,19 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$SIGNER" "$work/command-probe"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -c \
         "$recipe/ordinary-fork/program.c" -o "$work/program.o"
-    account_sources=(
-        "$recipe/account-contracts/"{installed-groups,account-directory,account-pam}.c
-        "$recipe/credential-boundaries/installed-groups.c"
-    )
+    # The credential consolidation moved the strict POSIX installed-group
+    # reader into a shared translation unit. Build it once with the same
+    # feature-test boundary as the standalone group probe and link both callers.
+    "$recipe/darling-clang" -std=c11 -U_DARWIN_C_SOURCE -U_DARWIN_UNLIMITED_GETGROUPS \
+        -Wall -Wextra -Werror -c "$recipe/credential-boundaries/installed-groups.c" \
+        -o "$work/installed-groups.o"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ordinary-fork/account.c" \
-        "${account_sources[@]}" \
+        "$recipe/account-contracts/"{installed-groups,account-directory,account-pam}.c "$work/installed-groups.o" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -framework CoreFoundation -framework OpenDirectory -lpam \
         -o "$work/account"
     "$SIGNER" "$work/account"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
-        "$recipe/account-contracts/"{account-contract,account-reentrant}.c "${account_sources[@]}" \
+        "$recipe/account-contracts/"{account-contract,installed-groups,account-directory,account-pam,account-reentrant}.c "$work/installed-groups.o" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -framework CoreFoundation -framework OpenDirectory -lpam \
         -o "$work/account-contract"
     "$SIGNER" "$work/account-contract"
