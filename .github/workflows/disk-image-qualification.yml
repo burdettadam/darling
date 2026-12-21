@@ -7,6 +7,7 @@ on:
       - '.github/workflows/disk-image-qualification.yml'
       - 'src/external/darling-dmg'
       - 'src/CMakeLists.txt'
+      - 'src/disk-image-probe/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +35,10 @@ jobs:
           d=src/external/darling-dmg
           git -C "$d" apply --check "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
           git -C "$d" apply "$GITHUB_WORKSPACE/tools/disk-image-consolidation/darling-dmg-native.patch"
+          cmake -S tools/disk-image-consolidation/native-build-test -B "$RUNNER_TEMP/dmg-host-isolation"
+          cmake --build "$RUNNER_TEMP/dmg-host-isolation" --target darling-dmg-probe-elf --parallel 2
+          file "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
+          test "$(nm -D --defined-only "$RUNNER_TEMP/dmg-host-isolation/host/libdarling-dmg-probe.so" | awk '{print $3}')" = darling_dmg_probe_snapshot
           python3 tools/disk-image-consolidation/qualify-native.py
           python3 tools/disk-image-consolidation/qualify-integrated.py --dmg-source "$d"
           python3 tools/disk-image-consolidation/qualify-integrated.py --snapshot --dmg-source "$d"
@@ -93,6 +98,8 @@ jobs:
             -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON -DWITH_GUEST_BLKID_SNAPSHOT=ON \
             -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
             -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+          cmake --build "$RUNNER_TEMP/disk-image-build" --target darling-dmg-probe-elf --parallel 2
+          file "$RUNNER_TEMP/disk-image-build/src/disk-image-probe/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
           cmake --build "$RUNNER_TEMP/disk-image-build" --target guest-dmg-partitions --parallel 4 >"$RUNNER_TEMP/dmg-probe-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-probe-build.log"; exit 1; }
           cmake --build "$RUNNER_TEMP/disk-image-build" --parallel 4 >"$RUNNER_TEMP/dmg-cli-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-cli-build.log"; exit 1; }
           sudo cmake --install "$RUNNER_TEMP/disk-image-build" >"$RUNNER_TEMP/dmg-install.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-install.log"; exit 1; }

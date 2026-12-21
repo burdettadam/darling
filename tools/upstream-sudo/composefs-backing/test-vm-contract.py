@@ -500,6 +500,16 @@ class ContractTests(unittest.TestCase):
                         self.assertEqual(tuple(result), families)
                 self.assertTrue(all((Path(tmp) / 'downloads' / name).is_file() for name in names))
 
+    def test_managed_exec_packed_ext4_retains_fresh_image_contract(self):
+        prepare = (HERE / 'vm-prepare.py').read_text()
+        self.assertIn("arguments[1:1] = ['-O', 'verity']", prepare)
+        self.assertIn("arguments[1:1] = ['-E', 'packed_meta_blocks=1']", prepare)
+        self.assertIn("require('flex_bg' in features[0].split()", prepare)
+        self.assertIn("getattr(self.args, 'packed_ext4_metadata', False)", prepare)
+        shared = (HERE.parent / 'erofs-backing/vm-prepare.py').read_text()
+        self.assertIn('IMAGE_BYTES = 4 * 1024**3', shared)
+        self.assertIn('os.ftruncate(descriptor, IMAGE_BYTES)', shared)
+
     def test_managed_exec_vm_conversion_only_changes_scheduling(self):
         with patch.object(api.shared, 'extract_guest') as shared_extract:
             def invoke(work, transport):
@@ -1045,6 +1055,9 @@ class ContractTests(unittest.TestCase):
                 ('push', '[ci returning-generator-benchmark]', ['']),
                 ('push', '[ci vm-prep-benchmark] [ci selected-group]', ['vm-baseline', 'vm-io2', 'vm-apt']),
                 ('push', '[ci vm-prep-benchmark]', ['']),
+                ('push', '[ci native-image-benchmark] [ci selected-group]', ['vm-baseline', 'vm-io2', 'vm-packed', 'vm-native-cache']),
+                ('push', '[ci native-image-benchmark]', ['']),
+                ('push', '[ci native-image-benchmark] [ci selected-group] [ci ordinary-group]', ['']),
                 ('push', '[ci vm-prep-benchmark] [ci selected-group] [ci ordinary-group]', ['']),
                 ('push', '[ci returning-and-user] [ci returning-generator-benchmark] [ci selected-group]', ['']),
                 ('workflow_dispatch', base, [''])):

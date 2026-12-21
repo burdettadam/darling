@@ -284,11 +284,14 @@ index 0000000..6e9bf3e
 +    const std::shared_ptr<Reader>& reader, disk_image::Scheme scheme);
 diff --git a/src/PartitionSnapshot.cpp b/src/PartitionSnapshot.cpp
 new file mode 100644
-index 0000000..a295f7f
+index 0000000..4607727
 --- /dev/null
 +++ b/src/PartitionSnapshot.cpp
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,65 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
++#if !defined(__linux__) || defined(__APPLE__) || defined(__MACH__)
++#error "The libblkid snapshot bridge must be compiled for the Linux host"
++#endif
 +#include "PartitionSnapshot.h"
 +#include "native-partitions.h"
 +#include <sys/mman.h>

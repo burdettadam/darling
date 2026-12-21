@@ -233,3 +233,15 @@ real DarlingServer pin `ed1f611475295a5c5370e5df075c05d71b33a8f1` and
 libblkid 2.41.5; all eight snapshot constructor cases passed again. The
 qualification branch incorporates sudo-managed-exec at `b1a02020db717f937084379aeeb7530523e33609`;
 both the darling-dmg and DarlingServer pins are unchanged.
+
+Run 50754143440 passed native and real authority-component qualification,
+but the guest build failed compiling Linux memfd/seal APIs after inheriting
+its parent directory's Darwin compiler flags. The native bridge now builds
+in a separate host-only CMake directory; a small native CI fixture applies
+Darwin flags to the parent after adding that directory and verifies the ELF
+artifact and its single exported ABI symbol. The full guest job also builds
+and checks that target before spending time on the remaining CLI build.
+The local native compiler and all eight snapshot constructor cases passed
+again. Guest execution and selected-authority transport are not yet qualified.
+Synchronized to sudo-managed-exec at `9f349c62003bba2309445a0628d00c70d38ad9c3`;
+both dependency pins remain unchanged.
