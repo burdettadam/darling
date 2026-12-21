@@ -1121,7 +1121,7 @@ class ContractTests(unittest.TestCase):
         def evaluate(key, event, profile, lane='', group=False, message='', choice=None):
             row = next(line for line in workflow.splitlines() if line.startswith('      ' + key + ':'))
             expr = row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
-            return eval(expr, {'__builtins__': {}, 'contains': lambda v, f: f in v,
+            return eval(expr, {'__builtins__': {}, 'fromJSON': json.loads, 'contains': lambda v, f: f in v,
                 'matrix': SimpleNamespace(profile=profile, optimization=lane),
                 'inputs': SimpleNamespace(profile=choice or profile, group_related=group),
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
