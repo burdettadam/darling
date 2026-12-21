@@ -889,6 +889,12 @@ class ContractTests(unittest.TestCase):
                 cases += ['fork', 'version', 'parser']
             self.assertEqual(eval(expression, {'__builtins__': {}, 'fromJSON': json.loads,
                 'contains': lambda value, fragment: fragment in value, 'github': github}), cases)
+        for ref in (api.MANAGED_EXEC_REF, api.DISK_IMAGE_REF):
+            github = SimpleNamespace(ref=ref, event_name='push', event=SimpleNamespace(
+                head_commit=SimpleNamespace(message='Qualify disk-image selected transport [ci disk-selected]')))
+            self.assertEqual(eval(expression, {'__builtins__': {}, 'fromJSON': json.loads,
+                'contains': lambda value, fragment: fragment in value, 'github': github}),
+                ['selected'] if ref == api.DISK_IMAGE_REF else ['ordinary', 'inverse', 'refusal'])
         for event, choice, message, expected in (
                 ('push', '', '[ci managed-exec]', ['ordinary', 'inverse', 'refusal']),
                 ('push', '', '[ci returning-exec]', ['returning']),
