@@ -10,8 +10,14 @@ endif(COMMAND cmake_policy)
 add_executable(wrapgen wrapgen.cpp)
 target_compile_features(wrapgen PRIVATE cxx_std_11)
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(WRAPGEN_ELF REQUIRED IMPORTED_TARGET libelf)
-target_link_libraries(wrapgen PRIVATE dl PkgConfig::WRAPGEN_ELF)
+pkg_check_modules(WRAPGEN_ELF REQUIRED libelf)
+# Keep the host compiler's implicit system directories in their original order.
+# An explicit -isystem /usr/include breaks libstdc++'s #include_next <stdlib.h>.
+list(REMOVE_ITEM WRAPGEN_ELF_INCLUDE_DIRS "/usr/include" ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
+target_include_directories(wrapgen SYSTEM PRIVATE ${WRAPGEN_ELF_INCLUDE_DIRS})
+target_compile_options(wrapgen PRIVATE ${WRAPGEN_ELF_CFLAGS_OTHER})
+target_link_libraries(wrapgen PRIVATE dl ${WRAPGEN_ELF_LINK_LIBRARIES})
+target_link_options(wrapgen PRIVATE ${WRAPGEN_ELF_LDFLAGS_OTHER})
 
 # This tool is useful for packaging to detect ELF dependencies inside Mach-O libraries,
 # which standard distro tools cannot do.
