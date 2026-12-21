@@ -101,6 +101,21 @@ class DecisionControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'development input changed: .*ordinary-ipc/build'):
             self.record()
 
+    def test_prebuild_cli_rejects_changed_committed_runner_without_receipt(self):
+        # Regression from integration run 187: a diagnostic-only change is
+        # still a change to a bound input, even before any guest is built.
+        name = 'tools/upstream-sudo/run-privilege-contracts.sh'
+        path = self.root / name
+        path.write_bytes(path.read_bytes() + b'\n# synthetic diagnostic\n')
+        self.sha = commit(self.root)
+        result = subprocess.run(
+            [sys.executable, '-I', '-B', str(self.root / decision.PRODUCER),
+             '--source-root', str(self.root), '--source-sha', self.sha],
+            capture_output=True, text=True, timeout=15)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, '')
+        self.assertIn('Approved development input changed: ' + name, result.stderr)
+
     def test_runtime_and_native_qualification_cannot_be_promoted(self):
         original = self.decision()
         for key in ('runtime_qualified', 'native_target_qualified'):

@@ -63,9 +63,10 @@ run_logged() {
     printf '\nRunning %s\n' "$label"
     "$@" >"$work/logs/$label.log" 2>&1 || status=$?
     case "$label" in
-        darling-ctest|sudo-recipe-ctest)
+        saved-id-source-preflight|darling-ctest|sudo-recipe-ctest)
             # Keep every test result visible, including previously failing
-            # gates after they pass. A final tail can omit their early rows.
+            # gates after they pass, and the bounded source-preflight result.
+            # A final tail can omit their early rows.
             cat "$work/logs/$label.log"
             ;;
         *)
@@ -141,6 +142,13 @@ git -C "$DARLING_SRC" diff --cached --exit-code
 printf 'Darling source commit: %s\n' "$GITHUB_SHA"
 cat "$work/results/submodules.txt"
 df -h "$work"
+
+# Reject stale reviewed root or component inputs before compiling or
+# installing the CLI. Reuse the same decision producer as the recipe CTest;
+# this read-only preflight is not a guest result or runtime qualification.
+run_logged saved-id-source-preflight timeout -s KILL 60 python3 -I -B \
+    "$recipe/credential-saved-ids/decision.py" \
+    --source-root "$DARLING_SRC" --source-sha "$GITHUB_SHA"
 
 [[ ! -e "$build" && ! -e "$SUDO_SRC" && ! -e "$BUILD_DIR" && ! -e "$STAGE_DIR" ]]
 # The CFM checks compare emitted words with the pinned Darwin assembler.
