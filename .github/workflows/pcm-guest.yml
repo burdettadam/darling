@@ -50,6 +50,12 @@ jobs:
           # Build the production audio frameworks without unrelated GUI apps.
           sed -i '/^darling_declare_external_program_metadata()/i add_subdirectory(CoreAudio)' src/CMakeLists.txt
           sed -i -E '/^add_subdirectory\((CoreAudioComponent|AFAVFormatComponent|AudioFileTools)\)/d' src/CoreAudio/CMakeLists.txt
+          cat >>src/CoreAudio/AudioToolbox/CMakeLists.txt <<'CMAKE'
+
+          add_darling_executable(pcm-guest "${CMAKE_SOURCE_DIR}/tests/src/audioconverter_pcm.c")
+          target_link_libraries(pcm-guest system AudioToolbox CoreAudio CoreServices CoreFoundation)
+          install(TARGETS pcm-guest DESTINATION libexec/darling/usr/bin)
+          CMAKE
           cmake -S . -B "$RUNNER_TEMP/pcm-build" -G Ninja \
             -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
@@ -62,26 +68,15 @@ jobs:
           set -euo pipefail
           build="$RUNNER_TEMP/pcm-build"
           root=/usr/libexec/darling
-          sdk="$GITHUB_WORKSPACE/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
           dylib="$root/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox"
           file "$dylib"
           llvm-objdump --macho --dylibs-used "$dylib" | tee "$RUNNER_TEMP/links"
           grep swresample "$RUNNER_TEMP/links"
-          ld=$(find "$build/src/external/cctools-port/cctools/ld64/src" -maxdepth 1 -name '*-apple-darwin*-ld' -print -quit)
-          test -x "$ld"
-          mkdir -p "$RUNNER_TEMP/pcm-linker" "$RUNNER_TEMP/pcm-tests"
-          ln -s "$ld" "$RUNNER_TEMP/pcm-linker/ld"
-          out="$RUNNER_TEMP/pcm-tests/audioconverter_pcm"
-          headers=()
-          for dir in "$sdk"/System/Library/Frameworks/*.framework/Frameworks; do headers+=(-iframework "$dir"); done
-          clang -target x86_64-apple-macos10.15 -D__DARWIN_ONLY_UNIX_CONFORMANCE=1 -fblocks \
-            -isysroot "$sdk" -Isrc/CoreAudio/include "${headers[@]}" \
-            -B "$RUNNER_TEMP/pcm-linker" -Wl,-syslibroot,"$root" -F"$root/System/Library/Frameworks" \
-            -o "$out" tests/src/audioconverter_pcm.c -framework AudioToolbox
-          "$build/src/buildtools/adhoc-sign" "$out"
-          timeout -s KILL 120 darling shell "/Volumes/SystemRoot$out" </dev/null >"$out.log" 2>&1 || { cat "$out.log"; exit 1; }
-          cat "$out.log"
-          grep -q 'audioconverter_pcm: OK' "$out.log"
+          test -x "$root/usr/bin/pcm-guest"
+          log="$RUNNER_TEMP/pcm-guest.log"
+          timeout -s KILL 120 darling shell /usr/bin/pcm-guest </dev/null >"$log" 2>&1 || { cat "$log"; exit 1; }
+          cat "$log"
+          grep -q 'audioconverter_pcm: OK' "$log"
       - name: Stop the disposable guest
         if: always()
         run: |
