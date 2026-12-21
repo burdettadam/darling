@@ -1,7 +1,7 @@
 # Archive consolidation candidate
 
 Non-production candidate based on `work/libarchive-modernization`.
-Installer gitlink: `ef8d5471efaacb3f3c815105387c7ff58bddcac4`; libarchive
+Installer gitlink: `f9074dc8bb430b1815f1ae0d151ce3f78cc94bf8`; libarchive
 release base: `03036ffa409a2aa1c5bbad35be2202641a040fda` (3.8.11).
 Fork pin: `e41fe436f23551ac79c6702f91dc00f161e93b1f` on `work/gzip-trailer-validation`.
 Installer executables and installation policy are unchanged. The topic

@@ -4,7 +4,7 @@ set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 root=$(CDPATH= cd -- "$here/../../.." && pwd)
 release="$root/src/external/installer"
-test "$(git -C "$release" rev-parse HEAD)" = ef8d5471efaacb3f3c815105387c7ff58bddcac4
+test "$(git -C "$release" rev-parse HEAD)" = f9074dc8bb430b1815f1ae0d151ce3f78cc94bf8
 out=$1
 mkdir "$out"
 git -C "$release" archive HEAD | tar -C "$out" -xf -

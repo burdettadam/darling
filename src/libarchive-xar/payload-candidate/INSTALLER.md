@@ -1,7 +1,7 @@
 # Staged installer cutover
 
 `sh prepare-installer.sh /absolute/new-directory` constructs a disposable copy
-of the exact pinned installer ef8d5471efaacb3f3c815105387c7ff58bddcac4 and
+of the exact pinned installer f9074dc8bb430b1815f1ae0d151ce3f78cc94bf8 and
 applies installer-cutover.patch. It keeps the shared CLI/GUI engine and
 replaces only its payload-reader source selection with LibarchivePayload and
 PayloadHardlinks. XAR adapters, receipt and script logic are unchanged.
