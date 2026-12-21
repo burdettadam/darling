@@ -1064,6 +1064,7 @@ class ContractTests(unittest.TestCase):
                 ('push', '[ci vm-prep-benchmark] [ci selected-group] [ci ordinary-group]', ['']),
                 ('push', '[ci returning-and-user] [ci returning-generator-benchmark] [ci selected-group]', ['']),
                 ('push', six, six_lanes),
+                ('push', six + ' [ci cache-targets-only]', ['cmake-cache', 'server-cache']),
                 ('push', '[ci six-optimization-benchmark]', ['']),
                 ('push', six + ' [ci ordinary-group]', ['']),
                 ('push', six + ' [ci core-jobs-benchmark]', ['']),
