@@ -94,3 +94,51 @@ credential activation/release selection unchanged and do not merge into the
 active branch until the existing guest gates and same-cohort full acceptance
 pass. No additional full run was requested for the unchanged known failing
 guest prerequisites; no paid runners were used.
+
+
+## Continued ordinary lifecycle consolidation (21 December 2026)
+
+[Active integration run 143](https://github.com/burdettadam/darling/actions/runs/50837706738)
+on `992909df` passed all 367 host regressions and all 35 sudo recipe
+tests. Its final ledger records 9 passed, 11 failed and 4 not run:
+the ASTC gate was fixed on the active branch, while the guest entry,
+ownership and dependent policy/authentication failures remain. The normal
+fixture's four scalar IDs match and its history is already unexpected at
+entry; rejection of later operations preserves the observed history. This
+does not qualify clean initial entry or completed set-ID execution.
+[Run 387](https://github.com/burdettadam/darling/actions/runs/50838588916)
+passed the ordinary returning exec profile including stable process start time.
+The active [execution identity review](EXECUTION-IDENTITY-REVIEW-20261221.md)
+requires an independently reviewed ownership and completion contract;
+nothing here selects a privileged executable policy.
+
+- Pin DarlingServer `9925a22b07d6531a2fad4b692b6d12e4afa5ddcf`. The planned completion
+  path and the legacy completion path now share the same private saved-ID
+  value transformation. No change to trust selection, admission, history,
+  lock ownership, task publication or host credentials. Fourteen local
+  selected host invocations passed (650 paired-ID checks, 44 process-info
+  checks, and 59 exec-plan checks, including 24 new independent parity
+  assertions). The expanded exec-plan suite was byte-identical when linked
+  against the previous production implementation; twenty repeats passed.
+- On the existing guest privilege fixture, log the six-ID public process
+  projection, group count and history at stable scalar-ID checks. Require
+  the self-process result to identify the same process and agree with its
+  scalar IDs, independently check saved-ID entry and preservation after
+  failed exec, fork and rejected changes. A missing, short or inconsistent
+  snapshot cannot supply a saved-ID observation. Existing expected identity,
+  taint, access, denial and host-isolation assertions remain. The extracted
+  real observation function passed strict host mock controls for success,
+  short/oversized results, wrong PID, scalar mismatches, saved-ID changes
+  and missing baselines. The complete fixture passed a strict syntax check
+  using mock Darwin declarations; actual Mach-O compilation and guest
+  execution are still required.
+- Sync the active branch at `e0f7fba52a15ccaca4294611e2266e479e4369a0`, including its newer
+  XNU process observations. Twenty-three of the 25 previously bound source
+  inputs retain their digests. Only the reviewed development document and
+  the Server task credential source change. All 25 candidate source bindings
+  were checked locally, all 17 decision controls and 79 ledger controls
+  passed, and both qualification flags remain false.
+
+Run a single matching full guest candidate on the standard free hosted runner
+to capture the new observations. Do not merge based on the host controls or
+the unrelated active run. No private Apple code was used.

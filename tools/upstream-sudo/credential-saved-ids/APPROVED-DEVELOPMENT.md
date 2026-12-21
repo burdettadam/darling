@@ -205,3 +205,32 @@ the moved comparison cannot escape the saved-ID development decision. The
 header's new function compares exactly the same six values, field by field,
 without considering padding, tokens, groups or history. The rule, original
 approval scope and independent runtime requirement remain unchanged.
+
+
+## Exec saved-ID finalization development review, 21 December 2026
+
+Under the existing delegated development rule, the implementing agent
+reviewed the DarlingServer change from `5ffc8fee37335501e95a1ba1e2254a5a54eacda2`
+to `9925a22b07d6531a2fad4b692b6d12e4afa5ddcf` and the new selected XNU pin
+`0377fc71e1d2c4a44e64d0e0f1283ea60072af83`. The XNU changes since the previous
+bound cohort do not modify any of the eleven reviewed XNU inputs.
+
+In `task-credentials.c`, both existing completion routes assign the resulting
+effective UID and GID to their corresponding saved fields via one private
+value-only helper. The planned path still edits its staged tuple; the legacy
+path still edits the current tuple under its existing lock. Their validation,
+authority selection, history semantics and notification ordering are unchanged.
+The paired-ID setter and its authorization are byte-for-byte unchanged.
+Six ordinary input tuples, each with both known-history states, produced the
+independent expected tuple with identical tokens and notification behavior
+through both existing paths (24 assertions). All fourteen selected local
+host invocations passed; the new controls passed byte-identically when
+linked to the preceding production source. Twenty repeats of the 59-check
+exec-plan suite passed.
+
+Refresh only the reviewed documentation and the changed component source
+digest. This is a delegated development-only review, not a second reviewer
+sign-off, a new native observation, an executable-identity approval, or
+runtime qualification. The existing saved-ID and full acceptance gates remain
+mandatory; privileged execution and production selection are unchanged.
+

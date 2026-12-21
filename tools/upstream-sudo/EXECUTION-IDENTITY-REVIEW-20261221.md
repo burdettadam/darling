@@ -19,3 +19,11 @@ The [ordinary guest run](https://github.com/burdettadam/darling/actions/runs/507
 Maintainers must settle the ownership and completion evidence for the general guest process model, including what invalidates it after restart or replacement. Preserve host isolation and existing refusal behavior whenever evidence is missing or inconsistent. Require the complete transition report and the independent ownership, saved-ID, policy, PAM, command, delivery and rollback results from one source and runtime before promotion.
 
 [Integrated run 129](https://github.com/burdettadam/darling/actions/runs/50823235175) is the candidate run. Its own final ledger determines qualification. The 79 local acceptance controls test the ledger itself.
+
+## Integrated qualification follow-up
+
+[Run 143](https://github.com/burdettadam/darling/actions/runs/50837706738) at `992909df` passed all 367 host regressions and the updated acceptance inventory. The final ledger records nine passed, eleven failed and four unrun gates. The ordinary identity decision, complete guest transition, and persistent ownership requirements are still open; production remains disabled.
+
+The [selected integration run 386](https://github.com/burdettadam/darling/actions/runs/50837706829) and [disk branch run 384](https://github.com/burdettadam/darling/actions/runs/50837192574) passed the read-only descriptor transport prerequisite. [Disk guest run 9](https://github.com/burdettadam/darling/actions/runs/50832145452) passed the native and ordinary guest parser suites. This does not qualify the parser in the selected runtime; the opt-in adapter remains unchanged.
+
+The [installer run 10](https://github.com/burdettadam/darling/actions/runs/50831654153) and [archive guest run 9](https://github.com/burdettadam/darling/actions/runs/50829779191) passed after the integrated archive changes. Requalify the newer ordinary process observation and matched source tree in the existing free hosted workflows.

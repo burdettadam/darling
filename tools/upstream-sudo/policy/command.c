@@ -8,6 +8,7 @@
 #if (defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)) && !defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
 #include <libproc.h>
 #include <sys/proc_info.h>
+#include <sys/sysctl.h>
 #endif
 
 #if defined(DARLING_POLICY_PUBLIC_DIRECTORY) && \
@@ -479,6 +480,7 @@ static int regular_file_command(void)
     const mach_vm_size_t page = vm_page_size;
     mach_vm_address_t region = 0, unmapped = 0;
     int file = -1, alias = -1, cloexec = -1, duplicate = -1, replacement = -1, large = -1;
+    int snapshot = -1;
     unsigned char *heap = NULL, *guard = NULL;
     struct iovec *vectors = NULL;
     struct stat state, alias_state;
@@ -603,6 +605,35 @@ static int regular_file_command(void)
         lseek(large, 0, SEEK_CUR) == large_size, "multi-chunk scalar delivery and exact count");
     for (size_t index = 0; index < large_size; ++index)
         FILE_REQUIRE(heap[index + 1] == (unsigned char)((index * 17 + 3) % 251), "large scalar bytes");
+    // Match the disk-image FileReader's descriptor retention and bounded
+    // positional-read contract on the selected, read-only authority object.
+    snapshot = fcntl(large, F_DUPFD_CLOEXEC, 0);
+    FILE_REQUIRE(snapshot >= 0 && fcntl(snapshot, F_GETFD) == FD_CLOEXEC &&
+        fstat(snapshot, &state) == 0 && fstat(large, &alias_state) == 0 &&
+        S_ISREG(state.st_mode) && state.st_size == large_size &&
+        state.st_dev == alias_state.st_dev && state.st_ino == alias_state.st_ino &&
+        (fcntl(snapshot, F_GETFL) & O_ACCMODE) == O_RDONLY,
+        "snapshot descriptor retains selected object and read-only access");
+    FILE_REQUIRE(lseek(large, 7, SEEK_SET) == 7, "set selected snapshot cursor sentinel");
+    memset(heap, 0x6d, large_size + 2);
+    for (size_t offset = 0; offset < large_size;) {
+        size_t request = large_size - offset;
+        ssize_t delivered = pread(snapshot, heap + 1 + offset, request, (off_t)offset);
+        FILE_REQUIRE(delivered > 0 && (size_t)delivered <= request,
+            "bounded selected snapshot positional progress");
+        offset += (size_t)delivered;
+    }
+    FILE_REQUIRE(heap[0] == 0x6d && heap[large_size + 1] == 0x6d &&
+        lseek(snapshot, 0, SEEK_CUR) == 7 && lseek(large, 0, SEEK_CUR) == 7 &&
+        pread(snapshot, buffer, 1, large_size) == 0,
+        "complete selected snapshot preserves bounds and shared cursor");
+    for (size_t index = 0; index < large_size; ++index)
+        FILE_REQUIRE(heap[index + 1] == (unsigned char)((index * 17 + 3) % 251),
+            "selected snapshot exact positional bytes");
+    errno = 0;
+    FILE_REQUIRE(write(snapshot, buffer, 1) == -1 && errno == EBADF,
+        "snapshot alias cannot write");
+    FILE_REQUIRE(close(snapshot) == 0, "retire retained snapshot descriptor"); snapshot = -1;
     FILE_REQUIRE(lseek(large, 0, SEEK_SET) == 0, "rewind large-file cursor");
     memset(heap + 1, 0x6d, large_size);
     for (size_t index = 0; index < vector_count; ++index) {
@@ -623,7 +654,7 @@ static int regular_file_command(void)
 
 cleanup:
     {
-        const int remaining[] = {file, alias, cloexec, duplicate, replacement, large};
+        const int remaining[] = {file, alias, cloexec, duplicate, replacement, large, snapshot};
         for (size_t index = 0; index < sizeof(remaining) / sizeof(remaining[0]); ++index)
             if (remaining[index] >= 0 && close(remaining[index]) && !failure)
                 failure = "close remaining regular-file aliases";
@@ -635,7 +666,7 @@ cleanup:
         fprintf(stderr, "FAIL public regular-file reads: %s (errno=%d)\n", failure, errno);
         return 1;
     }
-    printf("MACH_REGULAR_FILE_READ bytes=42 first=%ld alias=%ld offset=%lld positional=%ld positional_offset=%lld zero=%ld partial=%ld partial_offset=%lld vector_partial=%ld vector_offset=%lld large=%ld vectors=1024 vector_bytes=%ld tail=%ld eof=1 fault=1 metadata_fault=1 readonly_fault=1 unmapped_fault=1 aliases=1 cloexec=1 shared_mapping=1 writes_refused=1\n",
+    printf("MACH_REGULAR_FILE_READ bytes=42 first=%ld alias=%ld offset=%lld positional=%ld positional_offset=%lld zero=%ld partial=%ld partial_offset=%lld vector_partial=%ld vector_offset=%lld large=%ld vectors=1024 vector_bytes=%ld tail=%ld eof=1 fault=1 metadata_fault=1 readonly_fault=1 unmapped_fault=1 aliases=1 cloexec=1 shared_mapping=1 writes_refused=1 snapshot_pread=1\n",
         (long)first_count, (long)alias_count, (long long)shared_offset, (long)positional_count,
         (long long)positional_offset, (long)zero_count, (long)partial_count, (long long)partial_offset,
         (long)vector_partial, (long long)vector_offset, (long)large_count, (long)vector_bytes, (long)tail_count);
@@ -1804,7 +1835,7 @@ static int replacement_read(void *buffer, size_t size)
 
 /* Compare the guest's public process snapshot with the individual ID
  * queries at each barrier. The latter cannot report saved IDs. */
-static int replacement_credentials(uid_t uid, gid_t gid, int taint)
+static int replacement_credentials(uid_t uid, gid_t gid, int taint, char process[64])
 {
     struct proc_bsdshortinfo info;
     pid_t pid = getpid();
@@ -1821,21 +1852,49 @@ static int replacement_credentials(uid_t uid, gid_t gid, int taint)
         fprintf(stderr, "FAIL ordinary replacement: process snapshot PID or credential mismatch\n");
         return 0;
     }
+    /* sudo uses KERN_PROC_PID for terminal lookup and process start time.
+     * On a missing process sysctl can succeed with a zero length. */
+    int mib[] = { CTL_KERN, KERN_PROC, KERN_PROC_PID, pid };
+    struct kinfo_proc record;
+    size_t length = sizeof(record);
+    if (sysctl(mib, 4, &record, &length, NULL, 0) != 0 || length != sizeof(record)) {
+        fprintf(stderr, "FAIL ordinary replacement: KERN_PROC_PID length=%zu errno=%d\n", length, errno);
+        return 0;
+    }
+    if (record.kp_proc.p_pid != pid || record.kp_eproc.e_ppid != (pid_t)info.pbsi_ppid ||
+            record.kp_eproc.e_pgid != (pid_t)info.pbsi_pgid ||
+            record.kp_proc.p_starttime.tv_sec <= 0 || record.kp_proc.p_starttime.tv_usec < 0 ||
+            record.kp_proc.p_starttime.tv_usec >= 1000000 ||
+            (record.kp_eproc.e_tdev != (dev_t)-1) != !!(info.pbsi_flags & PROC_FLAG_CONTROLT)) {
+        fprintf(stderr, "FAIL ordinary replacement: inconsistent KERN_PROC_PID record\n");
+        return 0;
+    }
+    /* Bind the fixture's argv check to the PID and its original start time.
+     * Recheck it after a returned exec before retrying the same image. */
+    char current[64];
+    int written = snprintf(current, sizeof(current), "%ld:%lld.%06ld", (long)pid,
+        (long long)record.kp_proc.p_starttime.tv_sec, (long)record.kp_proc.p_starttime.tv_usec);
+    if (written <= 0 || (size_t)written >= sizeof(current))
+        return 0;
+    if (!process[0])
+        memcpy(process, current, (size_t)written + 1);
+    else if (strcmp(process, current) != 0)
+        return 0;
     return getuid() == uid && geteuid() == uid && getgid() == gid && getegid() == gid &&
         getgroups(0, NULL) == 0 && issetugid() == taint;
 }
 
 #ifdef DARLING_POLICY_ORDINARY_USER_EXEC
-static int ordinary_user_identity(void)
+static int ordinary_user_identity(char process[64])
 {
-    return replacement_credentials(503, 504, 1);
+    return replacement_credentials(503, 504, 1, process);
 }
 #endif
 
 #if !defined(DARLING_POLICY_ORDINARY_USER_EXEC) || !defined(DARLING_POLICY_REPLACEMENT_TARGET)
-static int replacement_identity(void)
+static int replacement_identity(char process[64])
 {
-    return replacement_credentials(0, 0, 0);
+    return replacement_credentials(0, 0, 0, process);
 }
 #endif
 #endif
@@ -1978,7 +2037,7 @@ static int ordinary_replacement_command(int closed_stderr)
 {
     static const char expected[] = "Darling startup input\n";
     static const char error_marker[] = "MACH_STARTUP_STDERR\n";
-    char input[sizeof(expected) - 1], token, process[32];
+    char input[sizeof(expected) - 1], token, process[64] = {0};
 #ifdef DARLING_POLICY_SUDO_VERSION
     char *const arguments[] = {"/usr/bin/sudo", "-V", NULL};
     char *const environment[] = {"LC_ALL=C", NULL};
@@ -2008,8 +2067,7 @@ static int ordinary_replacement_command(int closed_stderr)
 #ifndef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
     (void)closed_stderr;
 #endif
-    int length = snprintf(process, sizeof(process), "%ld", (long)getpid());
-    if (length <= 0 || (size_t)length >= sizeof(process) || !replacement_identity())
+    if (!replacement_identity(process))
         return replacement_failure("initial identity");
     if (replacement_read(input, sizeof(input)) != 0 || memcmp(input, expected, sizeof(input)) != 0)
         return replacement_failure("initial input");
@@ -2019,7 +2077,7 @@ static int ordinary_replacement_command(int closed_stderr)
     if (check_link_ownership(&before_drop))
         return 1;
 #endif
-    if (getgroups(0, NULL) != 0 || setgid(504) != 0 || setuid(503) != 0 || !ordinary_user_identity())
+    if (getgroups(0, NULL) != 0 || setgid(504) != 0 || setuid(503) != 0 || !ordinary_user_identity(process))
         return replacement_failure("ordinary user identity before exec");
 #if defined(DARLING_POLICY_VISUDO_PARSER) || defined(DARLING_POLICY_SUDO_VERSION)
     if (check_installed_paths())
@@ -2034,7 +2092,7 @@ static int ordinary_replacement_command(int closed_stderr)
     }
     if (check_policy_bundle("/usr/libexec/sudo/sudoers.so", NULL) || check_pam_service())
         return 1;
-    if (!ordinary_user_identity())
+    if (!ordinary_user_identity(process))
         return replacement_failure("ordinary user identity after bundle and service load");
     struct stat image;
     if (stat(arguments[0], &image))
@@ -2080,11 +2138,10 @@ static int ordinary_replacement_returning_exec_command(void)
     const pid_t predecessor = getpid();
     struct stat streams[3];
     int descriptor_flags[3], status_flags[3];
-    char input[sizeof(expected) - 1], token, process[32];
+    char input[sizeof(expected) - 1], token, process[64] = {0};
     char *const arguments[] = {"/bin/replacement", "replacement-post", process, NULL};
     char *const environment[] = {"DARLING_REPLACEMENT_FIXTURE=ordinary-v1", NULL};
-    int length = snprintf(process, sizeof(process), "%ld", (long)predecessor);
-    if (predecessor <= 0 || length <= 0 || (size_t)length >= sizeof(process) || !replacement_identity())
+    if (predecessor <= 0 || !replacement_identity(process))
         return replacement_failure("returning-exec initial identity");
     if (replacement_read(input, sizeof(input)) != 0 || memcmp(input, expected, sizeof(input)) != 0)
         return replacement_failure("returning-exec initial input");
@@ -2135,7 +2192,7 @@ static int ordinary_replacement_returning_exec_command(void)
         errno = failed;
         return replacement_failure("returning-exec error result");
     }
-    if (getpid() != predecessor || !replacement_identity())
+    if (getpid() != predecessor || !replacement_identity(process))
         return replacement_failure("returning-exec predecessor identity");
     for (int descriptor = 0; descriptor < 3; ++descriptor) {
         struct stat state;
@@ -2173,13 +2230,13 @@ static int ordinary_replacement_returning_exec_command(void)
 #if defined(DARLING_POLICY_REPLACEMENT_TARGET) && !defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
 static int ordinary_replacement_post(int argc, char **argv)
 {
-    char process[32], token;
+    char process[64] = {0}, token;
 #ifdef DARLING_POLICY_ORDINARY_USER_EXEC
     const char *mode = "replacement-post-user", *expected_environment = "ordinary-user-v1";
     const char *post_marker = "MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1";
-    int identity = ordinary_user_identity();
+    int identity = ordinary_user_identity(process);
 #else
-    int identity = replacement_identity();
+    int identity = replacement_identity(process);
     const char *mode = "replacement-post", *expected_environment = "ordinary-v1";
     const char *post_marker = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1";
 #ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
@@ -2192,9 +2249,8 @@ static int ordinary_replacement_post(int argc, char **argv)
 #endif
 #endif
     const char *environment = getenv("DARLING_REPLACEMENT_FIXTURE");
-    int length = snprintf(process, sizeof(process), "%ld", (long)getpid());
     if (argc != 3 || strcmp(argv[0], "/bin/replacement") != 0 || strcmp(argv[1], mode) != 0 ||
-            length <= 0 || (size_t)length >= sizeof(process) || strcmp(argv[2], process) != 0 ||
+            strcmp(argv[2], process) != 0 ||
             !environment || strcmp(environment, expected_environment) != 0 || !identity)
         return replacement_failure("post-exec arguments, environment or identity");
     for (int descriptor = 0; descriptor < 3; ++descriptor) {
