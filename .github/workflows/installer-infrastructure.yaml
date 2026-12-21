@@ -1,7 +1,7 @@
 name: Installer infrastructure guest smoke
 on:
   push:
-    branches: [work/installer-infrastructure, work/installer-lifecycle]
+    branches: [work/installer-infrastructure, work/installer-lifecycle, work/sudo-managed-exec]
     paths:
       - .github/workflows/installer-infrastructure.yaml
       - src/installer-infrastructure/**
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   guest:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/work/installer-infrastructure' || github.ref == 'refs/heads/work/installer-lifecycle')
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/work/installer-infrastructure' || github.ref == 'refs/heads/work/installer-lifecycle' || github.ref == 'refs/heads/work/sudo-managed-exec')
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 240
