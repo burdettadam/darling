@@ -53,7 +53,7 @@ jobs:
           cmake -S . -B "$RUNNER_TEMP/accelerate-build" -G Ninja \
             -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli,gui_frameworks,gui_stubs -DDARLING_ARCHS=x86_64 \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
-            -DDARLING_ACCELERATE_BACKENDS=ON -DSWIFT_TOOLCHAIN=OFF -DENABLE_PIPEWIRE=ON -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+            -DDARLING_ACCELERATE_BACKENDS=ON -DDARLING_ACCELERATE_DIRECT_POCKETFFT=ON -DSWIFT_TOOLCHAIN=OFF -DENABLE_PIPEWIRE=ON -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
             -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
           cmake --build "$RUNNER_TEMP/accelerate-build" --parallel 4 -- -k 5 >"$RUNNER_TEMP/build.log" 2>&1 || { grep -E "FAILED:|error:|undefined symbols" "$RUNNER_TEMP/build.log" | tail -50; exit 1; }
           sudo cmake --install "$RUNNER_TEMP/accelerate-build" --verbose >"$RUNNER_TEMP/install.log" || { tail -50 "$RUNNER_TEMP/install.log"; exit 1; }

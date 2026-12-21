@@ -115,3 +115,37 @@ concurrency is now scoped to the tested SHA. This milestone deliberately
 does not request another expensive guest build against a superseded sudo
 base; reconcile with the active sudo branch and run the combined guest
 gate next.
+
+## Milestone 3 — eliminate the selected x86_64 general DFT fallback
+
+Reconciled with the active sudo branch at
+`b6daa4f7c08e51fa85d5d3a151350c5546c14f5a` without conflicts. This is a
+merge into the feature branch only, not into sudo.
+
+PocketFFT is bundled source, unlike OpenBLAS and libyuv. Its single
+`pocketfft-adapter.cpp` implementation is now compiled into a private Mach-O
+static library linked to vDSP in the selected x86_64 guest. The general
+complex/real DFT functions (~148 lines of custom mixed-radix kernels) are
+not compiled in this profile. No ELF loader is needed for vDSP general
+transforms; the exact-size and realtime FFT paths are unchanged. A
+temporary opt-out (`DARLING_ACCELERATE_DIRECT_POCKETFFT=OFF`) and legacy
+unsupported slices still compile the old kernels. The native companion
+also uses the same adapter source for now, so existing host checks and
+older optional bridge behavior keep working.
+
+Local host qualification built the direct C++14 object and checked its
+C facade has no dlopen/dlsym imports. Existing vDSP regressions passed,
+as did concurrent shared-setup forward references, in-place inverse,
+padding preservation and sequential reuse in parent/child after fork.
+The direct profile ran without the native ELF companion. This is not
+a claim of realtime or guest qualification. The guest gate explicitly
+selects direct mode, checks the actual vDSP dylib has no ELF bridge
+imports, and adds the shared-setup test.
+
+Local measured direct/legacy median speedups for complex DFT at
+120/960/3840: 30.16x / 24.25x / 35.32x; real: 17.12x / 31.12x / 35.20x.
+The direct 960 complex case was slower than the bridge in this local
+measurement while still substantially faster than legacy. All benchmark
+checksums matched within the test tolerances. No default change for
+OpenBLAS/libyuv, or removal of fallback source for unqualified slices,
+has been made. The overall Accelerate selection remains opt-in.

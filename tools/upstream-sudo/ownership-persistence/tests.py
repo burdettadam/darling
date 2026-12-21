@@ -94,8 +94,15 @@ class Fixture(unittest.TestCase):
 
     def test_real_native_prepare_and_verify(self):
         for case in ('persistence', 'copy-up', 'copy-up-links'):
-            self.invoke('prepare', case)
+            prepared = self.invoke('prepare', case)
             self.invoke('verify', case)
+            if case == 'copy-up-links':
+                output = prepared.stdout
+                markers = ['COPY_UP_LINKS checkpoint=preconditions-passed',
+                           'COPY_UP_LINKS checkpoint=write-completed',
+                           'COPY_UP_LINKS checkpoint=rename-completed']
+                self.assertEqual([output.index(marker) for marker in markers],
+                                 sorted(output.index(marker) for marker in markers))
 
     def test_missing_preparation_is_not_success(self):
         for case in ('persistence', 'copy-up', 'copy-up-links'):
@@ -263,6 +270,9 @@ int __wrap_lstat(const char *path, struct stat *s) {
 """)
         result = self.invoke('prepare', 'copy-up-links', False)
         self.assertIn('FAIL: copy-up parent path and descriptor agree', result.stdout)
+        self.assertIn('COPY_UP_LINKS checkpoint=precondition-rejected', result.stdout)
+        self.assertNotIn('COPY_UP_LINKS checkpoint=write-completed', result.stdout)
+        self.assertNotIn('COPY_UP_LINKS checkpoint=rename-completed', result.stdout)
         self.assertIn('COPY_UP_OBJECT parent path ', result.stdout)
         self.assertIn('COPY_UP_OBJECT parent fd ', result.stdout)
         self.assertEqual((self.links / 'source').read_bytes(), backing.LOWER)

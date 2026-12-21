@@ -275,7 +275,8 @@ option(DEBIAN_PACKAGING "Packaging for Debian" OFF)
 option(ENABLE_TESTS "Install in-prefix unit tests" OFF)
 option(REGENERATE_SDK "Regenerate Header Files For Open Source SDK" OFF)
 option(ADHOC_CODESIGN "Ad-hoc sign every Mach-O image Darling builds" ON)
-option(DARLING_ACCELERATE_BACKENDS "Trial native OpenBLAS, PocketFFT and libyuv adapters (x86_64 only)" OFF)
+option(DARLING_ACCELERATE_BACKENDS "Trial OpenBLAS, PocketFFT and libyuv adapters (x86_64 only)" OFF)
+option(DARLING_ACCELERATE_DIRECT_POCKETFFT "Link bundled PocketFFT directly into selected vDSP (x86_64 only)" ON)
 option(DARLING_PPC "Build a 32-bit PowerPC slice of a whitelist of libraries (needs the GCC toolchain in DARLING_PPC_TOOLCHAIN)" OFF)
 # Declared here for CLI builds, which do not add cocotron; cocotron declares it too for cocotron-only configures, and a
 # second option() is a no-op.

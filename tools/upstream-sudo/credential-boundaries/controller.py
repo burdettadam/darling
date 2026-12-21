@@ -22,6 +22,14 @@ WORDS = 12 + GROUPS
 NONCE = 64
 SIZE = WORDS * 4 + NONCE
 MAIN, CHILD_CHANNEL, WORKER, CHANGED, CHILD, PARENT, ERROR = range(1, 8)
+# Match enum cb_error_stage in protocol.h. A fixture-level rejection is not
+# a transport failure or successful observation of a credential transition.
+ENTRY, GROUP_SETUP, THREAD, PROTOCOL, FORK, MUTATION, WAIT, FINAL = range(1, 9)
+ERROR_STAGES = {
+    ENTRY: "entry", GROUP_SETUP: "group-setup", THREAD: "thread",
+    PROTOCOL: "protocol", FORK: "fork", MUTATION: "mutation",
+    WAIT: "wait", FINAL: "final",
+}
 PTRACE_CONT = 7
 PTRACE_SETOPTIONS = 0x4200
 PTRACE_GETEVENTMSG = 0x4201
@@ -167,6 +175,8 @@ def decode(data, nonce):
     values = struct.unpack(f"!{WORDS}I", data[:WORDS * 4])
     if values[:2] != (MAGIC, VERSION) or values[2] not in range(MAIN, ERROR + 1):
         raise Failure("Unrecognized fixture record")
+    if values[2] == ERROR and (values[11] not in ERROR_STAGES or not values[3]):
+        raise Failure("Invalid fixture rejection stage or error")
     count = values[10]
     if count > GROUPS:
         if values[2] != ERROR or count != 0xffffffff:
@@ -360,8 +370,11 @@ class Controller:
         result = decode(bytes(data), self.nonce)
         if result["kind"] == ERROR:
             self.report["observations"]["fixture_error"] = result
-            raise Failure(f"Guest fixture rejected stage {result['detail']} (errno {result['error']})",
-                          "not_reached" if result["detail"] <= 3 and not self.traced else "failed")
+            stage = ERROR_STAGES[result["detail"]]
+            self.event(f"fixture-{stage}-rejected")
+            raise Failure(f"Guest fixture rejected {stage} (stage {result['detail']}, errno {result['error']})",
+                          "not_reached" if result["detail"] in (ENTRY, GROUP_SETUP, THREAD)
+                          and not self.traced else "failed")
         return result
 
     def accept(self):

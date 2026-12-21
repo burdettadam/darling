@@ -15,6 +15,14 @@ test -x "$ld"
 ln -s "$ld" "$out/ld"
 test -f "$root/lib/libdarling-accelerate.so"
 test -f "$root/System/Library/Frameworks/Accelerate.framework/Accelerate"
+# Direct vDSP must not import the guest-to-ELF loader. The vDSP public
+# suites below then demonstrate that the linked PocketFFT path actually runs.
+vdsp="$root/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib"
+llvm-nm -u "$vdsp" >"$out/vdsp-imports"
+if grep -E '(_elfcalls|_da_fft_(complex|real))$' "$out/vdsp-imports"; then
+  echo "Unexpected external FFT/loader import in direct vDSP" >&2
+  exit 1
+fi
 A="$PWD/src/frameworks/Accelerate/vecLib"
 compile_run() {
   local name=$1 source=$2
@@ -33,6 +41,7 @@ compile_run gemm-dft tools/accelerate/public-test.c
 compile_run lapack "$A/LAPACK/tests/lapack_newlapack.c"
 compile_run blas "$A/BLAS/tests/blas_newlapack.c"
 compile_run vdsp "$A/vDSP/tests/vDSPTest.c"
+compile_run dft-concurrency tools/accelerate/dft-concurrency-test.c
 compile_run vimage tools/accelerate/guest-vimage-test.c
 compile_run vimage-fill tests/src/vimage_buffer_fill_argb8888.c
 compile_run vimage-legacy tests/src/vimage_legacy_convert.c

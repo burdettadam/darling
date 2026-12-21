@@ -217,16 +217,37 @@ int main(int argc, char **argv)
         perror("FAIL: fork-boundary controller connection");
         return 1;
     }
-    image_fd = open(argv[0], O_RDONLY | O_NOFOLLOW);
-    if (pthread_main_np() != 1 || pthread_threadid_np((pthread_t)0, &tid) ||
-        tid > UINT32_MAX || tid != (uint64_t)getpid() ||
-        observe(&value, (uint32_t)tid) < 0 ||
-        value.ruid != ordinary_uid || value.euid != 0 ||
-        value.rgid != ordinary_gid || value.egid != 0 ||
-        image_fd < 0 || fstat(image_fd, &metadata) < 0 ||
-        !S_ISREG(metadata.st_mode) || metadata.st_uid != 0 || metadata.st_gid != 0 ||
-        (metadata.st_mode & 07777) != 06755) {
-        result = fail_record(main_fd, CB_E_ENTRY, errno);
+    /* Distinguish a failed guest identity assertion from a failed API.
+     * pthread_threadid_np returns its error directly, not through errno. */
+    int entry_error = 0;
+    const char *entry_check = NULL;
+    if (pthread_main_np() != 1) {
+        entry_check = "main thread";
+        entry_error = EINVAL;
+    } else if ((entry_error = pthread_threadid_np((pthread_t)0, &tid)) != 0) {
+        entry_check = "thread-id observation";
+    } else if (tid > UINT32_MAX || tid != (uint64_t)getpid()) {
+        entry_check = "main thread identity";
+        entry_error = EINVAL;
+    } else if (observe(&value, (uint32_t)tid) < 0) {
+        entry_check = "credential snapshot";
+        entry_error = errno ? errno : EINVAL;
+    } else if (value.ruid != ordinary_uid || value.euid != 0 ||
+               value.rgid != ordinary_gid || value.egid != 0) {
+        entry_check = "guest entry identity";
+        entry_error = EINVAL;
+    } else if ((image_fd = open(argv[0], O_RDONLY | O_NOFOLLOW)) < 0 ||
+               fstat(image_fd, &metadata) < 0) {
+        entry_check = "fixture metadata observation";
+        entry_error = errno ? errno : EINVAL;
+    } else if (!S_ISREG(metadata.st_mode) || metadata.st_uid != 0 ||
+               metadata.st_gid != 0 || (metadata.st_mode & 07777) != 06755) {
+        entry_check = "fixture metadata assertion";
+        entry_error = EINVAL;
+    }
+    if (entry_check) {
+        fprintf(stderr, "FAIL: fork-boundary entry check: %s\n", entry_check);
+        result = fail_record(main_fd, CB_E_ENTRY, entry_error);
         goto done;
     }
     close(image_fd);

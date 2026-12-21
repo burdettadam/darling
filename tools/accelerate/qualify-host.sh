@@ -12,7 +12,7 @@ if command -v ldconfig >/dev/null; then ldconfig -p | grep -E "lib(openblas|lapa
 cc=${CC:-cc}
 cxx=${CXX:-c++}
 "$cxx" -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -pthread \
-  -ffp-contract=off -Wl,--no-undefined "$B/backend.cpp" -ldl -o "$out/libdarling-accelerate.so"
+  -ffp-contract=off -Wl,--no-undefined "$B/backend.cpp" "$B/pocketfft-adapter.cpp" -ldl -o "$out/libdarling-accelerate.so"
 "$cc" -O2 -I"$B" tools/accelerate/backend-test.c -L"$out" -ldarling-accelerate -lm -o "$out/backend"
 "$out/backend"
 inc=(-DDARLING_ACCELERATE_BACKENDS=1 -I"$B")
@@ -43,3 +43,26 @@ done
 "$cc" -O2 "${inc[@]}" -I"$BLAS/include" -I"$V/include" tools/accelerate/public-test.c \
   "$BLAS/src/cblas_ops.c" "$V/src/fft.c" -lm -ldl -pthread -o "$out/public"
 "$out/public"
+
+# The direct profile deliberately has no ELF backend dispatch in fft.c.
+# Compile its C and C++ translation units separately, like the guest target.
+"$cxx" -std=c++14 -O2 -ffp-contract=off -fvisibility=hidden -fvisibility-inlines-hidden \
+  -DDARLING_ACCELERATE_DIRECT_POCKETFFT=1 -c "$B/pocketfft-adapter.cpp" -o "$out/pocketfft.o"
+"$cc" -O2 -DDARLING_ACCELERATE_DIRECT_POCKETFFT=1 -I"$B" -I"$V/include" \
+  -c "$V/src/fft.c" -o "$out/fft-direct.o"
+nm -u "$out/fft-direct.o" >"$out/direct-imports"
+grep -E ' U da_fft_complex$' "$out/direct-imports"
+grep -E ' U da_fft_real$' "$out/direct-imports"
+if grep -E ' U (dlopen|dlsym)$' "$out/direct-imports"; then exit 1; fi
+for unit in arith conv convert extrema reduce biquad biquadm; do
+  "$cc" -O2 -I"$V/include" -c "$V/src/$unit.c" -o "$out/$unit.o"
+done
+"$cc" -O2 -I"$V/include" -c "$V/tests/vDSPTest.c" -o "$out/vdsp-test.o"
+"$cxx" "$out/vdsp-test.o" "$out/fft-direct.o" "$out/pocketfft.o" \
+  "$out"/{arith,conv,convert,extrema,reduce,biquad,biquadm}.o -lm -pthread -o "$out/vdsp-direct"
+# No host provider available in this executable, even via LD_LIBRARY_PATH.
+env -u LD_LIBRARY_PATH "$out/vdsp-direct"
+"$cc" -O2 -I"$V/include" -c tools/accelerate/dft-concurrency-test.c -o "$out/dft-concurrency.o"
+"$cxx" "$out/dft-concurrency.o" "$out/fft-direct.o" "$out/pocketfft.o" -lm -pthread -o "$out/dft-concurrency"
+env -u LD_LIBRARY_PATH "$out/dft-concurrency"
+echo "PASS direct PocketFFT vDSP (no ELF backend imports)"

@@ -20,7 +20,12 @@
 #pragma STDC FP_CONTRACT OFF
 
 #include <vDSP/vDSP.h>
+#if defined(DARLING_ACCELERATE_DIRECT_POCKETFFT) && defined(__x86_64__)
+#include "pocketfft-adapter.h"
+#define VDSP_DIRECT_POCKETFFT 1
+#else
 #include "../../../accelerate_backend.h"
+#endif
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -882,6 +887,7 @@ static int dft_decompose_length(vDSP_Length N, vDSP_Length* out_f, unsigned int*
 	return 1;
 }
 
+#if !defined(VDSP_DIRECT_POCKETFFT)
 /* General mixed-radix (f * 2^p, f in {1, 3, 5, 15}) complex DFT fallback. */
 static void dft_zop_general(const float* Ir, const float* Ii, float* Or, float* Oi,
                             vDSP_Length N, vDSP_DFT_Direction dir)
@@ -1031,6 +1037,8 @@ static void dft_zrop_general(const float* Ir, const float* Ii, float* Or, float*
 	free(zi);
 }
 
+#endif // legacy general DFT kernels
+
 vDSP_DFT_Setup vDSP_DFT_zop_CreateSetup(vDSP_DFT_Setup __Previous, vDSP_Length __Length, vDSP_DFT_Direction __Direction)
 {
 	(void) __Previous;
@@ -1089,8 +1097,14 @@ void vDSP_DFT_Execute(vDSP_DFT_Setup __Setup, const float* __Ir, const float* __
 			vdsp_dft_zop_exact(__Ir, __Ii, __Or, __Oi, N, (int) dir);
 			return;
 		}
+#ifdef VDSP_DIRECT_POCKETFFT
+        // Like the old allocation-based fallback, leave output unchanged on
+        // allocation failure. No ELF loading or alternate kernel is needed.
+        (void) da_fft_complex(N, 1, dir == vDSP_DFT_FORWARD, __Ir, __Ii, __Or, __Oi);
+#else
 		if (!DA_TRY(fft_complex, N, 1, dir == vDSP_DFT_FORWARD, __Ir, __Ii, __Or, __Oi))
 			dft_zop_general(__Ir, __Ii, __Or, __Oi, N, dir);
+#endif
 	}
 	else
 	{
@@ -1111,7 +1125,13 @@ void vDSP_DFT_Execute(vDSP_DFT_Setup __Setup, const float* __Ir, const float* __
 			memcpy(__Oi, ti, half * sizeof(float));
 			return;
 		}
+#ifdef VDSP_DIRECT_POCKETFFT
+        // Like the old allocation-based fallback, leave output unchanged on
+        // allocation failure. No ELF loading or alternate kernel is needed.
+        (void) da_fft_real(N, 1, dir == vDSP_DFT_FORWARD, __Ir, __Ii, __Or, __Oi);
+#else
 		if (!DA_TRY(fft_real, N, 1, dir == vDSP_DFT_FORWARD, __Ir, __Ii, __Or, __Oi))
 			dft_zrop_general(__Ir, __Ii, __Or, __Oi, N, dir);
+#endif
 	}
 }

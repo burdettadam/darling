@@ -64,6 +64,17 @@ chmod 0777 /mnt/lo/resume/links /mnt/lo/resume/existing
 chown 1000:1000 /mnt/upper/fresh /mnt/upper/resume
 mount -o bind /mnt/lo /mnt/lo
 mount -o remount,bind,ro /mnt/lo
+observe_lower() {
+    # Observe the actual mount, not the requested flags or overlay options.
+    awk '$5 == "/mnt/lo" {
+        print
+        count++
+        if ($4 == "/lo" && $(NF-2) == "ext4" && $6 ~ /(^|,)ro(,|$)/ &&
+            $6 !~ /(^|,)rw(,|$)/) readonly++
+    } END { exit !(count == 1 && readonly == 1) }' /proc/self/mountinfo
+    echo "INDEXED_LOWER_READONLY $1"
+}
+observe_lower initial
 /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs /bin/sh -eu -c '
     cd /mnt/upper/control
     mkdir -m 0555 retry
@@ -134,6 +145,7 @@ for phase in prepare verify; do
     umount "$point"
     awk -v target="$point" '$5 == target { found=1 } END { exit found+0 }' /proc/self/mountinfo
     echo "INDEXED_UNMOUNTED $phase"
+    observe_lower "$phase"
     /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
         /bin/sh /trial/indexed-backing.sh "$phase" </dev/null
     echo "INDEXED_LAYER_CHECK $phase"

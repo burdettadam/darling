@@ -605,6 +605,28 @@ class ContractTests(unittest.TestCase):
             stage.chroot('dracut', ['/usr/bin/dracut'], 180)
             chroot.assert_called_with('dracut', ['/usr/bin/dracut'], 180)
 
+    def test_fast_initrd_benchmark_uses_same_root_and_boots_candidate(self):
+        prepare = api.load('composefs_prepare_initrd_test', HERE / 'vm-prepare.py')
+        stage = prepare.Preparation.__new__(prepare.Preparation)
+        stage.args = SimpleNamespace(initrd_fast_benchmark=True)
+        stage.report = {}
+        with patch.object(stage, 'inside', return_value=Path('/boot/config')), \
+             patch.object(prepare, 'regular', return_value=b'CONFIG_RD_ZSTD=y\n'), \
+             patch.object(prepare.shared.Preparation, 'chroot') as chroot:
+            args = ['/usr/bin/dracut', '--force', '/boot/initrd']
+            stage.chroot('dracut', args, 180)
+            calls = [call.args for call in chroot.call_args_list]
+            self.assertEqual([call[0] for call in calls],
+                ['dracut-baseline-first', 'dracut-fast-first', 'dracut-baseline-second', 'dracut'])
+            self.assertEqual(calls[0][1], calls[2][1])
+            self.assertEqual(calls[1][1], calls[3][1])
+            self.assertEqual(calls[3][1], args[:-1] + ['--compress', 'zstd -1 -q -T2', args[-1]])
+            self.assertTrue(stage.report['initrd_fast_benchmark'])
+        with patch.object(stage, 'inside', return_value=Path('/boot/config')), \
+             patch.object(prepare, 'regular', return_value=b'CONFIG_RD_ZSTD=n\n'):
+            with self.assertRaisesRegex(ValueError, 'kernel lacks zstd'):
+                stage.chroot('dracut', args, 180)
+
     def test_managed_exec_download_join(self):
         for failure in (None, 'download', 'build', 'authority'):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
@@ -704,8 +726,8 @@ class ContractTests(unittest.TestCase):
         self.assertIn('"$NATIVE_CONTRACT_BATCH" == true', batch)
         self.assertIn('available_kib >= 8*1024*1024', batch)
         self.assertIn('$(nproc) >= 4', batch)
-        parallel = re.findall(r'queue_check (server-[^ ]+) sh (.+)', batch)
-        serial = re.findall(r'run_check (server-[^ ]+) sh (.+)', batch)
+        parallel = re.findall(r'queue_check (server-[^ ]+) (?:"\$\{authority_env\[@\]\}" )?sh (.+)', batch)
+        serial = re.findall(r'run_check (server-[^ ]+) (?:"\$\{authority_env\[@\]\}" )?sh (.+)', batch)
         self.assertEqual(len(parallel), 8)
         self.assertEqual(len(serial), 8)
         self.assertEqual(sorted(parallel), sorted(serial))
@@ -713,6 +735,22 @@ class ContractTests(unittest.TestCase):
         self.assertIn('join_checks', batch)
         self.assertIn('Native contract batch elapsed:', batch)
         self.assertIn('if (( status != 0 )); then failed=1; fi', focused)
+
+    def test_authority_compiler_reuse_isolated_from_benchmarks(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        focused = workflow.split('      - name: Run focused Server', 1)[1].split('      - name:', 1)[0]
+        setup = focused.split('authority_env=()', 1)[1].split('batch_started=$SECONDS', 1)[0]
+        self.assertIn(' "$NATIVE_COMPILER_CACHE" == true', setup)
+        self.assertIn('"$OPTIMIZATION_LANE" == ""', setup)
+        self.assertIn('authority-cache.XXXXXXXX', setup)
+        self.assertIn('compiler_check = content', setup)
+        self.assertIn('direct_mode = false', setup)
+        self.assertIn('hard_link = false', setup)
+        self.assertIn('sloppiness =', setup)
+        for worker in ('run_check', 'queue_check'):
+            self.assertIn(worker + ' server-filesystem-authority "${authority_env[@]}" sh', focused)
+        self.assertEqual(focused.count('"${authority_env[@]}" sh'), 2)
+        self.assertIn('rm -rf -- "$authority_cache"', focused)
 
     def test_managed_exec_host_inputs_preserve_kernel_binding(self):
         config = (b'CONFIG_FS_VERITY=y\nCONFIG_OVERLAY_FS=m\nCONFIG_EROFS_FS=m\n'
@@ -1070,6 +1108,7 @@ class ContractTests(unittest.TestCase):
                 ('push', critical, critical_lanes),
                 ('push', critical + ' [ci timing-profile-only]', ['timing-profile']),
                 ('push', critical + ' [ci authority-cache-only]', ['authority-cache']),
+                ('push', critical + ' [ci initrd-fast-only]', ['initrd-fast']),
                 ('push', '[ci critical-path-benchmark]', ['']),
                 ('push', critical + ' [ci ordinary-group]', ['']),
                 ('workflow_dispatch', critical, ['']),
@@ -1193,7 +1232,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in ('icu-pipe', 'cmake-cache', 'server-cache') else '')
                 self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
         for lane in ('critical-baseline', 'icu-pch', 'libcxx-cache', 'server-objects',
-                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache'):
+                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache', 'initrd-fast'):
             with self.subTest(critical_lane=lane):
                 def selected(key):
                     return evaluate(key, 'push', 'selected',

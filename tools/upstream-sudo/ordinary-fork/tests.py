@@ -261,12 +261,14 @@ entry_probe "$1" launch "$2" || exit $?
     def test_indexed_guest_requires_mount_and_both_phases(self):
         mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
                  '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
+        lower = '49 2 7:0 /lo /mnt/lo ro,relatime - ext4 /dev/loop0 rw'
         records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_RUNTIME_INITIAL', 'INDEXED_REFRESH_RETAINED', 'INDEXED_WARM_STOPPED',
+                   lower, 'INDEXED_LOWER_READONLY initial',
                    'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY']
         for phase in ('prepare', 'verify'):
             if phase == 'verify':
                 records.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_UNMOUNTED prepare',
-                                'INDEXED_RESUME_AFTER_COPY_UP', 'INDEXED_LAYER_CHECK prepare', mount, 'INDEXED_RESUMED_STAT'])
+                                lower, 'INDEXED_LOWER_READONLY prepare', 'INDEXED_RESUME_AFTER_COPY_UP', 'INDEXED_LAYER_CHECK prepare', mount, 'INDEXED_RESUMED_STAT'])
             records.append('INDEXED_SYSTEM_TOOLS ' + phase)
             records.append('INDEXED_SYSTEM_BUNDLES ' + phase)
             records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
@@ -285,15 +287,24 @@ entry_probe "$1" launch "$2" || exit $?
             for case in ('persistence', 'copy-up', 'copy-up-links', 'fresh-links', 'resumed-links'):
                 records.append('OWNERSHIP_PERSISTENCE_RESULT case=%s phase=%s checks=13 failures=0' %
                                (case, phase))
-        complete = serial([*records[:7], mount, 'INDEXED_REFRESH_RETRIED', 'INDEXED_ATTACHED_STAT', *records[7:],
+        complete = serial([*records[:9], mount, 'INDEXED_REFRESH_RETRIED', 'INDEXED_ATTACHED_STAT', *records[9:],
                            'INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_UNMOUNTED verify',
-                           'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
+                           lower, 'INDEXED_LOWER_READONLY verify', 'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                            'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_ORDINARY_EDIT', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
         views = validate_indexed(BOOT, complete)
         self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000],
                                            'control/retry/nested': [1000, 1000], 'fresh/links': [0, 0], 'resume/links': [0, 0]})
-        for changed in (complete.replace(b'index=on', b'index=off'),
+        for changed in (complete.replace(lower.encode(), lower.replace(' ro,', ' rw,').encode(), 1),
+                        complete.replace(lower.encode(), lower.replace('/lo /mnt/lo', '/wrong /mnt/lo').encode(), 1),
+                        complete.replace(lower.encode(), lower.replace('49 2', '50 2').encode(), 1),
+                        complete.replace(lower.encode(), lower.replace('ro,relatime -', 'ro,relatime shared:7 -').encode(), 1),
+                        complete.replace(lower.encode(), b'', 1),
+                        complete.replace(b'INDEXED_LOWER_READONLY verify', b'INDEXED_LOWER_READONLY prepare'),
+                        complete.replace(lower.encode(), lower.encode() + b'\r\n' + lower.encode(), 1),
+                        complete.replace(lower.encode() + b'\r\nINDEXED_LOWER_READONLY initial',
+                                         b'INDEXED_LOWER_READONLY initial\r\n' + lower.encode()),
+                        complete.replace(b'index=on', b'index=off'),
                         complete.replace(b'index=on', b'index=on,index=off'),
                         complete.replace(b'index=on', b'index=only'),
                         complete.replace(b'lowerdir=/mnt/lo', b'lowerdir=/mnt/lo-old'),
