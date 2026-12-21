@@ -200,6 +200,7 @@ jobs:
             ContractTests.test_native_filesystem_parallel_experiment_keeps_both_checks_and_serial_fallback \
             ContractTests.test_native_batch_retains_every_serial_contract \
             ContractTests.test_vm_host_overlap_starts_probe_before_authority_and_joins \
+            ContractTests.test_host_apt_failover_preserves_package_and_qualification_contract \
             ContractTests.test_hosted_kvm_refresh_runs_inside_lock_before_boot \
             ContractTests.test_prefetched_crates_marker_binds_lock_and_run \
             ContractTests.test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs
@@ -241,10 +242,12 @@ jobs:
           if [[ "$SHARE_UPSTREAM" == true && "$PAIR_PARSER" != true ]]; then exit 64; fi
           if [[ ("$SHARE_HELPERS" == true || "$SHARE_INITRD" == true) && "$SHARE_NATIVE" != true ]]; then exit 64; fi
           if [[ ("$SHARE_NATIVE" == true || "$SHARE_CRATES" == true) && "$PAIR_PARSER" != true && "$RELATED_PROFILES" != true ]]; then exit 64; fi
+          bash tools/upstream-sudo/test-ci-host-apt.sh
+          source tools/upstream-sudo/ci-host-apt.sh
           refresh_index=true
           if ! git lfs version; then
-            sudo -n apt-get update
-            sudo -n apt-get install -y --no-install-recommends git-lfs
+            ci_host_apt_fetch update
+            ci_host_apt_install -y --no-install-recommends install git-lfs
             refresh_index=false
           fi
           export refresh_index
@@ -254,24 +257,24 @@ jobs:
           # disjoint write sets. Wait for every worker, including failures.
           bash -euo pipefail <<'PACKAGES' &
           started=$SECONDS
-          if [[ "$refresh_index" == true ]]; then sudo -n apt-get update; fi
-          sudo -n apt-get install -y --no-install-recommends dpkg-dev \
-            erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
-            gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+          source "$GITHUB_WORKSPACE/tools/upstream-sudo/ci-host-apt.sh"
+          if [[ "$refresh_index" == true ]]; then ci_host_apt_fetch update; fi
+          host_packages=(dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev
+            libjitterentropy3-dev qemu-system-x86 qemu-utils gnupg gpgv curl e2fsprogs
+            acl clang cmake make bison flex libxml2-dev patchelf)
+          if [[ "$MANAGED_EXEC_PROFILE" == fork || "$MANAGED_EXEC_PROFILE" == birth ]]; then
+            host_packages+=(busybox-static cpio zstd)
+          fi
+          if [[ "$CORE_GENERATOR" == ninja ]]; then host_packages+=(ninja-build); fi
+          if [[ "$NATIVE_COMPILER_CACHE" == true ]]; then host_packages+=(ccache); fi
+          # Resolve the same host packages together, eliminating extra APT
+          # transactions. A bounded fetch may fail over before dpkg starts.
+          ci_host_apt_install -y --no-install-recommends install "${host_packages[@]}"
           # Let APT resolve the checked-in control file directly. No dummy
           # package or buildinfo generation is needed on this fresh runner.
           cd "$GITHUB_WORKSPACE"
-          sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
+          ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
           dpkg-checkbuilddeps debian/control
-          if [[ "$MANAGED_EXEC_PROFILE" == fork || "$MANAGED_EXEC_PROFILE" == birth ]]; then
-            sudo -n apt-get install -y --no-install-recommends busybox-static cpio zstd
-          fi
-          if [[ "$CORE_GENERATOR" == ninja ]]; then
-            sudo -n apt-get install -y --no-install-recommends ninja-build
-          fi
-          if [[ "$NATIVE_COMPILER_CACHE" == true ]]; then
-            sudo -n apt-get install -y --no-install-recommends ccache
-          fi
           sudo -n apt-get clean
           rustup toolchain install 1.100.1 --profile minimal
           bash tools/upstream-sudo/ci-kvm-ready.sh

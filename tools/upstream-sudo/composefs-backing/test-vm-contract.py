@@ -1184,6 +1184,29 @@ class ContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 api.coordinated_boot_command(work, argv, 110, lock)
 
+    def test_host_apt_failover_preserves_package_and_qualification_contract(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        prepare = workflow.split('      - name: Prepare dependencies and recursive sources in parallel', 1)[1].split('      - name:', 1)[0]
+        self.assertIn('bash tools/upstream-sudo/test-ci-host-apt.sh', prepare)
+        self.assertIn('source "$GITHUB_WORKSPACE/tools/upstream-sudo/ci-host-apt.sh"', prepare)
+        self.assertIn('ci_host_apt_fetch update', prepare)
+        self.assertIn('ci_host_apt_install -y --no-install-recommends install git-lfs', prepare)
+        self.assertIn('ci_host_apt_install -y --no-install-recommends install "${host_packages[@]}"', prepare)
+        self.assertIn('ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./', prepare)
+        self.assertIn('dpkg-checkbuilddeps debian/control', prepare)
+        packages = re.search(r'host_packages=\(([^)]+)\)', prepare).group(1).split()
+        self.assertCountEqual(packages, ('dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev '
+            'libjitterentropy3-dev qemu-system-x86 qemu-utils gnupg gpgv curl e2fsprogs acl clang cmake '
+            'make bison flex libxml2-dev patchelf').split())
+        self.assertIn('host_packages+=(busybox-static cpio zstd)', prepare)
+        self.assertIn('host_packages+=(ninja-build)', prepare)
+        self.assertIn('host_packages+=(ccache)', prepare)
+        self.assertNotIn('sudo -n apt-get install', prepare)
+        self.assertIn('rustup toolchain install 1.100.1 --profile minimal', prepare)
+        self.assertIn('bash tools/upstream-sudo/ci-kvm-ready.sh', prepare)
+        self.assertIn('if wait "$pid"; then', prepare)
+        self.assertIn('git diff --cached --exit-code', prepare)
+
     def test_hosted_kvm_refresh_runs_inside_lock_before_boot(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'related-profiles'
