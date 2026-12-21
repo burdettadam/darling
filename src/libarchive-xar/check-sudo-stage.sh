@@ -3,7 +3,7 @@
 set -euo pipefail
 [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_REPOSITORY" == burdettadam/darling ]]
 case "$GITHUB_REF" in
-    refs/heads/work/libarchive-modernization|refs/heads/work/sudo-xar-integration|refs/heads/work/archive-consolidation|refs/heads/work/archive-sudo-qualification) ;;
+    refs/heads/work/libarchive-modernization|refs/heads/work/sudo-xar-integration|refs/heads/work/archive-consolidation|refs/heads/work/archive-sudo-qualification|refs/heads/work/archive-sudo-cleanup) ;;
     *) exit 1 ;;
 esac
 work=$(mktemp -d "$RUNNER_TEMP/xar-sudo.XXXXXX")

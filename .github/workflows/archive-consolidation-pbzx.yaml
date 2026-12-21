@@ -1,18 +1,20 @@
-name: Experimental PBZX qualification
+name: Pinned PBZX qualification
 on:
   push:
-    branches: [work/archive-sudo-qualification]
+    branches: [work/archive-sudo-cleanup]
     paths:
       - src/libarchive-xar/pbzx-qualification/**
       - src/libarchive-xar/payload-candidate/**
       - src/libarchive-xar/CMakeLists.txt
+      - src/external/libarchive-upstream
+      - src/external/installer
       - .github/workflows/archive-consolidation-pbzx.yaml
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   pbzx-host:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-qualification'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-cleanup'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -28,5 +30,5 @@ jobs:
               { sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update &&
                 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y --no-install-recommends liblzma-dev; }
           fi
-      - name: Qualify the experimental PBZX patch and payload regressions
+      - name: Qualify the published PBZX pin and payload regressions
         run: sh src/libarchive-xar/pbzx-qualification/qualify-pinned.sh

@@ -1,13 +1,16 @@
 name: Guest archive consolidation
 on:
   push:
-    branches: [work/archive-sudo-qualification]
+    branches: [work/archive-sudo-cleanup]
     paths:
       - .github/workflows/archive-consolidation-guest.yaml
       - src/libarchive-xar/CMakeLists.txt
-      - src/libarchive-xar/pbzx-qualification/StagePBZX.cmake
-      - src/libarchive-xar/payload-candidate/StageInstaller.cmake
-      - src/libarchive-xar/payload-candidate/installer-cutover.patch
+      - src/external/libarchive-upstream
+      - src/external/installer
+      - src/CMakeLists.txt
+      - src/unxip/CMakeLists.txt
+      - src/libarchive-xar/payload-candidate/**
+      - src/libarchive-xar/pbzx-qualification/**
       - src/unxip/xip_extract_cpio_archive.c
   workflow_dispatch:
 permissions:
@@ -17,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   guest:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-qualification'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-cleanup'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 240
@@ -42,6 +45,11 @@ jobs:
           bash tools/upstream-sudo/pull-submodule-lfs.sh
           test ! -e src/external/xar/xar/lib
           test ! -e src/external/installer/src/archive/ArchivedFileReader.cpp
+          for legacy in CPIOArchive GzipReader PbzxReader; do
+            test ! -e "src/external/installer/src/archive/$legacy.cpp"
+            test ! -e "src/external/installer/src/archive/$legacy.h"
+          done
+          test ! -e src/unxip/xip_extract_cpio.c
           git submodule status --recursive > "$RUNNER_TEMP/pins"
           awk '/^[^ ]/ {print; bad=1} END {exit bad || !NR}' "$RUNNER_TEMP/pins"
       - name: Configure consolidated installer and XIP targets
@@ -50,7 +58,6 @@ jobs:
           cmake -S . -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
             -DCOMPONENTS=stock,jsc -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF \
             -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON -DDARLING_XAR_TESTS=ON \
-            -DDARLING_ARCHIVE_CONSOLIDATION=ON -DDARLING_ARCHIVE_CONSOLIDATION_INSTALLER=ON \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
           python3 - "$RUNNER_TEMP/build/compile_commands.json" <<'PY'
           import json,sys
@@ -60,16 +67,16 @@ jobs:
           for name in ('archive_read_support_filter_pbzx.c','archive_read_support_filter_all.c',
                        'archive_read_support_filter_by_code.c','archive_read_append_filter.c'):
               matches=[c for c in backend if Path(c['file']).name == name]
-              if len(matches)!=1 or '/pbzx-stage/libarchive/' not in matches[0]['file']:
+              if len(matches)!=1 or '/external/libarchive-upstream/libarchive/' not in matches[0]['file']:
                   raise SystemExit(f'Unexpected guest source selection: {name}')
-          print('PASS: one compiled guest copy of each patched PBZX unit')
+          print('PASS: one compiled guest copy of each pinned PBZX unit')
           for target in ('installer', 'InstallerApp'):
               entries=[c for c in commands if f'CMakeFiles/{target}.dir/' in c['command']]
               names=[Path(c['file']).name for c in entries]
               for name in ('LibarchivePayload.cpp','PayloadHardlinks.cpp','Installer.cpp'):
                   assert names.count(name)==1, (target,name,names.count(name))
               assert not {'GzipReader.cpp','CPIOArchive.cpp','PbzxReader.cpp'}.intersection(names), target
-              assert all('/archive-installer-stage/' in c['file'] for c in entries if Path(c['file']).name in ('LibarchivePayload.cpp','PayloadHardlinks.cpp','Installer.cpp')), target
+              assert all('/external/installer/' in c['file'] for c in entries if Path(c['file']).name in ('LibarchivePayload.cpp','PayloadHardlinks.cpp','Installer.cpp')), target
           xip=[Path(c['file']).name for c in commands if 'CMakeFiles/xip_extract_cpio.dir/' in c['command']]
           assert xip==['xip_extract_cpio_archive.c'], xip
           print('PASS: CLI, GUI and XIP use only consolidated readers')

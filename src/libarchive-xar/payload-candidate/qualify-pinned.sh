@@ -4,7 +4,7 @@ set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 root=$(CDPATH= cd -- "$here/../../.." && pwd)
 release="$root/src/external/libarchive-upstream"
-test "$(git -C "$release" rev-parse HEAD)" = e41fe436f23551ac79c6702f91dc00f161e93b1f
+test "$(git -C "$release" rev-parse HEAD)" = 3b4887af7c0dbe554f5ba6e09e87eb4e9b47f195
 test -f "$root/src/external/installer/src/archive/Reader.h"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM

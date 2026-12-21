@@ -5,8 +5,8 @@ set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-${CXX:-c++} -std=c++11 -Wall -Wextra -Werror ${CXXFLAGS:-} -Isrc/archive -I../../external/installer/src/archive \
-    src/archive/LibarchivePayload.cpp tests/payload-probe.cpp \
+${CXX:-c++} -std=c++11 -Wall -Wextra -Werror ${CXXFLAGS:-} -I../../external/installer/src/archive \
+    ../../external/installer/src/archive/LibarchivePayload.cpp tests/payload-probe.cpp \
     ${LDLIBS:--larchive} -o "$tmp/probe"
 python3 tests/payload-fixtures.py "$tmp/fixtures"
 if [ "${PBZX_EXPERIMENTAL:-0}" = 1 ]; then

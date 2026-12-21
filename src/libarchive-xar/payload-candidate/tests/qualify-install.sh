@@ -4,9 +4,14 @@ set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-sh "$here/prepare-installer.sh" "$tmp/installer"
-sh "$here/tests/check-installer-stage.sh" "$tmp/installer"
-src="$tmp/installer/src/archive"
+root=$(CDPATH= cd -- "$here/../../.." && pwd)
+release="$root/src/external/installer"
+test "$(git -C "$release" rev-parse HEAD)" = d82acbf17e1960ccfbd922bdd8e25a68fa3604d5
+src="$release/src/archive"
+for legacy in CPIOArchive GzipReader PbzxReader; do
+    test ! -e "$src/$legacy.cpp"
+    test ! -e "$src/$legacy.h"
+done
 ${CXX:-c++} -std=c++11 -Wall -Wextra -Werror -I"$src" \
     "$src/PayloadHardlinks.cpp" "$here/tests/hardlink-install-test.cpp" -o "$tmp/fs-probe"
 mkdir "$tmp/fs"

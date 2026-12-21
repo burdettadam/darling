@@ -5,7 +5,6 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 build=$(CDPATH= cd -- "$1" && pwd)
 mkdir -p "$2"
 work=$(CDPATH= cd -- "$2" && pwd)
-grep -Fx 'DARLING_ARCHIVE_CONSOLIDATION_INSTALLER:BOOL=ON' "$build/CMakeCache.txt"
 cmp "$build/src/external/installer/installer" /usr/libexec/darling/usr/bin/installer
 python3 "$here/tests/payload-fixtures.py" "$work"
 python3 "$here/../pbzx-qualification/tests/pbzx-cpio-fixtures.py" "$work"

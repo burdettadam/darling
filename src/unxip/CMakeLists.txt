@@ -2,13 +2,8 @@ project(unxip)
 
 add_definitions(-nostdinc)
 
-if(DARLING_ARCHIVE_CONSOLIDATION)
-    add_darling_executable(xip_extract_cpio xip_extract_cpio_archive.c)
-    target_link_libraries(xip_extract_cpio system darling_xar_archive)
-else()
-    add_darling_executable(xip_extract_cpio xip_extract_cpio.c)
-    target_link_libraries(xip_extract_cpio system lzma xar)
-endif()
+add_darling_executable(xip_extract_cpio xip_extract_cpio_archive.c)
+target_link_libraries(xip_extract_cpio system darling_xar_archive)
 
 install(TARGETS xip_extract_cpio DESTINATION libexec/darling/usr/libexec
 	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE

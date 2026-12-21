@@ -1,7 +1,7 @@
 name: Archive consolidation host qualification
 on:
   push:
-    branches: [work/archive-sudo-qualification]
+    branches: [work/archive-sudo-cleanup]
     paths:
       - src/libarchive-xar/payload-candidate/**
       - .github/workflows/archive-consolidation-host.yaml
@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   pinned-host:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-qualification'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-sudo-cleanup'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
