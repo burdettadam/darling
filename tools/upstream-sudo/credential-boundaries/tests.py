@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import socket
 import stat
 import struct
@@ -83,6 +84,26 @@ class ProtocolAndSources(unittest.TestCase):
         self.assertEqual(failure.exception.status, "failed")
         self.assertEqual(instance.report["stage"], "fixture-mutation-rejected")
         self.assertEqual(instance.report["observations"]["fixture_error"]["detail"], 6)
+
+    def test_cleanup_exits_do_not_replace_execution_failure_stage(self):
+        instance = controller.Controller(mock.Mock(), "a" * 64, {}, {}, {}, [])
+        launcher = mock.Mock(pid=999)
+        def reject():
+            instance.traced.update((123, 124))
+            instance.event("fixture-mutation-rejected")
+            raise controller.Failure("synthetic mutation rejection")
+        with mock.patch.object(instance, "accept", side_effect=reject), \
+                mock.patch.object(controller.os, "kill"), \
+                mock.patch.object(controller.os, "waitpid",
+                                  side_effect=lambda pid, flags: (pid, signal.SIGKILL)):
+            report = instance.execute(launcher)
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["error"], "synthetic mutation rejection")
+        self.assertEqual(report["stage"], "fixture-mutation-rejected")
+        self.assertTrue(report["cleanup"]["completed"])
+        self.assertEqual(report["native_exits"], {"123": -signal.SIGKILL, "124": -signal.SIGKILL})
+        self.assertEqual([event["event"] for event in report["events"]],
+                         ["fixture-mutation-rejected", "native-exit", "native-exit"])
 
     def test_invalid_fixture_error_stage_does_not_claim_known_rejection(self):
         for stage, error in ((0, 22), (9, 22), (1, 0)):

@@ -507,7 +507,11 @@ class Controller:
             self.report["status"] = error.status if isinstance(error, Failure) else "failed"
             self.report["error"] = str(error)
         finally:
+            # Cleanup records exits but must not obscure the execution stage
+            # that determined the result. Cleanup failure is reported separately.
+            execution_stage = self.report["stage"]
             self.cleanup()
+            self.report["stage"] = execution_stage
         return self.report
 
     def cleanup(self):
