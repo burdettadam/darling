@@ -1275,9 +1275,9 @@ class ContractTests(unittest.TestCase):
         icu = cmake.split('STREQUAL "icu-unity2"', 1)[1].split('elseif (', 1)[0]
         self.assertIn('set_target_properties(icucore PROPERTIES UNITY_BUILD ON', icu)
         self.assertIn('UNITY_BUILD_BATCH_SIZE 2', icu)
-        self.assertIn('(utmscale|utrans)', icu)
+        self.assertIn('(utmscale|utrans|uatimezone|ucal)', icu)
         self.assertIn('SKIP_UNITY_BUILD_INCLUSION ON', icu)
-        self.assertIn('ci_icu_separate_count EQUAL 2', icu)
+        self.assertIn('ci_icu_separate_count EQUAL 4', icu)
         self.assertNotIn('target_compile_options', icu)
 
     def test_validated_native_compiler_default_keeps_benchmark_controls_isolated(self):
