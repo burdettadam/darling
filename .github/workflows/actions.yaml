@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: sudo-replacement-${{ github.ref }}
+  # Unrelated pushes can skip this job but still cancel a ref-scoped workflow.
+  group: sudo-replacement-${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
