@@ -96,11 +96,16 @@ find_package(FLEX)
 set(DARLING_SDK_RELATIVE_PATH "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk")
 set(DARLING_ROOT_RELATIVE_TO_SDK "../../../../../..")
 
+include(darling_host_llvm)
 if (NOT DARLING_CROSS_BUILD)
 	add_subdirectory(external/cctools-port/cctools/ld64/src)
 	add_subdirectory(external/cctools-port/cctools/ar)
-	#add_subdirectory(external/cctools-port/cctools/as)
 	add_subdirectory(external/cctools-port/cctools/misc)
+	if (DARLING_LLVM_HOST_COMMANDS)
+		darling_add_llvm_host_commands(
+			"${CMAKE_CURRENT_BINARY_DIR}/external/cctools-port/cctools/ar"
+			"${CMAKE_CURRENT_BINARY_DIR}/external/cctools-port/cctools/misc")
+	endif()
 
 	#add_subdirectory(util)
 	#add_subdirectory(libmach-o)
@@ -115,6 +120,7 @@ else()
 		# The tools were built by an earlier configure and build with the same DARLING_ARCHS (a restored
 		# CI artifact): use them as they are.
 		set(HOST_TOOLS_BUILD_DIR "${DARLING_PREBUILT_TOOLS_DIR}")
+		darling_host_commands_marker("${HOST_TOOLS_BUILD_DIR}" verify)
 		# every tool that is copied or imported below: a missing one would otherwise be skipped by a copy
 		# that is not checked, or fail much later in the build
 		foreach(tool
@@ -145,6 +151,10 @@ else()
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/external/cctools-port/cctools/ld64/src\" ld64)
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/external/cctools-port/cctools/ar\" ar)
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/external/cctools-port/cctools/misc\" misc)
+	if (DARLING_LLVM_HOST_COMMANDS)
+		include(\"${CMAKE_SOURCE_DIR}/cmake/darling_host_llvm.cmake\")
+		darling_add_llvm_host_commands(\"\${CMAKE_BINARY_DIR}/ar\" \"\${CMAKE_BINARY_DIR}/misc\")
+	endif()
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/buildtools\" buildtools)
 	add_subdirectory(\"${CMAKE_CURRENT_SOURCE_DIR}/libelfloader/wrapgen\" wrapgen)
 	add_executable(rtsig \"${CMAKE_CURRENT_SOURCE_DIR}/startup/rtsig.c\")
@@ -188,6 +198,8 @@ else()
 				-DTARGET_x86_64=${TARGET_x86_64}
 				-DTARGET_i386=${TARGET_i386}
 				-DADHOC_CODESIGN=${ADHOC_CODESIGN}
+				-DDARLING_LLVM_HOST_COMMANDS=${DARLING_LLVM_HOST_COMMANDS}
+				"-DDARLING_HOST_LLVM_DIR=${DARLING_HOST_LLVM_DIR}"
 				-DDARLING_TOP_DIRECTORY=${CMAKE_SOURCE_DIR}
 			RESULT_VARIABLE host_tools_cfg_res
 		)
@@ -204,6 +216,7 @@ else()
 		if (NOT host_tools_build_res EQUAL 0)
 			message(FATAL_ERROR "Failed to build host tools for cross-compilation")
 		endif()
+		darling_host_commands_marker("${HOST_TOOLS_BUILD_DIR}" write)
 	endif()
 
 	file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ld64/src")
@@ -236,6 +249,15 @@ else()
 	execute_process(COMMAND ${CMAKE_COMMAND} -E copy
 		"${HOST_TOOLS_BUILD_DIR}/misc/lipo"
 		"${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo")
+	if (DARLING_LLVM_HOST_COMMANDS)
+		execute_process(COMMAND ${CMAKE_COMMAND} -E copy
+			"${HOST_TOOLS_BUILD_DIR}/misc/${APPLE_TARGET_TRIPLET_PRIMARY}-otool"
+			"${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/${APPLE_TARGET_TRIPLET_PRIMARY}-otool"
+			RESULT_VARIABLE llvm_otool_copy)
+		if (NOT llvm_otool_copy EQUAL 0)
+			message(FATAL_ERROR "Failed to copy the LLVM host otool adapter")
+		endif()
+	endif()
 
 	execute_process(COMMAND ${CMAKE_COMMAND} -E copy
 		"${HOST_TOOLS_BUILD_DIR}/buildtools/elfdep"

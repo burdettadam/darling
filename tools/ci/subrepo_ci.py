@@ -41,7 +41,7 @@ TRIPLES = {"x86_64": "x86_64-apple-darwin20", "arm64": "aarch64-apple-darwin20",
 # the files of a host-tools-build directory (src/CMakeLists.txt copies them into the build tree)
 HOST_TOOLS = ["ld64/{t}-ld", "ar/{t}-ar", "ar/{t}-ranlib", "misc/lipo", "misc/{t}-install_name_tool",
               "buildtools/elfdep", "buildtools/getuuid", "buildtools/adhoc-sign", "buildtools/iconset2icns",
-              "wrapgen/wrapgen", "rtsig"]
+              "wrapgen/wrapgen", "rtsig", "misc/{t}-otool", "llvm-host-commands"]
 FAT_MAGICS = {b"\xca\xfe\xba\xbe", b"\xbe\xba\xfe\xca", b"\xca\xfe\xba\xbf", b"\xbf\xba\xfe\xca"}
 MACHO_MAGICS = {b"\xfe\xed\xfa\xce", b"\xce\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xcf\xfa\xed\xfe",
                 b"\xca\xfe\xba\xbe", b"\xbe\xba\xfe\xca", b"\xca\xfe\xba\xbf", b"\xbf\xba\xfe\xca"}
@@ -741,7 +741,7 @@ def cmd_configure_args(a):
     modes = {n: cfg["units"][n].get("mode", "install") for n in deps}
     modes.update({n: u.get("mode", "install") for n, u in jobs})
     if any(m == "host-tools" for m in modes.values()):
-        args.append("-DDARLING_CROSS_BUILD=ON")
+        args.extend(["-DDARLING_CROSS_BUILD=ON", "-DDARLING_LLVM_HOST_COMMANDS=ON"])
     if any(cfg["units"][d].get("mode") == "host-tools" for d in deps):
         args.append("-DDARLING_PREBUILT_TOOLS_DIR=" + os.path.abspath(a.tools_dir))
     prebuilt = sorted({cfg["units"][d]["cmake_unit"] for d in deps if cfg["units"][d].get("mode") in IMPORTED_MODES})
