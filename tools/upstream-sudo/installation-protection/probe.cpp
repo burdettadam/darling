@@ -4,6 +4,7 @@
 #include <darlingserver/guest-metadata.hpp>
 #include <darlingserver/protected-installation.hpp>
 #include <darlingserver/prefix-setup.hpp>
+#include <darlingserver/kernel-overlay.hpp>
 #include <cerrno>
 #include <climits>
 #include <cstdio>
