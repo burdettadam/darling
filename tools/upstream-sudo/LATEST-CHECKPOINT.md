@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-21 · Qualification decision and maintainer referral
+
+**NOT_QUALIFIED. Keep production sudo and privilege activation disabled.**
+The upstream source remains at `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+
+| Evidence | Verified scope |
+|---|---|
+| [Full acceptance 50570625126](https://github.com/burdettadam/darling/actions/runs/50570625126) at `11a588695ab6f8ef71ce84c859eea7bf09fd47fd` | 9 passed, 11 failed, 4 unrun. CLI, sudo build and ordinary account checks passed. Guest stat reported `0:0:104755`. Direct sudo stopped before policy evaluation with nonzero effective UID. |
+| [Returning exec 50578162952](https://github.com/burdettadam/darling/actions/runs/50578162952) at `0acebad7e8a29ab6701656efbc89863da23e8ab7` | Native E2BIG observed. The separate ordinary cancellation and retry checks passed. Credential transition qualification remains open. |
+| [Ordinary guest 50762499547](https://github.com/burdettadam/darling/actions/runs/50762499547) at `5c6660f78dcfdfab863c9e70addfbc008b16c5b2` | All 32 waits completed after [interrupted reporting](https://github.com/burdettadam/darling/actions/runs/50758392137). Unmodified sudo refused ordinary execution with launcher and guest exit 1. Both visudo input checks passed. |
+
+**Separate maintainer review required.** Decide which guest ownership records
+and completed image replacement events may establish execution identity.
+The ordinary observer saw `issetugid()` change from 0 to 1 during launcher ID
+setup and remain 1 through direct and shell entry. That observation alone
+does not explain the full run's effective UID. The [saved-ID decision](credential-saved-ids/APPROVED-DEVELOPMENT.md)
+does not authorize privileged execution.
+
+Require one matching source and runtime cohort for [acceptance](acceptance.py),
+including persistent ownership, [fork and exec boundaries](credential-completion/TRANSITION-BOUNDARIES.md),
+direct policy, PAM authentication, authorized commands, normal delivery and rollback.
+Keep host identity and guest isolation unchanged. No approval is recorded here.
+
 ## 2026-12-15 · Managed file ownership verified in the returning guest
 
 **NOT_QUALIFIED**. Production selection and privilege activation remain off.
