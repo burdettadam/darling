@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.13)
+cmake_minimum_required(VERSION 3.14)
 
 SET(CMAKE_SYSTEM_NAME Linux)
 
@@ -38,6 +38,12 @@ else()
 	set(_DARLING_CROSS_DEFAULT OFF)
 endif()
 option(DARLING_CROSS_BUILD "Build the build-time tools for the build machine separately" ${_DARLING_CROSS_DEFAULT})
+# A directory holding the build-time tools of an earlier build (the host-tools-build directory of a
+# DARLING_CROSS_BUILD, for the same DARLING_ARCHS), to use instead of building them again.
+set(DARLING_PREBUILT_TOOLS_DIR "" CACHE PATH "Use the build-time tools already built in this directory")
+if (DARLING_PREBUILT_TOOLS_DIR AND NOT DARLING_CROSS_BUILD)
+	message(FATAL_ERROR "DARLING_PREBUILT_TOOLS_DIR needs DARLING_CROSS_BUILD=ON: only that build takes its tools from a separate directory")
+endif()
 
 # This allows setting the compiler with -DCMAKE_C_COMPILER when configuring.
 if (NOT DEFINED CMAKE_C_COMPILER)
@@ -124,6 +130,8 @@ set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "core")
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
 include(clang_version_check)
 include(InstallSymlink)
+include(darling_guest_metadata)
+include(darling_install_library)
 include(darling_android)
 include(MacroEnsureOutOfSourceBuild)
 include(dsym)
@@ -261,10 +269,16 @@ if (NOT "${_darling_archs_updated}" STREQUAL "${DARLING_ARCHS}")
 endif()
 option(DARLING_BUILD_MACHO
 	"Build the Mach-O part of Darling; OFF builds only the parts that run on Linux (install component core_native)" ON)
+option(DARLING_SKIP_EMPTY_SLICES
+	"Skip, instead of failing on, the libraries none of whose slices is in DARLING_ARCHS (for a build of some slices only)" OFF)
 option(DEBIAN_PACKAGING "Packaging for Debian" OFF)
 option(ENABLE_TESTS "Install in-prefix unit tests" OFF)
 option(REGENERATE_SDK "Regenerate Header Files For Open Source SDK" OFF)
 option(ADHOC_CODESIGN "Ad-hoc sign every Mach-O image Darling builds" ON)
+option(DARLING_PPC "Build a 32-bit PowerPC slice of a whitelist of libraries (needs the GCC toolchain in DARLING_PPC_TOOLCHAIN)" OFF)
+# Declared here for CLI builds, which do not add cocotron; cocotron declares it too for cocotron-only configures, and a
+# second option() is a no-op.
+option(DARLING_REEXPORT_SWIFT_OVERLAYS "Re-export the CoreGraphics, AppKit and Network Swift overlays even without a Swift toolchain in this build" OFF)
 
 # Host-side unit tests, run with ctest from the build directory
 enable_testing()
@@ -285,15 +299,102 @@ find_package(Python3 QUIET COMPONENTS Interpreter)
 if (Python3_Interpreter_FOUND)
 	add_test(NAME submodule_remotes
 		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/submodule-remotes.py)
+	add_subdirectory(tests/quicktime)
 	add_test(NAME swift_toolchain
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/swift-toolchain.py)
 	add_test(NAME install_symlink
 		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/install-symlink.py)
+	add_test(NAME guest_metadata_declarations
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/guest-metadata-declarations.py)
+	# The declaration suite runs many separate CMake projects. Each command
+	# retains its own 25-second limit inside the fixture.
+	set_tests_properties(guest_metadata_declarations PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME framework_resource_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/framework-resource-metadata.py)
+	set_tests_properties(framework_resource_metadata PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME installed_library_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/installed-library-metadata.py)
+	set_tests_properties(installed_library_metadata PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_cctools_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-cctools-metadata.py)
+	set_tests_properties(guest_cctools_metadata PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_runtime_support_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-runtime-support-metadata.py)
+	set_tests_properties(guest_runtime_support_metadata PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_resource_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-resource-metadata.py)
+	set_tests_properties(guest_resource_metadata PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_install_archive
+		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-install-archive.py)
+	set_tests_properties(guest_install_archive PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_install
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-install.py)
+	set_tests_properties(guest_install PROPERTIES TIMEOUT 90 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_certificate_archive
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-certificate-archive.py)
+	set_tests_properties(guest_certificate_archive PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_lzma_archive
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-lzma-archive.py)
+	set_tests_properties(guest_lzma_archive PROPERTIES TIMEOUT 120 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_command_manual_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-command-manual-metadata.py)
+	set_tests_properties(guest_command_manual_metadata PROPERTIES TIMEOUT 90 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_hostcerts_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-hostcerts-metadata.py)
+	set_tests_properties(guest_hostcerts_metadata PROPERTIES TIMEOUT 90 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME framework_install_ownership
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/framework-install-ownership.py)
+	set_tests_properties(framework_install_ownership PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME setcap_installation_staging
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/setcap-install.py)
+	set_tests_properties(setcap_installation_staging PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_metadata_payloads
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/guest-metadata-payloads.py)
+	set_tests_properties(guest_metadata_payloads PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME package_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/package-metadata.py)
+	set_tests_properties(package_metadata PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME package_metadata_triggers
+		COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/package-metadata-triggers.py)
+	set_tests_properties(package_metadata_triggers PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME image_generation_publisher
+		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/image-generation.py)
+	set_tests_properties(image_generation_publisher PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME composefs_installation_selection
+		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/composefs-installation-selection.py)
+	set_tests_properties(composefs_installation_selection PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME complete_image_envelope
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/complete-image-envelope.py)
+	set_tests_properties(complete_image_envelope PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME native_image_publication_control
+		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tools/upstream-sudo/image-generation-native/tests.py)
+	set_tests_properties(native_image_publication_control PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME direct_uninstall
+		COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/direct-uninstall.py)
+	set_tests_properties(direct_uninstall PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME android_layout
 		COMMAND ${CMAKE_COMMAND} -P ${CMAKE_SOURCE_DIR}/tests/android-layout.cmake)
 	add_test(NAME architecture
 		COMMAND ${CMAKE_COMMAND} -P ${CMAKE_SOURCE_DIR}/tests/architecture.cmake)
+	add_test(NAME darling_unit
+		COMMAND ${CMAKE_COMMAND} -P ${CMAKE_SOURCE_DIR}/tests/darling-unit.cmake)
 	add_test(NAME debian_packaging
 		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/debian-packaging.py)
 	# debian-packaging.py exits with 77 when debhelper is not installed
@@ -302,6 +403,15 @@ if (Python3_Interpreter_FOUND)
 		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/rpm-packaging.py)
 	# rpm-packaging.py exits with 77 when rpmspec is not installed
 	set_tests_properties(rpm_packaging PROPERTIES SKIP_RETURN_CODE 77)
+	# classic-gen self-test; exits with 77 when PyYAML or the Multiversal submodule is missing
+	add_test(NAME classic_gen
+		COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tools/classic-gen/test_gen.py
+			${CMAKE_SOURCE_DIR}/src/external/multiversal/defs)
+	set_tests_properties(classic_gen PROPERTIES SKIP_RETURN_CODE 77)
+	add_test(NAME classic_gen_cfm68k
+		COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tools/classic-gen/test_cfm68k.py
+			${CMAKE_SOURCE_DIR}/src/external/multiversal/defs)
+	set_tests_properties(classic_gen_cfm68k PROPERTIES SKIP_RETURN_CODE 77)
 	add_test(NAME target_conditionals
 		COMMAND sh ${CMAKE_SOURCE_DIR}/tests/headers/target-conditionals.sh ${CMAKE_SOURCE_DIR})
 	add_test(NAME carboncore_folders_header
@@ -366,6 +476,19 @@ find_package(Setcap REQUIRED)
 cmake_policy(SET CMP0014 NEW)
 
 generate_architecture()
+include(darling_library_directories)
+darling_install_guest_library_directories()
+
+# Programs are built for the 64-bit slices, so a build of the Mach-O part needs one of them. Only a build
+# of some slices to be joined with the others later (the per-slice CI) may go without.
+if (DARLING_BUILD_MACHO AND NOT DARLING_ARCHS_64BIT AND NOT DARLING_SKIP_EMPTY_SLICES)
+	message(FATAL_ERROR "DARLING_ARCHS (${DARLING_ARCHS}) has no 64-bit slice: Darling's programs are built "
+		"for x86_64 and/or arm64. Add one of them, or set DARLING_SKIP_EMPTY_SLICES=ON for a build of the "
+		"other slices that is joined with a 64-bit one later.")
+endif ()
+
+# The ppc slice of the libraries that have one; nothing happens unless DARLING_PPC is ON
+include(darling_ppc)
 
 # Optional: builds the Swift SDK overlays in src/external/swift when a Swift toolchain is available
 include(swift_toolchain)
@@ -374,15 +497,42 @@ include(darling_swift)
 # Whether this is an Android build; the subdirectories use the result
 darling_host_is_android(DARLING_ANDROID_HOST)
 
-add_subdirectory(src)
+if(NOT DEBIAN_PACKAGING)
+	# For a full direct install, run before payload rules, including src. CMP0082 NEW
+	# (CMake 3.14) preserves this declaration order through subdirectory installs.
+	# Staged (DESTDIR) installs must not touch running instances.
+	install(CODE "if (\"\$ENV{DESTDIR}\" STREQUAL \"\")
+		execute_process(COMMAND bash \"${DARLING_TOP_DIRECTORY}/tools/shutdown-user.sh\" \"\${CMAKE_INSTALL_PREFIX}\"
+			RESULT_VARIABLE DARLING_SHUTDOWN_RESULT)
+		if (NOT DARLING_SHUTDOWN_RESULT STREQUAL \"0\")
+			message(FATAL_ERROR \"Running Darling containers could not be shut down; installation stopped\")
+		endif()
+	endif()")
+endif(NOT DEBIAN_PACKAGING)
 
-verify_sdk_header_include()
-
+# Create the base directories and aliases before component installs use them.
+# CMP0082 NEW preserves this order instead of moving all root rules before src.
 install(DIRECTORY DESTINATION libexec/darling/private)
 install(DIRECTORY DESTINATION libexec/darling/private/etc)
 install(DIRECTORY DESTINATION libexec/darling/private/var)
 install(DIRECTORY DESTINATION libexec/darling/private/tmp)
 install(DIRECTORY DESTINATION libexec/darling/private/var/tmp)
+
+# Shared physical ancestors have one explicit owner in the core catalog, even
+# when their children are installed by cli, gui or core_native. These are
+# authored guest values; native creation/ownership never supplies metadata.
+foreach(guest_directory IN ITEMS
+	Library System System/Library System/Library/LaunchDaemons System/Volumes
+	bin private/var/db private/var/db/timezone sbin
+	usr/bin usr/libexec usr/libexec/darling usr/sbin usr/share)
+	install(DIRECTORY DESTINATION "libexec/darling/${guest_directory}"
+		DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+			GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+		COMPONENT core)
+	darling_declare_guest_metadata(PATH "${guest_directory}" TYPE directory
+		UID 0 GID 0 MODE 0755 COMPONENT core)
+endforeach()
+
 # As on macOS, the shared temporary directories are world-writable with the sticky bit (the install
 # command has no way to name the sticky bit, so it is set afterwards).
 install(CODE "
@@ -448,18 +598,64 @@ InstallSymlink(/usr/share/zoneinfo ${CMAKE_INSTALL_PREFIX}/libexec/darling/priva
 
 install(DIRECTORY DESTINATION libexec/darling/Library/Preferences)
 
-if(NOT DEBIAN_PACKAGING)
-	# only for direct installs; staged (DESTDIR) installs are packaging and must not touch running instances
-	# a container left running would keep using the files being replaced
-	install(CODE "if (\"\$ENV{DESTDIR}\" STREQUAL \"\")
-		execute_process(COMMAND bash \"${DARLING_TOP_DIRECTORY}/tools/shutdown-user.sh\" \"${CMAKE_INSTALL_PREFIX}\"
-			RESULT_VARIABLE DARLING_SHUTDOWN_RESULT)
-		if (NOT DARLING_SHUTDOWN_RESULT STREQUAL \"0\")
-			message(FATAL_ERROR \"Running Darling containers could not be shut down; installation stopped\")
-		endif()
-	endif()")
-endif(NOT DEBIAN_PACKAGING)
+# Explicit intended guest metadata for the literal base-image declarations above.
+# These are physical names in the lower image, not guest aliases: installation
+# through var/root and var/run reaches private/var/root and private/var/run.
+# No metadata is inferred from native ownership, modes, host exports, or names.
+# Unlisted objects (including other producers' implicit parents and the Android-only link) remain
+# outside this partial declaration catalog. Nothing consumes it as authority yet.
+foreach(guest_directory IN ITEMS
+	private private/etc private/var Volumes Volumes/SystemRoot proc
+	private/var/root private/var/run usr usr/local usr/local/share Library/Preferences)
+	darling_declare_guest_metadata(PATH "${guest_directory}" TYPE directory
+		UID 0 GID 0 MODE 0755 COMPONENT core)
+endforeach()
+foreach(guest_directory IN ITEMS private/tmp private/var/tmp)
+	darling_declare_guest_metadata(PATH "${guest_directory}" TYPE directory
+		UID 0 GID 0 MODE 1777 COMPONENT core)
+endforeach()
+darling_declare_guest_metadata(PATH etc TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET private/etc)
+darling_declare_guest_metadata(PATH var TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET private/var)
+darling_declare_guest_metadata(PATH tmp TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET private/tmp)
+darling_declare_guest_metadata(PATH dev TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/dev)
+darling_declare_guest_metadata(PATH private/etc/resolv.conf TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/resolv.conf)
+darling_declare_guest_metadata(PATH private/etc/machine-id TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/machine-id)
+darling_declare_guest_metadata(PATH private/etc/nsswitch.conf TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/nsswitch.conf)
+darling_declare_guest_metadata(PATH System/Volumes/Data TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET ../..)
+darling_declare_guest_metadata(PATH Volumes/DarlingEmulatedDrive TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /)
+darling_declare_guest_metadata(PATH private/var/run/syslog TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /dev/log)
+darling_declare_guest_metadata(PATH private/etc/mtab TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /proc/self/mounts)
+darling_declare_guest_metadata(PATH private/etc/localtime TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/localtime)
+darling_declare_guest_metadata(PATH usr/share/zoneinfo TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/usr/share/zoneinfo)
+darling_declare_guest_metadata(PATH private/var/db/timezone/zoneinfo TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /usr/share/zoneinfo)
+
+add_subdirectory(src)
+
+# Keep the two selected host checks in the same parallel build as the core,
+# even when the rest of the Server test directory is excluded from all.
+option(DARLING_BUILD_MESSAGE_QUEUE_TESTS "Build the two managed exec message queue tests with the core" OFF)
+if (DARLING_BUILD_MESSAGE_QUEUE_TESTS)
+	add_custom_target(darling_message_queue_tests ALL)
+	add_dependencies(darling_message_queue_tests dserver_message_recv_reuse_test dserver_message_send_stall_test)
+endif()
+
+if (DARLING_BUILD_MACHO)
+	verify_sdk_header_include()
+endif()
+
+darling_install_guest_metadata_declarations()
+
+option(DARLING_GENERATE_CLI_IMAGE_DECLARATIONS
+	"Write the CLI image plan for separate verification of a finished private install" OFF)
+if (DARLING_GENERATE_CLI_IMAGE_DECLARATIONS)
+	include(darling_complete_image)
+	darling_generate_cli_image_declarations()
+endif()
+
+# Capture regular-file bytes only after the full ordinary install has completed.
+# Component installs leave a partial declaration set without a payload receipt.
+darling_install_guest_metadata_payloads()
 
 add_custom_target(uninstall
-	COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/uninstall
+	COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/uninstall "${CMAKE_INSTALL_PREFIX}"
 	COMMENT "Uninstall Darling and kernel module")

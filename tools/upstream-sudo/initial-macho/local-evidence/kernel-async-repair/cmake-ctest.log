@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /workspace/scratch/ad610829ee8d/initial-macho-repair/cmake/build
+Test project /workspace/scratch/ad610829ee8d/initial-macho-repair/cmake/build
+    Start 56: darlingserver_kernel_async
+1/1 Test #56: darlingserver_kernel_async .......   Passed    0.10 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.10 sec

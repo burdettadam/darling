@@ -1,0 +1,73 @@
+{
+  "repository": "burdettadam/darlingserver",
+  "parent_commit": "04fca0b245fa390097d953e4212bb5284856433d",
+  "worktree": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+  "source_files": [
+    {
+      "path": "internal-include/darlingserver/image-generation.hpp",
+      "bytes": 5515,
+      "sha256": "640d3550a12a5a74145a067170c411a4e9296b237d1023c3b3fb18b5adda79d8"
+    },
+    {
+      "path": "internal-include/darlingserver/native-generation-transition.hpp",
+      "bytes": 1658,
+      "sha256": "45a21c00d8316dba9706b7d7faa04b0df4b915ea704abd1917a5783c8593b3b0"
+    },
+    {
+      "path": "internal-include/darlingserver/startup-protected-generation.hpp",
+      "bytes": 4394,
+      "sha256": "c7ea928e3155909a65d38649f0d6de48ed6c9d6e48b22f70b0e1fe6528684ee4"
+    },
+    {
+      "path": "src/image-generation.cpp",
+      "bytes": 56780,
+      "sha256": "70dd997ec78f11b1d9f9757a57867b6ff58940c3966ce46dfad929bb6a277161"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 47360,
+      "sha256": "7b66411fafa5bd70dd2a53f2f0a1302a08e188c11382240414bdd6e86d2b3916"
+    },
+    {
+      "path": "tests/host/native_generation_transition_test.cpp",
+      "bytes": 6974,
+      "sha256": "8681b976d7ba131e888c3a3a67784df0c3c1c7481afd9109892efbd5dde0fd85"
+    },
+    {
+      "path": "tests/host/protected_generation_test.cpp",
+      "bytes": 14628,
+      "sha256": "9b3c16f7cf4a40d90ef06bd130a92da3c6b8022c808c88abf5c38d9cfb81b481"
+    },
+    {
+      "path": "tests/host/startup_protected_generation_test.cpp",
+      "bytes": 9964,
+      "sha256": "5e245af7f456072a9965d776319cbef1015247a331c557188b88ff195b0dd772"
+    },
+    {
+      "path": "tests/native-generation-transition.md",
+      "bytes": 9983,
+      "sha256": "07775b394d26434dc61fbdbc3db9bebc29b643c8b8e276f9ea891e9b92b0b962"
+    },
+    {
+      "path": "tests/protected-generation.md",
+      "bytes": 6314,
+      "sha256": "0451ecd50b93ecdd7aaa8808ccf1e92c9b95f49e9d48fd2601165fcba12c1d51"
+    },
+    {
+      "path": "tests/protected-generation.py",
+      "bytes": 2484,
+      "sha256": "677c33754bc29cad1de66dc88b1784eb5d52c35fe5bb9eb880434e50279273a9"
+    },
+    {
+      "path": "tests/run-native-generation-transition.sh",
+      "bytes": 479,
+      "sha256": "8732ec40b6bee1ee37057669ea39ab3fd4edf76d8d975a461ee3fe3f46d3fb99"
+    },
+    {
+      "path": "tests/startup-protected-generation.md",
+      "bytes": 3653,
+      "sha256": "17e6f3d3bf7e04fa39bd8a91e75d6c651580c5b2aa21bc23760b2296975dd759"
+    }
+  ],
+  "provenance": "Final working-tree bytes after focused tests and the final explicit-header/model-forward-declaration repair. Per-run source hashes in focused-receipt.json identify the exact sampled local scopes; normal composed validation is separate."
+}

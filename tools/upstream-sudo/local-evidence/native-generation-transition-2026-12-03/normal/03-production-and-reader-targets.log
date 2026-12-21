@@ -1,0 +1,23 @@
+[  0%] Built target libsimple_darlingserver
+[  0%] Built target rtsig
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target darlingserver_dc_codesign
+[  0%] Built target rtsig_h
+[  0%] Built target migcom
+[  0%] Built target migexe
+[  0%] Built target kernel_mig_generate
+[100%] Built target darlingserver_duct_tape
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/server.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/darlingserver.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/call.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/logging.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/thread.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/kqchan.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/async-writer.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/image-generation.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/run-mode.cpp.o
+[100%] Linking CXX executable darlingserver
+[100%] Built target darlingserver
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/host/protected_generation_test.cpp.o
+Linking CXX executable dserver_protected_generation_test
+Built target dserver_protected_generation_test

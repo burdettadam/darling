@@ -1,0 +1,16 @@
+set(SUBFRAMEWORK_VERSION "A")
+add_framework(OSServices
+	FAT
+	CURRENT_VERSION
+	VERSION ${SUBFRAMEWORK_VERSION}
+	PARENT "CoreServices"
+	PARENT_MANAGED
+	PARENT_COMPONENT cli_gui_common
+
+	SOURCES
+		Power.c
+
+	DEPENDENCIES
+		CoreFoundation
+		system
+)

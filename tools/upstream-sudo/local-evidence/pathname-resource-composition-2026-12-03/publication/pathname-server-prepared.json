@@ -1,0 +1,9 @@
+{
+  "local_commit": "2f29972281bfa2a790e0466d8180b296d3a40b58",
+  "parent": "769103c4834a25f42d2e36be0c8b385f57f9b923",
+  "expected_tree": "1767970619d832c24a9d8bb365c7dd035510d984",
+  "base_tree": "a5b70cea02377ec0be36319d38b3737e163cad20",
+  "message": "Process: connect retained filesystem pathname operations\n\nReuse the existing resolver and filesystem authority through Process-owned\npathname and retained-handle operations. Select both link/rename anchors\nwithin one current credential and path-context admission. Preserve explicit\nfinal-symlink policy, real-ID access, description offsets, writable grants,\nand namespace-only creation without handle-table reservations.\n\nComplete the recovered draft with 214 ordinary and 214 ASan/UBSan controls,\nincluding deterministic concurrent close/credential/exec changes. Preserve\nthe split-admission negative control (212/214) and compile the real\nproduction translation unit. Independent review found no required changes.\nLeakSanitizer is disabled in the sanitizer run; no guest qualification is\nclaimed. Public RPC routing and production attachment remain separate work.\n\nProvenance: existing public Darling resolver/authority contracts and cited\nPOSIX pathname, metadata, descriptor and truncate behavior. No restricted\nsource or Apple binary inspection. AI-assisted implementation and review.",
+  "chunks": 1,
+  "files": 5
+}

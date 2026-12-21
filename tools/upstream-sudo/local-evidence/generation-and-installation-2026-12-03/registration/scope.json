@@ -1,0 +1,52 @@
+{
+  "unit": "third-batch host registration and source coverage",
+  "root_baseline": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "comparison": "Archived working-source state before this integration unit; existing library and framework unit edits were retained.",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "before_bytes": 26542,
+      "before_sha256": "fc0dfdae39080e5be8c2d81927b1488f5486dfbb39dfa5ebe2da800a1f77ec5f",
+      "after_bytes": 27145,
+      "after_sha256": "f4a991fe8af315dea51c0efb499905e3ca6a7df19691074b9fc164609129bc81",
+      "added_lines": 8,
+      "removed_lines": 0
+    },
+    {
+      "path": "tools/upstream-sudo/run-local-checks.py",
+      "before_bytes": 24750,
+      "before_sha256": "a9b7b02a56c92d9f1a7481889750b2692104503ffb1113bca386a5912d85854c",
+      "after_bytes": 27066,
+      "after_sha256": "95fb5f5253ed282ca4782c21280d349fb42c1620fbcb62f595d020747eb41841",
+      "added_lines": 28,
+      "removed_lines": 3
+    },
+    {
+      "path": "tools/upstream-sudo/acceptance.py",
+      "before_bytes": 56951,
+      "before_sha256": "505bfe9b64a7d073ca5da4e0ac95b8cbd62c2990b884b99d6b51656eade21c1b",
+      "after_bytes": 57068,
+      "after_sha256": "10db6db4fd4ae10eb062d34da41288f94877b7ec61512c9ce22f1f3d2ac9aaa8",
+      "added_lines": 3,
+      "removed_lines": 0
+    },
+    {
+      "path": "tools/upstream-sudo/tests/acceptance.py",
+      "before_bytes": 65820,
+      "before_sha256": "6a09cf1c7a3d890dd64a793402b517b1f40379788bdefc61624ce6059c1909eb",
+      "after_bytes": 68466,
+      "after_sha256": "132bfe2ed42b9691dfdc3cf3ecc24d801c17e99d33c0a84d241542e1c783a38e",
+      "added_lines": 37,
+      "removed_lines": 1
+    }
+  ],
+  "file_count": 4,
+  "total_after_bytes": 179745,
+  "added_lines": 76,
+  "removed_lines": 4,
+  "live_files_match_tested_and_archived_after": true,
+  "source_coverage_receipt": "source-coverage.json",
+  "source_coverage_snapshot_note": "The metadata/filesystem source-state snapshot is point-in-time coverage evidence. Parent owns the separate combined 51-driver run and its full before/after stability receipt.",
+  "git_index_modified_by_this_unit": false,
+  "committed_or_pushed_by_this_unit": false
+}

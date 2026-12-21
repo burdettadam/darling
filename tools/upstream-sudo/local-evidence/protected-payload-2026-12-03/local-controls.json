@@ -1,0 +1,174 @@
+{
+  "build": {
+    "native_execution": false,
+    "privileged_execution": false,
+    "result": {
+      "binary_sha256": "01e5b479c0eed36b7e1b0aa590533cc27b4070e7c6239d2777ecd28cfaa696f4",
+      "command": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-D_FORTIFY_SOURCE=3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "-DINSTALLATION_FIXTURE_INC=\"/workspace/scratch/4f20db6481f9/native-protected-payload-local-1/fixture.inc\"",
+        "-DSTARTUP_HELPERS_INC=\"/workspace/scratch/4f20db6481f9/native-protected-payload-local-1/startup.inc\"",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/installation-protection/probe.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/protected-installation.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/startup-directories.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-object.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/readable-object.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/prefix-setup.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/scratch/4f20db6481f9/native-protected-payload-local-1/probe"
+      ],
+      "fixture_bytes_sha256": "8885d1d3f5f36eb2a14d47595577566ef99adacb91273ee3b1f465841e2e867f",
+      "ordinary_installed_fixture_sha256": {
+        "conflict/core.json": "09dda11ae3ae343b6b9847fd451d8695889ce507cdf4d005a671734f4ebcadcf",
+        "conflict/generation.manifest": "02ccf17de988ae0d6b698a6c9886112eb81a9e005026699a9d9685c4df56f8e4",
+        "conflict/payloads.manifest": "4325987bced3e151e552278deea43adbf225b2cc943617676c801c9cec4f8b1a",
+        "conflict/private/file": "7554a25b91721c3b889ca950c87b85689efac05a8f458b1a1140067120a21685",
+        "descendant/core.json": "5ac103e34598190d57c431c5b30f6e8779b58323295f7ce7718341d0aa5f1ae2",
+        "descendant/generation.manifest": "000807c5127194fd6a7b728064ac697bdb94baa2661d12a6d8ad049b8835d6c9",
+        "descendant/payloads.manifest": "ffd72c295020d45d16bb3e049e44468423ee726d428c50413a0a9fd42f5bfa3c",
+        "descendant/private/file": "7554a25b91721c3b889ca950c87b85689efac05a8f458b1a1140067120a21685",
+        "fixture/core.json": "23edb0a8b8063d42dea93fc2124534f3a67270bbad753efb425509c828ba6541",
+        "fixture/generation.manifest": "c53173cfa58a79ab51e9d06cb33bdafae6d1b5fa02118fbb25d80f66441cf303",
+        "fixture/payloads.manifest": "7cca9e1a619f9d1a97433cb551f1d552f70d8405b49f9dbac500963204fb5af1",
+        "fixture/private/file": "7554a25b91721c3b889ca950c87b85689efac05a8f458b1a1140067120a21685"
+      },
+      "startup_helpers_sha256": "0f21b1e3bfbec6f8009528c1b379d6aa1b3a8855d0ca9d609321e982386fbf5e"
+    },
+    "seconds": 7.590992096000264
+  },
+  "checks": [
+    {
+      "case": "missing-identity",
+      "command": [
+        "/workspace/scratch/4f20db6481f9/native-protected-payload-local-1/probe"
+      ],
+      "returncode": 2,
+      "stderr": "refused: fixed sudo control requires the invoking ordinary UID and GID only\n",
+      "stdout": ""
+    },
+    {
+      "case": "ordinary-invocation",
+      "command": [
+        "/workspace/scratch/4f20db6481f9/native-protected-payload-local-1/probe",
+        "1000",
+        "1000"
+      ],
+      "returncode": 2,
+      "stderr": "refused: fixed sudo control requires the invoking ordinary UID and GID only\n",
+      "stdout": ""
+    },
+    {
+      "case": "zero-identity",
+      "command": [
+        "/workspace/scratch/4f20db6481f9/native-protected-payload-local-1/probe",
+        "0",
+        "1000"
+      ],
+      "returncode": 2,
+      "stderr": "refused: fixed sudo control requires the invoking ordinary UID and GID only\n",
+      "stdout": ""
+    },
+    {
+      "case": "extra-argument",
+      "command": [
+        "/workspace/scratch/4f20db6481f9/native-protected-payload-local-1/probe",
+        "1000",
+        "1000",
+        "extra"
+      ],
+      "returncode": 2,
+      "stderr": "refused: fixed sudo control requires the invoking ordinary UID and GID only\n",
+      "stdout": ""
+    },
+    {
+      "case": "ordinary-controller-refuses-nonhosted-context",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/installation-protection/run.py",
+        "--work",
+        "/workspace/scratch/4f20db6481f9/native-protected-payload-refused-controller"
+      ],
+      "returncode": 1,
+      "stderr": "installation protection control refused or failed: Use the fixed ordinary public hosted workflow\n",
+      "stdout": "",
+      "work_not_created": true
+    }
+  ],
+  "ci_executed": false,
+  "format": 1,
+  "full_darling_build_executed": false,
+  "guest_executed": false,
+  "kind": "protected-payload-native-control-local-validation",
+  "limitations": [
+    "Protected root-input and sealed-copy observations require the exact public hosted workflow; this local validation does not supply them.",
+    "Source hashes were recorded after ordinary compilation; no before/after compile-time source snapshot is claimed."
+  ],
+  "logs": {
+    "build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "producer.log": {
+      "sha256": "b9fdd072cfff82eb02ad85aff343cb48238ae6426a5b01ff367eddaec9f0a20b",
+      "size_bytes": 3672
+    }
+  },
+  "mount_attempted": false,
+  "native_protected_positive_executed": false,
+  "ordinary_fixture_installs": 3,
+  "published_recovery_checkpoint": "30894011962c417b842d238dc365ab071edbd70e",
+  "qualification": {
+    "credential_transition_qualified": false,
+    "fork_boundary_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_ownership_activation_qualified": false,
+    "installation_freshness_qualified": false,
+    "native_payload_immutable": false,
+    "prefix_migration_qualified": false,
+    "set_id_exec_qualified": false
+  },
+  "refusal_cases": 5,
+  "result": "PASS",
+  "scope": "Ordinary actual CMake/Python fixed-fixture installation, strict native production linkage, and argument/nonhosted-context refusals only.",
+  "source_hashes_recorded_after_build": {
+    ".github/workflows/installation-protection.yaml": "aa139f49a794eb421e0ff813ffd9095f8612126bd84679db15f775db8a831def",
+    ".gitmodules": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c",
+    "cmake/darling_guest_metadata.cmake": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730",
+    "cmake/guest-metadata-payloads.py": "7c7844ce176721358ace8ffd8c1f0767524d589e91f0c04e651fa0ddaa8e47e4",
+    "src/external/darlingserver/internal-include/darlingserver/filesystem-object.hpp": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+    "src/external/darlingserver/internal-include/darlingserver/guest-metadata.hpp": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340",
+    "src/external/darlingserver/internal-include/darlingserver/prefix-setup.hpp": "cb9ba01388424df1f8483e4a53c70055b8eeed7995935033b27e409b9664e292",
+    "src/external/darlingserver/internal-include/darlingserver/protected-installation.hpp": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+    "src/external/darlingserver/internal-include/darlingserver/readable-object.hpp": "1d2ec603bc2a51fe9e9db7b10e2b9f247f30c2f3ee9898670274b58736bcaefc",
+    "src/external/darlingserver/internal-include/darlingserver/run-mode.hpp": "2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f",
+    "src/external/darlingserver/internal-include/darlingserver/startup-directories.hpp": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+    "src/external/darlingserver/internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+    "src/external/darlingserver/src/darlingserver.cpp": "d2067f038fe51abf42ad638b37237c3ae667ec9578c9d61b15d1abf0a74ff640",
+    "src/external/darlingserver/src/filesystem-object.cpp": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+    "src/external/darlingserver/src/guest-metadata.cpp": "0b66884e06c00ea3c710932928a6a53f34e2a73518a5d2773c5e02c0172f11a3",
+    "src/external/darlingserver/src/prefix-setup.cpp": "ddbbcb4ada31ec04e38a1c6936dbfe324399d6e8ed3f1d78722170ce153f9547",
+    "src/external/darlingserver/src/protected-installation.cpp": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+    "src/external/darlingserver/src/readable-object.cpp": "9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950",
+    "src/external/darlingserver/src/startup-directories.cpp": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+    "src/external/darlingserver/src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+    "src/external/darlingserver/tests/host/extract-static.sh": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16",
+    "tools/upstream-sudo/installation-protection/README.md": "3e882a7ee06837279734839ff97002c33257713f06fec04cdac82820fe5b415c",
+    "tools/upstream-sudo/installation-protection/probe.cpp": "76c6bc3e96e211db1070a9819ded00a3e987125dd4f0df402114d03cbe6ed93a",
+    "tools/upstream-sudo/installation-protection/run.py": "c67a8ab67a90437a36327f1da8a0098e370ca5dcb470029b480be0488c12c90e"
+  },
+  "sources_stable_across_refusal_checks": true,
+  "sudo_executed": false,
+  "unshare_attempted": false
+}

@@ -1,0 +1,19 @@
+{
+  "compiler": {
+    "path": "/usr/lib/llvm-21/bin/clang",
+    "sha256": "78e9dd2ccc9e88859b3a29109a44bfab00e3d6cb70f00f3daae063eed3d05251",
+    "version": "Ubuntu clang version 21.1.8 (6ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-21/bin\n"
+  },
+  "error": "CalledProcessError: Command '['/bin/sh', '/home/runner/work/darling/darling/src/external/darlingserver/tests/build-native-generation-transition.sh', '/home/runner/work/_temp/native-capture-47282784141-1/consumer']' returned non-zero exit status 1.",
+  "guest_execution_qualified": false,
+  "indexed_overlay_qualified": false,
+  "kind": "darling-native-capture-run",
+  "migration_qualified": false,
+  "native_backing_access_qualified": false,
+  "native_capture_observed": false,
+  "native_launched": false,
+  "package_lifecycle_qualified": false,
+  "power_loss_recovery_qualified": false,
+  "runtime_admitted": false,
+  "status": "failed"
+}

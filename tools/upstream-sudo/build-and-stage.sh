@@ -10,7 +10,9 @@ recipe=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${STAGE_DIR:?Set a new staging directory}"
 : "${SIGNER:?Set the native Darling adhoc-sign executable}"
 [ "$#" -eq 0 ] || { echo 'This recipe takes its inputs through the documented environment variables.' >&2; exit 2; }
-export DARLING_SRC DARLING_PREFIX SUDO_SRC BUILD_DIR STAGE_DIR
+SUDO_LAYOUT=${SUDO_LAYOUT:-isolated}
+case "$SUDO_LAYOUT" in isolated|system) ;; *) echo 'SUDO_LAYOUT must be isolated or system.' >&2; exit 2 ;; esac
+export DARLING_SRC DARLING_PREFIX SUDO_SRC BUILD_DIR STAGE_DIR SUDO_LAYOUT
 for path in "$recipe" "$DARLING_SRC" "$DARLING_PREFIX" "$SUDO_SRC" "$BUILD_DIR" "$STAGE_DIR"; do
     case "$path" in
         /*) ;;
@@ -52,6 +54,44 @@ PY
 cat "$BUILD_DIR/credential-config.txt"
 make -C "$BUILD_DIR" -j"${JOBS:-4}" >"$BUILD_DIR/build-output.log" 2>&1
 make -C "$BUILD_DIR" install INSTALL_OWNER= DESTDIR="$STAGE_DIR" >"$BUILD_DIR/install-output.log" 2>&1
+if [ "$SUDO_LAYOUT" = system ]; then
+    python3 "$recipe/pam_policy.py" stage --stage "$STAGE_DIR" \
+        --config "$BUILD_DIR/config.h" --receipt "$BUILD_DIR/pam-policy.json" \
+        >"$BUILD_DIR/pam-policy-output.log"
+fi
 python3 "$recipe/sign-stage.py" "$SIGNER" "$STAGE_DIR" >"$BUILD_DIR/signing-manifest.json"
+python3 - "$BUILD_DIR" "$SUDO_LAYOUT" "$STAGE_DIR" <<'PY'
+import hashlib
+import json
+from pathlib import Path
+import stat
+import sys
+
+build = Path(sys.argv[1])
+receipt = {'format': 1, 'layout': sys.argv[2], 'guest_execution': False,
+           'inputs_sha256': hashlib.sha256((build / 'input-manifest.json').read_bytes()).hexdigest(),
+           'config_sha256': hashlib.sha256((build / 'config.h').read_bytes()).hexdigest(),
+           'signing_sha256': hashlib.sha256((build / 'signing-manifest.json').read_bytes()).hexdigest()}
+
+
+def staged_file(guest, mode):
+    path = Path(sys.argv[3]) / guest[1:]
+    metadata = path.lstat()
+    if path.resolve() != path or not stat.S_ISREG(metadata.st_mode) or stat.S_IMODE(metadata.st_mode) != mode:
+        raise SystemExit(f'The {sys.argv[2]} build must produce a regular {guest} with mode {mode:04o}')
+    return {'path': guest, 'mode': mode, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+if sys.argv[2] == 'system':
+    receipt['pam_policy_sha256'] = hashlib.sha256((build / 'pam-policy.json').read_bytes()).hexdigest()
+    receipt['sudoers'] = staged_file('/etc/sudoers', 0o440)
+    if staged_file('/etc/sudoers.dist', 0o440)['sha256'] != receipt['sudoers']['sha256']:
+        raise SystemExit('Freshly staged sudoers differs from its distribution copy')
+    guest = '/etc/sudo.conf'
+else:
+    guest = '/opt/sudo-upstream/etc/sudo.conf'
+receipt['sudo_configuration'] = staged_file(guest, 0o644)
+(build / 'build-configuration.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+PY
 python3 "$recipe/manifest.py" verify --darling-source "$DARLING_SRC" \
     --sudo-source "$SUDO_SRC" --prefix "$DARLING_PREFIX" --manifest "$BUILD_DIR/input-manifest.json"

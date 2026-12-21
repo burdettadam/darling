@@ -1,0 +1,835 @@
+{
+  "actors": {
+    "actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "no_data_descriptor_before_release": true,
+      "observations": {
+        "checks": 466,
+        "cross_generation_refused": true,
+        "descriptors_retired": true,
+        "entry_counts": [
+          12,
+          12
+        ],
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 2,
+        "native_fid_collision_observed": true,
+        "old_description_lifetime": true,
+        "policy_only_isolation": true,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "capture_drop_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "no_data_descriptor_before_release": true,
+      "observations": {
+        "checks": 273,
+        "descriptors_retired": true,
+        "entry_count": 12,
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 1,
+        "native_transition_completed": true,
+        "production_startup": false,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true,
+        "signal_mask_restored": true
+      },
+      "retained_descriptors": 1,
+      "same_uid_siblings": 1,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "confinement_loss_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "no_data_descriptor_before_release": true,
+      "observations": {
+        "checks": 205,
+        "confinement_loss_refused": true,
+        "descriptors_retired": true,
+        "runtime_admitted": false,
+        "sticky_withdrawal": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    }
+  },
+  "all_component_gates_passed": false,
+  "authority_source_digest": "761170df8264957a1723024843bf4c8f3eab5d20f25876697a145bfb39cab074",
+  "binaries_preserved": false,
+  "ci_contract_checks": {
+    "coordinator": {
+      "assertions": 71,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh",
+      "failed": 0,
+      "passed": 71,
+      "scope": "Ordinary fixed-exec/child mechanics with a test-only static executable and model capture refusal."
+    },
+    "dependency": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py",
+      "elapsed_seconds": 0.12,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "source-fd": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py",
+      "elapsed_seconds": 0.181,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 19
+    },
+    "startup": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+      "elapsed_seconds": 0.184,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 33
+    },
+    "vm": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+      "elapsed_seconds": 2.574,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 23
+    }
+  },
+  "cleanup": {
+    "host": {
+      "host_mounts_unchanged": true,
+      "preparation_cleanup_observed": true,
+      "qemu_process_reaped": true
+    },
+    "namespace": {
+      "all_children_reaped": true,
+      "mounts_removed": true,
+      "namespace_reaped": true,
+      "private_proc_removed": true,
+      "private_proc_verified": true
+    },
+    "native": {
+      "all_children_reaped": true,
+      "outer_mounts_unchanged": true,
+      "private_proc_removed": true,
+      "private_proc_verified": true,
+      "root_fixture_removed": true
+    }
+  },
+  "consumer_sha256": "a1f80baebe63201498f286b8957d100f5c48a683b7316f9c77098a4122c679ea",
+  "dependency_patch": {
+    "changed_paths": [
+      "crates/composefs/src/mount.rs"
+    ],
+    "contract_sha256": "e5ec9e8bc924ef39f8faf88cf2aaab2c0951bde28faf15a2583762d5a301429a",
+    "patch_sha256": "1bf1400544a9b124b9024654d87e04a6e51c4ea04cb85873d2b1c3c0056cc5d9",
+    "patched_tree": "635675f725ce05ad24f6f2accbbbc851db17720f",
+    "resolved_composefs": {
+      "composefs": {
+        "features": [],
+        "manifest": "crates/composefs/Cargo.toml",
+        "source": null,
+        "version": "0.10.1"
+      },
+      "composefs-ioctls": {
+        "features": [],
+        "manifest": "crates/composefs-ioctls/Cargo.toml",
+        "source": null,
+        "version": "0.10.1"
+      }
+    },
+    "source_bytes": 3641398,
+    "source_digest": "3499b00d2f86d75be386ad61a3da9c00995cde39d5ab15de07949d9f27adb8f9",
+    "tracked_files": 295,
+    "upstream_revision": "9e20e108876790b34500e24607a76ff2e5377fc5",
+    "upstream_tree": "7f3394f71441abec6b9d810093943064969cb8b5"
+  },
+  "format": 1,
+  "frozen_validator_checks": {
+    "actor_validated": true,
+    "capture_drop_actor_validated": true,
+    "confinement_loss_actor_validated": true,
+    "contract_validated": true,
+    "cross_layer_bindings_validated": true,
+    "cross_layer_outcomes_agree": true,
+    "full_guest_receipt_validated": true,
+    "full_guest_validator_error": null,
+    "native_receipt_validated": true,
+    "native_receipt_validator_error": null,
+    "native_validator_refusal_preserved": false,
+    "source_membership_validated": true,
+    "startup_lifecycle_validated": false
+  },
+  "full_job_log_bytes": 1016916,
+  "full_job_log_preserved_in_evidence": false,
+  "full_job_log_sha256": "be900b01a12aacce2c74da106eced5c428f86fdccc007760a6eae0a84bd9c204",
+  "guest_stdout_and_stderr_match_report": true,
+  "guest_transport_reconciliation": [
+    {
+      "bytes": 20668,
+      "guest_file": "guest-report.json",
+      "preserved_as": "guest/guest-report.json",
+      "sha256": "8f31ec0cc05a8333967789ca29eae07cfd44819be780703debf81430a7008d89",
+      "transport_match": true
+    },
+    {
+      "bytes": 71123,
+      "guest_file": "native.json",
+      "preserved_as": "guest/native.json",
+      "sha256": "166b1f00b681ab1a36b2de735766b10cf87854429dec0e1023b3c8de67ebeffd",
+      "transport_match": true
+    },
+    {
+      "bytes": 0,
+      "guest_file": "native.stderr",
+      "preserved_as": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transport_match": true
+    },
+    {
+      "bytes": 18123,
+      "guest_file": "sources-after.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "9626e4be58bbd46c9e2caef093be6a01f3664e859d07d23d91af2153fdfc4dbb",
+      "transport_match": true
+    },
+    {
+      "bytes": 18123,
+      "guest_file": "sources-before.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "9626e4be58bbd46c9e2caef093be6a01f3664e859d07d23d91af2153fdfc4dbb",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-after.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-before.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    }
+  ],
+  "helper_binary_proof_scope": "Hash-bound build and protected staging/VM readback receipts; binaries are not copied into recovered evidence.",
+  "helper_build": {
+    "abi": "DSCM1",
+    "elf": {
+      "class": "ELF64",
+      "interpreter": false,
+      "machine": "x86-64",
+      "needed": [],
+      "type": "static-pie"
+    },
+    "openssl_link": {
+      "command": [
+        "/usr/bin/pkg-config",
+        "--static",
+        "--libs",
+        "openssl"
+      ],
+      "rustc_args": [
+        "-l",
+        "static:+verbatim=libssl.a",
+        "-l",
+        "static:+verbatim=libcrypto.a",
+        "-l",
+        "static:+verbatim=libjitterentropy.a",
+        "-l",
+        "static:+verbatim=libz.a",
+        "-l",
+        "static:+verbatim=libzstd.a",
+        "-l",
+        "static:+verbatim=libdl.a",
+        "-l",
+        "static:+verbatim=libpthread.a"
+      ],
+      "stdout": "-lssl -lcrypto -l:libjitterentropy.a -lz -lzstd -ldl -pthread\n",
+      "stdout_sha256": "7c6f041b8e2f05e2670afd7c8c0bc362698e1e240188c0b83de67ac07c21b984"
+    },
+    "openssl_static": "1",
+    "repository_fd": 3,
+    "rustflags": "-C target-feature=+crt-static",
+    "target": "x86_64-unknown-linux-gnu",
+    "target_fd": 4
+  },
+  "inventory_comparison": "Exact original UTF-8 JSON bytes and final newline compared in the decoded GitHub job log.",
+  "inventory_deduplication": [
+    {
+      "bytes": 18123,
+      "identical_originals": [
+        "sources-after.json",
+        "guest/sources-before.json",
+        "guest/sources-after.json"
+      ],
+      "preserved": "sources-before.json"
+    },
+    {
+      "bytes": 6477,
+      "identical_originals": [
+        "tools-after.json"
+      ],
+      "preserved": "tools-before.json"
+    },
+    {
+      "bytes": 2620,
+      "identical_originals": [
+        "guest/tools-after.json"
+      ],
+      "preserved": "guest/tools-before.json"
+    }
+  ],
+  "kind": "darling-composefs-coordinator-recovery-verification",
+  "mount_helper_sha256": "5406a60d9c3a89b8c3d86f30b335cca309c7d2700a6451352f656ae3249635fb",
+  "outcomes_by_layer": {
+    "guest": {
+      "authority_joined": false,
+      "capture_drop_joined": false,
+      "source_fd_contract_joined": false,
+      "startup_coordinator_joined": false,
+      "startup_owner_joined": false
+    },
+    "host": {
+      "authority_joined": false,
+      "capture_drop_joined": false,
+      "source_fd_contract_joined": false,
+      "startup_coordinator_joined": false,
+      "startup_owner_joined": false
+    },
+    "namespace": {
+      "authority_joined": false,
+      "capture_drop_joined": false,
+      "source_fd_contract_joined": false,
+      "startup_coordinator_joined": false,
+      "startup_owner_joined": false
+    },
+    "native": {
+      "authority_joined": false,
+      "capture_drop_joined": false,
+      "source_fd_contract_joined": false,
+      "startup_coordinator_joined": false,
+      "startup_owner_joined": false
+    }
+  },
+  "payload_sha256": "9cdeeac90d60dea59e51fbfe024da43cf0014b42ddec1a8d4ba83bd9310054d1",
+  "preserved_files": [
+    {
+      "bytes": 2505,
+      "path": "build-report.json",
+      "sha256": "09687c4ea8eeb036cc3cd10a3b99f28178a5d0c19d8921574060d85726dfe8e7"
+    },
+    {
+      "bytes": 20668,
+      "path": "guest/guest-report.json",
+      "sha256": "8f31ec0cc05a8333967789ca29eae07cfd44819be780703debf81430a7008d89"
+    },
+    {
+      "bytes": 71123,
+      "path": "guest/native.json",
+      "sha256": "166b1f00b681ab1a36b2de735766b10cf87854429dec0e1023b3c8de67ebeffd"
+    },
+    {
+      "bytes": 0,
+      "path": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2620,
+      "path": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0"
+    },
+    {
+      "bytes": 23083,
+      "path": "guest-input.json",
+      "sha256": "758193c1585143a8f6efce0b6d7e9366efeb397a119c4180d044fd7dcf939d9c"
+    },
+    {
+      "bytes": 97,
+      "path": "probe-runtime.json",
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    {
+      "bytes": 21545,
+      "path": "report.json",
+      "sha256": "4c729e597ba92637aac6ce7d5e4ad5125dac911bd0979875d8995b6c2ab56468"
+    },
+    {
+      "bytes": 18123,
+      "path": "sources-before.json",
+      "sha256": "9626e4be58bbd46c9e2caef093be6a01f3664e859d07d23d91af2153fdfc4dbb"
+    },
+    {
+      "bytes": 6477,
+      "path": "tools-before.json",
+      "sha256": "a834e7fe12e3f3c3061f4ba0b09c663e501fa19964ac831f7125a382bf2a00e6"
+    },
+    {
+      "bytes": 2494,
+      "path": "workflow.json",
+      "sha256": "1c27e0f38d588b94beec3e47e53375255cdd3192d034edabcb0ad23332975601"
+    }
+  ],
+  "probe_runtime_sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3",
+  "probe_sha256": "90af2fccd16c388254cec0f00f9447ad00d769f31f18917b5ea72f7fb3f85593",
+  "qualification_flags": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "recovery_tools_sha256": {
+    "recover-composefs-attempt3.py": "4800e4aa9bb92876e40e31df2ab26a4ea8e06b740751a883faae0dfae633d0af",
+    "verify-composefs-coordinator.py": "d88578ffc9cb07af1397049160955382bcd0f6202c9fe916d3631de31201f39d",
+    "verify-startup-recovery.py": "bb102314bc14fb945d79bb8a1730d18a3dc0c38139648ff52abc47db98b77390"
+  },
+  "recovery_verification": "passed",
+  "root_commit": "53c5450c31052f3cb77cd412feef9d71ead1f046",
+  "root_server_gitlink_matches": true,
+  "root_tree": "428e67cb32b658406c80467b2cd44e4ac1468f6c",
+  "runtime_outcome": "failed",
+  "same_uid_sibling_denials": {
+    "original_authority_and_capture_drop": 20,
+    "startup": 0,
+    "total": 20
+  },
+  "scope": {
+    "actual_launchd_descendants_qualified": false,
+    "authenticated_guest_routing_qualified": false,
+    "cold_or_first_access_qualified": false,
+    "default_compatibility_native_path_qualified": false,
+    "full_server_construction_qualified": false,
+    "installed_production_helper_qualified": false,
+    "native_refusals_use_test_only_syscall_injection": true,
+    "production_selection_enabled": false,
+    "sudo_qualification": "NOT_QUALIFIED"
+  },
+  "server_commit": "6d1fc484d19184afdd87e8ececa3ca3bdf460002",
+  "server_tree": "f0da9c3b2cc43e69b6ecb0dde05730de8f74047c",
+  "source_digest": "d70fbf2330fcad9dbbdc248bcac677cd0cb7deaefeec4edea9a09a2b80065805",
+  "source_fd_contract": {
+    "cases": {
+      "EINVAL": {
+        "after_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "before_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "helper": {
+          "errno": 22,
+          "ok": false,
+          "protocol": "DSCM1",
+          "record": "DSCM1 ERR 22\n"
+        },
+        "image_lock_released": true,
+        "injected_errno": 22,
+        "mounts_unchanged": true,
+        "name": "EINVAL",
+        "status": "completed",
+        "target_after": {
+          "identity": [
+            64768,
+            131275
+          ],
+          "mount_id": 29
+        },
+        "target_before": {
+          "identity": [
+            64768,
+            131275
+          ],
+          "mount_id": 29
+        },
+        "target_empty": true,
+        "target_unchanged": true,
+        "terminal": {
+          "returncode": 2,
+          "terminal_observed": true
+        },
+        "trace": {
+          "bytes": 3188,
+          "filesystem_context_closed": true,
+          "filesystem_context_fd": 8,
+          "image_descriptor_closed": true,
+          "inherited_directories_closed": true,
+          "injected_errno": 22,
+          "injected_name": "EINVAL",
+          "mount_creation_or_attachment_observed": false,
+          "proc_path_fallback_observed": false,
+          "sha256": "04a30441f3c276b64686794699c384f235f5794bb228dd21547e6207645b5a4f",
+          "source_fd": 6,
+          "source_fd_rejection_observed": true
+        }
+      },
+      "EIO": {
+        "after_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "before_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "helper": {
+          "errno": 5,
+          "ok": false,
+          "protocol": "DSCM1",
+          "record": "DSCM1 ERR 5\n"
+        },
+        "image_lock_released": true,
+        "injected_errno": 5,
+        "mounts_unchanged": true,
+        "name": "EIO",
+        "status": "completed",
+        "target_after": {
+          "identity": [
+            64768,
+            131279
+          ],
+          "mount_id": 29
+        },
+        "target_before": {
+          "identity": [
+            64768,
+            131279
+          ],
+          "mount_id": 29
+        },
+        "target_empty": true,
+        "target_unchanged": true,
+        "terminal": {
+          "returncode": 2,
+          "terminal_observed": true
+        },
+        "trace": {
+          "bytes": 3187,
+          "filesystem_context_closed": true,
+          "filesystem_context_fd": 8,
+          "image_descriptor_closed": true,
+          "inherited_directories_closed": true,
+          "injected_errno": 5,
+          "injected_name": "EIO",
+          "mount_creation_or_attachment_observed": false,
+          "proc_path_fallback_observed": false,
+          "sha256": "cf8ea5ad4fca5c7fd8ecad608e5c1de3a4c1939e36779dda3cfbdf85005f515f",
+          "source_fd": 6,
+          "source_fd_rejection_observed": true
+        }
+      },
+      "EOPNOTSUPP": {
+        "after_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "before_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "helper": {
+          "errno": 95,
+          "ok": false,
+          "protocol": "DSCM1",
+          "record": "DSCM1 ERR 95\n"
+        },
+        "image_lock_released": true,
+        "injected_errno": 95,
+        "mounts_unchanged": true,
+        "name": "EOPNOTSUPP",
+        "status": "completed",
+        "target_after": {
+          "identity": [
+            64768,
+            131277
+          ],
+          "mount_id": 29
+        },
+        "target_before": {
+          "identity": [
+            64768,
+            131277
+          ],
+          "mount_id": 29
+        },
+        "target_empty": true,
+        "target_unchanged": true,
+        "terminal": {
+          "returncode": 2,
+          "terminal_observed": true
+        },
+        "trace": {
+          "bytes": 3199,
+          "filesystem_context_closed": true,
+          "filesystem_context_fd": 8,
+          "image_descriptor_closed": true,
+          "inherited_directories_closed": true,
+          "injected_errno": 95,
+          "injected_name": "EOPNOTSUPP",
+          "mount_creation_or_attachment_observed": false,
+          "proc_path_fallback_observed": false,
+          "sha256": "97375a02269c8d99fa93be36b69d2e1bda7ff66e71aa60ba015b7d4168134631",
+          "source_fd": 6,
+          "source_fd_rejection_observed": true
+        }
+      }
+    },
+    "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+    "helper_binary_checked_before_after": true,
+    "installed_helper_qualified": false,
+    "mount_helper_sha256": "5406a60d9c3a89b8c3d86f30b335cca309c7d2700a6451352f656ae3249635fb",
+    "present": true,
+    "production_startup": false,
+    "profile": {
+      "command": "profile",
+      "composefs_commit": "9e20e108876790b34500e24607a76ff2e5377fc5",
+      "composefs_optional_features": [],
+      "composefs_version": "0.10.1",
+      "content_verity": "require",
+      "erofs_source_fd_required": true,
+      "fsverity_algorithm": "fsverity-sha256-12",
+      "fsverity_block_size": 4096,
+      "hardlinks": "tracked",
+      "image_format": "v1",
+      "integrity_policy": "explicit-enabled",
+      "ok": true,
+      "pre_6_15": false,
+      "proc_source_fallback": false,
+      "production_activation": false,
+      "rhel9": false,
+      "schema": 1,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "source_fd_contract_joined": true,
+    "status": "completed",
+    "validated": true
+  },
+  "source_hashes_match_commits": true,
+  "source_input_counts": {
+    "root": 49,
+    "server": 86
+  },
+  "stable_inputs": {
+    "guest": {
+      "authority_source_stable": true,
+      "consumer_stable": true,
+      "kernel_artifacts_stable": true,
+      "mount_helper_stable": true,
+      "runtime_stable": true,
+      "source_stable": true,
+      "tools_stable": true
+    },
+    "host": {
+      "authority_source_stable": true,
+      "base_and_boot_artifacts_stable": true,
+      "consumer_stable": true,
+      "mount_helper_stable": true,
+      "source_stable": true,
+      "tools_stable": true
+    }
+  },
+  "startup": {
+    "all_children_reaped": false,
+    "case_count": 1,
+    "cases": {
+      "normal": {
+        "all_children_reaped": true,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "error": "ValueError: startup actor protocol deadline or premature EOF",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-_quc64_r",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "5406a60d9c3a89b8c3d86f30b335cca309c7d2700a6451352f656ae3249635fb",
+        "namespace_retired": false,
+        "preserved_generation": "b",
+        "production_startup": false,
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": false,
+        "startup_owner_joined": false,
+        "status": "failed"
+      }
+    },
+    "entry_count": 12,
+    "error": "ValueError: startup lifecycle case failed: normal",
+    "outer_mounts_unchanged": false,
+    "present": true,
+    "production_startup": false,
+    "same_existing_namespace_through_capture": false,
+    "startup_coordinator_joined": false,
+    "startup_owner_joined": false,
+    "status": "failed",
+    "upstream_gc_lifetime_verified": false,
+    "validated": false
+  },
+  "statuses": {
+    "guest": "failed",
+    "host": "failed",
+    "native": "failed"
+  },
+  "unobserved_inventories": [],
+  "workflow_attempt": 1,
+  "workflow_job": 145437237973,
+  "workflow_run": 47446513232,
+  "wrong_image_actor": {
+    "child_reaped": true,
+    "production_startup": false,
+    "returncode": 71,
+    "runtime_admitted": false,
+    "stderr": "Cannot complete protected generation startup: Stale file handle\n",
+    "stdout": "",
+    "wrong_image_digest": true
+  }
+}

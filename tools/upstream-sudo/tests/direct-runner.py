@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Check the direct runner's actual cleanup functions using only synthetic host I/O."""
+import argparse
+from pathlib import Path
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+
+
+SETUP = r"""
+set -euo pipefail
+root_work=$CONTROL_WORK
+work="$root_work/direct-contracts"
+recipe="$root_work/recipe"
+launcher="$root_work/synthetic-launcher"
+active_policy="$root_work/runtime/sudoers"
+DARLING_ROOT="$root_work/runtime"
+DPREFIX="$work/prefix"
+GITHUB_OUTPUT="$root_work/github-output"
+started=false
+policy_replaced=true
+policy_status=0
+runtime_ready=false
+runtime_failed=false
+account_restored=false
+pam_inputs_status=0
+pam_inputs_recorded=true
+shutdown_calls=0
+stopped_calls=0
+"""
+
+# These overrides exist only in this temporary test harness. The production
+# script has no bypass switch, and none of its main installation/runtime body
+# is sourced. Real lifecycle/cleanup function bodies remain unchanged.
+SYNTHETIC = r"""
+timeout() {
+    [[ $# == 5 && $1 == -s && $2 == KILL && $3 == 30 && $4 == "$launcher" && $5 == shutdown ]] || return 96
+    shutdown_calls=$((shutdown_calls + 1))
+    printf 'shutdown:%s\n' "$shutdown_calls" >>"$CONTROL_TRACE"
+    if [[ $CONTROL_CASE == failed-stop-retry && $shutdown_calls == 1 ]]; then return 17; fi
+}
+assert_stopped() {
+    stopped_calls=$((stopped_calls + 1))
+    printf 'stopped-check:%s\n' "$stopped_calls" >>"$CONTROL_TRACE"
+    if [[ $CONTROL_CASE == failed-survivor-retry && $stopped_calls == 1 ]]; then return 19; fi
+}
+account_transaction() {
+    [[ $# == 1 && $1 == restore ]] || return 96
+    printf 'account-restore\n' >>"$CONTROL_TRACE"
+    if [[ $CONTROL_CASE == account-restore-failure ]]; then return 29; fi
+    printf 'restored\n' >"$work/accounts-restored"
+}
+pam_inputs() {
+    [[ $# == 3 && $1 == verify && $2 == --receipt && $3 == "$work/results/pam-inputs-before.json" ]] || return 96
+    printf 'pam-verify\n' >>"$CONTROL_TRACE"
+    if [[ $CONTROL_CASE == pam-drift ]]; then
+        printf '{"verified":false}\n'
+        return 31
+    fi
+    printf '{"verified":true}\n'
+}
+sudo() {
+    [[ $# -gt 0 && $1 == -n ]] || return 96
+    shift
+    if [[ $# == 3 && $1 == test && $2 == -f && $3 == "$work/account-transaction/state.json" ]]; then
+        [[ -f "$3" ]]
+    elif [[ $# == 4 && $1 == cp && $2 == -a && $3 == "$work/original-sudoers" && $4 == "$active_policy" ]]; then
+        printf 'policy-restore\n' >>"$CONTROL_TRACE"
+        if [[ $CONTROL_CASE == policy-restore-failure ]]; then return 37; fi
+        command cp -a -- "$3" "$4"
+    else
+        printf 'unexpected synthetic privileged operation\n' >&2
+        return 96
+    fi
+}
+trap cleanup EXIT
+case "$CONTROL_CASE" in
+    failed-stop-retry|failed-survivor-retry)
+        start_guest control
+        observed_stop=0
+        stop_guest deliberate || observed_stop=$?
+        printf '%s\n' "$observed_stop" >"$work/observed-stop.status"
+        ;;
+    failed-startup)
+        # A failed later startup must invalidate an earlier ready state.
+        runtime_ready=true
+        observed_start=0
+        start_guest deliberate || observed_start=$?
+        printf '%s\n' "$observed_start" >"$work/observed-start.status"
+        ;;
+    policy-case-failure)
+        start_guest control
+        policy_status=1
+        exit 41
+        ;;
+    *) start_guest control ;;
+esac
+# Deliberately discard an earlier failure here: cleanup must remember it.
+exit 0
+"""
+
+STARTUP = r"""#!/bin/bash
+set -euo pipefail
+[[ $# == 2 && $1 == "$CONTROL_WORK/synthetic-launcher" && $2 == /usr/bin/id ]] || exit 96
+printf 'startup\n' >>"$CONTROL_TRACE"
+if [[ $CONTROL_CASE == failed-startup ]]; then exit 23; fi
+"""
+
+
+def functions_from(script):
+    source = script.read_text(encoding="utf-8")
+    start = re.search(r"^assert_stopped\(\) \{", source, re.MULTILINE)
+    if start is None:
+        raise ValueError("The direct runner's assert_stopped function boundary was not found")
+    end = source.find("\ntrap cleanup EXIT\n", start.start())
+    if end == -1:
+        raise ValueError("The direct runner's cleanup trap boundary was not found")
+    functions = source[start.start():end] + "\n"
+    for name in ("restore_accounts", "start_guest", "stop_guest", "cleanup"):
+        if re.search(r"^" + name + r"\(\) \{", functions, re.MULTILINE) is None:
+            raise ValueError("The direct runner function region is missing " + name)
+    return functions
+
+
+def check_case(bash, functions, root, case, changes):
+    expected = {"exit": 0, "runtime": "0", "pam": "0", "shutdowns": 1, "stopped_checks": 1,
+        "stopped_output": True, "policy_output": True, "accounts_restored": True, "policy_restored": True}
+    expected.update(changes)
+    case_root = root / case
+    work = case_root / "direct-contracts"
+    for relative in ("direct-contracts/logs", "direct-contracts/results", "direct-contracts/account-transaction",
+            "results", "runtime", "recipe/contracts"):
+        (case_root / relative).mkdir(parents=True, exist_ok=True)
+    (work / "account-transaction/state.json").write_text('{"synthetic":true}\n')
+    (work / "results/pam-inputs-before.json").write_text('{"synthetic":true}\n')
+    (work / "original-sudoers").write_text("original synthetic policy\n")
+    active = case_root / "runtime/sudoers"
+    active.write_text("temporary synthetic policy\n")
+    output = case_root / "github-output"
+    output.touch()
+    trace = case_root / "trace"
+    trace.touch()
+    startup = case_root / "recipe/contracts/run-contract.sh"
+    startup.write_text(STARTUP)
+    startup.chmod(0o755)
+    launcher = case_root / "synthetic-launcher"
+    launcher.write_text("#!/bin/sh\nprintf 'unexpected launcher execution\\n' >&2\nexit 96\n")
+    launcher.chmod(0o755)
+    harness = case_root / "control.sh"
+    harness.write_text(SETUP + functions + SYNTHETIC)
+    # No inherited BASH_ENV, function exports, launcher settings or credentials.
+    environment = {"PATH": os.defpath, "CONTROL_CASE": case, "CONTROL_WORK": str(case_root),
+        "CONTROL_TRACE": str(trace)}
+    completed = subprocess.run([bash, str(harness)], cwd=case_root, env=environment,
+        stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10)
+    diagnostic = f"{case}: exit={completed.returncode}\n{completed.stdout}{completed.stderr}"
+    assert completed.returncode == expected["exit"], diagnostic
+    assert (case_root / "results/direct-runtime.status").read_text().strip() == expected["runtime"], diagnostic
+    assert (case_root / "results/pam-inputs.status").read_text().strip() == expected["pam"], diagnostic
+    flags = output.read_text().splitlines()
+    assert flags.count("runtime_stopped=true") == int(expected["stopped_output"]), (diagnostic, flags)
+    assert flags.count("policy_passed=true") == int(expected["policy_output"]), (diagnostic, flags)
+    assert all(line in ("runtime_stopped=true", "policy_passed=true") for line in flags), (diagnostic, flags)
+    assert (work / "accounts-restored").exists() == expected["accounts_restored"], diagnostic
+    assert (active.read_text() == "original synthetic policy\n") == expected["policy_restored"], diagnostic
+    events = trace.read_text().splitlines()
+    assert events.count("startup") == 1, (diagnostic, events)
+    assert sum(event.startswith("shutdown:") for event in events) == expected["shutdowns"], (diagnostic, events)
+    assert sum(event.startswith("stopped-check:") for event in events) == expected["stopped_checks"], (diagnostic, events)
+    assert events[-3:] == ["pam-verify", "account-restore", "policy-restore"], (diagnostic, events)
+    if "stop_status" in expected:
+        assert (work / "observed-stop.status").read_text().strip() == expected["stop_status"], diagnostic
+    if case == "failed-startup":
+        assert (work / "observed-start.status").read_text().strip() == "23", diagnostic
+    print(f"PASS: direct runner control {case} exit={completed.returncode} runtime={expected['runtime']} pam_inputs={expected['pam']}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runner-script", type=Path,
+        default=Path(__file__).resolve().parents[1] / "run-direct-contracts.sh")
+    args = parser.parse_args()
+    bash = shutil.which("bash")
+    if bash is None:
+        parser.error("Bash is required for the direct runner host controls")
+    functions = functions_from(args.runner_script)
+    cases = {
+        "success": {},
+        "failed-stop-retry": {"exit": 1, "runtime": "1", "shutdowns": 2, "stop_status": "17",
+            "stopped_output": False, "policy_output": False},
+        "failed-survivor-retry": {"exit": 1, "runtime": "1", "shutdowns": 2, "stopped_checks": 2,
+            "stop_status": "1", "stopped_output": False, "policy_output": False},
+        "failed-startup": {"exit": 1, "runtime": "1", "stopped_output": False, "policy_output": False},
+        "account-restore-failure": {"exit": 1, "runtime": "1", "accounts_restored": False,
+            "stopped_output": False, "policy_output": False},
+        "policy-restore-failure": {"exit": 1, "runtime": "1", "policy_restored": False,
+            "stopped_output": False, "policy_output": False},
+        # Lifecycle may be complete while the independent PAM input gate fails.
+        "pam-drift": {"exit": 1, "pam": "31", "policy_output": False},
+        "policy-case-failure": {"exit": 41, "policy_output": False},
+    }
+    with tempfile.TemporaryDirectory(prefix="darling-direct-runner-") as directory:
+        root = Path(directory)
+        for case, expected in cases.items():
+            check_case(bash, functions, root, case, expected)
+    print(f"DIRECT_RUNNER_CONTROL_RESULT controls={len(cases)} failures=0 guest_executed=false")
+
+
+if __name__ == "__main__":
+    main()

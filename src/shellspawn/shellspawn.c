@@ -236,6 +236,11 @@ void spawnShell(int fd)
 	argc = 1;
 
 	char* alloc_exec = NULL;
+#ifdef DARLING_TEST_SHELLSPAWN_ENTRY
+	// Carry observations across fork without opening files or changing the exec environment.
+	char history[] = "ENTRY_SETUP ????\n";
+	char* states = history + sizeof("ENTRY_SETUP ") - 1;
+#endif
 
 	// Keep the control socket out of the way of the standard I/O descriptors
 	// set up for the shell.
@@ -331,7 +336,7 @@ void spawnShell(int fd)
 				}
 				if (cmptr->cmsg_len != CMSG_LEN(sizeof(int) * 3))
 				{
-					if (DBG) printf("bad cmsg_len: %d\n", cmptr->cmsg_len);
+					if (DBG) printf("bad cmsg_len: %zu\n", (size_t)cmptr->cmsg_len);
 					goto err;
 				}
 
@@ -352,6 +357,10 @@ void spawnShell(int fd)
 					goto err;
 				}
 
+#ifdef DARLING_TEST_SHELLSPAWN_ENTRY
+				if (alloc_exec)
+					states[0] = '0' + issetugid();
+#endif
 				// An arbitrary group change requires the root UID we are about
 				// to drop. Neither a failed change nor a partial identity setup
 				// may proceed to launching the requested command.
@@ -362,6 +371,10 @@ void spawnShell(int fd)
 					errno = identity_error;
 					goto err;
 				}
+#ifdef DARLING_TEST_SHELLSPAWN_ENTRY
+				if (alloc_exec)
+					states[1] = '0' + issetugid();
+#endif
 				free(param);
 
 				break;
@@ -404,6 +417,10 @@ void spawnShell(int fd)
 		pipefd[i] = moved;
 	}
 
+#ifdef DARLING_TEST_SHELLSPAWN_ENTRY
+	if (alloc_exec)
+		states[2] = '0' + issetugid();
+#endif
 	shell_pid = fork();
 	if (shell_pid == -1)
 		goto err;
@@ -425,6 +442,16 @@ void spawnShell(int fd)
 
 			signal(SIGPIPE, SIG_DFL);
 
+#ifdef DARLING_TEST_SHELLSPAWN_ENTRY
+			if (alloc_exec)
+			{
+				states[3] = '0' + issetugid();
+				// The VM rejects incomplete records. A reporting error must
+				// not suppress exec or be mistaken for its return status.
+				ssize_t written = write(STDERR_FILENO, history, sizeof(history) - 1);
+				(void)written;
+			}
+#endif
 			execv(alloc_exec ? alloc_exec : login_shell, argv);
 		}
 

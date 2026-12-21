@@ -1,0 +1,127 @@
+{
+  "state": "complete",
+  "before": "52801f36331f16328d8c532684b207933196ff8a",
+  "published": "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8",
+  "tree": "fac7f995440453a2dfc1dfbaa5b2c1d1d9b0c202",
+  "ordered_parents": [
+    "52801f36331f16328d8c532684b207933196ff8a",
+    "7e9027281f09a74717e8a09b764cdbd6bac5c6d4"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/Libinfo",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-libinfo-before",
+        "52801f36331f16328d8c532684b207933196ff8a",
+        "0000000000000000000000000000000000000000"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/root-libinfo-backup.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 0.004,
+      "free_bytes_after": 4859826176
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/Libinfo",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "origin",
+        "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8:refs/normal-main-merge/2026-12-04/root-libinfo-published"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/root-libinfo-fetch.log",
+      "log_sha256": "7c00994488e69e63b3b7e44b763ad2f67830d816db8869197feb94723d817437",
+      "exit_code": 0,
+      "seconds": 11.845,
+      "free_bytes_after": 4859805696
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/Libinfo",
+        "merge",
+        "--ff-only",
+        "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/root-libinfo-fast-forward.log",
+      "log_sha256": "7502f049d52a41f317e0f1f94982abfda6c2a7b78dda47fcfce8180dfa51a909",
+      "exit_code": 0,
+      "seconds": 0.016,
+      "free_bytes_after": 4859797504
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Libinfo",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/normal-libinfo-before",
+        "52801f36331f16328d8c532684b207933196ff8a",
+        "0000000000000000000000000000000000000000"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/normal-libinfo-backup.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 0.004,
+      "free_bytes_after": 4859785216
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Libinfo",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/Libinfo",
+        "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8:refs/normal-main-merge/2026-12-04/normal-libinfo-published"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/normal-libinfo-fetch.log",
+      "log_sha256": "b2638ffb92d1cd04be2cd08dbee19728ce91d964de3c59c320ed5d212f5b7c4a",
+      "exit_code": 0,
+      "seconds": 0.032,
+      "free_bytes_after": 4859715584
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Libinfo",
+        "merge",
+        "--ff-only",
+        "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/normal-libinfo-fast-forward.log",
+      "log_sha256": "7502f049d52a41f317e0f1f94982abfda6c2a7b78dda47fcfce8180dfa51a909",
+      "exit_code": 0,
+      "seconds": 0.016,
+      "free_bytes_after": 4859707392
+    }
+  ],
+  "worktrees": [
+    {
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/Libinfo",
+      "branch_before": "HEAD",
+      "branch_after": "HEAD",
+      "head": "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8",
+      "clean": true
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Libinfo",
+      "branch_before": "HEAD",
+      "branch_after": "HEAD",
+      "head": "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8",
+      "clean": true
+    }
+  ],
+  "reserve_bytes": 3221225472,
+  "local_evidence_commit": "9d8c2a9d465be2156ebb175157ad2628ec0f7a2e",
+  "normal_root_unchanged": "d750c6a7ea0fa76b92c2755592706051ebfa4a07"
+}

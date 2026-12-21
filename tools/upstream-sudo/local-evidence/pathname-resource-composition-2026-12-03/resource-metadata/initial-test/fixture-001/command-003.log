@@ -1,0 +1,7 @@
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_resource_metadata.cmake:30 (message):
+  Resource source inventory: invalid installation component
+Call Stack (most recent call first):
+  CMakeLists.txt:7 (darling_declare_guest_resource_metadata)
+
+
+-- Configuring incomplete, errors occurred!

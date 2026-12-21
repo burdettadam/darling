@@ -1,0 +1,23 @@
+test_actual_cli_retires_when_its_ordinary_parent_dies (fixed_native_controls.Controls.test_actual_cli_retires_when_its_ordinary_parent_dies) ... {"child_reaped": true, "kind": "ordinary-cli-parent-death-control", "module": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/image-generation-native/native.py", "terminal_after_parent_death": true, "wait_status": 9}
+ok
+test_actual_controller_refuses_outside_approved_workflow_before_writes (fixed_native_controls.Controls.test_actual_controller_refuses_outside_approved_workflow_before_writes) ... ok
+test_actual_fixed_fixture_is_consumable_without_native_trust_fabrication (fixed_native_controls.Controls.test_actual_fixed_fixture_is_consumable_without_native_trust_fabrication) ... ok
+test_actual_ordinary_native_entry_refuses_before_any_root_fixture (fixed_native_controls.Controls.test_actual_ordinary_native_entry_refuses_before_any_root_fixture) ... ok
+test_different_actor_refuses (fixed_native_controls.Controls.test_different_actor_refuses) ... ok
+test_different_source_refuses (fixed_native_controls.Controls.test_different_source_refuses) ... ok
+test_each_failed_or_unrun_observation_refuses (fixed_native_controls.Controls.test_each_failed_or_unrun_observation_refuses) ... ok
+test_each_missing_native_observation_refuses (fixed_native_controls.Controls.test_each_missing_native_observation_refuses) ... ok
+test_failed_status_cannot_be_covered_by_true_features (fixed_native_controls.Controls.test_failed_status_cannot_be_covered_by_true_features) ... ok
+test_incomplete_native_cleanup_or_reaping_refuses (fixed_native_controls.Controls.test_incomplete_native_cleanup_or_reaping_refuses) ... ok
+test_inventory_rejects_native_special_objects (fixed_native_controls.Controls.test_inventory_rejects_native_special_objects) ... ok
+test_inventory_retains_literal_link_without_reading_target (fixed_native_controls.Controls.test_inventory_retains_literal_link_without_reading_target) ... ok
+test_native_cleanup_refuses_arbitrary_ordinary_directory (fixed_native_controls.Controls.test_native_cleanup_refuses_arbitrary_ordinary_directory) ... ok
+test_replayed_nonce_refuses (fixed_native_controls.Controls.test_replayed_nonce_refuses) ... ok
+test_synthetic_complete_receipt_is_only_validator_coverage (fixed_native_controls.Controls.test_synthetic_complete_receipt_is_only_validator_coverage) ... ok
+test_unknown_observation_cannot_replace_a_required_one (fixed_native_controls.Controls.test_unknown_observation_cannot_replace_a_required_one) ... ok
+test_wider_qualification_promotion_or_omission_refuses (fixed_native_controls.Controls.test_wider_qualification_promotion_or_omission_refuses) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.264s
+
+OK

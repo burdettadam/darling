@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "kind": "libinfo-upstream-main-merge",
+  "worktree": "/workspace/scratch/79e0bb195ad2/libinfo-main-merge",
+  "branch": "work/sudo-libinfo-main-merge",
+  "commit": "9d8c2a9d465be2156ebb175157ad2628ec0f7a2e",
+  "tree": "fac7f995440453a2dfc1dfbaa5b2c1d1d9b0c202",
+  "parents": [
+    "52801f36331f16328d8c532684b207933196ff8a",
+    "7e9027281f09a74717e8a09b764cdbd6bac5c6d4"
+  ],
+  "clean": true,
+  "base": "7e923de22d29cc300302a2ec8b6a1c64b8a76014",
+  "ahead_before": 19,
+  "behind_before": 2,
+  "change": {
+    "path": "CMakeLists.txt",
+    "additions": 2,
+    "deletions": 0,
+    "effect": "Link system_info against system_dnssd for mdns_module DNSServiceQueryRecord."
+  },
+  "owned_behavioral_sources": "Byte-identical to first parent; only the two incoming CMake dependency/comment lines differ.",
+  "cmake_sha256": "4e5c7058de3048a452b0262919f29210ae5437f31d65a68c20129570a3951648",
+  "commit_command": [
+    "git",
+    "commit",
+    "-m",
+    "Merge upstream main DNS-SD linkage into Libinfo development"
+  ],
+  "commit_exit_code": 0,
+  "commit_log": "commit.log",
+  "dependency_diff": "dependency.patch",
+  "validation": "Clean textual merge, exact 2-line CMake-only scope and whitespace check; final normal configuration/build/link coverage pending in composed root.",
+  "behavioral_test_runs": 0,
+  "remote_writes": false
+}

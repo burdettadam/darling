@@ -1,0 +1,482 @@
+{
+  "baseline": {
+    "build": "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "inventory": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configured-inventory-8abd.json",
+    "inventory_sha256": "7e7f7ace39721f4dff260bc02e80cecba85e29866b3b940445c0504a1798a029",
+    "profile": {
+      "COMPONENTS": "cli",
+      "ENABLE_METAL": false,
+      "SWIFT_TOOLCHAIN": false,
+      "architecture": "x86_64",
+      "build_type": "Release",
+      "install_prefix": "/usr",
+      "selected_families": [
+        "cli",
+        "system",
+        "core"
+      ]
+    },
+    "root": "8abd51e0f474023d78476c03df3f203709f35a96",
+    "server": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+    "source": "/workspace/scratch/77906fa79d60/normal-cli-source"
+  },
+  "bound_source_and_callback_copies": [
+    {
+      "bytes": 26428,
+      "kind": "source",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/source/CMakeLists.txt",
+      "sha256": "9b82c438efa94ab1662518336a2a5c7acc8c669db7a1d7cb1d0ac4d8507e09e2",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/CMakeLists.txt"
+    },
+    {
+      "bytes": 5131,
+      "kind": "source",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/source/tools/shutdown-user.sh",
+      "sha256": "e5780ec14b79414798808791844c336959bfe5f6bf7aa3937b52c295fe031a3b",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/tools/shutdown-user.sh"
+    },
+    {
+      "bytes": 2509,
+      "kind": "source",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/source/cmake/InstallSymlink.cmake",
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/cmake/InstallSymlink.cmake"
+    },
+    {
+      "bytes": 342,
+      "kind": "source",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/source/cmake/setcap.cmake",
+      "sha256": "38218d414dbdb52f997a38ee876cbca7340b53b0dccdab7a3146553cb0216892",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/cmake/setcap.cmake"
+    },
+    {
+      "bytes": 235,
+      "kind": "source",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/source/cmake/FindSetcap.cmake",
+      "sha256": "72b83d0daed3a940eb3cf58e50a43a9cedaab21f6b0e0fc42c1893d983eb012b",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/cmake/FindSetcap.cmake"
+    },
+    {
+      "bytes": 694,
+      "kind": "source",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/source/src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+      "sha256": "ee5a9c5816dd3b50e4d902a5490e84bea27a1a8b9f003bcfc370b4233f3e27e3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt"
+    },
+    {
+      "bytes": 13584,
+      "kind": "source",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/source/src/startup/CMakeLists.txt",
+      "sha256": "4b982c6ac951263e19ad194d87488c19e6fc8cfa4f9480ebe784470445cea2de",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/CMakeLists.txt"
+    },
+    {
+      "bytes": 859,
+      "kind": "source",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/source/src/external/basic_cmds/CMakeLists.txt",
+      "sha256": "4ee80b4f71c79cb70b55c4e7ae1732db0f4519a2e30892c5413faddde7046e34",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/basic_cmds/CMakeLists.txt"
+    },
+    {
+      "bytes": 15160,
+      "kind": "source",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/source/cmake/guest-metadata-payloads.py",
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/cmake/guest-metadata-payloads.py"
+    },
+    {
+      "bytes": 24062,
+      "kind": "generated",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/generated/cmake_install.cmake",
+      "sha256": "8088c43e29ddceb666e0bc4baedf176964a866c40f7a605531b6c45c44f2a137",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/cmake_install.cmake"
+    },
+    {
+      "bytes": 7491,
+      "kind": "generated",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/generated/src/frameworks/CoreServices/src/FSEvents/cmake_install.cmake",
+      "sha256": "9e9c5d4c3e6a8c4c0f8b8a28b9ed1623243a43b4d1b52b40c0999e037b41fd1c",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/frameworks/CoreServices/src/FSEvents/cmake_install.cmake"
+    },
+    {
+      "bytes": 4825,
+      "kind": "generated",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/generated/src/startup/cmake_install.cmake",
+      "sha256": "0553180194c2cfbe6b0a242b238443d9ad3ffae145d60cd9470ceea34518ccd5",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/startup/cmake_install.cmake"
+    },
+    {
+      "bytes": 6332,
+      "kind": "generated",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/generated/src/external/basic_cmds/cmake_install.cmake",
+      "sha256": "c3d4547dfea23ba55521adbadfbcd87c15e324d7b1b9b4fc3bd220a05f31b240",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/basic_cmds/cmake_install.cmake"
+    },
+    {
+      "bytes": 793,
+      "kind": "generated",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/generated/CMakeFiles/guest-metadata/install-payloads.cmake",
+      "sha256": "87c892497152819995c0a4f355d1bfd83aa4fafd239fcaa26d5b3c55d40fdf05",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/CMakeFiles/guest-metadata/install-payloads.cmake"
+    },
+    {
+      "bytes": 2861,
+      "kind": "generated",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/generated/CMakeFiles/guest-metadata/install-core.json.cmake",
+      "sha256": "6c9ec1d9bfd3d083c0d6465e5e91a3ae9e44946819f296699c2ccad798e33e2a",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/CMakeFiles/guest-metadata/install-core.json.cmake"
+    },
+    {
+      "bytes": 1066,
+      "kind": "current-policy",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/current-policy/src/prefsd/CMakeLists.txt",
+      "sha256": "e03b16b12680f22fd0bbbdbaa913036f96fa5737743ad7e4c887e6ff7c34293f",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/prefsd/CMakeLists.txt"
+    },
+    {
+      "bytes": 331,
+      "kind": "current-policy",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/current-policy/src/runningboardd/CMakeLists.txt",
+      "sha256": "2dc48574846ab1a118ab2bd2eabffadd3798781ff9998cddfa9e661f28cc1fed",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/runningboardd/CMakeLists.txt"
+    },
+    {
+      "bytes": 595,
+      "kind": "current-policy",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/current-policy/src/usernoted/CMakeLists.txt",
+      "sha256": "ed5151a7bc3beab81ff9e19f898075a0b5e576c6d14dc676f278fa71d2947ed0",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/usernoted/CMakeLists.txt"
+    },
+    {
+      "bytes": 616,
+      "kind": "current-policy",
+      "saved": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/current-policy/src/mediaremoted/CMakeLists.txt",
+      "sha256": "6d31b188414dbf1d8fb1ec02905524d608704b81864326e91ab910ea35632362",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/mediaremoted/CMakeLists.txt"
+    }
+  ],
+  "callbacks": [
+    {
+      "actual_command": "bash /workspace/scratch/77906fa79d60/normal-cli-source/tools/shutdown-user.sh ${CMAKE_INSTALL_PREFIX}",
+      "generated": "cmake_install.cmake:45-53",
+      "name": "live container shutdown",
+      "source": "CMakeLists.txt:413-422; tools/shutdown-user.sh",
+      "stage_behavior": "Already skipped whenever DESTDIR is nonempty. No need to run, replace or broaden this live-host operation."
+    },
+    {
+      "actual_command": "/usr/sbin/setcap cap_sys_admin+ep \"$DESTDIR//usr/libexec/darling/usr/sbin/fseventsd\"",
+      "generated": "src/frameworks/CoreServices/src/FSEvents/cmake_install.cmake:127-139",
+      "name": "FSEvents capability assignment",
+      "source": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt:29-31; cmake/setcap.cmake:3-18",
+      "stage_behavior": "Currently executes for a staged cli_gui_common or full install. The path is stage-contained, but this is an unneeded native capability request. Add an install-time nonempty-DESTDIR skip while preserving the ordinary final-path callback and warning behavior."
+    },
+    {
+      "actual_command": "chmod 1777 \"$DESTDIR/usr/libexec/darling/${tmpdir}\" for private/tmp and private/var/tmp",
+      "generated": "cmake_install.cmake:131-136",
+      "name": "temporary directory modes",
+      "source": "CMakeLists.txt:448-452",
+      "stage_behavior": "Already confined to staged objects; ordinary owner can set these directory bits. This supplies native staged permissions only, with guest tuples separately authored."
+    },
+    {
+      "name": "symlinks",
+      "source": "cmake/InstallSymlink.cmake",
+      "stage_behavior": "301 make_directory/create_symlink pairs in reviewed generated scripts. Literal targets are retained; destinations use DESTDIR plus the configured /usr prefix. No target program executes."
+    },
+    {
+      "name": "strip",
+      "stage_behavior": "764 reviewed llvm-strip commands are guarded by CMAKE_INSTALL_DO_STRIP. They target staged files. Use an unstripped development stage unless stripping is separately intended."
+    },
+    {
+      "actual_command": "/usr/bin/python3.13 -I <source>/cmake/guest-metadata-payloads.py --lower \"$DESTDIR${CMAKE_INSTALL_PREFIX}/libexec/darling\" --catalog-directory \"$DESTDIR${CMAKE_INSTALL_PREFIX}/share/darling/guest-metadata\" --declarations <configured digest>",
+      "generated": "CMakeFiles/guest-metadata/install-{cli,cli_gui_common,core,core_native,system}.json.cmake, install-generation.manifest.cmake, install-payloads.cmake",
+      "name": "metadata publication",
+      "stage_behavior": "Seven reviewed script includes write/remove only staged metadata plus normal build install manifests. Per-component installation skips the full payload manifest. This partial catalog producer does not establish complete image admission."
+    }
+  ],
+  "catalogs_at_baseline": {
+    "cli.json": {
+      "coverage": "partial",
+      "entries": 20,
+      "runtime_admitted": false
+    },
+    "cli_gui_common.json": {
+      "coverage": "partial",
+      "entries": 354,
+      "runtime_admitted": false
+    },
+    "core.json": {
+      "coverage": "partial",
+      "entries": 70,
+      "runtime_admitted": false
+    },
+    "core_native.json": {
+      "coverage": "partial",
+      "entries": 3,
+      "runtime_admitted": false
+    },
+    "system.json": {
+      "coverage": "partial",
+      "entries": 18,
+      "runtime_admitted": false
+    }
+  },
+  "future_full_stage_recipe": {
+    "command": "env -u CMAKE_INSTALL_MODE -u CMAKE_INSTALL_ALWAYS DESTDIR=<fresh absolute private stage> /workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake --install /workspace/scratch/77906fa79d60/normal-cli-build --config Release",
+    "constraints": [
+      "Keep configured /usr prefix; do not pass --prefix because symlink and chmod code captures the configure-time prefix.",
+      "Use a fresh caller-owned private stage with no pre-existing symlink path components; never use / or a host installation as DESTDIR.",
+      "Do not pass --strip for the initial observed payload stage. Do not substitute component-only success for full payload recording.",
+      "No systemctl, service, package manager, ldconfig, launchctl execution or chown callback was found in the reviewed generated scripts. The separate live shutdown callback is guarded.",
+      "Treat successful staging and partial catalogs as observed installation only; do not infer full image closure, root protection, capability activation or runtime admission."
+    ],
+    "status": "Not executed; first implement/review stage-only setcap behavior and finish selected artifact availability."
+  },
+  "kind": "darling-normal-cli-install-stage-read-only-assessment",
+  "namespace_observations": {
+    "absolute_installed_symlink_destinations_checked": 18,
+    "explicit_file_target_destinations_beneath_or_equal_those_links": 0,
+    "limits": "Directory-source scan is a static name/lstat check before install filters, not a completed inventory. Source symlinks, generated directory contents, excluded unit scripts and final artifact availability must remain explicit before a full stage. The raw node count suggests the 4096-entry image bound needs measurement against the actual selected installed namespace.",
+    "raw_directory_source_symlinks": 840,
+    "raw_existing_directory_source_nodes_checked_without_following_symlinks": 8983,
+    "raw_expanded_destinations_beneath_or_equal_absolute_installed_links": 0,
+    "unbuilt_directory_source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/Certificates.bundle"
+  },
+  "native_staged_mode_rules": [
+    {
+      "classification": "Native host launcher artifact outside guest lower; owned by the ordinary staging caller. No root ownership or launch is requested by file installation.",
+      "component": "core_native",
+      "generated": "src/startup/cmake_install.cmake:45-54",
+      "mode": "4755",
+      "path": "$DESTDIR/usr/bin/darling",
+      "source": "src/startup/CMakeLists.txt:32-37"
+    },
+    {
+      "classification": "Native staged mode from an external producer. It is not a guest metadata declaration and must not be used to infer guest ownership or privilege policy.",
+      "component": "system",
+      "generated": "src/external/basic_cmds/cmake_install.cmake",
+      "mode": "2755",
+      "path": "$DESTDIR/usr/libexec/darling/usr/bin/write",
+      "source": "src/external/basic_cmds/CMakeLists.txt:15-16"
+    }
+  ],
+  "next_other_root_owned_gaps": [
+    "CLI diskutil script, ditto executable, unxip script plus xip_extract_cpio, and xtrace script remain unauthored in their current producers.",
+    "xcselect has an explicit large shim set plus xcrun/xcode-select/clt_install.py and literal cc/c++ aliases; its dylib is covered by the pending library batch, its programs are a separate later family.",
+    "Library/Developer/DarlingCLT shared ancestor policy needs coordinated ownership with native cctools outputs before declaring the clt xcrun path."
+  ],
+  "next_root_owned_metadata_unit": {
+    "entries": [
+      {
+        "component": "core",
+        "destination": "/usr/libexec/darling/usr/libexec/darling-prefsd",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/prefsd/CMakeLists.txt",
+            "line": 21
+          },
+          {
+            "file": "src/prefsd/CMakeLists.txt"
+          }
+        ],
+        "proposed_gid": 0,
+        "proposed_guest_path": "usr/libexec/darling-prefsd",
+        "proposed_mode": "0755",
+        "proposed_uid": 0,
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/prefsd/darling-prefsd",
+        "source_exists": false,
+        "target_id": "darling-prefsd::@3eea83d2c57b4344a2ce",
+        "type": "target"
+      },
+      {
+        "component": "core",
+        "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/org.darlinghq.prefsd.plist",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/prefsd/CMakeLists.txt",
+            "line": 22
+          },
+          {
+            "file": "src/prefsd/CMakeLists.txt"
+          }
+        ],
+        "proposed_gid": 0,
+        "proposed_guest_path": "System/Library/LaunchDaemons/org.darlinghq.prefsd.plist",
+        "proposed_mode": "0644",
+        "proposed_uid": 0,
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/prefsd/org.darlinghq.prefsd.plist",
+        "source_exists": true,
+        "target_id": null,
+        "type": "file"
+      },
+      {
+        "component": "cli_gui_common",
+        "destination": "/usr/libexec/darling/usr/libexec/runningboardd",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/runningboardd/CMakeLists.txt",
+            "line": 6
+          },
+          {
+            "file": "src/runningboardd/CMakeLists.txt"
+          }
+        ],
+        "proposed_gid": 0,
+        "proposed_guest_path": "usr/libexec/runningboardd",
+        "proposed_mode": "0755",
+        "proposed_uid": 0,
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/runningboardd/runningboardd",
+        "source_exists": false,
+        "target_id": "runningboardd::@096487348dec1fd68d23",
+        "type": "target"
+      },
+      {
+        "component": "cli_gui_common",
+        "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.runningboard.plist",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/runningboardd/CMakeLists.txt",
+            "line": 7
+          },
+          {
+            "file": "src/runningboardd/CMakeLists.txt"
+          }
+        ],
+        "proposed_gid": 0,
+        "proposed_guest_path": "System/Library/LaunchDaemons/com.apple.runningboard.plist",
+        "proposed_mode": "0644",
+        "proposed_uid": 0,
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/runningboardd/com.apple.runningboard.plist",
+        "source_exists": true,
+        "target_id": null,
+        "type": "file"
+      },
+      {
+        "component": "cli_gui_common",
+        "destination": "/usr/libexec/darling/usr/libexec/usernoted",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/usernoted/CMakeLists.txt",
+            "line": 16
+          },
+          {
+            "file": "src/usernoted/CMakeLists.txt"
+          }
+        ],
+        "proposed_gid": 0,
+        "proposed_guest_path": "usr/libexec/usernoted",
+        "proposed_mode": "0755",
+        "proposed_uid": 0,
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/usernoted/usernoted",
+        "source_exists": false,
+        "target_id": "usernoted::@be3a7245de3c28384936",
+        "type": "target"
+      },
+      {
+        "component": "cli_gui_common",
+        "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.usernoted.plist",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/usernoted/CMakeLists.txt",
+            "line": 17
+          },
+          {
+            "file": "src/usernoted/CMakeLists.txt"
+          }
+        ],
+        "proposed_gid": 0,
+        "proposed_guest_path": "System/Library/LaunchDaemons/com.apple.usernoted.plist",
+        "proposed_mode": "0644",
+        "proposed_uid": 0,
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/usernoted/com.apple.usernoted.plist",
+        "source_exists": true,
+        "target_id": null,
+        "type": "file"
+      },
+      {
+        "component": "cli_gui_common",
+        "destination": "/usr/libexec/darling/usr/libexec/mediaremoted",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/mediaremoted/CMakeLists.txt",
+            "line": 16
+          },
+          {
+            "file": "src/mediaremoted/CMakeLists.txt"
+          }
+        ],
+        "proposed_gid": 0,
+        "proposed_guest_path": "usr/libexec/mediaremoted",
+        "proposed_mode": "0755",
+        "proposed_uid": 0,
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/mediaremoted/mediaremoted",
+        "source_exists": false,
+        "target_id": "mediaremoted::@ccbe20d82d58a41bd451",
+        "type": "target"
+      },
+      {
+        "component": "cli_gui_common",
+        "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.mediaremoted.plist",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/mediaremoted/CMakeLists.txt",
+            "line": 17
+          },
+          {
+            "file": "src/mediaremoted/CMakeLists.txt"
+          }
+        ],
+        "proposed_gid": 0,
+        "proposed_guest_path": "System/Library/LaunchDaemons/com.apple.mediaremoted.plist",
+        "proposed_mode": "0644",
+        "proposed_uid": 0,
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/mediaremoted/com.apple.mediaremoted.plist",
+        "source_exists": true,
+        "target_id": null,
+        "type": "file"
+      }
+    ],
+    "expected_entries": 8,
+    "family": "four selected daemon and launch-plist pairs",
+    "policy": "UID0/GID0; executable regular files0755; plist data0644; exact current components. Existing core producer already owns usr/libexec and System/Library/LaunchDaemons plus ancestors; do not redeclare them.",
+    "safe_test_approach": "Use actual producer install clauses and actual plist files with tiny native executable stand-ins for unavailable Mach-O dependency compilation. Real component-selected private CMake installs must yield core2/common6 entries, preserve other-component exclusion and exact resource bytes, and complete a bounded fixture with existing authored core ancestors. No daemon execution, capability call or host installation.",
+    "status": "All four executable targets are selected default-all outputs but absent before full build; the four plist inputs exist. Current main producer files do not author these entries."
+  },
+  "scope": {
+    "excluded_held_or_restricted_scripts": [
+      "src/external/libkqueue/cmake_install.cmake",
+      "src/external/corecrypto/cmake_install.cmake"
+    ],
+    "generated_install_scripts_hashed": 456,
+    "installation_executed": false,
+    "not_full_installation_safety_certification": true,
+    "source_modified": false
+  },
+  "script_hash_manifest": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-audit/generated-install-script-hashes.json",
+    "sha256": "012c7714adf2ae12adf577be46a5379bfa0bc038f8d475240b30b34962f5bf87"
+  }
+}

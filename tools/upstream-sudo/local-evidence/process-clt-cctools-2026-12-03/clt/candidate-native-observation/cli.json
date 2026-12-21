@@ -1,0 +1,10 @@
+{
+  "format":1,
+  "kind":"darling-guest-metadata-declarations",
+  "component":"cli",
+  "coverage":"partial",
+  "runtime_admitted":false,
+  "entries":[
+    {"path":"Library/Developer/DarlingCLT/usr/bin/xcrun","type":"file","uid":0,"gid":0,"mode":"0755"}
+  ]
+}

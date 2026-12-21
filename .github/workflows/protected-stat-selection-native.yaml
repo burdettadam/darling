@@ -1,0 +1,68 @@
+name: Protected stat selection native controls
+
+on:
+  push:
+    branches: [test/sudo-protected-stat-selection-native]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: protected-stat-selection-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  startup:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-protected-stat-selection-native'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Materialize exact Server source
+        id: sources
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          git config submodule.src/external/darlingserver.url https://github.com/burdettadam/darlingserver.git
+          git submodule update --init --depth 1 -- src/external/darlingserver
+          [[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]]
+          printf 'Selected src/external/darlingserver at %s\n' "$(git -C src/external/darlingserver rev-parse HEAD)"
+          git -C src/external/darlingserver diff --exit-code HEAD
+          git diff --exit-code HEAD
+      - name: Prepare native compiler dependencies
+        run: |
+          set -euo pipefail
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends gcc g++ python3 libssl-dev
+      - name: Run installer publication controls
+        id: publisher
+        run: timeout -s KILL 90 python3 -I -B tests/composefs-installation-selection.py
+      - name: Run protected selection parser and refusal controls
+        id: parser
+        if: ${{ !cancelled() && steps.sources.outcome == 'success' }}
+        run: timeout -s KILL 120 sh src/external/darlingserver/tests/run-startup-composefs-selection.sh
+      - name: Run typed owner policy handoff controls
+        id: owner
+        if: ${{ !cancelled() && steps.sources.outcome == 'success' }}
+        run: timeout -s KILL 90 sh src/external/darlingserver/tests/run-startup-composefs-generation.sh
+      - name: Run actual startup and legacy ownership controls
+        id: startup
+        if: ${{ !cancelled() && steps.sources.outcome == 'success' }}
+        run: timeout -s KILL 180 sh src/external/darlingserver/tests/run-startup-filesystem.sh
+      - name: Verify unchanged source and outcome
+        if: always()
+        env:
+          SOURCE_OUTCOME: ${{ steps.sources.outcome }}
+          PUBLISHER_OUTCOME: ${{ steps.publisher.outcome }}
+          PARSER_OUTCOME: ${{ steps.parser.outcome }}
+          OWNER_OUTCOME: ${{ steps.owner.outcome }}
+          STARTUP_OUTCOME: ${{ steps.startup.outcome }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_OUTCOME" == success && "$PUBLISHER_OUTCOME" == success && "$PARSER_OUTCOME" == success && "$OWNER_OUTCOME" == success && "$STARTUP_OUTCOME" == success ]]
+          git diff --exit-code HEAD
+          [[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]]
+          git -C src/external/darlingserver diff --exit-code HEAD

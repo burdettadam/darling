@@ -1,0 +1,79 @@
+# Ordinary CLI fork diagnostic
+
+Request the `fork` or `birth` profile of Managed exec validation on Linux 7.3
+on `burdettadam/darling` branch `work/sudo-managed-exec`. A push on that
+branch can also request it with `[ci ordinary-fork]` or `[ci ordinary-birth]`. The job requires
+the usual CI environment approval. It adds Ubuntu's `busybox-static` and
+`cpio` to the existing managed VM dependencies for a minimal initramfs.
+
+The workflow builds the x86_64 CLI from the checked-out pins with
+`DARLING_TEST_ORDINARY_FORK_OPERATIONS=ON` by default. Dispatching only `fork`
+with `default_fork=true` leaves that option unset and requires the normal OFF
+cache value and no operation definition in the compiled objects. The report
+identifies the implementation. Both choices run identical guest checks.
+The workflow checks the launcher, both
+loader installations, Server and guest inputs in a networkless VM.
+The ordinary UID 1000 shell starts four batches of eight children.
+The report requires 32 distinct successful waits, Darling shutdown,
+guest power-off and QEMU reaping. The fork profile also builds unchanged
+upstream sudo in the isolated layout. It checks ordinary ownership across a
+prefix restart, valid and invalid visudo input, and the non-setuid refusal.
+The disposable package includes all six upstream executables, the utility
+library, four plugin bundles, two additional dylibs and the relative sudoedit
+and library symlinks. All 13 Mach-O files must match the signing receipt.
+After restart the guest resolves exports from sudoers, audit_json, group_file
+and system_group without calling plugin callbacks. The intercept and noexec
+libraries are checked as package files only.
+After restart cvtsudoers, sudoreplay, sudo_logsrvd and sudo_sendlog must each
+report the pinned version with -V. No log service is started.
+The installed visudo also edits a disposable document with no authorization
+rules. Its editor checks the temporary pathname, an empty environment value
+and a multiline value. While the editor is running, a competing visudo must
+exit with status 1 and report the isolated sudo.conf ownership warning followed\nby the exact busy diagnostic. After the first edit, a new
+visudo edits the replacement file. The guest verifies both sets of bytes,
+successful reparsing and temporary file cleanup after each edit. The runner compares both installed policy files
+with their original bytes.
+After restart the same ordinary user runs the file identity contract under
+`/opt`, including descriptor lifetime through unlink and pathname reuse.
+The shared probe runner requires both successful exit and the exact result.
+The ordinary guest builds a compressed package containing a cross-compiled
+Mach-O object and installs it under a disposable target. Before and after
+restart it checks the installed bytes and pkgutil receipt. It then uses
+the installed xcrun and ld with automatic and explicit sysroots and runs
+both outputs as the ordinary user. Compilation takes place on the build host.
+
+A separate ordinary PAM caller uses the staged sudo service and a real PTY.
+An observer process reads the live utmpx record without disturbing the
+session module's stream. The caller must close the session, verify retirement
+or restoration of the previous entry, and finish without a conversation.
+This does not exercise authentication or credential establishment.
+The birth profile runs only the original fork checks. Neither profile tests
+privileged execution.
+
+Manual `fork` runs with `default_fork=true` and `indexed_copy_up=true` also
+boot a disposable indexed overlay. Only this build includes a test RPC
+that takes no parameters. One ordinary Mach-O process checks a separate
+private ext4 tree through the two Darwin stat layouts. Its inert sudoers
+copy must match the staged bytes and the installer payload receipt. The
+Server opens a readable control and must deny the same ordinary caller
+read access to the declared 0:0 mode 0440 copy. The VM then checks
+that native ownership, modes, hard links and contents stayed intact.
+The indexed overlay copy-up and restart checks run in separate processes.
+Passing the private stat probe does not qualify normal prefix ownership.
+The selected fork refusal, production sudo provider and managed
+replacement qualification remain unchanged.
+
+Run `python3 -I -B tools/upstream-sudo/ordinary-fork/tests.py` for host
+receipt controls. Host tests alone cannot produce the guest report.
+
+On a configure, build or install failure, the job prints the existing
+compiler and linker error windows followed by the transcript between
+`FORK_BUILD_BEGIN` and `FORK_BUILD_END`. The header records the original
+byte count and SHA-256. Above 32 MiB, `FORK_BUILD_TRUNCATED` and a workflow
+error identify incomplete transport. The original build failure is retained.
+
+Only `birth` enables `DARLING_TEST_FORK_BIRTH` on both Server and XNU.
+It uses the same ordinary guest checks and records the compiled object
+hashes. The review branch `work/ordinary-birth-integration-20261217`
+accepts only manual dispatch of `birth`. Push triggers remain restricted
+to `work/sudo-managed-exec`. Neither profile selects a managed filesystem.

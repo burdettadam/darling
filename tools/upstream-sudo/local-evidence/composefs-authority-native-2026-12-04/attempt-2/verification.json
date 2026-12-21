@@ -1,0 +1,380 @@
+{
+  "actors": {
+    "actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 466,
+        "cross_generation_refused": true,
+        "descriptors_retired": true,
+        "entry_counts": [
+          12,
+          12
+        ],
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 2,
+        "native_fid_collision_observed": true,
+        "old_description_lifetime": true,
+        "policy_only_isolation": true,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "confinement_loss_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 205,
+        "confinement_loss_refused": true,
+        "descriptors_retired": true,
+        "runtime_admitted": false,
+        "sticky_withdrawal": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    }
+  },
+  "authority_joined": true,
+  "authority_source_digest": "643676fec3e6529babc4b436d76f7e759da759dd15792972e6ae5a5c5cc4a1e8",
+  "binaries_preserved": false,
+  "cleanup": {
+    "all_children_reaped": true,
+    "outer_mounts_unchanged": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true,
+    "root_fixture_removed": true
+  },
+  "consumer_sha256": "76403c39b93c2cef6fb9c91b04bef06e7a3f556828ea14dd7d75c283b57d99c8",
+  "format": 1,
+  "frozen_validator_checks": {
+    "contract_validated": true,
+    "native_receipt_validated": true,
+    "positive_observations_validated": true,
+    "root_commit": "0dc0008b74d218d5476725d2720e41408b5b8252",
+    "server_commit": "d74277ce65b9cc3c8006c635261476c00e4127e3",
+    "source": "112 hash-verified source files reconstructed from exact Git objects; no current modified validators used",
+    "withdrawal_observations_validated": true
+  },
+  "full_job_log_preserved": false,
+  "guest_status": "completed",
+  "guest_stdout_and_stderr_match_report": true,
+  "guest_transport_reconciliation": [
+    {
+      "bytes": 17969,
+      "guest_file": "guest-report.json",
+      "preserved_as": "guest/guest-report.json",
+      "sha256": "5fa4ccf8292b18283d9ae94315053d42113a653c3eac069dd16fc37bc566ef91",
+      "transport_match": true
+    },
+    {
+      "bytes": 34036,
+      "guest_file": "native.json",
+      "preserved_as": "guest/native.json",
+      "sha256": "2db994f3d8f9da126585429d9402f46ba70f1fb7965ffdfc68cb49879f3245db",
+      "transport_match": true
+    },
+    {
+      "bytes": 0,
+      "guest_file": "native.stderr",
+      "preserved_as": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transport_match": true
+    },
+    {
+      "bytes": 15080,
+      "guest_file": "sources-after.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "ad1551a99f8955af35722172769d27511d4ecb576364ff7dc809b5449d7c27e3",
+      "transport_match": true
+    },
+    {
+      "bytes": 15080,
+      "guest_file": "sources-before.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "ad1551a99f8955af35722172769d27511d4ecb576364ff7dc809b5449d7c27e3",
+      "transport_match": true
+    },
+    {
+      "bytes": 2509,
+      "guest_file": "tools-after.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17",
+      "transport_match": true
+    },
+    {
+      "bytes": 2509,
+      "guest_file": "tools-before.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17",
+      "transport_match": true
+    }
+  ],
+  "host_cleanup": {
+    "host_mounts_unchanged": true,
+    "preparation_cleanup_observed": true,
+    "qemu_process_reaped": true
+  },
+  "host_status": "completed",
+  "inventory_comparison": "Exact UTF-8 JSON bytes and final newline compared in original decoded GitHub job log.",
+  "inventory_deduplication": [
+    {
+      "bytes": 15080,
+      "identical_originals": [
+        "sources-after.json",
+        "guest/sources-before.json",
+        "guest/sources-after.json"
+      ],
+      "preserved": "sources-before.json"
+    },
+    {
+      "bytes": 6479,
+      "identical_originals": [
+        "tools-after.json"
+      ],
+      "preserved": "tools-before.json"
+    },
+    {
+      "bytes": 2509,
+      "identical_originals": [
+        "guest/tools-after.json"
+      ],
+      "preserved": "guest/tools-before.json"
+    }
+  ],
+  "mounts": {
+    "a": {
+      "actual": {
+        "filesystem_magic": 2035054128,
+        "mount_flags": 4103,
+        "mount_id": 60,
+        "nodev": true,
+        "nosuid": true,
+        "readonly": true,
+        "record": "60 29 0:37 / /root/darling-image-control-l4npxw15/mounted-a ro,nosuid,nodev,relatime - overlay composefs:d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d ro,lowerdir+=/,datadir+=/root/darling-image-control-l4npxw15/repository/objects,redirect_dir=on,metacopy=on,verity=require"
+      },
+      "fsverity": {
+        "block_size": 4096,
+        "data_size": 16384,
+        "descriptor_digest_matches": true,
+        "descriptor_version": 1,
+        "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "hash_algorithm": "sha256",
+        "hash_algorithm_id": 1,
+        "log_block_size": 12,
+        "salt_size": 0
+      },
+      "proc_path_fallback_observed": false,
+      "selected_image": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+      "source_fd_observed": true
+    },
+    "b": {
+      "actual": {
+        "filesystem_magic": 2035054128,
+        "mount_flags": 4103,
+        "mount_id": 63,
+        "nodev": true,
+        "nosuid": true,
+        "readonly": true,
+        "record": "63 29 0:41 / /root/darling-image-control-l4npxw15/mounted-b ro,nosuid,nodev,relatime - overlay composefs:c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65 ro,lowerdir+=/,datadir+=/root/darling-image-control-l4npxw15/repository/objects,redirect_dir=on,metacopy=on,verity=require"
+      },
+      "fsverity": {
+        "block_size": 4096,
+        "data_size": 16384,
+        "descriptor_digest_matches": true,
+        "descriptor_version": 1,
+        "digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+        "hash_algorithm": "sha256",
+        "hash_algorithm_id": 1,
+        "log_block_size": 12,
+        "salt_size": 0
+      },
+      "proc_path_fallback_observed": false,
+      "selected_image": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+      "source_fd_observed": true
+    }
+  },
+  "namespace_cleanup": {
+    "all_children_reaped": true,
+    "mounts_removed": true,
+    "namespace_reaped": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true
+  },
+  "native_status": "completed",
+  "observed_kernel": "7.3.7-070307-generic",
+  "payload_sha256": "9cdeeac90d60dea59e51fbfe024da43cf0014b42ddec1a8d4ba83bd9310054d1",
+  "preserved_files": [
+    {
+      "bytes": 1423,
+      "path": "build-report.json",
+      "sha256": "b9baa4588edce63d47d171f07da8a806e25f6c6213a7a5a2fd3d0472983a76c0"
+    },
+    {
+      "bytes": 17969,
+      "guest_transport_match": true,
+      "path": "guest/guest-report.json",
+      "sha256": "5fa4ccf8292b18283d9ae94315053d42113a653c3eac069dd16fc37bc566ef91"
+    },
+    {
+      "bytes": 34036,
+      "guest_transport_match": true,
+      "path": "guest/native.json",
+      "sha256": "2db994f3d8f9da126585429d9402f46ba70f1fb7965ffdfc68cb49879f3245db"
+    },
+    {
+      "bytes": 0,
+      "guest_transport_match": true,
+      "path": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2509,
+      "guest_transport_match": true,
+      "path": "guest/tools-before.json",
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17"
+    },
+    {
+      "bytes": 18869,
+      "path": "guest-input.json",
+      "sha256": "011b2406c420d98676e1db58e308876580fb30fae76b788a6d56a6e161e647e5"
+    },
+    {
+      "bytes": 97,
+      "path": "probe-runtime.json",
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    {
+      "bytes": 18988,
+      "path": "report.json",
+      "sha256": "aa2f7c940a9043f4b314bcd56fbe133bdb704993e6f9d275250065e7fe1af805"
+    },
+    {
+      "bytes": 15080,
+      "path": "sources-before.json",
+      "sha256": "ad1551a99f8955af35722172769d27511d4ecb576364ff7dc809b5449d7c27e3"
+    },
+    {
+      "bytes": 6479,
+      "path": "tools-before.json",
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    {
+      "bytes": 2330,
+      "path": "workflow.json",
+      "sha256": "5b61f97c788d07422d5d4e5812fed6eb9c6bfa3e6c109f1de2d45cf4622552f1"
+    }
+  ],
+  "probe_runtime_sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3",
+  "probe_sha256": "c416da790eae7ac2ea7ee557661c57d3e3e153d73ad895a304ee7bc39be6726e",
+  "qualification_flags": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "recovery_verification": "passed",
+  "root_commit": "0dc0008b74d218d5476725d2720e41408b5b8252",
+  "root_server_gitlink_matches": true,
+  "runtime_outcome": "passed",
+  "server_commit": "d74277ce65b9cc3c8006c635261476c00e4127e3",
+  "source_digest": "5b1aa45d6db2e47679466692dcb0c783d0ff03a78068d7fa814595be9596f653",
+  "source_hashes_match_commits": true,
+  "source_input_counts": {
+    "root": 35,
+    "server": 77
+  },
+  "stable_inputs": {
+    "authority_source_stable": true,
+    "base_and_boot_artifacts_stable": true,
+    "consumer_stable": true,
+    "source_stable": true,
+    "tools_stable": true
+  },
+  "workflow_attempt": 1,
+  "workflow_job": 145329752568,
+  "workflow_run": 47415431728
+}

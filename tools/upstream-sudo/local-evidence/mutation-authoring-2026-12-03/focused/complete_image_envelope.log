@@ -1,0 +1,39 @@
+test_actual_cli_writes_only_envelope (__main__.CompleteEnvelope.test_actual_cli_writes_only_envelope) ... ok
+test_actual_cmake_authored_values_remain_separate_from_partial_catalogs (__main__.CompleteEnvelope.test_actual_cmake_authored_values_remain_separate_from_partial_catalogs) ... ok
+test_cli_requires_isolated_no_bytecode_context_before_input_access (__main__.CompleteEnvelope.test_cli_requires_isolated_no_bytecode_context_before_input_access) ... ok
+test_completed_input_is_consumed_by_actual_development_publisher (__main__.CompleteEnvelope.test_completed_input_is_consumed_by_actual_development_publisher) ... ok
+test_configure_alias_arguments_preserve_semicolon_path_data (__main__.CompleteEnvelope.test_configure_alias_arguments_preserve_semicolon_path_data) ... ok
+test_configure_rejects_overlapping_or_nonregular_alias_members (__main__.CompleteEnvelope.test_configure_rejects_overlapping_or_nonregular_alias_members) ... ok
+test_configure_requires_complete_selected_ancestor_structure (__main__.CompleteEnvelope.test_configure_requires_complete_selected_ancestor_structure) ... ok
+test_configure_requires_explicit_root_and_known_component (__main__.CompleteEnvelope.test_configure_requires_explicit_root_and_known_component) ... ok
+test_conflicting_authored_alias_metadata_refuses (__main__.CompleteEnvelope.test_conflicting_authored_alias_metadata_refuses) ... ok
+test_detached_tree_replacement_is_rejected (__main__.CompleteEnvelope.test_detached_tree_replacement_is_rejected) ... ok
+test_duplicate_json_field_refuses (__main__.CompleteEnvelope.test_duplicate_json_field_refuses) ... ok
+test_duplicate_or_noncanonical_alias_members_refuse (__main__.CompleteEnvelope.test_duplicate_or_noncanonical_alias_members_refuse) ... ok
+test_existing_envelope_or_pending_residue_is_preserved (__main__.CompleteEnvelope.test_existing_envelope_or_pending_residue_is_preserved) ... ok
+test_external_regular_link_refuses (__main__.CompleteEnvelope.test_external_regular_link_refuses) ... ok
+test_extra_metadata_component_refuses (__main__.CompleteEnvelope.test_extra_metadata_component_refuses) ... ok
+test_false_authored_alias_group_refuses_identical_independent_bytes (__main__.CompleteEnvelope.test_false_authored_alias_group_refuses_identical_independent_bytes) ... ok
+test_implicit_root_identity_or_all_ones_id_refuses (__main__.CompleteEnvelope.test_implicit_root_identity_or_all_ones_id_refuses) ... ok
+test_independent_stage_lock_refuses (__main__.CompleteEnvelope.test_independent_stage_lock_refuses) ... ok
+test_literal_symlink_target_mismatch_refuses (__main__.CompleteEnvelope.test_literal_symlink_target_mismatch_refuses) ... ok
+test_missing_actual_entry_refuses (__main__.CompleteEnvelope.test_missing_actual_entry_refuses) ... ok
+test_missing_explicit_ancestor_refuses_even_when_native_directory_exists (__main__.CompleteEnvelope.test_missing_explicit_ancestor_refuses_even_when_native_directory_exists) ... ok
+test_native_symlink_alias_refuses (__main__.CompleteEnvelope.test_native_symlink_alias_refuses) ... ok
+test_pending_byte_corruption_is_rejected_before_publication (__main__.CompleteEnvelope.test_pending_byte_corruption_is_rejected_before_publication) ... ok
+test_plan_and_metadata_symlinks_are_not_followed (__main__.CompleteEnvelope.test_plan_and_metadata_symlinks_are_not_followed) ... ok
+test_plan_catalog_digest_binds_selected_authored_generation (__main__.CompleteEnvelope.test_plan_catalog_digest_binds_selected_authored_generation) ... ok
+test_postpublication_failure_retains_envelope_but_never_reports_completion (__main__.CompleteEnvelope.test_postpublication_failure_retains_envelope_but_never_reports_completion) ... ok
+test_prepublication_io_failures_remove_owned_file_and_leave_inputs (__main__.CompleteEnvelope.test_prepublication_io_failures_remove_owned_file_and_leave_inputs) ... ok
+test_source_or_author_mutation_before_publication_refuses_and_cleans_only_owned_pending (__main__.CompleteEnvelope.test_source_or_author_mutation_before_publication_refuses_and_cleans_only_owned_pending) ... ok
+test_stage_or_metadata_permissions_refuse (__main__.CompleteEnvelope.test_stage_or_metadata_permissions_refuse) ... ok
+test_stage_path_parent_symlink_refuses (__main__.CompleteEnvelope.test_stage_path_parent_symlink_refuses) ... ok
+test_stale_payload_completion_refuses (__main__.CompleteEnvelope.test_stale_payload_completion_refuses) ... ok
+test_substituted_pending_name_is_preserved (__main__.CompleteEnvelope.test_substituted_pending_name_is_preserved) ... ok
+test_unknown_actual_payload_cannot_be_promoted_from_partial_catalog (__main__.CompleteEnvelope.test_unknown_actual_payload_cannot_be_promoted_from_partial_catalog) ... ok
+test_unlisted_actual_hardlink_group_refuses (__main__.CompleteEnvelope.test_unlisted_actual_hardlink_group_refuses) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.617s
+
+OK

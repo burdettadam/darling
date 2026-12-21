@@ -1,0 +1,87 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/project-1/source",
+      "-B",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/project-1/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/project-1/prefix with spaces"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/tmp"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/command-000.log",
+    "output_sha256": "92090e790177c72d2832c5afc1f71646a98894ee1264b98efc096d44d001ce1b"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/project-1/build",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/tmp"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/command-001.log",
+    "output_sha256": "4e7a4ce53d47b7a06c31ae2df592ee8e87a91c95f08a539a24bd623088fcd711"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/project-1/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/stage with spaces-1"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/command-002.log",
+    "output_sha256": "3e25a8487c991d950c6a7941220461d2b015e84a73d9e169bae29897288d11ad"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/project-2/source",
+      "-B",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/project-2/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/project-2/prefix with spaces"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/tmp"
+    },
+    "returncode": 1,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/fixtures/fixture-a2z24as0/command-003.log",
+    "output_sha256": "b30c95a00fc046a282e5903e69131df342df414c88ce080afc6aa300b2a1d49e"
+  }
+]

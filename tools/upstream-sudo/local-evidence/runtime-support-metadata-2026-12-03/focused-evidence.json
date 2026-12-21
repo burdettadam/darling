@@ -1,0 +1,313 @@
+{
+  "format": 1,
+  "kind": "darling-runtime-support-metadata-focused-evidence",
+  "created_utc": "2026-12-03T19:22:16.740680+00:00",
+  "candidate_head_at_test": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "historical_integration_comparison": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "owned_files": [
+    {
+      "path": "cmake/darling_mig_metadata.cmake",
+      "bytes": 4934,
+      "sha256": "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7"
+    },
+    {
+      "path": "cmake/darling_terminfo_metadata.cmake",
+      "bytes": 3257,
+      "sha256": "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e"
+    },
+    {
+      "path": "cmake/terminfo-source-inventory.json",
+      "bytes": 565281,
+      "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b"
+    },
+    {
+      "path": "cmake/verify-terminfo-source.py",
+      "bytes": 9900,
+      "sha256": "58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6"
+    },
+    {
+      "path": "cmake/mig.cmake",
+      "bytes": 5306,
+      "sha256": "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e"
+    },
+    {
+      "path": "src/CMakeLists.txt",
+      "bytes": 26384,
+      "sha256": "63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9"
+    },
+    {
+      "path": "tests/guest-runtime-support-metadata.py",
+      "bytes": 23258,
+      "sha256": "7ed7f9ebf7e776b9a0e256dde60d355fcfa290f3440c9b9d70d579807e6864cb"
+    },
+    {
+      "path": "tools/install/runtime-support-metadata.md",
+      "bytes": 6738,
+      "sha256": "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265"
+    }
+  ],
+  "source_inputs_before_after": 2704,
+  "tools": [
+    {
+      "name": "python",
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version": "Python 3.12.16",
+      "post_run_bytes_unchanged": true
+    },
+    {
+      "name": "cmake",
+      "path": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "sha256": "57452fa01ed0f69552c06d3e25edd0d9375347b982dfb709393526cb45396d6b",
+      "version": "cmake version 3.31.6",
+      "post_run_bytes_unchanged": true
+    },
+    {
+      "name": "clang",
+      "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "version": "Debian clang version 19.1.7 (3+b1)",
+      "post_run_bytes_unchanged": true
+    }
+  ],
+  "source_scope": "Eight candidate files, six shared helper/fixture/publisher dependencies, six selected ncurses producer/provenance files, and all 2684 committed regular data files; all input bytes unchanged across final run.",
+  "ncurses": {
+    "head": "8aab5f656c0f7a655180a4a4090d560d4e4f1b5d",
+    "status": "",
+    "remote": "https://github.com/darlinghq/darling-ncurses.git",
+    "subtree": "gen/usr/share/terminfo",
+    "tree": "db9980792851ac2ea6438c70eeb7ebcc20c91478",
+    "source_inventory": {
+      "path": "/workspace/scratch/8c7f57c41726/darling/cmake/terminfo-source-inventory.json",
+      "bytes": 565281,
+      "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b"
+    },
+    "directories": 43,
+    "regular_files": 2684,
+    "symlinks": 0
+  },
+  "authored_policy": {
+    "terminfo": {
+      "paths": 2727,
+      "component": "core",
+      "directory": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0755"
+      },
+      "file": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      }
+    },
+    "mig": {
+      "regular_outputs": 45,
+      "components": {
+        "core": 32,
+        "cli_gui_common": 11,
+        "system": 1,
+        "cli": 1
+      },
+      "file": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0755"
+      },
+      "shared_directory": {
+        "path": "usr/lib/darling/xtrace-mig",
+        "component": "core",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0755"
+      }
+    }
+  },
+  "selected_graph_coverage": {
+    "previous_authored_paths": 678,
+    "added_paths": 2773,
+    "projected_authored_paths": 3451,
+    "basis": "Existing root-family count plus exact historical selected normal-CLI producer map; this is not a new full-stage or production qualification."
+  },
+  "focused_complete_fixture": {
+    "entries": 2777,
+    "regular_files": 2729,
+    "shared_existing_ancestors": 4,
+    "payloads_executed": false,
+    "native_regular_bytes_and_modes_equal_exact_unchanged_producer_baseline": true,
+    "native_ids": "ordinary installer uid/gid, independent of authored guest 0:0",
+    "guest_metadata_inferred_from_native_stat": false
+  },
+  "runs": [
+    {
+      "returncode": 1,
+      "seconds": 54.47543713699997,
+      "inputs": 2704,
+      "source_unchanged": true,
+      "log_sha256": "eb84ea0027eb9233d57f163196816e9f8a7e4f186293053d1a59fd6a2b36479b",
+      "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/request.json",
+      "label": "initial-implementation",
+      "method_count": 78,
+      "failures": 5,
+      "errors": 0,
+      "request_sha256": "25152ec22c02e22a48498542e63df65ec5a1b9bf22a724ecd4c24a7288bd1b47",
+      "before_sha256": "bedf3ba5f57ed6354e7c718248cb0b7d71eb89b19efddccc7b89e7f2969099a4",
+      "after_sha256": "bedf3ba5f57ed6354e7c718248cb0b7d71eb89b19efddccc7b89e7f2969099a4",
+      "source_snapshot": "/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/source",
+      "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350"
+    },
+    {
+      "returncode": 0,
+      "seconds": 31.753824422004982,
+      "inputs": 2704,
+      "source_unchanged": true,
+      "log_sha256": "885b9e1d54b80c048c7156e4b769d868632392318b68a84d8181a2a92a8384cc",
+      "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/request.json",
+      "label": "corrected-candidate-1",
+      "method_count": 7,
+      "failures": 0,
+      "errors": 0,
+      "request_sha256": "0a067ac8cd7170019f7c84fc5b0cc4eeaf6bf89c7a9c3d93f039eea42345db59",
+      "before_sha256": "5c6017264f65c7808df8396f3fb177407faaedb1e919d18494baf1a5c8135d79",
+      "after_sha256": "5c6017264f65c7808df8396f3fb177407faaedb1e919d18494baf1a5c8135d79",
+      "source_snapshot": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/source",
+      "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350"
+    },
+    {
+      "returncode": 1,
+      "seconds": 6.443491626996547,
+      "inputs": 2706,
+      "source_unchanged": true,
+      "log_sha256": "f2a8ee259ca1f6047793e90884ac5de5a8f4f8a0cfbf21cb09b48f7d702afd51",
+      "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/request.json",
+      "label": "predecessor-520b102",
+      "method_count": 1,
+      "failures": 1,
+      "errors": 0,
+      "request_sha256": "589b4b985acb0806b470f0cfcbb949145cd875d95bd0c47d400bb3a34149f6a0",
+      "before_sha256": "ff13853b7992700ca7b295be5080bf5b86a69d2397555676799871cdc0389771",
+      "after_sha256": "ff13853b7992700ca7b295be5080bf5b86a69d2397555676799871cdc0389771",
+      "source_snapshot": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102/source",
+      "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350"
+    },
+    {
+      "returncode": 0,
+      "seconds": 3.139231014996767,
+      "inputs": 2707,
+      "source_unchanged": true,
+      "log_sha256": "16c5077a6cae139a5ece8057e5ea675f54a06addda8a07a97a9f9fccf44a4c6a",
+      "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/retained-clt-controls/request.json",
+      "label": "retained-clt-controls",
+      "method_count": 4,
+      "failures": 0,
+      "errors": 0,
+      "request_sha256": "0683dc64b7c87f6926b989ccf4407a9f21e90b94c3f3ca718eedc08374c1230e",
+      "before_sha256": "ddfd9461f9e07d5c174fb8ced4bc74be125672801784e7036d9f4f7012c5e908",
+      "after_sha256": "ddfd9461f9e07d5c174fb8ced4bc74be125672801784e7036d9f4f7012c5e908",
+      "source_snapshot": "/workspace/scratch/b727ada4b839/runtime-support-metadata/retained-clt-controls/source",
+      "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350"
+    },
+    {
+      "returncode": 0,
+      "seconds": 32.08733069700247,
+      "inputs": 2704,
+      "source_unchanged": true,
+      "log_sha256": "7492f8c63c0cca1dacbe7240311d60d12939915406349cb44fcab0995f7f44a4",
+      "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-2/request.json",
+      "label": "corrected-candidate-2",
+      "method_count": 7,
+      "failures": 0,
+      "errors": 0,
+      "request_sha256": "b80f9bc07d5f2ba6c8a60773d60304d3efd73fc81564c49db0ea9e7cc685ed28",
+      "before_sha256": "184f132acaf894a263d034a6eab3a9803d0bbba25146f2340af7becc680deb26",
+      "after_sha256": "184f132acaf894a263d034a6eab3a9803d0bbba25146f2340af7becc680deb26",
+      "source_snapshot": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-2/source",
+      "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350"
+    },
+    {
+      "returncode": 1,
+      "seconds": 11.170110357998055,
+      "inputs": 2706,
+      "source_unchanged": true,
+      "log_sha256": "9e38bb4ccf9ec6fd181647e475bd9635443aa313c1e92221aef7d31dd11cf47e",
+      "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102-discrimination/request.json",
+      "label": "predecessor-520b102-discrimination",
+      "method_count": 1,
+      "failures": 5,
+      "errors": 0,
+      "request_sha256": "d89c7f9f9fa9780dad3d18be7cce791aa01834df77eb82e559c102ab7c6ba192",
+      "before_sha256": "0fb3b42e144c115af898a258749ec556070788561a355ff24bd927fc2932e080",
+      "after_sha256": "0fb3b42e144c115af898a258749ec556070788561a355ff24bd927fc2932e080",
+      "source_snapshot": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102-discrimination/source",
+      "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350"
+    }
+  ],
+  "failure_history": [
+    {
+      "label": "first-candidate",
+      "result": "Recorder bootstrap ended before tests launched; no implementation result. The 2704-input source snapshot and original recorder are preserved. Current environment had no default clang; explicit existing Clang19 path fixed selection. Original stderr was not retained before tool-output truncation."
+    },
+    {
+      "label": "initial-implementation",
+      "result": "Unintended unittest discovery included 71 inherited declaration controls plus seven new methods. Five failures: three old CLT controls included the newly placed MIG directory in their source slice; one inherited test expected environment values intentionally stripped by the new fixture recorder; all-output MIG fixture lacked parent CXX enablement. Source and logs captured before correction."
+    },
+    {
+      "label": "corrected-candidate-1",
+      "result": "Seven intended methods passed after relocating MIG hook after PipeWire, enabling C/CXX in the fixture and limiting its default class selection. Existing test files unchanged. Source verifier also rejects unknown children before queueing them."
+    },
+    {
+      "label": "predecessor-520b102",
+      "result": "First old-source attempt failed at complete-plan setup because old producer has no cli catalog. Preserved as a fixture setup failure, not credited as semantic discrimination."
+    },
+    {
+      "label": "corrected-candidate-2",
+      "result": "Final fixture only forms complete plan when every requested catalog exists; unconditional exact-path assertions and completed-envelope requirements remain. Seven methods pass."
+    }
+  ],
+  "predecessor_discrimination": {
+    "scope": "Only exact historical root src/CMakeLists integration hooks and actual cmake/mig.cmake. Candidate helper modules, fixture, capacity dependencies and pinned ncurses data remain current. Not whole-old-tuple qualification.",
+    "source_receipt": {
+      "path": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-source-520b102/source-receipt.json",
+      "bytes": 803,
+      "sha256": "e64cd9c50ad1411307b7da72c48a476b2371fb9dbca5de080f3d32225bb506e1"
+    },
+    "missing_paths": {
+      "full": 2773,
+      "core": 2760,
+      "cli": 1,
+      "cli_gui_common": 11,
+      "system": 1
+    },
+    "failure_kind": "five exact missing-authored-record assertions",
+    "setup_errors": 0
+  },
+  "retained_controls": {
+    "driver": "tests/guest-metadata-declarations.py",
+    "method_count": 4,
+    "passed": 4,
+    "test_source_unchanged_by_this_unit": true
+  },
+  "capacity_dependency": {
+    "candidate_global_entries": 16384,
+    "historical_520b_global_entries": 4096,
+    "family_inventory_bound": 4096,
+    "changed_by_this_unit": false,
+    "candidate_files": [
+      "cmake/darling_guest_metadata.cmake",
+      "cmake/darling_complete_image.cmake",
+      "cmake/guest-metadata-payloads.py",
+      "tools/install/publish-image-generation.py"
+    ],
+    "statement": "Parent-owned concurrent capacity work is a bound candidate dependency. The 2777-entry fixture and 3451 projected authored paths fit the earlier 4096-entry limit as well."
+  },
+  "limits": {
+    "no_external_source_or_pin_changes": true,
+    "no_system_install": true,
+    "no_guest_execution": true,
+    "no_commit_or_push": true,
+    "runtime_admitted": false,
+    "whole_image_qualified": false,
+    "sudo_replacement_accepted": false,
+    "independent_review": "requested from parent; receipt maintained separately"
+  }
+}

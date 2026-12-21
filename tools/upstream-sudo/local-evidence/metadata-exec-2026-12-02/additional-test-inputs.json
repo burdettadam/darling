@@ -1,0 +1,21 @@
+{
+  "files": {
+    "src/external/darlingserver/tests/CMakeLists.txt": {
+      "bytes": 25560,
+      "sha256": "fe1b14c54363155b701caad1d3cfd3a9f6d885a27df048ed6d06a844bfa4da58"
+    },
+    "tools/upstream-sudo/acceptance.py": {
+      "bytes": 48938,
+      "sha256": "360f6a69572aeaaa1b5802c28b8f54e4253f7ad15ee3e5fb72a36667002479a9"
+    },
+    "tools/upstream-sudo/tests/acceptance.py": {
+      "bytes": 57093,
+      "sha256": "fa0d347be85a12c8983f4f255971a6af9bac7740e0d9b3c1c3176f2ff3f8c140"
+    }
+  },
+  "kind": "additional-local-test-inputs",
+  "notes": [
+    "Acceptance71 controls ran against these acceptance sources.",
+    "The actual new registration block was extracted from the listed server CMake file; the recorded registration log supplies result."
+  ]
+}

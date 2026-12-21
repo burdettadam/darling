@@ -1,0 +1,49 @@
+FFFFF
+======================================================================
+FAIL: test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='core', macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tests/installed-library-metadata.py", line 474, in test_directory_selection_uses_one_explicit_core_and_native_owner
+    self.assertEqual(set(core), {'usr/lib', 'usr/lib/system', 'usr/lib/darling', 'usr/lib/native'})
+AssertionError: Items in the second set but not the first:
+'usr/lib/native'
+
+======================================================================
+FAIL: test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='cli', macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tests/installed-library-metadata.py", line 471, in test_directory_selection_uses_one_explicit_core_and_native_owner
+    self.assertEqual(catalogs, expected)
+AssertionError: Items in the first set but not the second:
+'cli_gui_common'
+
+======================================================================
+FAIL: test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='gui', macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tests/installed-library-metadata.py", line 471, in test_directory_selection_uses_one_explicit_core_and_native_owner
+    self.assertEqual(catalogs, expected)
+AssertionError: Items in the first set but not the second:
+'cli_gui_common'
+
+======================================================================
+FAIL: test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='iokitd', macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tests/installed-library-metadata.py", line 471, in test_directory_selection_uses_one_explicit_core_and_native_owner
+    self.assertEqual(catalogs, expected)
+AssertionError: Items in the first set but not the second:
+'cli_gui_common'
+
+======================================================================
+FAIL: test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=False, x86=True, macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tests/installed-library-metadata.py", line 495, in test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries
+    self.assertEqual(len(all_entries), count)
+AssertionError: 58 != 60
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.296s
+
+FAILED (failures=5)

@@ -1,0 +1,63 @@
+   Compiling libc v0.2.191
+   Compiling zstd-sys v2.2.0+zstd.1.6.0
+   Compiling cfg-if v1.0.5
+   Compiling openssl-sys v0.9.118
+   Compiling serde_core v1.0.229
+   Compiling rand_core v0.10.1
+   Compiling bitflags v2.13.2
+   Compiling zmij v1.0.23
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling thiserror v2.0.21
+   Compiling cpufeatures v0.3.1
+   Compiling pin-project-lite v0.2.19
+   Compiling linux-raw-sys v0.12.1
+   Compiling bytes v1.12.2
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling foreign-types-shared v0.1.1
+   Compiling foreign-types v0.3.2
+   Compiling openssl v0.10.82
+   Compiling serde_json v1.0.154
+   Compiling tokio v1.54.1
+   Compiling zerocopy v0.8.66
+   Compiling anyhow v1.0.105
+   Compiling serde v1.0.229
+   Compiling chacha20 v0.10.2
+   Compiling memchr v2.8.3
+   Compiling futures-core v0.3.34
+   Compiling itoa v1.0.19
+   Compiling composefs-ioctls v0.10.1 (/home/runner/work/_temp/composefs-vm-47443062762-1/composefs-source/crates/composefs-ioctls)
+   Compiling tokio-stream v0.1.19
+   Compiling rand v0.10.4
+   Compiling log v0.4.35
+   Compiling xxhash-rust v0.8.21
+   Compiling once_cell v1.21.4
+   Compiling hex v0.4.3
+   Compiling zstd-safe v8.4.0
+   Compiling zstd v0.14.5
+   Compiling composefs v0.10.1 (/home/runner/work/_temp/composefs-vm-47443062762-1/composefs-source/crates/composefs)
+   Compiling composefs-probe v0.1.0 (/home/runner/work/darling/darling/tools/upstream-sudo/composefs-backing/probe)
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "-m64" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/composefs-probe/a4ebaf4c9b27c026/out/rustckbhJZv/symbols.o" "<2 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/composefs-probe/48f8ba65f67cd320/out/libcomposefs_probe-48f8ba65f67cd320.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/composefs/84d9f986eccc6fa0/out/libcomposefs-84d9f986eccc6fa0.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/serde_json/3439b6f17406ee2b/out/libserde_json-3439b6f17406ee2b.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/memchr/ca4ce237144f07a0/out/libmemchr-ca4ce237144f07a0.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/itoa/6f8b5456f45e9ed2/out/libitoa-6f8b5456f45e9ed2.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/zmij/95345bbaa9420d56/out/libzmij-95345bbaa9420d56.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/serde/94b1eb40ad6d9448/out/libserde-94b1eb40ad6d9448.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/serde_core/0f56ed346b3ab655/out/libserde_core-0f56ed346b3ab655.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/rand/2f0dbd1f03e3cf3e/out/librand-2f0dbd1f03e3cf3e.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/getrandom/273e8fe797198979/out/libgetrandom-273e8fe797198979.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/chacha20/9faf010ccd837252/out/libchacha20-9faf010ccd837252.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/cpufeatures/b56797d0acf8d736/out/libcpufeatures-b56797d0acf8d736.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/rand_core/43f48f0da59d69f9/out/librand_core-43f48f0da59d69f9.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/zstd/7c1a473fe881e4c7/out/libzstd-7c1a473fe881e4c7.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/zstd-safe/161d7b4866bba4a0/out/libzstd_safe-161d7b4866bba4a0.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/zstd-sys/cf207cce72dfa03f/out/libzstd_sys-cf207cce72dfa03f.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/once_cell/66e3d1f30d0d8256/out/libonce_cell-66e3d1f30d0d8256.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/composefs-ioctls/af22ffbf77c8e631/out/libcomposefs_ioctls-af22ffbf77c8e631.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/hex/346c746c0616c04d/out/libhex-346c746c0616c04d.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/tokio-stream/eca3e67ceda23edb/out/libtokio_stream-eca3e67ceda23edb.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/futures-core/6708f6eba9f5cfeb/out/libfutures_core-6708f6eba9f5cfeb.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/tokio/60e30e9a32221089/out/libtokio-60e30e9a32221089.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/signal-hook-registry/a986fbcbf1fb9ef9/out/libsignal_hook_registry-a986fbcbf1fb9ef9.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/errno/38766bc01c9b2876/out/liberrno-38766bc01c9b2876.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/bytes/bc7f78a33cca5ff2/out/libbytes-bc7f78a33cca5ff2.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/mio/b6b95618512729bd/out/libmio-b6b95618512729bd.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/pin-project-lite/5721a9c3beb6f7b0/out/libpin_project_lite-5721a9c3beb6f7b0.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/xxhash-rust/81abdb81e4ba3b93/out/libxxhash_rust-81abdb81e4ba3b93.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/log/e19504846b665d14/out/liblog-e19504846b665d14.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/thiserror/f05accb0ccd4d568/out/libthiserror-f05accb0ccd4d568.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/zerocopy/7dfa1955aa7f6ade/out/libzerocopy-7dfa1955aa7f6ade.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/rustix/5a307f74e3d58fce/out/librustix-5a307f74e3d58fce.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/linux-raw-sys/40d7d810754575a6/out/liblinux_raw_sys-40d7d810754575a6.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/openssl/3a6bb55d7343ae92/out/libopenssl-3a6bb55d7343ae92.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/bitflags/19f105de5636381f/out/libbitflags-19f105de5636381f.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/cfg-if/b55cf8c8df33af50/out/libcfg_if-b55cf8c8df33af50.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/foreign-types/cae4af7d213d521c/out/libforeign_types-cae4af7d213d521c.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/foreign-types-shared/53cb378a736b995a/out/libforeign_types_shared-53cb378a736b995a.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/openssl-sys/e50ddd59a3dd4952/out/libopenssl_sys-e50ddd59a3dd4952.rlib" "-lssl" "-lcrypto" "-lz" "-lzstd" "-ldl" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/libc/de4557bd44d5cce2/out/liblibc-de4557bd44d5cce2.rlib" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/anyhow/b78ca347a1efe1cf/out/libanyhow-b78ca347a1efe1cf.rlib" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*}.rlib" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-lgcc_eh" "-lgcc" "-lc" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-L" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/composefs-probe/a4ebaf4c9b27c026/out/rustckbhJZv/raw-dylibs" "-Wl,-Bdynamic" "-B<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld" "-fuse-ld=lld" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/zstd-sys/c2f8af2d19ca2066/out" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/home/runner/work/_temp/composefs-vm-47443062762-1/cargo-target/x86_64-unknown-linux-gnu/release/build/composefs-probe/a4ebaf4c9b27c026/out/darling_composefs_mount" "-Wl,--gc-sections" "-static-pie" "-Wl,-z,relro,-z,now" "-Wl,-O1" "-Wl,--strip-all" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: rust-lld: error: undefined symbol: jent_version
+          >>> referenced by libcrypto-lib-info.o:(init_info_strings_ossl_) in archive /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcrypto.a
+          
+          rust-lld: error: undefined symbol: jent_entropy_collector_alloc
+          >>> referenced by libdefault-lib-seed_src_jitter.o:(ossl_prov_acquire_entropy_from_jitter) in archive /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcrypto.a
+          
+          rust-lld: error: undefined symbol: jent_read_entropy
+          >>> referenced by libdefault-lib-seed_src_jitter.o:(ossl_prov_acquire_entropy_from_jitter) in archive /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcrypto.a
+          
+          rust-lld: error: undefined symbol: jent_entropy_collector_free
+          >>> referenced by libdefault-lib-seed_src_jitter.o:(ossl_prov_acquire_entropy_from_jitter) in archive /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcrypto.a
+          
+          rust-lld: error: undefined symbol: jent_entropy_init_ex
+          >>> referenced by libdefault-lib-seed_src_jitter.o:(jitter_instantiate) in archive /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcrypto.a
+          collect2: error: ld returned 1 exit status
+          
+
+error: could not compile `composefs-probe` (bin "darling-composefs-mount") due to 1 previous error

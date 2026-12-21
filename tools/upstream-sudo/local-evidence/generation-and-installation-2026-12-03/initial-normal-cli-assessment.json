@@ -1,0 +1,1481 @@
+{
+  "schema": "darling.normal-cli-closure-assessment/v1",
+  "time_utc": "2026-12-03T16:22:28.495036+00:00",
+  "root_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "profile": {
+    "COMPONENTS": "cli",
+    "DARLING_ARCHS": "x86_64",
+    "CMAKE_BUILD_TYPE": "Release",
+    "DARLING_BUILD_MACHO": true,
+    "proposed_optional_choice": "SWIFT_TOOLCHAIN=OFF; no optional overlays; no change to mandatory Swift runtime submodule semantics"
+  },
+  "selected_install_component_families": [
+    "core",
+    "core_native",
+    "system",
+    "cli",
+    "cli_gui_common",
+    "cli_python_common"
+  ],
+  "scope": "Read-only source and environment assessment. No source checkout, download, configure, build, installation, hosted CI, publication, held-unit inspection, or native privileged operation was performed.",
+  "selection_method": "Explicit active top-level src/CMakeLists.txt add_subdirectory calls for the cli profile, with duplicate submodule roots collapsed. This is a direct producer list, not a claim of full transitive source closure; selected submodule CMake and nested gitmodules remain to be evaluated.",
+  "total_root_gitlinks": 158,
+  "direct_selected_gitlinks": 127,
+  "direct_selected_sources": [
+    {
+      "path": "src/external/cctools-port",
+      "pin": "07b437a8f9105f697db95460589bfb3b2cf54a2a",
+      "configured_url": "../cctools-port.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/cctools-port.git",
+      "inclusion_lines": [
+        85,
+        86,
+        88
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/darlingserver",
+      "pin": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+      "configured_url": "https://github.com/burdettadam/darlingserver.git",
+      "existing_helper_source_url": "https://github.com/burdettadam/darlingserver.git",
+      "inclusion_lines": [
+        244
+      ],
+      "local_state": "populated"
+    },
+    {
+      "path": "src/external/bootstrap_cmds",
+      "pin": "85ad4719da80171d0850e983430a214f073fb523",
+      "configured_url": "../darling-bootstrap_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-bootstrap_cmds.git",
+      "inclusion_lines": [
+        259
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libkqueue",
+      "pin": "472cd5020841035546d6658fb713c6dc8e30811d",
+      "configured_url": "../darling-libkqueue.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libkqueue.git",
+      "inclusion_lines": [
+        361
+      ],
+      "local_state": "not inspected"
+    },
+    {
+      "path": "src/external/xnu",
+      "pin": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+      "configured_url": "https://github.com/burdettadam/darling-xnu.git",
+      "existing_helper_source_url": "https://github.com/burdettadam/darling-xnu.git",
+      "inclusion_lines": [
+        364,
+        554
+      ],
+      "local_state": "populated"
+    },
+    {
+      "path": "src/external/libplatform",
+      "pin": "0a347d9748a970c0fe2fdb7c5fb271c475bee44b",
+      "configured_url": "../darling-libplatform.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libplatform.git",
+      "inclusion_lines": [
+        366
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libpthread",
+      "pin": "f0ec3a35342741bfb32d308ebc3e943ba9af0c52",
+      "configured_url": "../darling-libpthread.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libpthread.git",
+      "inclusion_lines": [
+        367
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libtrace",
+      "pin": "2fbb641da125e927d6abb01a2c3bbd2c3d471503",
+      "configured_url": "../darling-libtrace.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libtrace.git",
+      "inclusion_lines": [
+        368
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libc",
+      "pin": "9f761b94f48513692bb0dd7c30b948ceb7bd6843",
+      "configured_url": "../darling-Libc.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-Libc.git",
+      "inclusion_lines": [
+        369
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libstdcxx",
+      "pin": "73eb757fe23170c372bef17d6de41787c1271c80",
+      "configured_url": "../darling-libstdcxx.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libstdcxx.git",
+      "inclusion_lines": [
+        375
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/dyld",
+      "pin": "1f72be0e56a935db2ac2c92f2355f9707a2b3fac",
+      "configured_url": "../darling-dyld.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-dyld.git",
+      "inclusion_lines": [
+        385
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libxpc",
+      "pin": "5bb660c49b03d8436e7fcbbdd5182f9603a6dea4",
+      "configured_url": "../darling-libxpc.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libxpc.git",
+      "inclusion_lines": [
+        386
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/copyfile",
+      "pin": "293e6fad9015f4d682b9cc4e366b516b1e640703",
+      "configured_url": "../darling-copyfile.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-copyfile.git",
+      "inclusion_lines": [
+        388
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/Libinfo",
+      "pin": "52801f36331f16328d8c532684b207933196ff8a",
+      "configured_url": "https://github.com/burdettadam/darling-Libinfo.git",
+      "existing_helper_source_url": "https://github.com/burdettadam/darling-Libinfo.git",
+      "inclusion_lines": [
+        389
+      ],
+      "local_state": "populated"
+    },
+    {
+      "path": "src/external/compiler-rt",
+      "pin": "665038654451384469f37c6a28e04c19573b92b0",
+      "configured_url": "../darling-compiler-rt.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-compiler-rt.git",
+      "inclusion_lines": [
+        390
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libnotify",
+      "pin": "c3c3b83d4ae7aca5aa54c4fee29ac98d7044bc4c",
+      "configured_url": "../darling-Libnotify.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-Libnotify.git",
+      "inclusion_lines": [
+        391
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/syslog",
+      "pin": "9120881b0b195114b3d7b68ba396220a01034921",
+      "configured_url": "../darling-syslog.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-syslog.git",
+      "inclusion_lines": [
+        393
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libclosure",
+      "pin": "34adc6a6ae0e77644c8dc7bf3055d2d542db9b22",
+      "configured_url": "../darling-libclosure.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libclosure.git",
+      "inclusion_lines": [
+        394
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/keymgr",
+      "pin": "43b4230aec2e9018b0ffd3069b8b23a34ba257fb",
+      "configured_url": "../darling-keymgr.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-keymgr.git",
+      "inclusion_lines": [
+        395
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libunwind",
+      "pin": "7dca80052f7bb08190ee02e01953437a7efa9393",
+      "configured_url": "../darling-libunwind.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libunwind.git",
+      "inclusion_lines": [
+        396
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libmalloc",
+      "pin": "8cfc162ed4445e56afdad5a4d49c47b9a810cfd0",
+      "configured_url": "../darling-libmalloc.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libmalloc.git",
+      "inclusion_lines": [
+        397
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/coretls",
+      "pin": "b61a4f075726e7d5ef4652033f8d7b829c008d06",
+      "configured_url": "../darling-coretls.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-coretls.git",
+      "inclusion_lines": [
+        398
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/removefile",
+      "pin": "3cd493871f27130f9cf64c31daab9cca2ee17726",
+      "configured_url": "../darling-removefile.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-removefile.git",
+      "inclusion_lines": [
+        401
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/corecrypto",
+      "pin": "48bcf3f2f4df8a45db93672aedfe35c95ff0bc9a",
+      "configured_url": "../darling-corecrypto.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-corecrypto.git",
+      "inclusion_lines": [
+        404
+      ],
+      "local_state": "not inspected"
+    },
+    {
+      "path": "src/external/commoncrypto",
+      "pin": "48d18ddb12f52019858013707e1df46400c89b9e",
+      "configured_url": "../darling-commoncrypto.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-commoncrypto.git",
+      "inclusion_lines": [
+        405
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/configd",
+      "pin": "77cd0bfe4b201454a9997dad344d1e9f769057ad",
+      "configured_url": "../darling-configd.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-configd.git",
+      "inclusion_lines": [
+        408
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libsystem",
+      "pin": "7a661e5807c950d7f8614911579ca6101a29fc96",
+      "configured_url": "../darling-Libsystem.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-Libsystem.git",
+      "inclusion_lines": [
+        409
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/objc4",
+      "pin": "c24bdc49e5dc2382f1867c35b5d58d4b828e6f7e",
+      "configured_url": "../darling-objc4.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-objc4.git",
+      "inclusion_lines": [
+        410
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/corefoundation",
+      "pin": "59d8b2beae29fe1a3091ee7d5407569331bbc294",
+      "configured_url": "../darling-corefoundation.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-corefoundation.git",
+      "inclusion_lines": [
+        411
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/icu",
+      "pin": "a1fc7b7e2ee72122da752f291b6932a90d08b1ef",
+      "configured_url": "../darling-icu.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-icu.git",
+      "inclusion_lines": [
+        412
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/csu",
+      "pin": "93b25cf0930a727b44fa50893bffd71056ad032f",
+      "configured_url": "../darling-Csu.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-Csu.git",
+      "inclusion_lines": [
+        413
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libresolv",
+      "pin": "03e65dc1181401c28921e095b81399ae0b8a2d14",
+      "configured_url": "../darling-libresolv.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libresolv.git",
+      "inclusion_lines": [
+        414
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/usertemplate",
+      "pin": "5f8cca97aa03ff9290d6ccc0a4d185aa1a913875",
+      "configured_url": "../darling-usertemplate.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-usertemplate.git",
+      "inclusion_lines": [
+        415
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/bsm",
+      "pin": "bec0dd61bb07469d1fcb3985822d350abc9934f7",
+      "configured_url": "../darling-bsm.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-bsm.git",
+      "inclusion_lines": [
+        416
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/zlib",
+      "pin": "95a9e487c9cfde71488cccfb5f1fbf451a4366b7",
+      "configured_url": "../darling-zlib.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-zlib.git",
+      "inclusion_lines": [
+        417
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libedit",
+      "pin": "f9b44b8541614e33b09451fc2847f7e30bfb9b70",
+      "configured_url": "../darling-libedit.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libedit.git",
+      "inclusion_lines": [
+        430
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/ncurses",
+      "pin": "8aab5f656c0f7a655180a4a4090d560d4e4f1b5d",
+      "configured_url": "../darling-ncurses.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-ncurses.git",
+      "inclusion_lines": [
+        431
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libiconv",
+      "pin": "0d6f47d33a7cc97e468e864099fff74875b41937",
+      "configured_url": "../darling-libiconv.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libiconv.git",
+      "inclusion_lines": [
+        443
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/bzip2",
+      "pin": "f5d283e9316e3f6aaa88b07afb81d63a8503b130",
+      "configured_url": "../darling-bzip2.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-bzip2.git",
+      "inclusion_lines": [
+        444
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libressl-2.8.3",
+      "pin": "59229b26fa6d9c3753194fcbfaa1f529900825dd",
+      "configured_url": "../darling-libressl.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libressl.git",
+      "inclusion_lines": [
+        445
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libressl-3.3.6",
+      "pin": "d613d5d9ce90f99e48fecd888fc3373684dd7647",
+      "configured_url": "../darling-libressl.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libressl.git",
+      "inclusion_lines": [
+        446
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libarchive",
+      "pin": "998d739c602a1b35e2377ec9161e9c13d1d8604d",
+      "configured_url": "../darling-libarchive.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libarchive.git",
+      "inclusion_lines": [
+        447
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/liblzma",
+      "pin": "9f53b9bcc4c8abf5d5a439d0bd21c34a62fb937f",
+      "configured_url": "../darling-liblzma.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-liblzma.git",
+      "inclusion_lines": [
+        448
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/OpenDirectory",
+      "pin": "b3189fc579216ae3eff9ac117974ecfa82b9e50a",
+      "configured_url": "../darling-opendirectory.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-opendirectory.git",
+      "inclusion_lines": [
+        449
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/openssl_certificates",
+      "pin": "1606a45e245632c756774b1917d3f7553702e9b4",
+      "configured_url": "../darling-openssl_certificates.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-openssl_certificates.git",
+      "inclusion_lines": [
+        450
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/bash",
+      "pin": "24947de540107da49a8e764c30ea53df361f0734",
+      "configured_url": "../darling-bash.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-bash.git",
+      "inclusion_lines": [
+        451
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/zsh",
+      "pin": "e1a4d4f4d228e97e6e92e1e87832a39339717ef8",
+      "configured_url": "../darling-zsh.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-zsh.git",
+      "inclusion_lines": [
+        452
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/tcsh",
+      "pin": "7737644ec31303be19c533aab093209f3458e060",
+      "configured_url": "../darling-tcsh.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-tcsh.git",
+      "inclusion_lines": [
+        453
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/files",
+      "pin": "1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263",
+      "configured_url": "../darling-files.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-files.git",
+      "inclusion_lines": [
+        454
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/crontabs",
+      "pin": "70623f4f192da75364ed854d8bb03ed13a4a91f5",
+      "configured_url": "../darling-crontabs.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-crontabs.git",
+      "inclusion_lines": [
+        455
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/swift",
+      "pin": "ca8637bada861f026b298fcd873fb5c11e3e2052",
+      "configured_url": "../darling-swift.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-swift.git",
+      "inclusion_lines": [
+        456
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/darling-dmg",
+      "pin": "6f719cd829014259cd8c52c1e9e7c86cff620020",
+      "configured_url": "../darling-dmg.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-dmg.git",
+      "inclusion_lines": [
+        462
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/bomutils",
+      "pin": "c2796cb074aa81e122b16a42164b62945de9a293",
+      "configured_url": "../bomutils.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/bomutils.git",
+      "inclusion_lines": [
+        465
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libutil",
+      "pin": "1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955",
+      "configured_url": "https://github.com/burdettadam/darling-libutil.git",
+      "existing_helper_source_url": "https://github.com/burdettadam/darling-libutil.git",
+      "inclusion_lines": [
+        466
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libxslt",
+      "pin": "50d22bd5b761a1885009b690e48d858ff73e768b",
+      "configured_url": "../darling-libxslt.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libxslt.git",
+      "inclusion_lines": [
+        468
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/openssl",
+      "pin": "bcd14905aaa9d65ff8676e272390fabd9535f089",
+      "configured_url": "../darling-openssl.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-openssl.git",
+      "inclusion_lines": [
+        469
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/nghttp2",
+      "pin": "1a1853837b4350d4393bd25e1e4cb6018ab2d918",
+      "configured_url": "../darling-nghttp2.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-nghttp2.git",
+      "inclusion_lines": [
+        470
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/passwordserver_sasl",
+      "pin": "45019fa25adf5ad5713d9e39df3b72e420dccc96",
+      "configured_url": "../darling-passwordserver_sasl.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-passwordserver_sasl.git",
+      "inclusion_lines": [
+        471
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/curl",
+      "pin": "098513685a84ac6a7c1500ef448017b265694e20",
+      "configured_url": "../darling-curl.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-curl.git",
+      "inclusion_lines": [
+        472
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/OpenLDAP",
+      "pin": "3b15390bbcad8234aabb3246b0552105b17118d0",
+      "configured_url": "../darling-openldap.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-openldap.git",
+      "inclusion_lines": [
+        473
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/pcre",
+      "pin": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+      "configured_url": "../darling-pcre.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-pcre.git",
+      "inclusion_lines": [
+        474
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libpcap",
+      "pin": "bd2c4e2e4abfee596fb88a25082db5ddda60f490",
+      "configured_url": "../darling-libpcap.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libpcap.git",
+      "inclusion_lines": [
+        475
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libtelnet",
+      "pin": "1ebd4eef48d06e6411ed2a0f60ba5d3fce5ab455",
+      "configured_url": "../darling-libtelnet.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libtelnet.git",
+      "inclusion_lines": [
+        476
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/remote_cmds",
+      "pin": "3bb9f88724726d0d3073c04dfdc4785564113341",
+      "configured_url": "../darling-remote_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-remote_cmds.git",
+      "inclusion_lines": [
+        477
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/IOKitTools",
+      "pin": "df58be2f134f7adbdd3c760a165ad3501ee82fb5",
+      "configured_url": "../darling-IOKitTools.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-IOKitTools.git",
+      "inclusion_lines": [
+        478
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/apr",
+      "pin": "5aa6eba89e497a67f1b9db7842371141a8616674",
+      "configured_url": "../darling-apr.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-apr.git",
+      "inclusion_lines": [
+        479
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/file",
+      "pin": "c6ee65265d253d24b1a496f8ca54b5e449fe108c",
+      "configured_url": "../darling-file.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-file.git",
+      "inclusion_lines": [
+        481
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/shell_cmds",
+      "pin": "219550b9509c704c99657bc3239b0022a6bca9b4",
+      "configured_url": "../darling-shell_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-shell_cmds.git",
+      "inclusion_lines": [
+        482
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/file_cmds",
+      "pin": "92fa2c276519b7d9446e8f5fb975081fdbfd04df",
+      "configured_url": "../darling-file_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-file_cmds.git",
+      "inclusion_lines": [
+        483
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/text_cmds",
+      "pin": "3edd740c82b8b87c17ec9cfaae7606f6176626df",
+      "configured_url": "../darling-text_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-text_cmds.git",
+      "inclusion_lines": [
+        484
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/adv_cmds",
+      "pin": "56dcf5ebeb822650d7929f666be58544b2391f6e",
+      "configured_url": "../darling-adv_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-adv_cmds.git",
+      "inclusion_lines": [
+        485
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/network_cmds",
+      "pin": "9a0a90e2021ecdde91986b91f65a236eda158023",
+      "configured_url": "../darling-network_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-network_cmds.git",
+      "inclusion_lines": [
+        486
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/system_cmds",
+      "pin": "e22d641c2b96a14d5e3f880ddaa18ac2d43ccaec",
+      "configured_url": "../darling-system_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-system_cmds.git",
+      "inclusion_lines": [
+        487
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/mail_cmds",
+      "pin": "4afbcf4b9b8a6c33acaf7e9025e51ce72b3725a7",
+      "configured_url": "../darling-mail_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-mail_cmds.git",
+      "inclusion_lines": [
+        488
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/doc_cmds",
+      "pin": "60c6a2b858abe1f27b441f479aad2b0a9d0f9ba2",
+      "configured_url": "../darling-doc_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-doc_cmds.git",
+      "inclusion_lines": [
+        489
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/basic_cmds",
+      "pin": "b1ed4f0f6a981590542071d8b36535cf3e441be0",
+      "configured_url": "../darling-basic_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-basic_cmds.git",
+      "inclusion_lines": [
+        490
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/misc_cmds",
+      "pin": "85b24ec0e2625d75e7ee75b597b9134a49d18b1f",
+      "configured_url": "../darling-misc_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-misc_cmds.git",
+      "inclusion_lines": [
+        491
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/patch_cmds",
+      "pin": "0670c7fbadfd715ac78d5476552788416cad0020",
+      "configured_url": "../darling-patch_cmds.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-patch_cmds.git",
+      "inclusion_lines": [
+        492
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/less",
+      "pin": "a6bc77c8e72aaa35da92b903172a70eaa4ef78fa",
+      "configured_url": "../darling-less.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-less.git",
+      "inclusion_lines": [
+        493
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/grep",
+      "pin": "62d70fada3a01de87aff927a86b8df0f7f2a837a",
+      "configured_url": "../darling-grep.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-grep.git",
+      "inclusion_lines": [
+        494
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/awk",
+      "pin": "5d46e527461bce5fa10b89320a1c6ce5f1ae38b6",
+      "configured_url": "../darling-awk.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-awk.git",
+      "inclusion_lines": [
+        495
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/groff",
+      "pin": "10dd5a6be4915a99065bc15dfc6b6b1e9e1a2714",
+      "configured_url": "../darling-groff.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-groff.git",
+      "inclusion_lines": [
+        496
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/nano",
+      "pin": "7514f5f1115fffedd8fc2095107ca86ff82c54d6",
+      "configured_url": "../darling-nano.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-nano.git",
+      "inclusion_lines": [
+        497
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/man",
+      "pin": "9af6690f3c7c3c713bb0a20ba1163d3c4278257d",
+      "configured_url": "../darling-man.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-man.git",
+      "inclusion_lines": [
+        498
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/bc",
+      "pin": "666e93c8223f509ae9c3c69e3c20af45d49a749c",
+      "configured_url": "../darling-bc.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-bc.git",
+      "inclusion_lines": [
+        499
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/zip",
+      "pin": "caf41ebbc3ebab0250e4d13aa42221ef91a9802c",
+      "configured_url": "../darling-zip.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-zip.git",
+      "inclusion_lines": [
+        500
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/installer",
+      "pin": "68f882d206903d7c135c49b93fe51c9dffbf0c10",
+      "configured_url": "../darling-installer.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-installer.git",
+      "inclusion_lines": [
+        501
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/bind9",
+      "pin": "7542d50b3087edb4a46a2bdb11ba75034aa2bffa",
+      "configured_url": "../darling-bind9.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-bind9.git",
+      "inclusion_lines": [
+        502
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/netcat",
+      "pin": "fd29177d56d84f88406e33784c327ebabfe7be58",
+      "configured_url": "../darling-netcat.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-netcat.git",
+      "inclusion_lines": [
+        503
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/gpatch",
+      "pin": "49acc897e8cb832a26b7ac4d2f7db51d3c6ba037",
+      "configured_url": "../darling-gpatch.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-gpatch.git",
+      "inclusion_lines": [
+        504
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/gnudiff",
+      "pin": "ae0ab716658296164a032be7406f082cdc31c954",
+      "configured_url": "../darling-gnudiff.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-gnudiff.git",
+      "inclusion_lines": [
+        505
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/openssh",
+      "pin": "7030f223c5fe24b97f89da65cf83a10967839eed",
+      "configured_url": "../darling-openssh.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-openssh.git",
+      "inclusion_lines": [
+        506
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/top",
+      "pin": "4e27f81b5cfeef9d31d8fe5d938a80d26cca9ab5",
+      "configured_url": "../darling-top.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-top.git",
+      "inclusion_lines": [
+        507
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/lsof",
+      "pin": "624f12f29eda02b05c4038ee87c10a1cd3800f27",
+      "configured_url": "../darling-lsof.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-lsof.git",
+      "inclusion_lines": [
+        508
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/screen",
+      "pin": "4bed52587563ede850bf9ff834567478ac1e616b",
+      "configured_url": "../darling-screen.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-screen.git",
+      "inclusion_lines": [
+        509
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/rsync",
+      "pin": "316c5b6b2780a28179f692f3fc0d63ebc2985705",
+      "configured_url": "../darling-rsync.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-rsync.git",
+      "inclusion_lines": [
+        511
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/DSTools",
+      "pin": "e015256b16965ac032412f2277c608c7213c03b3",
+      "configured_url": "../darling-DSTools.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-DSTools.git",
+      "inclusion_lines": [
+        512
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/lzfse",
+      "pin": "451f291743bb919cb1b78ced4110402fca52cf97",
+      "configured_url": "../lzfse.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/lzfse.git",
+      "inclusion_lines": [
+        520
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libressl-2.2.9",
+      "pin": "f127dfef1675c4c664c5b6e504170838b0c1732a",
+      "configured_url": "../darling-libressl.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libressl.git",
+      "inclusion_lines": [
+        527
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libressl-2.5.5",
+      "pin": "a02f54936f7d3dbbe6d8711aca114f93af6da151",
+      "configured_url": "../darling-libressl.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libressl.git",
+      "inclusion_lines": [
+        528
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libressl-2.6.5",
+      "pin": "17ca3236ec81827fec37cb5badd5e43019e63a84",
+      "configured_url": "../darling-libressl.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libressl.git",
+      "inclusion_lines": [
+        529
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libxml2",
+      "pin": "d4f2967c8ca84a23a886978098c0520fe2963b92",
+      "configured_url": "../darling-libxml2.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libxml2.git",
+      "inclusion_lines": [
+        545
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/cocotron",
+      "pin": "06111ac2249cedbc50247d06f35e6a8fe023f78d",
+      "configured_url": "../darling-cocotron.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-cocotron.git",
+      "inclusion_lines": [
+        548
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/foundation",
+      "pin": "df3da5671e48229653108b40f1164d7a2dcff7ef",
+      "configured_url": "../darling-foundation.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-foundation.git",
+      "inclusion_lines": [
+        549
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/cfnetwork",
+      "pin": "5eab10f18d0e5e26ea24acfb3d33b6ae4d8608b0",
+      "configured_url": "../darling-cfnetwork.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-cfnetwork.git",
+      "inclusion_lines": [
+        550
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/sqlite",
+      "pin": "3de15420ee7cbcb003bbf752d65e358b7e8787c1",
+      "configured_url": "../darling-sqlite.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-sqlite.git",
+      "inclusion_lines": [
+        551
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/openpam",
+      "pin": "8362545bac04032fcf59287cd66e6f4662a3692b",
+      "configured_url": "../darling-openpam.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-openpam.git",
+      "inclusion_lines": [
+        552
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/energytrace",
+      "pin": "e277fcfd430ddab2d8b52187cf480f2857629104",
+      "configured_url": "../darling-energytrace.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-energytrace.git",
+      "inclusion_lines": [
+        553
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/IOKitUser",
+      "pin": "e801ff94c435ea81edfae95109e07c2e571fd8a1",
+      "configured_url": "../darling-iokituser.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-iokituser.git",
+      "inclusion_lines": [
+        555
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/xar",
+      "pin": "887bd4f42eb4ac9139a7f621b5811065aa86f3e3",
+      "configured_url": "../darling-xar.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-xar.git",
+      "inclusion_lines": [
+        556
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/DirectoryService",
+      "pin": "feb9742f574ab812a210634fd3997f19b645095f",
+      "configured_url": "../darling-DirectoryService.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-DirectoryService.git",
+      "inclusion_lines": [
+        558
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/Heimdal",
+      "pin": "31ff623464d66f6fbdb2cc343d2c1dad455d8b62",
+      "configured_url": "../darling-Heimdal.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-Heimdal.git",
+      "inclusion_lines": [
+        562
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/fmdb",
+      "pin": "f66021f6a09925fc8485a0fbd19d20e65cdf85cd",
+      "configured_url": "../fmdb.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/fmdb.git",
+      "inclusion_lines": [
+        570
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libnetwork",
+      "pin": "f6fad30d74d0d00cb70bdc00f31521556097c94d",
+      "configured_url": "../darling-libnetwork.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libnetwork.git",
+      "inclusion_lines": [
+        571
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/MITKerberosShim",
+      "pin": "39c014d0c54f9ae922be0d697aa6cc1b19c117b6",
+      "configured_url": "../darling-MITKerberosShim.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-MITKerberosShim.git",
+      "inclusion_lines": [
+        573
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/BerkeleyDB",
+      "pin": "1411173f0eb71f96ab6134de4e052d16acb8c673",
+      "configured_url": "../darling-BerkeleyDB.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-BerkeleyDB.git",
+      "inclusion_lines": [
+        637
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/expat",
+      "pin": "4cf032f8a0158111f5cc3e8f9a4bcef55b58cf68",
+      "configured_url": "../darling-expat.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-expat.git",
+      "inclusion_lines": [
+        638
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/vim",
+      "pin": "7f8da1dd66fc8f0654ebfa597b6013c8cf15185a",
+      "configured_url": "../darling-vim.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-vim.git",
+      "inclusion_lines": [
+        669
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libcxxabi",
+      "pin": "e39adff5ef119bc52e66290a87b19c2459fd494e",
+      "configured_url": "../darling-libcxxabi.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libcxxabi.git",
+      "inclusion_lines": [
+        690
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libcxx",
+      "pin": "43a964e4aaac6a050d20cb07f6a6b537674c867f",
+      "configured_url": "../darling-libcxx.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libcxx.git",
+      "inclusion_lines": [
+        691
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libdispatch",
+      "pin": "15861eab00bd0479a263be4688aa20b2b5be1013",
+      "configured_url": "../darling-libdispatch.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libdispatch.git",
+      "inclusion_lines": [
+        693
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/cctools",
+      "pin": "8777b6dc7c4de87087c028e17db075795b3684d3",
+      "configured_url": "../darling-cctools.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-cctools.git",
+      "inclusion_lines": [
+        694
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/SmartCardServices",
+      "pin": "ec53ce56972565047a716ab166176f203f520393",
+      "configured_url": "../darling-SmartCardServices.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-SmartCardServices.git",
+      "inclusion_lines": [
+        703
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/security",
+      "pin": "e4a73231c0b12ea89661e3f463ab2cdc946b3d5c",
+      "configured_url": "../darling-security.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-security.git",
+      "inclusion_lines": [
+        704
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/SecurityTokend",
+      "pin": "c826860db4061667af6f0c3aa55282aab0924e1a",
+      "configured_url": "../darling-SecurityTokend.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-SecurityTokend.git",
+      "inclusion_lines": [
+        705
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/dtrace",
+      "pin": "fd2a404c772e8ce1d29f210032e9831fa845f688",
+      "configured_url": "../darling-dtrace.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-dtrace.git",
+      "inclusion_lines": [
+        711
+      ],
+      "local_state": "empty or absent"
+    },
+    {
+      "path": "src/external/libauto",
+      "pin": "2be7312b25736a8e9fc12058d63cbb79eb5f4e25",
+      "configured_url": "../darling-libauto.git",
+      "existing_helper_source_url": "https://github.com/darlinghq/darling-libauto.git",
+      "inclusion_lines": [
+        712
+      ],
+      "local_state": "empty or absent"
+    }
+  ],
+  "additional_source_inputs": [
+    {
+      "path": "src/external/brotli",
+      "pin": "717514a67b3f8abf53365d4471a102a60fff8ef5",
+      "configured_url": "../brotli.git",
+      "reason": "src/libcompression/CMakeLists.txt directly compiles Brotli sources for selected cli_gui_common libcompression"
+    },
+    {
+      "path": "src/external/architecture",
+      "pin": "63162c4744e9bd07673d4c29f8825f105f670e44",
+      "configured_url": "../darling-architecture",
+      "reason": "root basic-headers/architecture symlink points into this pinned source"
+    },
+    {
+      "path": "src/external/AvailabilityVersions",
+      "pin": "e28c029a8fa46fa933cbf6d6d9a1c00978c5fad1",
+      "configured_url": "../darling-AvailabilityVersions",
+      "reason": "root SDK dyld/VersionMap.h and availability headers point into this pinned source"
+    },
+    {
+      "path": "src/external/mDNSResponder",
+      "pin": "7e38ef562b4f3d41bffabb3e30d844d8042d3bbd",
+      "configured_url": "../darling-mDNSResponder.git",
+      "reason": "root SDK dns_sd.h and dns_sd_private.h link to this pinned source"
+    },
+    {
+      "path": "src/external/librpcsvc",
+      "pin": "0cc1d42e53c61446616719597e96b29aeda51eb3",
+      "configured_url": "../darling-librpcsvc.git",
+      "reason": "root SDK contains 15 symlinks to this source; selected transitive header demand not configured"
+    },
+    {
+      "path": "src/external/stanford-srp",
+      "pin": "953671e1600801bf4133f64f185080e7a60ac00e",
+      "configured_url": "../stanford-srp.git",
+      "reason": "Selected system AppleSRP framework CMake uses this source; not present in top-level direct add_subdirectory list"
+    }
+  ],
+  "observed_local_inputs": {
+    "populated_selected_repos": [
+      "src/external/darlingserver",
+      "src/external/xnu",
+      "src/external/Libinfo"
+    ],
+    "reusable_libutil_repository": "/workspace/scratch/66596ea1f2e3/darling-libutil-pty-review",
+    "libutil_pinned_commit_present": "1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955",
+    "old_root_workspaces": "Two recovered sudo review checkouts have the same empty representative cctools-port, libc, dyld, libsystem, compiler-rt, bash and libcxx directories. The issue-2505 checkout is sparse and adds no complete source tree.",
+    "compiler_wrappers": "Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang is a 628-byte shell forwarding script requiring host clang; it is not a compiler.",
+    "native_cmake": [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake (4.5.1)",
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake (3.31.6)"
+    ],
+    "native_available": [
+      "gcc/g++ 14.2.0",
+      "GNU Make 4.4.1",
+      "pkg-config 1.8.1",
+      "setcap executable",
+      "OpenSSL headers and pkg-config version 3.5.9"
+    ],
+    "missing_executables": [
+      "clang",
+      "clang++",
+      "ld64.lld",
+      "ld.lld",
+      "lipo",
+      "llvm-lipo",
+      "llvm-config",
+      "Bison",
+      "Flex",
+      "Ninja",
+      "dsymutil",
+      "swiftc"
+    ],
+    "missing_pkg_config_modules": [
+      "libelf",
+      "libbsd",
+      "dbus-1",
+      "libudev",
+      "fuse"
+    ],
+    "missing_header_examples": [
+      "/usr/include/libelf.h",
+      "/usr/include/bsd/stdlib.h",
+      "/usr/include/dbus-1.0/dbus/dbus.h",
+      "/usr/include/libudev.h"
+    ],
+    "existing_archive_search": "No .tar.xz/.tar.gz/.tar.zst/.deb/.zip artifacts found under the five recovered Darling workspaces, excluding held/restricted paths.",
+    "apt_cache": "apt-cache policy clang-19 lld-19 bison flex returned no candidate entries; package downloads were not attempted."
+  },
+  "verified_read_only_source_routes": [
+    {
+      "url": "https://api.github.com/repos/darlinghq/cctools-port/git/trees/07b437a8f9105f697db95460589bfb3b2cf54a2a",
+      "result": "success; exact root tree available"
+    },
+    {
+      "url": "https://api.github.com/repos/darlinghq/darling-Libc/git/trees/9f761b94f48513692bb0dd7c30b948ceb7bd6843",
+      "result": "success; exact root tree available"
+    },
+    {
+      "url": "https://api.github.com/repos/darlinghq/darling-files/git/trees/1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263",
+      "result": "success; exact root tree available"
+    },
+    {
+      "url": "https://github.com/darlinghq/cctools-port/blob/07b437a8f9105f697db95460589bfb3b2cf54a2a/cctools/ld64/src/CMakeLists.txt",
+      "result": "exact pinned build file available; requires Clang blocks flags and builds in-tree prefixed ld"
+    },
+    {
+      "url": "https://api.github.com/repos/burdettadam/cctools-port/git/trees/07b437a8f9105f697db95460589bfb3b2cf54a2a",
+      "result": "404; this is not the existing helper-selected sibling source"
+    }
+  ],
+  "available_capabilities": {
+    "connector": "GitHub GET tree, contents and base64 blob/file APIs are present; exact pinned metadata/file reads verified. fetch rejects oversized/non-UTF-8 binary downloads. No repository archive or compiler-release binary download tool is exposed.",
+    "local_git": "Existing git repositories and object databases can be inspected; exact libutil pin already present. New git network transport and local extraction remain untried.",
+    "toolchain": "The project builds ld/ar/ranlib/lipo from pinned cctools-port. A real host Clang with resource headers is still needed first; existing GCC cannot substitute for the Darwin-target/blocks compile graph."
+  },
+  "smallest_coherent_strategy": [
+    "Freeze the exact cli/x86_64/Release profile and all six selected install-component families; use existing optional overlay OFF capability if accepted. Keep the current public source pins and explicit fork URLs.",
+    "Acquire a real host Clang toolchain and the native required development headers/generators into an isolated build environment. Reuse the recovered native CMake rather than downloading another. This prerequisite is observed missing; its binary acquisition transport has not been tested.",
+    "Populate only the exact selected producer pins plus proven cross-source/SDK inputs and their nested pins. Use the already existing sibling-URL policy; reuse local libutil objects. Stop before held/restricted implementation paths and report their specific boundary instead of recursive blind inspection.",
+    "First configure/build the ordinary pinned cctools host-tool graph and then the normal selected build. A successful native stand-in metadata test cannot establish this Mach-O graph. Do not replace binaries or drop mandatory selected producers to make the catalog close.",
+    "Author remaining actual producers and shared resource roots, including external install rules, xcselect scripts/shims, Finder/DiskImageMounter bundles, selected daemon resources, certificates and selected prebuilt runtime outputs. Derive names from explicit producer rules and finished outputs while retaining authored UID/GID/mode.",
+    "Perform a real private staged install of all selected components, compare its full namespace and payload to the authored plan, and only then consider the complete-image hook/root/alias declaration. Existing 4096-entry bounds have not been shown sufficient for the real cli image; measure before making a size claim."
+  ],
+  "observed_blockers": [
+    "Missing compiler/generator/native development prerequisites",
+    "124 direct selected roots are not established reusable local sources: 122 empty/absent and two intentionally uninspected; local libutil pin is reusable but not populated at root path",
+    "No actual normal selected Mach-O configure/build/stage evidence",
+    "Whole selected external and adjacent root producer metadata is incomplete"
+  ],
+  "untried": [
+    "Pinned source cloning or API materialization",
+    "Compiler archive/package download",
+    "Normal root configure/build/install",
+    "Full transitive source/license and nested gitmodule closure",
+    "Actual selected-image entry count and complete envelope finalization"
+  ],
+  "source_anchors": [
+    {
+      "path": "src/CMakeLists.txt",
+      "sha256": "e31618bd83768f6a74531d572f9a139762bb3974a467e2dfc73a365f461d8322"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "fc0dfdae39080e5be8c2d81927b1488f5486dfbb39dfa5ebe2da800a1f77ec5f"
+    },
+    {
+      "path": ".gitmodules",
+      "sha256": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c"
+    },
+    {
+      "path": "tools/configure-submodule-remotes.py",
+      "sha256": "c8e88e827f4661720579149d11a12dcfa7f5f71f46a1987c3f8ade56f734220e"
+    },
+    {
+      "path": "cmake/darling_parse_components.cmake",
+      "sha256": "d807540d7c13b57ff58de8c4b1b203cbc2eebcfcb4ee80b5c7dd015f633354c8"
+    },
+    {
+      "path": "cmake/swift_toolchain.cmake",
+      "sha256": "cc0ef789bcdb37101705943ff4e588f84c3411f8fd87c08c9acc93415619c635"
+    },
+    {
+      "path": "src/hosttools/CMakeLists.txt",
+      "sha256": "f15292b4742d30cea8039c8a1aeb828550a7fdb2580ea3794a3654c50737beca"
+    },
+    {
+      "path": "src/buildtools/CMakeLists.txt",
+      "sha256": "5def2ccfd483e94445093ddec1c446b0d2b93702409fb058fa656d2a74272ced"
+    },
+    {
+      "path": "cmake/darling_lib.cmake",
+      "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752"
+    }
+  ],
+  "observed_toolchain_release_metadata": {
+    "url": "https://github.com/llvm/llvm-project/releases/tag/llvmorg-19.1.7",
+    "asset": "LLVM-19.1.7-Linux-X64.tar.xz",
+    "bytes": 1653440720,
+    "download_url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-19.1.7/LLVM-19.1.7-Linux-X64.tar.xz",
+    "status": "Official release metadata read through GitHub GET; binary acquisition/execution not attempted. GitHub fetch tool cannot transfer binary assets."
+  }
+}

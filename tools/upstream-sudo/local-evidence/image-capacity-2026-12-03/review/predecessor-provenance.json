@@ -1,0 +1,8 @@
+{
+  "predecessor_server": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "path": "/workspace/scratch/b727ada4b839/image-capacity/pin-substitution-review/predecessor-server",
+  "production_source_exact": true,
+  "only_overlay": "tests/host/image_generation_authority_test.cpp",
+  "overlay_sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409",
+  "expected_difference": "Without the new map pin selection, the old authority continues scanning later entries before its existing metadata-key mismatch refusal."
+}

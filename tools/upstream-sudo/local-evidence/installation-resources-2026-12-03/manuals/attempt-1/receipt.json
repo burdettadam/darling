@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/guest-command-manual-metadata.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "returncode": 1,
+  "seconds": 9.26,
+  "source_sha256_before": {
+    "tests/guest-command-manual-metadata.py": "3ea6a48b23222d31cdac7d3dbb8164a540c790d06f704f629776b04177ac2ec4",
+    "tests/guest-resource-metadata.py": "a21144d9728fa5d12f71aa402b0f4ac1a7d9268fbbf86dcd706b271d932bd91e",
+    "cmake/darling_resource_metadata.cmake": "360355b9d4d11af00f7e3c09deb14b45ac35bd68650f9e300bafd4c86deb5f47",
+    "cmake/verify-resource-source.py": "d762022f4e46669484c2a8b7e881b890790cf41f5ecaa65816cf525338a11277",
+    "src/CMakeLists.txt": "2c73e22696f2b3c3878ca0e9dadd9b0f70b19e920c870e5c8e30585123dce919",
+    "src/launchd/CMakeLists.txt": "7661e102e1802b885ab2c51e256befade88a4182296004e0ce4eeeec79489e1b",
+    "cmake/resource-source-inventories/shell-manuals.json": "29bf8e599e6ed90f7642338418dd51efa405cb2e30f37fe2352206f671641069",
+    "cmake/resource-source-inventories/file-command-manuals.json": "36250e6ba511be60368eb36957acf58098a95880899138185dd7efd0c397972e",
+    "cmake/resource-source-inventories/text-manuals.json": "0d35a0d562bc0e99f3bcb4fd886404cc44a853d325b372b861476e2e656574b5",
+    "cmake/resource-source-inventories/misc-manuals.json": "6a4e2a6fdc8f14945774d2a3770abfb46a5498c40c5811274d5476eb3fe0aba0"
+  },
+  "source_sha256_after": {
+    "tests/guest-command-manual-metadata.py": "3ea6a48b23222d31cdac7d3dbb8164a540c790d06f704f629776b04177ac2ec4",
+    "tests/guest-resource-metadata.py": "a21144d9728fa5d12f71aa402b0f4ac1a7d9268fbbf86dcd706b271d932bd91e",
+    "cmake/darling_resource_metadata.cmake": "360355b9d4d11af00f7e3c09deb14b45ac35bd68650f9e300bafd4c86deb5f47",
+    "cmake/verify-resource-source.py": "d762022f4e46669484c2a8b7e881b890790cf41f5ecaa65816cf525338a11277",
+    "src/CMakeLists.txt": "2c73e22696f2b3c3878ca0e9dadd9b0f70b19e920c870e5c8e30585123dce919",
+    "src/launchd/CMakeLists.txt": "7661e102e1802b885ab2c51e256befade88a4182296004e0ce4eeeec79489e1b",
+    "cmake/resource-source-inventories/shell-manuals.json": "29bf8e599e6ed90f7642338418dd51efa405cb2e30f37fe2352206f671641069",
+    "cmake/resource-source-inventories/file-command-manuals.json": "36250e6ba511be60368eb36957acf58098a95880899138185dd7efd0c397972e",
+    "cmake/resource-source-inventories/text-manuals.json": "0d35a0d562bc0e99f3bcb4fd886404cc44a853d325b372b861476e2e656574b5",
+    "cmake/resource-source-inventories/misc-manuals.json": "6a4e2a6fdc8f14945774d2a3770abfb46a5498c40c5811274d5476eb3fe0aba0"
+  },
+  "output_sha256": "3e59e074584b2bfe50751193732949a6453b78080de03dee078c26b1bb9b3807"
+}

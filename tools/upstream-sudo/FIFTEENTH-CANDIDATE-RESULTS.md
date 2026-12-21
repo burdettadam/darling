@@ -1,0 +1,209 @@
+# Fifteenth milestones 1–6 candidate: NOT QUALIFIED
+
+Candidate: [`769fb7ec53f695f84de32f4bc176f64e457ff788`](https://github.com/burdettadam/darling/commit/769fb7ec53f695f84de32f4bc176f64e457ff788),
+tree `90eaf03b259ec4e654b6babc835f201879fe4c08`.
+Evidence: [public fork run 46986463633](https://github.com/burdettadam/darling/actions/runs/46986463633),
+[job 143841433208](https://github.com/burdettadam/darling/actions/runs/46986463633/job/143841433208),
+attempt 1, completed 2 December 2026 at 23:12:12 UTC with workflow conclusion
+**failure**.
+
+**The complete source build and installation, both 32-test unchanged-sudo
+recipe suites and the actual native isolation prerequisite passed. The host
+suite passed 141 of 142 cases: the descriptor transport control failed to compile
+its receiving fixture under Clang. Qualification remains `NOT_QUALIFIED`:
+8 gates passed, 11 failed and 5 were not run.** The new host failure remains
+part of this candidate's record. Existing privileged-entry and trusted guest
+ownership prerequisites also still fail.
+
+This exact composition carries the protocol-2 direct-image descriptor handoff.
+The shared filesystem metadata descriptor changes developed afterward are
+outside this execution. The separate native fork-admission experiment is also
+outside this run and cannot supply a guest credential-boundary result here.
+
+## Exact candidate and receipt
+
+| Record | Exact value |
+|---|---|
+| Root commit | `769fb7ec53f695f84de32f4bc176f64e457ff788` |
+| Root tree | `90eaf03b259ec4e654b6babc835f201879fe4c08` |
+| Root parent | `9bddae118f8ec2d9c0a688dcd55ff19117bd591a` |
+| darlingserver gitlink | `890d3afa2d65f13e408395e79b7725bc048bfb78` |
+| XNU gitlink | `982963053d716597ef27548d7cb6be2c42e36764` |
+| Libinfo gitlink | `52801f36331f16328d8c532684b207933196ff8a` |
+| Unchanged sudo source | `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` |
+| Source branch | `test/sudo-milestones-2-6` |
+| Run / attempt / job | `46986463633:1` / `143841433208` |
+| Source/runtime receipt SHA-256 | `c335fa1ba33e1c8aa7147d867297d9fd584835299244d9b975986cc520584fc7` |
+| Complete decoded job-log SHA-256 | `110baa35097880499a8d767c02499a7fc7ab5da1ba7316fabd1095bb2bcf6824` |
+
+The saved UTF-8 log is 852,613 bytes. The receipt validates the exact source,
+recursive gitlinks and installed runtime. The existing `ci-approval` environment
+and free public `ubuntu-26.04` runner were used, without Actions caches or
+artifact uploads.
+
+## Source and host results, including the new failure
+
+The complete matched server/XNU/loader source build and installation succeeded.
+Both unchanged-sudo recipe suites passed **32/32**. The core CTest execution
+finished in 11.43 seconds, passing **141/142** named cases. The combined build
+phase returns status 1 because its required host suite failed; installation and
+successful later recipe execution do not clear that gate.
+
+`darlingserver_exec_protocol_transport` ran all **67 client/parser checks with
+zero failures**, then failed while compiling the generated receiving-constructor
+fixture. Clang emitted:
+
+```text
+clang++: error: -Wl,--wrap=close: 'linker' input unused [-Werror,-Wunused-command-line-argument]
+```
+
+The test driver passed its link-only close wrapper flag to a compile-only command
+under `-Werror`. The receiving fixture's 57 assertions were therefore **not run
+in this runner**. Previous local GCC execution does not substitute for that
+missing result. The follow-up must place the wrapper flag on the final link
+command while retaining the warning policy, all receiving assertions and this
+required registration; this report does not claim that correction was executed
+in candidate 15.
+
+The actual Process/exec attempt control, readable-object control, fork-completion
+control and both loader/XNU exec-transition registrations passed. All original
+Message cases passed on this runner, independently of the four locally blocked
+native-socket prerequisites recorded in
+[the protocol-2 implementation record](EXEC-IMAGE-HANDOFF-2026-12-02.md).
+
+## Passing ordinary guest evidence
+
+Ordinary IPC passed **4/4**, file attribute formats **1/1**, and the original
+file-object contract **1/1**, including its existing forbidden owner-change
+assertions. All four Root prefix lifecycle cases passed: fresh prefix, existing
+prefix, shutdown and no survivors. Ordinary ownership persistence passed
+**27 preparation checks and 16 verification checks** across restart.
+
+All **eight ordinary-account cases / 189 checks** passed: lookup 16, groups 14,
+OpenDirectory 64, same-user PAM account checks 14, denied-shell account checks 21,
+unknown-account checks 21, concurrent reentrant lookup 15 and caller-buffer
+checks 24. Their authentication and session qualification remain false.
+
+The passing controls establish only their scoped component behavior described
+in [the protocol-2 implementation record](EXEC-IMAGE-HANDOFF-2026-12-02.md).
+They do not replace an independent guest credential-boundary result or the
+receiving fixture that failed to compile. Passing ordinary launch and lifecycle
+also does not establish privileged entry.
+
+## Actual native isolation prerequisite
+
+The native probe reached stage **12 (`COMPLETE`)**, with child errno zero and
+command status zero. The runner actually executed the namespace child.
+
+| Observation `(device, inode)` | Outer | Private child |
+|---|---|---|
+| Mount namespace | `(5, 4026531832)` | `(5, 4026532260)` |
+| PID namespace | `(5, 4026531836)` | `(5, 4026532261)` |
+| User namespace | `(5, 4026531837)` | Same user namespace |
+| `/etc` | `(2049, 44)` | `(2049, 8564249)` |
+| `/usr` | `(2049, 1707)` | `(2049, 8564247)` |
+| Package database | `(2049, 97999)` | `(2049, 8564252)` |
+
+The private root was `(2049, 8564235)`. Namespace PID 1 was host PID 2650;
+the detached worker was namespace PID 3, host PID 2652. The probe observed five
+inherited pipe descriptors, two processes in private proc and a fixed private
+empty-database `dpkg-query` with status zero and zero output bytes. Both retained
+lifetimes were live before SIGKILL (9); cleanup and private-root removal were
+observed.
+
+Outer observations were equal before and after, including all **5,225 database
+objects**, namespace and directory identities, and absent canaries. Database
+entries SHA-256 was
+`776e36a4db3beff68c118d01c7d7d01da58d36172045295a0747a9c42b8824e4`;
+mount-table SHA-256 was
+`1f794104bc42fd1a95a6bb922f41fc0a5231dc7b6f354eeede268d4b0008fcc9`.
+Both inventory outputs had SHA-256
+`f62920d0fce5b5a74388b98e0328c06a6f58ed6fb11049b60c38eda3af3dc9bd`.
+
+Separation, unchanged outer inputs, cleanup and private-root removal are true;
+there are no reported isolation problems. This early control observed no
+source-installed runtime. Guest execution, package installation, package-manager,
+runtime, rollback, original-runtime restoration and general sandbox qualification
+all remain **false**.
+
+## Remaining failures and unreached work
+
+Apart from the new host-driver compilation failure above, the guest
+prerequisite failures match the fourteenth candidate.
+Supplementary groups is the first failing guest family: the ordinary case
+passes, while the three set-ID cases fail expected identities. All four
+independent privilege/access cases fail. Paired-ID and credential-completion
+fixtures still fail their root/set-ID entry requirements. They do not qualify
+the later paired saved-ID, concurrent mutation, child-independence or exec
+transition bodies.
+
+The separate fork-boundary producer reports `not_reached`; its controller
+records rejection at stage 1 with `EINVAL`. The fixture's diagnostic line prints
+stage 1 and errno zero, so those two distinct observations must not be collapsed
+into a successful boundary observation. Cleanup completes. Fork, exec-boundary
+and full-transition qualification remain false; the combined credential-boundary
+and reviewed saved-ID gates remain `not_run`.
+
+Single-file copy-up preparation and verification each fail **1 of 3 checks**
+because guest ownership is `1001:1001`, expected `0:0`. Hard-link preparation
+fails **3 of 11 checks**, covering lower directory/name owners. Verification
+fails **3 of 8 checks**, including a missing renamed alias. Preparation stopped
+before the write and rename; the later missing path is not evidence of alias
+loss after a performed rename.
+
+Direct sudo still rejects its non-root guest owner; the bootstrap set-UID
+diagnostics fail with `EPERM`. Direct policy fails **11/11**, extended PAM
+**1/1**, sudo authentication **5/5** and command contracts **7/7**. These remain
+prerequisite failures, with dependent authentication, account/session, policy,
+environment, terminal, signal and exit-status behavior unqualified.
+
+Active-policy rejection is not invoked because its direct positive control
+fails. Normal-path runtime/restoration and package artifact preparation are
+blocked. Package-manager installation, upgrade, removal and rollback do not run.
+Passing native isolation and file rehearsal do not supply those results.
+
+## Complete qualification ledger
+
+Counts below are ledger test counts, not assertions inside fixtures.
+
+| Gate | Status | Tests |
+|---|---|---:|
+| Complete CLI and host regressions | failed | 142 |
+| Unchanged sudo build | passed | 32 |
+| Ordinary IPC | passed | 4 |
+| File attribute formats | passed | 1 |
+| Supplementary groups | failed | 4 |
+| File object contracts | passed | 1 |
+| Independent set-ID and access | failed | 4 |
+| Documented paired IDs | failed | 1 |
+| Independent guest run completion | failed | 4 |
+| Credential visibility, child independence and exec results | failed | 3 |
+| Credential fork and exec transition boundaries | not_run | 0 |
+| Reviewed saved-ID transition rules | not_run | 0 |
+| Persistent ownership and copy-up | failed | 3 |
+| Direct sudo and policy | failed | 11 |
+| Active policy rejection | not_run | 0 |
+| Ordinary account, directory and PAM account checks | passed | 8 |
+| Real PAM and account/session | failed | 1 |
+| Sudo authentication and account rejection | failed | 5 |
+| Arguments, environment, PTY, signals, status | failed | 7 |
+| System layout build | passed | 32 |
+| Package inventory and file rehearsal | passed | 32 |
+| Normal-path fresh/upgrade/persistence/rollback | not_run | 0 |
+| Package-manager install, upgrade and removal | not_run | 0 |
+| Prefix lifecycle and shutdown | passed | 4 |
+
+## Phase seals
+
+These seals validate the evidence cohort separately from command success.
+Nonzero phase commands remain failures. Active-policy and packages were not
+invoked and have no phase seals.
+
+| Phase | Command status | Seal SHA-256 |
+|---|---:|---|
+| build | 1 | `b5f858fa641f797ff0ac678d7ecd44075d680d615c2c8a92e0fbdd5621069fa7` |
+| system | 0 | `c53692cdb7c5a21a629b130d19d24551356ea411b88833b9f6f67084c9c47ad5` |
+| primitives | 1 | `8009811476f38c6b060e3da11efa212e8735efdf5f3718a407db379954571944` |
+| direct | 1 | `6103b044f194d320f012d09d323299fea3da18bd55d8052253841b6debcdca00` |
+| delivery-runtime | 1 | `95f940bdc050bc16a9489c5b33a73c32d55417b81738ca51455ebe425aab7986` |
+| package-artifacts | 1 | `e0133fb43f851c32908504b137c197a87031cb1cae68e323d2432f43ef58b9a0` |

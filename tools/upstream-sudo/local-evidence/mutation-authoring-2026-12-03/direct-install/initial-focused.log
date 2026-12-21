@@ -1,0 +1,10 @@
+test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary (__main__.GuestMetadataDeclarations.test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary) ... ok
+test_optional_direct_producers_leave_no_unselected_declarations (__main__.GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations) ... ok
+test_direct_producer_shared_directories_refuse_duplicate_authoring (__main__.GuestMetadataDeclarations.test_direct_producer_shared_directories_refuse_duplicate_authoring) ... ok
+test_direct_producer_complete_fixture_requires_exact_declared_namespace (__main__.GuestMetadataDeclarations.test_direct_producer_complete_fixture_requires_exact_declared_namespace) ... ok
+test_direct_producer_complete_child_selection_requires_core_directories (__main__.GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.700s
+
+OK

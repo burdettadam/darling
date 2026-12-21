@@ -1,24 +1,14 @@
-# UIKit compositional layout values
+# UIKit compositional layout values and UIFont
 
-This first component implements documented layout dimension, size, spacing and
-edge-spacing factories and getters, including NSCopying. These objects describe
-layout inputs. No collection view renderer or application/window lifecycle is
-implemented by this component.
+The `NSCollectionLayoutDimension`, `NSCollectionLayoutSize`,
+`NSCollectionLayoutSpacing` and `NSCollectionLayoutEdgeSpacing` classes live in
+`CollectionViewCore` (re-exported by `AppKit`), and `UIFont` lives in `AppKit`.
+UIKit forwards `<UIKit/UICollectionViewCompositionalLayout.h>` to
+`<AppKit/NSCollectionViewCompositionalLayout.h>` and `<UIKit/UIFont.h>` to
+`<AppKit/UIFont.h>`, and re-exports `AppKit` so UIKit and AppKit share a single
+header and runtime definition without duplicate Objective-C class collisions.
 
-Specification: Apple public documentation (clean-room rung 3):
-
-- https://developer.apple.com/documentation/uikit/nscollectionlayoutdimension?language=objc
-- https://developer.apple.com/documentation/uikit/nscollectionlayoutsize?language=objc
-- https://developer.apple.com/documentation/uikit/nscollectionlayoutspacing?language=objc
-- https://developer.apple.com/documentation/uikit/nscollectionlayoutedgespacing?language=objc
-
-Darling rejects nonfinite layout values, negative dimensions, missing size
-dimensions, incorrectly typed edges, and bare init/new. This validation is a
-conservative boundary policy (rung 6); Apple's exact invalid-input behavior has
-not been observed. Finite negative spacing remains representable. Newer uniform
-sibling dimensions and layout items/groups/sections are not implemented here.
-
-`tests/src/uikit_layout_values.m` looks the classes up at run time and loads
+`tests/src/uikit_layout_values.m` looks these classes up at run time and loads
 the installed UIKit from its iOSSupport path, so without UIKit it fails at the
 missing classes instead of at link time. It uses synthetic values only.
 `tests/src/uikit_hello_window.m` is an iOS-shaped application (delegate, window,
@@ -31,10 +21,6 @@ No private UIKit contracts or guessed constant values are supplied.
 The Objective-C getters on `NSCollectionLayoutSpacing` are `isFixedSpacing` and
 `isFlexibleSpacing`, the names Apple documents for Objective-C (`isFixed` and
 `isFlexible` are the Swift spellings and must not be added as selectors).
-
-NSCollectionLayout* are also class names in AppKit on macOS 10.15 and later. If
-Darling's AppKit ever defines them, the two definitions must be merged rather
-than loaded side by side.
 
 ## Geometry
 
@@ -126,3 +112,36 @@ first use as a generic RGB or gray color and is owned by the `UIColor`;
 `getRed:green:blue:alpha:` always succeeds (gray reads back as equal components);
 `colorWithCGColor:` raises `NSInvalidArgumentException` for NULL and for color
 models other than RGB and monochrome, and does not preserve the source color space.
+
+## Keyboard notification names
+
+The six documented keyboard notification constants (`UIKeyboardWillShowNotification`,
+`DidShow`, `WillHide`, `DidHide`, `WillChangeFrame`, `DidChangeFrame`) are exported.
+Nothing posts them: UIKit here has no keyboard, so no producer exists and none is
+faked. Specification: the public UIKit headers and documentation, which give the names and the
+`NSNotificationName` type. The string values equal the symbol names, as observed on a Mac Catalyst
+process on macOS 26.7.3 (pinned by `tests/src/uikit_keyboard_notifications.m`; Chameleon `UIWindow.m`
+uses the same strings, BSD notice in `LICENSE.Chameleon`). The userInfo key constants and the
+private `UIKeyboardRenderDidFinishNotification` are not exported.
+
+## UIDevice
+
+`currentDevice`, `name`, `systemVersion`, `model`, `localizedModel`, `systemName`,
+`userInterfaceIdiom` and `UIUserInterfaceIdiom`, `orientation`, `isMultitaskingSupported`, the
+device-orientation notification members, `UIDeviceOrientation` and
+`UIDeviceOrientationDidChangeNotification`. Specification: the public UIKit documentation and
+headers. Skeleton and the orientation enum order come from Chameleon `UIDevice` (BSD,
+`LICENSE.Chameleon`). The values are what a Mac Catalyst process observes on macOS 26.7.3
+(black-box observation, pinned by `tests/src/uikit_device.m`):
+
+- `name`, `model` and `localizedModel` are "iPad", `systemName` is "iPadOS" and the idiom is
+  Pad (1); the host name is never returned.
+- `systemVersion` is the host OS version as "major.minor" (26.7.3 reads 26.7).
+- `orientation` is Unknown (no sensor). `begin`/`endGeneratingDeviceOrientationNotifications`
+  nest and an unmatched end is ignored; nothing posts the notification.
+- `isMultitaskingSupported` is YES.
+- `UIDeviceOrientationDidChangeNotification` equals its symbol name.
+
+Not implemented, so a call fails with an unrecognized selector instead of returning an
+invented value: `identifierForVendor` and the battery and proximity members.
+

@@ -1,0 +1,27 @@
+[ 11%] Building C object CMakeFiles/system_profiler.dir/program.c.o
+[ 11%] Building C object CMakeFiles/sw_vers.dir/program.c.o
+[ 16%] Linking C executable system_profiler
+[ 22%] Linking C executable sw_vers
+[ 22%] Built target system_profiler
+[ 22%] Built target sw_vers
+[ 27%] Building C object CMakeFiles/sudo.dir/program.c.o
+[ 33%] Building C object CMakeFiles/codesign.dir/program.c.o
+[ 38%] Linking C executable sudo
+[ 44%] Linking C executable codesign
+[ 44%] Built target sudo
+[ 50%] Building C object CMakeFiles/dsmemberutil.dir/program.c.o
+[ 50%] Built target codesign
+[ 55%] Linking C executable dsmemberutil
+[ 61%] Building C object CMakeFiles/softwareupdate.dir/program.c.o
+[ 61%] Built target dsmemberutil
+[ 66%] Linking C executable softwareupdate
+[ 72%] Building C object CMakeFiles/spctl.dir/program.c.o
+[ 72%] Built target softwareupdate
+[ 77%] Linking C executable spctl
+[ 83%] Building C object CMakeFiles/darpath.dir/program.c.o
+[ 83%] Built target spctl
+[ 88%] Linking C executable darpath
+[ 94%] Building C object CMakeFiles/open.dir/program.c.o
+[ 94%] Built target darpath
+[100%] Linking C executable open
+[100%] Built target open

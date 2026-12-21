@@ -1,0 +1,68 @@
+{
+  "repository": "burdettadam/darling",
+  "workflow_run": 47564610551,
+  "attempt": 1,
+  "job_id": 145813424164,
+  "root_commit": "1c06548ae843b747a5da862daf439f91b177ffdc",
+  "root_tree": "506ae7e87a6e873f4d47c7cc1ae8e1dec117dc99",
+  "server_commit": "04d080d0b3844bab07d86b6eb70f68fc33d05cdf",
+  "xnu_commit": "a9ff6f5b3cff55c3fa5a00c8c63e382f8d109432",
+  "conclusion": "success",
+  "source_selection_verified": true,
+  "tracked_sources_unchanged": true,
+  "job_steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Materialize selected Server and XNU sources",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Run actual counted memory and pathname controls",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Run actual readonly adapter pathname controls",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Record bounded native outcome",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success",
+      "number": 13
+    }
+  ],
+  "counts": {
+    "memory": 39,
+    "memory_failures": 0,
+    "adapter": 157,
+    "adapter_failures": 0,
+    "new_adapter_checks": 26
+  },
+  "decoded_log_utf8_bytes": 17863,
+  "qualification_scope": "native actual pathname/memory and dormant adapter with controlled RPC peer and guest limit-query seam",
+  "public_guest_file_routing_qualified": false,
+  "actual_guest_rlimit_qualified": false,
+  "sequential_guest_delivery_qualified": false,
+  "sudo_qualified": false
+}

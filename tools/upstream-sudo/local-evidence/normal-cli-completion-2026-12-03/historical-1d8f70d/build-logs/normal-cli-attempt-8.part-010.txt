@@ -1,0 +1,1656 @@
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_fopen.c:1033:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1033 | __memp_inmemlist(env, namesp, cntp)
+      | ^
+8 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_fput.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_fput.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | __memp_fput_pp(dbmfp, pgaddr, priority, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_fput.c:61:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   61 | __memp_fput(dbmfp, ip, pgaddr, priority)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_fput.c:267:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  267 | __memp_reset_lru(env, infop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_fput.c:332:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  332 | __memp_unpin_buffers(env, ip)
+      | ^
+4 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_fset.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_fset.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | __memp_dirty(dbmfp, addrp, ip, txn, priority, flags)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_method.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:23:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   23 | __memp_env_create(dbenv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:53:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   53 | __memp_env_destroy(dbenv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:67:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   67 | __memp_get_cachesize(dbenv, gbytesp, bytesp, ncachep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:107:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  107 | __memp_set_cachesize(dbenv, gbytes, bytes, arg_ncache)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:187:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  187 | __memp_set_config(dbenv, which, on)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:226:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  226 | __memp_get_config(dbenv, which, onp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:260:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  260 | __memp_get_mp_max_openfd(dbenv, maxopenfdp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:293:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  293 | __memp_set_mp_max_openfd(dbenv, maxopenfd)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:324:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  324 | __memp_get_mp_max_write(dbenv, maxwritep, maxwrite_sleepp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:362:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  362 | __memp_set_mp_max_write(dbenv, maxwrite, maxwrite_sleep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:397:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  397 | __memp_get_mp_mmapsize(dbenv, mp_mmapsizep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:431:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  431 | __memp_set_mp_mmapsize(dbenv, mp_mmapsize)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:469:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  469 | __memp_nameop(env, fileid, newname, fullold, fullnew, inmem)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:657:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  657 | __memp_ftruncate(dbmfp, ip, pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:737:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  737 | __memp_alloc_freelist(dbmfp, nelems, listp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:783:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  783 | __memp_free_freelist(dbmfp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:818:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  818 | __memp_get_freelist(dbmfp, nelemp, listp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:850:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  850 | __memp_extend_freelist(dbmfp, count, listp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_method.c:896:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  896 | __memp_set_last_pgno(dbmfp, pgno)
+      | ^
+19 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_mvcc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_mvcc.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | __memp_bh_priority(bhp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_mvcc.c:49:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   49 | __memp_bh_settxn(dbmp, mfp, bhp, vtd)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_mvcc.c:85:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   85 | __memp_skip_curadj(dbc, pgno)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_mvcc.c:148:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  148 | __memp_bh_freeze(dbmp, infop, hp, bhp, need_frozenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_mvcc.c:364:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  364 | __pgno_cmp(a, b)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_mvcc.c:385:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  385 | __memp_bh_thaw(dbmp, infop, hp, frozen_bhp, alloc_bhp)
+      | ^
+6 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_region.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_region.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | __memp_open(env, create_ok)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_region.c:174:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  174 | __memp_init(env, dbmp, reginfo_off, htab_buckets, max_nreg)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_region.c:323:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  323 | __memp_max_regions(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_region.c:350:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  350 | __memp_region_size(env, reg_sizep, htab_bucketsp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_region.c:394:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  394 | __memp_region_mutex_count(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_region.c:418:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  418 | __memp_init_config(env, mp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_region.c:447:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  447 | __memp_env_refresh(env)
+      | ^
+7 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_register.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_register.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | __memp_register_pp(dbenv, ftype, pgin, pgout)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_register.c:55:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   55 | __memp_register(env, ftype, pgin, pgout)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_resize.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:28:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   28 | __memp_get_bucket(env, mfp, pgno, infopp, hpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:114:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  114 | __memp_merge_buckets(dbmp, new_nbuckets, old_bucket, new_bucket)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:308:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  308 | __memp_add_bucket(dbmp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:337:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  337 | __memp_add_region(dbmp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:375:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  375 | __memp_remove_bucket(dbmp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:397:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  397 | __memp_remove_region(dbmp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:425:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  425 | __memp_map_regions(dbmp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:471:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  471 | __memp_resize(dbmp, gbytes, bytes)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:512:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  512 | __memp_get_cache_max(dbenv, max_gbytesp, max_bytesp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_resize.c:546:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  546 | __memp_set_cache_max(dbenv, max_gbytes, max_bytes)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountBackup.m.o
+10 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_stat.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:46:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   46 | __memp_stat_pp(dbenv, gspp, fspp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:76:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   76 | __memp_stat(env, gspp, fspp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:236:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  236 | __memp_file_stats(env, mfp, argp, countp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:266:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  266 | __memp_count_files(env, mfp, argp, countp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:299:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  299 | __memp_get_files(env, mfp, argp, countp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:353:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  353 | __memp_stat_print_pp(dbenv, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:387:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  387 | __memp_stat_print(env, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:415:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  415 | __memp_print_stats(env, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:538:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  538 | __memp_print_all(env, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:626:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  626 | __memp_print_files(env, mfp, argp, countp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:692:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  692 | __memp_print_hash(env, dbmp, reginfo, fmap, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:753:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  753 | __memp_print_bh(env, dbmp, prefix, bhp, fmap)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:811:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  811 | __memp_stat_wait(env, reginfo, mp, mstat, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_stat.c:883:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  883 | __memp_stat_hash(reginfo, mp, dirtyp)
+      | ^
+14 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_sync.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:37:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   37 | __memp_walk_files(env, mp, func, arg, countp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:77:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   77 | __memp_sync_pp(dbenv, lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:111:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  111 | __memp_sync(env, flags, lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:156:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  156 | __memp_fsync_pp(dbmfp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:180:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  180 | __memp_fsync(dbmfp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:213:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  213 | __mp_xxx_fh(dbmfp, fhp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:250:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  250 | __memp_sync_int(env, dbmfp, trickle_max, flags, wrote_totalp, interruptedp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:641:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  641 | __memp_sync_file(env, mfp, argp, countp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:774:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  774 | __memp_sync_files(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:833:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  833 | __memp_mf_sync(dbmp, mfp, locked)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:882:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  882 | __memp_close_flush_files(env, dosync)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_sync.c:939:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  939 | __bhcmp(p1, p2)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountCircles.m.o
+12 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mp/mp_trickle.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_trickle.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | __memp_trickle_pp(dbenv, pct, nwrotep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mp/mp_trickle.c:48:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   48 | __memp_trickle(env, pct, nwrotep)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mutex/mut_alloc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_alloc.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __mutex_alloc(env, alloc_id, flags, indxp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_alloc.c:92:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   92 | __mutex_alloc_int(env, locksys, alloc_id, flags, indxp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_alloc.c:171:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  171 | __mutex_free(env, indxp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_alloc.c:201:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  201 | __mutex_free_int(env, locksys, indxp)
+      | ^
+4 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mutex/mut_failchk.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountCloudParameters.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_failchk.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __mut_failchk(env)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mutex/mut_fcntl.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_fcntl.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __db_fcntl_mutex_init(env, mutex, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_fcntl.c:40:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   40 | __db_fcntl_mutex_lock(env, mutex)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_fcntl.c:138:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  138 | __db_fcntl_mutex_unlock(env, mutex)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_fcntl.c:181:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  181 | __db_fcntl_mutex_destroy(env, mutex)
+      | ^
+4 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mutex/mut_method.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __mutex_alloc_pp(dbenv, flags, indxp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:55:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   55 | __mutex_free_pp(dbenv, indx)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:88:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   88 | __mutex_lock_pp(dbenv, indx)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:114:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  114 | __mutex_unlock_pp(dbenv, indx)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:140:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  140 | __mutex_get_align(dbenv, alignp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:164:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  164 | __mutex_set_align(dbenv, align)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:191:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  191 | __mutex_get_increment(dbenv, incrementp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:211:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  211 | __mutex_set_increment(dbenv, increment)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:233:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  233 | __mutex_get_max(dbenv, maxp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:257:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  257 | __mutex_set_max(dbenv, max)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:279:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  279 | __mutex_get_tas_spins(dbenv, tas_spinsp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_method.c:303:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  303 | __mutex_set_tas_spins(dbenv, tas_spins)
+      | ^
+12 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mutex/mut_pthread.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_pthread.c:61:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   61 | __db_pthread_mutex_init(env, mutex, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_pthread.c:176:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  176 | __db_pthread_mutex_lock(env, mutex)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_pthread.c:310:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  310 | __db_pthread_mutex_unlock(env, mutex)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_pthread.c:369:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  369 | __db_pthread_mutex_destroy(env, mutex)
+      | ^
+4 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mutex/mut_region.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountCredentials.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_region.c:29:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   29 | __mutex_open(env, create_ok)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_region.c:151:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  151 | __mutex_region_init(env, mtxmgr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_region.c:244:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  244 | __mutex_env_refresh(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_region.c:290:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  290 | __mutex_align_size(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_region.c:305:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  305 | __mutex_region_size(env)
+      | ^
+5 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mutex/mut_stat.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:30:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   30 | __mutex_stat_pp(dbenv, statp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:56:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   56 | __mutex_stat(env, statp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:99:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   99 | __mutex_stat_print_pp(dbenv, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:126:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  126 | __mutex_stat_print(env, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:149:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  149 | __mutex_print_summary(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:188:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  188 | __mutex_print_stats(env, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:224:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  224 | __mutex_print_all(env, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:297:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  297 | __mutex_print_debug_single(env, tag, mutex, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:324:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  324 | __mutex_print_debug_stats(env, mbp, mutex, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:373:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  373 | __mutex_print_id(alloc_id)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:421:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  421 | __mutex_set_wait_info(env, mutex, waitp, nowaitp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_stat.c:445:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  445 | __mutex_clear(env, mutex)
+      | ^
+12 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/mutex/mut_tas.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_tas.c:28:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   28 | __db_tas_mutex_init(env, mutex, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_tas.c:72:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   72 | __db_tas_mutex_lock(env, mutex)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_tas.c:221:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  221 | __db_tas_mutex_unlock(env, mutex)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/mutex/mut_tas.c:268:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  268 | __db_tas_mutex_destroy(env, mutex)
+      | ^
+4 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_abort.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_abort.c:19:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   19 | __os_abort(env)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_abs.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountDer.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_abs.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_abspath(path)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_addrinfo.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_addrinfo.c:29:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   29 | __os_getaddrinfo(env, nodename, port, servname, hints, res)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_addrinfo.c:154:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  154 | __os_freeaddrinfo(env, ai)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_alloc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_alloc.c:50:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   50 | __os_umalloc(env, size, storep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_alloc.c:101:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  101 | __os_urealloc(env, size, storep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_alloc.c:157:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  157 | __os_ufree(env, ptr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_alloc.c:180:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  180 | __os_strdup(env, str, storep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_alloc.c:208:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  208 | __os_calloc(env, num, size, storep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_alloc.c:231:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  231 | __os_malloc(env, size, storep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_alloc.c:295:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  295 | __os_realloc(env, size, storep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_alloc.c:370:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  370 | __os_free(env, ptr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_alloc.c:453:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  453 | __ua_memcpy(dst, src, len)
+      | ^
+9 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_clock.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_clock.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_gettime(env, tp, monotonic)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_config.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountFullPeerInfo.m.o
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_cpu.c.o
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_ctime.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_ctime.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_ctime(tod, time_buf)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_dir.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_dir.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __os_dirlist(env, dir, returndir, namesp, cntp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_dir.c:107:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  107 | __os_dirfree(env, names, cnt)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_errno.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountGetSet.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_errno.c:84:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   84 | __os_set_errno(evalue)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_errno.c:106:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  106 | __os_strerror(error, buf, len)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_errno.c:125:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  125 | __os_posix_err(error)
+      | ^
+3 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_fid.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_fid.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_fileid(env, fname, unique_okay, fidp)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_flock.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_flock.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_fdlock(env, fhp, offset, acquire, nowait)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_fsync.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountGhost.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_fsync.c:57:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   57 | __os_fsync(env, fhp)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_getenv.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_getenv.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_getenv(env, name, bpp, buflen)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_handle.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_handle.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __os_openhandle(env, name, flags, mode, fhpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_handle.c:188:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  188 | __os_closehandle(env, fhp)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_map.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_map.c:40:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   40 | __os_attach(env, infop, rp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_map.c:246:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  246 | __os_detach(env, infop, destroy)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_map.c:329:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  329 | __os_mapfile(env, path, fhp, len, is_rdonly, addrp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_map.c:372:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  372 | __os_unmapfile(env, addr, len)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_map.c:420:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  420 | __os_map(env, path, fhp, len, is_region, is_rdonly, addrp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_map.c:557:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  557 | __shm_mode(env)
+      | ^
+6 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_mkdir.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_mkdir.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_mkdir(env, name, mode)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountLog.m.o
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_open.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_open.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __os_open(env, name, page_size, flags, mode, fhpp)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_pid.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_pid.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | __os_id(dbenv, pidp, tidp)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_rename.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_rename.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __os_rename(env, oldname, newname, silent)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_root.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountPeers.m.o
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_rpath.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_rpath.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __db_rpath(path)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_rw.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_rw.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __os_io(env, op, fhp, pgno, pgsize, relative, io_len, buf, niop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_rw.c:132:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  132 | __os_read(env, fhp, addr, len, nrp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_rw.c:193:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  193 | __os_write(env, fhp, addr, len, nwp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_rw.c:221:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  221 | __os_physwrite(env, fhp, addr, len, nwp)
+      | ^
+4 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_seek.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_seek.c:21:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 | __os_seek(env, fhp, pgno, pgsize, relative)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_stack.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_stack.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | __os_stack(env)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountPersistence.m.o
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_stat.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_stat.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_exists(env, path, isdirp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_stat.c:65:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   65 | __os_ioinfo(env, path, fhp, mbytesp, bytesp, iosizep)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_tmpdir.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_tmpdir.c:29:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   29 | __os_tmpdir(env, flags)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_truncate.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_truncate.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_truncate(env, fhp, pgno, pgsize)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_uid.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_uid.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_unique_id(env, idp)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_unlink.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountRecovery.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_unlink.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __os_unlink(env, path, overwrite_test)
+      | ^
+1 warning generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/os/os_yield.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_yield.c:27:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   27 | __os_yield(env, secs, usecs)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/os/os_yield.c:71:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   71 | __os_sleep(env, secs, usecs)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam_auto.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:18:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   18 | __qam_incfirst_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:73:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   73 | __qam_incfirst_log(dbp, txnp, ret_lsnp, flags, recno, meta_pgno)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:232:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  232 | __qam_mvptr_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:306:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  306 | __qam_mvptr_log(dbp, txnp, ret_lsnp, flags,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:504:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  504 | __qam_del_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:565:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  565 | __qam_del_log(dbp, txnp, ret_lsnp, flags, lsn, pgno, indx, recno)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:743:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  743 | __qam_add_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:820:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  820 | __qam_add_log(dbp, txnp, ret_lsnp, flags, lsn, pgno, indx, recno, data,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:1030:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1030 | __qam_delext_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:1098:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1098 | __qam_delext_log(dbp, txnp, ret_lsnp, flags, lsn, pgno, indx, recno, data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_auto.c:1288:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1288 | __qam_init_recover(env, dtabp)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountRings.m.o
+11 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam_conv.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_conv.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | __qam_mswap(env, pg)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_conv.c:56:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   56 | __qam_pgin_out(env, pg, pp, cookie)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam_files.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_files.c:32:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   32 | __qam_fprobe(dbc, pgno, addrp, mode, priority, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_files.c:344:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  344 | __qam_fclose(dbp, pgnoaddr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_files.c:393:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  393 | __qam_fremove(dbp, pgnoaddr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_files.c:468:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  468 | __qam_sync(dbp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_files.c:493:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  493 | __qam_gen_filelist(dbp, ip, filelistp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_files.c:598:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  598 | __qam_extent_names(env, name, namelistp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_files.c:674:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  674 | __qam_exid(dbp, fidp, exnum)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_files.c:705:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  705 | __qam_nameop(dbp, txn, newname, op)
+      | ^
+8 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam_method.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountRingUpdate.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:30:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   30 | __qam_db_create(dbp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:55:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   55 | __qam_db_close(dbp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:111:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  111 | __qam_get_extentsize(dbp, q_extentsizep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:120:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  120 | __qam_set_extentsize(dbp, extentsize)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:144:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  144 | __queue_pageinfo(dbp, firstp, lastp, emptyp, prpage, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:199:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  199 | __db_prqueue(dbp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:267:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  267 | __qam_remove(dbp, txn, name, subdb)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:283:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  283 | __qam_rename(dbp, txn, name, subdb, newname)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:296:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  296 | __qam_rr(dbp, txn, name, subdb, newname, op)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:374:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  374 | __qam_map_flags(dbp, inflagsp, outflagsp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_method.c:393:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  393 | __qam_set_flags(dbp, flagsp)
+      | ^
+11 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam_open.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_open.c:30:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   30 | __qam_open(dbp, ip, txn, name, base_pgno, mode, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_open.c:135:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  135 | __qam_set_ext_data(dbp, name)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_open.c:168:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  168 | __qam_metachk(dbp, name, qmeta)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_open.c:232:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  232 | __qam_init_meta(dbp, meta)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_open.c:285:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  285 | __qam_new_file(dbp, ip, txn, fhp, name)
+      | ^
+5 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam_rec.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_rec.c:44:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   44 | __qam_incfirst_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_rec.c:171:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  171 | __qam_mvptr_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_rec.c:309:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  309 | __qam_del_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_rec.c:419:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  419 | __qam_delext_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_rec.c:536:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  536 | __qam_add_recover(env, dbtp, lsnp, op, info)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountSync.m.o
+5 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam_stat.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_stat.c:26:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   26 | __qam_stat(dbc, spp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_stat.c:196:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  196 | __qam_stat_print(dbc, flags)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam_upgrade.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_upgrade.c:23:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   23 | __qam_31_qammeta(dbp, real_name, buf)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_upgrade.c:67:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   67 | __qam_32_qammeta(dbp, real_name, buf)
+      | ^
+2 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam_verify.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_verify.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | __qam_vrfy_meta(dbp, vdp, meta, pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_verify.c:187:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  187 | __qam_vrfy_data(dbp, vdp, h, pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_verify.c:237:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  237 | __qam_vrfy_structure(dbp, vdp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_verify.c:296:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  296 | __qam_vrfy_walkqueue(dbp, vdp, handle, callback, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_verify.c:472:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  472 | __qam_salvage(dbp, vdp, pgno, h, handle, callback, flags)
+      | ^
+5 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/qam/qam.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountTransaction.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:39:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   39 | __qam_position(dbc, recnop, lock_mode, get_mode, exactp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:108:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  108 | __qam_pitem(dbc, pagep, indx, recno, data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:220:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  220 | __qamc_put(dbc, key, data, flags, pgnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:385:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  385 | __qam_append(dbc, key, data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:529:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  529 | __qamc_del(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:656:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  656 | __qamc_get(dbc, key, data, flags, pgnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:1231:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1231 | __qam_consume(dbc, meta, first)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:1404:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1404 | __qam_bulk(dbc, data, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:1582:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1582 | __qamc_close(dbc, root_pgno, rmroot)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:1617:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1617 | __qamc_dup(orig_dbc, new_dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:1636:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1636 | __qamc_init(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:1678:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1678 | __qamc_destroy(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:1692:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1692 | __qam_getno(dbp, key, rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:1717:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1717 | __qam_truncate(dbc, countp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam.c:1786:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1786 | __qam_delete(dbc, key)
+      | ^
+15 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_auto.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:17:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   17 | __rep_bulk_marshal(env, argp, bp, max, lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:48:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   48 | __rep_bulk_unmarshal(env, argp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:85:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   85 | __rep_control_marshal(env, argp, bp, max, lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:116:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  116 | __rep_control_unmarshal(env, argp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:150:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  150 | __rep_egen_marshal(env, argp, bp, max, lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:173:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  173 | __rep_egen_unmarshal(env, argp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:199:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  199 | __rep_fileinfo_marshal(env, version, argp, bp, max, lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:281:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  281 | __rep_fileinfo_unmarshal(env, version, argpp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:375:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  375 | __rep_grant_info_marshal(env, argp, bp, max, lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:399:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  399 | __rep_grant_info_unmarshal(env, argp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:426:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  426 | __rep_logreq_marshal(env, argp, bp, max, lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:450:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  450 | __rep_logreq_unmarshal(env, argp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:477:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  477 | __rep_newfile_marshal(env, argp, bp, max, lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:500:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  500 | __rep_newfile_unmarshal(env, argp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:526:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  526 | __rep_update_marshal(env, version, argp, bp, max, lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:572:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  572 | __rep_update_unmarshal(env, version, argpp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:628:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  628 | __rep_vote_info_marshal(env, argp, bp, max, lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_auto.c:655:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  655 | __rep_vote_info_unmarshal(env, argp, bp, max, nextp)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountTrust.m.o
+18 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_backup.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:62:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   62 | __rep_update_req(env, rp, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:188:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  188 | __rep_find_dbs(env, version, fp, fileszp, filelenp, filecntp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:244:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  244 | __rep_walk_dir(env, dir, version, fp, origfp, fileszp, filelenp, filecntp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:379:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  379 | __rep_check_uid(env, origfp, endfp, version, uid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:423:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  423 | __rep_get_fileinfo(env, file, subdb, rfp, uid, filecntp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:517:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  517 | __rep_page_req(env, ip, eid, rp, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:569:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  569 | __rep_page_sendpages(env, ip, eid, rp, msgfp, mpf, dbp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:824:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  824 | __rep_update_setup(env, eid, rp, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:990:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  990 | __rep_remove_all(env, msg_version, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:1132:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1132 | __rep_remove_logs(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:1183:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1183 | __rep_remove_file(env, uid, name, type, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:1251:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1251 | __rep_bulk_page(env, ip, eid, rp, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:1318:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1318 | __rep_page(env, ip, eid, rp, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:1470:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1470 | __rep_page_fail(env, ip, eid, rp, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:1560:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1560 | __rep_write_page(env, ip, rep, msgfp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:1684:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1684 | __rep_page_gap(env, rep, msgfp, type)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:1878:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1878 | __rep_init_cleanup(env, rep, force)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:1996:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1996 | __rep_filedone(env, ip, eid, rep, msgfp, type)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2059:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2059 | __rep_nextfile(env, eid, rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2157:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2157 | __rep_mpf_open(env, mpfp, rfp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2213:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2213 | __rep_pggap_req(env, rep, reqfp, gapflags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2344:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2344 | __rep_finfo_alloc(env, rfpsrc, rfpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2383:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2383 | __rep_log_setup(env, rep, file, version, lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2446:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2446 | __rep_queue_filedone(env, ip, rep, rfp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2575:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2575 | __rep_remove_init_file(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2605:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2605 | __rep_reset_init(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2739:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2739 | __rep_get_file_list(env, fhp, fvers, dbtvers, dbt)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2808:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2808 | __rep_remove_by_prefix(env, dir, prefix, pref_len, appname)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_backup.c:2842:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2842 | __rep_remove_by_list(env, version, filelist, filesz, count)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountTrustClassic.m.o
+29 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_elect.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_elect.c:46:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   46 | __rep_elect(dbenv, given_nsites, nvotes, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_elect.c:497:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  497 | __rep_vote1(env, rp, rec, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_elect.c:709:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  709 | __rep_vote2(env, rp, rec, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_elect.c:841:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  841 | __rep_tally(env, rep, eid, countp, egen, vtoff)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_elect.c:901:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  901 | __rep_cmp_vote(env, rep, eid, lsnp, priority, gen, tiebreaker, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_elect.c:970:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  970 | __rep_elect_init(env, nsites, nvotes, beginp, otally)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_elect.c:1049:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1049 | __rep_elect_master(env, rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_elect.c:1074:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1074 | __rep_fire_elected(env, rep, egen)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_elect.c:1096:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1096 | __rep_wait(env, timeoutp, eidp, full_elect, flags)
+      | ^
+9 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_lease.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_lease.c:26:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   26 | __rep_update_grant(env, ts)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_lease.c:91:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   91 | __rep_islease_granted(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_lease.c:118:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  118 | __rep_lease_table_alloc(env, nsites)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_lease.c:160:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  160 | __rep_lease_grant(env, rp, rec, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_lease.c:226:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  226 | __rep_find_entry(env, rep, eid, lep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_lease.c:263:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  263 | __rep_lease_check(env, refresh)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_lease.c:370:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  370 | __rep_lease_refresh(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_lease.c:418:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  418 | __rep_lease_expire(env, locked)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_lease.c:461:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  461 | __rep_lease_waittime(env)
+      | ^
+9 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_log.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountTrustClassic+Circle.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_log.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | __rep_allreq(env, rp, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_log.c:216:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  216 | __rep_log(env, ip, rp, rec, savetime, ret_lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_log.c:324:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  324 | __rep_bulk_log(env, ip, rp, rec, savetime, ret_lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_log.c:365:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  365 | __rep_logreq(env, rp, rec, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_log.c:565:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  565 | __rep_loggap_req(env, rep, lsnp, gapflags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_log.c:675:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  675 | __rep_logready(env, rep, savetime, last_lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_log.c:725:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  725 | __rep_chk_newfile(env, logc, rep, rp, eid)
+      | ^
+7 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_method.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:31:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   31 | __rep_env_create(dbenv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:75:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   75 | __rep_env_destroy(dbenv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:98:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   98 | __rep_get_config(dbenv, which, onp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:146:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  146 | __rep_set_config(dbenv, which, on)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:252:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  252 | __rep_config_map(env, inflagsp, outflagsp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:312:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  312 | __rep_start(dbenv, dbt, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:739:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  739 | __rep_client_dbinit(env, startup, which)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:820:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  820 | __rep_bt_cmp(dbp, dbt1, dbt2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:859:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  859 | __rep_abort_prepared(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:910:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  910 | __rep_restore_prepared(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1156:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1156 | __rep_get_limit(dbenv, gbytesp, bytesp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1199:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1199 | __rep_set_limit(dbenv, gbytes, bytes)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1239:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1239 | __rep_set_nsites(dbenv, n)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1270:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1270 | __rep_get_nsites(dbenv, n)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1296:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1296 | __rep_set_priority(dbenv, priority)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1319:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1319 | __rep_get_priority(dbenv, priority)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1342:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1342 | __rep_set_timeout(dbenv, which, timeout)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1419:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1419 | __rep_get_timeout(dbenv, which, timeout)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1478:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1478 | __rep_get_request(dbenv, minp, maxp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1525:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1525 | __rep_set_request(dbenv, min, max)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1582:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1582 | __rep_set_transport(dbenv, eid, f_send)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1626:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1626 | __rep_get_clockskew(dbenv, fast_clockp, slow_clockp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1653:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1653 | __rep_set_clockskew(dbenv, fast_clock, slow_clock)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1725:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1725 | __rep_flush(dbenv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1767:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1767 | __rep_sync(dbenv, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_method.c:1864:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1864 | __rep_conv_vers(env, log_ver)
+      | ^
+26 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_record.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:138:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  138 | __rep_process_message(dbenv, control, rec, eid, ret_lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:950:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  950 | __rep_apply(env, ip, rp, rec, ret_lsnp, is_dupp, last_lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:1359:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1359 | __rep_process_txn(env, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:1524:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1524 | __rep_collect_txn(env, lsnp, lc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:1594:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1594 | __rep_lsn_cmp(lsn1, lsn2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:1608:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1608 | __rep_newfile(env, rp, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:1681:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1681 | __rep_do_ckp(env, rec, rp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:1740:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1740 | __rep_remfirst(env, ip, cntrl, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:1772:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1772 | __rep_getnext(env, ip)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:1840:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1840 | __rep_process_rec(env, ip, rp, rec, ret_tsp, ret_lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:2046:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2046 | __rep_resend_req(env, rereq)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountTrustClassic+Expansion.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:2108:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2108 | __rep_check_doreq(env, rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:2142:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2142 | __rep_skip_msg(env, rep, eid, rectype)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:2190:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2190 | __rep_fire_newmaster(env, gen, master)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_record.c:2215:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2215 | __rep_fire_startupdone(env, gen, master)
+      | ^
+15 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_region.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_region.c:26:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   26 | __rep_open(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_region.c:124:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  124 | __rep_env_refresh(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_region.c:184:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  184 | __rep_env_close(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_region.c:203:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  203 | __rep_preclose(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_region.c:268:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  268 | __rep_closefiles(env, do_restored)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_region.c:299:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  299 | __rep_egen_init(env, rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_region.c:343:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  343 | __rep_write_egen(env, egen)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_region.c:374:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  374 | __rep_gen_init(env, rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_region.c:418:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  418 | __rep_write_gen(env, gen)
+      | ^
+9 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_stat.c.o
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountTrustClassic+Identity.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_stat.c:28:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   28 | __rep_stat_pp(dbenv, statp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_stat.c:58:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   58 | __rep_stat(env, statp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_stat.c:169:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  169 | __rep_stat_print_pp(dbenv, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_stat.c:200:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  200 | __rep_stat_print(env, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_stat.c:227:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  227 | __rep_print_stats(env, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_stat.c:406:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  406 | __rep_print_all(env, flags)
+      | ^
+6 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_util.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:59:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   59 | __rep_bulk_message(env, bulk, repth, lsn, dbt, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:209:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  209 | __rep_send_bulk(env, bulkp, ctlflags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:264:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  264 | __rep_bulk_alloc(env, bulkp, eid, offp, flagsp, type)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:292:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  292 | __rep_bulk_free(env, bulkp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:318:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  318 | __rep_send_message(env, eid, rtype, lsnp, dbt, ctlflags, repflags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:569:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  569 | __rep_new_master(env, cntrl, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:853:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  853 | __rep_newmaster_empty(env, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:904:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  904 | __rep_noarchive(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:948:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  948 | __rep_send_vote(env, lsnp, nsites, nvotes, pri, tie, egen, eid, vtype, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1004:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1004 | __rep_elect_done(env, rep, found_master)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1052:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1052 | __rep_grow_sites(env, nsites)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1129:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1129 | __env_rep_enter(env, checklock)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1189:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1189 | __env_db_rep_exit(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1224:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1224 | __db_rep_enter(dbp, checkgen, checklock, return_now)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1299:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1299 | __op_rep_enter(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1344:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1344 | __op_rep_exit(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1374:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1374 | __rep_lockout_api(env, rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1406:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1406 | __rep_lockout_apply(env, rep, apply_th)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1428:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1428 | __rep_lockout_msg(env, rep, msg_th)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1445:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1445 | __rep_lockout_int(env, rep, fieldp, field_val, msg, lockout_flag)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1491:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1491 | __rep_send_throttle(env, eid, repth, flags, ctlflags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1565:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1565 | __rep_msg_to_old(version, rectype)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1693:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1693 | __rep_msg_from_old(version, rectype)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:1870:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1870 | __rep_print_message(env, eid, rp, str, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_util.c:2030:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2030 | __rep_fire_event(env, event, info)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountTrustClassic+Retirement.m.o
+25 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/rep/rep_verify.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_verify.c:27:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   27 | __rep_verify(env, rp, rec, eid, savetime)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_verify.c:131:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  131 | __rep_verify_fail(env, rp, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_verify.c:267:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  267 | __rep_verify_req(env, rp, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_verify.c:320:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  320 | __rep_dorecovery(env, lsnp, trunclsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_verify.c:447:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  447 | __rep_verify_match(env, reclsnp, savetime)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/rep/rep_verify.c:611:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  611 | __rep_log_backup(env, rep, logc, lsn)
+      | ^
+6 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/repmgr/repmgr_auto.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_auto.c:13:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   13 | __repmgr_handshake_marshal(env, argp, bp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_auto.c:27:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   27 | __repmgr_handshake_unmarshal(env, argp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_auto.c:54:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   54 | __repmgr_ack_marshal(env, argp, bp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_auto.c:69:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   69 | __repmgr_ack_unmarshal(env, argp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_auto.c:97:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   97 | __repmgr_version_proposal_marshal(env, argp, bp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_auto.c:112:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  112 | __repmgr_version_proposal_unmarshal(env, argp, bp, max, nextp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_auto.c:139:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  139 | __repmgr_version_confirmation_marshal(env, argp, bp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_auto.c:153:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  153 | __repmgr_version_confirmation_unmarshal(env, argp, bp, max, nextp)
+      | ^
+8 warnings generated.
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountUpdate.m.o
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/repmgr/repmgr_elect.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_elect.c:30:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   30 | __repmgr_init_election(env, initial_operation)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_elect.c:70:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   70 | start_election_thread(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_elect.c:94:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   94 | __repmgr_elect_thread(args)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_elect.c:112:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  112 | __repmgr_elect_main(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_elect.c:357:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  357 | __repmgr_is_ready(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_elect.c:375:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  375 | __repmgr_become_master(env)
+      | ^
+6 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/repmgr/repmgr_method.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __repmgr_start(dbenv, nthreads, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:134:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  134 | __repmgr_close(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:165:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  165 | __repmgr_set_ack_policy(dbenv, policy)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:193:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  193 | __repmgr_get_ack_policy(dbenv, policy)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:208:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  208 | __repmgr_env_create(env, db_rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:237:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  237 | __repmgr_env_destroy(env, db_rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:253:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  253 | __repmgr_stop_threads(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:290:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  290 | __repmgr_await_threads(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:331:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  331 | __repmgr_set_local_site(dbenv, host, port, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_method.c:393:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  393 | __repmgr_add_remote_site(dbenv, host, port, eidp, flags)
+      | ^
+10 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/repmgr/repmgr_msg.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_msg.c:23:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   23 | __repmgr_msg_thread(args)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_msg.c:37:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   37 | message_loop(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_msg.c:58:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   58 | process_message(env, control, rec, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_msg.c:141:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  141 | __repmgr_handle_event(env, event, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_msg.c:189:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  189 | ack_message(env, generation, lsn)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_msg.c:251:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  251 | handle_newsite(env, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_msg.c:341:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  341 | __repmgr_stash_generation(env)
+      | ^
+7 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/repmgr/repmgr_net.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:80:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   80 | __repmgr_send(dbenv, control, rec, lsnp, eid, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:225:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  225 | __repmgr_available_site(env, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:254:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  254 | __repmgr_send_broadcast(env, type, control, rec, nsitesp, npeersp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:355:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  355 | __repmgr_send_one(env, conn, msg_type, control, rec, blockable)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:389:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  389 | __repmgr_send_internal(env, conn, msg, blockable)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:513:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  513 | __repmgr_is_permanent(env, lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:622:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  622 | __repmgr_bust_connection(env, conn)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:680:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  680 | __repmgr_cleanup_connection(env, conn)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:711:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  711 | __repmgr_close_connection(env, conn)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:737:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  737 | __repmgr_destroy_connection(env, conn)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:776:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  776 | enqueue_msg(env, conn, msg, offset)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:804:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  804 | setup_sending_msg(msg, type, control, rec)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:844:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  844 | flatten(env, msg)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:876:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  876 | __repmgr_find_site(env, host, port)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:909:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  909 | __repmgr_pack_netaddr(env, host, port, list, addr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:933:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  933 | __repmgr_getaddr(env, host, port, flags, result)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:995:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  995 | __repmgr_add_site(env, host, port, newsitep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:1052:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1052 | __repmgr_net_create(db_rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:1073:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1073 | __repmgr_listen(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:1147:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1147 | __repmgr_net_close(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_net.c:1198:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1198 | __repmgr_net_destroy(env, db_rep)
+      | ^
+[ 37%] Building C object src/external/security/keychain/SecureObjectSync/CMakeFiles/SecureObjectSyncServer.dir/SOSAccountViewSync.m.o
+21 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/repmgr/repmgr_posix.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:35:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   35 | __repmgr_thread_start(env, runnable)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:84:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   84 | __repmgr_thread_join(thread)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:94:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   94 | __repmgr_set_nonblocking(fd)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:116:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  116 | __repmgr_wake_waiting_senders(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:132:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  132 | __repmgr_await_ack(env, lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:171:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  171 | __repmgr_compute_wait_deadline(env, result, wait)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:217:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  217 | __repmgr_await_drain(env, conn, timeout)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:267:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  267 | __repmgr_alloc_cond(c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:279:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  279 | __repmgr_free_cond(c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:295:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  295 | __repmgr_init_sync(env, db_rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:351:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  351 | __repmgr_close_sync(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:393:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  393 | __repmgr_net_init(env, db_rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:437:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  437 | __repmgr_lock_mutex(mutex)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:447:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  447 | __repmgr_unlock_mutex(mutex)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:462:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  462 | __repmgr_signal(v)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:472:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  472 | __repmgr_wake_main_thread(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:495:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  495 | __repmgr_writev(fd, iovec, buf_count, byte_count_p)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:513:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  513 | __repmgr_readv(fd, iovec, buf_count, byte_count_p)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:531:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  531 | __repmgr_select_loop(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:687:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  687 | __repmgr_conn_work(env, conn, reads, writes, flow_control)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_posix.c:719:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  719 | finish_connecting(env, conn)
+      | ^
+21 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/repmgr/repmgr_queue.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_queue.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | __repmgr_queue_create(env, db_rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_queue.c:46:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   46 | __repmgr_queue_destroy(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_queue.c:75:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   75 | __repmgr_queue_get(env, msgp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_queue.c:128:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  128 | __repmgr_queue_put(env, msg)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_queue.c:151:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  151 | __repmgr_queue_size(env)
+      | ^
+5 warnings generated.
+[ 37%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/repmgr/repmgr_sel.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:50:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   50 | __repmgr_select_thread(args)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:67:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   67 | __repmgr_accept(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:168:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  168 | __repmgr_compute_timeout(env, timeout)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:217:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  217 | __repmgr_next_timeout(env, deadline, action)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:256:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  256 | __repmgr_send_heartbeat(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:269:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  269 | __repmgr_master_connection(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:291:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  291 | __repmgr_call_election(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:310:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  310 | __repmgr_check_timeouts(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:336:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  336 | __repmgr_retry_connections(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:371:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  371 | __repmgr_first_try_connections(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:392:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  392 | __repmgr_try_one(env, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:444:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  444 | __repmgr_connect_site(env, eid)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:528:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  528 | __repmgr_connect(env, socket_result, site)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:591:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  591 | __repmgr_propose_version(env, conn)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/repmgr/repmgr_sel.c:646:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  646 | send_v1_handshake(env, conn, buf, len)
+      | ^

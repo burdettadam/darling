@@ -1,0 +1,207 @@
+{
+  "guest_execution_qualified": false,
+  "native_birth_authenticated": false,
+  "results": [
+    {
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "checks": 26,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "process_fork_architecture"
+      ],
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-process_fork_architecture.log",
+      "log_sha256": "726de2d770c465906eab90957f1f1f05cb7dbd3752e2e828951beb3dd5525cc0",
+      "sanitizers": "address,undefined",
+      "seconds": 3.484,
+      "status": 0,
+      "tail": [
+        "PASS queued cleanup releases both the retained task and Process after a construction failure",
+        "OK (0 failures)"
+      ],
+      "topic": "process_fork_architecture"
+    },
+    {
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "checks": 12,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_fork_checkin"
+      ],
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-call_fork_checkin.log",
+      "log_sha256": "4862969e5910aadaaf5608da4c12b55889786d70a04cbb8af2789bffd3ea7559",
+      "sanitizers": "address,undefined",
+      "seconds": 3.431,
+      "status": 0,
+      "tail": [
+        "PASS all failure paths preserve the independent native pipe endpoints",
+        "OK (0 failures)"
+      ],
+      "topic": "call_fork_checkin"
+    },
+    {
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "checks": 7,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_peer_uid"
+      ],
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-call_peer_uid.log",
+      "log_sha256": "503c5e9640538dc362baa4fbcdc814519687e87bd30102473a08a76fd0d97b21",
+      "sanitizers": "undefined",
+      "seconds": 2.324,
+      "status": 0,
+      "tail": [
+        "PASS an unmanaged call from the server's uid is accepted",
+        "OK (0 failures)"
+      ],
+      "topic": "call_peer_uid"
+    },
+    {
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "checks": 7,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_pid_order"
+      ],
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-call_pid_order.log",
+      "log_sha256": "865b5db1f4267eeae2375c45ac23f616145b4dc5befb0a129d8cbb7fc0bebe68",
+      "sanitizers": "undefined",
+      "seconds": 2.524,
+      "status": 0,
+      "tail": [
+        "PASS a matching message is accepted and updates the reply address",
+        "OK (0 failures)"
+      ],
+      "topic": "call_pid_order"
+    },
+    {
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "checks": 12,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_push_reply_pipe"
+      ],
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-call_push_reply_pipe.log",
+      "log_sha256": "415348390974122c6df942ca37c4b86533950e68a08bd3dc79f1c2f18b23440b",
+      "sanitizers": "undefined",
+      "seconds": 2.474,
+      "status": 0,
+      "tail": [
+        "PASS the client receives its byte for the second push",
+        "OK (0 failures)"
+      ],
+      "topic": "call_push_reply_pipe"
+    },
+    {
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "checks": 9,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_thread_owner"
+      ],
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-call_thread_owner.log",
+      "log_sha256": "4260ecd47ba45e871ff57f9d269af5b476252df5dd7efc6400eaa44d6e57380b",
+      "sanitizers": "undefined",
+      "seconds": 2.476,
+      "status": 0,
+      "tail": [
+        "PASS an unmanaged call does not look up a thread, so it is not affected",
+        "OK (0 failures)"
+      ],
+      "topic": "call_thread_owner"
+    },
+    {
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "checks": 4,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_sigprocess_legacy"
+      ],
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-call_sigprocess_legacy.log",
+      "log_sha256": "c34aea471883da25d8a880eeb151460e7890b9b0fbbcc736e5bea618361948fd",
+      "sanitizers": "undefined",
+      "seconds": 2.727,
+      "status": 0,
+      "tail": [
+        "PASS a shorter call is still rejected",
+        "OK (0 failures)"
+      ],
+      "topic": "call_sigprocess_legacy"
+    },
+    {
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "checks": 7,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_refused_pending"
+      ],
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-call_refused_pending.log",
+      "log_sha256": "01b8635b54f1f2c5400fedd605bf0e8fd632c8bdd3f18a5cd8c948ca8581a468",
+      "sanitizers": "undefined",
+      "seconds": 2.524,
+      "status": 0,
+      "tail": [
+        "PASS the thread's own slots are untouched",
+        "OK (0 failures)"
+      ],
+      "topic": "call_refused_pending"
+    },
+    {
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "checks": 162,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_body_validation"
+      ],
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-call_body_validation.log",
+      "log_sha256": "d6006182f9d306ddbbf4c0ff79bfee1d77e52e0cf22a232b88da21ae8c85c3b0",
+      "sanitizers": "undefined",
+      "seconds": 2.574,
+      "status": 0,
+      "tail": [
+        "PASS S2C reply creates no pending ordinary call",
+        "162 checks, 0 failures"
+      ],
+      "topic": "call_body_validation"
+    }
+  ],
+  "source_after": {
+    "internal-include/darlingserver/process.hpp": "a44c57ade60b82a4bd8223b709e4a5244dd01556fb1c95a6c603234af0f2092c",
+    "internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+    "src/call.cpp": "867ed2ec4b3b936f6ce03e433658e4036b6455f08b8a9ab551bc293e047e6a3f",
+    "src/process.cpp": "a95bc7eb488a4c3a34e0cfc8f491f704a0fa7da6f8a0670c61a15e20ae274807",
+    "src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+    "tests/CMakeLists.txt": "5177a8f3323cd47c87e49798e3d9006a6bf52b093b6b7fc78c34ada089f2159d",
+    "tests/host/call_fork_checkin_test.cpp": "9195a14386b4734d463ba743b7b45cb6ee43ebbb3c837e52ae93486cf13fa149",
+    "tests/host/call_stubs.hpp": "1b08f4c8d0a273cadce4b0e235d2fa6516765c11edeb3880465aa42a97638049",
+    "tests/host/extract-function.py": "993a6c6db277a93dab7750a9d1e112b73534e370286e29cf4e9a33d591c0283f",
+    "tests/host/process-ctor-inc.sh": "b93fe04861b83fc6b23546eb78ecf5243473958e5cf9f7a471b0d1207cc993a8",
+    "tests/host/process_fork_architecture_test.cpp": "03a580f4b02062eb224c7345dce8fac7db1505e7281efce9b0dee219be9445a9",
+    "tests/run-host.sh": "aaf1d1d71b310c6a7ca249bde526abdb7cd3acab4ad1a185cbed898104ecaa22"
+  },
+  "source_before": {
+    "internal-include/darlingserver/process.hpp": "a44c57ade60b82a4bd8223b709e4a5244dd01556fb1c95a6c603234af0f2092c",
+    "internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+    "src/call.cpp": "867ed2ec4b3b936f6ce03e433658e4036b6455f08b8a9ab551bc293e047e6a3f",
+    "src/process.cpp": "a95bc7eb488a4c3a34e0cfc8f491f704a0fa7da6f8a0670c61a15e20ae274807",
+    "src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+    "tests/CMakeLists.txt": "5177a8f3323cd47c87e49798e3d9006a6bf52b093b6b7fc78c34ada089f2159d",
+    "tests/host/call_fork_checkin_test.cpp": "9195a14386b4734d463ba743b7b45cb6ee43ebbb3c837e52ae93486cf13fa149",
+    "tests/host/call_stubs.hpp": "1b08f4c8d0a273cadce4b0e235d2fa6516765c11edeb3880465aa42a97638049",
+    "tests/host/extract-function.py": "993a6c6db277a93dab7750a9d1e112b73534e370286e29cf4e9a33d591c0283f",
+    "tests/host/process-ctor-inc.sh": "b93fe04861b83fc6b23546eb78ecf5243473958e5cf9f7a471b0d1207cc993a8",
+    "tests/host/process_fork_architecture_test.cpp": "03a580f4b02062eb224c7345dce8fac7db1505e7281efce9b0dee219be9445a9",
+    "tests/run-host.sh": "aaf1d1d71b310c6a7ca249bde526abdb7cd3acab4ad1a185cbed898104ecaa22"
+  },
+  "sources_unchanged": true,
+  "unpublished_task_cleanup_qualified": false
+}

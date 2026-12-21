@@ -1,0 +1,1010 @@
+[
+  {
+    "snapshot": "initial-implementation",
+    "path": "cmake/mig.cmake",
+    "sha256": "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e",
+    "bytes": 5306,
+    "artifact": "source-blobs/8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "cmake/verify-terminfo-source.py",
+    "sha256": "046f1be12da69214aacee5be97d0ab6c4a6936a0b7b06775d52888859558270f",
+    "bytes": 9821,
+    "artifact": "source-blobs/046f1be12da69214aacee5be97d0ab6c4a6936a0b7b06775d52888859558270f.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "cmake/darling_mig_metadata.cmake",
+    "sha256": "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7",
+    "bytes": 4934,
+    "artifact": "source-blobs/e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "cmake/darling_complete_image.cmake",
+    "sha256": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+    "bytes": 11152,
+    "artifact": "source-blobs/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "cmake/darling_terminfo_metadata.cmake",
+    "sha256": "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e",
+    "bytes": 3257,
+    "artifact": "source-blobs/fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "cmake/guest-metadata-payloads.py",
+    "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+    "bytes": 15161,
+    "artifact": "source-blobs/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "cmake/terminfo-source-inventory.json",
+    "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b",
+    "bytes": 565281,
+    "artifact": "source-blobs/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "cmake/darling_guest_metadata.cmake",
+    "sha256": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+    "bytes": 18867,
+    "artifact": "source-blobs/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "tests/guest-runtime-support-metadata.py",
+    "sha256": "106e8ea909956e21374b8e1300a91259cdfe8fc75c729bd8eb42fe9c8196ee08",
+    "bytes": 22246,
+    "artifact": "source-blobs/106e8ea909956e21374b8e1300a91259cdfe8fc75c729bd8eb42fe9c8196ee08.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "tests/guest-metadata-declarations.py",
+    "sha256": "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31",
+    "bytes": 114344,
+    "artifact": "source-blobs/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "src/CMakeLists.txt",
+    "sha256": "597e83f12ae06a49bd8bcdcfb1c15559b05391a0bb21b3dee6a3349ef76923c5",
+    "bytes": 26383,
+    "artifact": "source-blobs/597e83f12ae06a49bd8bcdcfb1c15559b05391a0bb21b3dee6a3349ef76923c5.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "tools/install/complete-image-envelope.py",
+    "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+    "bytes": 18161,
+    "artifact": "source-blobs/d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "tools/install/publish-image-generation.py",
+    "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+    "bytes": 49228,
+    "artifact": "source-blobs/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "tools/install/runtime-support-metadata.md",
+    "sha256": "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265",
+    "bytes": 6738,
+    "artifact": "source-blobs/d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "src/external/ncurses/README.md",
+    "sha256": "eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd",
+    "bytes": 438,
+    "artifact": "source-blobs/eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "src/external/ncurses/CMakeLists.txt",
+    "sha256": "6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458",
+    "bytes": 2426,
+    "artifact": "source-blobs/6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "src/external/ncurses/ncurses/COPYING",
+    "sha256": "9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da",
+    "bytes": 1408,
+    "artifact": "source-blobs/9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "src/external/ncurses/ncurses/misc/terminfo.src",
+    "sha256": "65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61",
+    "bytes": 1028808,
+    "artifact": "source-blobs/65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "src/external/ncurses/ncurses/misc/run_tic.sh",
+    "sha256": "c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738",
+    "bytes": 5796,
+    "artifact": "source-blobs/c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738.txt"
+  },
+  {
+    "snapshot": "initial-implementation",
+    "path": "src/external/ncurses/darling/script/gen_terminfo.sh",
+    "sha256": "2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77",
+    "bytes": 4839,
+    "artifact": "source-blobs/2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "cmake/mig.cmake",
+    "sha256": "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e",
+    "bytes": 5306,
+    "artifact": "source-blobs/8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "cmake/verify-terminfo-source.py",
+    "sha256": "58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6",
+    "bytes": 9900,
+    "artifact": "source-blobs/58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "cmake/darling_mig_metadata.cmake",
+    "sha256": "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7",
+    "bytes": 4934,
+    "artifact": "source-blobs/e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "cmake/darling_complete_image.cmake",
+    "sha256": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+    "bytes": 11152,
+    "artifact": "source-blobs/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "cmake/darling_terminfo_metadata.cmake",
+    "sha256": "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e",
+    "bytes": 3257,
+    "artifact": "source-blobs/fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "cmake/guest-metadata-payloads.py",
+    "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+    "bytes": 15161,
+    "artifact": "source-blobs/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "cmake/terminfo-source-inventory.json",
+    "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b",
+    "bytes": 565281,
+    "artifact": "source-blobs/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "cmake/darling_guest_metadata.cmake",
+    "sha256": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+    "bytes": 18867,
+    "artifact": "source-blobs/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "tests/guest-runtime-support-metadata.py",
+    "sha256": "2deaea04e3ac2bfa2c694d3381ebf7674c36dbd7d5344bd4b0b5d337927585bc",
+    "bytes": 22389,
+    "artifact": "source-blobs/2deaea04e3ac2bfa2c694d3381ebf7674c36dbd7d5344bd4b0b5d337927585bc.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "tests/guest-metadata-declarations.py",
+    "sha256": "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31",
+    "bytes": 114344,
+    "artifact": "source-blobs/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "src/CMakeLists.txt",
+    "sha256": "63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9",
+    "bytes": 26384,
+    "artifact": "source-blobs/63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "tools/install/complete-image-envelope.py",
+    "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+    "bytes": 18161,
+    "artifact": "source-blobs/d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "tools/install/publish-image-generation.py",
+    "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+    "bytes": 49228,
+    "artifact": "source-blobs/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "tools/install/runtime-support-metadata.md",
+    "sha256": "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265",
+    "bytes": 6738,
+    "artifact": "source-blobs/d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "src/external/ncurses/README.md",
+    "sha256": "eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd",
+    "bytes": 438,
+    "artifact": "source-blobs/eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "src/external/ncurses/CMakeLists.txt",
+    "sha256": "6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458",
+    "bytes": 2426,
+    "artifact": "source-blobs/6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "src/external/ncurses/ncurses/COPYING",
+    "sha256": "9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da",
+    "bytes": 1408,
+    "artifact": "source-blobs/9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "src/external/ncurses/ncurses/misc/terminfo.src",
+    "sha256": "65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61",
+    "bytes": 1028808,
+    "artifact": "source-blobs/65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "src/external/ncurses/ncurses/misc/run_tic.sh",
+    "sha256": "c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738",
+    "bytes": 5796,
+    "artifact": "source-blobs/c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-1",
+    "path": "src/external/ncurses/darling/script/gen_terminfo.sh",
+    "sha256": "2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77",
+    "bytes": 4839,
+    "artifact": "source-blobs/2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "cmake/mig.cmake",
+    "sha256": "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e",
+    "bytes": 5306,
+    "artifact": "source-blobs/8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "cmake/verify-terminfo-source.py",
+    "sha256": "58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6",
+    "bytes": 9900,
+    "artifact": "source-blobs/58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "cmake/darling_mig_metadata.cmake",
+    "sha256": "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7",
+    "bytes": 4934,
+    "artifact": "source-blobs/e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "cmake/darling_complete_image.cmake",
+    "sha256": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+    "bytes": 11152,
+    "artifact": "source-blobs/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "cmake/darling_terminfo_metadata.cmake",
+    "sha256": "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e",
+    "bytes": 3257,
+    "artifact": "source-blobs/fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "cmake/guest-metadata-payloads.py",
+    "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+    "bytes": 15161,
+    "artifact": "source-blobs/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "cmake/terminfo-source-inventory.json",
+    "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b",
+    "bytes": 565281,
+    "artifact": "source-blobs/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "cmake/darling_guest_metadata.cmake",
+    "sha256": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+    "bytes": 18867,
+    "artifact": "source-blobs/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "tests/guest-runtime-support-metadata.py",
+    "sha256": "2deaea04e3ac2bfa2c694d3381ebf7674c36dbd7d5344bd4b0b5d337927585bc",
+    "bytes": 22389,
+    "artifact": "source-blobs/2deaea04e3ac2bfa2c694d3381ebf7674c36dbd7d5344bd4b0b5d337927585bc.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "tests/guest-metadata-declarations.py",
+    "sha256": "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31",
+    "bytes": 114344,
+    "artifact": "source-blobs/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "src/CMakeLists.txt",
+    "sha256": "63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9",
+    "bytes": 26384,
+    "artifact": "source-blobs/63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "tools/install/complete-image-envelope.py",
+    "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+    "bytes": 18161,
+    "artifact": "source-blobs/d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "tools/install/publish-image-generation.py",
+    "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+    "bytes": 49228,
+    "artifact": "source-blobs/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "tools/install/runtime-support-metadata.md",
+    "sha256": "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265",
+    "bytes": 6738,
+    "artifact": "source-blobs/d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "src/external/ncurses/README.md",
+    "sha256": "eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd",
+    "bytes": 438,
+    "artifact": "source-blobs/eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "src/external/ncurses/CMakeLists.txt",
+    "sha256": "6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458",
+    "bytes": 2426,
+    "artifact": "source-blobs/6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "src/external/ncurses/ncurses/COPYING",
+    "sha256": "9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da",
+    "bytes": 1408,
+    "artifact": "source-blobs/9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "src/external/ncurses/ncurses/misc/terminfo.src",
+    "sha256": "65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61",
+    "bytes": 1028808,
+    "artifact": "source-blobs/65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "src/external/ncurses/ncurses/misc/run_tic.sh",
+    "sha256": "c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738",
+    "bytes": 5796,
+    "artifact": "source-blobs/c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102",
+    "path": "src/external/ncurses/darling/script/gen_terminfo.sh",
+    "sha256": "2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77",
+    "bytes": 4839,
+    "artifact": "source-blobs/2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102/previous-source",
+    "path": "cmake/mig.cmake",
+    "sha256": "d935391cae420a2786cb423730489ee4ed8a69b3cb82f87a1b444f974e00dfbb",
+    "bytes": 5112,
+    "artifact": "source-blobs/d935391cae420a2786cb423730489ee4ed8a69b3cb82f87a1b444f974e00dfbb.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102/previous-source",
+    "path": "src/CMakeLists.txt",
+    "sha256": "7dc67b4d45cb5f4e7d25cf7a207a501d35317ac87ed65029c27296ddfe8f439f",
+    "bytes": 26238,
+    "artifact": "source-blobs/7dc67b4d45cb5f4e7d25cf7a207a501d35317ac87ed65029c27296ddfe8f439f.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "cmake/mig.cmake",
+    "sha256": "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e",
+    "bytes": 5306,
+    "artifact": "source-blobs/8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "cmake/verify-terminfo-source.py",
+    "sha256": "58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6",
+    "bytes": 9900,
+    "artifact": "source-blobs/58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "cmake/darling_mig_metadata.cmake",
+    "sha256": "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7",
+    "bytes": 4934,
+    "artifact": "source-blobs/e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "cmake/darling_complete_image.cmake",
+    "sha256": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+    "bytes": 11152,
+    "artifact": "source-blobs/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "cmake/darling_terminfo_metadata.cmake",
+    "sha256": "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e",
+    "bytes": 3257,
+    "artifact": "source-blobs/fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "cmake/guest-metadata-payloads.py",
+    "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+    "bytes": 15161,
+    "artifact": "source-blobs/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "cmake/terminfo-source-inventory.json",
+    "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b",
+    "bytes": 565281,
+    "artifact": "source-blobs/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "cmake/darling_guest_metadata.cmake",
+    "sha256": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+    "bytes": 18867,
+    "artifact": "source-blobs/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "tests/guest-runtime-support-metadata.py",
+    "sha256": "2deaea04e3ac2bfa2c694d3381ebf7674c36dbd7d5344bd4b0b5d337927585bc",
+    "bytes": 22389,
+    "artifact": "source-blobs/2deaea04e3ac2bfa2c694d3381ebf7674c36dbd7d5344bd4b0b5d337927585bc.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "tests/guest-metadata-declarations.py",
+    "sha256": "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31",
+    "bytes": 114344,
+    "artifact": "source-blobs/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "src/CMakeLists.txt",
+    "sha256": "63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9",
+    "bytes": 26384,
+    "artifact": "source-blobs/63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "tools/install/complete-image-envelope.py",
+    "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+    "bytes": 18161,
+    "artifact": "source-blobs/d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "tools/install/publish-image-generation.py",
+    "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+    "bytes": 49228,
+    "artifact": "source-blobs/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "tools/install/runtime-support-metadata.md",
+    "sha256": "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265",
+    "bytes": 6738,
+    "artifact": "source-blobs/d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "src/external/ncurses/README.md",
+    "sha256": "eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd",
+    "bytes": 438,
+    "artifact": "source-blobs/eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "src/external/ncurses/CMakeLists.txt",
+    "sha256": "6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458",
+    "bytes": 2426,
+    "artifact": "source-blobs/6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "src/external/ncurses/ncurses/COPYING",
+    "sha256": "9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da",
+    "bytes": 1408,
+    "artifact": "source-blobs/9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "src/external/ncurses/ncurses/misc/terminfo.src",
+    "sha256": "65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61",
+    "bytes": 1028808,
+    "artifact": "source-blobs/65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "src/external/ncurses/ncurses/misc/run_tic.sh",
+    "sha256": "c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738",
+    "bytes": 5796,
+    "artifact": "source-blobs/c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738.txt"
+  },
+  {
+    "snapshot": "retained-clt-controls",
+    "path": "src/external/ncurses/darling/script/gen_terminfo.sh",
+    "sha256": "2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77",
+    "bytes": 4839,
+    "artifact": "source-blobs/2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "cmake/mig.cmake",
+    "sha256": "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e",
+    "bytes": 5306,
+    "artifact": "source-blobs/8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "cmake/verify-terminfo-source.py",
+    "sha256": "58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6",
+    "bytes": 9900,
+    "artifact": "source-blobs/58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "cmake/darling_mig_metadata.cmake",
+    "sha256": "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7",
+    "bytes": 4934,
+    "artifact": "source-blobs/e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "cmake/darling_complete_image.cmake",
+    "sha256": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+    "bytes": 11152,
+    "artifact": "source-blobs/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "cmake/darling_terminfo_metadata.cmake",
+    "sha256": "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e",
+    "bytes": 3257,
+    "artifact": "source-blobs/fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "cmake/guest-metadata-payloads.py",
+    "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+    "bytes": 15161,
+    "artifact": "source-blobs/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "cmake/terminfo-source-inventory.json",
+    "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b",
+    "bytes": 565281,
+    "artifact": "source-blobs/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "cmake/darling_guest_metadata.cmake",
+    "sha256": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+    "bytes": 18867,
+    "artifact": "source-blobs/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "tests/guest-runtime-support-metadata.py",
+    "sha256": "7ed7f9ebf7e776b9a0e256dde60d355fcfa290f3440c9b9d70d579807e6864cb",
+    "bytes": 23258,
+    "artifact": "source-blobs/7ed7f9ebf7e776b9a0e256dde60d355fcfa290f3440c9b9d70d579807e6864cb.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "tests/guest-metadata-declarations.py",
+    "sha256": "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31",
+    "bytes": 114344,
+    "artifact": "source-blobs/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "src/CMakeLists.txt",
+    "sha256": "63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9",
+    "bytes": 26384,
+    "artifact": "source-blobs/63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "tools/install/complete-image-envelope.py",
+    "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+    "bytes": 18161,
+    "artifact": "source-blobs/d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "tools/install/publish-image-generation.py",
+    "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+    "bytes": 49228,
+    "artifact": "source-blobs/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "tools/install/runtime-support-metadata.md",
+    "sha256": "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265",
+    "bytes": 6738,
+    "artifact": "source-blobs/d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "src/external/ncurses/README.md",
+    "sha256": "eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd",
+    "bytes": 438,
+    "artifact": "source-blobs/eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "src/external/ncurses/CMakeLists.txt",
+    "sha256": "6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458",
+    "bytes": 2426,
+    "artifact": "source-blobs/6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "src/external/ncurses/ncurses/COPYING",
+    "sha256": "9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da",
+    "bytes": 1408,
+    "artifact": "source-blobs/9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "src/external/ncurses/ncurses/misc/terminfo.src",
+    "sha256": "65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61",
+    "bytes": 1028808,
+    "artifact": "source-blobs/65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "src/external/ncurses/ncurses/misc/run_tic.sh",
+    "sha256": "c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738",
+    "bytes": 5796,
+    "artifact": "source-blobs/c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738.txt"
+  },
+  {
+    "snapshot": "corrected-candidate-2",
+    "path": "src/external/ncurses/darling/script/gen_terminfo.sh",
+    "sha256": "2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77",
+    "bytes": 4839,
+    "artifact": "source-blobs/2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "cmake/mig.cmake",
+    "sha256": "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e",
+    "bytes": 5306,
+    "artifact": "source-blobs/8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "cmake/verify-terminfo-source.py",
+    "sha256": "58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6",
+    "bytes": 9900,
+    "artifact": "source-blobs/58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "cmake/darling_mig_metadata.cmake",
+    "sha256": "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7",
+    "bytes": 4934,
+    "artifact": "source-blobs/e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "cmake/darling_complete_image.cmake",
+    "sha256": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+    "bytes": 11152,
+    "artifact": "source-blobs/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "cmake/darling_terminfo_metadata.cmake",
+    "sha256": "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e",
+    "bytes": 3257,
+    "artifact": "source-blobs/fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "cmake/guest-metadata-payloads.py",
+    "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+    "bytes": 15161,
+    "artifact": "source-blobs/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "cmake/terminfo-source-inventory.json",
+    "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b",
+    "bytes": 565281,
+    "artifact": "source-blobs/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "cmake/darling_guest_metadata.cmake",
+    "sha256": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+    "bytes": 18867,
+    "artifact": "source-blobs/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "tests/guest-runtime-support-metadata.py",
+    "sha256": "7ed7f9ebf7e776b9a0e256dde60d355fcfa290f3440c9b9d70d579807e6864cb",
+    "bytes": 23258,
+    "artifact": "source-blobs/7ed7f9ebf7e776b9a0e256dde60d355fcfa290f3440c9b9d70d579807e6864cb.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "tests/guest-metadata-declarations.py",
+    "sha256": "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31",
+    "bytes": 114344,
+    "artifact": "source-blobs/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "src/CMakeLists.txt",
+    "sha256": "63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9",
+    "bytes": 26384,
+    "artifact": "source-blobs/63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "tools/install/complete-image-envelope.py",
+    "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+    "bytes": 18161,
+    "artifact": "source-blobs/d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "tools/install/publish-image-generation.py",
+    "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+    "bytes": 49228,
+    "artifact": "source-blobs/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "tools/install/runtime-support-metadata.md",
+    "sha256": "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265",
+    "bytes": 6738,
+    "artifact": "source-blobs/d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "src/external/ncurses/README.md",
+    "sha256": "eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd",
+    "bytes": 438,
+    "artifact": "source-blobs/eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "src/external/ncurses/CMakeLists.txt",
+    "sha256": "6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458",
+    "bytes": 2426,
+    "artifact": "source-blobs/6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "src/external/ncurses/ncurses/COPYING",
+    "sha256": "9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da",
+    "bytes": 1408,
+    "artifact": "source-blobs/9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "src/external/ncurses/ncurses/misc/terminfo.src",
+    "sha256": "65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61",
+    "bytes": 1028808,
+    "artifact": "source-blobs/65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "src/external/ncurses/ncurses/misc/run_tic.sh",
+    "sha256": "c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738",
+    "bytes": 5796,
+    "artifact": "source-blobs/c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination",
+    "path": "src/external/ncurses/darling/script/gen_terminfo.sh",
+    "sha256": "2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77",
+    "bytes": 4839,
+    "artifact": "source-blobs/2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination/previous-source",
+    "path": "cmake/mig.cmake",
+    "sha256": "d935391cae420a2786cb423730489ee4ed8a69b3cb82f87a1b444f974e00dfbb",
+    "bytes": 5112,
+    "artifact": "source-blobs/d935391cae420a2786cb423730489ee4ed8a69b3cb82f87a1b444f974e00dfbb.txt"
+  },
+  {
+    "snapshot": "predecessor-520b102-discrimination/previous-source",
+    "path": "src/CMakeLists.txt",
+    "sha256": "7dc67b4d45cb5f4e7d25cf7a207a501d35317ac87ed65029c27296ddfe8f439f",
+    "bytes": 26238,
+    "artifact": "source-blobs/7dc67b4d45cb5f4e7d25cf7a207a501d35317ac87ed65029c27296ddfe8f439f.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "cmake/mig.cmake",
+    "sha256": "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e",
+    "bytes": 5306,
+    "artifact": "source-blobs/8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "cmake/verify-terminfo-source.py",
+    "sha256": "046f1be12da69214aacee5be97d0ab6c4a6936a0b7b06775d52888859558270f",
+    "bytes": 9821,
+    "artifact": "source-blobs/046f1be12da69214aacee5be97d0ab6c4a6936a0b7b06775d52888859558270f.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "cmake/darling_mig_metadata.cmake",
+    "sha256": "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7",
+    "bytes": 4934,
+    "artifact": "source-blobs/e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "cmake/darling_complete_image.cmake",
+    "sha256": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+    "bytes": 11152,
+    "artifact": "source-blobs/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "cmake/darling_terminfo_metadata.cmake",
+    "sha256": "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e",
+    "bytes": 3257,
+    "artifact": "source-blobs/fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "cmake/guest-metadata-payloads.py",
+    "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+    "bytes": 15161,
+    "artifact": "source-blobs/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "cmake/terminfo-source-inventory.json",
+    "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b",
+    "bytes": 565281,
+    "artifact": "source-blobs/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "cmake/darling_guest_metadata.cmake",
+    "sha256": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+    "bytes": 18867,
+    "artifact": "source-blobs/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "tests/guest-runtime-support-metadata.py",
+    "sha256": "106e8ea909956e21374b8e1300a91259cdfe8fc75c729bd8eb42fe9c8196ee08",
+    "bytes": 22246,
+    "artifact": "source-blobs/106e8ea909956e21374b8e1300a91259cdfe8fc75c729bd8eb42fe9c8196ee08.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "tests/guest-metadata-declarations.py",
+    "sha256": "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31",
+    "bytes": 114344,
+    "artifact": "source-blobs/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "src/CMakeLists.txt",
+    "sha256": "597e83f12ae06a49bd8bcdcfb1c15559b05391a0bb21b3dee6a3349ef76923c5",
+    "bytes": 26383,
+    "artifact": "source-blobs/597e83f12ae06a49bd8bcdcfb1c15559b05391a0bb21b3dee6a3349ef76923c5.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "tools/install/complete-image-envelope.py",
+    "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+    "bytes": 18161,
+    "artifact": "source-blobs/d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "tools/install/publish-image-generation.py",
+    "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+    "bytes": 49228,
+    "artifact": "source-blobs/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "tools/install/runtime-support-metadata.md",
+    "sha256": "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265",
+    "bytes": 6738,
+    "artifact": "source-blobs/d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "src/external/ncurses/README.md",
+    "sha256": "eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd",
+    "bytes": 438,
+    "artifact": "source-blobs/eb1fd4f7e71db3cde0823774d7da271c51cc46f214cb55253e4e1122584fc7dd.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "src/external/ncurses/CMakeLists.txt",
+    "sha256": "6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458",
+    "bytes": 2426,
+    "artifact": "source-blobs/6fff8a7e3d2c5513330060ad49ddb6eae1f0fcb5da6723fa28c29f8f736b2458.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "src/external/ncurses/ncurses/COPYING",
+    "sha256": "9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da",
+    "bytes": 1408,
+    "artifact": "source-blobs/9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "src/external/ncurses/ncurses/misc/terminfo.src",
+    "sha256": "65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61",
+    "bytes": 1028808,
+    "artifact": "source-blobs/65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "src/external/ncurses/ncurses/misc/run_tic.sh",
+    "sha256": "c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738",
+    "bytes": 5796,
+    "artifact": "source-blobs/c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738.txt"
+  },
+  {
+    "snapshot": "recorder-bootstrap",
+    "path": "src/external/ncurses/darling/script/gen_terminfo.sh",
+    "sha256": "2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77",
+    "bytes": 4839,
+    "artifact": "source-blobs/2c13f06705071e95f1293f0a1667ef2b85bf5e4f8c2359b7a87c207750961b77.txt"
+  }
+]

@@ -1,0 +1,182 @@
+# Approved saved-ID development decision — 3 December 2026
+
+The user explicitly approved saved-ID development and delegated architecture
+choice in the current Burdettie OS continuation. This document records the
+selected general implementation rule and its limits. It supersedes the need
+to request that development authorization again; it does not change historical
+observations or grant runtime qualification.
+
+The earlier [review](../credential-pairs/SAVED-ID-REVIEW.md), JSON ledger and
+native public-API fixture remain unchanged. Their unresolved fields accurately
+describe that earlier checkpoint. `development-decision.json` is a separate,
+source-bound decision based on the user's subsequent instruction.
+
+## Selected architecture and rule
+
+The general server task credential layer owns real, effective and saved IDs.
+Each public paired syscall transmits both operands in one existing typed
+credentials RPC. The client adds no identity cache, two-call emulation,
+application-specific exception or host-credential change.
+
+Authorization uses the complete pre-call tuple. Effective UID zero authorizes
+either UID or GID pair. Otherwise a real operand may keep its value or select
+the previous real/effective ID, and an effective operand may keep its value or
+select the previous real/effective/saved ID. Both must be allowed before any
+state changes. A saved-only real request is conservatively denied because that
+transition was not measured and the archived Apple manual does not establish
+that additional permission.
+
+Every successful pair assigns its saved ID to the resulting effective ID,
+including `(-1, -1)`. The implementation labels this generalization `QUIRK:`.
+Denied operations preserve the entire tuple and associated tokens, taint and
+notifications. UID failure atomicity is a conservative development choice,
+consistent with the observations, that adds no privilege. Supplementary groups
+and the separate effective-only setter contracts remain independent.
+
+## Evidence and explicit inference
+
+The public Apple [setreuid](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/setreuid.2.html)
+and [setregid](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/setregid.2.html)
+manuals establish simultaneous operations, unchanged operands and unprivileged
+swaps. They omit the full saved-ID formula. Apple's
+[Secure Coding Guide](https://developer.apple.com/library/archive/documentation/Security/Conceptual/SecureCodingGuide/Articles/AccessControl.html)
+distinguishes paired setters from effective-only temporary changes. No external
+implementation or binary instructions were used to fill the gap.
+
+The retained native fixture measured 30 paired calls and 120 independent
+restoration challenges on macOS 26.6.1, build 25G76, Darwin 25.6.0, x86_64.
+The ARM job did not execute and the aggregate workflow failed. The original
+fixture/log hashes, job identity and missing signed-image digest remain in the
+historical review. These measurements do not directly read saved IDs.
+
+Two observations distinguish the chosen formula from conditional preservation:
+starting at `(R,0,0)`, pair `(-1,R)` prevents restoring zero; starting at
+`(R,A,0)`, pair `(-1,-1)` allows later restoration to A and refuses zero after
+normalization to real. Group challenges first remove effective UID authority.
+All measured cases are consistent with saved becoming resulting effective.
+Applying that formula to nonzero saved IDs, repeated calls and other supported
+tuples is the approved development inference, not another native measurement.
+
+The advertised 26.4 environment and ARM architecture are therefore explicitly
+unqualified by these observations. The generated conforming public libsyscall
+entry route is selected for this implementation; there is no version-dependent
+credential dispatch or claim about every historical compatibility ABI.
+
+## Independent execution requirement
+
+The new public guest fixture has its own `guest-credentials.saved-ids` case.
+It must enter as an ordinary real user through a verified root-owned mode-6755
+Mach-O image and prove its privileged starting state before exercising the
+rule. Independent child calls distinguish effective-only restoration from pair
+updates, check no-op pair behavior, failure atomicity, conservative real-ID
+refusal and real-ID-zero temporary transitions. Host models cannot satisfy
+that case, and a failed privilege precondition remains a failure.
+
+`decision.py` verifies the unchanged historical record, the exact committed
+decision/root inputs and bound component source bytes at the candidate's actual
+gitlinks. Source drift requires a refreshed explicit review of the affected
+decision inputs. Successful verification emits a development receipt with both
+runtime and native-target qualification false. It writes no JUnit result.
+The runtime runner and acceptance ledger require this receipt separately from
+actual saved-ID guest execution, exact probe-image/source bindings and the
+phase's normal completion seal.
+
+This decision is a recorded project choice, not independent attestation. The
+full replacement remains subject to every existing guest, sudo/PAM, delivery
+and package gate; earlier candidate failures are retained.
+
+## Delegated source review, 15 December 2026
+
+Codex reviewed the following revisions under the project owner's explicit
+delegation. I accept these five changes for continued development of the
+existing paired-ID rule. The original user decision, its native observation
+record and the required guest test keep their original scope. This review
+does not grant independent maintainer sign-off, runtime qualification or
+production activation.
+
+The previous [development decision](https://github.com/burdettadam/darling/blob/ac3e9226d1c1297ed8a5b16f0564d6176c4e1ed8/tools/upstream-sudo/credential-saved-ids/development-decision.json)
+records the earlier hashes. Nine of fourteen component inputs were identical.
+
+### DarlingServer
+
+Reviewed `f438fce97030a159570f04374c728dbf2ecfd498` through
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- `task-credentials.c` adds planning and completion for exec. The paired
+  setters are unchanged. The caller in `src/process.cpp` selects ordinary
+  execution only. Completion rechecks the selected attempt and object.
+  A stale credential snapshot or changed taint prevents application.
+  Successful completion preserves real IDs and records the resulting
+  effective IDs as saved IDs. Any extension of the caller's policy needs
+  its own review.
+- `rpc-supplement.h` adds wire layout support for big-endian clients and
+  Mach message memory flags. The paired operation values are unchanged.
+  The host checks cover x86_64. PowerPC compatibility remains unmeasured here.
+
+### XNU
+
+Reviewed `59c72a5cbc6a9e666aa321ad0177ed15878c06eb` through
+`0c35af700d3dee4b1b62af3f83254ea4c1a73b03`.
+
+- `bsd/kern/syscalls.master` changes slot 218 for protected file opening.
+  The paired-ID declarations at 126 and 127 are intact.
+- `bsd_syscall_table.c` adds unrelated syscall entries and updates slot
+  218. Both paired calls still dispatch to the same implementations.
+- The emulation `CMakeLists.txt` still builds both handlers. The nine new
+  filesystem and startup test options default to off. The source-specific
+  ARM64 early-initialization compiler exception is outside this x86_64
+  review. It does not apply to the paired handlers.
+
+Fourteen focused host CTests passed, including the server's paired-ID,
+exec-plan, process-startup and admission controls and the XNU client tests.
+The normal guest qualification and production gates remain required.
+
+## Guest runner review, 16 December 2026
+
+Under the owner's delegated development review, Codex reviewed the shared
+test runner against `2f3515fe6c045957e59901bb4f6de0331845b09c`. A second
+reviewer checked the diff. After a nonzero launcher exit, the runner now
+reports a bounded guest exit record before cleanup. The record is diagnostic
+only. Both failure markers and the unconditional failure remain in place.
+The successful launcher path and paired-ID rules are unchanged.
+
+All 14 wrapper controls passed. In an ordinary Linux 7.3.7 VM, both the
+ownership comparison and the version probe reported guest and launcher
+exit 1. Neither failure qualifies the saved-ID contract. The original review,
+component bindings, required guest gate and production restrictions stand.
+
+## Development input review, 19 December 2026
+
+Two reviewers compared Darling `f57a7d5dd32c9abf6dbaa99d2f5f457942b73b1d`
+through `7442d2b8ff3d108d58c2f6d9be51a5caa65de58a` and their component pins.
+The runner now sources the shared IPC builder, so the decision also binds
+that script. The legacy stat helper links only into the ownership fixture.
+
+Server `27f840d16e1ca5271e62c19cddf310acabfe33ff` updates IPC, executable
+hashes, audit version and work intervals. XNU
+`6113f31589cfed07b435ad2c0e602496e49293c4` adds sources, optional fork
+controls off by default, and syscall entries 375 and 499. Entries 126 and
+127, paired handlers, server credential implementation and saved-ID fixture
+are unchanged. This review retains the development rule only. Guest
+qualification and production review remain outstanding.
+
+## Ownership probe review, 19 December 2026
+
+Two reviewers compared the runner at `ac87d1d6510045513a329c8cde5d532c30e3fa15`
+and `85dc677b2b1d1492dc7ec893bb61bb320099a168`. Commit
+`f51506fb92d99ffe12827a85f911887499f672af` moved the signed ownership
+probe outside the declared data subtree. Both guest invocations use the
+new location. The runner checks that the destination is absent, verifies
+the installed bytes and requires root ownership and mode 0755.
+All bound Server and XNU sources still match their reviewed Git contents.
+The saved-ID development rule is unchanged. Guest qualification and
+production activation still require separate evidence and review.
+
+## Pinned XNU review, 19 December 2026
+
+Two reviewers compared the saved-ID inputs from XNU
+`0dbf3912bd4a9837f389e694e358490180fceb41` to
+`b7d05b6c2084e26eb8e4b4223ac8e4456734e7c2`. The only bound source
+change adds syscall 530 for kqueue_workloop_ctl. Paired-ID entries 126
+and 127 and their implementations are unchanged. This retains the
+development decision only. Guest and production review remain open.

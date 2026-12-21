@@ -18,7 +18,28 @@
 */
 
 #include <Foundation/Foundation.h>
+#import <ModelIO/MDLMeshBufferAllocator.h>
+#import <ModelIO/MDLObject.h>
+#import <ModelIO/MDLVertexDescriptor.h>
 
-@interface MDLAsset : NSObject
+// A collection of objects, usually read from a file.
+@interface MDLAsset : NSObject <NSFastEnumeration>
+
+// The file name extensions that initWithURL:... can read.
++ (BOOL)canImportFileExtension:(NSString *)extension;
+
+- (instancetype)initWithBufferAllocator:(id<MDLMeshBufferAllocator>)bufferAllocator;
+- (instancetype)initWithURL:(NSURL *)URL
+           vertexDescriptor:(MDLVertexDescriptor *)vertexDescriptor
+            bufferAllocator:(id<MDLMeshBufferAllocator>)bufferAllocator;
+
+- (void)addObject:(MDLObject *)object;
+- (MDLObject *)objectAtIndex:(NSUInteger)index;
+- (MDLObject *)objectAtIndexedSubscript:(NSUInteger)index;
+- (NSArray<MDLObject *> *)childObjectsOfClass:(Class)objectClass;
+- (void)loadTextures;
+
+@property (nonatomic, readonly, copy) NSURL *URL;
+@property (nonatomic, readonly) NSUInteger count;
 
 @end

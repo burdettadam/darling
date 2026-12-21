@@ -1,0 +1,7 @@
+PASS cache=0 guards=0 retains only its capacity and reuses stacks without C++ allocation
+PASS cache=0 guards=1 retains only its capacity and reuses stacks without C++ allocation
+PASS cache=1 guards=0 retains only its capacity and reuses stacks without C++ allocation
+PASS cache=1 guards=1 retains only its capacity and reuses stacks without C++ allocation
+PASS cache=8 guards=0 retains only its capacity and reuses stacks without C++ allocation
+PASS cache=8 guards=1 retains only its capacity and reuses stacks without C++ allocation
+STACK_POOL_RESULT checks=6 failures=0

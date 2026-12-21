@@ -1,0 +1,44 @@
+{
+  "workflow_run": 47590304621,
+  "attempt": 1,
+  "job_id": 145894879514,
+  "root_commit": "934e8913b06cbfbefce770bdc33d5ed5d3c640fc",
+  "root_tree": "b53e6a5fdda47076f0337e7a7425481b4731edca",
+  "server_commit": "0ba642411f666eecd71aee726eb47a6e26b123e9",
+  "xnu_gitlink": "c8a8e2ba315c7420d62d1ca58a2e7f717c877de6",
+  "xnu_materialized": false,
+  "counts": {
+    "generator": [
+      13,
+      13
+    ],
+    "protocol": [
+      394,
+      394
+    ],
+    "no_cloexec": [
+      7,
+      7
+    ],
+    "dispatch": [
+      176,
+      176
+    ],
+    "queue": [
+      24,
+      24
+    ],
+    "registration": [
+      24,
+      24
+    ]
+  },
+  "source_selection_verified": true,
+  "tracked_sources_unchanged": true,
+  "conclusion": "success",
+  "decoded_log_utf8_bytes": 90476,
+  "scope": "generated C wire, Message/handler fixtures, registration ordering; no actual selected guest/provider",
+  "public_guest_routing_qualified": false,
+  "guest_stat_qualified": false,
+  "sudo_qualified": false
+}

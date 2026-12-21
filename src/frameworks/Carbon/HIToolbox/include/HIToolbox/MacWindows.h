@@ -44,7 +44,7 @@ typedef UInt16 WindowRegionCode;
 typedef UInt32 WindowModality;
 typedef UInt32 WindowPositionMethod;
 typedef UInt32 WindowActivationScope;
-typedef UInt32 WindowPartCode;
+typedef SInt16 WindowPartCode;
 
 typedef void* TransitionWindowOptions;
 typedef uint32_t WindowTransitionAction;
@@ -137,6 +137,35 @@ enum {
 	inStructure = 15
 };
 
+// Pre-Appearance window definition IDs (NewWindow())
+enum {
+	documentProc = 0,
+	dBoxProc = 1,
+	plainDBox = 2,
+	altDBoxProc = 3,
+	noGrowDocProc = 4,
+	movableDBoxProc = 5,
+	zoomDocProc = 8,
+	zoomNoGrow = 12,
+	rDocProc = 16,
+	floatProc = 1985,
+	floatGrowProc = 1987,
+	floatZoomProc = 1989,
+	floatZoomGrowProc = 1991,
+	floatSideProc = 1993,
+	floatSideGrowProc = 1995,
+	floatSideZoomProc = 1997,
+	floatSideZoomGrowProc = 1999
+};
+
+// Window kinds (GetWindowKind())
+enum {
+	dialogKind = 2,
+	userKind = 8,
+	kDialogWindowKind = 2,
+	kApplicationWindowKind = 8
+};
+
 enum {
 	kWindowModalityNone = 0,
 	kWindowModalitySystemModal = 1,
@@ -198,10 +227,23 @@ WindowRef GetUserFocusWindow(void);
 WindowRef FrontNonFloatingWindow(void);
 WindowRef ActiveNonFloatingWindow(void);
 WindowRef GetNextWindow(WindowRef window);
+// The first window of the window list: the frontmost one of all the windows, hidden ones too
+WindowRef GetWindowList(void);
+// The next window behind inWindow of the class (any class for kAllWindowClasses), a visible one if mustBeVisible
+WindowRef GetNextWindowOfClass(WindowRef inWindow, WindowClass inWindowClass, Boolean mustBeVisible);
+// The title as a Pascal string in Mac Roman, empty for a window without a title
+void GetWTitle(WindowRef window, Str255 title);
+// Application modality: while a window is application modal, the other windows of the application take no mouse clicks.
+// Begin needs a visible window; Run runs an event loop for the window until Quit is called for it.
+OSStatus BeginAppModalStateForWindow(WindowRef inWindow);
+OSStatus EndAppModalStateForWindow(WindowRef inWindow);
+OSStatus RunAppModalLoopForWindow(WindowRef inWindow);
+OSStatus QuitAppModalLoopForWindow(WindowRef inWindow);
 Boolean IsWindowActive(WindowRef window);
 OSStatus ActivateWindow(WindowRef window, Boolean inActivate);
 
 OSStatus GetWindowClass(WindowRef window, WindowClass* outClass);
+OSStatus SetWindowClass(WindowRef window, WindowClass inWindowClass);
 OSStatus GetWindowAttributes(WindowRef window, WindowAttributes* outAttributes);
 OSStatus ChangeWindowAttributes(WindowRef window, WindowAttributes setTheseAttributes, WindowAttributes clearTheseAttributes);
 
@@ -228,11 +270,58 @@ Rect* GetWindowPortBounds(WindowRef window, Rect * bounds);
 
 // Window groups
 OSStatus SetWindowContentColor(WindowRef a, const RGBColor * b);
+OSStatus GetWindowContentColor(WindowRef window, RGBColor* color);
 OSStatus SetWindowGroup(WindowRef a, WindowGroupRef b);
+WindowGroupRef GetWindowGroup(WindowRef window);
 OSStatus SetWindowGroupLevel(WindowGroupRef a, SInt32 b);
 OSStatus GetWindowGroupLevel(WindowGroupRef a, SInt32 * b);
 OSStatus CreateWindowGroup(WindowGroupAttributes a, WindowGroupRef *b);
 WindowGroupRef GetWindowGroupOfClass(WindowClass a);
+OSStatus RetainWindowGroup(WindowGroupRef inGroup);
+OSStatus ReleaseWindowGroup(WindowGroupRef inGroup);
+
+// Where the structure of a window and the program are 32-bit only: the classic Window Manager
+#ifndef __LP64__
+OSStatus GetWindowRegion(WindowRef window, WindowRegionCode inRegionCode, RgnHandle ioWinRgn);
+SInt16 GetWindowKind(WindowRef window);
+void SetWindowKind(WindowRef window, SInt16 wKind);
+WindowRef NewWindow(void* wStorage, const Rect* boundsRect, ConstStr255Param title, Boolean visible, short theProc, WindowRef behind, Boolean goAwayFlag, SRefCon refCon);
+WindowRef NewCWindow(void* wStorage, const Rect* boundsRect, ConstStr255Param title, Boolean visible, short procID, WindowRef behind, Boolean goAwayFlag, SRefCon refCon);
+WindowRef GetNewWindow(short windowID, void* wStorage, WindowRef behind);
+WindowRef GetNewCWindow(short windowID, void* wStorage, WindowRef behind);
+void SetWTitle(WindowRef window, ConstStr255Param title);
+void ZoomWindow(WindowRef window, WindowPartCode partCode, Boolean front);
+Rect* GetWindowStandardState(WindowRef window, Rect* rect);
+void SetWindowStandardState(WindowRef window, const Rect* rect);
+OSStatus HideFloatingWindows(void);
+OSStatus ShowFloatingWindows(void);
+Boolean AreFloatingWindowsVisible(void);
+void HiliteWindow(WindowRef window, Boolean fHilite);
+long GrowWindow(WindowRef window, Point startPt, const Rect* bBox);
+void DrawGrowIcon(WindowRef window);
+WindowPartCode FindWindow(Point thePoint, WindowRef* window);
+void DragWindow(WindowRef window, Point startPt, const Rect* boundsRect);
+void CloseWindow(WindowRef window);
+enum { noConstraint = 0, hAxisOnly = 1, vAxisOnly = 2 };
+typedef UInt16 DragConstraint;
+typedef void (*DragGrayRgnProcPtr)(void);
+typedef DragGrayRgnProcPtr DragGrayRgnUPP;
+DragGrayRgnUPP NewDragGrayRgnUPP(DragGrayRgnProcPtr userRoutine);
+void DisposeDragGrayRgnUPP(DragGrayRgnUPP userUPP);
+void InvokeDragGrayRgnUPP(DragGrayRgnUPP userUPP);
+long DragGrayRgn(RgnHandle theRgn, Point startPt, const Rect* limitRect, const Rect* slopRect, DragConstraint axis, DragGrayRgnUPP actionProc);
+Boolean TrackGoAway(WindowRef window, Point thePt);
+Boolean TrackBox(WindowRef window, Point thePt, WindowPartCode partCode);
+WindowRef GetFrontWindowOfClass(WindowClass inWindowClass, Boolean mustBeVisible);
+Boolean IsWindowUpdatePending(WindowRef window);
+Boolean IsWindowHilited(WindowRef window);
+RgnHandle GetGrayRgn(void);
+RgnHandle LMGetGrayRgn(void);
+WindowRef LMGetGhostWindow(void);
+void LMSetGhostWindow(WindowRef value);
+long PinRect(const Rect* theRect, Point thePt);
+#endif
+OSStatus HIWindowFlush(WindowRef inWindow);
 OSStatus TransitionWindowWithOptions(WindowRef a, WindowTransitionEffect b, WindowTransitionAction c, const HIRect * d, Boolean e, TransitionWindowOptions * f);
 
 // Invalidation. The window's update region collects what must be redrawn; the redraw is requested
@@ -242,6 +331,11 @@ OSStatus InvalWindowRect(WindowRef window, const Rect* bounds);
 OSStatus InvalWindowRgn(WindowRef window, RgnHandle region);
 OSStatus ValidWindowRect(WindowRef window, const Rect* bounds);
 OSStatus ValidWindowRgn(WindowRef window, RgnHandle region);
+// The same on the window of the current port
+void InvalRect(const Rect* badRect);
+void InvalRgn(RgnHandle badRgn);
+void ValidRect(const Rect* goodRect);
+void ValidRgn(RgnHandle goodRgn);
 
 // A window's port (32-bit only)
 CGrafPtr GetWindowPort(WindowRef a);
@@ -251,6 +345,13 @@ void SetWRefCon(WindowRef window, long data);
 OSStatus SetThemeWindowBackground(WindowRef window, SInt16 brush, Boolean update);
 void BeginUpdate(WindowRef window);
 void EndUpdate(WindowRef window);
+
+// The low-level routines of the Window Manager (32-bit only): the visible region of a window's port (CalcVis), of it and the
+// windows behind it (CalcVisBehind), and the redrawing of what clobberedRgn (global) uncovered (PaintOne, PaintBehind)
+void CalcVis(WindowRef window);
+void CalcVisBehind(WindowRef startWindow, RgnHandle clobberedRgn);
+void PaintOne(WindowRef window, RgnHandle clobberedRgn);
+void PaintBehind(WindowRef startWindow, RgnHandle clobberedRgn);
 #endif
 
 #ifdef __cplusplus

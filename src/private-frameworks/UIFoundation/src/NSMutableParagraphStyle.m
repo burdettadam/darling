@@ -58,6 +58,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
     UIF_EXTRA_NSParagraphStyle(self)->_usesDefaultHyphenation = UIF_EXTRA_NSParagraphStyle(other)->_usesDefaultHyphenation;
     UIF_EXTRA_NSParagraphStyle(self)->_allowsDefaultTighteningForTruncation = UIF_EXTRA_NSParagraphStyle(other)->_allowsDefaultTighteningForTruncation;
     UIF_EXTRA_NSParagraphStyle(self)->_lineBreakStrategy = UIF_EXTRA_NSParagraphStyle(other)->_lineBreakStrategy;
+    UIF_EXTRA_NSParagraphStyle(self)->_compositionLanguage = UIF_EXTRA_NSParagraphStyle(other)->_compositionLanguage;
+    UIF_EXTRA_NSParagraphStyle(self)->_fullyJustified = UIF_EXTRA_NSParagraphStyle(other)->_fullyJustified;
+    UIF_EXTRA_NSParagraphStyle(self)->_secondaryLineBreakMode = UIF_EXTRA_NSParagraphStyle(other)->_secondaryLineBreakMode;
+    UIF_EXTRA_NSParagraphStyle(self)->_spansAllLines = UIF_EXTRA_NSParagraphStyle(other)->_spansAllLines;
 }
 
 - (void) setBaseWritingDirection: (NSWritingDirection) direction {
@@ -66,6 +70,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
 
 - (void) setHorizontalAlignment: (NSInteger) alignment {
     UIF_EXTRA_NSParagraphStyle(self)->_horizontalAlignment = alignment;
+    if (alignment >= 2 && alignment <= 4)
+        UIF_EXTRA_NSParagraphStyle(self)->_alignment = (NSTextAlignment) (alignment - 2);
 }
 
 - (void) setParagraphSpacing: (CGFloat) spacing {
@@ -106,6 +112,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
 
 - (void) setAlignment: (NSTextAlignment) alignment {
     UIF_EXTRA_NSParagraphStyle(self)->_alignment = alignment;
+    UIF_EXTRA_NSParagraphStyle(self)->_horizontalAlignment = UIFHorizontalAlignmentForAlignment(alignment);
 }
 
 - (void) setLineBreakMode: (NSLineBreakMode) mode {
@@ -143,11 +150,16 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
 }
 
 - (void) addTabStop: (NSTextTab *) tabStop {
-    NSUInteger index = [UIF_EXTRA_NSParagraphStyle(self)->_tabStops
-            indexOfObjectPassingTest: ^BOOL(NSTextTab *other, NSUInteger id,
-                                            BOOL *stop) {
-              return [other compare: tabStop] == NSOrderedDescending;
-            }];
+    NSArray *tabStops = UIF_EXTRA_NSParagraphStyle(self)->_tabStops;
+    NSUInteger index = NSNotFound;
+
+    // the first tab stop after the new one
+    for (NSUInteger i = 0; i < [tabStops count]; i++) {
+        if ([[tabStops objectAtIndex: i] compare: tabStop] == NSOrderedDescending) {
+            index = i;
+            break;
+        }
+    }
 
     if (index == NSNotFound) {
         [UIF_EXTRA_NSParagraphStyle(self)->_tabStops addObject: tabStop];
@@ -178,6 +190,22 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
 
 - (void) setLineBreakStrategy: (NSLineBreakStrategy) strategy {
     UIF_EXTRA_NSParagraphStyle(self)->_lineBreakStrategy = strategy;
+}
+
+- (void) setCompositionLanguage: (NSInteger) language {
+    UIF_EXTRA_NSParagraphStyle(self)->_compositionLanguage = language;
+}
+
+- (void) setFullyJustified: (BOOL) flag {
+    UIF_EXTRA_NSParagraphStyle(self)->_fullyJustified = flag;
+}
+
+- (void) setSecondaryLineBreakMode: (NSLineBreakMode) mode {
+    UIF_EXTRA_NSParagraphStyle(self)->_secondaryLineBreakMode = mode;
+}
+
+- (void) setSpansAllLines: (BOOL) flag {
+    UIF_EXTRA_NSParagraphStyle(self)->_spansAllLines = flag;
 }
 
 @end

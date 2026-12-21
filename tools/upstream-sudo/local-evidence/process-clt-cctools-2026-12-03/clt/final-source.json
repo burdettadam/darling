@@ -1,0 +1,32 @@
+[
+  {
+    "path": "cmake/darling_clt_directories.cmake",
+    "bytes": 1097,
+    "sha256": "a13c416fcc2c44eba8c5880bc4b7062e9b0b40fe272753d44293d7a8cb31ea85"
+  },
+  {
+    "path": "cmake/darling_guest_metadata.cmake",
+    "bytes": 18865,
+    "sha256": "b09d3943146fa2264cfe8e03e0be7a39ca89297a70396c9922b1ab388ea393a4"
+  },
+  {
+    "path": "src/CMakeLists.txt",
+    "bytes": 26238,
+    "sha256": "7dc67b4d45cb5f4e7d25cf7a207a501d35317ac87ed65029c27296ddfe8f439f"
+  },
+  {
+    "path": "src/clt/CMakeLists.txt",
+    "bytes": 570,
+    "sha256": "8bae15421eb4689224aa7f1c0ea0ef948403b59340cda66cb37a75b3b4c8e969"
+  },
+  {
+    "path": "tests/guest-metadata-declarations.py",
+    "bytes": 114342,
+    "sha256": "8e5cfdc3ede3fcf04efcca8c994a373fb3af7a190091c0dca81a6f3cb9be514d"
+  },
+  {
+    "path": "tools/install/clt-tool-metadata.md",
+    "bytes": 4931,
+    "sha256": "e5b087541b6d78d1cf893161a6530b49a9fe82ce9921aa103b91da6e2e872f50"
+  }
+]

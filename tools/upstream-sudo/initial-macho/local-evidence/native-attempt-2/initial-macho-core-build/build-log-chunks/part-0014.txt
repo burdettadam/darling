@@ -1,0 +1,586 @@
+ding C object src/external/syslog/CMakeFiles/asl_ipc_xtrace_mig.dir/aslcommon/asl_ipcXtraceMig.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/typeinfo.cpp.o
+[ 58%] Linking C shared library libasl_ipc_xtrace_mig.dylib
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/valarray.cpp.o
+[ 58%] Built target asl_ipc_xtrace_mig
+[ 58%] Building C object src/external/syslog/CMakeFiles/asl_ipc_server.dir/aslcommon/asl_ipcServer.c.o
+[ 58%] Built target asl_ipc_server
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFLocaleIdentifier.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/hash.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/variant.cpp.o
+[ 58%] Linking C shared library libsystem_coretls_firstpass.dylib
+[ 58%] Built target system_coretls_firstpass
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFLocaleKeys.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/vector.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/legacy_pointer_safety.cpp.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFMachPort.c.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFMessagePort.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/memory.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/verbose_abort.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/atomic.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/memory_resource.cpp.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFNotificationCenter.c.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFDistributedNotification.c.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFNumber.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/new_handler.cpp.o
+[ 58%] Linking C shared library liblibcache_firstpass.dylib
+[ 58%] Built target libcache_firstpass
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/barrier.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/new_helpers.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/optional.cpp.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFNumberFormatter.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/print.cpp.o
+[ 58%] Generating configUser.c, config.h, configServer.c, configServer.h, configXtraceMig.c
+[ 58%] Building C object src/external/configd/SystemConfiguration.fproj/CMakeFiles/config_xtrace_mig.dir/configXtraceMig.c.o
+[ 58%] Linking C shared library libconfig_xtrace_mig.dylib
+[ 58%] Built target config_xtrace_mig
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFOldStylePList.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/random_shuffle.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/condition_variable_destructor.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/condition_variable.cpp.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlatform.c.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlatformConverters.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/future.cpp.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlugIn.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/ryu/d2s.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/ryu/d2fixed.cpp.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlugIn_Factory.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/mutex_destructor.cpp.o
+[ 58%] Linking C shared library libsystem_firstpass.dylib
+ld: warning: static initializer found in 'CMakeFiles/system_obj.dir/init.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/ryu/f2s.cpp.o
+[ 58%] Built target system_firstpass
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlugIn_Instance.c.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/mutex.cpp.o
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/stdexcept.cpp.o
+[ 58%] Building ASM object src/external/csu/CMakeFiles/crt1.dir/start.S.o
+[ 58%] Building C object src/external/csu/CMakeFiles/crt1.dir/crt.c.o
+clang: warning: argument unused during compilation: '-keep_private_externs' [-Wunused-command-line-argument]
+[ 58%] Building ASM object src/external/csu/CMakeFiles/crt1.dir/dyld_glue.S.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlugIn_PlugIn.c.o
+[ 58%] Linking C static library libcrt1.a
+[ 58%] Built target crt1
+[ 58%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/string.cpp.o
+[ 58%] Building ASM object src/external/csu/CMakeFiles/crt1.10.5.dir/start.S.o
+[ 58%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPreferences.c.o
+[ 59%] Building C object src/external/csu/CMakeFiles/crt1.10.5.dir/crt.c.o
+clang: warning: argument unused during compilation: '-keep_private_externs' [-Wunused-command-line-argument]
+[ 59%] Building ASM object src/external/csu/CMakeFiles/crt1.10.5.dir/dyld_glue.S.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/shared_mutex.cpp.o
+[ 59%] Linking C static library libcrt1.10.5.a
+[ 59%] Built target crt1.10.5
+[ 59%] Building ASM object src/external/csu/CMakeFiles/crt0.dir/start.S.o
+[ 59%] Building C object src/external/csu/CMakeFiles/crt0.dir/crt.c.o
+clang: warning: argument unused during compilation: '-keep_private_externs' [-Wunused-command-line-argument]
+[ 59%] Linking C static library libcrt0.a
+[ 59%] Built target crt0
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/thread.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPropertyList.c.o
+[ 59%] Building ASM object src/external/csu/CMakeFiles/dylib1.dir/dyld_glue.S.o
+[ 59%] Building C object src/external/csu/CMakeFiles/dylib1.dir/icplusplus.c.o
+clang: warning: argument unused during compilation: '-keep_private_externs' [-Wunused-command-line-argument]
+[ 60%] Linking C static library libdylib1.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libdylib1.a(icplusplus.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libdylib1.a(icplusplus.c.o) has no symbols
+[ 60%] Built target dylib1
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/system_error.cpp.o
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/random.cpp.o
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/typeinfo.cpp.o
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/valarray.cpp.o
+[ 60%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFRunLoop.c.o
+[ 60%] Building ASM object src/external/csu/CMakeFiles/dylib1.10.5.dir/dyld_glue.S.o
+[ 60%] Linking ASM static library libdylib1.10.5.a
+[ 60%] Built target dylib1.10.5
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/variant.cpp.o
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/fstream.cpp.o
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/vector.cpp.o
+[ 60%] Building ASM object src/external/csu/CMakeFiles/bundle1.dir/dyld_glue.S.o
+[ 60%] Linking ASM static library libbundle1.a
+[ 60%] Built target bundle1
+[ 60%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFRuntime.c.o
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/verbose_abort.cpp.o
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/ios.cpp.o
+[ 60%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/atomic.cpp.o
+[ 60%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSet.c.o
+[ 60%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSocket.c.o
+[ 61%] Building ASM object src/external/csu/CMakeFiles/lazydylib1.dir/lazy_dylib_helper.S.o
+[ 61%] Building C object src/external/csu/CMakeFiles/lazydylib1.dir/lazy_dylib_loader.c.o
+clang: warning: argument unused during compilation: '-keep_private_externs' [-Wunused-command-line-argument]
+[ 61%] Linking C static library liblazydylib1.a
+[ 61%] Built target lazydylib1
+[ 61%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/ios.instantiations.cpp.o
+[ 61%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/barrier.cpp.o
+[ 61%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSocketStream.c.o
+[ 61%] Building C object src/external/ncurses/CMakeFiles/nc_dump_entry.dir/ncurses/progs/dump_entry.c.o
+[ 61%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSortFunctions.c.o
+[ 61%] Built target nc_dump_entry
+[ 61%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/iostream.cpp.o
+[ 61%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/condition_variable_destructor.cpp.o
+[ 61%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/condition_variable.cpp.o
+[ 62%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStorage.c.o
+[ 62%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStream.c.o
+[ 62%] Building C object src/external/ncurses/CMakeFiles/nc_tparm_type.dir/ncurses/progs/tparm_type.c.o
+[ 62%] Built target nc_tparm_type
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/locale.cpp.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/future.cpp.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFString.c.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/mutex_destructor.cpp.o
+[ 63%] Building C object src/external/ncurses/CMakeFiles/nc_transform.dir/ncurses/progs/transform.c.o
+[ 63%] Built target nc_transform
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/ostream.cpp.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/mutex.cpp.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/shared_mutex.cpp.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringEncodingConverter.c.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/thread.cpp.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/regex.cpp.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringEncodingDatabase.c.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringEncodings.c.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/random.cpp.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/strstream.cpp.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringScanner.c.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringTokenizer.c.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringTransform.c.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringUtilities.c.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/fstream.cpp.o
+[ 63%] Building C object src/external/libdispatch/CMakeFiles/protocol_xtrace_mig.dir/src/protocolXtraceMig.c.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSystemDirectories.c.o
+[ 63%] Linking C shared library libprotocol_xtrace_mig.dylib
+[ 63%] Built target protocol_xtrace_mig
+[ 63%] Generating src/firehose/firehoseUser.c, src/firehose/firehose.h, src/firehose/firehoseServer.c, src/firehose/firehoseServer.h, src/firehose/firehoseXtraceMig.c
+[ 63%] Building C object src/external/libdispatch/CMakeFiles/firehose_xtrace_mig.dir/src/firehose/firehoseXtraceMig.c.o
+[ 63%] Linking C shared library libfirehose_xtrace_mig.dylib
+[ 63%] Built target firehose_xtrace_mig
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/ios.cpp.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFTimeZone.c.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/filesystem/directory_entry.cpp.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFTree.c.o
+[ 63%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/filesystem/directory_iterator.cpp.o
+[ 63%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUnicodeDecomposition.c.o
+[ 64%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/ios.instantiations.cpp.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUnicodePrecomposition.c.o
+[ 64%] Generating src/firehose/firehose_replyUser.c, src/firehose/firehose_reply.h, src/firehose/firehose_replyServer.c, src/firehose/firehose_replyServer.h, src/firehose/firehose_replyXtraceMig.c
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUniChar.c.o
+[ 64%] Building C object src/external/libdispatch/CMakeFiles/firehose_reply_xtrace_mig.dir/src/firehose/firehose_replyXtraceMig.c.o
+[ 64%] Linking C shared library libfirehose_reply_xtrace_mig.dylib
+[ 64%] Built target firehose_reply_xtrace_mig
+[ 64%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/iostream.cpp.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFURLAccess.c.o
+[ 64%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/filesystem/operations.cpp.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFURL.c.o
+[ 64%] Linking CXX static library liblibdispatch_static.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(resolver.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(event_epoll.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(event_windows.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(workqueue.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(introspection.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(shims.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(resolver.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(event_epoll.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(event_windows.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(workqueue.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(introspection.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(shims.c.o) has no symbols
+[ 64%] Built target libdispatch_static
+[ 64%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/locale.cpp.o
+[ 64%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/darling/legacy_debug.cpp.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFURLConstants.c.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUserNotification.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/allocate.c.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUtilities.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/apple_version.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/arch.c.o
+[ 64%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/darling/legacy_exports.cpp.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/arch_usage.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/args.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/best_arch.c.o
+[ 64%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/darling/legacy_format_error.cpp.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUUID.c.o
+[ 64%] Built target cxx_obj
+[ 64%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/ostream.cpp.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/breakout.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/bytesex.c.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFVersion.c.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLInputStream.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/checkout.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/coff_bytesex.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/crc32.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/dylib_roots.c.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLNode.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/dylib_table.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/errors.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/execute.c.o
+[ 64%] Generating xnu/osfmk/mach/upl_user.c, xnu/osfmk/mach/upl.h, xnu/osfmk/mach/upl_server.c, xnu/osfmk/mach/upl_server.h, xnu/osfmk/mach/uplXtraceMig.c
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLParser.c.o
+[ 64%] Generating xnu/osfmk/mach/host_notify_reply_user.c, xnu/osfmk/mach/host_notify_reply.h, xnu/osfmk/mach/host_notify_reply_server.c, xnu/osfmk/mach/host_notify_reply_server.h, xnu/osfmk/mach/host_notify_replyXtraceMig.c
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/fatal_arch.c.o
+[ 64%] Generating xnu/osfmk/mach/vm32_map_user.c, xnu/osfmk/mach/vm32_map.h, xnu/osfmk/mach/vm32_map_server.c, xnu/osfmk/mach/vm32_map_server.h, xnu/osfmk/mach/vm32_mapXtraceMig.c
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/fatals.c.o
+[ 64%] Generating xnu/osfmk/mach/mach_notify_user.c, xnu/osfmk/mach/mach_notify.h, xnu/osfmk/mach/mach_notify_server.c, xnu/osfmk/mach/mach_notify_server.h, xnu/osfmk/mach/mach_notifyXtraceMig.c
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/get_arch_from_host.c.o
+[ 64%] Generating xnu/osfmk/mach/mach_voucher_attr_control_user.c, xnu/osfmk/mach/mach_voucher_attr_control.h, xnu/osfmk/mach/mach_voucher_attr_control_server.c, xnu/osfmk/mach/mach_voucher_attr_control_server.h, xnu/osfmk/mach/mach_voucher_attr_controlXtraceMig.c
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/get_toc_byte_sex.c.o
+[ 64%] Generating xnu/osfmk/mach/memory_entry_user.c, xnu/osfmk/mach/memory_entry.h, xnu/osfmk/mach/memory_entry_server.c, xnu/osfmk/mach/memory_entry_server.h, xnu/osfmk/mach/memory_entryXtraceMig.c
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/guess_short_name.c.o
+[ 64%] Generating xnu/osfmk/mach/memory_object_control_user.c, xnu/osfmk/mach/memory_object_control.h, xnu/osfmk/mach/memory_object_control_server.c, xnu/osfmk/mach/memory_object_control_server.h, xnu/osfmk/mach/memory_object_controlXtraceMig.c
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/hash_string.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/hppa.c.o
+[ 64%] Generating xnu/osfmk/mach/memory_object_user.c, xnu/osfmk/mach/memory_object.h, xnu/osfmk/mach/memory_object_server.c, xnu/osfmk/mach/memory_object_server.h, xnu/osfmk/mach/memory_objectXtraceMig.c
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/llvm.c.o
+[ 64%] Generating xnu/osfmk/mach/memory_object_default_user.c, xnu/osfmk/mach/memory_object_default.h, xnu/osfmk/mach/memory_object_default_server.c, xnu/osfmk/mach/memory_object_default_server.h, xnu/osfmk/mach/memory_object_defaultXtraceMig.c
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/lto.c.o
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLPreferencesDomain.c.o
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/macosx_deployment_target.c.o
+[ 64%] Generating xnu/osfmk/mach/mach_voucher_user.c, xnu/osfmk/mach/mach_voucher.h, xnu/osfmk/mach/mach_voucher_server.c, xnu/osfmk/mach/mach_voucher_server.h, xnu/osfmk/mach/mach_voucherXtraceMig.c
+[ 64%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/ofile.c.o
+[ 64%] Generating xnu/osfmk/mach/vm_map_user.c, xnu/osfmk/mach/vm_map.h, xnu/osfmk/mach/vm_map_server.c, xnu/osfmk/mach/vm_map_server.h, xnu/osfmk/mach/vm_mapXtraceMig.c
+[ 64%] Generating xnu/osfmk/mach/resource_notify_user.c, xnu/osfmk/mach/resource_notify.h, xnu/osfmk/mach/resource_notify_server.c, xnu/osfmk/mach/resource_notify_server.h, xnu/osfmk/mach/resource_notifyXtraceMig.c
+/home/runner/work/darling/darling/src/external/cctools/libstuff/ofile.c:1968:41: warning: comparison of different enumeration types ('enum check_type' and 'enum bool') [-Wenum-compare]
+ 1968 |                 if(check_fat_object_in_archive(ofile) == FALSE)
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~
+/home/runner/work/darling/darling/src/external/cctools/libstuff/ofile.c:2286:41: warning: comparison of different enumeration types ('enum check_type' and 'enum bool') [-Wenum-compare]
+ 2286 |                 if(check_fat_object_in_archive(ofile) == FALSE)
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~
+/home/runner/work/darling/darling/src/external/cctools/libstuff/ofile.c:2595:42: warning: comparison of different enumeration types ('enum check_type' and 'enum bool') [-Wenum-compare]
+ 2595 |                         if(check_fat_object_in_archive(ofile) == FALSE)
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~
+[ 64%] Generating xnu/osfmk/mach/restartable_user.c, xnu/osfmk/mach/restartable.h, xnu/osfmk/mach/restartable_server.c, xnu/osfmk/mach/restartable_server.h, xnu/osfmk/mach/restartableXtraceMig.c
+[ 64%] Generating xnu/osfmk/mach/exc_user.c, xnu/osfmk/mach/exc.h, xnu/osfmk/mach/exc_server.c, xnu/osfmk/mach/exc_server.h, xnu/osfmk/mach/excXtraceMig.c
+[ 64%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLTree.c.o
+[ 64%] Generating xnu/osfmk/mach/mach_exc_user.c, xnu/osfmk/mach/mach_exc.h, xnu/osfmk/mach/mach_exc_server.c, xnu/osfmk/mach/mach_exc_server.h, xnu/osfmk/mach/mach_excXtraceMig.c
+[ 65%] Generating xnu/osfmk/mach/notify_user.c, xnu/osfmk/mach/notify.h, xnu/osfmk/mach/notify_server.c, xnu/osfmk/mach/notify_server.h, xnu/osfmk/mach/notifyXtraceMig.c
+[ 65%] Generating xnu/osfmk/mach/task_user.c, xnu/osfmk/mach/task.h, xnu/osfmk/mach/task_server.c, xnu/osfmk/mach/task_server.h, xnu/osfmk/mach/taskXtraceMig.c
+[ 65%] Generating xnu/osfmk/mach/clock_user.c, xnu/osfmk/mach/clock.h, xnu/osfmk/mach/clock_server.c, xnu/osfmk/mach/clock_server.h, xnu/osfmk/mach/clockXtraceMig.c
+[ 65%] Generating xnu/osfmk/mach/clock_priv_user.c, xnu/osfmk/mach/clock_priv.h, xnu/osfmk/mach/clock_priv_server.c, xnu/osfmk/mach/clock_priv_server.h, xnu/osfmk/mach/clock_privXtraceMig.c
+[ 65%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFURLEnumerator.c.o
+[ 65%] Generating xnu/osfmk/mach/processor_user.c, xnu/osfmk/mach/processor.h, xnu/osfmk/mach/processor_server.c, xnu/osfmk/mach/processor_server.h, xnu/osfmk/mach/processorXtraceMig.c
+3 warnings generated.
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/ofile_error.c.o
+[ 65%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_ResourceMap.c.o
+[ 65%] Generating xnu/osfmk/mach/host_priv_user.c, xnu/osfmk/mach/host_priv.h, xnu/osfmk/mach/host_priv_server.c, xnu/osfmk/mach/host_priv_server.h, xnu/osfmk/mach/host_privXtraceMig.c
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/ofile_get_word.c.o
+[ 65%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXPCBridge.c.o
+[ 65%] Generating xnu/osfmk/mach/host_security_user.c, xnu/osfmk/mach/host_security.h, xnu/osfmk/mach/host_security_server.c, xnu/osfmk/mach/host_security_server.h, xnu/osfmk/mach/host_securityXtraceMig.c
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/print.c.o
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/reloc.c.o
+[ 65%] Generating xnu/osfmk/mach/lock_set_user.c, xnu/osfmk/mach/lock_set.h, xnu/osfmk/mach/lock_set_server.c, xnu/osfmk/mach/lock_set_server.h, xnu/osfmk/mach/lock_setXtraceMig.c
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/rnd.c.o
+[ 65%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPasteboard.c.o
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/seg_addr_table.c.o
+[ 65%] Generating xnu/osfmk/mach/mach_port_user.c, xnu/osfmk/mach/mach_port.h, xnu/osfmk/mach/mach_port_server.c, xnu/osfmk/mach/mach_port_server.h, xnu/osfmk/mach/mach_portXtraceMig.c
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/set_arch_flag_name.c.o
+[ 65%] Generating xnu/osfmk/mach/mach_vm_user.c, xnu/osfmk/mach/mach_vm.h, xnu/osfmk/mach/mach_vm_server.c, xnu/osfmk/mach/mach_vm_server.h, xnu/osfmk/mach/mach_vmXtraceMig.c
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/swap_headers.c.o
+[ 65%] Generating xnu/osfmk/mach/mach_host_user.c, xnu/osfmk/mach/mach_host.h, xnu/osfmk/mach/mach_host_server.c, xnu/osfmk/mach/mach_host_server.h, xnu/osfmk/mach/mach_hostXtraceMig.c
+[ 65%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPasteboardService.c.o
+[ 65%] Generating xnu/osfmk/mach/processor_set_user.c, xnu/osfmk/mach/processor_set.h, xnu/osfmk/mach/processor_set_server.c, xnu/osfmk/mach/processor_set_server.h, xnu/osfmk/mach/processor_setXtraceMig.c
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/symbol_list.c.o
+[ 65%] Generating xnu/osfmk/mach/thread_act_user.c, xnu/osfmk/mach/thread_act.h, xnu/osfmk/mach/thread_act_server.c, xnu/osfmk/mach/thread_act_server.h, xnu/osfmk/mach/thread_actXtraceMig.c
+[ 65%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/SymLoc.c.o
+[ 65%] Generating xnu/osfmk/mach/clock_reply_user.c, xnu/osfmk/mach/clock_reply.h, xnu/osfmk/mach/clock_reply_server.c, xnu/osfmk/mach/clock_reply_server.h, xnu/osfmk/mach/clock_replyXtraceMig.c
+[ 65%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPasteboardStore.c.o
+[ 65%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/regex.cpp.o
+[ 65%] Generating xnu/osfmk/mach/mach_eventlink_user.c, xnu/osfmk/mach/mach_eventlink.h, xnu/osfmk/mach/mach_eventlink_server.c, xnu/osfmk/mach/mach_eventlink_server.h, xnu/osfmk/mach/mach_eventlinkXtraceMig.c
+[ 66%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/unix_standard_mode.c.o
+[ 66%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/version_number.c.o
+[ 66%] Generating xnu/osfmk/device/device_user.c, xnu/osfmk/device/device.h, xnu/osfmk/device/device_server.c, xnu/osfmk/device/device_server.h, xnu/osfmk/device/deviceXtraceMig.c
+[ 66%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/vm_flush_cache.c.o
+[ 66%] Generating xnu/osfmk/UserNotification/UNDReplyUser.c, xnu/osfmk/UserNotification/UNDReply.h, xnu/osfmk/UserNotification/UNDReplyServer.c, xnu/osfmk/UserNotification/UNDReplyServer.h, xnu/osfmk/UserNotification/UNDReplyXtraceMig.c
+[ 66%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/write64.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFAppVersionCheck.c.o
+[ 66%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/writeout.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/submodules/swift-corelibs-foundation/CoreFoundation/URL.subproj/CFURLComponents.c.o
+[ 66%] Built target kernel_mig_generate
+[ 66%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/strstream.cpp.o
+[ 66%] Linking C static library liblibstuff.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibstuff.a(lto.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibstuff.a(lto.c.o) has no symbols
+[ 66%] Built target libstuff
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/submodules/swift-corelibs-foundation/CoreFoundation/URL.subproj/CFURLComponents_URIParser.c.o
+[ 66%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/filesystem/directory_entry.cpp.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/cfurlcomponents-shim/CFURLComponentsRegistration.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSArray.m.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/mldr.c.o
+In file included from /home/runner/work/darling/darling/src/startup/mldr/mldr.c:555:
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:240:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  240 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:240:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  240 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:261:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  261 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:261:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  261 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+4 warnings generated.
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/socket_bitmap.c.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/image_protection.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_dynamic.dir/wrappers/_libc_funcptr.c.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/initial_image.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSAttributedString.m.o
+/home/runner/work/darling/darling/src/startup/mldr/initial_image.c:2:9: warning: '_GNU_SOURCE' macro redefined [-Wmacro-redefined]
+    2 | #define _GNU_SOURCE
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define _GNU_SOURCE 1
+      |         ^
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_dynamic.dir/wrappers/_libkernel_init.c.o
+1 warning generated.
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/interpreter_path.c.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/fat_slice.c.o
+[ 66%] Built target libsyscall_dynamic
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/exec_policy.c.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/commpage.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSBlock.m.o
+[ 66%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/filesystem/directory_iterator.cpp.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/elfcalls/elfcalls.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSCache.m.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/elfcalls/native_fork.c.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/elfcalls/threads.c.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/elfcalls/thread_stack.c.o
+[ 66%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/cpu_caps_x86.c.o
+[ 66%] Linking C executable mldr
+[ 66%] Generating mach/vm_map-x86_64-User.c, mach/vm_map-x86_64-_unused_user.h, mach/vm_map-x86_64-Server.c, mach/vm_map-x86_64-Server.h, mach/vm_map-x86_64-_unused_xtrace1.c
+[ 66%] Built target mldr
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSCalendar.m.o
+[ 66%] Generating mach/clock-x86_64-User.c, mach/clock-x86_64-_unused_user.h, mach/clock-x86_64-Server.c, mach/clock-x86_64-Server.h, mach/clock-x86_64-_unused_xtrace1.c
+[ 66%] Generating mach/clock_priv-x86_64-User.c, mach/clock_priv-x86_64-_unused_user.h, mach/clock_priv-x86_64-Server.c, mach/clock_priv-x86_64-Server.h, mach/clock_priv-x86_64-_unused_xtrace1.c
+[ 66%] Generating mach/clock_reply-x86_64-User.c, mach/clock_reply-x86_64-_unused_user.h, mach/clock_reply-x86_64-Server.c, mach/clock_reply-x86_64-Server.h, mach/clock_reply-x86_64-_unused_xtrace1.c
+[ 66%] Generating mach/exc-x86_64-User.c, mach/exc-x86_64-_unused_user.h, mach/exc-x86_64-Server.c, mach/exc-x86_64-Server.h, mach/exc-x86_64-_unused_xtrace1.c
+[ 66%] Generating mach/host_priv-x86_64-User.c, mach/host_priv-x86_64-_unused_user.h, mach/host_priv-x86_64-Server.c, mach/host_priv-x86_64-Server.h, mach/host_priv-x86_64-_unused_xtrace1.c
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSCFType.m.o
+[ 66%] Generating mach/host_security-x86_64-User.c, mach/host_security-x86_64-_unused_user.h, mach/host_security-x86_64-Server.c, mach/host_security-x86_64-Server.h, mach/host_security-x86_64-_unused_xtrace1.c
+[ 66%] Generating mach/lock_set-x86_64-User.c, mach/lock_set-x86_64-_unused_user.h, mach/lock_set-x86_64-Server.c, mach/lock_set-x86_64-Server.h, mach/lock_set-x86_64-_unused_xtrace1.c
+[ 66%] Generating mach/mach_eventlink-x86_64-User.c, mach/mach_eventlink-x86_64-_unused_user.h, mach/mach_eventlink-x86_64-Server.c, mach/mach_eventlink-x86_64-Server.h, mach/mach_eventlink-x86_64-_unused_xtrace1.c
+[ 66%] Generating mach/mach_host-x86_64-User.c, mach/mach_host-x86_64-_unused_user.h, mach/mach_host-x86_64-Server.c, mach/mach_host-x86_64-Server.h, mach/mach_host-x86_64-_unused_xtrace1.c
+[ 66%] Generating mach/mach_port-x86_64-User.c, mach/mach_port-x86_64-_unused_user.h, mach/mach_port-x86_64-Server.c, mach/mach_port-x86_64-Server.h, mach/mach_port-x86_64-_unused_xtrace1.c
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSConstantCollections.m.o
+[ 66%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_traps.S.o
+[ 66%] Generating mach/mach_vm-x86_64-User.c, mach/mach_vm-x86_64-_unused_user.h, mach/mach_vm-x86_64-Server.c, mach/mach_vm-x86_64-Server.h, mach/mach_vm-x86_64-_unused_xtrace1.c
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/os/alloc_once.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/os/log_data.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/carbon_delete.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/clonefile.c.o
+[ 66%] Generating mach/mach_voucher-x86_64-User.c, mach/mach_voucher-x86_64-_unused_user.h, mach/mach_voucher-x86_64-Server.c, mach/mach_voucher-x86_64-Server.h, mach/mach_voucher-x86_64-_unused_xtrace1.c
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/coalition.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSConstantString.m.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/__commpage_gettimeofday.c.o
+[ 66%] Generating mach/memory_entry-x86_64-User.c, mach/memory_entry-x86_64-_unused_user.h, mach/memory_entry-x86_64-Server.c, mach/memory_entry-x86_64-Server.h, mach/memory_entry-x86_64-_unused_xtrace1.c
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/csr.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/fs_snapshot.c.o
+[ 66%] Generating mach/processor-x86_64-User.c, mach/processor-x86_64-_unused_user.h, mach/processor-x86_64-Server.c, mach/processor-x86_64-Server.h, mach/processor-x86_64-_unused_xtrace1.c
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSData.m.o
+[ 66%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/__get_cpu_capabilities.S.o
+[ 66%] Generating mach/processor_set-x86_64-User.c, mach/processor_set-x86_64-_unused_user.h, mach/processor_set-x86_64-Server.c, mach/processor_set-x86_64-Server.h, mach/processor_set-x86_64-_unused_xtrace1.c
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/gethostuuid.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/getiopolicy_np.c.o
+[ 66%] Generating mach/task-x86_64-User.c, mach/task-x86_64-_unused_user.h, mach/task-x86_64-Server.c, mach/task-x86_64-Server.h, mach/task-x86_64-_unused_xtrace1.c
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSDateComponents.m.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/guarded_open_dprotected_np.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/guarded_open_np.c.o
+[ 66%] Generating mach/thread_act-x86_64-User.c, mach/thread_act-x86_64-_unused_user.h, mach/thread_act-x86_64-Server.c, mach/thread_act-x86_64-Server.h, mach/thread_act-x86_64-_unused_xtrace1.c
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/init_cpu_capabilities.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/ioctl.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/kdebug_trace.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/kill.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/clock-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_approximate_time.c.o
+[ 66%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_approximate_time.S.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/clock_priv-x86_64-User.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSDate.m.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_boottime.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/clock_reply-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_bridge_remote_time.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/exc-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_continuous_time.c.o
+[ 66%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/filesystem/operations.cpp.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/host_priv-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_get_times.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_timebase_info.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/open-base.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/open_dprotected_np.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/persona.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSDictionary.m.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/pid_shutdown_networking.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/host_security-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/posix_sem_obsolete.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/proc.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/lock_set-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/quota_obsolete.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/reboot.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_host-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/remove-counter.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/renameat.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/rename.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/renamex.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/rmdir.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/setpriority.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/sfi.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/stackshot.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_port-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/statfs_ext.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSEnumerator.m.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/system-version-compat.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/system-version-compat-support.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/terminate_with_reason.c.o
+[ 66%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSError.m.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/thread_register_state.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_voucher-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unlinkat.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/memory_entry-x86_64-User.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unlink.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/utimensat.c.o
+[ 66%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/processor-x86_64-User.c.o
+[ 66%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/varargs_wrappers.S.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/work_interval.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/processor_set-x86_64-User.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/fcntl.c.o
+[ 67%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSException.m.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/task-x86_64-User.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/fcntl-cancel.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/open.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/pselect-darwinext.c.o
+[ 67%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSFastEnumerationEnumerator.m.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/pselect-darwinext-cancel.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/select.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/select-cancel.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/sigsuspend.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/sigsuspend-cancel.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/accept.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/bind.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/connect.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/getattrlist.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/getaudit.c.o
+[ 67%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSForwarding.m.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/getpeername.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/thread_act-x86_64-User.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/getsockname.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/kill.c.o
+[ 67%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/lchown.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSGenericDeallocHandler.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/listen.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/mprotect.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/msync.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSCharacterSet.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/munmap.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/recvfrom.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/recvmsg.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/select.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/sendmsg.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/sendto.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/setattrlist.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/vm_map-x86_64-User.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/sigsuspend.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/socketpair.c.o
+[ 68%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/darling/legacy_debug.cpp.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/libproc/libproc.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_vm-x86_64-User.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/libproc/proc_listpidspath.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSInputStream.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/spawn/posix_spawn.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_eventlink-x86_64-User.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/exc-x86_64-Server.c.o
+[ 68%] Built target libsyscall_64
+[ 68%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/darling/legacy_exports.cpp.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSInvocation.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/index.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/memcpy.c.o
+[ 68%] Building ASM object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSInvoke-x86.S.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/memset.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSLocale.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strcmp.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strcpy.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strlcpy.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strlen.c.o
+[ 68%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/darling/legacy_format_error.cpp.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strsep.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/chmod.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_pre1050.dir/wrappers/legacy/select-pre1050.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/fchmod.c.o
+[ 68%] Built target libsyscall_pre1050
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSMessageBuilder.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/getrlimit.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/mmap.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSMethodSignature.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/munmap.c.o
+[ 68%] Linking C shared library libsystem_malloc_firstpass.dylib
+[ 68%] Built target system_malloc_firstpass
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSNull.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/setrlimit.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/custom/dummy.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/custom/errno.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/clock_sleep.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/error_codes.c.o
+[ 68%] Linking C shared library libsystem_pthread_firstpass.dylib
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSNumber.m.o
+[ 68%] Built target system_pthread_firstpass
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/exc_catcher.c.o
+[ 68%] Linking CXX static library libcxx_static.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcxx_static.a(new_handler.cpp.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcxx_static.a(typeinfo.cpp.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcxx_static.a(fstream.cpp.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcxx_static.a(new_handler.cpp.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcxx_static.a(typeinfo.cpp.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcxx_static.a(fstream.cpp.o) has no symbols
+[ 68%] Built target cxx_static
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSObjCRuntime.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/exc_catcher_state.c.o
+[ 68%] Linking C shared library libplatform_firstpass.dylib
+[ 68%] Built target platform_firstpass
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/exc_catcher_state_identity.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSObject.m.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSOrderedSet.m.o
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/fprintf_stderr.c.o
+[ 69%] Linking CXX shared library libsystem_dyld_firstpass.dylib
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/host.c.o
+[ 69%] Built target system_dyld_firstpass
+[ 69%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSOutputStream.m.o
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_error.c.o
+[ 69%] Linking C shared library libcompiler_rt_firstpass.dylib
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_error_string.c.o
+ld: warning: linker symbol '$ld$hide$os10.4$___divtc3' hides a non-existent symbol '___divtc3'
+ld: warning: linker symbol '$ld$hide$os10.5$___divtc3' hides a non-existent symbol '___divtc3'
+ld: warning: linker symbol '$ld$hide$os10.4$___fixtfdi' hides a non-existent symbol '___fixtfdi'
+ld: warning: linker symbol '$ld$hide$os10.5$___fixtfdi' hides a non-existent symbol '___fixtfdi'
+ld: warning: linker symbol '$ld$hide$os10.4$___fixunstfdi' hides a non-existent symbol '___fixunstfdi'
+ld: warning: linker symbol '$ld$hide$os10.5$___fixunstfdi' hides a non-existent symbol '___fixunstfdi'
+ld: warning: linker symbol '$ld$hide$os10.4$___floatditf' hides a non-existent symbol '___floatditf'
+ld: warning: linker symbol '$ld$hide$os10.5$___floatditf' hides a non-existent symbol '___floatditf'
+ld: warning: linker symbol '$ld$hide$os10.4$___floatunditf' hides a non-existent symbol '___floatunditf'
+ld: warning: linker symbol '$ld$hide$os10.5$___floatunditf' hides a non-existent symbol '___floatunditf'
+ld: warning: linker symbol '$ld$hide$os10.4$___multc3' hides a non-existent symbol '___multc3'
+ld: warning: linker symbol '$ld$hide$os10.5$___multc3' hides a non-existent symbol '___multc3'
+ld: warning: linker symbol '$ld$hide$os10.4$___powitf2' hides a non-existent symbol '___powitf2'
+ld: warning: linker symbol '$ld$hide$os10.5$___powitf2' hides a non-existent symbol '___powitf2'
+[ 69%] Built target compiler_rt_firstpass
+[ 69%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSPort.m.o
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_eventlink.c.o
+[ 69%] Running lipo to create libplatform_static.a
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_init.c.o
+[ 69%] Built target platform_static_lipo
+[ 69%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSPropertyList.m.o
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_legacy.c.o
+[ 69%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSRunLoop.m.o
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_msg.c.o
+[ 69%] Linking C shared library libsystem_trace_firstpass.dylib
+[ 69%] Built target system_trace_firstpass
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_port.c.o
+[ 69%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSSet.m.o
+[ 69%] Linking CXX shared library liblibdispatch_shared_firstpass.dylib
+[ 69%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_right.c.o
+[ 69%] Built target libdispatch_shared_firstpass
+[ 69%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSSharedKeyDictionary.m.o
+[ 69%] Building C object src/external/xnu/darling/src/li

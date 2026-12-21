@@ -1,0 +1,6 @@
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/thread_registration_test.cpp:196:
+/tmp/tmp.82b9I8C4bL/thread_registration.inc: In destructor ‘DarlingServer::Thread::~Thread()’:
+/tmp/tmp.82b9I8C4bL/thread_registration.inc:114:31: error: comparison of integer expressions of different signedness: ‘const long unsigned int’ and ‘pid_t’ {aka ‘int’} [-Werror=sign-compare]
+  114 |                 if (it->first == _nstid) {
+      |                     ~~~~~~~~~~^~~~~~~~~
+cc1plus: all warnings being treated as errors

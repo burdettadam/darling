@@ -1,0 +1,26 @@
+test_generation_component_guard_is_independent_of_install_script_boolean_policy (__main__.GuestMetadataDeclarations.test_generation_component_guard_is_independent_of_install_script_boolean_policy) ... 
+  test_generation_component_guard_is_independent_of_install_script_boolean_policy (__main__.GuestMetadataDeclarations.test_generation_component_guard_is_independent_of_install_script_boolean_policy) (policy='unset', component='core') ... FAIL
+  test_generation_component_guard_is_independent_of_install_script_boolean_policy (__main__.GuestMetadataDeclarations.test_generation_component_guard_is_independent_of_install_script_boolean_policy) (policy='OLD', component='core') ... FAIL
+
+======================================================================
+FAIL: test_generation_component_guard_is_independent_of_install_script_boolean_policy (__main__.GuestMetadataDeclarations.test_generation_component_guard_is_independent_of_install_script_boolean_policy) (policy='unset', component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 1492, in test_generation_component_guard_is_independent_of_install_script_boolean_policy
+    self.assertEqual({path.name for path in metadata.iterdir()}, expected)
+AssertionError: Items in the first set but not the second:
+'generation.manifest'
+
+======================================================================
+FAIL: test_generation_component_guard_is_independent_of_install_script_boolean_policy (__main__.GuestMetadataDeclarations.test_generation_component_guard_is_independent_of_install_script_boolean_policy) (policy='OLD', component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 1492, in test_generation_component_guard_is_independent_of_install_script_boolean_policy
+    self.assertEqual({path.name for path in metadata.iterdir()}, expected)
+AssertionError: Items in the first set but not the second:
+'generation.manifest'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+FAILED (failures=2)

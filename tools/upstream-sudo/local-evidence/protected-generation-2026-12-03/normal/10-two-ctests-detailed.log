@@ -1,0 +1,72 @@
+Start testing: Dec 03 16:35 MST
+----------------------------------------------------------
+101/188 Testing: darlingserver_protected_generation
+101/188 Test: darlingserver_protected_generation
+Command: "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3" "-B" "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/../tests/protected-generation.py" "--server-root" "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/.." "--consumer" "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/dserver_protected_generation_test"
+Directory: /workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests
+"darlingserver_protected_generation" start time: Dec 03 16:35 MST
+Output:
+----------------------------------------------------------
+PASS: empty protected capsule has no selected input
+PASS: empty capsule refuses observation and preserves read output
+PASS: noncanonical selected identifier cannot begin capture
+PASS: an unspecified selected manifest digest cannot begin capture
+PASS: real ordinary identity refuses before accessing even an invalid selected directory
+PASS: actual complete development publication cannot create a protected capsule
+PASS: empty production handoff preserves the inactive startup state
+PASS: empty production handoff exposes no capsule and does not change dumpability
+PASS: protected input plumbing leaves production filesystem activation unavailable
+PASS: actual ordinary identities, zero capabilities, namespaces and nondumpability are observed without root impersonation
+PASS: shared reader binds exact selected manifest bytes independently of a matching ID
+PASS: shared reader binds the selected generation ID independently of its digest
+PASS: bounded held-object read returns the actual captured payload and EOF
+PASS: declared regular aliases and partial offsets retain actual shared payload bytes
+PASS: bounded reads at and beyond EOF publish an empty result without offset overflow
+PASS: oversized count and unrepresentable native offset preserve output
+PASS: exact retained read rejects traversal, missing objects, directories and literal symlinks
+PASS: held observation and reads need no native pathname reopen when named access is denied
+PASS: full development revalidation remains a separate pathname operation and reports denial
+PASS: held observation and reads detect actual payload mutation without publishing bytes
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_protected_generation" end time: Dec 03 16:35 MST
+"darlingserver_protected_generation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+102/188 Testing: darlingserver_startup_protected_generation
+102/188 Test: darlingserver_startup_protected_generation
+Command: "/usr/bin/sh" "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/run-startup-protected-generation.sh" "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+Directory: /workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests
+"darlingserver_startup_protected_generation" start time: Dec 03 16:35 MST
+Output:
+----------------------------------------------------------
+SCOPE: actual startup helper; model capsule; native ordinary IDs/dumpability/fork/FD lifetime
+PASS: empty handoff preserves ordinary state and exposes no capsule
+PASS: dumpable model input is refused without repairing its earlier exposure
+PASS: model confinement observation failure preserves both owners and source descriptor
+PASS: actual native UID must match the intended final UID
+PASS: actual native GID must match the intended final GID
+PASS: root and invalid intended IDs cannot receive a populated handoff
+PASS: reader confinement refusal is propagated without transferring ownership
+PASS: successful model handoff moves the sole owner under existing non-dumpability
+PASS: confined owner exposes its exact model capsule
+PASS: occupied output rejects replacement before any dumpability change
+PASS: a second empty owner cannot make a retained capsule dumpable
+PASS: changed reader confinement clears caller output and retains ownership
+PASS: pre-worker Server transfer rejects changed confinement without consuming input
+PASS: pre-worker transfer moves a confined model capsule into Server ownership
+PASS: fork copy refuses model captured-PID mismatch while parent remains usable
+PASS: actual dumpability change prevents subsequent model capsule exposure
+PASS: final Server owner destruction closes the retained model descriptor
+RESULT: 17 checks, 0 failures; no native-root capture exercised
+<end of output>
+Test time =   0.63 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_startup_protected_generation" end time: Dec 03 16:35 MST
+"darlingserver_startup_protected_generation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 03 16:35 MST

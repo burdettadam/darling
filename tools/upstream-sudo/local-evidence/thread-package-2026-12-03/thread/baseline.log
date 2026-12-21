@@ -1,0 +1,30 @@
+FAIL unavailable cleanup preparation acquires no native thread or semaphore
+FAIL NULL native thread creation refuses registration before Process publication
+FAIL NULL native thread creation leaves no semaphore resources
+FAIL each partial semaphore acquisition refuses both public registries
+FAIL partial initialization preserves its raw context until queued cleanup executes
+PASS cleanup releases only acquired semaphores before final native thread disposal
+FAIL each partial semaphore acquisition refuses both public registries
+FAIL partial initialization preserves its raw context until queued cleanup executes
+PASS cleanup releases only acquired semaphores before final native thread disposal
+FAIL each partial semaphore acquisition refuses both public registries
+FAIL partial initialization preserves its raw context until queued cleanup executes
+PASS cleanup releases only acquired semaphores before final native thread disposal
+FAIL each partial semaphore acquisition refuses both public registries
+FAIL partial initialization preserves its raw context until queued cleanup executes
+PASS cleanup releases only acquired semaphores before final native thread disposal
+PASS a late initialization exception leaves no published owner
+FAIL a late initialization exception retires its entire native resource set
+FAIL native procfs identity is preserved and the callback context is owned before creation
+PASS all four ordinary semaphores retain their established initial counts
+PASS scheduled release retains its context while an independent native reference remains
+FAIL actual final disposal releases the scheduled owner's self reference
+PASS stale native disposal cannot clear a replacement pointer or its owning context
+terminate called after throwing an instance of 'std::out_of_range'
+  what():  unordered_map::at
+FAIL a retired predecessor cannot erase its still-registered successor's Process membership
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  Thread was not registered with Process
+FAIL a predecessor retiring after its successor accepts an absent slot without a second death notification
+PASS the parent fixture ends without native resources or registry entries
+25 checks, 16 failures

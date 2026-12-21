@@ -121,7 +121,7 @@ typedef NavEventProcPtr NavEventUPP;
 
 #define NewNavEventUPP(userRoutine) ((NavEventUPP) (userRoutine))
 #define DisposeNavEventUPP(userUPP)
-#define InvokeNavEventUPP(callBackSelector, callBackParms, callBackUD, userUPP) (*(userUPP))(callBackSelector, callBackParms, callBackUD)
+void InvokeNavEventUPP(NavEventCallbackMessage callBackSelector, NavCBRecPtr callBackParms, void *callBackUD, NavEventUPP userUPP);
 
 enum {
 	kNavReplyRecordVersion = 2,
@@ -175,6 +175,45 @@ void NavDialogDispose(NavDialogRef inDialog);
 NavUserAction NavDialogGetUserAction(NavDialogRef inDialog);
 OSStatus NavDialogGetReply(NavDialogRef inDialog, NavReplyRecord* outReply);
 OSErr NavDisposeReply(NavReplyRecord* reply);
+
+/* The messages of NavCustomControl: what a program asks of the dialog from its event procedure */
+typedef SInt32 NavCustomControlMessage;
+enum {
+	kNavCtlShowDesktop = 0,
+	kNavCtlSortBy = 1,
+	kNavCtlSortOrder = 2,
+	kNavCtlScrollHome = 3,
+	kNavCtlScrollEnd = 4,
+	kNavCtlPageUp = 5,
+	kNavCtlPageDown = 6,
+	kNavCtlGetLocation = 7,
+	kNavCtlSetLocation = 8,
+	kNavCtlGetSelection = 9,
+	kNavCtlSetSelection = 10,
+	kNavCtlShowSelection = 11,
+	kNavCtlOpenSelection = 12,
+	kNavCtlEjectVolume = 13,
+	kNavCtlNewFolder = 14,
+	kNavCtlCancel = 15,
+	kNavCtlAccept = 16,
+	kNavCtlIsPreviewShowing = 17,
+	kNavCtlAddControl = 18,
+	kNavCtlAddControlList = 19,
+	kNavCtlGetFirstControlID = 20,
+	kNavCtlSelectCustomControl = 21,
+	kNavCtlSelectAllOpenableItems = 22,
+	kNavCtlGetEditFileName = 23,
+	kNavCtlSetEditFileName = 24,
+	kNavCtlSelectEditFileName = 25,
+	kNavCtlBrowserSelectAll = 26,
+	kNavCtlGotoParent = 27,
+	kNavCtlSetActionState = 28,
+	kNavCtlBrowserRedraw = 29,
+	kNavCtlTerminate = 30
+};
+
+/* Controls a dialog from its event procedure (the context of the callback record is the dialog) */
+OSErr NavCustomControl(NavDialogRef dialog, NavCustomControlMessage selector, void* parms);
 OSStatus NavCompleteSave(const NavReplyRecord* reply, NavTranslationOptions howToTranslate);
 
 /* The dialogs of the first Navigation Services API: they run to the end and return the user's choice */
@@ -211,6 +250,48 @@ enum {
 };
 
 typedef SInt16 NavFilterModes;
+enum {
+	kNavFilteringBrowserList = 0,
+	kNavFilteringFavorites = 1,
+	kNavFilteringRecents = 2,
+	kNavFilteringShortCutVolumes = 3,
+	kNavFilteringLocationPopup = 4
+};
+
+/* What an object filter is told about a file or folder: the info pointer of NavObjectFilterProcPtr */
+struct NavFileOrFolderInfo {
+	UInt16 version;
+	Boolean isFolder;
+	Boolean visible;
+	UInt32 creationDate;
+	UInt32 modificationDate;
+	union {
+		struct {
+			Boolean locked;
+			Boolean resourceOpen;
+			Boolean dataOpen;
+			Boolean reserved1;
+			UInt32 dataSize;
+			UInt32 resourceSize;
+			FInfo finderInfo;
+			FXInfo finderXInfo;
+		} fileInfo;
+		struct {
+			Boolean shared;
+			Boolean readable;
+			Boolean writeable;
+			Boolean reserved2;
+			UInt32 numberOfFiles;
+			DInfo finderDInfo;
+			DXInfo finderDXInfo;
+			OSType folderType;
+			OSType folderCreator;
+			char reserved3[206];
+		} folderInfo;
+	} fileAndFolder;
+};
+typedef struct NavFileOrFolderInfo NavFileOrFolderInfo;
+
 typedef Boolean (*NavPreviewProcPtr)(NavCBRecPtr callBackParms, void *callBackUD);
 typedef Boolean (*NavObjectFilterProcPtr)(AEDesc *theItem, void *info, void *callBackUD, NavFilterModes filterMode);
 typedef NavPreviewProcPtr NavPreviewUPP;
@@ -220,10 +301,14 @@ typedef NavObjectFilterProcPtr NavObjectFilterUPP;
 #define DisposeNavPreviewUPP(userUPP)
 #define NewNavObjectFilterUPP(userRoutine) ((NavObjectFilterUPP) (userRoutine))
 #define DisposeNavObjectFilterUPP(userUPP)
+Boolean InvokeNavPreviewUPP(NavCBRecPtr callBackParms, void *callBackUD, NavPreviewUPP userUPP);
+Boolean InvokeNavObjectFilterUPP(AEDesc *theItem, void *info, void *callBackUD, NavFilterModes filterMode, NavObjectFilterUPP userUPP);
 
 /* The defaults of the options of the dialogs below */
 OSErr NavGetDefaultDialogOptions(NavDialogOptions *dialogOptions);
 Boolean NavServicesAvailable(void);
+Boolean NavServicesCanRun(void);
+UInt32 NavLibraryVersion(void);
 OSErr NavLoad(void);
 OSErr NavUnload(void);
 

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "c++",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fsyntax-only",
+    "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+    "/workspace/scratch/4f20db6481f9/filesystem-path-enum-evidence/combined-headers.cpp"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "exit_code": 0
+}

@@ -24,11 +24,14 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #import <Foundation/NSArray.h>
 #import <Foundation/NSNumber.h>
 #import <Foundation/NSURL.h>
+#import <Foundation/NSBundle.h>
+#import <Foundation/NSDictionary.h>
+#import <Foundation/NSSet.h>
 #include <unistd.h>
-#import <fmdb/FMDatabaseQueue.h>
+#import <Foundation/NSAutoreleasePool.h>
+#import "LSDatabase.h"
 #include <CoreFoundation/CFURLPriv.h>
 
-extern FMDatabaseQueue* getDatabaseQueue(void);
 extern NSString* escape(NSString* str);
 
 // Bounds the walk over a conformance graph, which declarations could make cyclic or huge.
@@ -167,7 +170,7 @@ static NSString* dynamicBitsFromBase32(NSString* body)
 
 static NSString* dynamicIdentifierHex(NSString* tagClass, NSString* tag, NSString* parent)
 {
-	NSString* payload = [@[tagClass, tag, parent ?: @""] componentsJoinedByString: kDynamicSeparator];
+	NSString* payload = [[NSArray arrayWithObjects: tagClass, tag, parent ?: @"", nil] componentsJoinedByString: kDynamicSeparator];
 	NSData* data = [payload dataUsingEncoding: NSUTF8StringEncoding];
 	const unsigned char* bytes = [data bytes];
 	NSMutableString* hex = [NSMutableString stringWithString: kDynamicPrefix];
@@ -342,9 +345,9 @@ static BOOL parseDynamicIdentifier(NSString* uti, NSString** tagClass, NSString*
 	if ([parts count] != 3)
 		return NO;
 
-	*tagClass = parts[0];
-	*tag = parts[1];
-	*parent = [parts[2] length] ? parts[2] : nil;
+	*tagClass = [parts objectAtIndex: 0];
+	*tag = [parts objectAtIndex: 1];
+	*parent = [[parts objectAtIndex: 2] length] ? [parts objectAtIndex: 2] : nil;
 	return YES;
 }
 
@@ -361,7 +364,7 @@ static NSArray<NSString*>* directParents(FMDatabase* db, NSString* uti)
 {
 	NSString *tagClass, *tag, *parent;
 	if (parseDynamicIdentifier(uti, &tagClass, &tag, &parent))
-		return parent ? @[parent] : @[];
+		return parent ? [NSArray arrayWithObject: parent] : [NSArray array];
 
 	NSMutableArray* parents = [NSMutableArray array];
 	FMResultSet* rs = [db executeQuery: @"select UC.conforms_to from uti inner join uti_conforms UC on UC.uti=uti.id "
@@ -398,7 +401,7 @@ static NSArray<NSString*>* tagValuesLocked(FMDatabase* db, NSString* uti, NSStri
 {
 	NSString *dynClass, *dynTag, *dynParent;
 	if (parseDynamicIdentifier(uti, &dynClass, &dynTag, &dynParent))
-		return [dynClass isEqualToString: tagClass] ? @[dynTag] : @[];
+		return [dynClass isEqualToString: tagClass] ? [NSArray arrayWithObject: dynTag] : [NSArray array];
 
 	NSMutableArray* values = [NSMutableArray array];
 	FMResultSet* rs = [db executeQuery: @"select UT.value from uti inner join uti_tag UT on UT.uti=uti.id "
@@ -443,61 +446,310 @@ static NSArray<NSString*>* identifiersForTagLocked(FMDatabase* db, NSString* tag
 	return result;
 }
 
-// Whether a directory is a package by its type, for kCFURLIsPackageKey (CoreFoundation checks the
-// Finder's bundle bit itself): a type declared for its name extension conforms to com.apple.package,
-// or an application declares a document type with that extension, or of such a type, with
-// LSTypeIsPackage.
-static Boolean directoryIsPackage(CFURLRef url)
+// Name extensions of directories that are packages although the type registry may not say so: the
+// system package types whose declarations are not always registered.
+static NSArray<NSString*>* standardPackageExtensions(void)
 {
-	FMDatabaseQueue* dq = getDatabaseQueue();
-	if (!dq)
-		return false;
+	return [NSArray arrayWithObjects: @"app", @"bundle", @"plugin", @"kext", @"xpc", @"appex", @"rtfd", @"pkg", @"mpkg",
+		@"prefpane", @"qlgenerator", @"saver", @"wdgt", nil];
+}
 
-	__block Boolean result = false;
-	@autoreleasepool
+// The lowercased strings of a plist value that is a string or an array of strings.
+static NSArray<NSString*>* lowercasedStrings(id value)
+{
+	NSMutableArray<NSString*>* result = [NSMutableArray array];
+	NSArray* items = [value isKindOfClass: [NSArray class]] ? value : (value != nil ? [NSArray arrayWithObject: value] : [NSArray array]);
+
+	for (id item in items)
 	{
-		NSString* extension = [(NSURL*) url pathExtension];
-		if ([extension length] == 0)
-			return false;
-
-		[dq inDatabase:^(FMDatabase* db) {
-			NSMutableArray<NSString*>* declared = [NSMutableArray array];
-			for (NSString* identifier in identifiersForTagLocked(db, (NSString*) kUTTagClassFilenameExtension, extension, nil))
-			{
-				if (isDynamicIdentifier(identifier))
-					continue;
-				if (conformsLocked(db, identifier, (NSString*) kUTTypePackage))
-				{
-					result = true;
-					return;
-				}
-				[declared addObject: identifier];
-			}
-
-			FMResultSet* rs = [db executeQuery: @"select 1 from app_doc D inner join app_doc_extension E on E.doc=D.id "
-				@"where D.is_package = 1 and E.extension = ? collate nocase limit 1", extension];
-			result = [rs next];
-			[rs close];
-
-			for (NSString* identifier in declared)
-			{
-				if (result)
-					break;
-				rs = [db executeQuery: @"select 1 from app_doc D inner join app_doc_uti U on U.doc=D.id "
-					@"where D.is_package = 1 and U.uti = ? collate nocase limit 1", identifier];
-				result = [rs next];
-				[rs close];
-			}
-		}];
+		if ([item isKindOfClass: [NSString class]] && [item length] > 0)
+			[result addObject: [item lowercaseString]];
 	}
 	return result;
 }
 
-// CoreFoundation answers kCFURLIsPackageKey through LaunchServices once it is loaded.
+// Whether a declared type, or one of its ancestors, is one of the targets.
+// Ancestors the process does not declare are looked up in the type registry.
+static BOOL typeConformsToAny(NSString* type, NSArray<NSString*>* targets, NSDictionary<NSString*, NSArray<NSString*>*>* declaredParents, NSMutableSet<NSString*>* visited)
+{
+	if ([visited containsObject: type] || [visited count] >= kMaxVisitedTypes)
+		return NO;
+	[visited addObject: type];
+
+	for (NSString* target in targets)
+	{
+		if ([type caseInsensitiveCompare: target] == NSOrderedSame)
+			return YES;
+	}
+
+	NSArray<NSString*>* parents = [declaredParents objectForKey: type];
+	if (parents == nil)
+	{
+		for (NSString* target in targets)
+		{
+			if (UTTypeConformsTo((CFStringRef) type, (CFStringRef) target))
+				return YES;
+		}
+		return NO;
+	}
+
+	for (NSString* parent in parents)
+	{
+		if (typeConformsToAny(parent, targets, declaredParents, visited))
+			return YES;
+	}
+	return NO;
+}
+
+static BOOL typeIsPackageOrBundle(NSString* type, NSDictionary<NSString*, NSArray<NSString*>*>* declaredParents, NSMutableSet<NSString*>* visited)
+{
+	return typeConformsToAny(type, [NSArray arrayWithObjects: (NSString*) kUTTypePackage, (NSString*) kUTTypeBundle, nil], declaredParents, visited);
+}
+
+// The types an Info.plist exports or imports: the lowercased identifier to the types it conforms to,
+// to its name extensions, and to its identifier as written; order lists the lowercased identifiers in declaration
+// order. Exported declarations come first and win over an imported declaration of the same identifier.
+static void collectDeclaredTypes(NSDictionary* info, NSMutableDictionary<NSString*, NSArray<NSString*>*>* declaredParents,
+	NSMutableDictionary<NSString*, NSArray<NSString*>*>* declaredExtensions, NSMutableDictionary<NSString*, NSString*>* written,
+	NSMutableArray<NSString*>* order)
+{
+	for (NSString* key in [NSArray arrayWithObjects: (NSString*) kUTExportedTypeDeclarationsKey, (NSString*) kUTImportedTypeDeclarationsKey, nil])
+	{
+		id declarations = [info objectForKey: key];
+		if (![declarations isKindOfClass: [NSArray class]])
+			continue;
+		for (id declaration in declarations)
+		{
+			if (![declaration isKindOfClass: [NSDictionary class]])
+				continue;
+			id rawIdentifier = [declaration objectForKey: @"UTTypeIdentifier"];
+			if ([rawIdentifier isKindOfClass: [NSArray class]] && [rawIdentifier count] == 1)
+				rawIdentifier = [rawIdentifier objectAtIndex: 0];
+			if (![rawIdentifier isKindOfClass: [NSString class]] || [rawIdentifier length] == 0)
+				continue;
+			id tags = [declaration objectForKey: @"UTTypeTagSpecification"];
+			NSString* name = [rawIdentifier lowercaseString];
+			if ([declaredParents objectForKey: name] != nil)
+				continue;
+			[order addObject: name];
+			[declaredParents setObject: lowercasedStrings([declaration objectForKey: @"UTTypeConformsTo"]) forKey: name];
+			[declaredExtensions setObject: lowercasedStrings([tags isKindOfClass: [NSDictionary class]]
+				? [tags objectForKey: (NSString*) kUTTagClassFilenameExtension] : nil) forKey: name];
+			[written setObject: rawIdentifier forKey: name];
+		}
+	}
+}
+
+// The name extensions the running program's own Info.plist declares as packages: types declared
+// as conforming to com.apple.package or com.apple.bundle (directly or through other types), and
+// document types with LSTypeIsPackage. A program that was never registered with LaunchServices has
+// no entries in the registry, but its declarations still apply to its own documents. The result is
+// computed again when the Info.plist object changes.
+static NSSet<NSString*>* mainBundlePackageExtensions(void)
+{
+	static NSDictionary* cachedInfo = nil;
+	static NSSet<NSString*>* cachedExtensions = nil;
+
+	@synchronized([NSBundle class])
+	{
+		NSDictionary* info = [[NSBundle mainBundle] infoDictionary];
+		if (cachedExtensions != nil && cachedInfo == info)
+			return [[cachedExtensions retain] autorelease];
+
+		NSMutableSet<NSString*>* extensions = [NSMutableSet setWithArray: standardPackageExtensions()];
+		NSMutableDictionary<NSString*, NSArray<NSString*>*>* declaredParents = [NSMutableDictionary dictionary];
+		NSMutableDictionary<NSString*, NSArray<NSString*>*>* declaredExtensions = [NSMutableDictionary dictionary];
+
+		if ([info isKindOfClass: [NSDictionary class]])
+		{
+			collectDeclaredTypes(info, declaredParents, declaredExtensions, [NSMutableDictionary dictionary], [NSMutableArray array]);
+
+			for (NSString* identifier in declaredExtensions)
+			{
+				if (typeIsPackageOrBundle(identifier, declaredParents, [NSMutableSet set]))
+					[extensions addObjectsFromArray: [declaredExtensions objectForKey: identifier]];
+			}
+
+			id documentTypes = [info objectForKey: @"CFBundleDocumentTypes"];
+			if ([documentTypes isKindOfClass: [NSArray class]])
+			{
+				for (id documentType in documentTypes)
+				{
+					if (![documentType isKindOfClass: [NSDictionary class]])
+						continue;
+					id isPackage = [documentType objectForKey: @"LSTypeIsPackage"];
+					if (!([isPackage isKindOfClass: [NSNumber class]] || [isPackage isKindOfClass: [NSString class]]) || ![isPackage boolValue])
+						continue;
+
+					[extensions addObjectsFromArray: lowercasedStrings([documentType objectForKey: @"CFBundleTypeExtensions"])];
+					for (NSString* identifier in lowercasedStrings([documentType objectForKey: @"LSItemContentTypes"]))
+					{
+						NSArray<NSString*>* declared = [declaredExtensions objectForKey: identifier];
+						if (declared != nil)
+						{
+							[extensions addObjectsFromArray: declared];
+							continue;
+						}
+						CFArrayRef registered = UTTypeCopyAllTagsWithClass((CFStringRef) identifier, kUTTagClassFilenameExtension);
+						if (registered != NULL)
+						{
+							[extensions addObjectsFromArray: lowercasedStrings((NSArray*) registered)];
+							CFRelease(registered);
+						}
+					}
+				}
+			}
+		}
+
+		[cachedInfo release];
+		cachedInfo = [info retain];
+		[cachedExtensions release];
+		cachedExtensions = [extensions copy];
+		return [[cachedExtensions retain] autorelease];
+	}
+}
+
+// The parsed declarations of the running program, as the dictionaries collectDeclaredTypes fills (keys parents,
+// extensions, written, order), computed again when the Info.plist object changes. Nil without Info.plist.
+static NSDictionary* mainBundleDeclarations(void)
+{
+	static NSDictionary* cachedInfo = nil;
+	static NSDictionary* cachedDeclarations = nil;
+
+	@synchronized([NSBundle class])
+	{
+		NSDictionary* info = [[NSBundle mainBundle] infoDictionary];
+		if (![info isKindOfClass: [NSDictionary class]])
+			return nil;
+		if (cachedDeclarations != nil && cachedInfo == info)
+			return [[cachedDeclarations retain] autorelease];
+
+		NSMutableDictionary* parents = [NSMutableDictionary dictionary];
+		NSMutableDictionary* extensions = [NSMutableDictionary dictionary];
+		NSMutableDictionary* written = [NSMutableDictionary dictionary];
+		NSMutableArray* order = [NSMutableArray array];
+		collectDeclaredTypes(info, parents, extensions, written, order);
+
+		[cachedInfo release];
+		cachedInfo = [info retain];
+		[cachedDeclarations release];
+		cachedDeclarations = [[NSDictionary alloc] initWithObjectsAndKeys: parents, @"parents", extensions, @"extensions",
+			written, @"written", order, @"order", nil];
+		return [[cachedDeclarations retain] autorelease];
+	}
+}
+
+// The running program's own types for a name extension that the registry does not know, as a program that
+// was never registered with LaunchServices has no entries there (see mainBundlePackageExtensions). The
+// identifiers are as declared, restricted to those conforming to conformingTo when given.
+static NSArray<NSString*>* mainBundleIdentifiersForExtension(NSString* extension, NSString* conformingTo)
+{
+	NSDictionary* declarations = mainBundleDeclarations();
+	NSMutableArray<NSString*>* result = [NSMutableArray array];
+
+	for (NSString* identifier in [declarations objectForKey: @"order"])
+	{
+		if (![[[declarations objectForKey: @"extensions"] objectForKey: identifier] containsObject: [extension lowercaseString]])
+			continue;
+		if (conformingTo == nil || typeConformsToAny(identifier, [NSArray arrayWithObject: conformingTo], [declarations objectForKey: @"parents"], [NSMutableSet set]))
+			[result addObject: [[declarations objectForKey: @"written"] objectForKey: identifier]];
+	}
+	return result;
+}
+
+// Whether a type the running program declares conforms to target along its declared conformances,
+// continuing into the registry for ancestors it does not declare.
+static BOOL mainBundleTypeConformsTo(NSString* uti, NSString* target)
+{
+	NSDictionary* declared = [mainBundleDeclarations() objectForKey: @"parents"];
+	NSString* name = [uti lowercaseString];
+
+	return [declared objectForKey: name] != nil
+		&& typeConformsToAny(name, [NSArray arrayWithObject: target], declared, [NSMutableSet set]);
+}
+
+// Whether a directory is a package by its type, for kCFURLIsPackageKey (CoreFoundation checks the
+// Finder's bundle bit itself): a type declared for its name extension conforms to com.apple.package,
+// or an application declares a document type with that extension, or of such a type, with
+// LSTypeIsPackage. The registry is asked first; the running program's own declarations and the
+// standard package extensions answer for what it does not know.
+// Whether the registry has the name extension as one of a package: of a type that conforms to com.apple.package, or
+// of an application's document type with LSTypeIsPackage (by the extension or by a type declared for it).
+static Boolean extensionIsPackageLocked(FMDatabase* db, NSString* extension)
+{
+	NSMutableArray<NSString*>* declared = [NSMutableArray array];
+	for (NSString* identifier in identifiersForTagLocked(db, (NSString*) kUTTagClassFilenameExtension, extension, nil))
+	{
+		if (isDynamicIdentifier(identifier))
+			continue;
+		if (conformsLocked(db, identifier, (NSString*) kUTTypePackage))
+			return true;
+		[declared addObject: identifier];
+	}
+
+	FMResultSet* rs = [db executeQuery: @"select 1 from app_doc D inner join app_doc_extension E on E.doc=D.id "
+		@"where D.is_package = 1 and E.extension = ? collate nocase limit 1", extension];
+	Boolean result = [rs next];
+	[rs close];
+
+	for (NSString* identifier in declared)
+	{
+		if (result)
+			break;
+		rs = [db executeQuery: @"select 1 from app_doc D inner join app_doc_uti U on U.doc=D.id "
+			@"where D.is_package = 1 and U.uti = ? collate nocase limit 1", identifier];
+		result = [rs next];
+		[rs close];
+	}
+	return result;
+}
+
+__attribute__((visibility("hidden")))
+Boolean _LSDirectoryIsPackage(CFURLRef url)
+{
+	__block Boolean result = false;
+	NSAutoreleasePool* pool = [[NSAutoreleasePool alloc] init];
+
+	// Repeated trailing slashes do not hide the extension.
+	NSString* path = [(NSURL*) url path];
+	while ([path length] > 1 && [path hasSuffix: @"/"])
+		path = [path substringToIndex: [path length] - 1];
+	NSString* extension = [path pathExtension];
+
+	if ([extension length] > 0)
+	{
+		LSDatabaseRef dq = getDatabaseQueue();
+		if (dq)
+		{
+			LS_IN_DATABASE(dq, db) {
+				result = extensionIsPackageLocked(db, extension);
+			} LS_END_DATABASE;
+		}
+
+		// Outside the database block: the type queries below take the database themselves.
+		if (!result)
+			result = [mainBundlePackageExtensions() containsObject: [extension lowercaseString]];
+	}
+	[pool drain];
+	return result;
+}
+
+// Darling's CoreFoundation answers kCFURLIsPackageKey through LaunchServices once it is loaded.
+// A CoreFoundation taken from macOS has no such hook, so this library must still load over it, and
+// LSCopyItemInfoForURL then asks _LSDirectoryIsPackage itself (_LSPackageProviderInstalled is NO).
+extern void _CFURLSetPackageProvider(_CFURLPackageProvider provider) __attribute__((weak_import));
+
+__attribute__((visibility("hidden")))
+BOOL _LSPackageProviderInstalled;
+
 __attribute__((constructor))
 static void registerPackageProvider(void)
 {
-	_CFURLSetPackageProvider(directoryIsPackage);
+	if (_CFURLSetPackageProvider != NULL)
+	{
+		_CFURLSetPackageProvider(_LSDirectoryIsPackage);
+		_LSPackageProviderInstalled = YES;
+	}
 }
 
 _Nullable CFArrayRef
@@ -509,14 +761,27 @@ UTTypeCreateAllIdentifiersForTag(
 	if (inTagClass == NULL || inTag == NULL)
 		return NULL;
 
-	FMDatabaseQueue* dq = getDatabaseQueue();
+	LSDatabaseRef dq = getDatabaseQueue();
 	if (!dq)
 		return NULL;
 
 	__block NSArray* result = nil;
-	[dq inDatabase:^(FMDatabase* db) {
+	LS_IN_DATABASE(dq, db) {
 		result = [identifiersForTagLocked(db, (NSString*) inTagClass, (NSString*) inTag, (NSString*) inConformingToUTI) retain];
-	}];
+	} LS_END_DATABASE;
+
+	// Outside the database block: the conformance checks take the database themselves.
+	if ([(NSString*) inTagClass isEqualToString: (NSString*) kUTTagClassFilenameExtension] && isDynamicIdentifier([result objectAtIndex: 0]))
+	{
+		NSAutoreleasePool* pool = [[NSAutoreleasePool alloc] init];
+		NSArray* declared = mainBundleIdentifiersForExtension((NSString*) inTag, (NSString*) inConformingToUTI);
+		if ([declared count] > 0)
+		{
+			[result release];
+			result = [declared retain];
+		}
+		[pool drain];
+	}
 
 	return (CFArrayRef) result;
 }
@@ -545,16 +810,16 @@ UTTypeCopyAllTagsWithClass(
 	if (inUTI == NULL || inTagClass == NULL)
 		return NULL;
 
-	FMDatabaseQueue* dq = getDatabaseQueue();
+	LSDatabaseRef dq = getDatabaseQueue();
 	if (!dq)
 		return NULL;
 
 	__block NSArray* result = nil;
-	[dq inDatabase:^(FMDatabase* db) {
+	LS_IN_DATABASE(dq, db) {
 		NSArray* values = tagValuesLocked(db, (NSString*) inUTI, (NSString*) inTagClass);
 		if ([values count] > 0)
 			result = [values retain];
-	}];
+	} LS_END_DATABASE;
 
 	return (CFArrayRef) result;
 }
@@ -592,14 +857,23 @@ UTTypeConformsTo(
 	if (UTTypeEqual(inUTI, inConformsToUTI))
 		return TRUE;
 
-	FMDatabaseQueue* dq = getDatabaseQueue();
+	LSDatabaseRef dq = getDatabaseQueue();
 	if (!dq)
 		return FALSE;
 
 	__block Boolean retval = FALSE;
-	[dq inDatabase:^(FMDatabase* db) {
+	LS_IN_DATABASE(dq, db) {
 		retval = conformsLocked(db, (NSString*) inUTI, (NSString*) inConformsToUTI);
-	}];
+	} LS_END_DATABASE;
+
+	// Outside the database block: ancestors the program does not declare are asked of the registry again.
+	// A type the registry declares is the registry's to say: a program cannot add conformances to it.
+	if (!retval && !UTTypeIsDeclared(inUTI))
+	{
+		NSAutoreleasePool* pool = [[NSAutoreleasePool alloc] init];
+		retval = mainBundleTypeConformsTo((NSString*) inUTI, (NSString*) inConformsToUTI);
+		[pool drain];
+	}
 
 	return retval;
 }
@@ -610,17 +884,17 @@ UTTypeCopyDescription(CFStringRef inUTI)
 	if (inUTI == NULL)
 		return NULL;
 
-	FMDatabaseQueue* dq = getDatabaseQueue();
+	LSDatabaseRef dq = getDatabaseQueue();
 	if (!dq)
 		return NULL;
 
 	__block CFStringRef retval = NULL;
-	[dq inDatabase:^(FMDatabase* db) {
+	LS_IN_DATABASE(dq, db) {
 		FMResultSet* rs = [db executeQuery:@"select description from uti where type_identifier = ?", inUTI];
 		if ([rs next])
 			retval = (CFStringRef) [[rs stringForColumnIndex:0] retain];
 		[rs close];
-	}];
+	} LS_END_DATABASE;
 
 	return retval;
 }
@@ -631,14 +905,14 @@ UTTypeIsDeclared(CFStringRef inUTI)
 	if (inUTI == NULL)
 		return FALSE;
 
-	FMDatabaseQueue* dq = getDatabaseQueue();
+	LSDatabaseRef dq = getDatabaseQueue();
 	if (!dq)
 		return FALSE;
 
 	__block Boolean retval = FALSE;
-	[dq inDatabase:^(FMDatabase* db) {
+	LS_IN_DATABASE(dq, db) {
 		retval = declaredInDatabase(db, (NSString*) inUTI);
-	}];
+	} LS_END_DATABASE;
 
 	return retval;
 }
@@ -649,77 +923,144 @@ UTTypeIsDynamic(CFStringRef inUTI)
 	return inUTI != NULL && isDynamicIdentifier((NSString*) inUTI);
 }
 
+// The declaration of a type in the registry, or NULL when it has none
+static CFDictionaryRef copyDeclarationLocked(FMDatabase* db, NSString* uti)
+{
+	FMResultSet* rs = [db executeQuery:@"select id, description from uti where type_identifier = ?", uti];
+	if (![rs next])
+	{
+		[rs close];
+		return NULL;
+	}
+
+	NSMutableDictionary* dict = [[NSMutableDictionary alloc] initWithCapacity: 5];
+	NSNumber* utiId = [NSNumber numberWithInt: [rs intForColumn:@"id"]];
+
+	[dict setObject: uti forKey: (NSString*) kUTTypeIdentifierKey];
+	NSString* description = [rs stringForColumn:@"description"];
+	if (description != nil) // a type without a description has no such key
+		[dict setObject: description forKey: (NSString*) kUTTypeDescriptionKey];
+	[rs close];
+
+	NSMutableArray* conformsTo = [[NSMutableArray alloc] initWithCapacity:0];
+	rs = [db executeQuery:@"select conforms_to from uti_conforms where uti = ? order by id", utiId];
+
+	while ([rs next])
+		[conformsTo addObject: [rs stringForColumnIndex:0]];
+
+	[rs close];
+	[dict setObject: conformsTo forKey: (NSString*) kUTTypeConformsToKey];
+	[conformsTo release];
+
+	// Every tag class maps to the list of its values, in declaration order.
+	NSMutableDictionary* tags = [[NSMutableDictionary alloc] initWithCapacity:0];
+	rs = [db executeQuery:@"select tag, value from uti_tag where uti = ? order by id", utiId];
+
+	while ([rs next])
+	{
+		NSString* tagClass = [rs stringForColumn:@"tag"];
+		NSMutableArray* values = [tags objectForKey: tagClass];
+		if (values == nil)
+		{
+			values = [NSMutableArray array];
+			[tags setObject: values forKey: tagClass];
+		}
+		[values addObject: [rs stringForColumn:@"value"]];
+	}
+
+	[rs close];
+	[dict setObject: tags forKey: (NSString*) kUTTypeTagSpecificationKey];
+	[tags release];
+
+	NSMutableArray* icons = [[NSMutableArray alloc] initWithCapacity:0];
+	rs = [db executeQuery:@"select file from uti_icon where uti = ? order by id", utiId];
+
+	while ([rs next])
+		[icons addObject: [rs stringForColumnIndex:0]];
+
+	[rs close];
+	[dict setObject: icons forKey: @"UTTypeIconFiles"];
+	[icons release];
+
+	CFDictionaryRef declaration = (CFDictionaryRef) [[NSDictionary alloc] initWithDictionary:dict copyItems:YES];
+	[dict release];
+	return declaration;
+}
+
 _Nullable CFDictionaryRef
 UTTypeCopyDeclaration(CFStringRef inUTI)
 {
 	if (inUTI == NULL)
 		return NULL;
 
-	FMDatabaseQueue* dq = getDatabaseQueue();
+	LSDatabaseRef dq = getDatabaseQueue();
 	if (!dq)
 		return NULL;
 
 	__block CFDictionaryRef retval = NULL;
-	[dq inDatabase:^(FMDatabase* db) {
-		FMResultSet* rs = [db executeQuery:@"select id, description from uti where type_identifier = ?", inUTI];
-		if (![rs next])
-		{
-			[rs close];
-			return;
-		}
-
-		NSMutableDictionary* dict = [[NSMutableDictionary alloc] initWithCapacity: 5];
-		NSNumber* utiId = [NSNumber numberWithInt: [rs intForColumn:@"id"]];
-
-		dict[(NSString*) kUTTypeIdentifierKey] = (NSString*) inUTI;
-		dict[(NSString*) kUTTypeDescriptionKey] = [rs stringForColumn:@"description"];
-		[rs close];
-
-		NSMutableArray* conformsTo = [[NSMutableArray alloc] initWithCapacity:0];
-		rs = [db executeQuery:@"select conforms_to from uti_conforms where uti = ? order by id", utiId];
-
-		while ([rs next])
-			[conformsTo addObject: [rs stringForColumnIndex:0]];
-
-		[rs close];
-		dict[(NSString*) kUTTypeConformsToKey] = conformsTo;
-		[conformsTo release];
-
-		// Every tag class maps to the list of its values, in declaration order.
-		NSMutableDictionary* tags = [[NSMutableDictionary alloc] initWithCapacity:0];
-		rs = [db executeQuery:@"select tag, value from uti_tag where uti = ? order by id", utiId];
-
-		while ([rs next])
-		{
-			NSString* tagClass = [rs stringForColumn:@"tag"];
-			NSMutableArray* values = tags[tagClass];
-			if (values == nil)
-			{
-				values = [NSMutableArray array];
-				tags[tagClass] = values;
-			}
-			[values addObject: [rs stringForColumn:@"value"]];
-		}
-
-		[rs close];
-		dict[(NSString*) kUTTypeTagSpecificationKey] = tags;
-		[tags release];
-
-		NSMutableArray* icons = [[NSMutableArray alloc] initWithCapacity:0];
-		rs = [db executeQuery:@"select file from uti_icon where uti = ? order by id", utiId];
-
-		while ([rs next])
-			[icons addObject: [rs stringForColumnIndex:0]];
-
-		[rs close];
-		dict[@"UTTypeIconFiles"] = icons;
-		[icons release];
-
-		retval = (CFDictionaryRef) [[NSDictionary alloc] initWithDictionary:dict copyItems:YES];
-		[dict release];
-	}];
+	LS_IN_DATABASE(dq, db) {
+		retval = copyDeclarationLocked(db, (NSString*) inUTI);
+	} LS_END_DATABASE;
 
 	return retval;
+}
+
+// The identifiers _UTTypeGetStatus accepts: two or more components separated by single dots, each starting with an ASCII
+// letter or digit and continuing with letters, digits and hyphens.
+static BOOL hasStatusIdentifierSyntax(NSString* uti)
+{
+	NSUInteger length = [uti length];
+	BOOL componentStart = YES;
+	NSUInteger components = 1;
+
+	if (length == 0)
+		return NO;
+	for (NSUInteger i = 0; i < length; i++)
+	{
+		unichar c = [uti characterAtIndex: i];
+		BOOL alnum = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
+
+		if (c == '.')
+		{
+			if (componentStart)
+				return NO;
+			componentStart = YES;
+			components++;
+		}
+		else if (alnum || (c == '-' && !componentStart))
+			componentStart = NO;
+		else
+			return NO;
+	}
+	return !componentStart && components >= 2;
+}
+
+// QUIRK: _UTTypeGetStatus answers -1 for NULL and for any string that is not a valid identifier ("public", "dyn.",
+// "a_b.c", "public.jpeg "), 2 for a valid identifier whose first component is "dyn" (any case), 1 for a declared type
+// (compared without regard to case) and 0 for a valid identifier nobody declared. Not documented (private function).
+// Evidence: black-box observation on macOS 26.7.3 (tier 2, probes lsdetail, ls2 and ls3 of round r12b).
+// Test: launchservices_lspriv_symbols (test_quirk_uttype_status)
+long _UTTypeGetStatus(CFStringRef inUTI)
+{
+	if (inUTI == NULL || !hasStatusIdentifierSyntax((NSString*) inUTI))
+		return -1;
+
+	NSString* uti = (NSString*) inUTI;
+	if ([uti length] > [kDynamicPrefix length] && [uti compare: kDynamicPrefix options: NSCaseInsensitiveSearch
+		range: NSMakeRange(0, [kDynamicPrefix length])] == NSOrderedSame)
+		return 2;
+
+	LSDatabaseRef dq = getDatabaseQueue();
+	if (!dq)
+		return 0;
+
+	__block BOOL declared = NO;
+	LS_IN_DATABASE(dq, db) {
+		FMResultSet* rs = [db executeQuery: @"select 1 from uti where type_identifier = ? collate nocase", uti];
+		declared = [rs next];
+		[rs close];
+	} LS_END_DATABASE;
+	return declared ? 1 : 0;
 }
 
 _Nullable CFURLRef
@@ -728,17 +1069,17 @@ UTTypeCopyDeclaringBundleURL(CFStringRef inUTI)
 	if (inUTI == NULL)
 		return NULL;
 
-	FMDatabaseQueue* dq = getDatabaseQueue();
+	LSDatabaseRef dq = getDatabaseQueue();
 	if (!dq)
 		return NULL;
 
 	__block CFURLRef retval = NULL;
-	[dq inDatabase:^(FMDatabase* db) {
+	LS_IN_DATABASE(dq, db) {
 		FMResultSet* rs = [db executeQuery:@"select B.path from uti inner join bundle B on B.id=uti.bundle where type_identifier = ?", inUTI];
 		if ([rs next])
 			retval = CFURLCreateWithFileSystemPath(NULL, (CFStringRef) [rs stringForColumnIndex:0], kCFURLPOSIXPathStyle, TRUE);
 		[rs close];
-	}];
+	} LS_END_DATABASE;
 
 	return retval;
 }
@@ -749,14 +1090,14 @@ UTTypeCopyParentIdentifiers(CFStringRef inUTI)
 	if (inUTI == NULL)
 		return NULL;
 
-	FMDatabaseQueue* dq = getDatabaseQueue();
+	LSDatabaseRef dq = getDatabaseQueue();
 	if (!dq)
 		return NULL;
 
 	__block NSArray* retval = nil;
-	[dq inDatabase:^(FMDatabase* db) {
+	LS_IN_DATABASE(dq, db) {
 		retval = [[NSArray alloc] initWithArray: directParents(db, (NSString*) inUTI)];
-	}];
+	} LS_END_DATABASE;
 
 	return (CFArrayRef) retval;
 }
@@ -865,7 +1206,7 @@ _LSCopyIconURLForContentType(CFStringRef inUTI)
 	if (inUTI == NULL)
 		return NULL;
 
-	FMDatabaseQueue* dq = getDatabaseQueue();
+	LSDatabaseRef dq = getDatabaseQueue();
 	if (!dq)
 		return NULL;
 
@@ -873,7 +1214,7 @@ _LSCopyIconURLForContentType(CFStringRef inUTI)
 	CFStringRef preferred = LSCopyDefaultRoleHandlerForContentType(inUTI, kLSRolesAll);
 
 	__block NSString* iconFile = nil;
-	[dq inDatabase:^(FMDatabase* db) {
+	LS_IN_DATABASE(dq, db) {
 		// The icon of the type's own declaration comes first.
 		FMResultSet* rs = [db executeQuery: @"select B.path, UI.file from uti inner join uti_icon UI on UI.uti = uti.id "
 			@"inner join bundle B on B.id = uti.bundle where uti.type_identifier = ? order by UI.id", (NSString*) inUTI];
@@ -888,7 +1229,7 @@ _LSCopyIconURLForContentType(CFStringRef inUTI)
 		if (iconFile == nil)
 			iconFile = documentTypeIconLocked(db, (NSString*) inUTI, (NSString*) preferred);
 		[iconFile retain];
-	}];
+	} LS_END_DATABASE;
 
 	if (preferred != NULL)
 		CFRelease(preferred);

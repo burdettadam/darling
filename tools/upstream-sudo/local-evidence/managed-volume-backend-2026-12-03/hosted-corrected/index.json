@@ -1,0 +1,65 @@
+{
+  "all_wider_qualification_fields_false": true,
+  "attempt": 1,
+  "features_failed": [
+    "native_modes_and_owners_preserved_across_remount",
+    "native_object_metadata_matches_fixed_operations"
+  ],
+  "features_passed": 25,
+  "features_unavailable": 0,
+  "files": {
+    "build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "job.log": {
+      "bytes": 321772,
+      "sha256": "2167242373bee1e92e3fd675d4bb77a5776928024e1480bbd70bb075a642b83c"
+    },
+    "jobs-response.json": {
+      "bytes": 1429,
+      "sha256": "5e33f3c19c4ba188b2c18d122922b1ff991f42b43a26c983b41362361a7e2030"
+    },
+    "loader.log": {
+      "bytes": 159,
+      "sha256": "032afe2da407ce0b3824a6d8a531b62e214328f310a4748bce456d1d150e2100"
+    },
+    "native.jsonl": {
+      "bytes": 41337,
+      "sha256": "0a0d9f3071e8e04b12ee551e9f74e226643a7a50e4607f4bbe9eb9ebac81559e"
+    },
+    "native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "outer-mounts-after.txt": {
+      "bytes": 3321,
+      "sha256": "bb432cca75e8b64f5f01eac68e604cc6151b0773b33c39c92863f94c106395c0"
+    },
+    "outer-mounts-before.txt": {
+      "bytes": 3321,
+      "sha256": "bb432cca75e8b64f5f01eac68e604cc6151b0773b33c39c92863f94c106395c0"
+    },
+    "report.json": {
+      "bytes": 82136,
+      "sha256": "d54dd7d2a9ab4e798f26b789da16a3e63559907213495109a2d6d4426e8dd06c"
+    },
+    "source-inventory.json": {
+      "bytes": 1877,
+      "sha256": "ee0338e84d075564abb37687c2ef9b6952c216856e261e59e79feb74360d7049"
+    },
+    "tool-inventory.json": {
+      "bytes": 6695,
+      "sha256": "ad3de9db4a94bc83f6a9f77c48712871afcdfbf893fe2c40657ef2daf2f329e1"
+    }
+  },
+  "interpretation": "Valid bounded handle requests made every required opaque identity measurement available. All identity/data features passed. The observed symlink link-count change still fails both original metadata requirements. The whole candidate remains failed.",
+  "job_id": 144208765685,
+  "kind": "native-managed-volume-corrected-hosted-observation",
+  "measurement_completed": true,
+  "native_protocol_complete": true,
+  "run_id": 47093639026,
+  "source": "9729c2a19a191e4065b97828339d4b5dbf9f03db",
+  "status": "failed",
+  "support_observed": false
+}

@@ -6,7 +6,11 @@ ulimit -c 0
 [[ $# == 0 ]]
 [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
 [[ ${GITHUB_REPOSITORY:-} == burdettadam/darling ]]
-[[ ${GITHUB_REF:-} == refs/heads/integration/sudo-replacement ]]
+case ${GITHUB_REF:-} in
+    refs/heads/integration/sudo-replacement|refs/heads/test/sudo-milestones-2-6|refs/heads/work/sudo-managed-exec) ;;
+    refs/heads/work/sudo-xar-integration) [[ "${GITHUB_EVENT_NAME:-}" == push ]] ;;
+    *) printf 'Use an authorized fork integration branch\n' >&2; exit 1 ;;
+esac
 [[ $(uname -m) == x86_64 && $(id -u) != 0 ]]
 [[ $(. /etc/os-release; printf '%s:%s' "$ID" "$VERSION_ID") == ubuntu:26.04 ]]
 : "${DARLING_SRC:?Set the checked-out integration source}"
@@ -74,23 +78,38 @@ run_logged() {
     return "$status"
 }
 
-# Build dependency packaging happens outside the checkout so its temporary
-# .changes/.buildinfo files cannot contaminate the source receipt.
-(
-    cd "$work/dependencies"
-    run_logged project-build-dependencies sudo -n mk-build-deps -i -r \
-        -t 'apt-get --no-install-recommends -y' "$DARLING_SRC/debian/control"
-)
-sudo -n apt-get clean
+# Only the source worker writes the checkout. Package tools use the
+# root control file and work outside the source tree. Join both workers
+# before verifying revisions, including when either worker fails.
 (
     cd "$DARLING_SRC"
     run_logged submodule-remotes python3 tools/configure-submodule-remotes.py
+    run_logged submodules git submodule update --init --recursive --depth=1 --jobs="$JOBS"
+    run_logged source-lfs git lfs pull
+    run_logged submodule-lfs bash "$recipe/pull-submodule-lfs.sh"
+) &
+sources_pid=$!
+
+# Build dependency packaging happens outside the checkout so its temporary
+# .changes/.buildinfo files cannot contaminate the source receipt.
+install_build_dependencies() (
+    cd "$work/dependencies"
+    run_logged project-build-dependencies sudo -n mk-build-deps -i -r \
+        -t 'apt-get --no-install-recommends -y' "$DARLING_SRC/debian/control"
+    run_logged host-test-dependencies sudo -n apt-get install -y --no-install-recommends --no-remove \
+        binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev \
+        libboost-thread-dev libboost-regex-dev libboost-program-options-dev
 )
-run_logged submodules git -C "$DARLING_SRC" submodule update --init --recursive \
-    --depth=1 --jobs="$JOBS"
-run_logged source-lfs git -C "$DARLING_SRC" lfs pull
-run_logged submodule-lfs git -C "$DARLING_SRC" submodule foreach --recursive \
-    'git lfs install --local && git lfs pull'
+install_build_dependencies &
+packages_pid=$!
+
+source_status=0
+package_status=0
+wait "$sources_pid" || source_status=$?
+wait "$packages_pid" || package_status=$?
+printf 'Source checkout status=%s, dependency status=%s\n' "$source_status" "$package_status"
+(( source_status == 0 && package_status == 0 ))
+sudo -n apt-get clean
 git -C "$DARLING_SRC" submodule status --recursive >"$work/results/submodules.txt"
 python3 - "$work/results/submodules.txt" <<'PY'
 from pathlib import Path
@@ -107,13 +126,20 @@ cat "$work/results/submodules.txt"
 df -h "$work"
 
 [[ ! -e "$build" && ! -e "$SUDO_SRC" && ! -e "$BUILD_DIR" && ! -e "$STAGE_DIR" ]]
+# The CFM checks compare emitted words with the pinned Darwin assembler.
+# Keep its tools outside the CLI prefix and off the guest build's PATH.
+ppc_tools="$work/ppc-tools"
+run_logged host-assembler env PPC_TC_PREFIX="$ppc_tools" PPC_TC_WORK="$work/ppc-work" \
+    PPC_TC_JOBS="$JOBS" bash "$DARLING_SRC/tools/ppc-toolchain/build.sh" cctools
+[[ -x "$ppc_tools/bin/powerpc-apple-darwin8-as" ]]
 run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
     cmake -S "$DARLING_SRC" -B "$build" -G 'Unix Makefiles' \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DMACFORK_BUILD_REZ=ON \
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
-        -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+        -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
 run_logged darling-build cmake --build "$build" --parallel "$JOBS"
 # A normal complete install qualifies the matched server, libraries and dyld.
 # There is deliberately no short timeout around installation.
@@ -128,7 +154,8 @@ cat "$work/results/installed-images.sha256"
 [[ -x "$SIGNER" ]]
 
 core_status=0
-run_logged darling-ctest ctest --test-dir "$build" --parallel "$JOBS" \
+run_logged darling-ctest env DARLING_PPC_TOOLCHAIN="$ppc_tools" \
+    ctest --test-dir "$build" --parallel "$JOBS" \
     --output-on-failure --no-tests=error --timeout 180 \
     --output-junit "$work/results/darling-ctest.xml" || core_status=$?
 printf '%s\n' "$core_status" >"$work/results/darling-ctest.status"
@@ -151,7 +178,7 @@ run_logged sudo-recipe-configure cmake -S "$recipe" -B "$work/recipe-ctest" \
     -DINPUT_MANIFEST="$INPUT_MANIFEST" -DSIGNER="$SIGNER" \
     -DSUDO_BUILD_DIR="$BUILD_DIR" -DSUDO_STAGE_DIR="$STAGE_DIR"
 recipe_status=0
-run_logged sudo-recipe-ctest ctest --test-dir "$work/recipe-ctest" \
+run_logged sudo-recipe-ctest ctest --test-dir "$work/recipe-ctest" --parallel 4 \
     --output-on-failure --no-tests=error \
     --output-junit "$work/results/sudo-recipe-ctest.xml" || recipe_status=$?
 printf '%s\n' "$recipe_status" >"$work/results/sudo-recipe-ctest.status"

@@ -14,4 +14,5 @@ add_circular(system_sandbox FAT
 		platform
 )
 
-install(TARGETS system_sandbox DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET system_sandbox NAME libsystem_sandbox.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

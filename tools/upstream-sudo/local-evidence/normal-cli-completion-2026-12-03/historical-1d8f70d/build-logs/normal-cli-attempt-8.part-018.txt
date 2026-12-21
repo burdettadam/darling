@@ -1,0 +1,1464 @@
+   80 |         mid_ansi_chars = lgetenv("LESSANSIMIDCHARS");
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:84:28: warning: passing arguments to 'ecalloc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   84 |         linebuf = (char *) ecalloc(LINEBUF_SIZE, sizeof(char));
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:85:25: warning: passing arguments to 'ecalloc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   85 |         attr = (char *) ecalloc(LINEBUF_SIZE, sizeof(char));
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:141:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  141 | is_ascii_char(ch)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:171:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  171 |         public int is_ascii_char ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:186:25: warning: passing arguments to 'find_linenum' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  186 |                 linenum = find_linenum(pos);
+      |                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:212:13: warning: passing arguments to 'linenumtoa' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  212 |                 linenumtoa(linenum, buf);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:170:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  170 | plinenum(pos)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:173:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  173 |         public void plinenum ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:276:24: warning: passing arguments to 'is_ansi_middle' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  276 |                                 if (!is_ansi_middle(linebuf[from++]))
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:289:17: warning: passing arguments to 'utf_len' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  289 |                         len = utf_len(c);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:292:18: warning: passing arguments to 'get_wchar' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  292 |                         ch = get_wchar(linebuf + from);
+      |                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:293:26: warning: passing arguments to 'is_composing_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  293 |                         if (!is_composing_char(ch) && !is_combining_char(prev_ch, ch))
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:293:52: warning: passing arguments to 'is_combining_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  293 |                         if (!is_composing_char(ch) && !is_combining_char(prev_ch, ch))
+      |                                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:294:25: warning: passing arguments to 'is_wide_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  294 |                                 width = is_wide_char(ch) ? 2 : 1;
+      |                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:301:38: warning: passing arguments to 'is_wide_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  301 |                                 width = (utf_mode && is_wide_char(prev_ch)) ? -2 : -1;
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:302:26: warning: passing arguments to 'control_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  302 |                         else if (!control_char(c))
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:324:19: warning: passing arguments to 'is_at_equiv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  324 |                 if (!is_at_equiv(attr[from], prev_attr) && 
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:325:16: warning: passing arguments to 'is_at_equiv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  325 |                         !is_at_equiv(attr[from], next_attr))
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:327:24: warning: passing arguments to 'attr_swidth' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  327 |                         width += attr_swidth(attr[from]);
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:329:25: warning: passing arguments to 'attr_ewidth' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  329 |                                 width += attr_ewidth(attr[from]);
+      |                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:330:19: warning: passing arguments to 'is_at_equiv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  330 |                         if (is_at_equiv(prev_attr, next_attr))
+      |                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:332:25: warning: passing arguments to 'attr_ewidth' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  332 |                                 width += attr_ewidth(prev_attr);
+      |                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:334:26: warning: passing arguments to 'attr_swidth' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  334 |                                         width += attr_swidth(next_attr);
+      |                                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:241:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  241 | pshift(shift)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:374:23: warning: passing arguments to 'apply_at_specials' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  374 |         a = apply_at_specials(a);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:369:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  369 | attr_swidth(a)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:44:12: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   44 | static int attr_swidth();
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:398:23: warning: passing arguments to 'apply_at_specials' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  398 |         a = apply_at_specials(a);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:393:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  393 | attr_ewidth(a)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:45:12: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   45 | static int attr_ewidth();
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:431:35: warning: passing arguments to 'is_wide_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  431 |                 return (utf_mode && is_wide_char(prev_ch)) ? -2 : -1;
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:435:19: warning: passing arguments to 'control_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  435 |                 if (control_char((char)ch))
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:446:24: warning: passing arguments to 'is_composing_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  446 |                 if (is_composing_char(ch) || is_combining_char(prev_ch, ch))
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:446:49: warning: passing arguments to 'is_combining_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  446 |                 if (is_composing_char(ch) || is_combining_char(prev_ch, ch))
+      |                                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:468:18: warning: passing arguments to 'is_wide_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  468 |         if (is_wide_char(ch))
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:470:30: warning: passing arguments to 'is_at_equiv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  470 |         if (curr > 0 && !is_at_equiv(attr[curr-1], a))
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:472:24: warning: passing arguments to 'apply_at_specials' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  472 |         if ((apply_at_specials(a) != AT_NORMAL) &&
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:473:32: warning: passing arguments to 'is_at_equiv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  473 |             (curr == 0 || !is_at_equiv(attr[curr-1], a)))
+      |                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:419:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  419 | pwidth(ch, a, prev_ch)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:487:23: warning: passing arguments to 'step_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  487 |         LWCHAR ch = step_char(&p, -1, linebuf + lmargin);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:496:22: warning: passing arguments to 'step_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  496 |                 prev_ch = step_char(&p, -1, linebuf + lmargin);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:521:24: warning: passing arguments to 'step_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  521 |                 LWCHAR ch = step_char(&p, -1, linebuf);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:524:22: warning: passing arguments to 'is_ansi_middle' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  524 |                 if (!is_ansi_middle(ch))
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:534:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  534 | is_ansi_end(ch)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:175:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  175 |         public int is_ansi_end ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:546:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  546 | is_ansi_middle(ch)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:176:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  176 |         public int is_ansi_middle ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:582:17: warning: passing arguments to 'is_hilited' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  582 |                 if (is_hilited(pos, pos+1, 0, &matches))
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:606:20: warning: passing arguments to 'step_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  606 |                                 bch = step_char(&p, -1, linebuf);
+      |                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:622:29: warning: passing arguments to 'step_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  622 |                 LWCHAR prev_ch = step_char(&p, -1, linebuf);
+      |                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:639:19: warning: passing arguments to 'utf_len' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  639 |                 replen = utf_len(rep[0]);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:565:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  565 | store_char(ch, a, rep, pos)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:669:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  669 | store_tab(attr, pos)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:709:12: warning: passing arguments to 'prchar' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  709 |         s = prchar(c);
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:700:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  700 | store_prchar(c, pos)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:726:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  726 | flush_mbc_buf(pos)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:754:16: warning: passing arguments to 'do_append' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  754 |                 if (do_append(pendc, NULL, pendpos))
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:787:16: warning: passing arguments to 'do_append' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  787 |                 r = do_append(c, NULL, pos);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:797:18: warning: passing arguments to 'do_append' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  797 |                                 r = do_append(c, NULL, pos);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:800:26: warning: passing arguments to 'utf_len' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  800 |                                 mbc_buf_len = utf_len(c);
+      |                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:811:27: warning: passing arguments to 'is_utf8_well_formed' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  811 |                         if (is_utf8_well_formed(mbc_buf, mbc_buf_index))
+      |                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:812:28: warning: passing arguments to 'get_wchar' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  812 |                                 r = do_append(get_wchar(mbc_buf), mbc_buf, mbc_pos);
+      |                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:812:18: warning: passing arguments to 'do_append' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  812 |                                 r = do_append(get_wchar(mbc_buf), mbc_buf, mbc_pos);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:744:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  744 | pappend(c, pos)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:177:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  177 |         public int pappend ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:894:23: warning: passing arguments to 'get_wchar' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  894 |                         prev_ch = get_wchar(linebuf + curr);
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:931:27: warning: passing arguments to 'is_composing_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  931 |                 if (   is_composing_char(ch)
+      |                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:932:37: warning: passing arguments to 'get_wchar' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  932 |                     || is_combining_char(get_wchar(linebuf + curr), ch))
+      |                                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:932:27: warning: passing arguments to 'is_combining_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  932 |                     || is_combining_char(get_wchar(linebuf + curr), ch))
+      |                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:953:61: warning: passing arguments to 'control_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  953 |         } else if ((!utf_mode || is_ascii_char(ch)) && control_char((char)ch))
+      |                                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:966:58: warning: passing arguments to 'is_ubin_char' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  966 |         } else if (utf_mode && ctldisp != OPT_ON && is_ubin_char(ch))
+      |                                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:970:16: warning: passing arguments to 'prutfchar' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  970 |                 s = prutfchar(ch);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:849:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  849 | do_append(ch, rep, pos)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:46:12: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   46 | static int do_append();
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:1006:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1006 | pdone(endline, forw)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:179:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  179 |         public void pdone ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:1085:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1085 | set_status_col(c)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:180:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  180 |         public void set_status_col ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:1098:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1098 | gline(i, ap)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:181:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  181 |         public int gline ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:1151:42: warning: passing arguments to 'ch_seek' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1151 |         if (curr_pos == NULL_POSITION || ch_seek(curr_pos) ||
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:1142:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1142 | forw_raw_line(curr_pos, linep, line_lenp)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:183:18: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  183 |         public POSITION forw_raw_line ();
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:1201:10: warning: passing arguments to 'ch_seek' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1201 |                 ch_seek(curr_pos-1))
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:1191:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1191 | back_raw_line(curr_pos, linep, line_lenp)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:184:18: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  184 |         public POSITION back_raw_line ();
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:1274:16: warning: passing arguments to 'position' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1274 |         pos = position(TOP);
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/line.c:1277:18: warning: passing arguments to 'forw_line' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1277 |                 pos = forw_line(pos);
+      |                                ^
+90 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/linenum.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:104:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  104 | calcgap(p)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:124:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  124 | add_lnum(linenum, pos)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:187:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  187 |         public void add_lnum ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:214:8: warning: passing arguments to 'ierror' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  214 |         ierror("Calculating line numbers", NULL_PARG);
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:257:7: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  257 |         error("Line numbers turned off", NULL_PARG);
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:317:14: warning: passing arguments to 'ch_seek' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  317 |                 if (ch_seek(p->pos))
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:325:24: warning: passing arguments to 'forw_raw_line' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  325 |                         cpos = forw_raw_line(cpos, (char **)NULL, (int *)NULL);
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:349:14: warning: passing arguments to 'ch_seek' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  349 |                 if (ch_seek(p->pos))
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:357:24: warning: passing arguments to 'back_raw_line' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  357 |                         cpos = back_raw_line(cpos, (char **)NULL, (int *)NULL);
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:265:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  265 | find_linenum(pos)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:188:17: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  188 |         public LINENUM find_linenum ();
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:408:14: warning: passing arguments to 'ch_seek' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  408 |                 if (ch_seek(p->pos))
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:415:24: warning: passing arguments to 'forw_raw_line' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  415 |                         cpos = forw_raw_line(cpos, (char **)NULL, (int *)NULL);
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:426:14: warning: passing arguments to 'ch_seek' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  426 |                 if (ch_seek(p->pos))
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:433:24: warning: passing arguments to 'back_raw_line' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  433 |                         cpos = back_raw_line(cpos, (char **)NULL, (int *)NULL);
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:380:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  380 | find_pos(linenum)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:189:18: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  189 |         public POSITION find_pos ();
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:460:16: warning: passing arguments to 'position' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  460 |         pos = position(where);
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:463:17: warning: passing arguments to 'position' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  463 |                 pos = position(++where);
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:453:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  453 | currline(where)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/linenum.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:190:17: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  190 |         public LINENUM currline ();
+      |                        ^
+21 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/lsystem.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:64:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   64 |                 putstr("!");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:65:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   65 |                 putstr(cmd);
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:66:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   66 |                 putstr("\n");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:89:19: warning: passing arguments to 'edit_ifile' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   89 |         (void) edit_ifile(NULL_IFILE);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:96:10: warning: passing arguments to 'raw_mode' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   96 |         raw_mode(0);
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:104:14: warning: passing arguments to 'init_signals' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  104 |         init_signals(0);
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:131:22: warning: passing arguments to 'lgetenv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  131 |         if ((shell = lgetenv("SHELL")) != NULL && *shell != '\0')
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:134:12: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  134 |                         p = save(shell);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:137:30: warning: passing arguments to 'shell_quote' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  137 |                         char *esccmd = shell_quote(cmd);
+      |                                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:141:25: warning: passing arguments to 'ecalloc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  141 |                                 p = (char *) ecalloc(len, sizeof(char));
+      |                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:150:12: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  150 |                         p = save("sh");
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:152:12: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  152 |                         p = save(cmd);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:186:14: warning: passing arguments to 'init_signals' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  186 |         init_signals(1);
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:187:10: warning: passing arguments to 'raw_mode' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  187 |         raw_mode(1);
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:190:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  190 |                 putstr(donemsg);
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:191:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  191 |                 putstr("  (press RETURN)");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:193:9: warning: passing arguments to 'putchr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  193 |                 putchr('\n');
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:223:14: warning: passing arguments to 'reedit_ifile' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  223 |         reedit_ifile(save_ifile);
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:232:7: warning: passing arguments to 'winch' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  232 |         winch(0);
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:41:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   41 | lsystem(cmd, donemsg)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:16:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:191:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  191 |         public void lsystem ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:264:16: warning: passing arguments to 'markpos' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  264 |         mpos = markpos(c);
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:267:17: warning: passing arguments to 'position' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  267 |         tpos = position(TOP);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:270:17: warning: passing arguments to 'position' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  270 |         bpos = position(BOTTOM);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:273:21: warning: passing arguments to 'pipe_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  273 |                 return (pipe_data(cmd, tpos, bpos));
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:275:21: warning: passing arguments to 'pipe_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  275 |                 return (pipe_data(cmd, mpos, bpos));
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:277:21: warning: passing arguments to 'pipe_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  277 |                 return (pipe_data(cmd, tpos, bpos));
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:279:21: warning: passing arguments to 'pipe_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  279 |                 return (pipe_data(cmd, tpos, mpos));
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:253:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  253 | pipe_mark(c, cmd)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:16:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:192:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  192 |         public int pipe_mark ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:294:15: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+  294 |         extern FILE *popen();
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdio.h:231:7: note: conflicting prototype is here
+  231 | FILE    *popen(const char *, const char *) __DARWIN_ALIAS_STARTING(__MAC_10_6, __IPHONE_3_2, __DARWIN_EXTSN(popen)) __swift_unavailable_on("Use posix_spawn APIs or NSTask instead.", "Process spawning is unavailable.");
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:302:13: warning: passing arguments to 'ch_seek' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  302 |         if (ch_seek(spos) != 0)
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:304:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  304 |                 error("Cannot seek to start position", NULL_PARG);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:310:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  310 |                 error("Cannot create pipe", NULL_PARG);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:314:8: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  314 |         putstr("!");
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:315:8: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  315 |         putstr(cmd);
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:316:8: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  316 |         putstr("\n");
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:320:10: warning: passing arguments to 'raw_mode' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  320 |         raw_mode(0);
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:321:14: warning: passing arguments to 'init_signals' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  321 |         init_signals(0);
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:362:14: warning: passing arguments to 'init_signals' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  362 |         init_signals(1);
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:363:10: warning: passing arguments to 'raw_mode' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  363 |         raw_mode(1);
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:368:7: warning: passing arguments to 'winch' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  368 |         winch(0);
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:287:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  287 | pipe_data(cmd, spos, epos)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/lsystem.c:16:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:193:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  193 |         public int pipe_data ();
+      |                    ^
+44 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/main.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:97:13: warning: passing arguments to 'lgetenv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   97 |         s = lgetenv("LESSSECURE");
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:148:15: warning: passing arguments to 'scan_option' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  148 |                         scan_option("-E");
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:150:14: warning: passing arguments to 'scan_option' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  150 |                 scan_option("-m");
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:151:14: warning: passing arguments to 'scan_option' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  151 |                 scan_option("-G");
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:152:14: warning: passing arguments to 'scan_option' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  152 |                 scan_option("-X"); /* avoid alternate screen */
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:153:14: warning: passing arguments to 'scan_option' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  153 |                 scan_option("-A"); /* search avoids current screen */
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:155:13: warning: passing arguments to 'lgetenv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  155 |         s = lgetenv(less_is_more ? "MORE" : "LESS");
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:157:19: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  157 |                 scan_option(save(s));
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:157:14: warning: passing arguments to 'scan_option' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  157 |                 scan_option(save(s));
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:166:14: warning: passing arguments to 'scan_option' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  166 |                 scan_option(s);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:177:7: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  177 |                 quit(QUIT_OK);
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:181:18: warning: passing arguments to 'lgetenv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  181 |         editor = lgetenv("VISUAL");
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:184:19: warning: passing arguments to 'lgetenv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  184 |                 editor = lgetenv("EDITOR");
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:188:21: warning: passing arguments to 'lgetenv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  188 |         editproto = lgetenv("LESSEDIT");
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:211:20: warning: passing arguments to 'get_ifile' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  211 |                 ifile = get_ifile(FAKE_HELPFILE, ifile);
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:235:25: warning: passing arguments to 'shell_quote' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  235 |                 filename = shell_quote(*argv);
+      |                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:239:19: warning: passing arguments to 'get_ifile' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  239 |                 (void) get_ifile(filename, ifile);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:240:21: warning: passing arguments to 'prev_ifile' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  240 |                 ifile = prev_ifile(NULL_IFILE);
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:264:22: warning: passing arguments to 'edit_next' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  264 |                         } while (edit_next(1) == 0);
+      |                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:269:9: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  269 |                                 quit(QUIT_ERROR);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:271:7: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  271 |                 quit(QUIT_OK);
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:275:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  275 |                 error("WARNING: terminal is not fully functional", NULL_PARG);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:278:10: warning: passing arguments to 'raw_mode' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  278 |         raw_mode(1);
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:279:14: warning: passing arguments to 'init_signals' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  279 |         init_signals(1);
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:299:10: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  299 |                                 error("No filenames allowed with -t option", NULL_PARG);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:300:9: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  300 |                                 quit(QUIT_ERROR);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:303:10: warning: passing arguments to 'findtag' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  303 |                 findtag(tagoption);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:305:8: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  305 |                         quit(QUIT_ERROR);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:312:8: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  312 |                         quit(QUIT_ERROR);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:326:8: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  326 |                         quit(QUIT_ERROR);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:330:8: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  330 |                         quit(QUIT_ERROR);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:337:8: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  337 |                         quit(QUIT_ERROR);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:339:6: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  339 |         quit(QUIT_OK);
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:78:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   78 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:354:22: warning: passing arguments to 'ecalloc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  354 |         p = (char *) ecalloc(strlen(s)+1, sizeof(char));
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:349:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  349 | save(s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:1:16: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+    1 |         public char * save ();
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:373:7: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  373 |         error("Cannot allocate memory", NULL_PARG);
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:374:6: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  374 |         quit(QUIT_ERROR);
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:364:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  364 | ecalloc(count, size)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:2:22: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+    2 |         public VOID_POINTER ecalloc ();
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:383:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  383 | skipsp(s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:3:16: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+    3 |         public char * skipsp ();
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:397:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  397 | sprefix(ps, s, uppercase)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:4:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+    4 |         public int sprefix ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:444:6: warning: passing arguments to 'edit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  444 |         edit((char*)NULL);
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:450:10: warning: passing arguments to 'raw_mode' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  450 |         raw_mode(0);
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:430:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  430 | quit(status)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/main.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:5:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+    5 |         public void quit ();
+      |                     ^
+[ 61%] Building C object src/external/grep/CMakeFiles/grep.dir/grep/src/grep.c.o
+49 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/mark.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/grep/grep/src/grep.c:41:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/grep/grep/lib/getopt.h:136:12: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+  136 | extern int getopt ();
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unistd.h:513:6: note: conflicting prototype is here
+  513 | int      getopt(int, char * const [], const char *) __DARWIN_ALIAS(getopt);
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:51:7: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   51 |         error("Invalid mark letter", NULL_PARG);
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:42:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   42 | getumark(c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:84:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   84 |                         error("Cannot seek to end of file", NULL_PARG);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:97:13: warning: passing arguments to 'get_scrpos' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   97 |                 get_scrpos(&m->m_scrpos);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:115:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  115 |                         error("Mark not set", NULL_PARG);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:61:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   61 | getmark(c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:127:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  127 | badmark(c)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:195:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  195 |         public int badmark ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:146:12: warning: passing arguments to 'get_scrpos' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  146 |         get_scrpos(&scrpos);
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:137:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  137 | setmark(c)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:196:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  196 |         public void setmark ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:161:12: warning: passing arguments to 'get_scrpos' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  161 |         get_scrpos(&scrpos);
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:205:17: warning: passing arguments to 'edit_ifile' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  205 |                 if (edit_ifile(m->m_ifile))
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:209:10: warning: passing arguments to 'jump_loc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  209 |         jump_loc(scrpos.pos, scrpos.ln);
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:172:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  172 | gomark(c)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:198:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  198 |         public void gomark ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:231:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  231 |                 error("Mark not in current file", NULL_PARG);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:220:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  220 | markpos(c)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:199:18: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  199 |         public POSITION markpos ();
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:241:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  241 | unmark(ifile)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/mark.c:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:200:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  200 |         public void unmark ();
+      |                     ^
+21 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/optfunc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:88:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   88 |                 error("log file support is not available", NULL_PARG);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:94:21: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   94 |                 namelogfile = save(s);
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:99:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   99 |                         error("Input is not a pipe", NULL_PARG);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:104:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  104 |                         error("Log file is already in use", NULL_PARG);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:107:13: warning: passing arguments to 'skipsp' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  107 |                 s = skipsp(s);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:110:22: warning: passing arguments to 'lglob' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  110 |                 namelogfile = lglob(s);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:111:14: warning: passing arguments to 'use_logfile' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  111 |                 use_logfile(namelogfile);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:116:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  116 |                         error("No log file", NULL_PARG);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:120:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  120 |                         error("Log file \"%s\"", &parg);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:80:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   80 | opt_o(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:201:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  201 |         public void opt_o ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:130:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  130 | opt__O(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:202:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  202 |         public void opt__O ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:159:37: warning: passing arguments to 'getfraction' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  159 |                         jump_sline_fraction = getfraction(&s, "j", &err);
+      |                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:161:10: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  161 |                                 error("Invalid line fraction", NULL_PARG);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:166:22: warning: passing arguments to 'getnum' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  166 |                         int sline = getnum(&s, "j", &err);
+      |                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:168:10: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  168 |                                 error("Invalid line number", NULL_PARG);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:180:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  180 |                         error("Position target at screen line %d", &parg);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:190:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  190 |                         error("Position target at screen position %s", &parg);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:143:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  143 | opt_j(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:203:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  203 |         public void opt_j ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:224:38: warning: passing arguments to 'getfraction' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  224 |                         shift_count_fraction = getfraction(&s, "#", &err);
+      |                                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:226:10: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  226 |                                 error("Invalid column fraction", NULL_PARG);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:231:19: warning: passing arguments to 'getnum' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  231 |                         int hs = getnum(&s, "#", &err);
+      |                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:233:10: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  233 |                                 error("Invalid column number", NULL_PARG);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:245:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  245 |                         error("Horizontal shift %d columns", &parg);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:255:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  255 |                         error("Horizontal shift %s of screen width", &parg);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:208:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  208 | opt_shift(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:205:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  205 |         public void opt_shift ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:304:19: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  304 |                 tagoption = save(s);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:310:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  310 |                         error("tags support is not available", NULL_PARG);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:313:17: warning: passing arguments to 'skipsp' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  313 |                 findtag(skipsp(s));
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:313:10: warning: passing arguments to 'findtag' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  313 |                 findtag(skipsp(s));
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:322:16: warning: passing arguments to 'reedit_ifile' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  322 |                         reedit_ifile(save_ifile);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:325:15: warning: passing arguments to 'unsave_ifile' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  325 |                 unsave_ifile(save_ifile);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:326:11: warning: passing arguments to 'jump_loc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  326 |                 jump_loc(pos, jump_sline);
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:294:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  294 | opt_t(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:208:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  208 |         public void opt_t ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:344:14: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  344 |                 tags = save(s);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:347:13: warning: passing arguments to 'skipsp' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  347 |                 s = skipsp(s);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:350:15: warning: passing arguments to 'lglob' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  350 |                 tags = lglob(s);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:354:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  354 |                 error("Tags file \"%s\"", &parg);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:335:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  335 | opt__T(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:209:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  209 |         public void opt__T ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:380:26: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  380 |                         every_first_cmd = save(s);
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:384:11: warning: passing arguments to 'ungetcc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  384 |                         ungetcc(CHAR_END_COMMAND);
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:385:11: warning: passing arguments to 'ungetsc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  385 |                         ungetsc(s);
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:390:11: warning: passing arguments to 'ungetsc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  390 |                         ungetsc("/");
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:364:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  364 | opt_p(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:210:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  210 |         public void opt_p ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:425:16: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  425 |                 *proto = save(s);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:429:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  429 |                 error("%s", &parg);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:400:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  400 | opt__P(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:211:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  211 |         public void opt__P ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:450:17: warning: passing arguments to 'ch_setbufspace' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  450 |                 ch_setbufspace(bufspace);
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:439:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  439 | opt_b(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:212:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  212 |         public void opt_b ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:462:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  462 | opt_i(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:213:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  213 |         public void opt_i ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:497:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  497 |                 putstr("less ");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:498:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  498 |                 putstr(version);
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:499:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  499 |                 putstr(" (");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:504:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  504 |                 putstr("POSIX ");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:521:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  521 |                 putstr("regular expressions)\n");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:522:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  522 |                 putstr("Copyright (C) 1984-2016  Mark Nudelman\n\n");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:523:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  523 |                 putstr("less comes with NO WARRANTY, to the extent permitted by law.\n");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:524:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  524 |                 putstr("For information about the terms of redistribution,\n");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:525:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  525 |                 putstr("see the file named README in the less distribution.\n");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:526:9: warning: passing arguments to 'putstr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  526 |                 putstr("Homepage: http://www.greenwoodsoftware.com/less\n");
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:527:7: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  527 |                 quit(QUIT_OK);
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:482:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  482 | opt__V(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:214:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  214 |         public void opt__V ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:645:14: warning: passing arguments to 'skipsp' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  645 |                         s = skipsp(s);
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:650:14: warning: passing arguments to 'skipsp' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  650 |                         s = skipsp(s);
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:674:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  674 |                 error("%s", &p);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:626:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  626 | opt_x(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:216:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  216 |         public void opt_x ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:702:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  702 |                         error("-\" must be followed by 1 or 2 chars", NULL_PARG);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:716:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  716 |                 error("quotes %s", &parg);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:684:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  684 | opt_quote(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:217:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  217 |         public void opt_quote ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:735:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  735 |                 error("Use \"h\" for help", NULL_PARG);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:727:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  727 | opt_query(type, s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:218:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  218 |         public void opt_query ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:760:23: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  760 |         dashp_commands = save(s);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:756:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  756 | opt_dashp(type,s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/optfunc.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:301:15: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  301 |         public void opt_dashp ();
+      |                     ^
+87 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/option.c.o
+1 warning generated.
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:40:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   40 | opt_desc(o)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:61:28: warning: passing arguments to 'prchar' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   61 |         sprintf(buf, "-%s", prchar(c));
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:56:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   56 | propt(c)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:220:16: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  220 |         public char * propt ();
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:98:21: warning: passing arguments to a function without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   98 |                         (*pendopt->ofunc)(INIT, s);
+      |                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:102:29: warning: passing arguments to 'getnum' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  102 |                         *(pendopt->ovar) = getnum(&s, printopt, (int*)NULL);
+      |                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:150:17: warning: passing arguments to 'optstring' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  150 |                         s = optstring(s, &str, propt('+'), NULL);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:154:27: warning: passing arguments to 'save' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  154 |                                 every_first_cmd = save(str+1);
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:157:12: warning: passing arguments to 'ungetcc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  157 |                                 ungetcc(CHAR_END_COMMAND);
+      |                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:158:12: warning: passing arguments to 'ungetsc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  158 |                                 ungetsc(str);
+      |                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:203:15: warning: passing arguments to 'findopt' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  203 |                         o = findopt(optc);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:208:20: warning: passing arguments to 'findopt_name' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  208 |                         o = findopt_name(&optname, NULL, &err);
+      |                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:227:11: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  227 |                                         error("The %s option should not be followed by =",
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:245:10: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  245 |                                 error("%s is an ambiguous abbreviation (\"less --help\" for help)",
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:248:10: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  248 |                                 error("There is no %s option (\"less --help\" for help)",
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:266:29: warning: passing arguments to 'flip_triple' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  266 |                                 *(o->ovar) = flip_triple(o->odefault, lc);
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:286:17: warning: passing arguments to 'optstring' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  286 |                         s = optstring(s, &str, printopt, o->odesc[1]);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:296:23: warning: passing arguments to 'getnum' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  296 |                         *(o->ovar) = getnum(&s, printopt, (int*)NULL);
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:303:15: warning: passing arguments to a function without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  303 |                         (*o->ofunc)(INIT, str);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:70:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   70 | scan_option(s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:221:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  221 |         public void scan_option ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:335:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  335 |                 error("No such option", NULL_PARG);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:342:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  342 |                 error("Cannot change the %s option", &parg);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:349:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  349 |                 error("Cannot query the %s option", &parg);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:370:17: warning: passing arguments to 'repaint_hilite' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  370 |                 repaint_hilite(0);
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:408:29: warning: passing arguments to 'flip_triple' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  408 |                                 *(o->ovar) = flip_triple(*(o->ovar), lower);
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:414:29: warning: passing arguments to 'flip_triple' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  414 |                                 *(o->ovar) = flip_triple(o->odefault, lower);
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:427:10: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  427 |                                 error("Cannot use \"-+\" or \"--\" for a string option",
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:439:17: warning: passing arguments to 'getnum' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  439 |                                 num = getnum(&s, NULL, &err);
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:447:10: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  447 |                                 error("Can't use \"-!\" for a numeric option",
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:460:14: warning: passing arguments to a function without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  460 |                 (*o->ofunc)((how_toggle==OPT_NO_TOGGLE) ? QUERY : TOGGLE, s);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:479:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  479 |                         error(o->odesc[*(o->ovar)], NULL_PARG);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:487:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  487 |                         error(o->odesc[1], &parg);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:319:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  319 | toggle_option(o, lower, s, how_toggle)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:222:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  222 |         public void toggle_option ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:505:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  505 | flip_triple(val, lc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:27:12: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   27 | static int flip_triple();
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:519:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  519 | opt_has_param(o)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:223:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  223 |         public int opt_has_param ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:534:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  534 | opt_prompt(o)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:224:16: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  224 |         public char * opt_prompt ();
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:564:7: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  564 |         error("Value is required after %s", &parg);
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:559:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  559 | nostring(printopt)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:597:27: warning: passing arguments to 'ecalloc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  597 |         *p_str = (char *) ecalloc(strlen(s)+1, sizeof(char));
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:582:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  582 | optstring(s, p_str, printopt, validchars)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:26:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   26 | static char *optstring();
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:636:8: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  636 |                 error("Number is required after %s", &parg);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:622:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  622 | num_error(printopt, errp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:656:12: warning: passing arguments to 'skipsp' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  656 |         s = skipsp(*sp);
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:647:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  647 | getnum(sp, printopt, errp)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:227:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  227 |         public int getnum ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:693:12: warning: passing arguments to 'skipsp' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  693 |         s = skipsp(*sp);
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:684:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  684 | getfraction(sp, printopt, errp)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/option.c:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:228:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  228 |         public long getfraction ();
+      |                     ^
+[ 61%] Building C object src/external/grep/CMakeFiles/grep.dir/grep/src/grepmat.c.o
+[ 61%] Building C object src/external/grep/CMakeFiles/grep.dir/grep/src/kwset.c.o
+54 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/opttbl.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/grep/grep/src/kwset.c:94:34: warning: passing arguments to 'xmalloc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   94 |   kwset = (struct kwset *) malloc(sizeof (struct kwset));
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/opttbl.c:495:13: warning: passing arguments to 'lgetenv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  495 |         p = lgetenv("LESS_IS_MORE");
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/opttbl.c:507:17: warning: passing arguments to a function without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  507 |                         (*(o->ofunc))(INIT, (char *) NULL);
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/opttbl.c:515:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  515 | findopt(c)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/opttbl.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:231:26: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  231 |         public struct loption * findopt ();
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/opttbl.c:534:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  534 | is_optchar(c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/opttbl.c:586:18: warning: passing arguments to 'sprefix' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  586 |                                 len = sprefix(optname, oname->oname, uppercase);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/opttbl.c:553:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  553 | findopt_name(p_optname, p_oname, p_err)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/opttbl.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:232:26: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  232 |         public struct loption * findopt_name ();
+      |                                 ^
+8 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/os.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:147:9: warning: passing arguments to 'quit' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  147 |                                 quit(QUIT_ERROR);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:63:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   63 | iread(fd, buf, len)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:233:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  233 |         public int iread ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:241:22: warning: passing arguments to 'ecalloc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  241 |         m = (char *) ecalloc(len, sizeof(char));
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:226:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  226 | errno_message(filename)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:236:16: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  236 |         public char * errno_message ();
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:249:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  249 | muldiv(val, num, den)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:273:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  273 | percentage(num, den)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:237:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  237 |         public int percentage ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:283:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  283 | percent_pos(pos, percent, fraction)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/os.c:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:238:18: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  238 |         public POSITION percent_pos ();
+      |                         ^
+11 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/output.c.o
+1 warning generated.
+[ 61%] Building C object src/external/grep/CMakeFiles/grep.dir/grep/src/search.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:64:25: warning: passing arguments to 'gline' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   64 |         for (i = 0;  (c = gline(i, &a)) != '\0';  i++)
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:66:12: warning: passing arguments to 'at_switch' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   66 |                 at_switch(a);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:71:10: warning: passing arguments to 'putchr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   71 |                         putchr(c);
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:384:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  384 | putchr(c)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:242:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  242 |         public int putchr ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:438:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  438 | putstr(s)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:243:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  243 |         public void putstr ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:466:16: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  466 | TYPE_TO_A_FUNC(postoa, POSITION)
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:15:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:531:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  531 | void postoa();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:467:16: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  467 | TYPE_TO_A_FUNC(linenumtoa, LINENUM)
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:15:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:532:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  532 | void linenumtoa();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:468:16: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  468 | TYPE_TO_A_FUNC(inttoa, int)
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:15:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:533:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  533 | void inttoa();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:474:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  474 | iprint_int(num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:488:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  488 | iprint_linenum(num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:503:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  503 | less_printf(fmt, parg)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:561:10: warning: passing arguments to 'ungetcc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  561 |                 ungetcc(c);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:585:11: warning: passing arguments to 'at_enter' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  585 |                 at_enter(AT_STANDOUT);
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:570:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  570 | error(fmt, parg)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:245:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  245 |         public void error ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:631:10: warning: passing arguments to 'at_enter' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  631 |         at_enter(AT_STANDOUT);
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:625:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  625 | ierror(fmt, parg)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:246:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  246 |         public void ierror ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:644:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  644 | query(fmt, parg)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/output.c:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:247:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  247 |         public int query ();
+      |                    ^
+25 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/pattern.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:51:37: warning: passing arguments to 'ecalloc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   51 |         regex_t *comp = (regex_t *) ecalloc(1, sizeof(regex_t));
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:57:9: warning: passing arguments to 'error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   57 |                         error("Invalid pattern", NULL_PARG);
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | compile_pattern2(pattern, search_type, comp_pattern, show_error)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:143:46: warning: passing arguments to 'cvt_length' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  143 |                 cvt_pattern = (char*) ecalloc(1, cvt_length(strlen(pattern), CVT_TO_LC));
+      |                                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:143:32: warning: passing arguments to 'ecalloc' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  143 |                 cvt_pattern = (char*) ecalloc(1, cvt_length(strlen(pattern), CVT_TO_LC));
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:144:11: warning: passing arguments to 'cvt_text' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  144 |                 cvt_text(cvt_pattern, pattern, (int *)NULL, (int *)NULL, CVT_TO_LC);
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:131:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  131 | compile_pattern(pattern, search_type, comp_pattern)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:14:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:248:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  248 |         public int compile_pattern ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:156:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  156 | uncompile_pattern(pattern)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:14:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:249:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  249 |         public void uncompile_pattern ();
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:199:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  199 | valid_pattern(pattern)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:14:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:250:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  250 |         public int valid_pattern ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:217:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  217 | is_null_pattern(pattern)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:14:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:251:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  251 |         public int is_null_pattern ();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:248:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  248 | match(pattern, pattern_len, buf, buf_len, pfound, pend)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:289:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  289 | match_pattern(pattern, tpattern, line, line_len, sp, ep, notbol, search_type)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/pattern.c:14:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:252:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  252 |         public int match_pattern ();
+      |                    ^
+17 warnings generated.
+[ 61%] Building C object src/external/less/CMakeFiles/less.dir/less/position.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/position.c:39:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   39 | position(where)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/position.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/funcs.h:253:18: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  253 |         public POSITION position ();
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/position.c:60:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   60 | add_forw_pos(pos)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/position.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/less/less/less.h:528:

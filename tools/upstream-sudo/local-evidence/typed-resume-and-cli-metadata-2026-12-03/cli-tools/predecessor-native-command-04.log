@@ -1,0 +1,7 @@
+-- Install configuration: ""
+-- Install component: "cli"
+-- Installing: /tmp/darling-guest-metadata-4vvxp9kq/stage with spaces-3/tmp/darling-guest-metadata-4vvxp9kq/project-1/prefix with spaces/libexec/darling/usr/sbin/diskutil
+-- Installing: /tmp/darling-guest-metadata-4vvxp9kq/stage with spaces-3/tmp/darling-guest-metadata-4vvxp9kq/project-1/prefix with spaces/libexec/darling/usr/bin/ditto
+-- Installing: /tmp/darling-guest-metadata-4vvxp9kq/stage with spaces-3/tmp/darling-guest-metadata-4vvxp9kq/project-1/prefix with spaces/libexec/darling/usr/libexec/xip_extract_cpio
+-- Installing: /tmp/darling-guest-metadata-4vvxp9kq/stage with spaces-3/tmp/darling-guest-metadata-4vvxp9kq/project-1/prefix with spaces/libexec/darling/usr/bin/unxip
+-- Installing: /tmp/darling-guest-metadata-4vvxp9kq/stage with spaces-3/tmp/darling-guest-metadata-4vvxp9kq/project-1/prefix with spaces/libexec/darling/usr/bin/xtrace

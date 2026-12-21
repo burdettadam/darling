@@ -1,0 +1,13 @@
+Test project /workspace/scratch/4f20db6481f9/saved-id-cmake/build
+    Start 10: darlingserver_credential_operations
+1/4 Test #10: darlingserver_credential_operations ....   Passed    0.00 sec
+    Start 11: darlingserver_credential_pairs
+2/4 Test #11: darlingserver_credential_pairs .........   Passed    0.01 sec
+    Start 25: darlingserver_process_credentials
+3/4 Test #25: darlingserver_process_credentials ......   Passed    0.00 sec
+    Start 27: darlingserver_credential_taint_query
+4/4 Test #27: darlingserver_credential_taint_query ...   Passed    0.00 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.02 sec

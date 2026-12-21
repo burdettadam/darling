@@ -1,0 +1,10 @@
+{
+  "reviewer": "/root/saved_recovery/pcre_review",
+  "result": "approved_no_required_correction",
+  "files_reviewed": 7,
+  "bound_inputs_verified": 53,
+  "outputs_verified": 51,
+  "source_pin": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+  "final_cleanup_reviewed": true,
+  "new_normal_image_qualified": false
+}

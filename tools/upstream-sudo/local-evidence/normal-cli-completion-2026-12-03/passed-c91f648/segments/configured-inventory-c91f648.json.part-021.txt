@@ -1,0 +1,5046 @@
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/COMODOCertificationAuthority.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/COMODOCertificationAuthority.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/5a3f0ff8.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/5a3f0ff8.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/COMODOECCCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/COMODOECCCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/89c02a45.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/89c02a45.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/COMODORSACA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/COMODORSACA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/d4c339cb.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/d4c339cb.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Certainly Root E1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Certainly Root E1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/5fdd185d.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/5fdd185d.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Certainly Root R1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Certainly Root R1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/d96b65e2.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/d96b65e2.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Certigna.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Certigna.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/fde84897.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/fde84897.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Certum EC-384 CA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Certum EC-384 CA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/41a3f684.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/41a3f684.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Certum Trusted Network CA 2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Certum Trusted Network CA 2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/cb1c3204.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/cb1c3204.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Certum Trusted Root CA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Certum Trusted Root CA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/f8fc53da.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/f8fc53da.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Chunghwa-ROOTeCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Chunghwa-ROOTeCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/9d6523ce.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/9d6523ce.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/ComSign-Global.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/ComSign-Global.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/aecd90b3.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/aecd90b3.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Comodo_AAA_Certificate_Services.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Comodo_AAA_Certificate_Services.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/75680d2e.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/75680d2e.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/D-TRUST_Root_Class_3_CA_2_2009.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/D-TRUST_Root_Class_3_CA_2_2009.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/1df5a75f.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/1df5a75f.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/D-TRUST_Root_Class_3_CA_2_EV_2009.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/D-TRUST_Root_Class_3_CA_2_EV_2009.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/d7746a63.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/d7746a63.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DTrustRootCA3_2013.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DTrustRootCA3_2013.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/c6127c60.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/c6127c60.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCert SMIME ECC P384 Root G5.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCert SMIME ECC P384 Root G5.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/9eeb53aa.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/9eeb53aa.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCert SMIME RSA4096 Root G5.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCert SMIME RSA4096 Root G5.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/76763419.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/76763419.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCert TLS ECC P384 Root G5.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCert TLS ECC P384 Root G5.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/252252d2.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/252252d2.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCert TLS RSA4096 Root G5.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCert TLS RSA4096 Root G5.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/c44cc0c0.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/c44cc0c0.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCertAssuredIDRootCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCertAssuredIDRootCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/69105f4f.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/69105f4f.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCertAssuredIDRootG2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCertAssuredIDRootG2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/8d6437c3.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/8d6437c3.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCertAssuredIDRootG3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCertAssuredIDRootG3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/c491639e.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/c491639e.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCertGlobalRootCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCertGlobalRootCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/399e7759.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/399e7759.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCertGlobalRootG2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCertGlobalRootG2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/c90bc37d.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/c90bc37d.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCertGlobalRootG3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCertGlobalRootG3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/ed39abd0.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/ed39abd0.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCertHighAssuranceEVRootCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCertHighAssuranceEVRootCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/81b9768f.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/81b9768f.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/DigiCertTrustedRootG4.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/DigiCertTrustedRootG4.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/a2c66da8.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/a2c66da8.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Entrust Root Certification Authority - G4.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Entrust Root Certification Authority - G4.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/f0cd152c.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/f0cd152c.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/EntrustEVRoot.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/EntrustEVRoot.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/bf64f35b.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/bf64f35b.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/EntrustRoot-EC1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/EntrustRoot-EC1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/b3fb433b.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/b3fb433b.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/EntrustRoot-G2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/EntrustRoot-G2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/455f1b52.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/455f1b52.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Firmaprofesional-CIF-A62634068.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Firmaprofesional-CIF-A62634068.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/d16a5865.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/d16a5865.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GD-Class2-root.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GD-Class2-root.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/219d9499.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/219d9499.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GDCATrustAuthR5RootCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GDCATrustAuthR5RootCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/ab59055e.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/ab59055e.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GLOBALTRUST 2020.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GLOBALTRUST 2020.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/1ec40989.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/1ec40989.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GTS Root R1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GTS Root R1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/f013ecaf.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/f013ecaf.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GTS Root R2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GTS Root R2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/c559d742.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/c559d742.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GTS Root R3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GTS Root R3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/6b03dec0.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/6b03dec0.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GTS Root R4.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GTS Root R4.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/5acf816d.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/5acf816d.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GeoTrust Primary Certification Authority - G2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GeoTrust Primary Certification Authority - G2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/27af790d.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/27af790d.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GlobalSign Root CA - R6.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GlobalSign Root CA - R6.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/985c1f52.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/985c1f52.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GlobalSign Root E46.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GlobalSign Root E46.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/e7c037b4.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/e7c037b4.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GlobalSign Root R46.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GlobalSign Root R46.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/1b0f7e5c.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/1b0f7e5c.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GlobalSign Secure Mail Root E45.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GlobalSign Secure Mail Root E45.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/edd09502.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/edd09502.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GlobalSign Secure Mail Root R45.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GlobalSign Secure Mail Root R45.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/0d01cc9c.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/0d01cc9c.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GlobalSign-Root-R3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GlobalSign-Root-R3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/1e8e7201.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/1e8e7201.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GlobalSign-RootCA-2028exp.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GlobalSign-RootCA-2028exp.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/b0f3e76e.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/b0f3e76e.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GlobalSign.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GlobalSign.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/0d69c7e1.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/0d69c7e1.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GlobalSignRoot-R5.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GlobalSignRoot-R5.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/2add47b6.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/2add47b6.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/GoDaddyRootCertificateAuthorityG2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/GoDaddyRootCertificateAuthorityG2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/bc3f2570.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/bc3f2570.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/HARICA Client ECC Root CA 2021.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/HARICA Client ECC Root CA 2021.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/e915458f.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/e915458f.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/HARICA Client RSA Root CA 2021.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/HARICA Client RSA Root CA 2021.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/94bd6eb5.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/94bd6eb5.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/HARICA TLS ECC Root CA 2021.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/HARICA TLS ECC Root CA 2021.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/4c3982f2.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/4c3982f2.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/HARICA TLS RSA Root CA 2021.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/HARICA TLS RSA Root CA 2021.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/b92fd57f.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/b92fd57f.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/HaricaECCRootCA2015.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/HaricaECCRootCA2015.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/9479c8c3.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/9479c8c3.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/HaricaRootCA2015.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/HaricaRootCA2015.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/dc99f41e.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/dc99f41e.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/HiPKI Root CA - G1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/HiPKI Root CA - G1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/53a1b57a.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/53a1b57a.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Hongkong Post Root CA 3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Hongkong Post Root CA 3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/bd43e1dd.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/bd43e1dd.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/ISRG Root X2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/ISRG Root X2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/8794b4e3.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/8794b4e3.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/IdenTrust Commercial Root CA 1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/IdenTrust Commercial Root CA 1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/d18e9066.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/d18e9066.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/IdenTrust Public Sector Root CA 1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/IdenTrust Public Sector Root CA 1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/4be590e0.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/4be590e0.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Izenpe.com.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Izenpe.com.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/48a195d8.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/48a195d8.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/KamuSMSurum1CA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/KamuSMSurum1CA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/31188b5e.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/31188b5e.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Microsec e-Szigno Root CA 2009.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Microsec e-Szigno Root CA 2009.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/e8651083.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/e8651083.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Microsoft ECC Root Certificate Authority 2017.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Microsoft ECC Root Certificate Authority 2017.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/01419da9.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/01419da9.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Microsoft RSA Root Certificate Authority 2017.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Microsoft RSA Root Certificate Authority 2017.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/9591a472.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/9591a472.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/NAVER Global Root Certification Authority.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/NAVER Global Root Certification Authority.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/d39b0a2c.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/d39b0a2c.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/NetLockAranyClassGoldF.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/NetLockAranyClassGoldF.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/60afe812.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/60afe812.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/OISTE WISeKey Global Root GC CA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/OISTE WISeKey Global Root GC CA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/3c899c73.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/3c899c73.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Poland-Certum-CTNCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Poland-Certum-CTNCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/95aff9e3.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/95aff9e3.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SECOM SMIME RSA Root CA 2024.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SECOM SMIME RSA Root CA 2024.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/80ec830e.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/80ec830e.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SECOM TLS ECC Root CA 2024.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SECOM TLS ECC Root CA 2024.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/ee035825.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/ee035825.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SECOM TLS RSA Root CA 2024.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SECOM TLS RSA Root CA 2024.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/bb055c90.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/bb055c90.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SECOM-RootCA2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SECOM-RootCA2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/d59297b8.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/d59297b8.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SF-Class2-root.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SF-Class2-root.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/23f4c490.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/23f4c490.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SSL.com Client ECC Root CA 2022.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SSL.com Client ECC Root CA 2022.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/fd6aad52.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/fd6aad52.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SSL.com Client RSA Root CA 2022.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SSL.com Client RSA Root CA 2022.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/661273b5.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/661273b5.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SSL.com TLS ECC Root CA 2022.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SSL.com TLS ECC Root CA 2022.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/cbb3f32b.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/cbb3f32b.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SSL.com TLS RSA Root CA 2022.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SSL.com TLS RSA Root CA 2022.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/2c63f966.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/2c63f966.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SSL.comEVRootCAECC.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SSL.comEVRootCAECC.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/7892ad52.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/7892ad52.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SSL.comEVRootCARSAR2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SSL.comEVRootCARSAR2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/583d0756.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/583d0756.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SSL.comRootCAECC.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SSL.comRootCAECC.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/88950faa.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/88950faa.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SSL.comRootCARSA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SSL.comRootCARSA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/33ee480d.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/33ee480d.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Sectigo Public Email Protection Root E46.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Sectigo Public Email Protection Root E46.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/e101c867.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/e101c867.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Sectigo Public Email Protection Root R46.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Sectigo Public Email Protection Root R46.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/b7fe040a.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/b7fe040a.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Sectigo Public Server Authentication Root E46.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Sectigo Public Server Authentication Root E46.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/3afde786.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/3afde786.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Sectigo Public Server Authentication Root R46.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Sectigo Public Server Authentication Root R46.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/e071171e.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/e071171e.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Sectigo Public Time Stamping Root E46.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Sectigo Public Time Stamping Root E46.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/a5ccd190.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/a5ccd190.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Sectigo Public Time Stamping Root R46.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Sectigo Public Time Stamping Root R46.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/f5738a8f.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/f5738a8f.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Security Communication ECC RootCA1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Security Communication ECC RootCA1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/c7f1359b.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/c7f1359b.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/StarfieldRootCertificateAuthorityG2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/StarfieldRootCertificateAuthorityG2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/85cde254.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/85cde254.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/StarfieldServicesRootCertificateAuthorityG2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/StarfieldServicesRootCertificateAuthorityG2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/10531352.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/10531352.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SwissSign-Gold_G2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SwissSign-Gold_G2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/3c860d51.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/3c860d51.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/SwissSign-Silver_G2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/SwissSign-Silver_G2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/5046c355.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/5046c355.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/T-TeleSec GlobalRoot Class 2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/T-TeleSec GlobalRoot Class 2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/d06393bb.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/d06393bb.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/T-TeleSec GlobalRoot Class 3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/T-TeleSec GlobalRoot Class 3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/1e1eab7c.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/1e1eab7c.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/TWCARootCA-4096.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/TWCARootCA-4096.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/b0ed035a.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/b0ed035a.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Telia Root CA v2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Telia Root CA v2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/f058632f.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/f058632f.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/TeliaSoneraRootCAv1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/TeliaSoneraRootCAv1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/63a2c897.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/63a2c897.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Trustwave Global Certification Authority.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Trustwave Global Certification Authority.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/edcbddb5.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/edcbddb5.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Trustwave Global ECC P256 Certification Authority.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Trustwave Global ECC P256 Certification Authority.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/1ae85e5e.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/1ae85e5e.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Trustwave Global ECC P384 Certification Authority.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Trustwave Global ECC P384 Certification Authority.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/9aef356c.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/9aef356c.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Trustwave-STCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Trustwave-STCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/cf701eeb.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/cf701eeb.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/USERTrustECCCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/USERTrustECCCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/04f60c28.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/04f60c28.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/USERTrustRSACA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/USERTrustRSACA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/35105088.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/35105088.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/Unizeto-CertumCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/Unizeto-CertumCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/6e8bf996.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/6e8bf996.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/WISeKey-SHA2-owgrgbca.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/WISeKey-SHA2-owgrgbca.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/dfc0fe80.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/dfc0fe80.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/WISeKey-owgrgaca.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/WISeKey-owgrgaca.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/3a3b02ce.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/3a3b02ce.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/XGCA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/XGCA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/76579174.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/76579174.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/certSIGN ROOT CA G2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/certSIGN ROOT CA G2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/a9d40e02.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/a9d40e02.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/certSIGN ROOT CA.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/certSIGN ROOT CA.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/882de061.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/882de061.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/emSign ECC Root CA - G3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/emSign ECC Root CA - G3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/b74d2bd5.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/b74d2bd5.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/emSign Root CA - G1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/emSign Root CA - G1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/f459871d.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/f459871d.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/entrust2048.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/entrust2048.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/3e7271e8.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/3e7271e8.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/isrgrootx1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/isrgrootx1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/6187b673.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/6187b673.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/qvrca1g3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/qvrca1g3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/52b525c7.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/52b525c7.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/qvrca2.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/qvrca2.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/7a819ef2.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/7a819ef2.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/qvrca2g3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/qvrca2g3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/1f58a078.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/1f58a078.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/qvrca3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/qvrca3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/9339512a.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/9339512a.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/qvrca3g3.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/qvrca3g3.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/e442e424.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/e442e424.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/root_chambers-2008.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/root_chambers-2008.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/1eb37bdf.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/1eb37bdf.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/root_chambersign-2008.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/root_chambersign-2008.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/9f533518.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/9f533518.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/twca-root-1.crt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates/certs/twca-root-1.crt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/OpenSSL/certs/b7db1890.0",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/certs/b7db1890.0",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/bash",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/bash/bash",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "bash::@d41d68254607fe727254",
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 252,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/private/etc/bashrc",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bash/bashrc",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 257,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/private/etc/profile",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bash/profile",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 257,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/bash.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bash/bash-3.2/doc/bash.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 266,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/bashbug.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bash/bash-3.2/doc/bashbug.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 266,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "system",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/builtins.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bash/bash-3.2/doc/builtins.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 266,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]

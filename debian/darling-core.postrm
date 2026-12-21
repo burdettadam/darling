@@ -1,0 +1,56 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    remove|purge|disappear)
+        darling_root=${DPKG_ROOT:-}
+        darling_root=${darling_root%/}
+        darling_metadata="$darling_root/usr/share/darling/guest-metadata"
+        # postrm cannot rely on the removed Python/helper dependencies. Walk
+        # the fixed directory path in the shell and refuse redirects before
+        # entering it. dpkg serializes these package operations.
+        case "$darling_metadata" in
+            /*) ;;
+            *) echo "Darling package metadata: expected an absolute directory" >&2; exit 1 ;;
+        esac
+        darling_remaining=${darling_metadata#/}
+        darling_parent=
+        while [ -n "$darling_remaining" ]; do
+            darling_component=${darling_remaining%%/*}
+            case "$darling_component" in
+                ''|.|..) echo "Darling package metadata: expected a canonical directory" >&2; exit 1 ;;
+            esac
+            darling_parent="$darling_parent/$darling_component"
+            if [ -L "$darling_parent" ]; then
+                echo "Darling package metadata: refusing a symlink directory" >&2
+                exit 1
+            fi
+            if [ ! -e "$darling_parent" ]; then
+                exit 0
+            fi
+            if [ ! -d "$darling_parent" ]; then
+                echo "Darling package metadata: refusing a non-directory parent" >&2
+                exit 1
+            fi
+            case "$darling_remaining" in
+                */*) darling_remaining=${darling_remaining#*/} ;;
+                *) darling_remaining= ;;
+            esac
+        done
+        cd -P -- "$darling_metadata"
+        for darling_record in generation.manifest payloads.manifest; do
+            darling_path="./$darling_record"
+            if [ -L "$darling_path" ] || [ -d "$darling_path" ]; then
+                echo "Darling package metadata: refusing a nonregular completion record" >&2
+                exit 1
+            fi
+            if [ -e "$darling_path" ]; then
+                if [ ! -f "$darling_path" ]; then
+                    echo "Darling package metadata: refusing a nonregular completion record" >&2
+                    exit 1
+                fi
+                rm -- "$darling_path"
+            fi
+        done
+        ;;
+esac

@@ -9,6 +9,11 @@
 // spans are merged, so equal areas have equal lists. All coordinates are
 // computed in 32 bits and stored back as the shorts QuickDraw uses.
 #include <QD/QD.h>
+#include "QDLines.h"
+#include <CarbonCore/MacRecordHeap.h>
+#include "QDPortPrivate.h"
+#include "QDClassicRegion.h"
+#include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -43,8 +48,155 @@ static short clampShort(int32_t v) {
 	return v > 32767 ? 32767 : (v < -32768 ? -32768 : (short) v);
 }
 
+// Which handles are ours. NewRgn registers the handle it makes and DisposeRgn forgets it; any other handle that reaches a region
+// function (a resource, a handle the program made) holds classic region data, which is turned into the list of rectangles on its
+// first call (adopt), in the handle itself so that it stays the program's handle, and from then on it is registered too, as an
+// adopted one. A program may free an adopted handle with the Memory Manager (ReleaseResource) and the address may come back as
+// another handle, so an adopted entry also has to pass the block's own consistency check (marker, a size that fits the capacity)
+// to count. A handle whose size cannot be told (no record heap installed and not a handle of the Memory Manager) is never
+// converted: it is one of ours.
+enum { kListMarker = 0x5144 };
+enum { kOurs = 1, kAdopted = 2 };
+
+static pthread_mutex_t gRegistryLock = PTHREAD_MUTEX_INITIALIZER;
+static struct { void **handle; int kind; } *gRegistry; // open addressing, linear probing; handle NULL is empty, (void **) 1 a deleted entry
+static size_t gRegistryCapacity, gRegistryUsed;
+
+static size_t registryHash(void **h) {
+	uintptr_t v = (uintptr_t) h >> 3;
+	return (size_t) ((v ^ (v >> 17)) * 2654435761u);
+}
+
+static int registryFind(void **h, size_t *slot) {
+	if (!gRegistryCapacity)
+		return 0;
+	for (size_t i = registryHash(h) & (gRegistryCapacity - 1), n = 0; n < gRegistryCapacity; i = (i + 1) & (gRegistryCapacity - 1), n++) {
+		if (gRegistry[i].handle == h) { *slot = i; return 1; }
+		if (gRegistry[i].handle == NULL)
+			return 0;
+	}
+	return 0;
+}
+
+// Called with the lock held
+static void registryPut(void **h, int kind) {
+	size_t slot;
+	if (registryFind(h, &slot)) {
+		gRegistry[slot].kind = kind;
+		return;
+	}
+	if ((gRegistryUsed + 1) * 2 > gRegistryCapacity) {
+		size_t capacity = gRegistryCapacity ? gRegistryCapacity * 2 : 256;
+		__typeof__(gRegistry) table = calloc(capacity, sizeof *table);
+		if (!table)
+			return; // the handle stays unregistered: it is read as classic data when its block does not carry the marker
+		for (size_t i = 0; i < gRegistryCapacity; i++)
+			if (gRegistry[i].handle > (void **) 1) {
+				size_t j = registryHash(gRegistry[i].handle) & (capacity - 1);
+				while (table[j].handle)
+					j = (j + 1) & (capacity - 1);
+				table[j] = gRegistry[i];
+			}
+		free(gRegistry);
+		gRegistry = table;
+		gRegistryCapacity = capacity;
+		gRegistryUsed = 0;
+		for (size_t i = 0; i < capacity; i++)
+			if (table[i].handle)
+				gRegistryUsed++;
+	}
+	size_t i = registryHash(h) & (gRegistryCapacity - 1);
+	while (gRegistry[i].handle > (void **) 1)
+		i = (i + 1) & (gRegistryCapacity - 1);
+	if (gRegistry[i].handle == NULL)
+		gRegistryUsed++;
+	gRegistry[i].handle = h;
+	gRegistry[i].kind = kind;
+}
+
+static void registryForget(void **h) {
+	pthread_mutex_lock(&gRegistryLock);
+	size_t slot;
+	if (registryFind(h, &slot))
+		gRegistry[slot].handle = (void **) 1;
+	pthread_mutex_unlock(&gRegistryLock);
+}
+
+static int resizeHandle(RegionBlock **h, size_t size);
+
+// Whether the block is one that this file wrote: the marker, and a capacity that the block's size holds
+static int blockIsList(RegionBlock **h, long size) {
+	return (size_t) size >= sizeof(RegionBlock) && (*h)->reserved == kListMarker && (*h)->capacity >= 0 &&
+		(*h)->count >= 0 && (*h)->count <= (*h)->capacity &&
+		(size_t) size >= sizeof(RegionBlock) + (size_t) (*h)->capacity * sizeof(IRect);
+}
+
+static void adopt(RegionBlock **h) {
+	pthread_mutex_lock(&gRegistryLock);
+	size_t slot;
+	int known = registryFind((void **) h, &slot);
+	int kind = known ? gRegistry[slot].kind : 0;
+	pthread_mutex_unlock(&gRegistryLock);
+	if (kind == kOurs)
+		return;
+	long size = _RecordHandleBlockSize((void **) h);
+	if (size < 0 || !*h)
+		return;
+	if (kind == kAdopted && blockIsList(h, size))
+		return;
+	if (size < 10)
+		return;
+	struct QDClassicRect *rects = NULL;
+	int32_t count = 0;
+	if (QDClassicRegionDecode((const uint8_t *) *h, (size_t) size, &rects, &count) != 0) {
+		rects = NULL;
+		count = 0;
+	}
+	size_t capacity = count < 8 ? 8 : (size_t) count;
+	if (_RecordSetMMHandleSize((Handle) h, sizeof(RegionBlock) + capacity * sizeof(IRect)) != 0) {
+		free(rects);
+		return;
+	}
+	RegionBlock *block = *h;
+	memset(block, 0, sizeof(RegionBlock));
+	block->reserved = kListMarker;
+	block->capacity = (int32_t) capacity;
+	block->header.rgnSize = 10;
+	for (int32_t i = 0; i < count; i++)
+		block->rects[i] = (IRect) { rects[i].top, rects[i].left, rects[i].bottom, rects[i].right };
+	block->count = count;
+	free(rects);
+	if (count > 0) {
+		IRect b = block->rects[0];
+		for (int32_t i = 1; i < count; i++) {
+			if (block->rects[i].top < b.top) b.top = block->rects[i].top;
+			if (block->rects[i].left < b.left) b.left = block->rects[i].left;
+			if (block->rects[i].bottom > b.bottom) b.bottom = block->rects[i].bottom;
+			if (block->rects[i].right > b.right) b.right = block->rects[i].right;
+		}
+		block->header.rgnBBox = (Rect) { (short) b.top, (short) b.left, (short) b.bottom, (short) b.right };
+		size_t area = count <= 1 ? 10 : 10 + (size_t) count * 8;
+		block->header.rgnSize = area > 0xFFFF ? 0xFFFF : (UInt16) area;
+	}
+	pthread_mutex_lock(&gRegistryLock);
+	registryPut((void **) h, kAdopted);
+	pthread_mutex_unlock(&gRegistryLock);
+}
+
+// The one entry of every region function: the handle's block, as a list of rectangles.
 static RegionBlock **handleOf(RgnHandle rgn) {
-	return (RegionBlock **) rgn;
+	RegionBlock **h = (RegionBlock **) rgn;
+	if (h)
+		adopt(h);
+	return h;
+}
+
+// A handle that has a size to ask for is the Memory Manager's (a record of the installed heap, or the program's own), and is
+// resized and disposed of through its variants; the others are plain blocks.
+static int resizeHandle(RegionBlock **h, size_t size) {
+	if (_RecordHandleBlockSize((void **) h) >= 0)
+		return _RecordSetMMHandleSize((Handle) h, size);
+	return _RecordSetHandleSize((void **) h, size);
 }
 
 // Replaces the area of the region with the list (which the caller owns) and
@@ -55,11 +207,11 @@ static int store(RgnHandle rgn, const IRect *rects, int32_t count) {
 	RegionBlock *block = *h;
 	if (block->capacity < count) {
 		int32_t capacity = count < 8 ? 8 : count;
-		block = realloc(block, sizeof(RegionBlock) + (size_t) capacity * sizeof(IRect));
-		if (block == NULL)
+		// The block is the handle's: a handle of the record heap (a program's own code reads the header of a region)
+		if (resizeHandle(h, sizeof(RegionBlock) + (size_t) capacity * sizeof(IRect)) != 0)
 			return 0;
+		block = *h;
 		block->capacity = capacity;
-		*h = block;
 	}
 	if (count > 0)
 		memmove(block->rects, rects, (size_t) count * sizeof(IRect));
@@ -88,26 +240,28 @@ static int store(RgnHandle rgn, const IRect *rects, int32_t count) {
 }
 
 RgnHandle NewRgn(void) {
-	RegionBlock **h = malloc(sizeof(RegionBlock *));
+	RegionBlock **h = (RegionBlock **) _RecordNewHandle(sizeof(RegionBlock) + 8 * sizeof(IRect));
 	if (h == NULL)
 		return NULL;
-	RegionBlock *block = calloc(1, sizeof(RegionBlock) + 8 * sizeof(IRect));
-	if (block == NULL) {
-		free(h);
-		return NULL;
-	}
+	RegionBlock *block = *h;
+	block->reserved = kListMarker;
 	block->capacity = 8;
 	block->header.rgnSize = 10;
 	*h = block;
+	pthread_mutex_lock(&gRegistryLock);
+	registryPut((void **) h, kOurs);
+	pthread_mutex_unlock(&gRegistryLock);
 	return (RgnHandle) h;
 }
 
 void DisposeRgn(RgnHandle rgn) {
 	if (rgn == NULL)
 		return;
-	RegionBlock **h = handleOf(rgn);
-	free(*h);
-	free(h);
+	registryForget((void **) rgn);
+	if (_RecordHandleBlockSize((void **) rgn) >= 0)
+		_RecordDisposeMMHandle((Handle) rgn);
+	else
+		_RecordDisposeHandle((void **) rgn);
 }
 
 void SetEmptyRgn(RgnHandle rgn) {
@@ -495,6 +649,18 @@ Boolean RectInRgn(const Rect *r, RgnHandle rgn) {
 	return false;
 }
 
+// IsRegionRectangular: true when the region's area is its bounding rectangle, the empty region included. A region of one rectangle
+// is stored as one entry of the list, an empty one as none, so both are the cases the check accepts.
+// Not specified by the public reference, which only declares the function. Evidence: black-box observation on Mac OS X 10.14.4
+// (i386): a new region, an empty one, a rectangle (also with inverted corners), a union of a rectangle and one inside it and one
+// of two adjacent rectangles that make a rectangle answer true; a rectangle with a rectangular hole answers false.
+// Test: tests/src/qd_regions.c, "IsRegionRectangular".
+Boolean IsRegionRectangular(RgnHandle region) {
+	if (region == NULL)
+		return false;
+	return (*handleOf(region))->count <= 1;
+}
+
 Rect *GetRegionBounds(RgnHandle region, Rect *bounds) {
 	if (region == NULL) {
 		SetRect(bounds, 0, 0, 0, 0);
@@ -502,4 +668,323 @@ Rect *GetRegionBounds(RgnHandle region, Rect *bounds) {
 		*bounds = (*handleOf(region))->header.rgnBBox;
 	}
 	return bounds;
+}
+
+#pragma mark - Polygons, mapping and bitmaps
+
+typedef struct {
+	int top, bottom;     // the rows of the edge: top <= y < bottom
+	Boolean downRight;   // the x coordinate grows from the top end to the bottom end
+	int *leftmost;       // the leftmost pixel of the line of the edge in rows top..bottom
+} PolygonEdge;
+
+// The area enclosed by the polygon whose corners are the given points, as a list of one row high rectangles
+// in *out (malloc'ed). The last point joins the first. A row of the area runs between pairs of crossings, ordered by x
+// (the even-odd rule), and every edge of the polygon that is not horizontal has one crossing in each row from its top
+// end up to, not including, its bottom end. The crossing is the leftmost pixel that the line of the edge (the pixels
+// that QDLines.c gives) has in a row: the row itself for an edge whose x falls going down, and the row below for one
+// whose x grows; a span covers its first crossing and not its second. The even-odd rule, and a span that does not
+// cover its end, are what QuickDraw's regions of polygons show; the choice of the row is not documented.
+// QUIRK: which row's pixel is the crossing depends on the direction of the edge. Observed black-box on Mac OS X 10.14.4
+// (i386, tier 2) on 160 random polygons of three to six corners (self-intersecting ones included) and on right
+// triangles with all slopes up to 14 by 14, drawn with OpenPoly/PaintPoly. Test: tests/src/qd_polygons.c
+// (quirk_polygon_fill_follows_the_edge_direction)
+static int polygonRows(const Point *pts, int n, IRect **out, int32_t *outCount) {
+	*out = NULL;
+	*outCount = 0;
+	if (n < 3)
+		return 1;
+	PolygonEdge *edges = calloc((size_t) n, sizeof(PolygonEdge));
+	int *crossings = malloc((size_t) n * sizeof(int));
+	IRect *rows = NULL;
+	int32_t count = 0, capacity = 0;
+	int edgeCount = 0, ok = 1;
+	if (edges == NULL || crossings == NULL)
+		ok = 0;
+	for (int i = 0; ok && i < n; i++) {
+		Point a = pts[i], b = pts[(i + 1) % n];
+		if (a.v == b.v)
+			continue;
+		if (a.v > b.v) {
+			Point t = a; a = b; b = t;
+		}
+		PolygonEdge *e = &edges[edgeCount];
+		e->top = a.v;
+		e->bottom = b.v;
+		e->downRight = b.h > a.h;
+		e->leftmost = malloc((size_t) (b.v - a.v + 1) * sizeof(int));
+		if (e->leftmost == NULL || !QDLineRowLeftmost(a.h, a.v, b.h, b.v, e->leftmost)) {
+			free(e->leftmost);
+			e->leftmost = NULL;
+			ok = 0;
+			break;
+		}
+		edgeCount++;
+	}
+	if (ok && edgeCount > 0) {
+		int top = edges[0].top, bottom = edges[0].bottom;
+		for (int i = 1; i < edgeCount; i++) {
+			if (edges[i].top < top) top = edges[i].top;
+			if (edges[i].bottom > bottom) bottom = edges[i].bottom;
+		}
+		for (int y = top; ok && y < bottom; y++) {
+			int m = 0;
+			for (int i = 0; i < edgeCount; i++)
+				if (y >= edges[i].top && y < edges[i].bottom)
+					crossings[m++] = edges[i].leftmost[y - edges[i].top + (edges[i].downRight ? 1 : 0)];
+			qsort(crossings, (size_t) m, sizeof(int), compareInt);
+			for (int k = 0; k + 1 < m; k += 2) {
+				if (crossings[k + 1] <= crossings[k])
+					continue;
+				if (count == capacity) {
+					capacity = capacity ? capacity * 2 : 64;
+					IRect *grown = realloc(rows, (size_t) capacity * sizeof(IRect));
+					if (grown == NULL) {
+						ok = 0;
+						break;
+					}
+					rows = grown;
+				}
+				rows[count++] = (IRect) {y, crossings[k], y + 1, crossings[k + 1]};
+			}
+		}
+	}
+	for (int i = 0; edges != NULL && i < n; i++)
+		free(edges[i].leftmost);
+	free(edges);
+	free(crossings);
+	if (!ok) {
+		free(rows);
+		return 0;
+	}
+	*out = rows;
+	*outCount = count;
+	return 1;
+}
+
+// Combines the polygon (see polygonRows) into the region with the exclusive or: where a shape is drawn twice nothing is
+// left, as the outlines of a region that is defined with OpenRgn combine.
+__attribute__((visibility("hidden")))
+void QDRegionXorPolygon(RgnHandle acc, const Point *pts, int n) {
+	if (acc == NULL)
+		return;
+	IRect *rows;
+	int32_t rowCount;
+	if (!polygonRows(pts, n, &rows, &rowCount) || rowCount == 0) {
+		free(rows);
+		return;
+	}
+	IRect *shape = NULL;
+	int32_t shapeCount = 0;
+	RegionBlock *a = *handleOf(acc);
+	IRect *result = NULL;
+	int32_t resultCount = 0;
+	if (combine(rows, rowCount, NULL, 0, OpUnion, &shape, &shapeCount) &&
+			combine(a->rects, a->count, shape, shapeCount, OpXor, &result, &resultCount))
+		store(acc, result, resultCount);
+	free(rows);
+	free(shape);
+	free(result);
+}
+
+// The distance of v from the source's start, scaled and rounded to the nearest, halves away from zero.
+// Makes the region from the spans of its rows (the shapes of ovals, round rectangles and arcs): row i, at the vertical position
+// top + i, covers runs[i][0] up to but not including runs[i][1] and the same of runs[i][2], runs[i][3]; a span is empty when its end
+// is not after its start. Rows that follow each other with the same spans are one band of the region.
+void QDRegionSetRows(RgnHandle rgn, int top, int rows, const int (*runs)[4]) {
+	IRect *rects = rows > 0 ? malloc((size_t) rows * 2 * sizeof(IRect)) : NULL;
+	int32_t count = 0, previous = 0;   // the rectangles of the previous row are the last `previous` ones
+	int previousRow = -2;
+	for (int i = 0; rects && i < rows; i++) {
+		int n = 0, start[2], end[2];
+		for (int k = 0; k < 2; k++)
+			if (runs[i][2 * k + 1] > runs[i][2 * k]) {
+				start[n] = runs[i][2 * k];
+				end[n] = runs[i][2 * k + 1];
+				n++;
+			}
+		if (n == 0)
+			continue;
+		int same = previousRow == i - 1 && previous == n;
+		for (int k = 0; same && k < n; k++)
+			same = rects[count - n + k].left == start[k] && rects[count - n + k].right == end[k];
+		if (same) {
+			for (int k = 0; k < n; k++)
+				rects[count - n + k].bottom = top + i + 1;
+		} else {
+			for (int k = 0; k < n; k++) {
+				rects[count].top = top + i;
+				rects[count].bottom = top + i + 1;
+				rects[count].left = start[k];
+				rects[count].right = end[k];
+				count++;
+			}
+		}
+		previous = n;
+		previousRow = i;
+	}
+	if (rows > 0 && !rects)
+		return;
+	store(rgn, rects, count);
+	free(rects);
+}
+
+static int32_t scaled(int32_t v, int32_t from, int32_t srcSize, int32_t dstSize) {
+	int64_t num = (int64_t) (v - from) * dstSize;
+	int64_t half = srcSize / 2;
+	int64_t q = num >= 0 ? (num + half) / srcSize : -((-num + half) / srcSize);
+	return (int32_t) q;
+}
+
+// QUIRK: a source rectangle without width or height maps every coordinate of that axis to the destination's
+// start. Not documented. Evidence: black-box observation on Mac OS X 10.14.4 (tier 2): MapPt from an empty
+// rectangle to 0,0,10,10 leaves a point of 5,5 at 0,0. Test: tests/src/qd_region_define.c
+// (quirk_map_from_an_empty_rectangle)
+static void mapAxis(short *v, short srcLo, short srcHi, short dstLo, short dstHi) {
+	if (srcHi == srcLo)
+		*v = dstLo;
+	else
+		*v = clampShort((int32_t) dstLo + scaled(*v, srcLo, srcHi - srcLo, dstHi - dstLo));
+}
+
+void MapPt(Point *pt, const Rect *srcRect, const Rect *dstRect) {
+	if (pt == NULL || srcRect == NULL || dstRect == NULL)
+		return;
+	mapAxis(&pt->h, srcRect->left, srcRect->right, dstRect->left, dstRect->right);
+	mapAxis(&pt->v, srcRect->top, srcRect->bottom, dstRect->top, dstRect->bottom);
+}
+
+void MapRect(Rect *r, const Rect *srcRect, const Rect *dstRect) {
+	if (r == NULL || srcRect == NULL || dstRect == NULL)
+		return;
+	Point topLeft = {r->top, r->left}, bottomRight = {r->bottom, r->right};
+	MapPt(&topLeft, srcRect, dstRect);
+	MapPt(&bottomRight, srcRect, dstRect);
+	r->top = topLeft.v;
+	r->left = topLeft.h;
+	r->bottom = bottomRight.v;
+	r->right = bottomRight.h;
+}
+
+// QUIRK: ScalePt takes the size the result keeps at least one for a positive one, and gives 0 for a size of 0 or
+// less. Not documented. Evidence: black-box observation on Mac OS X 10.14.4 (tier 2): scaling 1 by 3/7 gives 1,
+// scaling -3 by 6/4 gives 0. A source rectangle without width or height leaves the axis as it was.
+// Test: tests/src/qd_region_define.c (quirk_scale_pt_keeps_a_positive_size)
+static void scaleAxis(short *v, short srcSize, short dstSize) {
+	if (*v <= 0) {
+		*v = 0;
+		return;
+	}
+	if (srcSize == 0)
+		return;
+	int64_t num = (int64_t) *v * dstSize;
+	int64_t q = (num + srcSize / 2) / srcSize;
+	*v = clampShort((int32_t) (q < 1 ? 1 : q));
+}
+
+void ScalePt(Point *pt, const Rect *srcRect, const Rect *dstRect) {
+	if (pt == NULL || srcRect == NULL || dstRect == NULL)
+		return;
+	scaleAxis(&pt->h, (short) (srcRect->right - srcRect->left), (short) (dstRect->right - dstRect->left));
+	scaleAxis(&pt->v, (short) (srcRect->bottom - srcRect->top), (short) (dstRect->bottom - dstRect->top));
+}
+
+// Maps every edge of the region's rectangles; rectangles that end up without area vanish.
+void MapRgn(RgnHandle rgn, const Rect *srcRect, const Rect *dstRect) {
+	if (rgn == NULL || srcRect == NULL || dstRect == NULL)
+		return;
+	RegionBlock *block = *handleOf(rgn);
+	int32_t count = block->count;
+	if (count == 0)
+		return;
+	IRect *mapped = malloc((size_t) count * sizeof(IRect));
+	if (mapped == NULL)
+		return;
+	int32_t kept = 0;
+	for (int32_t i = 0; i < count; i++) {
+		Rect r = {clampShort(block->rects[i].top), clampShort(block->rects[i].left),
+			clampShort(block->rects[i].bottom), clampShort(block->rects[i].right)};
+		MapRect(&r, srcRect, dstRect);
+		if (r.right > r.left && r.bottom > r.top)
+			mapped[kept++] = (IRect) {r.top, r.left, r.bottom, r.right};
+	}
+	IRect *canonical = NULL;
+	int32_t canonicalCount = 0;
+	if (combine(mapped, kept, NULL, 0, OpUnion, &canonical, &canonicalCount))
+		store(rgn, canonical, canonicalCount);
+	free(mapped);
+	free(canonical);
+}
+
+// The set bits of a one bit per pixel BitMap are the area. The bits to the right of the bounds are ignored.
+OSErr BitMapToRegion(RgnHandle region, const BitMap *bMap) {
+	if (region == NULL || bMap == NULL)
+		return paramErr;
+#ifndef __LP64__
+	if ((bMap->rowBytes & 0x8000) != 0) {
+		// A pixel map is a BitMap when it is one bit deep (Inside Macintosh: Imaging With QuickDraw, "BitMapToRegion"). A deeper one
+		// is refused with pixmapTooDeepErr in the Classic environment, whose programs are written against that documentation.
+		// QUIRK: in 32-bit code of Mac OS X a pixel map deeper than one bit (a depth of 0 included) is refused with paramErr (-50),
+		// not with pixmapTooDeepErr; one bit deep is accepted; in 64-bit code the flag is ignored. Not documented. Evidence:
+		// black-box observation on Mac OS X 10.14.4 (i386 and x86_64, tier 2), vd-upstream/mac-probes/g8/bm2rgn.py (result in
+		// bm2rgn.148.txt: depth 1 gives 0, depths 0, 2, 4, 8, 16 and 32 give -50).
+		// Test: tests/src/qd_region_define.c (quirk_bitmap_to_region_arguments), tests/ppc-appservices/qdb2r.c (the classic answer)
+		if (((const PixMap *) bMap)->pixelSize != 1)
+			return _QDIsClassicEnvironment() ? (OSErr) -148 : paramErr;
+	}
+#endif
+	SetEmptyRgn(region);
+	int32_t rowBytes = bMap->rowBytes & 0x3FFF;
+	int32_t width = bMap->bounds.right - bMap->bounds.left, height = bMap->bounds.bottom - bMap->bounds.top;
+	if (rowBytes == 0 || width <= 0 || height <= 0 || bMap->baseAddr == NULL)
+		return noErr;
+	if (width > rowBytes * 8)
+		width = rowBytes * 8;
+	IRect *rows = NULL;
+	int32_t count = 0, capacity = 0;
+	for (int32_t y = 0; y < height; y++) {
+		const unsigned char *row = (const unsigned char *) bMap->baseAddr + (size_t) y * rowBytes;
+		int32_t x = 0;
+		while (x < width) {
+			while (x < width && !((row[x >> 3] >> (7 - (x & 7))) & 1))
+				x++;
+			int32_t start = x;
+			while (x < width && ((row[x >> 3] >> (7 - (x & 7))) & 1))
+				x++;
+			if (x > start) {
+				if (count == capacity) {
+					capacity = capacity ? capacity * 2 : 64;
+					IRect *grown = realloc(rows, (size_t) capacity * sizeof(IRect));
+					if (grown == NULL) {
+						free(rows);
+						return memFullErr;
+					}
+					rows = grown;
+				}
+				rows[count++] = (IRect) {bMap->bounds.top + y, bMap->bounds.left + start,
+					bMap->bounds.top + y + 1, bMap->bounds.left + x};
+			}
+		}
+	}
+	IRect *canonical = NULL;
+	int32_t canonicalCount = 0;
+	OSErr result = noErr;
+	if (combine(rows, count, NULL, 0, OpUnion, &canonical, &canonicalCount))
+		store(region, canonical, canonicalCount);
+	else
+		result = memFullErr;
+	free(rows);
+	free(canonical);
+	return result;
+}
+
+Boolean EqualPt(Point a, Point b) {
+	return a.h == b.h && a.v == b.v;
+}
+
+void Pt2Rect(Point pt1, Point pt2, Rect *dstRect) {
+	dstRect->top = pt1.v < pt2.v ? pt1.v : pt2.v;
+	dstRect->left = pt1.h < pt2.h ? pt1.h : pt2.h;
+	dstRect->bottom = pt1.v > pt2.v ? pt1.v : pt2.v;
+	dstRect->right = pt1.h > pt2.h ? pt1.h : pt2.h;
 }

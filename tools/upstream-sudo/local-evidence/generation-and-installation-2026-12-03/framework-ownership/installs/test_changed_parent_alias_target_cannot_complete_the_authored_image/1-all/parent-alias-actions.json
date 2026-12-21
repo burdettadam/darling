@@ -1,0 +1,50 @@
+[
+  {
+    "script": "cmake_install.cmake",
+    "count": 1
+  },
+  {
+    "script": "frameworks/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "children/SharedFileList/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "children/SearchKit/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "children/OSServices/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "children/Metadata/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "children/LaunchServices/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "children/FSEvents/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "children/DictionaryServices/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "children/CarbonCore/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "children/AE/cmake_install.cmake",
+    "count": 0
+  },
+  {
+    "script": "frameworks/System/cmake_install.cmake",
+    "count": 0
+  }
+]

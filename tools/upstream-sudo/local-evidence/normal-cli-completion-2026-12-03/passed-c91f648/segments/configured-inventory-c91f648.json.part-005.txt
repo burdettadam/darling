@@ -1,0 +1,5267 @@
+      "id": "iosim::@48faa8bb2e398881baf8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/iosim.tproj",
+      "build_directory": "src/external/system_cmds/iosim.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/iosim.tproj/iosim",
+          "exists": true,
+          "bytes": 30576
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "iostat",
+      "id": "iostat::@cd166dcb283ba47407b1",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/iostat.tproj",
+      "build_directory": "src/external/system_cmds/iostat.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/iostat.tproj/iostat",
+          "exists": true,
+          "bytes": 25248
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ipcrm",
+      "id": "ipcrm::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/ipcrm",
+          "exists": true,
+          "bytes": 14272
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "iprofiler_shim",
+      "id": "iprofiler_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/iprofiler",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "job_forward_xtrace_mig",
+      "id": "job_forward_xtrace_mig::@8a5502eb521851ead8f3",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/launchd/src",
+      "build_directory": "src/launchd/src",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/launchd/src/libjob_forward_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8768
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "job_reply_xtrace_mig",
+      "id": "job_reply_xtrace_mig::@8a5502eb521851ead8f3",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/launchd/src",
+      "build_directory": "src/launchd/src",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/launchd/src/libjob_reply_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8848
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "job_xtrace_mig",
+      "id": "job_xtrace_mig::@49cb566b1e84f4519976",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/launchd/liblaunch",
+      "build_directory": "src/launchd/liblaunch",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/launchd/liblaunch/libjob_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 21920
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "join",
+      "id": "join::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/join",
+          "exists": true,
+          "bytes": 23696
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "jot",
+      "id": "jot::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/jot",
+          "exists": true,
+          "bytes": 18960
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "kdumpd",
+      "id": "kdumpd::@44a82a222ddda034035c",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/network_cmds/kdumpd.tproj",
+      "build_directory": "src/external/network_cmds/kdumpd.tproj",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/network_cmds/kdumpd.tproj/kdumpd",
+          "exists": true,
+          "bytes": 27648
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "kernel_mig_generate",
+      "id": "kernel_mig_generate::@2c009426ecc261f1d872",
+      "type": "UTILITY",
+      "source_directory": "src/external/darlingserver/duct-tape",
+      "build_directory": "src/external/darlingserver/duct-tape",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "kextmanager_mig_xtrace_mig",
+      "id": "kextmanager_mig_xtrace_mig::@8a1aaa866c7974acbdca",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/IOKitUser/libkextmanager_mig_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 9392
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "kextmanager_xtrace_mig",
+      "id": "kextmanager_xtrace_mig::@d9bef55858cb1ee1d8f2",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/system_cmds/reboot.tproj",
+      "build_directory": "src/external/system_cmds/reboot.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/reboot.tproj/libkextmanager_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 9376
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "keymgr",
+      "id": "keymgr::@aa193dffcf04563a96f6",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/keymgr",
+      "build_directory": "src/external/keymgr",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/keymgr/libkeymgr.dylib",
+          "exists": true,
+          "bytes": 10528
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/system"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/system"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "keymgr_firstpass",
+      "id": "keymgr_firstpass::@aa193dffcf04563a96f6",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/keymgr",
+      "build_directory": "src/external/keymgr",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/keymgr/libkeymgr_firstpass.dylib",
+          "exists": true,
+          "bytes": 10528
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "keymgr_obj",
+      "id": "keymgr_obj::@aa193dffcf04563a96f6",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/keymgr",
+      "build_directory": "src/external/keymgr",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/keymgr/CMakeFiles/keymgr_obj.dir/keymgr.c.o",
+          "exists": true,
+          "bytes": 4104
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "keymgr_static",
+      "id": "keymgr_static::@aa193dffcf04563a96f6",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/keymgr",
+      "build_directory": "src/external/keymgr",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/keymgr/libkeymgr_static.a",
+          "exists": true,
+          "bytes": 4680
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "kill",
+      "id": "kill::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/kill",
+          "exists": true,
+          "bytes": 18640
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "killall",
+      "id": "killall::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/killall",
+          "exists": true,
+          "bytes": 24000
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "kpgo",
+      "id": "kpgo::@98dbab6a5de1dc969548",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/kpgo.tproj",
+      "build_directory": "src/external/system_cmds/kpgo.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/kpgo.tproj/kpgo",
+          "exists": true,
+          "bytes": 13632
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "kqueue",
+      "id": "kqueue::@fed4f47af538325b0e09",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libkqueue",
+      "build_directory": "src/external/libkqueue",
+      "default_all": true,
+      "compile_entries": 19,
+      "artifacts": [
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/filter.c.o",
+          "exists": true,
+          "bytes": 24416
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/kevent.c.o",
+          "exists": true,
+          "bytes": 36216
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/knote.c.o",
+          "exists": true,
+          "bytes": 35712
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/kqueue.c.o",
+          "exists": true,
+          "bytes": 31120
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/map.c.o",
+          "exists": true,
+          "bytes": 11912
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/memorystatus.c.o",
+          "exists": true,
+          "bytes": 10664
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/fs.c.o",
+          "exists": true,
+          "bytes": 15480
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/machport.c.o",
+          "exists": true,
+          "bytes": 53936
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/platform.c.o",
+          "exists": true,
+          "bytes": 38944
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/proc.c.o",
+          "exists": true,
+          "bytes": 27096
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/read.c.o",
+          "exists": true,
+          "bytes": 23440
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/signal.c.o",
+          "exists": true,
+          "bytes": 26760
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/timer.c.o",
+          "exists": true,
+          "bytes": 28256
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/user.c.o",
+          "exists": true,
+          "bytes": 19576
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/vnode.c.o",
+          "exists": true,
+          "bytes": 28632
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/write.c.o",
+          "exists": true,
+          "bytes": 20360
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/posix/platform.c.o",
+          "exists": true,
+          "bytes": 14176
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/darling/kq_alloc.c.o",
+          "exists": true,
+          "bytes": 13384
+        },
+        {
+          "path": "src/external/libkqueue/CMakeFiles/kqueue.dir/src/darling/listenregistry.c.o",
+          "exists": true,
+          "bytes": 6712
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "lam",
+      "id": "lam::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/lam",
+          "exists": true,
+          "bytes": 13984
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "last",
+      "id": "last::@c8ec12be58958d53f831",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/adv_cmds",
+      "build_directory": "src/external/adv_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/adv_cmds/last",
+          "exists": true,
+          "bytes": 20384
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lastcomm",
+      "id": "lastcomm::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/lastcomm",
+          "exists": true,
+          "bytes": 18848
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "latency",
+      "id": "latency::@e83ab9e7f047cefd725b",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/latency.tproj",
+      "build_directory": "src/external/system_cmds/latency.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/latency.tproj/latency",
+          "exists": true,
+          "bytes": 48496
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "launch",
+      "id": "launch::@49cb566b1e84f4519976",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/launchd/liblaunch",
+      "build_directory": "src/launchd/liblaunch",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/launchd/liblaunch/liblaunch.dylib",
+          "exists": true,
+          "bytes": 75888
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/lib/system"
+          },
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/lib/system"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "launch_firstpass",
+      "id": "launch_firstpass::@49cb566b1e84f4519976",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/launchd/liblaunch",
+      "build_directory": "src/launchd/liblaunch",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/launchd/liblaunch/liblaunch_firstpass.dylib",
+          "exists": true,
+          "bytes": 78192
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launch_obj",
+      "id": "launch_obj::@49cb566b1e84f4519976",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/launchd/liblaunch",
+      "build_directory": "src/launchd/liblaunch",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/launchd/liblaunch/CMakeFiles/launch_obj.dir/libbootstrap.c.o",
+          "exists": true,
+          "bytes": 24696
+        },
+        {
+          "path": "src/launchd/liblaunch/CMakeFiles/launch_obj.dir/liblaunch.c.o",
+          "exists": true,
+          "bytes": 74576
+        },
+        {
+          "path": "src/launchd/liblaunch/CMakeFiles/launch_obj.dir/libvproc.c.o",
+          "exists": true,
+          "bytes": 76440
+        },
+        {
+          "path": "src/launchd/liblaunch/CMakeFiles/launch_obj.dir/jobUser.c.o",
+          "exists": true,
+          "bytes": 80648
+        },
+        {
+          "path": "src/launchd/liblaunch/CMakeFiles/launch_obj.dir/helperServer.c.o",
+          "exists": true,
+          "bytes": 7672
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launchctl",
+      "id": "launchctl::@b7e28f947834f72066b0",
+      "type": "EXECUTABLE",
+      "source_directory": "src/launchd/support",
+      "build_directory": "src/launchd/support",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/launchd/support/launchctl",
+          "exists": true,
+          "bytes": 79232
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "launchd",
+      "id": "launchd::@8a5502eb521851ead8f3",
+      "type": "EXECUTABLE",
+      "source_directory": "src/launchd/src",
+      "build_directory": "src/launchd/src",
+      "default_all": true,
+      "compile_entries": 15,
+      "artifacts": [
+        {
+          "path": "src/launchd/src/launchd",
+          "exists": true,
+          "bytes": 217360
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "launcher_env_test",
+      "id": "launcher_env_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_env_test",
+          "exists": true,
+          "bytes": 45944
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_hostlink_test",
+      "id": "launcher_hostlink_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_hostlink_test",
+          "exists": true,
+          "bytes": 39712
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_ids_test",
+      "id": "launcher_ids_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_ids_test",
+          "exists": true,
+          "bytes": 45160
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_locale_test",
+      "id": "launcher_locale_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_locale_test",
+          "exists": true,
+          "bytes": 62920
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_mode_test",
+      "id": "launcher_mode_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_mode_test",
+          "exists": true,
+          "bytes": 67944
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_openargs_test",
+      "id": "launcher_openargs_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_openargs_test",
+          "exists": true,
+          "bytes": 26744
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_path_test",
+      "id": "launcher_path_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_path_test",
+          "exists": true,
+          "bytes": 27184
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_prefix_state_test",
+      "id": "launcher_prefix_state_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_prefix_state_test",
+          "exists": true,
+          "bytes": 33832
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_prefix_test",
+      "id": "launcher_prefix_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_prefix_test",
+          "exists": true,
+          "bytes": 41704
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_profile_prefix_test",
+      "id": "launcher_profile_prefix_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_profile_prefix_test",
+          "exists": true,
+          "bytes": 23800
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_pulse_test",
+      "id": "launcher_pulse_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_pulse_test",
+          "exists": true,
+          "bytes": 40824
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_rootless_ns_test",
+      "id": "launcher_rootless_ns_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_rootless_ns_test",
+          "exists": true,
+          "bytes": 62408
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_server_test",
+      "id": "launcher_server_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_server_test",
+          "exists": true,
+          "bytes": 82176
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launcher_tmp_test",
+      "id": "launcher_tmp_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/launcher_tmp_test",
+          "exists": true,
+          "bytes": 47528
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "launchproxy",
+      "id": "launchproxy::@b7e28f947834f72066b0",
+      "type": "EXECUTABLE",
+      "source_directory": "src/launchd/support",
+      "build_directory": "src/launchd/support",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/launchd/support/launchproxy",
+          "exists": true,
+          "bytes": 19104
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "launchservicesd",
+      "id": "launchservicesd::@4760dbd059833af52826",
+      "type": "EXECUTABLE",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/launchservicesd",
+          "exists": true,
+          "bytes": 49920
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/System/Library/CoreServices"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lazydylib1",
+      "id": "lazydylib1::@b95ea73694ae632f9781",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/csu",
+      "build_directory": "src/external/csu",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/csu/liblazydylib1.a",
+          "exists": true,
+          "bytes": 3696
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "ld_shim",
+      "id": "ld_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/ld",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "leave",
+      "id": "leave::@f70d7455b4e465e40cb8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/misc_cmds",
+      "build_directory": "src/external/misc_cmds",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/misc_cmds/leave",
+          "exists": true,
+          "bytes": 13712
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "less",
+      "id": "less::@733092ac1c551560b518",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/less",
+      "build_directory": "src/external/less",
+      "default_all": true,
+      "compile_entries": 33,
+      "artifacts": [
+        {
+          "path": "src/external/less/less",
+          "exists": true,
+          "bytes": 225152
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lessecho",
+      "id": "lessecho::@733092ac1c551560b518",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/less",
+      "build_directory": "src/external/less",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/less/lessecho",
+          "exists": true,
+          "bytes": 18304
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lex_shim",
+      "id": "lex_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/lex",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "libc-compat",
+      "id": "libc-compat::@e7ba5922dddac800cfa6",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/compat-43",
+      "build_directory": "src/external/libc/compat-43",
+      "default_all": true,
+      "compile_entries": 12,
+      "artifacts": [
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/setregid.c.o",
+          "exists": true,
+          "bytes": 3256
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/setreuid.c.o",
+          "exists": true,
+          "bytes": 3256
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/sigaltstk.c.o",
+          "exists": true,
+          "bytes": 2648
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/sigcompat.c.o",
+          "exists": true,
+          "bytes": 7800
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/creat.c.o",
+          "exists": true,
+          "bytes": 2104
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/gethostid.c.o",
+          "exists": true,
+          "bytes": 2624
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/getwd.c.o",
+          "exists": true,
+          "bytes": 2864
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/killpg.c.o",
+          "exists": true,
+          "bytes": 2104
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/sethostid.c.o",
+          "exists": true,
+          "bytes": 2592
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/setpgrp.c.o",
+          "exists": true,
+          "bytes": 2128
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/setrgid.c.o",
+          "exists": true,
+          "bytes": 2192
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/setruid.c.o",
+          "exists": true,
+          "bytes": 2192
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-compat_cancelable",
+      "id": "libc-compat_cancelable::@e7ba5922dddac800cfa6",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/compat-43",
+      "build_directory": "src/external/libc/compat-43",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat_cancelable.dir/sigcompat.c.o",
+          "exists": true,
+          "bytes": 2672
+        },
+        {
+          "path": "src/external/libc/compat-43/CMakeFiles/libc-compat_cancelable.dir/FreeBSD/creat.c.o",
+          "exists": true,
+          "bytes": 2072
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-compat_legacy",
+      "id": "libc-compat_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-compat_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-darwin",
+      "id": "libc-darwin::@094b2837f26bb3230037",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/darwin",
+      "build_directory": "src/external/libc/darwin",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/libc/darwin/CMakeFiles/libc-darwin.dir/atexit_receipt.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libc/darwin/CMakeFiles/libc-darwin.dir/compatibility_hacks.c.o",
+          "exists": true,
+          "bytes": 872
+        },
+        {
+          "path": "src/external/libc/darwin/CMakeFiles/libc-darwin.dir/forceLibcToBuild.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libc/darwin/CMakeFiles/libc-darwin.dir/kvm.c.o",
+          "exists": true,
+          "bytes": 6872
+        },
+        {
+          "path": "src/external/libc/darwin/CMakeFiles/libc-darwin.dir/__/darling/src/darling_hacks.c.o",
+          "exists": true,
+          "bytes": 1440
+        },
+        {
+          "path": "src/external/libc/darwin/CMakeFiles/libc-darwin.dir/subsystem.c.o",
+          "exists": true,
+          "bytes": 9328
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-db",
+      "id": "libc-db::@e96ddec7c094c3faf152",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/db",
+      "build_directory": "src/external/libc/db",
+      "default_all": true,
+      "compile_entries": 30,
+      "artifacts": [
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_close.c.o",
+          "exists": true,
+          "bytes": 9616
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_conv.c.o",
+          "exists": true,
+          "bytes": 12416
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_debug.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_delete.c.o",
+          "exists": true,
+          "bytes": 26712
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_get.c.o",
+          "exists": true,
+          "bytes": 8184
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_open.c.o",
+          "exists": true,
+          "bytes": 21240
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_overflow.c.o",
+          "exists": true,
+          "bytes": 10960
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_page.c.o",
+          "exists": true,
+          "bytes": 7392
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_put.c.o",
+          "exists": true,
+          "bytes": 13224
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_search.c.o",
+          "exists": true,
+          "bytes": 9448
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_seq.c.o",
+          "exists": true,
+          "bytes": 16048
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_split.c.o",
+          "exists": true,
+          "bytes": 30136
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_utils.c.o",
+          "exists": true,
+          "bytes": 11376
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/db/FreeBSD/db.c.o",
+          "exists": true,
+          "bytes": 5352
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/mpool/FreeBSD/mpool.c.o",
+          "exists": true,
+          "bytes": 14704
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_bigkey.c.o",
+          "exists": true,
+          "bytes": 22648
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_buf.c.o",
+          "exists": true,
+          "bytes": 11624
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash.c.o",
+          "exists": true,
+          "bytes": 34512
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_func.c.o",
+          "exists": true,
+          "bytes": 3248
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_log2.c.o",
+          "exists": true,
+          "bytes": 1960
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_page.c.o",
+          "exists": true,
+          "bytes": 39032
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/ndbm.c.o",
+          "exists": true,
+          "bytes": 10928
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_close.c.o",
+          "exists": true,
+          "bytes": 11280
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_delete.c.o",
+          "exists": true,
+          "bytes": 12392
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_get.c.o",
+          "exists": true,
+          "bytes": 14592
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_open.c.o",
+          "exists": true,
+          "bytes": 14664
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_put.c.o",
+          "exists": true,
+          "bytes": 13560
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_search.c.o",
+          "exists": true,
+          "bytes": 8984
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_seq.c.o",
+          "exists": true,
+          "bytes": 8856
+        },
+        {
+          "path": "src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_utils.c.o",
+          "exists": true,
+          "bytes": 8504
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-emulated",
+      "id": "libc-emulated::@5f21408159d95453b60c",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/emulated",
+      "build_directory": "src/external/libc/emulated",
+      "default_all": true,
+      "compile_entries": 7,
+      "artifacts": [
+        {
+          "path": "src/external/libc/emulated/CMakeFiles/libc-emulated.dir/brk.c.o",
+          "exists": true,
+          "bytes": 4456
+        },
+        {
+          "path": "src/external/libc/emulated/CMakeFiles/libc-emulated.dir/bsd_signal.c.o",
+          "exists": true,
+          "bytes": 3976
+        },
+        {
+          "path": "src/external/libc/emulated/CMakeFiles/libc-emulated.dir/lchflags.c.o",
+          "exists": true,
+          "bytes": 5912
+        },
+        {
+          "path": "src/external/libc/emulated/CMakeFiles/libc-emulated.dir/lchmod.c.o",
+          "exists": true,
+          "bytes": 3528
+        },
+        {
+          "path": "src/external/libc/emulated/CMakeFiles/libc-emulated.dir/lutimes.c.o",
+          "exists": true,
+          "bytes": 6744
+        },
+        {
+          "path": "src/external/libc/emulated/CMakeFiles/libc-emulated.dir/statvfs.c.o",
+          "exists": true,
+          "bytes": 5696
+        },
+        {
+          "path": "src/external/libc/emulated/CMakeFiles/libc-emulated.dir/tcgetsid.c.o",
+          "exists": true,
+          "bytes": 2472
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gdtoa",
+      "id": "libc-gdtoa::@be50f2b3f80b4646a25c",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/gdtoa",
+      "build_directory": "src/external/libc/gdtoa",
+      "default_all": true,
+      "compile_entries": 21,
+      "artifacts": [
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-dmisc.c.o",
+          "exists": true,
+          "bytes": 6744
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-dtoa.c.o",
+          "exists": true,
+          "bytes": 21960
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-gdtoa.c.o",
+          "exists": true,
+          "bytes": 29384
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-gethex.c.o",
+          "exists": true,
+          "bytes": 25112
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-gmisc.c.o",
+          "exists": true,
+          "bytes": 4192
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-hd_init.c.o",
+          "exists": true,
+          "bytes": 2008
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-hexnan.c.o",
+          "exists": true,
+          "bytes": 4800
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-misc.c.o",
+          "exists": true,
+          "bytes": 29696
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-smisc.c.o",
+          "exists": true,
+          "bytes": 7656
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtod.c.o",
+          "exists": true,
+          "bytes": 40456
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtodg.c.o",
+          "exists": true,
+          "bytes": 55176
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtof.c.o",
+          "exists": true,
+          "bytes": 12976
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtopdd.c.o",
+          "exists": true,
+          "bytes": 13736
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtopx.c.o",
+          "exists": true,
+          "bytes": 11104
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtord.c.o",
+          "exists": true,
+          "bytes": 2432
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-sum.c.o",
+          "exists": true,
+          "bytes": 3768
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-ulp.c.o",
+          "exists": true,
+          "bytes": 2480
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/glue.c.o",
+          "exists": true,
+          "bytes": 1672
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/_hdtoa.c.o",
+          "exists": true,
+          "bytes": 12544
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/_ldtoa.c.o",
+          "exists": true,
+          "bytes": 5456
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/machdep_ldisx.c.o",
+          "exists": true,
+          "bytes": 10712
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gdtoa_dyld",
+      "id": "libc-gdtoa_dyld::@be50f2b3f80b4646a25c",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/gdtoa",
+      "build_directory": "src/external/libc/gdtoa",
+      "default_all": true,
+      "compile_entries": 21,
+      "artifacts": [
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-dmisc.c.o",
+          "exists": true,
+          "bytes": 6744
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-dtoa.c.o",
+          "exists": true,
+          "bytes": 21960
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-gdtoa.c.o",
+          "exists": true,
+          "bytes": 29384
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-gethex.c.o",
+          "exists": true,
+          "bytes": 25112
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-gmisc.c.o",
+          "exists": true,
+          "bytes": 4192
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-hd_init.c.o",
+          "exists": true,
+          "bytes": 2008
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-hexnan.c.o",
+          "exists": true,
+          "bytes": 4800
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-misc.c.o",
+          "exists": true,
+          "bytes": 28632
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-smisc.c.o",
+          "exists": true,
+          "bytes": 7656
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtod.c.o",
+          "exists": true,
+          "bytes": 40456
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtodg.c.o",
+          "exists": true,
+          "bytes": 55176
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtof.c.o",
+          "exists": true,
+          "bytes": 12976
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtopdd.c.o",
+          "exists": true,
+          "bytes": 13736
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtopx.c.o",
+          "exists": true,
+          "bytes": 11104
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtord.c.o",
+          "exists": true,
+          "bytes": 2432
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-sum.c.o",
+          "exists": true,
+          "bytes": 3768
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-ulp.c.o",
+          "exists": true,
+          "bytes": 2480
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/glue.c.o",
+          "exists": true,
+          "bytes": 1672
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/_hdtoa.c.o",
+          "exists": true,
+          "bytes": 12544
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/_ldtoa.c.o",
+          "exists": true,
+          "bytes": 5456
+        },
+        {
+          "path": "src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/machdep_ldisx.c.o",
+          "exists": true,
+          "bytes": 10712
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gdtoa_legacy",
+      "id": "libc-gdtoa_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-gdtoa_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gen",
+      "id": "libc-gen::@5bf4099cc3e57a519709",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/gen",
+      "build_directory": "src/external/libc/gen",
+      "default_all": true,
+      "compile_entries": 107,
+      "artifacts": [
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/authentication.c.o",
+          "exists": true,
+          "bytes": 6128
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/backtrace.c.o",
+          "exists": true,
+          "bytes": 15568
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/clock_gettime.c.o",
+          "exists": true,
+          "bytes": 13224
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/confstr.c.o",
+          "exists": true,
+          "bytes": 6360
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/crypt.c.o",
+          "exists": true,
+          "bytes": 19184
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/devname.c.o",
+          "exists": true,
+          "bytes": 9272
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/dirfd.c.o",
+          "exists": true,
+          "bytes": 2608
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/disklabel.c.o",
+          "exists": true,
+          "bytes": 14200
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/errlst.c.o",
+          "exists": true,
+          "bytes": 8704
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/filesec.c.o",
+          "exists": true,
+          "bytes": 13240
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/fts.c.o",
+          "exists": true,
+          "bytes": 52176
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/get_compat.c.o",
+          "exists": true,
+          "bytes": 8648
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/getloadavg.c.o",
+          "exists": true,
+          "bytes": 3624
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/getttyent.c.o",
+          "exists": true,
+          "bytes": 25288
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/getusershell.c.o",
+          "exists": true,
+          "bytes": 17800
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/getvfsbyname.c.o",
+          "exists": true,
+          "bytes": 4208
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/nanosleep.c.o",
+          "exists": true,
+          "bytes": 5752
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/nftw.c.o",
+          "exists": true,
+          "bytes": 13512
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/nlist.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/raise.c.o",
+          "exists": true,
+          "bytes": 3848
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/setlogin.c.o",
+          "exists": true,
+          "bytes": 2928
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/sigsetops.c.o",
+          "exists": true,
+          "bytes": 3928
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/strtofflags.c.o",
+          "exists": true,
+          "bytes": 11448
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/sync_volume_np.c.o",
+          "exists": true,
+          "bytes": 3712
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/thread_stack_pcs.c.o",
+          "exists": true,
+          "bytes": 6472
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/uname.c.o",
+          "exists": true,
+          "bytes": 6664
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/utmpx-darwin.c.o",
+          "exists": true,
+          "bytes": 50984
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/alarm.c.o",
+          "exists": true,
+          "bytes": 2840
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/arc4random.c.o",
+          "exists": true,
+          "bytes": 7128
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/assert.c.o",
+          "exists": true,
+          "bytes": 4192
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/basename.c.o",
+          "exists": true,
+          "bytes": 4696
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/clock.c.o",
+          "exists": true,
+          "bytes": 2888
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/closedir.c.o",
+          "exists": true,
+          "bytes": 3584
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ctermid.c.o",
+          "exists": true,
+          "bytes": 2160
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/daemon.c.o",
+          "exists": true,
+          "bytes": 5200
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/dirname.c.o",
+          "exists": true,
+          "bytes": 4712
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/drand48.c.o",
+          "exists": true,
+          "bytes": 2384
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/erand48.c.o",
+          "exists": true,
+          "bytes": 2624
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/err.c.o",
+          "exists": true,
+          "bytes": 17056
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/exec.c.o",
+          "exists": true,
+          "bytes": 16672
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/fmtcheck.c.o",
+          "exists": true,
+          "bytes": 8384
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/fmtmsg.c.o",
+          "exists": true,
+          "bytes": 16280
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/fnmatch.c.o",
+          "exists": true,
+          "bytes": 20208
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ftok.c.o",
+          "exists": true,
+          "bytes": 4768
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getbsize.c.o",
+          "exists": true,
+          "bytes": 5160
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getcap.c.o",
+          "exists": true,
+          "bytes": 42496
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getcwd.c.o",
+          "exists": true,
+          "bytes": 17008
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/gethostname.c.o",
+          "exists": true,
+          "bytes": 3696
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getlogin.c.o",
+          "exists": true,
+          "bytes": 5328
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getmntinfo.c.o",
+          "exists": true,
+          "bytes": 6320
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getmntinfo64.c.o",
+          "exists": true,
+          "bytes": 4920
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getpagesize.c.o",
+          "exists": true,
+          "bytes": 2792
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getpeereid.c.o",
+          "exists": true,
+          "bytes": 3872
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getprogname.c.o",
+          "exists": true,
+          "bytes": 1688
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/glob.c.o",
+          "exists": true,
+          "bytes": 40664
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/isatty.c.o",
+          "exists": true,
+          "bytes": 3312
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/jrand48.c.o",
+          "exists": true,
+          "bytes": 1960
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/lcong48.c.o",
+          "exists": true,
+          "bytes": 1800
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/lockf.c.o",
+          "exists": true,
+          "bytes": 3040
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/lrand48.c.o",
+          "exists": true,
+          "bytes": 1616
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/mrand48.c.o",
+          "exists": true,
+          "bytes": 1624
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/nice.c.o",
+          "exists": true,
+          "bytes": 1960
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/nrand48.c.o",
+          "exists": true,
+          "bytes": 1960
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/opendir.c.o",
+          "exists": true,
+          "bytes": 14536
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/pause.c.o",
+          "exists": true,
+          "bytes": 2064
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/popen.c.o",
+          "exists": true,
+          "bytes": 8776
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/psignal.c.o",
+          "exists": true,
+          "bytes": 3496
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/_rand48.c.o",
+          "exists": true,
+          "bytes": 1472
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/readdir.c.o",
+          "exists": true,
+          "bytes": 6120
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/readpassphrase.c.o",
+          "exists": true,
+          "bytes": 23464
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/rewinddir.c.o",
+          "exists": true,
+          "bytes": 3256
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/scandir_b.c.o",
+          "exists": true,
+          "bytes": 8352
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/scandir.c.o",
+          "exists": true,
+          "bytes": 8544
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/seed48.c.o",
+          "exists": true,
+          "bytes": 2096
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/seekdir.c.o",
+          "exists": true,
+          "bytes": 3040
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sethostname.c.o",
+          "exists": true,
+          "bytes": 2856
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/setmode.c.o",
+          "exists": true,
+          "bytes": 10048
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/setprogname.c.o",
+          "exists": true,
+          "bytes": 3616
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/siginterrupt.c.o",
+          "exists": true,
+          "bytes": 4272
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/siglist.c.o",
+          "exists": true,
+          "bytes": 4936
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/signal.c.o",
+          "exists": true,
+          "bytes": 5320
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sleep.c.o",
+          "exists": true,
+          "bytes": 2256
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/srand48.c.o",
+          "exists": true,
+          "bytes": 1800
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/stringlist.c.o",
+          "exists": true,
+          "bytes": 5272
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sysconf.c.o",
+          "exists": true,
+          "bytes": 8216
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sysctlbyname.c.o",
+          "exists": true,
+          "bytes": 2896
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sysctl.c.o",
+          "exists": true,
+          "bytes": 5472
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sysctlnametomib.c.o",
+          "exists": true,
+          "bytes": 3256
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/telldir.c.o",
+          "exists": true,
+          "bytes": 5888
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/termios.c.o",
+          "exists": true,
+          "bytes": 7632
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/time.c.o",
+          "exists": true,
+          "bytes": 3680
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/times.c.o",
+          "exists": true,
+          "bytes": 4016
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/timespec_get.c.o",
+          "exists": true,
+          "bytes": 2992
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ttyname.c.o",
+          "exists": true,
+          "bytes": 8480
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ttyslot.c.o",
+          "exists": true,
+          "bytes": 1456
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ualarm.c.o",
+          "exists": true,
+          "bytes": 2992
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ulimit.c.o",
+          "exists": true,
+          "bytes": 3784
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/unvis.c.o",
+          "exists": true,
+          "bytes": 23120
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/usleep.c.o",
+          "exists": true,
+          "bytes": 2384
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/utime.c.o",
+          "exists": true,
+          "bytes": 3208
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/vis.c.o",
+          "exists": true,
+          "bytes": 45272
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/wait.c.o",
+          "exists": true,
+          "bytes": 2752
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/waitpid.c.o",
+          "exists": true,
+          "bytes": 2928
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/wait3.c.o",
+          "exists": true,
+          "bytes": 3232
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/wordexp.c.o",
+          "exists": true,
+          "bytes": 25920
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/NetBSD/rb.c.o",
+          "exists": true,
+          "bytes": 18472
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen.dir/NetBSD/utmpx.c.o",
+          "exists": true,
+          "bytes": 32632
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gen_cancelable",
+      "id": "libc-gen_cancelable::@5bf4099cc3e57a519709",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/gen",
+      "build_directory": "src/external/libc/gen",
+      "default_all": true,
+      "compile_entries": 8,
+      "artifacts": [
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/lockf.c.o",
+          "exists": true,
+          "bytes": 3008
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/nanosleep.c.o",
+          "exists": true,
+          "bytes": 4256
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/pause.c.o",
+          "exists": true,
+          "bytes": 2040
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/sleep.c.o",
+          "exists": true,
+          "bytes": 2232
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/termios.c.o",
+          "exists": true,
+          "bytes": 1776
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/usleep.c.o",
+          "exists": true,
+          "bytes": 2360
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/wait.c.o",
+          "exists": true,
+          "bytes": 2720
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/waitpid.c.o",
+          "exists": true,
+          "bytes": 2904
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gen_dyld",
+      "id": "libc-gen_dyld::@5bf4099cc3e57a519709",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/gen",
+      "build_directory": "src/external/libc/gen",
+      "default_all": true,
+      "compile_entries": 20,
+      "artifacts": [
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/arc4random.c.o",
+          "exists": true,
+          "bytes": 7128
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/closedir.c.o",
+          "exists": true,
+          "bytes": 3584
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/dirfd.c.o",
+          "exists": true,
+          "bytes": 2608
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/getcwd.c.o",
+          "exists": true,
+          "bytes": 17008
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/getpagesize.c.o",
+          "exists": true,
+          "bytes": 2792
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/nanosleep.c.o",
+          "exists": true,
+          "bytes": 5752
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/opendir.c.o",
+          "exists": true,
+          "bytes": 14536
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/readdir.c.o",
+          "exists": true,
+          "bytes": 6120
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/scandir.c.o",
+          "exists": true,
+          "bytes": 8544
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/sysctl.c.o",
+          "exists": true,
+          "bytes": 5472
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/sysctlbyname.c.o",
+          "exists": true,
+          "bytes": 2896
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/telldir.c.o",
+          "exists": true,
+          "bytes": 5888
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/usleep.c.o",
+          "exists": true,
+          "bytes": 2384
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/sysconf.c.o",
+          "exists": true,
+          "bytes": 8216
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/isatty.c.o",
+          "exists": true,
+          "bytes": 3312
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/termios.c.o",
+          "exists": true,
+          "bytes": 7632
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/getprogname.c.o",
+          "exists": true,
+          "bytes": 1688
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/vis.c.o",
+          "exists": true,
+          "bytes": 45272
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/err.c.o",
+          "exists": true,
+          "bytes": 17056
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/errlst.c.o",
+          "exists": true,
+          "bytes": 8704
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gen_extsn",
+      "id": "libc-gen_extsn::@5bf4099cc3e57a519709",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/gen",
+      "build_directory": "src/external/libc/gen",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_extsn.dir/FreeBSD/popen.c.o",
+          "exists": true,
+          "bytes": 6432
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gen_legacy",
+      "id": "libc-gen_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-gen_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gen_noinode64",
+      "id": "libc-gen_noinode64::@5bf4099cc3e57a519709",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/gen",
+      "build_directory": "src/external/libc/gen",
+      "default_all": true,
+      "compile_entries": 10,
+      "artifacts": [
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/seekdir.c.o",
+          "exists": true,
+          "bytes": 2712
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/readdir.c.o",
+          "exists": true,
+          "bytes": 5728
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/scandir.c.o",
+          "exists": true,
+          "bytes": 8696
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/rewinddir.c.o",
+          "exists": true,
+          "bytes": 2920
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/telldir.c.o",
+          "exists": true,
+          "bytes": 5472
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/fts.c.o",
+          "exists": true,
+          "bytes": 51840
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/getmntinfo.c.o",
+          "exists": true,
+          "bytes": 6144
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/glob.c.o",
+          "exists": true,
+          "bytes": 32216
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/opendir.c.o",
+          "exists": true,
+          "bytes": 14032
+        },
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/nftw.c.o",
+          "exists": true,
+          "bytes": 13304
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gen_pre1050",
+      "id": "libc-gen_pre1050::@5bf4099cc3e57a519709",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/gen",
+      "build_directory": "src/external/libc/gen",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/gen/CMakeFiles/libc-gen_pre1050.dir/FreeBSD/daemon.c.o",
+          "exists": true,
+          "bytes": 4224
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-gmon",
+      "id": "libc-gmon::@b7a41555f0448bc55b0c",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/gmon",
+      "build_directory": "src/external/libc/gmon",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/gmon/CMakeFiles/libc-gmon.dir/gmon.c.o",
+          "exists": true,
+          "bytes": 2928
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-hwplat_dyld",
+      "id": "libc-hwplat_dyld::@13a2909b2bc294256d9f",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/x86_64",
+      "build_directory": "src/external/libc/x86_64",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/x86_64/CMakeFiles/libc-hwplat_dyld.dir/gen/mcount.S.o",
+          "exists": true,
+          "bytes": 480
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-i386",
+      "id": "libc-i386::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-i386.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-locale",
+      "id": "libc-locale::@7136b03e5c060c9ade6a",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/locale",
+      "build_directory": "src/external/libc/locale",
+      "default_all": true,
+      "compile_entries": 64,
+      "artifacts": [
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/frune.c.o",
+          "exists": true,
+          "bytes": 14552
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/isctype.c.o",
+          "exists": true,
+          "bytes": 47728
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/iswctype.c.o",
+          "exists": true,
+          "bytes": 49424
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/lconv.c.o",
+          "exists": true,
+          "bytes": 2552
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/mbrune.c.o",
+          "exists": true,
+          "bytes": 7176
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/runedepreciated.c.o",
+          "exists": true,
+          "bytes": 17224
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/setinvalidrune.c.o",
+          "exists": true,
+          "bytes": 12320
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/xlocale.c.o",
+          "exists": true,
+          "bytes": 33224
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/ascii.c.o",
+          "exists": true,
+          "bytes": 13320
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/big5.c.o",
+          "exists": true,
+          "bytes": 12272
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/btowc.c.o",
+          "exists": true,
+          "bytes": 11712
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/collate.c.o",
+          "exists": true,
+          "bytes": 66032
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/collcmp.c.o",
+          "exists": true,
+          "bytes": 9608
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/euc.c.o",
+          "exists": true,
+          "bytes": 20704
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/fix_grouping.c.o",
+          "exists": true,
+          "bytes": 3056
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/gb18030.c.o",
+          "exists": true,
+          "bytes": 14088
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/gb2312.c.o",
+          "exists": true,
+          "bytes": 12840
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/gbk.c.o",
+          "exists": true,
+          "bytes": 12248
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/ldpart.c.o",
+          "exists": true,
+          "bytes": 11744
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/lmessages.c.o",
+          "exists": true,
+          "bytes": 12968
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/lmonetary.c.o",
+          "exists": true,
+          "bytes": 17088
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/lnumeric.c.o",
+          "exists": true,
+          "bytes": 13000
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/localeconv.c.o",
+          "exists": true,
+          "bytes": 12768
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mblen.c.o",
+          "exists": true,
+          "bytes": 11472
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbrlen.c.o",
+          "exists": true,
+          "bytes": 11104
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbrtowc.c.o",
+          "exists": true,
+          "bytes": 10760
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbsinit.c.o",
+          "exists": true,
+          "bytes": 10440
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbsnrtowcs.c.o",
+          "exists": true,
+          "bytes": 12792
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbsrtowcs.c.o",
+          "exists": true,
+          "bytes": 10936
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbstowcs.c.o",
+          "exists": true,
+          "bytes": 11688
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbtowc.c.o",
+          "exists": true,
+          "bytes": 11520
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mskanji.c.o",
+          "exists": true,
+          "bytes": 13072
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/nextwctype.c.o",
+          "exists": true,
+          "bytes": 11864
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/nl_langinfo.c.o",
+          "exists": true,
+          "bytes": 18056
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/nomacros.c.o",
+          "exists": true,
+          "bytes": 17488
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/none.c.o",
+          "exists": true,
+          "bytes": 13448
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/rune.c.o",
+          "exists": true,
+          "bytes": 20424
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/runetype.c.o",
+          "exists": true,
+          "bytes": 11752
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/setlocale.c.o",
+          "exists": true,
+          "bytes": 29048
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/setrunelocale.c.o",
+          "exists": true,
+          "bytes": 19600
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/table.c.o",
+          "exists": true,
+          "bytes": 15416
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/tolower.c.o",
+          "exists": true,
+          "bytes": 11696
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/toupper.c.o",
+          "exists": true,
+          "bytes": 11696
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/utf2.c.o",
+          "exists": true,
+          "bytes": 20920
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/utf8.c.o",
+          "exists": true,
+          "bytes": 23144
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcrtomb.c.o",
+          "exists": true,
+          "bytes": 10712
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcsftime.c.o",
+          "exists": true,
+          "bytes": 12736
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcsnrtombs.c.o",
+          "exists": true,
+          "bytes": 14408
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcsrtombs.c.o",
+          "exists": true,
+          "bytes": 10936
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstod.c.o",
+          "exists": true,
+          "bytes": 15992
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstof.c.o",
+          "exists": true,
+          "bytes": 14528
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoimax.c.o",
+          "exists": true,
+          "bytes": 14104
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstol.c.o",
+          "exists": true,
+          "bytes": 13912
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstold.c.o",
+          "exists": true,
+          "bytes": 14344
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoll.c.o",
+          "exists": true,
+          "bytes": 13936
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstombs.c.o",
+          "exists": true,
+          "bytes": 11688
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoul.c.o",
+          "exists": true,
+          "bytes": 13848
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoull.c.o",
+          "exists": true,
+          "bytes": 13888
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoumax.c.o",
+          "exists": true,
+          "bytes": 13952
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wctob.c.o",
+          "exists": true,
+          "bytes": 11632
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wctomb.c.o",
+          "exists": true,
+          "bytes": 11280
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wctrans.c.o",
+          "exists": true,
+          "bytes": 16064
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wctype.c.o",
+          "exists": true,
+          "bytes": 15032
+        },
+        {
+          "path": "src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcwidth.c.o",
+          "exists": true,
+          "bytes": 12504
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-locale_legacy",
+      "id": "libc-locale_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-locale_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-net",
+      "id": "libc-net::@bbc167e3dbb2c37c4c03",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/net",
+      "build_directory": "src/external/libc/net",
+      "default_all": true,
+      "compile_entries": 19,
+      "artifacts": [
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/addr2ascii.c.o",
+          "exists": true,
+          "bytes": 4696
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/ascii2addr.c.o",
+          "exists": true,
+          "bytes": 4464
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_addr.c.o",
+          "exists": true,
+          "bytes": 7360
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_lnaof.c.o",
+          "exists": true,
+          "bytes": 2368
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_makeaddr.c.o",
+          "exists": true,
+          "bytes": 2472
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_neta.c.o",
+          "exists": true,
+          "bytes": 3792
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_net_ntop.c.o",
+          "exists": true,
+          "bytes": 12352
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_netof.c.o",
+          "exists": true,
+          "bytes": 2304
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_net_pton.c.o",
+          "exists": true,
+          "bytes": 19288
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_network.c.o",
+          "exists": true,
+          "bytes": 15280
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_ntoa.c.o",
+          "exists": true,
+          "bytes": 2888
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/linkaddr.c.o",
+          "exists": true,
+          "bytes": 6280
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/nsap_addr.c.o",
+          "exists": true,
+          "bytes": 13864
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/recv.c.o",
+          "exists": true,
+          "bytes": 3000
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/send.c.o",
+          "exists": true,
+          "bytes": 2992
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/sockatmark.c.o",
+          "exists": true,
+          "bytes": 2168
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/sourcefilter.c.o",
+          "exists": true,
+          "bytes": 19960
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/inet_ntop.c.o",
+          "exists": true,
+          "bytes": 17720
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net.dir/inet_pton.c.o",
+          "exists": true,
+          "bytes": 15168
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-net_cancelable",
+      "id": "libc-net_cancelable::@bbc167e3dbb2c37c4c03",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/net",
+      "build_directory": "src/external/libc/net",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net_cancelable.dir/FreeBSD/send.c.o",
+          "exists": true,
+          "bytes": 2960
+        },
+        {
+          "path": "src/external/libc/net/CMakeFiles/libc-net_cancelable.dir/FreeBSD/recv.c.o",
+          "exists": true,
+          "bytes": 2960
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-net_legacy",
+      "id": "libc-net_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-net_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-nls",
+      "id": "libc-nls::@2996b4a31c926e11a2e3",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/nls",
+      "build_directory": "src/external/libc/nls",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/nls/CMakeFiles/libc-nls.dir/FreeBSD/msgcat.c.o",
+          "exists": true,
+          "bytes": 24528
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-os",
+      "id": "libc-os::@254aee2bf32a6fbe09c3",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/os",
+      "build_directory": "src/external/libc/os",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/libc/os/CMakeFiles/libc-os.dir/assumes.c.o",
+          "exists": true,
+          "bytes": 28800
+        },
+        {
+          "path": "src/external/libc/os/CMakeFiles/libc-os.dir/debug_private.c.o",
+          "exists": true,
+          "bytes": 19296
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-posix1e",
+      "id": "libc-posix1e::@1409484aacca42680989",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/posix1e",
+      "build_directory": "src/external/libc/posix1e",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl.c.o",
+          "exists": true,
+          "bytes": 7000
+        },
+        {
+          "path": "src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_entry.c.o",
+          "exists": true,
+          "bytes": 9480
+        },
+        {
+          "path": "src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_file.c.o",
+          "exists": true,
+          "bytes": 15552
+        },
+        {
+          "path": "src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_flag.c.o",
+          "exists": true,
+          "bytes": 5504
+        },
+        {
+          "path": "src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_perm.c.o",
+          "exists": true,
+          "bytes": 7048
+        },
+        {
+          "path": "src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_translate.c.o",
+          "exists": true,
+          "bytes": 34240
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-regex",
+      "id": "libc-regex::@08027e9fcdce53a5c1fa",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/regex",
+      "build_directory": "src/external/libc/regex",
+      "default_all": true,
+      "compile_entries": 10,
+      "artifacts": [
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/FreeBSD/regerror.c.o",
+          "exists": true,
+          "bytes": 9288
+        },
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/regcomp.c.o",
+          "exists": true,
+          "bytes": 15416
+        },
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/regexec.c.o",
+          "exists": true,
+          "bytes": 27288
+        },
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-ast.c.o",
+          "exists": true,
+          "bytes": 17104
+        },
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-compile.c.o",
+          "exists": true,
+          "bytes": 116856
+        },
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-match-backtrack.c.o",
+          "exists": true,
+          "bytes": 70968
+        },
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-match-parallel.c.o",
+          "exists": true,
+          "bytes": 61600
+        },
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-mem.c.o",
+          "exists": true,
+          "bytes": 5576
+        },
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-parse.c.o",
+          "exists": true,
+          "bytes": 72272
+        },
+        {
+          "path": "src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-stack.c.o",
+          "exists": true,
+          "bytes": 6952
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-regex_legacy",
+      "id": "libc-regex_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-regex_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-secure",
+      "id": "libc-secure::@34253b45d79de5a2641c",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/secure",
+      "build_directory": "src/external/libc/secure",
+      "default_all": true,
+      "compile_entries": 17,
+      "artifacts": [
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/chk_fail.c.o",
+          "exists": true,
+          "bytes": 5736
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/memcpy_chk.c.o",
+          "exists": true,
+          "bytes": 2408
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/memmove_chk.c.o",
+          "exists": true,
+          "bytes": 2408
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/memset_chk.c.o",
+          "exists": true,
+          "bytes": 2400
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/snprintf_chk.c.o",
+          "exists": true,
+          "bytes": 4840
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/sprintf_chk.c.o",
+          "exists": true,
+          "bytes": 5048
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/stpcpy_chk.c.o",
+          "exists": true,
+          "bytes": 3144
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/stpncpy_chk.c.o",
+          "exists": true,
+          "bytes": 3352
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/strcat_chk.c.o",
+          "exists": true,
+          "bytes": 3240
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/strcpy_chk.c.o",
+          "exists": true,
+          "bytes": 3040
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/strlcpy_chk.c.o",
+          "exists": true,
+          "bytes": 3176
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/memccpy_chk.c.o",
+          "exists": true,
+          "bytes": 3408
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/strlcat_chk.c.o",
+          "exists": true,
+          "bytes": 3744
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/strncat_chk.c.o",
+          "exists": true,
+          "bytes": 3464
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/strncpy_chk.c.o",
+          "exists": true,
+          "bytes": 3256
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/vsnprintf_chk.c.o",
+          "exists": true,
+          "bytes": 3088
+        },
+        {
+          "path": "src/external/libc/secure/CMakeFiles/libc-secure.dir/vsprintf_chk.c.o",
+          "exists": true,
+          "bytes": 3464
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdio",
+      "id": "libc-stdio::@f00277858701f056d642",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/stdio",
+      "build_directory": "src/external/libc/stdio",
+      "default_all": true,
+      "compile_entries": 112,
+      "artifacts": [
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/xprintf_all_in_one.c.o",
+          "exists": true,
+          "bytes": 19496
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/xprintf_comp.c.o",
+          "exists": true,
+          "bytes": 16240
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/xprintf_domain.c.o",
+          "exists": true,
+          "bytes": 22752
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/xprintf_exec.c.o",
+          "exists": true,
+          "bytes": 18200
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/_flock_stub.c.o",
+          "exists": true,
+          "bytes": 6288
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/asprintf.c.o",
+          "exists": true,
+          "bytes": 11464
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/clrerr.c.o",
+          "exists": true,
+          "bytes": 3320
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/dprintf.c.o",
+          "exists": true,
+          "bytes": 11456
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fclose.c.o",
+          "exists": true,
+          "bytes": 5872
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fdopen.c.o",
+          "exists": true,
+          "bytes": 4488
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/feof.c.o",
+          "exists": true,
+          "bytes": 3432
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/ferror.c.o",
+          "exists": true,
+          "bytes": 3448
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fflush.c.o",
+          "exists": true,
+          "bytes": 7080
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetc.c.o",
+          "exists": true,
+          "bytes": 4200
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetln.c.o",
+          "exists": true,
+          "bytes": 8224
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetpos.c.o",
+          "exists": true,
+          "bytes": 3272
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgets.c.o",
+          "exists": true,
+          "bytes": 5864
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetwc.c.o",
+          "exists": true,
+          "bytes": 14056
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetwln.c.o",
+          "exists": true,
+          "bytes": 13008
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetws.c.o",
+          "exists": true,
+          "bytes": 14400
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fileno.c.o",
+          "exists": true,
+          "bytes": 3432
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/findfp.c.o",
+          "exists": true,
+          "bytes": 21704
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/flags.c.o",
+          "exists": true,
+          "bytes": 2576
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fmemopen.c.o",
+          "exists": true,
+          "bytes": 9104
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fopen.c.o",
+          "exists": true,
+          "bytes": 4504
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fprintf.c.o",
+          "exists": true,
+          "bytes": 12296
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fpurge.c.o",
+          "exists": true,
+          "bytes": 4648
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fputc.c.o",
+          "exists": true,
+          "bytes": 4728
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fputs.c.o",
+          "exists": true,
+          "bytes": 4424
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fputwc.c.o",
+          "exists": true,
+          "bytes": 16304
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fputws.c.o",
+          "exists": true,
+          "bytes": 13488
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fread.c.o",
+          "exists": true,
+          "bytes": 8488
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/freopen.c.o",
+          "exists": true,
+          "bytes": 7096
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fscanf.c.o",
+          "exists": true,
+          "bytes": 13704
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fseek.c.o",
+          "exists": true,
+          "bytes": 13104
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fsetpos.c.o",
+          "exists": true,
+          "bytes": 3184
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/ftell.c.o",
+          "exists": true,
+          "bytes": 6936
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/funopen.c.o",
+          "exists": true,
+          "bytes": 4856
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fvwrite.c.o",
+          "exists": true,
+          "bytes": 7872
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwalk.c.o",
+          "exists": true,
+          "bytes": 4352
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwide.c.o",
+          "exists": true,
+          "bytes": 4216
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwprintf.c.o",
+          "exists": true,
+          "bytes": 12320
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwrite.c.o",
+          "exists": true,
+          "bytes": 4664
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwscanf.c.o",
+          "exists": true,
+          "bytes": 12312
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getc.c.o",
+          "exists": true,
+          "bytes": 4488
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getchar.c.o",
+          "exists": true,
+          "bytes": 4384
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getdelim.c.o",
+          "exists": true,
+          "bytes": 10184
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getline.c.o",
+          "exists": true,
+          "bytes": 3472
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/gets.c.o",
+          "exists": true,
+          "bytes": 5624
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getw.c.o",
+          "exists": true,
+          "bytes": 3296
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getwc.c.o",
+          "exists": true,
+          "bytes": 11848
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getwchar.c.o",
+          "exists": true,
+          "bytes": 11968
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/makebuf.c.o",
+          "exists": true,
+          "bytes": 19528
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/mktemp.c.o",
+          "exists": true,
+          "bytes": 18600
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/open_memstream.c.o",
+          "exists": true,
+          "bytes": 10456
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/open_wmemstream.c.o",
+          "exists": true,
+          "bytes": 12608
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/perror.c.o",
+          "exists": true,
+          "bytes": 6176
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/printf.c.o",
+          "exists": true,
+          "bytes": 12280
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/printf-pos.c.o",
+          "exists": true,
+          "bytes": 41608
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putc.c.o",
+          "exists": true,
+          "bytes": 5168
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putchar.c.o",
+          "exists": true,
+          "bytes": 5192
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/puts.c.o",
+          "exists": true,
+          "bytes": 5448
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putw.c.o",
+          "exists": true,
+          "bytes": 3880
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putwc.c.o",
+          "exists": true,
+          "bytes": 11896
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putwchar.c.o",
+          "exists": true,
+          "bytes": 12024
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/refill.c.o",
+          "exists": true,
+          "bytes": 7768
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/remove.c.o",
+          "exists": true,
+          "bytes": 4896
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/rewind.c.o",
+          "exists": true,
+          "bytes": 5184
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/rget.c.o",
+          "exists": true,
+          "bytes": 3880
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/scanf.c.o",
+          "exists": true,
+          "bytes": 13496
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/setbuf.c.o",
+          "exists": true,
+          "bytes": 3944
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/setbuffer.c.o",
+          "exists": true,
+          "bytes": 3560
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/setvbuf.c.o",
+          "exists": true,
+          "bytes": 6272
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/snprintf.c.o",
+          "exists": true,
+          "bytes": 11608
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/sprintf.c.o",
+          "exists": true,
+          "bytes": 11448
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/sscanf.c.o",
+          "exists": true,
+          "bytes": 11448
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/stdio.c.o",
+          "exists": true,
+          "bytes": 9296
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/swprintf.c.o",
+          "exists": true,
+          "bytes": 11624
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/swscanf.c.o",
+          "exists": true,
+          "bytes": 11464
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/tempnam.c.o",
+          "exists": true,
+          "bytes": 3584
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/tmpfile.c.o",
+          "exists": true,
+          "bytes": 6136
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/tmpnam.c.o",
+          "exists": true,
+          "bytes": 4504
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/ungetc.c.o",
+          "exists": true,
+          "bytes": 7128
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/ungetwc.c.o",
+          "exists": true,
+          "bytes": 14368
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vasprintf.c.o",
+          "exists": true,
+          "bytes": 15576
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vdprintf.c.o",
+          "exists": true,
+          "bytes": 18184
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vfprintf.c.o",
+          "exists": true,
+          "bytes": 106944
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vfscanf.c.o",
+          "exists": true,
+          "bytes": 71712
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vfwprintf.c.o",
+          "exists": true,
+          "bytes": 88472
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vfwscanf.c.o",
+          "exists": true,
+          "bytes": 65544
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vprintf.c.o",
+          "exists": true,
+          "bytes": 11520
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vscanf.c.o",
+          "exists": true,
+          "bytes": 12944
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vsnprintf.c.o",
+          "exists": true,
+          "bytes": 16856
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vsprintf.c.o",
+          "exists": true,
+          "bytes": 14712
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vsscanf.c.o",
+          "exists": true,
+          "bytes": 13984
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vswprintf.c.o",
+          "exists": true,
+          "bytes": 14880
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vswscanf.c.o",
+          "exists": true,
+          "bytes": 14656
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vwprintf.c.o",
+          "exists": true,
+          "bytes": 11544
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vwscanf.c.o",
+          "exists": true,
+          "bytes": 11536
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/wbuf.c.o",
+          "exists": true,
+          "bytes": 4648
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/wprintf.c.o",
+          "exists": true,
+          "bytes": 12304
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/wscanf.c.o",
+          "exists": true,
+          "bytes": 12288
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/wsetup.c.o",
+          "exists": true,
+          "bytes": 5184
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf.c.o",
+          "exists": true,
+          "bytes": 75896
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_errno.c.o",
+          "exists": true,
+          "bytes": 12880
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_float.c.o",
+          "exists": true,
+          "bytes": 24376
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_hexdump.c.o",
+          "exists": true,
+          "bytes": 15280
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_int.c.o",
+          "exists": true,
+          "bytes": 24712
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_quote.c.o",
+          "exists": true,
+          "bytes": 16216
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_str.c.o",
+          "exists": true,
+          "bytes": 18056
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_time.c.o",
+          "exists": true,
+          "bytes": 15600
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_vis.c.o",
+          "exists": true,
+          "bytes": 13216
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdio_extsn",
+      "id": "libc-stdio_extsn::@f00277858701f056d642",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/stdio",
+      "build_directory": "src/external/libc/stdio",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio_extsn.dir/FreeBSD/fopen.c.o",
+          "exists": true,
+          "bytes": 4528
+        },
+        {
+          "path": "src/external/libc/stdio/CMakeFiles/libc-stdio_extsn.dir/FreeBSD/fdopen.c.o",
+          "exists": true,
+          "bytes": 4504
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdio_legacy",
+      "id": "libc-stdio_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-stdio_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdlib",
+      "id": "libc-stdlib::@0e93816dec7538b9019c",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/stdlib",
+      "build_directory": "src/external/libc/stdlib",
+      "default_all": true,
+      "compile_entries": 64,
+      "artifacts": [
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/a64l.c.o",
+          "exists": true,
+          "bytes": 4256
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/grantpt.c.o",
+          "exists": true,
+          "bytes": 13048
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/l64a.c.o",
+          "exists": true,
+          "bytes": 4720
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/qsort_b.c.o",
+          "exists": true,
+          "bytes": 3256
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/_Exit_.c.o",
+          "exists": true,
+          "bytes": 1824
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/abort.c.o",
+          "exists": true,
+          "bytes": 7776
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/abs.c.o",
+          "exists": true,
+          "bytes": 1480
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atexit.c.o",
+          "exists": true,
+          "bytes": 14280
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atof.c.o",
+          "exists": true,
+          "bytes": 10224
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atoi.c.o",
+          "exists": true,
+          "bytes": 10216
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atol.c.o",
+          "exists": true,
+          "bytes": 10216
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atoll.c.o",
+          "exists": true,
+          "bytes": 10224
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/bsearch.c.o",
+          "exists": true,
+          "bytes": 4216
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/div.c.o",
+          "exists": true,
+          "bytes": 2024
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/exit.c.o",
+          "exists": true,
+          "bytes": 2288
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/getenv.c.o",
+          "exists": true,
+          "bytes": 7920
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/getopt_long.c.o",
+          "exists": true,
+          "bytes": 20576
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/getopt.c.o",
+          "exists": true,
+          "bytes": 4280
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/getsubopt.c.o",
+          "exists": true,
+          "bytes": 3152
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/hcreate.c.o",
+          "exists": true,
+          "bytes": 5784
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/heapsort_b.c.o",
+          "exists": true,
+          "bytes": 12832
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/heapsort_r.c.o",
+          "exists": true,
+          "bytes": 12656
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/heapsort.c.o",
+          "exists": true,
+          "bytes": 12472
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/imaxabs.c.o",
+          "exists": true,
+          "bytes": 1608
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/imaxdiv.c.o",
+          "exists": true,
+          "bytes": 2112
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/insque.c.o",
+          "exists": true,
+          "bytes": 1904
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/labs.c.o",
+          "exists": true,
+          "bytes": 1488
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/ldiv.c.o",
+          "exists": true,
+          "bytes": 2016
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/llabs.c.o",
+          "exists": true,
+          "bytes": 1496
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/lldiv.c.o",
+          "exists": true,
+          "bytes": 2032
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/lsearch.c.o",
+          "exists": true,
+          "bytes": 4704
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/merge_b.c.o",
+          "exists": true,
+          "bytes": 25448
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/merge.c.o",
+          "exists": true,
+          "bytes": 25520
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/psort_b.c.o",
+          "exists": true,
+          "bytes": 20024
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/psort_r.c.o",
+          "exists": true,
+          "bytes": 19968
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/psort.c.o",
+          "exists": true,
+          "bytes": 46784
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/putenv.c.o",
+          "exists": true,
+          "bytes": 2816
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/qsort_r.c.o",
+          "exists": true,
+          "bytes": 48240
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/qsort.c.o",
+          "exists": true,
+          "bytes": 49400
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/radixsort.c.o",
+          "exists": true,
+          "bytes": 22184
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/rand.c.o",
+          "exists": true,
+          "bytes": 6312
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/random.c.o",
+          "exists": true,
+          "bytes": 12416
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/reallocf.c.o",
+          "exists": true,
+          "bytes": 2584
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/realpath.c.o",
+          "exists": true,
+          "bytes": 13456
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/remque.c.o",
+          "exists": true,
+          "bytes": 1904
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/setenv.c.o",
+          "exists": true,
+          "bytes": 12992
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strhash.c.o",
+          "exists": true,
+          "bytes": 14480
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoimax.c.o",
+          "exists": true,
+          "bytes": 13336
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtol.c.o",
+          "exists": true,
+          "bytes": 13144
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoll.c.o",
+          "exists": true,
+          "bytes": 13168
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtonum.c.o",
+          "exists": true,
+          "bytes": 4336
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoq.c.o",
+          "exists": true,
+          "bytes": 10216
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoul.c.o",
+          "exists": true,
+          "bytes": 13064
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoull.c.o",
+          "exists": true,
+          "bytes": 13096
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoumax.c.o",
+          "exists": true,
+          "bytes": 13168
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtouq.c.o",
+          "exists": true,
+          "bytes": 10248
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/system.c.o",
+          "exists": true,
+          "bytes": 7616
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/tdelete.c.o",
+          "exists": true,
+          "bytes": 3376
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/tfind.c.o",
+          "exists": true,
+          "bytes": 2872
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/tsearch.c.o",
+          "exists": true,
+          "bytes": 3504
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/twalk.c.o",
+          "exists": true,
+          "bytes": 3032
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/OpenBSD/ecvt.c.o",
+          "exists": true,
+          "bytes": 5752
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/OpenBSD/gcvt.c.o",
+          "exists": true,
+          "bytes": 5912
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/NetBSD/strfmon.c.o",
+          "exists": true,
+          "bytes": 36744
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdlib_cancelable",
+      "id": "libc-stdlib_cancelable::@0e93816dec7538b9019c",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/stdlib",
+      "build_directory": "src/external/libc/stdlib",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_cancelable.dir/FreeBSD/system.c.o",
+          "exists": true,
+          "bytes": 7648
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdlib_dyld",
+      "id": "libc-stdlib_dyld::@0e93816dec7538b9019c",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/stdlib",
+      "build_directory": "src/external/libc/stdlib",
+      "default_all": true,
+      "compile_entries": 11,
+      "artifacts": [
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/atexit.c.o",
+          "exists": true,
+          "bytes": 14280
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/exit.c.o",
+          "exists": true,
+          "bytes": 2288
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/heapsort.c.o",
+          "exists": true,
+          "bytes": 12472
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/abort.c.o",
+          "exists": true,
+          "bytes": 7776
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/merge.c.o",
+          "exists": true,
+          "bytes": 25520
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/qsort.c.o",
+          "exists": true,
+          "bytes": 49400
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/reallocf.c.o",
+          "exists": true,
+          "bytes": 2584
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/realpath.c.o",
+          "exists": true,
+          "bytes": 13512
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/strtoul.c.o",
+          "exists": true,
+          "bytes": 13064
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/strtol.c.o",
+          "exists": true,
+          "bytes": 13144
+        },
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/getenv.c.o",
+          "exists": true,
+          "bytes": 7920
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdlib_extsn",
+      "id": "libc-stdlib_extsn::@0e93816dec7538b9019c",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/stdlib",
+      "build_directory": "src/external/libc/stdlib",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/stdlib/CMakeFiles/libc-stdlib_extsn.dir/FreeBSD/realpath.c.o",
+          "exists": true,
+          "bytes": 12880
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdlib_legacy",
+      "id": "libc-stdlib_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-stdlib_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdtime",
+      "id": "libc-stdtime::@a6a108abe82594dabf65",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/stdtime",
+      "build_directory": "src/external/libc/stdtime",
+      "default_all": true,
+      "compile_entries": 10,
+      "artifacts": [
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/getdate.c.o",
+          "exists": true,
+          "bytes": 13712
+        },
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/timezone_unix03.c.o",
+          "exists": true,
+          "bytes": 1912
+        },
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/asctime.c.o",
+          "exists": true,
+          "bytes": 6456
+        },
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/difftime.c.o",
+          "exists": true,
+          "bytes": 2432
+        },
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/ftime.c.o",
+          "exists": true,
+          "bytes": 3128
+        },
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/localtime.c.o",
+          "exists": true,
+          "bytes": 58928
+        },
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/strftime.c.o",
+          "exists": true,
+          "bytes": 23808
+        },
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/strptime.c.o",
+          "exists": true,
+          "bytes": 27544
+        },
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/time32.c.o",
+          "exists": true,
+          "bytes": 3680
+        },
+        {
+          "path": "src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/timelocal.c.o",
+          "exists": true,
+          "bytes": 14952
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-stdtime_legacy",
+      "id": "libc-stdtime_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-stdtime_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-string",
+      "id": "libc-string::@bff9e1f19d3f9f1edef0",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/string",
+      "build_directory": "src/external/libc/string",
+      "default_all": true,
+      "compile_entries": 58,
+      "artifacts": [
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/bcopy.c.o",
+          "exists": true,
+          "bytes": 2328
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/stpcpy.c.o",
+          "exists": true,
+          "bytes": 2464
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/stpncpy.c.o",
+          "exists": true,
+          "bytes": 2808
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/strcat.c.o",
+          "exists": true,
+          "bytes": 2560
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/strncat.c.o",
+          "exists": true,
+          "bytes": 2808
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/memmem.c.o",
+          "exists": true,
+          "bytes": 3552
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/rindex.c.o",
+          "exists": true,
+          "bytes": 1800
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/rpmatch.c.o",
+          "exists": true,
+          "bytes": 3888
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strcasecmp.c.o",
+          "exists": true,
+          "bytes": 16752
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strcasestr.c.o",
+          "exists": true,
+          "bytes": 13912
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strchrnul.c.o",
+          "exists": true,
+          "bytes": 1784
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strcoll.c.o",
+          "exists": true,
+          "bytes": 12136
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strcspn.c.o",
+          "exists": true,
+          "bytes": 2816
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strdup.c.o",
+          "exists": true,
+          "bytes": 2704
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strerror.c.o",
+          "exists": true,
+          "bytes": 4176
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strmode.c.o",
+          "exists": true,
+          "bytes": 2592
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strndup.c.o",
+          "exists": true,
+          "bytes": 2664
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strnstr.c.o",
+          "exists": true,
+          "bytes": 3008
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strpbrk.c.o",
+          "exists": true,
+          "bytes": 2136
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strrchr.c.o",
+          "exists": true,
+          "bytes": 1800
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strsep.c.o",
+          "exists": true,
+          "bytes": 2176
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strsignal.c.o",
+          "exists": true,
+          "bytes": 10096
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strspn.c.o",
+          "exists": true,
+          "bytes": 2800
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strtok.c.o",
+          "exists": true,
+          "bytes": 4536
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strxfrm.c.o",
+          "exists": true,
+          "bytes": 15328
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/swab.c.o",
+          "exists": true,
+          "bytes": 4448
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/timingsafe_bcmp.c.o",
+          "exists": true,
+          "bytes": 3272
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcpcpy.c.o",
+          "exists": true,
+          "bytes": 2104
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcpncpy.c.o",
+          "exists": true,
+          "bytes": 2496
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscasecmp.c.o",
+          "exists": true,
+          "bytes": 13488
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscat.c.o",
+          "exists": true,
+          "bytes": 2168
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscmp.c.o",
+          "exists": true,
+          "bytes": 2080
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscoll.c.o",
+          "exists": true,
+          "bytes": 18752
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscpy.c.o",
+          "exists": true,
+          "bytes": 2144
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscspn.c.o",
+          "exists": true,
+          "bytes": 2632
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsdup.c.o",
+          "exists": true,
+          "bytes": 2936
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcschr.c.o",
+          "exists": true,
+          "bytes": 2040
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcslcat.c.o",
+          "exists": true,
+          "bytes": 3208
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcslcpy.c.o",
+          "exists": true,
+          "bytes": 2968
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcslen.c.o",
+          "exists": true,
+          "bytes": 2032
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsncasecmp.c.o",
+          "exists": true,
+          "bytes": 13848
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsncat.c.o",
+          "exists": true,
+          "bytes": 2624
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsncmp.c.o",
+          "exists": true,
+          "bytes": 2456
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsncpy.c.o",
+          "exists": true,
+          "bytes": 2912
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsnlen.c.o",
+          "exists": true,
+          "bytes": 2288
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcspbrk.c.o",
+          "exists": true,
+          "bytes": 2464
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsrchr.c.o",
+          "exists": true,
+          "bytes": 1904
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsspn.c.o",
+          "exists": true,
+          "bytes": 2528
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsstr.c.o",
+          "exists": true,
+          "bytes": 2992
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcstok.c.o",
+          "exists": true,
+          "bytes": 2952
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcswidth.c.o",
+          "exists": true,
+          "bytes": 11880
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsxfrm.c.o",
+          "exists": true,
+          "bytes": 12872
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemcmp.c.o",
+          "exists": true,
+          "bytes": 2392
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemcpy.c.o",
+          "exists": true,
+          "bytes": 2240
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemchr.c.o",
+          "exists": true,
+          "bytes": 2432
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemmove.c.o",
+          "exists": true,
+          "bytes": 2232
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemset.c.o",
+          "exists": true,
+          "bytes": 2632
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string.dir/NetBSD/memset_s.c.o",
+          "exists": true,
+          "bytes": 3056
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-string_dyld",
+      "id": "libc-string_dyld::@bff9e1f19d3f9f1edef0",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/string",
+      "build_directory": "src/external/libc/string",
+      "default_all": true,
+      "compile_entries": 10,
+      "artifacts": [
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/strcat.c.o",
+          "exists": true,
+          "bytes": 2560
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/strncat.c.o",
+          "exists": true,
+          "bytes": 2808
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/strdup.c.o",
+          "exists": true,
+          "bytes": 2704
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/strrchr.c.o",
+          "exists": true,
+          "bytes": 1800
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/strtok.c.o",
+          "exists": true,
+          "bytes": 4536
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/wcscpy.c.o",
+          "exists": true,
+          "bytes": 2144
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/wcslen.c.o",
+          "exists": true,
+          "bytes": 2032
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/wcsncmp.c.o",
+          "exists": true,
+          "bytes": 2456
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/wcsncpy.c.o",
+          "exists": true,
+          "bytes": 2912
+        },
+        {
+          "path": "src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/strerror.c.o",
+          "exists": true,
+          "bytes": 4176
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-string_legacy",
+      "id": "libc-string_legacy::@ed51ea394980de5e08c4",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/CMakeFiles/libc-string_legacy.dir/darling/src/empty.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-sys",
+      "id": "libc-sys::@ab087f4793c2af6fe9e1",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/sys",
+      "build_directory": "src/external/libc/sys",
+      "default_all": true,
+      "compile_entries": 19,
+      "artifacts": [
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/crt_externs.c.o",
+          "exists": true,
+          "bytes": 4056
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/fork.c.o",
+          "exists": true,
+          "bytes": 3496
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/getgroups.c.o",
+          "exists": true,
+          "bytes": 4040
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/gettimeofday.c.o",
+          "exists": true,
+          "bytes": 4168
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/chmodx_np.c.o",
+          "exists": true,
+          "bytes": 8656
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/_libc_fork_child.c.o",
+          "exists": true,
+          "bytes": 1904
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/_libc_init.c.o",
+          "exists": true,
+          "bytes": 4824
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/msgctl.c.o",
+          "exists": true,
+          "bytes": 5288
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/openx_np.c.o",
+          "exists": true,
+          "bytes": 8424
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/OSMemoryNotification.c.o",
+          "exists": true,
+          "bytes": 1976
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/OSThermalNotification.c.o",
+          "exists": true,
+          "bytes": 1536
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/posix_spawn.c.o",
+          "exists": true,
+          "bytes": 8960
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/semctl.c.o",
+          "exists": true,
+          "bytes": 5832
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/settimeofday.c.o",
+          "exists": true,
+          "bytes": 4248
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/shmctl.c.o",
+          "exists": true,
+          "bytes": 4688
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/sigaction.c.o",
+          "exists": true,
+          "bytes": 3752
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/statx_np.c.o",
+          "exists": true,
+          "bytes": 15720
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/umaskx_np.c.o",
+          "exists": true,
+          "bytes": 3880
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys.dir/OpenBSD/stack_protector.c.o",
+          "exists": true,
+          "bytes": 4848
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-sys_dyld",
+      "id": "libc-sys_dyld::@ab087f4793c2af6fe9e1",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/sys",
+      "build_directory": "src/external/libc/sys",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys_dyld.dir/gettimeofday.c.o",
+          "exists": true,
+          "bytes": 4168
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys_dyld.dir/crt_externs.c.o",
+          "exists": true,
+          "bytes": 4056
+        },
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys_dyld.dir/sigaction.c.o",
+          "exists": true,
+          "bytes": 3752
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-sys_noinode64",
+      "id": "libc-sys_noinode64::@ab087f4793c2af6fe9e1",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/sys",
+      "build_directory": "src/external/libc/sys",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/sys/CMakeFiles/libc-sys_noinode64.dir/statx_np.c.o",
+          "exists": true,
+          "bytes": 12808
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-util",
+      "id": "libc-util::@e510e569d03f4ec34db7",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/util",
+      "build_directory": "src/external/libc/util",
+      "default_all": true,
+      "compile_entries": 8,
+      "artifacts": [
+        {
+          "path": "src/external/libc/util/CMakeFiles/libc-util.dir/fparseln.c.o",
+          "exists": true,
+          "bytes": 7784
+        },
+        {
+          "path": "src/external/libc/util/CMakeFiles/libc-util.dir/login_tty.c.o",
+          "exists": true,
+          "bytes": 3048
+        },
+        {
+          "path": "src/external/libc/util/CMakeFiles/libc-util.dir/login.c.o",
+          "exists": true,
+          "bytes": 3640
+        },
+        {
+          "path": "src/external/libc/util/CMakeFiles/libc-util.dir/logout.c.o",
+          "exists": true,
+          "bytes": 5896
+        },
+        {
+          "path": "src/external/libc/util/CMakeFiles/libc-util.dir/logwtmp.c.o",
+          "exists": true,
+          "bytes": 4792
+        },
+        {
+          "path": "src/external/libc/util/CMakeFiles/libc-util.dir/mkpath_np.c.o",
+          "exists": true,
+          "bytes": 11824
+        },
+        {
+          "path": "src/external/libc/util/CMakeFiles/libc-util.dir/opendev.c.o",

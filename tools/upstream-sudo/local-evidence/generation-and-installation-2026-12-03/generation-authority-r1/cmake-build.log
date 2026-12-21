@@ -1,0 +1,4 @@
+[  0%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/host/image_generation_authority_test.cpp.o
+[ 20%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp.o
+[ 40%] Linking CXX executable dserver_image_generation_authority_test
+[100%] Built target dserver_image_generation_authority_test

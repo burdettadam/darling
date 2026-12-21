@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "unit": "third-batch host registration and source coverage",
+  "root_baseline": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "counts": {
+    "focused_drivers_before": 48,
+    "focused_drivers_after": 51,
+    "component_host_cases_before": 50,
+    "component_host_cases_after": 53,
+    "required_host_cases_before": 178,
+    "required_host_cases_after": 181,
+    "unchanged_historical_host_cases": 128
+  },
+  "new_cases": [
+    "installed_library_metadata",
+    "framework_install_ownership",
+    "darlingserver_image_generation_authority"
+  ],
+  "registration": {
+    "new_root_ctests": [
+      "installed_library_metadata",
+      "framework_install_ownership"
+    ],
+    "root_ctest_timeout_seconds": 60,
+    "failure_regex": "FAIL|BLOCKED",
+    "metadata_native_cmake_environment": true,
+    "isolated_python_flags": [
+      "-I",
+      "-B"
+    ],
+    "generation_registered_in_server_only": true,
+    "generation_runner_sanitizer_matches_requested_mode": true
+  },
+  "acceptance_unit_suite": {
+    "tests": 76,
+    "passed": 76,
+    "unittest_seconds": 4.113,
+    "outer_seconds": 4.354035313997883,
+    "exit_code": 0,
+    "four_integration_files_stable": true,
+    "receipt": "acceptance.json",
+    "log": "acceptance.log"
+  },
+  "native_ctest_enumeration": {
+    "status": "PASS",
+    "test_count": 2,
+    "root_registration_source_stable": true,
+    "native_cmake": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+    "method": "Native CMake configures a private NONE-language project containing the exact two root registration blocks; driver symlinks preserve the fixture source-root context. CTest enumerates without running either driver.",
+    "full_darling_configure": false,
+    "tests_executed": false,
+    "receipt": "cmake-enumeration.json"
+  },
+  "source_coverage": {
+    "expected_root_inputs": 70,
+    "uncovered_root_inputs": [],
+    "generation_server_inputs": 15,
+    "generation_server_inputs_covered": true,
+    "corrected_generation_driver_sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf",
+    "receipt": "source-coverage.json",
+    "snapshot": "source-state.json",
+    "note": "The metadata/filesystem source-state snapshot is point-in-time coverage evidence. Parent owns the separate combined 51-driver run and its full before/after stability receipt."
+  },
+  "git_diff_check": "PASS",
+  "live_files_match_tested_and_archived_after": true,
+  "scope_receipt": "scope.json",
+  "review_patch": "changes.patch",
+  "limitations": [
+    "CTest proof enumerates the exact two root registration blocks in a private NONE-language project; it does not configure the entire Darling image.",
+    "This integration task did not execute the whole combined suite; parent performed and records that run separately.",
+    "No full-image, guest sudo, native privilege, held-unit or upstream qualification is claimed."
+  ]
+}

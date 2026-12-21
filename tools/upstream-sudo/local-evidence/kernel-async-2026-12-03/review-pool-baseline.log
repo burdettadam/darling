@@ -1,0 +1,7 @@
+FAIL cache=0 guards=0 returns and reuses stacks without C++ allocation; excess mapping is unmapped
+FAIL cache=0 guards=1 returns and reuses stacks without C++ allocation; excess mapping is unmapped
+FAIL cache=1 guards=0 returns and reuses stacks without C++ allocation; excess mapping is unmapped
+FAIL cache=1 guards=1 returns and reuses stacks without C++ allocation; excess mapping is unmapped
+FAIL cache=8 guards=0 returns and reuses stacks without C++ allocation; excess mapping is unmapped
+FAIL cache=8 guards=1 returns and reuses stacks without C++ allocation; excess mapping is unmapped
+STACK_POOL_RESULT checks=6 failures=6

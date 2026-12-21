@@ -1,0 +1,6 @@
+{
+  "source": "/workspace/scratch/77906fa79d60/configure-normal-cli.py",
+  "source_sha256": "15441931dadad744d130f8d191eb83d27bfde92309aef96d297da0156f5b0c7f",
+  "adapter_sha256": "2bc5a713686ca9c56e4040e47ddaa406498d6a0f5060939ea8d8b66b0baa729f",
+  "changes": "Use exact existing build/source directories; write new evidence to continuation directory. No other behavior changed."
+}

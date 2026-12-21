@@ -19,6 +19,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <CoreServices/FileManager.h>
 #include <CarbonCore/Folders.h>
+#include <CarbonCore/Files.h>
 #include <cstdlib>
 #include <string>
 #include <cstring>
@@ -49,19 +50,20 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <errno.h>
 #include <darling/emulation/linux_premigration/ext/file_handle.h>
 
+#include "FileManagerInternal.h"
+
 #define STUB() printf("STUB %s\n", __PRETTY_FUNCTION__);
 
 // Is the current user member of the specified group?
 static bool hasgid(gid_t gid);
 
-#if !__LP64__
-// Fills in the FSSpec of an item (the volume, the directory that holds it and its name)
-static OSErr fsSpecForPath(const std::string& path, FSSpec* spec);
-#endif
 
+// A symbolic link at the end of the path is followed: the reference is to the item it leads to, and a link that
+// leads nowhere gives fnfErr (macOS 10.14.4 and 26.7.3). kFSPathMakeRefDoNotFollowLeafSymlink refers to the link
+// itself. Test: tests/src/fsref_follow_symlink.c
 OSStatus FSPathMakeRef(const uint8_t* path, FSRef* fsref, Boolean* isDirectory)
 {
-	return FSPathMakeRefWithOptions(path, kFSPathMakeRefDoNotFollowLeafSymlink, fsref, isDirectory); 
+	return FSPathMakeRefWithOptions(path, 0, fsref, isDirectory);
 }
 
 OSStatus FSPathMakeRefWithOptions(const uint8_t* path, long options, FSRef* fsref, Boolean* isDirectory)
@@ -185,59 +187,109 @@ OSStatus FSRefMakePath(const FSRef* fsref, uint8_t* path, uint32_t maxSize)
 	return noErr;
 }
 
-// Darling presents the root file system as the one volume. It carries the reference number the
-// startup volume has on macOS and the volume name below.
-static const FSVolumeRefNum kBootVolumeRefNum = -100;
-static const char kBootVolumeName[] = "Macintosh HD";
+// Darling presents the root file system as the one volume (see FileManagerInternal.h for its reference
+// number and name).
 
 // Node IDs of directories handed out by FSGetCatalogInfo, so that a directory ID can be turned
-// back into a path (PBMakeFSRefSync). Only directories this process has looked at can be found.
-static std::map<uint32_t, std::string> g_dirNodeIDs;
+// back into a path (PBMakeFSRefSync). Only directories this process has looked at can be found. The IDs of
+// directories on different volumes can be the same (the root directory of every volume is fsRtDirID), so the
+// paths seen for an ID are kept, the newest last.
+static std::map<uint32_t, std::vector<std::string>> g_dirNodeIDs;
 static std::mutex g_dirNodeIDsLock;
 
-// The root directory has node ID fsRtDirID and parent ID fsRtParID; other items use their inode
-// number, the closest thing to a catalog node ID.
-static void nodeIDsForPath(const std::string& path, const struct stat& st, uint32_t* nodeID, uint32_t* parentID)
+static void rememberDirectory(uint32_t nodeID, const std::string& path)
 {
-	std::lock_guard<std::mutex> lock(g_dirNodeIDsLock);
+	std::vector<std::string>& paths = g_dirNodeIDs[nodeID];
+	paths.erase(std::remove(paths.begin(), paths.end(), path), paths.end());
+	paths.push_back(path);
+	if (paths.size() > 8)
+		paths.erase(paths.begin());
+}
 
-	if (path == "/")
-	{
-		*nodeID = fsRtDirID;
-		*parentID = fsRtParID;
-		g_dirNodeIDs[fsRtDirID] = path;
-		return;
-	}
+static const uint32_t kFirstUserNodeID = 16;
+static const uint32_t kMovedNodeIDBase = 0x40000000;
 
-	*nodeID = (uint32_t) st.st_ino;
-	if (S_ISDIR(st.st_mode))
-		g_dirNodeIDs[*nodeID] = path;
+static uint32_t catalogNodeID(const struct stat& st)
+{
+	const uint32_t id = (uint32_t) st.st_ino;
+	if (id >= kFirstUserNodeID)
+		return id;
+	const uint32_t device = (uint32_t) (((uint64_t) st.st_dev * 2654435761u) >> 12) & 0x03FFFFFF;
+	return kMovedNodeIDBase + (device << 4) + id;
+}
 
+// The root directory of a volume has node ID fsRtDirID and parent ID fsRtParID; other items use their inode
+// number (catalogNodeID), the closest thing to a catalog node ID.
+void nodeIDsForPath(const std::string& path, const struct stat& st, uint32_t* nodeID, uint32_t* parentID)
+{
+	// (the mount point test looks at the file system, so it runs outside the lock)
+	const bool root = fsPathIsVolumeRoot(path, st);
 	size_t slash = path.find_last_of('/');
 	std::string parent = (slash == std::string::npos || slash == 0) ? std::string("/") : path.substr(0, slash);
 	struct stat pst;
-	if (parent == "/")
+	bool parentIsRoot = false, parentKnown = false;
+	if (!root)
+	{
+		parentKnown = ::stat(parent.c_str(), &pst) == 0;
+		parentIsRoot = parentKnown && fsPathIsVolumeRoot(parent, pst);
+	}
+
+	std::lock_guard<std::mutex> lock(g_dirNodeIDsLock);
+
+	if (root)
+	{
+		*nodeID = fsRtDirID;
+		*parentID = fsRtParID;
+		rememberDirectory(fsRtDirID, path);
+		return;
+	}
+
+	*nodeID = catalogNodeID(st);
+	if (S_ISDIR(st.st_mode))
+		rememberDirectory(*nodeID, path);
+
+	if (parentIsRoot)
 	{
 		*parentID = fsRtDirID;
-		g_dirNodeIDs[fsRtDirID] = parent;
+		rememberDirectory(fsRtDirID, parent);
 	}
-	else if (::stat(parent.c_str(), &pst) == 0)
+	else if (parentKnown)
 	{
-		*parentID = (uint32_t) pst.st_ino;
-		g_dirNodeIDs[*parentID] = parent;
+		*parentID = catalogNodeID(pst);
+		rememberDirectory(*parentID, parent);
 	}
 	else
 		*parentID = 0;
 }
 
-static bool dirNodeIDToPath(uint32_t nodeID, std::string& path)
+// The directory with the ID. Of several directories with the same ID, the newest one on the given volume
+// (the newest one on any volume when none is given).
+bool dirNodeIDToPath(uint32_t nodeID, std::string& path, const FSVolume* volume)
 {
-	std::lock_guard<std::mutex> lock(g_dirNodeIDsLock);
-	auto it = g_dirNodeIDs.find(nodeID);
-	if (it == g_dirNodeIDs.end())
-		return false;
-	path = it->second;
-	return true;
+	if (volume && nodeID == (uint32_t) fsRtDirID)
+	{
+		path = volume->mountPoint;
+		return true;
+	}
+
+	std::vector<std::string> candidates;
+	{
+		std::lock_guard<std::mutex> lock(g_dirNodeIDsLock);
+		auto it = g_dirNodeIDs.find(nodeID);
+		if (it == g_dirNodeIDs.end())
+			return false;
+		candidates = it->second;
+	}
+	for (size_t i = candidates.size(); i-- > 0;)
+	{
+		FSVolume holder;
+		if (!volume || (fsVolumeForPath(candidates[i], holder) && holder.mountPoint == volume->mountPoint))
+		{
+			path = candidates[i];
+			return true;
+		}
+	}
+	return false;
 }
 
 OSStatus FSGetCatalogInfo(const FSRef* ref, uint32_t infoBits, FSCatalogInfo* infoOut, HFSUniStr255* nameOut, FSSpecPtr fsspec, FSRef* parentDir)
@@ -291,7 +343,7 @@ OSStatus FSGetCatalogInfo(const FSRef* ref, uint32_t infoBits, FSCatalogInfo* in
 		}
 
 		if (infoBits & kFSCatInfoVolume)
-			infoOut->volume = kBootVolumeRefNum;
+			infoOut->volume = fsVolumeRefNumForPath(path);
 
 		if (infoBits & (kFSCatInfoParentDirID|kFSCatInfoNodeID))
 		{
@@ -307,6 +359,14 @@ OSStatus FSGetCatalogInfo(const FSRef* ref, uint32_t infoBits, FSCatalogInfo* in
 		{
 			infoOut->dataLogicalSize = st.st_size;
 			infoOut->dataPhysicalSize = st.st_blocks*512;
+		}
+
+		if (infoBits & kFSCatInfoRsrcSizes)
+		{
+			// the resource fork is the extended attribute (a directory has none)
+			const ssize_t rsrc = S_ISDIR(st.st_mode) ? -1 : ::getxattr(path.c_str(), "com.apple.ResourceFork", nullptr, 0, 0, 0);
+			infoOut->rsrcLogicalSize = rsrc > 0 ? (UInt64) rsrc : 0;
+			infoOut->rsrcPhysicalSize = rsrc > 0 ? (((UInt64) rsrc + 4095) & ~(UInt64) 4095) : 0;
 		}
 		
 		int uaccess;
@@ -334,6 +394,20 @@ OSStatus FSGetCatalogInfo(const FSRef* ref, uint32_t infoBits, FSCatalogInfo* in
 				infoOut->userPrivileges |= 0x4; // kioACUserNoMakeChangesMask
 			if (getuid() != st.st_uid)
 				infoOut->userPrivileges |= 0x80; // kioACUserNotOwnerMask
+		}
+		if (infoBits & (kFSCatInfoFinderInfo | kFSCatInfoFinderXInfo))
+		{
+			// The Finder information is kept in the extended attribute macOS keeps it in: the first 16 bytes
+			// are the Finder information and the others the extended Finder information. An item without
+			// the attribute has zeros.
+			uint8_t raw[32];
+			memset(raw, 0, sizeof(raw));
+			if (getxattr(path.c_str(), "com.apple.FinderInfo", raw, sizeof(raw), 0, 0) < 0)
+				memset(raw, 0, sizeof(raw));
+			if (infoBits & kFSCatInfoFinderInfo)
+				memcpy(infoOut->finderInfo, raw, 16);
+			if (infoBits & kFSCatInfoFinderXInfo)
+				memcpy(infoOut->extFinderInfo, raw + 16, 16);
 		}
 		if (infoBits & kFSCatInfoCreateDate)
 			infoOut->createDate = Darling::time_tToUTC(st.st_ctime);
@@ -436,7 +510,7 @@ static std::string extractXDGValue(const char* home, const std::string& line)
 	return std::string();
 }
 
-static OSErr fsSpecError(int err)
+OSErr fsSpecError(int err)
 {
 	switch (err)
 	{
@@ -490,6 +564,85 @@ static OSStatus folderRefAtPath(
     return noErr;
 }
 
+// The standard folders of the Folder Manager: for a folder type the path in each kind of volume reference, in the
+// order of kFolderVolumes (the system disk, the appropriate disk, the user, local, system and network domains, 0 and
+// the boot volume); "~" is the home directory of the user, "" is a folder that the type has not there.
+// QUIRK: the volume references that are not domains (kOnSystemDisk, kOnAppropriateDisk, 0, the boot volume) pick a
+// domain that depends on the folder type (the preferences of the user, the fonts of the system, the application
+// support of the computer), and a type that is not known is fnfErr (not paramErr). Not documented. Evidence:
+// black-box observation on Mojave 10.14.4 i386 (tier 2: 60 folder types in each of the eight kinds of volume
+// reference, vd-upstream/mac-probes/rl1202-host5, ff2.c). Test: tests/src/folder_manager_standard_folders.c
+static const SInt16 kFolderVolumes[8] = { kOnSystemDisk, kOnAppropriateDisk, kUserDomain, kLocalDomain, kSystemDomain, kNetworkDomain, 0, -100 };
+
+static const struct { OSType type; const char* paths[8]; } kStandardFolders[] = {
+	{ 0x6d616373, { "/System", "/System", "/System", "/System", "/System", "/System", "/System", "/System" } }, // macs
+	{ 0x74727368, { "~/.Trash", "~/.Trash", "~/.Trash", "", "", "", "~/.Trash", "~/.Trash" } }, // trsh
+	{ 0x656d7074, { "~/.Trash", "~/.Trash", "~/.Trash", "", "", "", "~/.Trash", "~/.Trash" } }, // empt
+	{ 0x666f6e74, { "/System/Library/Fonts", "/System/Library/Fonts", "~/Library/Fonts", "/Library/Fonts", "/System/Library/Fonts", "", "/System/Library/Fonts", "/Library/Fonts" } }, // font
+	{ 0x70726566, { "~/Library/Preferences", "~/Library/Preferences", "~/Library/Preferences", "/Library/Preferences", "/System/Library/Preferences", "", "~/Library/Preferences", "/Library/Preferences" } }, // pref
+	{ 0x61737570, { "/Library/Application Support", "/Library/Application Support", "~/Library/Application Support", "/Library/Application Support", "", "", "/Library/Application Support", "/Library/Application Support" } }, // asup
+	{ 0x646f6373, { "~/Documents", "~/Documents", "~/Documents", "", "", "", "~/Documents", "" } }, // docs
+	{ 0x70646f63, { "~/Pictures", "~/Pictures", "~/Pictures", "", "", "", "~/Pictures", "" } }, // pdoc
+	{ 0x6d646f63, { "~/Movies", "~/Movies", "~/Movies", "", "", "", "~/Movies", "" } }, // mdoc
+	{ 0xb5646f63, { "~/Music", "~/Music", "~/Music", "", "", "", "~/Music", "" } }, // mudoc
+	{ 0x61706c67, { "/Library/Audio/Plug-Ins", "/Library/Audio/Plug-Ins", "~/Library/Audio/Plug-Ins", "/Library/Audio/Plug-Ins", "", "", "/Library/Audio/Plug-Ins", "/Library/Audio/Plug-Ins" } }, // aplg
+	{ 0x61707073, { "/Applications", "/Applications", "~/Applications", "/Applications", "/Applications", "", "/Applications", "/Applications" } }, // apps
+	{ 0x726f6f74, { "/System", "/System", "~", "/Library", "/System", "/Network", "/System", "/" } }, // root
+	{ 0x64746f70, { "/System", "/System", "~", "/Library", "/System", "/Network", "/System", "/" } }, // dtop
+	{ 0x646c6962, { "/Library", "/Library", "~/Library", "/Library", "/System/Library", "", "/Library", "/Library" } }, // dlib
+	{ 0x73796e63, { "/System/Library/ColorSync", "/System/Library/ColorSync", "", "/Library/ColorSync", "/System/Library/ColorSync", "", "/System/Library/ColorSync", "/Library/ColorSync" } }, // sync
+	{ 0x70706466, { "", "", "", "/Library/Printers/PPDs", "", "", "", "/Library/Printers/PPDs" } }, // ppdf
+	{ 0x63616368, { "/Library/Caches", "/Library/Caches", "~/Library/Caches", "/Library/Caches", "/System/Library/Caches", "", "/Library/Caches", "/Library/Caches" } }, // cach
+	{ 0x7070616e, { "/System/Library/PreferencePanes", "/System/Library/PreferencePanes", "~/Library/PreferencePanes", "/Library/PreferencePanes", "/System/Library/PreferencePanes", "", "/System/Library/PreferencePanes", "/Library/PreferencePanes" } }, // ppan
+	{ 0x73646174, { "/Users/Shared", "/Users/Shared", "/Users/Shared", "/Users/Shared", "/Users/Shared", "/Users/Shared", "/Users/Shared", "/Users/Shared" } }, // sdat
+	{ 0x73706368, { "/System/Library/Speech", "/System/Library/Speech", "", "/Library/Speech", "/System/Library/Speech", "", "/System/Library/Speech", "/Library/Speech" } }, // spch
+	{ 0x64696374, { "~/Library/Dictionaries", "~/Library/Dictionaries", "~/Library/Dictionaries", "", "", "", "~/Library/Dictionaries", "" } }, // dict
+	{ 0x696e666f, { "/Library/Documentation", "/Library/Documentation", "", "/Library/Documentation", "/Library/Documentation", "", "/Library/Documentation", "/Library/Documentation" } }, // info
+	{ 0x66617673, { "~/Library/Favorites", "~/Library/Favorites", "~/Library/Favorites", "", "", "", "~/Library/Favorites", "" } }, // favs
+	{ 0x6b63686e, { "~/Library/Keychains", "~/Library/Keychains", "~/Library/Keychains", "/Library/Keychains", "/System/Library/Keychains", "", "~/Library/Keychains", "/Library/Keychains" } }, // kchn
+	{ 0x63757372, { "~", "~", "~", "~", "~", "~", "~", "~" } }, // cusr
+	{ 0x6672616d, { "/System/Library/Frameworks", "/System/Library/Frameworks", "", "/Library/Frameworks", "/System/Library/Frameworks", "", "/System/Library/Frameworks", "/Library/Frameworks" } }, // fram
+	{ 0x75737273, { "/Users", "/Users", "/Users", "/Users", "/Users", "/Users", "/Users", "/Users" } }, // usrs
+	{ 0x636d6e75, { "/Library/Contextual Menu Items", "/Library/Contextual Menu Items", "", "/Library/Contextual Menu Items", "", "", "/Library/Contextual Menu Items", "/Library/Contextual Menu Items" } }, // cmnu
+};
+
+static OSStatus standardFolder(long vRefNum, OSType folderType, Boolean createFolder, FSRef* location)
+{
+	int column = -1;
+
+	for (int i = 0; i < 8; i++)
+	{
+		if (kFolderVolumes[i] == (SInt16) vRefNum)
+			column = i;
+	}
+	if (column < 0)
+		return nsvErr;
+	for (const auto& entry : kStandardFolders)
+	{
+		if (entry.type != folderType)
+			continue;
+
+		const char* path = entry.paths[column];
+		std::string full;
+
+		if (!*path)
+			return fnfErr;
+		if (path[0] == '~')
+		{
+			const char* home = getenv("HOME");
+
+			if (!home || !*home)
+				return fnfErr;
+			full = home;
+			full += path + 1;
+		}
+		else
+			full = path;
+		return folderRefAtPath(full.c_str(), createFolder, location);
+	}
+	return fnfErr;
+}
+
 OSStatus FSFindFolder(long vRefNum, OSType folderType, Boolean createFolder, FSRef* location)
 {
 	if (folderType == kTemporaryFolderType)
@@ -531,7 +684,7 @@ OSStatus FSFindFolder(long vRefNum, OSType folderType, Boolean createFolder, FSR
 		return folderRefAtPath(desktop.c_str(),createFolder,location);
 	}
 	else
-		return unimpErr;
+		return standardFolder(vRefNum, folderType, createFolder, location);
 }
 
 OSErr PBCreateDirectoryUnicodeSync(FSRefParam* paramBlock)
@@ -544,7 +697,7 @@ OSErr PBCreateDirectoryUnicodeSync(FSRefParam* paramBlock)
 		return makeOSStatus(errno);
 	
 	if (paramBlock->newRef)
-		FSPathMakeRef((uint8_t*) path.c_str(), paramBlock->newRef, nullptr);
+		fsRefOfItem((uint8_t*) path.c_str(), paramBlock->newRef, nullptr);
 	
 	return noErr;
 }
@@ -561,15 +714,9 @@ OSErr PBCreateFileUnicodeSync(FSRefParam* paramBlock)
 	close(fd);
 	
 	if (paramBlock->newRef)
-		FSPathMakeRef((uint8_t*) path.c_str(), paramBlock->newRef, nullptr);
+		fsRefOfItem((uint8_t*) path.c_str(), paramBlock->newRef, nullptr);
 	
 	return noErr;
-}
-
-OSErr PBGetCatalogInfoSync(FSRefParam *paramBlock)
-{
-	STUB();
-	return unimpErr;
 }
 
 OSErr PBMakeFSRefUnicodeSync(FSRefParam *paramBlock)
@@ -580,31 +727,49 @@ OSErr PBMakeFSRefUnicodeSync(FSRefParam *paramBlock)
 		return paramErr;
 	if (!FSRefParamMakePath(paramBlock, path))
 		return fnfErr;
-	FSPathMakeRef((uint8_t*) path.c_str(), paramBlock->newRef, nullptr);
+	fsRefOfItem((uint8_t*) path.c_str(), paramBlock->newRef, nullptr);
 	
 	return noErr;
 }
 
 // Forks opened with FSOpenFork. The data fork is the file itself; the resource fork is the
-// com.apple.ResourceFork extended attribute (as used by the Resource Manager), read into memory.
-// Refnums start high so they don't collide with Resource Manager refnums, which FSCloseFork also accepts.
+// com.apple.ResourceFork extended attribute (as used by the Resource Manager), read into memory; a resource fork that is
+// written to is written back to the attribute when it is flushed or closed.
+// Refnums start above the resource files' so they don't collide with Resource Manager refnums, which FSCloseFork also accepts.
 struct OpenFork
 {
 	int fd = -1;
+	std::string path;
+	bool resourceFork = false;
+	SInt8 permissions = 0;
 	std::vector<uint8_t> data;
 	SInt64 position = 0; // current mark of an in-memory (resource) fork; a data fork uses the fd offset
+	bool dirty = false; // an in-memory fork that has been written to and not stored yet
 };
 
 static std::map<FSIORefNum, OpenFork> g_openForks;
 static std::mutex g_openForksLock;
-static FSIORefNum g_nextForkRefNum = 0x4000;
+static FSIORefNum g_nextForkRefNum = kFirstForkRefNum;
 
-// QUIRK: opening the resource fork of a file that has none fails with eofErr, a fork name other than
+// The next reference number: they are kFCBSize apart, as the offsets of file control blocks in the table are
+static FSIORefNum nextForkRefNum(FSIORefNum current)
+{
+	return current + kFCBSize >= kFirstForkRefNum + kFCBSize * kForkRefNumCount ? kFirstForkRefNum : (FSIORefNum) (current + kFCBSize);
+}
+
+// QUIRK: opening the resource fork of a file that has none for reading fails with eofErr, a fork name other than
 // the data and resource fork names with errFSBadForkName, and closing a reference number that is not
 // open with fnOpnErr (FSGetForkSize reports rfNumErr for it).
 // Not documented. Evidence: black-box observation on macOS 27.0.1, arm64 and x86_64 (tier 2),
 // vd-upstream/mac-probes/v123-fork-probe.c.
 // Test: tests/src/file_manager_forks.c
+//
+// QUIRK: opening the resource fork of a file that has none with write permission (fsWrPerm or fsRdWrPerm) succeeds: the
+// fork is empty, and what is written to it is the file's resource fork afterwards (on an HFS+ volume even a read-only open
+// succeeds, with an empty fork). Not documented. Evidence: black-box observation on macOS 10.14.4 i386 (FSOpenFork and
+// PBHOpenRF) and macOS 26.7.3 x86_64 (FSOpenFork), on the startup volume and a mounted HFS+ disk image (tier 2),
+// vd-upstream/mac-probes/rf.c.
+// Test: tests/src/file_manager_rsrc_write.c
 OSErr FSOpenFork(const FSRef* ref, UniCharCount forkNameLength, const UniChar* forkName, SInt8 permissions, FSIORefNum* forkRefNum)
 {
 	std::string path;
@@ -614,6 +779,10 @@ OSErr FSOpenFork(const FSRef* ref, UniCharCount forkNameLength, const UniChar* f
 		return paramErr;
 	if (!FSRefMakePath(ref, path))
 		return fnfErr;
+
+	fork.path = path;
+	fork.resourceFork = forkNameLength != 0;
+	fork.permissions = permissions;
 
 	if (forkNameLength == 0)
 	{
@@ -652,19 +821,34 @@ OSErr FSOpenFork(const FSRef* ref, UniCharCount forkNameLength, const UniChar* f
 			return errFSBadForkName;
 
 		ssize_t size = ::getxattr(path.c_str(), "com.apple.ResourceFork", nullptr, 0, 0, 0);
-		if (size < 0)
+		if (size < 0 && errno == ENOATTR && (permissions & 3) >= fsWrPerm)
+			size = 0;
+		else if (size < 0)
 			return (errno == ENOATTR) ? eofErr : makeOSStatus(errno);
 		fork.data.resize(size);
 		if (size > 0 && ::getxattr(path.c_str(), "com.apple.ResourceFork", fork.data.data(), size, 0, 0) != size)
 			return ioErr;
 	}
 
-	std::lock_guard<std::mutex> lock(g_openForksLock);
-	while (g_openForks.count(g_nextForkRefNum))
-		g_nextForkRefNum = (g_nextForkRefNum == 0x7fff) ? 0x4000 : g_nextForkRefNum + 1;
-	*forkRefNum = g_nextForkRefNum;
-	g_openForks.emplace(g_nextForkRefNum, std::move(fork));
-	g_nextForkRefNum = (g_nextForkRefNum == 0x7fff) ? 0x4000 : g_nextForkRefNum + 1;
+	FSIORefNum opened;
+	{
+		std::lock_guard<std::mutex> lock(g_openForksLock);
+		FSIORefNum tries = 0;
+
+		while (g_openForks.count(g_nextForkRefNum) && ++tries < kForkRefNumCount)
+			g_nextForkRefNum = nextForkRefNum(g_nextForkRefNum);
+		if (g_openForks.count(g_nextForkRefNum))
+		{
+			if (fork.fd != -1)
+				::close(fork.fd);
+			return tmfoErr;
+		}
+		opened = g_nextForkRefNum;
+		g_openForks.emplace(opened, std::move(fork));
+		g_nextForkRefNum = nextForkRefNum(g_nextForkRefNum);
+	}
+	*forkRefNum = opened;
+	fcbForkOpened(opened);
 	return noErr;
 }
 
@@ -691,8 +875,33 @@ OSErr FSGetForkSize(FSIORefNum forkRefNum, SInt64* forkSize)
 	return noErr;
 }
 
+// Stores a resource fork that was written to (as the extended attribute). The caller holds g_openForksLock.
+static OSErr storeResourceFork(OpenFork& fork)
+{
+	if (fork.fd != -1 || !fork.resourceFork || !fork.dirty)
+		return noErr;
+	// setxattr writes the value over the attribute's start (a resource fork attribute is written at a position), it does not shorten the
+	// attribute: one that is to be shorter is removed first
+	const ssize_t current = ::getxattr(fork.path.c_str(), "com.apple.ResourceFork", nullptr, 0, 0, 0);
+	if (current > (ssize_t) fork.data.size())
+		::removexattr(fork.path.c_str(), "com.apple.ResourceFork", 0);
+	if (::setxattr(fork.path.c_str(), "com.apple.ResourceFork", fork.data.data(), fork.data.size(), 0, 0) != 0)
+		return errno == ENOSPC ? (OSErr) dskFulErr : (errno == EROFS || errno == EACCES || errno == EPERM ? (OSErr) wrPermErr : (OSErr) ioErr);
+	fork.dirty = false;
+	return noErr;
+}
+
+OSErr fsFlushResourceFork(FSIORefNum forkRefNum)
+{
+	std::lock_guard<std::mutex> lock(g_openForksLock);
+	auto it = g_openForks.find(forkRefNum);
+	return it == g_openForks.end() ? (OSErr) noErr : storeResourceFork(it->second);
+}
+
 OSErr FSCloseFork(FSIORefNum forkRefNum)
 {
+	bool closed = false;
+	OSErr stored = noErr;
 	{
 		std::lock_guard<std::mutex> lock(g_openForksLock);
 		auto it = g_openForks.find(forkRefNum);
@@ -700,9 +909,15 @@ OSErr FSCloseFork(FSIORefNum forkRefNum)
 		{
 			if (it->second.fd != -1)
 				::close(it->second.fd);
+			stored = storeResourceFork(it->second);
 			g_openForks.erase(it);
-			return noErr;
+			closed = true;
 		}
+	}
+	if (closed)
+	{
+		fcbForkClosed(forkRefNum);
+		return stored;
 	}
 
 	// Resource files opened with FSOpenResourceFile(Mapped) are closed with FSCloseFork too.
@@ -710,36 +925,106 @@ OSErr FSCloseFork(FSIORefNum forkRefNum)
 	return (ResError() == noErr) ? noErr : fnOpnErr;
 }
 
+// Not implemented: reports unimpErr. No header declares it, so the definition is not given a prototype;
+// only the symbol name matters to callers.
+extern "C" OSErr GetForkPhysicalInfo(void)
+{
+	return unimpErr;
+}
+
 OSErr PBOpenForkSync(FSForkIOParam *paramBlock)
 {
-	STUB();
-	return unimpErr;
+	if (!paramBlock)
+		return paramErr;
+	return paramBlock->ioResult = FSOpenFork(paramBlock->ref, paramBlock->forkNameLength, paramBlock->forkName, paramBlock->permissions, &paramBlock->forkRefNum);
 }
 
 OSErr PBReadForkSync(FSForkIOParam *paramBlock)
 {
-	STUB();
-	return unimpErr;
+	ByteCount actual = 0;
+	if (!paramBlock)
+		return paramErr;
+	OSErr err = FSReadFork(paramBlock->forkRefNum, paramBlock->positionMode, paramBlock->positionOffset, paramBlock->requestCount, paramBlock->buffer, &actual);
+	paramBlock->actualCount = actual;
+	return paramBlock->ioResult = err;
 }
 
 OSErr PBWriteForkSync(FSForkIOParam *paramBlock)
 {
-	STUB();
-	return unimpErr;
+	ByteCount actual = 0;
+	if (!paramBlock)
+		return paramErr;
+	OSErr err = FSWriteFork(paramBlock->forkRefNum, paramBlock->positionMode, paramBlock->positionOffset, paramBlock->requestCount, paramBlock->buffer, &actual);
+	paramBlock->actualCount = actual;
+	return paramBlock->ioResult = err;
 }
 
 OSErr PBIterateForksSync(FSForkIOParam *paramBlock)
 {
-	STUB();
-	return unimpErr;
+	SInt64 size = 0;
+	UInt64 physicalSize = 0;
+	if (!paramBlock)
+		return paramErr;
+	OSErr err = FSIterateForks(paramBlock->ref, &paramBlock->forkIterator, paramBlock->outForkName, &size, &physicalSize);
+	if (err == noErr)
+	{
+		paramBlock->positionOffset = size;
+		paramBlock->allocationAmount = physicalSize;
+	}
+	return paramBlock->ioResult = err;
 }
 
 OSErr PBCloseForkSync(FSForkIOParam *paramBlock)
 {
-	STUB();
-	return unimpErr;
+	if (!paramBlock)
+		return paramErr;
+	return paramBlock->ioResult = FSCloseFork(paramBlock->forkRefNum);
 }
 
+OSErr PBGetCatalogInfoSync(FSRefParam *paramBlock)
+{
+	if (!paramBlock)
+		return paramErr;
+	OSStatus err = FSGetCatalogInfo(paramBlock->ref, paramBlock->whichInfo, paramBlock->catInfo, paramBlock->outName, paramBlock->spec, paramBlock->parentRef);
+	return paramBlock->ioResult = (OSErr) err;
+}
+
+// What the other File Manager files may ask about an open fork
+bool forkSnapshotForRefNum(FSIORefNum refNum, ForkSnapshot* out)
+{
+	std::lock_guard<std::mutex> lock(g_openForksLock);
+	auto it = g_openForks.find(refNum);
+	if (it == g_openForks.end())
+		return false;
+	out->path = it->second.path;
+	out->resourceFork = it->second.resourceFork;
+	out->permissions = it->second.permissions;
+	out->position = it->second.fd == -1 ? it->second.position : (SInt64) ::lseek(it->second.fd, 0, SEEK_CUR);
+	if (it->second.fd == -1)
+		out->logicalSize = (SInt64) it->second.data.size();
+	else
+	{
+		struct stat st;
+		out->logicalSize = ::fstat(it->second.fd, &st) == 0 ? (SInt64) st.st_size : 0;
+	}
+	return true;
+}
+
+std::vector<FSIORefNum> openForkRefNums()
+{
+	std::vector<FSIORefNum> result;
+	std::lock_guard<std::mutex> lock(g_openForksLock);
+	for (auto& entry : g_openForks)
+		result.push_back(entry.first);
+	return result;
+}
+
+int openForkDescriptor(FSIORefNum refNum)
+{
+	std::lock_guard<std::mutex> lock(g_openForksLock);
+	auto it = g_openForks.find(refNum);
+	return it == g_openForks.end() ? -1 : it->second.fd;
+}
 
 // ---- Fork position and reading --------------------------------------------------------------
 
@@ -868,7 +1153,9 @@ OSErr FSWriteFork(FSIORefNum forkRefNum, UInt16 positionMode, SInt64 positionOff
 		return paramErr;
 
 	OpenFork& fork = it->second;
-	if (fork.fd == -1)
+	const bool inMemory = fork.fd == -1;
+	// a resource fork is in memory and is written there, when it was opened for writing
+	if (inMemory && (!fork.resourceFork || (fork.permissions & 3) < fsWrPerm))
 		return wrPermErr;
 	const SInt64 size = forkSize(fork);
 	if (size < 0)
@@ -877,6 +1164,19 @@ OSErr FSWriteFork(FSIORefNum forkRefNum, UInt16 positionMode, SInt64 positionOff
 	SInt64 start;
 	if (resolveForkPosition(forkMark(fork), size, positionMode, positionOffset, &start) == kForkPosBeforeStart)
 		return posErr;
+
+	if (inMemory)
+	{
+		if (start + (SInt64) requestCount > size)
+			fork.data.resize((size_t) (start + requestCount), 0);
+		if (requestCount)
+			memcpy(fork.data.data() + start, buffer, requestCount);
+		fork.dirty = fork.dirty || requestCount > 0;
+		forkSetMark(fork, start + (SInt64) requestCount);
+		if (actualCount)
+			*actualCount = requestCount;
+		return noErr;
+	}
 
 	ssize_t done = requestCount ? ::pwrite(fork.fd, buffer, requestCount, (off_t) start) : 0;
 	if (done < 0)
@@ -896,7 +1196,8 @@ OSErr FSSetForkSize(FSIORefNum forkRefNum, UInt16 positionMode, SInt64 positionO
 		return fnOpnErr;
 
 	OpenFork& fork = it->second;
-	if (fork.fd == -1)
+	const bool inMemory = fork.fd == -1;
+	if (inMemory && (!fork.resourceFork || (fork.permissions & 3) < fsWrPerm))
 		return wrPermErr;
 	const SInt64 size = forkSize(fork);
 	if (size < 0)
@@ -906,6 +1207,17 @@ OSErr FSSetForkSize(FSIORefNum forkRefNum, UInt16 positionMode, SInt64 positionO
 	if (resolveForkPosition(forkMark(fork), size, positionMode, positionOffset, &target) == kForkPosBeforeStart)
 		return posErr;
 	const SInt64 mark = forkMark(fork);
+	if (inMemory)
+	{
+		if (target != size)
+		{
+			fork.data.resize((size_t) target, 0);
+			fork.dirty = true;
+		}
+		if (mark > target)
+			forkSetMark(fork, target);
+		return noErr;
+	}
 	if (::ftruncate(fork.fd, (off_t) target) != 0)
 		return errno == EBADF || errno == EINVAL ? wrPermErr : ioErr;
 	if (mark > target)
@@ -1004,35 +1316,53 @@ struct OpaqueFSIterator
 	std::string path;
 	std::vector<std::string> names;
 	size_t next = 0;
+	bool subtree = false; // kFSIterateSubtree: only opened on a volume root, see FSOpenIterator
 };
 
 static std::set<FSIterator> g_iterators;
 static std::mutex g_iteratorsLock;
 
-// QUIRK: only kFSIterateFlat (0) and kFSIterateDelete (2) are accepted; kFSIterateSubtree and every
-// other flag fail with errFSBadIteratorFlags. Not documented (the header says that for now only
-// kFSIterateFlat works with FSGetCatalogInfoBulk). Evidence: black-box observation on macOS 10.14.4,
-// i386 and x86_64 (tier 2), vd-upstream/mac-probes/v665-fs1.c.
-// Test: tests/src/file_manager_iterators.c (iterator flag tests)
+// A directory is a volume root when it is the file system root or the mount point of another file system.
+static bool isVolumeRootDirectory(const std::string& path, const struct stat& st)
+{
+	return fsPathIsMountPoint(path, st);
+}
+
+// QUIRK: only kFSIterateFlat (0) and kFSIterateDelete (2) are accepted on an ordinary directory;
+// kFSIterateSubtree (1), any combination with it and every other flag fail with errFSBadIteratorFlags,
+// and that check comes before the container is looked at (a file or a deleted item fails with
+// errFSBadIteratorFlags too, not errFSNotAFolder or fnfErr). The root directory of a volume is the one
+// container that also accepts kFSIterateSubtree on its own: the iterator opens, and every
+// FSGetCatalogInfoBulk call on it then fails with errFSIteratorNotSupported, returns no items and sets
+// *containerChanged to true (whatever the maximum count and info arguments). Not documented (the header
+// says that for now only kFSIterateFlat works with FSGetCatalogInfoBulk). Evidence: black-box observation
+// on macOS 10.14.4, i386 and x86_64, on the APFS startup volume and on a mounted HFS+ disk image (tier 2),
+// vd-upstream/mac-probes/v665-fs1.c, vd-upstream/mac-probes/rl1207-host6/it1.c and it2.c.
+// Test: tests/src/file_manager_open_iterator.c
 OSErr FSOpenIterator(const FSRef* container, FSIteratorFlags iteratorFlags, FSIterator* iterator)
 {
 	if (!container || !iterator)
 		return paramErr;
-	if (iteratorFlags & ~(OptionBits) kFSIterateDelete)
+	const bool wantSubtree = (iteratorFlags == (OptionBits) kFSIterateSubtree);
+	if (!wantSubtree && (iteratorFlags & ~(OptionBits) kFSIterateDelete))
 		return errFSBadIteratorFlags;
 
+	// a removed item: the flags are what fails for kFSIterateSubtree, fnfErr otherwise (as FSGetCatalogInfo)
 	std::string path;
 	if (!FSRefMakePath(container, path))
-		return errFSBadFSRef;
+		return wantSubtree ? errFSBadIteratorFlags : fnfErr;
 
 	struct stat st;
 	if (::stat(path.c_str(), &st) != 0)
-		return (errno == ENOENT) ? fnfErr : makeOSStatus(errno);
+		return wantSubtree ? errFSBadIteratorFlags : (errno == ENOENT) ? fnfErr : makeOSStatus(errno);
+	if (wantSubtree && (!S_ISDIR(st.st_mode) || !isVolumeRootDirectory(path, st)))
+		return errFSBadIteratorFlags;
 	if (!S_ISDIR(st.st_mode))
 		return errFSNotAFolder;
 
 	std::unique_ptr<OpaqueFSIterator> it(new OpaqueFSIterator);
 	it->path = path;
+	it->subtree = wantSubtree;
 
 	DIR* dir = ::opendir(path.c_str());
 	if (!dir)
@@ -1079,11 +1409,19 @@ OSErr FSGetCatalogInfoBulk(FSIterator iterator, ItemCount maximumObjects, ItemCo
 		*containerChanged = false;
 	if (!iterator || !actualObjects)
 		return paramErr;
-	if (whichInfo != kFSCatInfoNone && !catalogInfos)
-		return errFSMissingCatInfo;
 
 	std::lock_guard<std::mutex> lock(g_iteratorsLock);
-	if (g_iterators.find(iterator) == g_iterators.end())
+	const bool known = g_iterators.find(iterator) != g_iterators.end();
+	if (known && iterator->subtree)
+	{
+		// see the QUIRK at FSOpenIterator
+		if (containerChanged)
+			*containerChanged = true;
+		return errFSIteratorNotSupported;
+	}
+	if (whichInfo != kFSCatInfoNone && !catalogInfos)
+		return errFSMissingCatInfo;
+	if (!known)
 		return errFSIteratorNotFound;
 
 	ItemCount count = 0;
@@ -1110,29 +1448,147 @@ OSErr FSGetCatalogInfoBulk(FSIterator iterator, ItemCount maximumObjects, ItemCo
 	return (count < maximumObjects) ? errFSNoMoreItems : noErr;
 }
 
+// QUIRK: catalog search is not available on the volume: every call fails with errFSOperationNotSupported,
+// whatever the iterator (flat or subtree, one that was closed too) and the criteria. The volume is presented as
+// an APFS one (FSGetVolumeInfo, the volume parameters), which does not have the catalog search of HFS+: the
+// volume parameters have no bHasCatSearch bit and no bSupportsFSCatalogSearch bit, and macOS 10.14.4 answers
+// errFSOperationNotSupported on its APFS startup volume; on an HFS+ volume the same calls find the items
+// (partial and full name searches, directories included, errFSNoMoreItems at the end). The outputs are zeroed:
+// macOS leaves them with unspecified values. Evidence: black-box observation on macOS 10.14.4 i386 (tier 2),
+// vd-upstream/mac-probes/rl1206-host6/cs4.c (APFS volume and a scratch HFS+ disk image). Darling has no HFS+
+// volume, so there is nothing to search.
+// Test: tests/src/file_manager_catalog_search.c
+OSErr FSCatalogSearch(FSIterator iterator, const FSSearchParams* searchCriteria, ItemCount maximumObjects, ItemCount* actualObjects, Boolean* containerChanged, FSCatalogInfoBitmap whichInfo, FSCatalogInfo* catalogInfos, FSRef* refs, FSSpecPtr specs, HFSUniStr255* names)
+{
+	if (actualObjects)
+		*actualObjects = 0;
+	if (containerChanged)
+		*containerChanged = false;
+	return errFSOperationNotSupported;
+}
+
+// The parameter block forms of the iterator calls. The Async forms do the work before they return (the
+// File Manager's Async calls here complete at once) and run the completion routine.
+static void finishBulk(FSCatalogBulkParam* paramBlock, OSErr err)
+{
+	paramBlock->ioResult = err;
+}
+
+static void completeBulk(FSCatalogBulkParam* paramBlock)
+{
+	if (paramBlock->ioCompletion)
+		((void (*)(void*)) paramBlock->ioCompletion)(paramBlock);
+}
+
+OSErr PBOpenIteratorSync(FSCatalogBulkParam* paramBlock)
+{
+	if (!paramBlock)
+		return paramErr;
+	OSErr err = FSOpenIterator(paramBlock->container, paramBlock->iteratorFlags, &paramBlock->iterator);
+	finishBulk(paramBlock, err);
+	return err;
+}
+
+void PBOpenIteratorAsync(FSCatalogBulkParam* paramBlock)
+{
+	if (!paramBlock)
+		return;
+	PBOpenIteratorSync(paramBlock);
+	completeBulk(paramBlock);
+}
+
+OSErr PBCloseIteratorSync(FSCatalogBulkParam* paramBlock)
+{
+	if (!paramBlock)
+		return paramErr;
+	OSErr err = FSCloseIterator(paramBlock->iterator);
+	finishBulk(paramBlock, err);
+	return err;
+}
+
+void PBCloseIteratorAsync(FSCatalogBulkParam* paramBlock)
+{
+	if (!paramBlock)
+		return;
+	PBCloseIteratorSync(paramBlock);
+	completeBulk(paramBlock);
+}
+
+OSErr PBGetCatalogInfoBulkSync(FSCatalogBulkParam* paramBlock)
+{
+	if (!paramBlock)
+		return paramErr;
+	OSErr err = FSGetCatalogInfoBulk(paramBlock->iterator, paramBlock->maximumItems, &paramBlock->actualItems, &paramBlock->containerChanged,
+		paramBlock->whichInfo, paramBlock->catalogInfo, paramBlock->refs, paramBlock->specs, paramBlock->names);
+	finishBulk(paramBlock, err);
+	return err;
+}
+
+void PBGetCatalogInfoBulkAsync(FSCatalogBulkParam* paramBlock)
+{
+	if (!paramBlock)
+		return;
+	PBGetCatalogInfoBulkSync(paramBlock);
+	completeBulk(paramBlock);
+}
+
+// The search of the parameter block form: see FSCatalogSearch for what the volume answers.
+OSErr PBCatalogSearchSync(FSCatalogBulkParam* paramBlock)
+{
+	if (!paramBlock)
+		return paramErr;
+	OSErr err = FSCatalogSearch(paramBlock->iterator, paramBlock->searchParams, paramBlock->maximumItems, &paramBlock->actualItems, &paramBlock->containerChanged,
+		paramBlock->whichInfo, paramBlock->catalogInfo, paramBlock->refs, paramBlock->specs, paramBlock->names);
+	finishBulk(paramBlock, err);
+	return err;
+}
+
+void PBCatalogSearchAsync(FSCatalogBulkParam* paramBlock)
+{
+	if (!paramBlock)
+		return;
+	PBCatalogSearchSync(paramBlock);
+	completeBulk(paramBlock);
+}
+
 // ---- Volumes ---------------------------------------------------------------------------------
 
-// Darling has one volume, the root file system. With no volume index it is found by the reference
-// number -100 only (0, kFSInvalidVolumeRefNum, is nsvErr); with an index it is volume number 1.
+// The volumes are the root file system, the startup volume (number -100), and the mounted volumes below /Volumes (disk
+// images), which get the numbers -101 and below in the order they are first seen (FileManagerVolumes.cpp); the index counts them in
+// that order. Without an index a volume is found by its reference number only (0, kFSInvalidVolumeRefNum, is nsvErr).
 //
 // QUIRK: the fields not named by whichInfo are left alone. The values a local volume gets on macOS
 // 10.14.4 (tier 2, black-box, vd-upstream/mac-probes/v665-vi2.c and v665-vi.c): sizes and block
 // counts from statfs (total and free bytes are blocks times the block size), the file count the
 // used inodes, a folder count of 0, resource and data clump size 4096, next allocation 0, next
 // catalog ID 2, flags default-volume plus journaling-active (0x4020), signature 0x4244, file system
-// ID 25461, drive number 1, driver reference number 0, backup and checked dates 0. The Mac listed a
-// second volume at index 2; Darling has one.
-// Test: tests/src/file_manager_iterators.c (volume info test)
+// ID 25461, drive number 1, driver reference number 0, backup and checked dates 0. A disk image mounted
+// as an HFS+ volume answers (vd-upstream/mac-probes/vols.c, macOS 10.14.4 i386 and macOS 26.7.3): flags 0, or
+// kFSVolFlagSoftwareLockedMask (0x8000) when it is read-only, signature 0x482b ('H+'), file system ID 0, next catalog ID 0, drive number
+// 1; every listed volume has the next number below the one before, starting with the startup volume at -100.
+// Test: tests/src/file_manager_iterators.c (volume info test), tests/src/file_manager_volumes.c
 OSErr FSGetVolumeInfo(FSVolumeRefNum volume, ItemCount volumeIndex, FSVolumeRefNum* actualVolume, FSVolumeInfoBitmap whichInfo, FSVolumeInfo* info, HFSUniStr255* volumeName, FSRef* rootDirectory)
 {
-	if (volumeIndex == 0 ? volume != kBootVolumeRefNum : volumeIndex != 1)
-		return nsvErr;
+	FSVolume vol;
+	if (volumeIndex == 0)
+	{
+		if (!fsVolumeByRefNum(volume, vol))
+			return nsvErr;
+	}
+	else
+	{
+		std::vector<FSVolume> all;
+		if (!fsVolumeList(all) || volumeIndex > all.size())
+			return nsvErr;
+		vol = all[volumeIndex - 1];
+	}
+	const bool startup = vol.vRefNum == kBootVolumeRefNum;
 
 	if (info && whichInfo != kFSVolInfoNone)
 	{
-		struct statfs sf;
+		const struct statfs& sf = vol.info;
 		struct stat st;
-		if (::statfs("/", &sf) != 0 || ::stat("/", &st) != 0)
+		if (::stat(vol.mountPoint.c_str(), &st) != 0)
 			return makeOSStatus(errno);
 
 		if (whichInfo & kFSVolInfoCreateDate)
@@ -1165,15 +1621,34 @@ OSErr FSGetVolumeInfo(FSVolumeRefNum volume, ItemCount volumeIndex, FSVolumeRefN
 		if (whichInfo & kFSVolInfoDataClump)
 			info->dataClumpSize = 4096;
 		if (whichInfo & kFSVolInfoNextID)
-			info->nextCatalogID = 2;
+			info->nextCatalogID = startup ? 2 : 0;
 		if (whichInfo & kFSVolInfoFinderInfo)
+		{
 			memset(info->finderInfo, 0, sizeof(info->finderInfo));
+			// The first word of a volume's Finder information is the ID of its blessed folder, the System Folder of the volume that the
+			// system starts from. Here that is /System/Library/CoreServices, as on macOS (Inside Macintosh: Files, volume information).
+			struct stat blessed;
+			uint32_t blessedID, blessedParent;
+			if (startup && ::stat("/System/Library/CoreServices", &blessed) == 0)
+			{
+				nodeIDsForPath("/System/Library/CoreServices", blessed, &blessedID, &blessedParent);
+				info->finderInfo[0] = (UInt8) (blessedID >> 24);
+				info->finderInfo[1] = (UInt8) (blessedID >> 16);
+				info->finderInfo[2] = (UInt8) (blessedID >> 8);
+				info->finderInfo[3] = (UInt8) blessedID;
+			}
+		}
 		if (whichInfo & kFSVolInfoFlags)
-			info->flags = kFSVolFlagDefaultVolumeMask | kFSVolFlagJournalingActiveMask;
+		{
+			if (startup)
+				info->flags = kFSVolFlagDefaultVolumeMask | kFSVolFlagJournalingActiveMask;
+			else
+				info->flags = vol.readOnly ? kFSVolFlagSoftwareLockedMask : 0;
+		}
 		if (whichInfo & kFSVolInfoFSInfo)
 		{
-			info->filesystemID = 25461;
-			info->signature = 0x4244;
+			info->filesystemID = startup ? 25461 : 0;
+			info->signature = startup ? 0x4244 : 0x482b;
 		}
 		if (whichInfo & kFSVolInfoDriveInfo)
 		{
@@ -1183,50 +1658,63 @@ OSErr FSGetVolumeInfo(FSVolumeRefNum volume, ItemCount volumeIndex, FSVolumeRefN
 	}
 
 	if (actualVolume)
-		*actualVolume = kBootVolumeRefNum;
+		*actualVolume = vol.vRefNum;
 	if (volumeName)
 	{
-		const size_t length = strlen(kBootVolumeName);
-		volumeName->length = (uint16_t) length;
-		for (size_t i = 0; i < length; i++)
-			volumeName->unicode[i] = (uint8_t) kBootVolumeName[i];
+		volumeName->length = 0;
+		// (the colon of a name in the file system is the slash of an HFS name)
+		std::string hfsName = vol.name;
+		std::replace(hfsName.begin(), hfsName.end(), ':', '/');
+		CFStringRef str = CFStringCreateWithCString(nullptr, hfsName.c_str(), kCFStringEncodingUTF8);
+		if (str)
+		{
+			volumeName->length = (UniChar) std::min<CFIndex>(CFStringGetLength(str), 255);
+			CFStringGetCharacters(str, CFRangeMake(0, volumeName->length), volumeName->unicode);
+			CFRelease(str);
+		}
 	}
 	if (rootDirectory)
-		return FSPathMakeRef((const uint8_t*) "/", rootDirectory, nullptr);
+		return fsRefOfItem((const uint8_t*) vol.mountPoint.c_str(), rootDirectory, nullptr);
 	return noErr;
 }
 
-// QUIRK: the volume reference numbers FSEjectVolumeSync and PBHGetVolParmsSync accept: the startup
-// volume (-100), 0 and positive numbers for PBHGetVolParmsSync, and anything else fails with
-// nsvErr. Ejecting never succeeds here: the only volume is the root file system, which cannot be
-// ejected, and the call reports errFSOperationNotSupported for it. Evidence for the nsvErr cases:
-// black-box observation on macOS 10.14.4, i386 and x86_64 (tier 2),
-// vd-upstream/mac-probes/v665-fs1.c; the startup-volume result is not observed (ejecting a startup
-// volume was not tried) and follows the error's documented meaning.
-// Test: tests/src/file_manager_iterators.c (volume tests)
+// QUIRK: the volume reference numbers FSEjectVolumeSync and PBHGetVolParmsSync accept: the numbers of the
+// volumes (FileManagerVolumes.cpp), 0 and positive numbers for PBHGetVolParmsSync, and anything else
+// fails with nsvErr. The startup volume cannot be ejected: the call answers fBsyErr for it. Evidence:
+// black-box observation on macOS 10.14.4, i386 and x86_64 (tier 2), vd-upstream/mac-probes/v665-fs1.c for the
+// nsvErr cases and vd-upstream/mac-probes/vols2.c for ejecting the startup volume (fBsyErr) and a mounted disk image (noErr; the
+// volume is gone afterwards and its number is nsvErr).
+// Other volumes are unmounted and ejected through DiskArbitration, as NSWorkspace does (fsEjectVolumeMount).
+// Test: tests/src/file_manager_iterators.c (volume tests), tests/src/file_manager_volumes.c
 OSStatus FSEjectVolumeSync(FSVolumeRefNum vRefNum, OptionBits flags, pid_t* dissenter)
 {
-	if (vRefNum != kBootVolumeRefNum)
+	FSVolume vol;
+	if (!fsVolumeByRefNum(vRefNum, vol))
 		return nsvErr;
-	return errFSOperationNotSupported;
+	if (vol.vRefNum == kBootVolumeRefNum)
+		return fBsyErr;
+	return fsEjectVolumeMount(vol.mountPoint);
 }
 
 // Values reported for the volume by version 5 of the volume parameters buffer, as observed for a
-// local startup volume on macOS 10.14.4 (tier 2), vd-upstream/mac-probes/v665-fs1.c.
+// local startup volume on macOS 10.14.4 (tier 2), vd-upstream/mac-probes/v665-fs1.c. A mounted HFS+ disk image
+// answers other values (vd-upstream/mac-probes/vols.c, macOS 10.14.4 and 26.7.3 x86_64).
 static const SInt32 kVolParmsAttrib = 0x28084408;
 static const SInt32 kVolParmsExtendedAttributes = 0x10ac2432;
+static const SInt32 kImageVolParmsAttrib = 0x000004c8;
+static const SInt32 kImageVolParmsExtendedAttributes = 0x128c243f;
 static const UniCharCount kVolParmsMaxNameLength = 85;
 static const char kVolParmsDeviceID[] = "";
 
 // Copies the leading bytes of the version 5 volume parameters that fit in a buffer of the given
 // size, and returns how many were copied.
-static size_t copyVolParms(void* buffer, size_t size)
+static size_t copyVolParms(void* buffer, size_t size, bool startup)
 {
 	GetVolParmsInfoBuffer parms;
 	memset(&parms, 0, sizeof(parms));
 	parms.vMVersion = 5;
-	parms.vMAttrib = kVolParmsAttrib;
-	parms.vMExtendedAttributes = kVolParmsExtendedAttributes;
+	parms.vMAttrib = startup ? kVolParmsAttrib : kImageVolParmsAttrib;
+	parms.vMExtendedAttributes = startup ? kVolParmsExtendedAttributes : kImageVolParmsExtendedAttributes;
 	parms.vMDeviceID = (void*) kVolParmsDeviceID;
 	parms.vMMaxNameLength = kVolParmsMaxNameLength;
 
@@ -1244,13 +1732,20 @@ OSErr PBHGetVolParmsSync(HParmBlkPtr paramBlock)
 	io.ioActCount = 0;
 
 	OSErr err = noErr;
-	if (io.ioVRefNum < 0 && io.ioVRefNum != kBootVolumeRefNum)
-		err = nsvErr;
-	else if (!io.ioBuffer || io.ioReqCount <= 0)
+	FSVolume vol;
+	bool startup = true;
+	if (io.ioVRefNum < 0)
+	{
+		if (!fsVolumeByRefNum(io.ioVRefNum, vol))
+			err = nsvErr;
+		else
+			startup = vol.vRefNum == kBootVolumeRefNum;
+	}
+	if (err == noErr && (!io.ioBuffer || io.ioReqCount <= 0))
 		err = paramErr;
 
 	if (err == noErr)
-		io.ioActCount = (SInt32) copyVolParms(io.ioBuffer, io.ioReqCount);
+		io.ioActCount = (SInt32) copyVolParms(io.ioBuffer, io.ioReqCount, startup);
 
 	io.ioResult = err;
 	return err;
@@ -1258,18 +1753,19 @@ OSErr PBHGetVolParmsSync(HParmBlkPtr paramBlock)
 
 // QUIRK: fills as many leading bytes of the version 5 buffer as bufferSize allows, and succeeds
 // with nothing written when bufferSize is 0 (no error for a short buffer). Only the startup
-// volume (-100) is accepted: 0, other negative numbers and positive numbers (which
+// volume (-100) and the numbers of mounted volumes are accepted: 0, other negative numbers and positive numbers (which
 // PBHGetVolParmsSync accepts) fail with nsvErr and leave the buffer alone. Not documented.
 // Evidence: black-box observation on macOS 26.7.3 x86_64 and macOS 10.14.4 i386 (tier 2).
 // Test: tests/src/file_manager_volume_parms.c
 OSStatus FSGetVolumeParms(FSVolumeRefNum volume, GetVolParmsInfoBuffer* buffer, ByteCount bufferSize)
 {
-	if (volume != kBootVolumeRefNum)
+	FSVolume vol;
+	if (!fsVolumeByRefNum(volume, vol))
 		return nsvErr;
 	if (!buffer)
 		return paramErr;
 
-	copyVolParms(buffer, bufferSize);
+	copyVolParms(buffer, bufferSize, vol.vRefNum == kBootVolumeRefNum);
 	return noErr;
 }
 
@@ -1303,24 +1799,26 @@ static OSErr makeFSRefFromHFSPath(const FSRefParam* param, std::string& out)
 	if (fullPath)
 	{
 		size_t colon = name.find(':');
-		if (name.compare(0, colon, kBootVolumeName) != 0)
+		FSVolume vol;
+		if (!fsVolumeByName(name.substr(0, colon), vol))
 			return nsvErr;
-		path = "/";
+		path = vol.mountPoint;
 		pos = colon + 1;
 	}
 	else
 	{
 		if (param->ioDirID == 0)
-		{
-			char cwd[PATH_MAX];
-			if (!::getcwd(cwd, sizeof(cwd)))
-				return fnfErr;
-			path = cwd;
-		}
+			path = hfsDefaultDirectory();
 		else if (param->ioDirID == fsRtParID)
 			return nsvErr;
-		else if (!dirNodeIDToPath(param->ioDirID, path))
-			return fnfErr;
+		else
+		{
+			// (the volume reference number only tells which volume's directory is meant when the ID is a root's)
+			FSVolume hint;
+			const bool haveHint = param->ioVRefNum < 0 && fsVolumeByRefNum(param->ioVRefNum, hint);
+			if (!dirNodeIDToPath(param->ioDirID, path, haveHint ? &hint : nullptr))
+				return fnfErr;
+		}
 		pos = (!name.empty() && name[0] == ':') ? 1 : 0;
 	}
 
@@ -1529,7 +2027,7 @@ extern "C" OSStatus FSCopyObjectSync(const FSRef *source, const FSRef *destinati
 	if (newRef)
 	{
 		Boolean isDir = false;
-		FSPathMakeRef((const uint8_t*)targetPath.c_str(), newRef, &isDir);
+		fsRefOfItem((const uint8_t*)targetPath.c_str(), newRef, &isDir);
 	}
 
 	return noErr;
@@ -1584,7 +2082,7 @@ extern "C" OSStatus FSMoveObjectSync(const FSRef *source, const FSRef *destinati
 	if (newRef)
 	{
 		Boolean isDir = false;
-		FSPathMakeRef((const uint8_t*)targetPath.c_str(), newRef, &isDir);
+		fsRefOfItem((const uint8_t*)targetPath.c_str(), newRef, &isDir);
 	}
 
 	return noErr;
@@ -1659,7 +2157,7 @@ extern "C" OSErr FSCreateFileUnicode(const FSRef* parentRef, UniCharCount nameLe
 	}
 
 	FSRef created;
-	OSStatus status = FSPathMakeRef((const uint8_t*) path.c_str(), &created, nullptr);
+	OSStatus status = fsRefOfItem((const uint8_t*) path.c_str(), &created, nullptr);
 	if (status != noErr)
 		return status;
 
@@ -1720,7 +2218,7 @@ extern "C" OSStatus FSMakeFSRefUnicode(const FSRef* parentRef, UniCharCount name
 	if (lstat(path.c_str(), &st) != 0)
 		return errno == ENOTDIR ? errFSNotAFolder : fnfErr;
 
-	return FSPathMakeRef((const uint8_t*) path.c_str(), newRef, nullptr);
+	return fsRefOfItem((const uint8_t*) path.c_str(), newRef, nullptr);
 }
 
 extern "C" CFStringRef FSCreateStringFromHFSUniStr(CFAllocatorRef alloc, const HFSUniStr255* uniStr)
@@ -1803,7 +2301,7 @@ extern "C" OSStatus FSMoveObjectToTrashSync(const FSRef* source, FSRef* target, 
 	}
 
 	FSRef trashRef;
-	OSStatus status = FSPathMakeRef((const uint8_t*) trash.c_str(), &trashRef, nullptr);
+	OSStatus status = fsRefOfItem((const uint8_t*) trash.c_str(), &trashRef, nullptr);
 	if (status != noErr)
 		return status;
 
@@ -1819,55 +2317,61 @@ extern "C" OSStatus FSMoveObjectToTrashSync(const FSRef* source, FSRef* target, 
 // FSSpec: the 32-bit File Manager's name for an item, the volume, the ID of the parent directory
 // and the name of the item. The name is the item's name in the file system, not an HFS name.
 
-static std::string fsSpecDirectory(SInt16 vRefNum, SInt32 dirID, bool* ok)
+std::string fsSpecDirectory(SInt16 vRefNum, SInt32 dirID, bool* ok)
 {
 	std::string path;
 
-	*ok = true;
-	if (dirID == 0)
-	{
-		// The default directory
-		char cwd[PATH_MAX];
-		if (!getcwd(cwd, sizeof(cwd)))
-			*ok = false;
-		return cwd;
-	}
-	if (dirID == fsRtDirID)
-		return "/";
-	if (!dirNodeIDToPath(dirID, path))
-		*ok = false;
+	// The default directory (ID 0, which HSetVol changes), the root of a volume or a directory seen before
+	*ok = hfsBaseDirectory(vRefNum, dirID, path) == noErr;
 	return path;
 }
 
-static bool fsSpecIsRootName(ConstStr255Param name)
+// The volume a name under fsRtParID stands for: the volume's name names the volume's root directory
+bool fsSpecIsRootName(ConstStr255Param name, FSVolume* volume)
 {
-	const size_t length = strlen(kBootVolumeName);
-	return name[0] == length && memcmp(name + 1, kBootVolumeName, length) == 0;
+	FSVolume vol;
+	if (!name || name[0] == 0 || !fsVolumeByName(std::string((const char*) name + 1, name[0]), vol))
+		return false;
+	if (volume)
+		*volume = vol;
+	return true;
 }
 
 // The root directory of a volume is described by the volume's name, with fsRtParID as its parent.
-static void fillRootFSSpec(FSSpec* spec)
+void fillRootFSSpec(FSSpec* spec, const FSVolume& volume)
 {
-	const size_t length = strlen(kBootVolumeName);
+	const size_t length = std::min<size_t>(volume.name.size(), sizeof(spec->name) - 1);
 
 	memset(spec, 0, sizeof(*spec));
-	spec->vRefNum = kBootVolumeRefNum;
+	spec->vRefNum = volume.vRefNum;
 	spec->parID = fsRtParID;
 	spec->name[0] = (unsigned char) length;
-	memcpy(spec->name + 1, kBootVolumeName, length);
+	memcpy(spec->name + 1, volume.name.data(), length);
 }
 
-static bool fsSpecPath(const FSSpec* spec, std::string& path)
+// The name of an FSSpec may be a partial path (with colons) relative to parID, and a spec with parID 0 names an item of the default
+// directory (a program may fill an FSSpec in itself: zero volume and directory, a name or a partial path). Observed on macOS 10.14.4 i386
+// (tier 2): a spec made by FSMakeFSSpec for a directory, with its name replaced by ":Top:Sub:DATA.txt" (Top being that directory), opens the
+// file through FSpOpenDF; a spec of volume 0 and parID 0 with the name "Python" or ":Python" opens that item of the default directory, and
+// ":MacOS:Python" (a folder that is not in it) gives dirNFErr.
+// Test: tests/src/fsspec_partial_paths.c
+bool fsSpecPath(const FSSpec* spec, std::string& path)
 {
 	bool ok;
 
+	if (spec && spec->parID != fsRtParID && spec->name[0] > 0 && spec->name[0] <= sizeof(spec->name) - 1 && spec->name[1] != '/'
+		&& (spec->parID == 0 || memchr(spec->name + 1, ':', spec->name[0]) != nullptr))
+		return hfsPath(spec->vRefNum, spec->parID, spec->name, path) == noErr;
 	if (!spec || spec->name[0] == 0 || spec->name[0] > sizeof(spec->name) - 1)
 		return false;
 	if (spec->parID == fsRtParID)
 	{
 		// The volume's name under fsRtParID names the root directory of the volume
-		path = "/";
-		return fsSpecIsRootName(spec->name);
+		FSVolume vol;
+		if (!fsSpecIsRootName(spec->name, &vol))
+			return false;
+		path = vol.mountPoint;
+		return true;
 	}
 	path = fsSpecDirectory(spec->vRefNum, spec->parID, &ok);
 	if (!ok)
@@ -1878,7 +2382,7 @@ static bool fsSpecPath(const FSSpec* spec, std::string& path)
 	return true;
 }
 
-static OSErr fsSpecForPath(const std::string& path, FSSpec* spec)
+OSErr fsSpecForPath(const std::string& path, FSSpec* spec)
 {
 	size_t slash = path.find_last_of('/');
 	std::string parent = (slash == std::string::npos || slash == 0) ? std::string("/") : path.substr(0, slash);
@@ -1887,18 +2391,22 @@ static OSErr fsSpecForPath(const std::string& path, FSSpec* spec)
 	uint32_t nodeID, parentID;
 
 	memset(spec, 0, sizeof(*spec));
-	if (path == "/")
+	if (::stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode) && fsPathIsVolumeRoot(path, st))
 	{
-		fillRootFSSpec(spec);
-		return noErr;
+		FSVolume vol;
+		if (fsVolumeForPath(path, vol))
+		{
+			fillRootFSSpec(spec, vol);
+			return noErr;
+		}
 	}
 	if (leaf.empty() || leaf.size() > sizeof(spec->name) - 1)
 		return bdNamErr;
 	if (::stat(parent.c_str(), &st) != 0 || !S_ISDIR(st.st_mode))
 		return dirNFErr;
 	nodeIDsForPath(parent, st, &nodeID, &parentID);
-	spec->vRefNum = kBootVolumeRefNum;
-	spec->parID = parent == "/" ? fsRtDirID : (SInt32) nodeID;
+	spec->vRefNum = fsVolumeRefNumForPath(parent);
+	spec->parID = (SInt32) nodeID;
 	spec->name[0] = (unsigned char) leaf.size();
 	memcpy(spec->name + 1, leaf.data(), leaf.size());
 	return noErr;
@@ -1914,23 +2422,48 @@ OSErr FSMakeFSSpec(FSVolumeRefNum vRefNum, SInt32 dirID, ConstStr255Param fileNa
 	if (!spec)
 		return paramErr;
 	memset(spec, 0, sizeof(*spec));
+	// A name with colons is an HFS path, which starts with the volume's name or with a colon
+	unsigned char converted[256];
+	if (fileName && nameLength > 0 && fileName[1] != '/' && memchr(fileName + 1, ':', nameLength) && dirID != fsRtParID)
+	{
+		std::string resolved;
+		OSErr hfsErr = hfsPath(vRefNum, dirID, fileName, resolved);
+		if (hfsErr != noErr)
+			return hfsErr;
+		if (resolved.size() > 255)
+			return bdNamErr;
+		converted[0] = (unsigned char) resolved.size();
+		memcpy(converted + 1, resolved.data(), resolved.size());
+		fileName = converted;
+		nameLength = converted[0];
+		dirID = fsRtDirID;
+	}
 	if (dirID == fsRtParID)
 	{
 		// The parent of the root directory is no directory: the only item it holds, by the volume's
 		// name, is the root directory. Any other name is a volume that does not exist (the same error
 		// PBMakeFSRefSync gives for this ID).
-		if (!fileName || !fsSpecIsRootName(fileName))
+		FSVolume vol;
+		if (!fsSpecIsRootName(fileName, &vol))
 			return nsvErr;
-		fillRootFSSpec(spec);
+		fillRootFSSpec(spec, vol);
 		return noErr;
 	}
-	dir = fsSpecDirectory(vRefNum, dirID, &ok);
-	// QUIRK: a directory ID that names no directory gives fnfErr, not dirNFErr. Not documented. Evidence:
-	// black-box observation on macOS 10.14.4 i386 (tier 2).
-	// Test: tests/src/fsspec_calls.c (the call with directory ID 0x7fffff00)
-	if (!ok)
-		return fnfErr;
-	if (nameLength > 0 && fileName[1] == '/')
+	const bool fullPath = nameLength > 0 && fileName[1] == '/';
+	if (!fullPath)
+	{
+		// a volume reference number that names no volume
+		FSVolume unused;
+		if (vRefNum < 0 && (dirID == 0 || dirID == fsRtDirID) && !fsVolumeByRefNum(vRefNum, unused))
+			return nsvErr;
+		dir = fsSpecDirectory(vRefNum, dirID, &ok);
+		// QUIRK: a directory ID that names no directory gives fnfErr, not dirNFErr. Not documented. Evidence:
+		// black-box observation on macOS 10.14.4 i386 (tier 2).
+		// Test: tests/src/fsspec_calls.c (the call with directory ID 0x7fffff00)
+		if (!ok)
+			return fnfErr;
+	}
+	if (fullPath)
 		path.assign((const char*) fileName + 1, nameLength);	// a full path
 	else
 	{
@@ -1951,11 +2484,15 @@ OSErr FSMakeFSSpec(FSVolumeRefNum vRefNum, SInt32 dirID, ConstStr255Param fileNa
 	std::string parent = (slash == std::string::npos || slash == 0) ? std::string("/") : path.substr(0, slash);
 	std::string leaf = path == "/" ? std::string() : path.substr(slash + 1);
 
-	if (path == "/")
+	if (::stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode) && fsPathIsVolumeRoot(path, st))
 	{
-		// The root directory itself (fsRtDirID with an empty name)
-		fillRootFSSpec(spec);
-		return noErr;
+		// The root directory of a volume itself (fsRtDirID with an empty name)
+		FSVolume vol;
+		if (fsVolumeForPath(path, vol))
+		{
+			fillRootFSSpec(spec, vol);
+			return noErr;
+		}
 	}
 	if (::stat(parent.c_str(), &st) != 0 || !S_ISDIR(st.st_mode))
 		return dirNFErr;
@@ -1965,22 +2502,37 @@ OSErr FSMakeFSSpec(FSVolumeRefNum vRefNum, SInt32 dirID, ConstStr255Param fileNa
 	// Registers the node ID of the directory
 	uint32_t nodeID, parentID;
 	nodeIDsForPath(parent, st, &nodeID, &parentID);
-	spec->vRefNum = kBootVolumeRefNum;
-	spec->parID = parent == "/" ? fsRtDirID : (SInt32) nodeID;
+	spec->vRefNum = fsVolumeRefNumForPath(parent);
+	spec->parID = (SInt32) nodeID;
 	spec->name[0] = (unsigned char) leaf.size();
 	memcpy(spec->name + 1, leaf.data(), leaf.size());
-	return ::lstat(path.c_str(), &st) == 0 ? noErr : fnfErr;
+	return (::lstat(path.c_str(), &st) == 0 || fsSidecarOnly(path, nullptr)) ? noErr : fnfErr;
 }
 
 OSStatus FSpMakeFSRef(const FSSpec* source, FSRef* newRef)
 {
 	std::string path;
 
-	if (!newRef)
+	if (!newRef || !source)
 		return paramErr;
+	if (source->name[0] == 0)
+	{
+		// QUIRK: an FSSpec without a name designates the directory whose ID it carries (fsRtDirID is the root); FSpMakeFSRef gives a reference to that directory. An unknown directory
+		// is fnfErr, and the ID of the parent of the root, fsRtParID, nsvErr. Not documented (the Files
+		// documentation describes a name for every FSSpec). Evidence: black-box observation on macOS 10.14.4 i386
+		// (tier 2): folders from FindFolder, the root, an unknown ID and fsRtParID.
+		// Test: tests/src/fsspec_nameless_folder.c
+		bool ok;
+		if (source->parID == fsRtParID)
+			return nsvErr;
+		path = fsSpecDirectory(source->vRefNum, source->parID, &ok);
+		if (!ok)
+			return fnfErr;
+		return fsRefOfItem((const uint8_t*) path.c_str(), newRef, nullptr);
+	}
 	if (!fsSpecPath(source, path))
 		return fnfErr;
-	return FSPathMakeRef((const uint8_t*) path.c_str(), newRef, nullptr);
+	return fsRefOfItem((const uint8_t*) path.c_str(), newRef, nullptr);
 }
 
 OSErr FSpDelete(const FSSpec* spec)
@@ -1998,6 +2550,9 @@ OSErr FSpDelete(const FSSpec* spec)
 			return errno == ENOTEMPTY ? fBsyErr : fsSpecError(errno);
 		return noErr;
 	}
+	// A locked file (no write permission bit at all) cannot be deleted
+	if ((st.st_mode & 0222) == 0)
+		return fLckdErr;
 	return ::unlink(path.c_str()) == 0 ? noErr : fsSpecError(errno);
 }
 
@@ -2014,10 +2569,14 @@ OSErr FSpGetFInfo(const FSSpec* spec, FInfo* fndrInfo)
 		return paramErr;
 	if (!fsSpecPath(spec, path))
 		return fnfErr;
-	if (::stat(path.c_str(), &st) != 0)
+	if (!fsStatOrSidecar(path, &st))
 		return fsSpecError(errno);
+	// QUIRK: a directory is not a file here: fnfErr, as PBHGetFInfo answers (see fileInfoCall in FileManagerHFS.cpp for the
+	// evidence). Test: tests/src/file_manager_finfo_folder.c (quirk_finfo_of_a_folder_is_fnfErr)
+	if (S_ISDIR(st.st_mode))
+		return fnfErr;
 	memset(raw, 0, sizeof(raw));
-	if (getxattr(path.c_str(), kFinderInfoAttribute, raw, sizeof(raw), 0, 0) < 0 && errno != ENOATTR)
+	if (fsGetxattrOrSidecar(path, kFinderInfoAttribute, raw, sizeof(raw)) < 0 && errno != ENOATTR)
 		return fsSpecError(errno);
 	memset(fndrInfo, 0, sizeof(*fndrInfo));
 	// The first 16 bytes of the Finder information of a file, big-endian: type, creator, flags, location, folder
@@ -2090,9 +2649,17 @@ static OSErr openForkOfSpec(const FSSpec* spec, bool resourceFork, SInt8 permiss
 	*refNum = 0;
 	if (!fsSpecPath(spec, path))
 		return fnfErr;
-	OSStatus status = FSPathMakeRef((const uint8_t*) path.c_str(), &ref, nullptr);
+	fsMakeFileOfSidecar(path);
+	OSStatus status = fsRefOfItem((const uint8_t*) path.c_str(), &ref, nullptr);
 	if (status != noErr)
+	{
+		// a folder of a partial path that is not there is dirNFErr (observed on macOS 10.14.4 i386: tests/src/fsspec_partial_paths.c)
+		struct stat parent;
+		size_t slash = path.find_last_of('/');
+		if (status == fnfErr && slash != std::string::npos && slash > 0 && ::stat(path.substr(0, slash).c_str(), &parent) != 0)
+			return dirNFErr;
 		return (OSErr) status;
+	}
 	if (resourceFork)
 		FSGetResourceForkName(&forkName);
 	else
@@ -2179,7 +2746,7 @@ OSErr FSClose(FSIORefNum refNum)
 }
 #endif
 
-#ifndef __LP64__
+// In the 64-bit CarbonCore as well, although the header of Apple hides it there
 #include <stdint.h>
 #include <CoreServices/FileManager.h>
 
@@ -2187,9 +2754,9 @@ OSErr FSClose(FSIORefNum refNum)
 extern "C"
 #endif
 OSErr FindFolder(
-    short volume,OSType folderType,
+    FSVolumeRefNum volume,OSType folderType,
     Boolean createFolder,
-    short* foundVolume,long* foundDirectory)
+    FSVolumeRefNum* foundVolume,SInt32* foundDirectory)
 {
     if (!foundVolume || !foundDirectory)
         return paramErr;
@@ -2222,9 +2789,7 @@ OSErr FindFolder(
     *foundVolume=info.volume;
 
     // Preserve the legacy 32-bit catalog identifier.
-    *foundDirectory=(long)(int32_t)info.nodeID;
+    *foundDirectory=(SInt32)info.nodeID;
 
     return noErr;
 }
-
-#endif

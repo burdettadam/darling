@@ -1,0 +1,155 @@
+diff --git a/crates/composefs/src/mount.rs b/crates/composefs/src/mount.rs
+index ac40556bfb518ac5db2edc95fad6e0ad73e01909..dd08d8e7fb1801af7d48be33eef0e706d488dcbf 100644
+--- a/crates/composefs/src/mount.rs
++++ b/crates/composefs/src/mount.rs
+@@ -172,22 +172,46 @@ pub fn mount_at(
+ /// Returns a file descriptor for the mounted filesystem, which can be used with
+ /// `mount_at()` or other mount operations.
+ pub fn erofs_mount(image: OwnedFd) -> Result<OwnedFd> {
+-    let image = make_erofs_mountable(image)?;
++    erofs_mount_with_source_fd_requirement(image, false)
++}
++
++fn configure_erofs_source(
++    require_source_fd: bool,
++    source_fd_result: rustix::io::Result<()>,
++    fallback: impl FnOnce() -> Result<()>,
++) -> Result<()> {
++    match source_fd_result {
++        Err(Errno::INVAL | Errno::OPNOTSUPP) if !require_source_fd => fallback(),
++        result => Ok(result?),
++    }
++}
++
++fn erofs_mount_with_source_fd_requirement(
++    image: OwnedFd,
++    require_source_fd: bool,
++) -> Result<OwnedFd> {
++    let image = if require_source_fd {
++        image
++    } else {
++        make_erofs_mountable(image)?
++    };
+     log::trace!("erofs_mount: flock(LOCK_SH) on {}", proc_self_fd(&image));
+     rustix::fs::flock(&image, rustix::fs::FlockOperation::LockShared)?;
+     let mut erofs = FsHandle::open("erofs")?;
+     fsconfig_set_flag(erofs.as_fd(), "ro")?;
+     // Passing the fd keeps the flock held by the kernel for the lifetime of the mount.  Kernels
+-    // without support reject it, in which case use the /proc/self/fd path instead.
++    // without support reject it. A caller requiring the original image fd must
++    // receive that error without a proc-path retry or loss of its diagnostics.
+     erofs.buffer_errors()?;
+-    match fsconfig_set_fd(erofs.as_fd(), "source", image.as_fd()) {
+-        Ok(()) => {}
+-        Err(Errno::INVAL | Errno::OPNOTSUPP) => {
++    configure_erofs_source(
++        require_source_fd,
++        fsconfig_set_fd(erofs.as_fd(), "source", image.as_fd()),
++        || {
+             erofs.discard_errors()?;
+             fsconfig_set_string(erofs.as_fd(), "source", proc_self_fd(&image))?;
+-        }
+-        Err(err) => return Err(err.into()),
+-    }
++            Ok(())
++        },
++    )?;
+     fsconfig_create(erofs.as_fd())?;
+     Ok(fsmount(
+         erofs.as_fd(),
+@@ -219,9 +243,23 @@ pub struct MountOptions {
+     idmap_fd: Option<OwnedFd>,
+     /// SELinux context applied to all files on the overlay mount.
+     selinux_context: Option<String>,
++    /// Require the original EROFS image file descriptor as the mount source.
++    require_erofs_source_fd: bool,
+ }
+ 
+ impl MountOptions {
++    /// Require EROFS to accept the original image file descriptor as its source.
++    ///
++    /// When enabled, do not convert the image to a loop device or retry a rejected
++    /// source fd as a `/proc/self/fd` pathname. This preserves the image's shared
++    /// lock for the kernel mount's lifetime. Unsupported source-fd configuration
++    /// returns its original error before creating a mount. The default is false.
++    /// This option does not change OverlayFS compatibility handling.
++    pub fn set_require_erofs_source_fd(&mut self, required: bool) -> &mut Self {
++        self.require_erofs_source_fd = required;
++        self
++    }
++
+     /// Add an overlayfs upper layer and work directory to the mount.
+     pub fn set_overlay(&mut self, upperdir: OwnedFd, workdir: OwnedFd) -> &mut Self {
+         self.upperdirs = Some((upperdir, workdir));
+@@ -290,7 +328,7 @@ pub fn composefs_fsmount(
+     verity: VerityRequirement,
+     options: &MountOptions,
+ ) -> Result<OwnedFd> {
+-    let erofs_mnt = erofs_mount(image)?;
++    let erofs_mnt = erofs_mount_with_source_fd_requirement(image, options.require_erofs_source_fd)?;
+     if let Some(idmap_fd) = &options.idmap_fd {
+         composefs_ioctls::mount::mount_setattr_idmap(erofs_mnt.as_fd(), idmap_fd.as_fd())?;
+     }
+@@ -344,6 +382,62 @@ mod tests {
+ 
+     use super::*;
+ 
++    #[test]
++    fn source_fd_requirement_is_opt_in() {
++        let mut options = MountOptions::default();
++        assert!(!options.require_erofs_source_fd);
++        options.set_require_erofs_source_fd(true);
++        assert!(options.require_erofs_source_fd);
++        options.set_require_erofs_source_fd(false);
++        assert!(!options.require_erofs_source_fd);
++    }
++
++    #[test]
++    fn source_fd_success_does_not_retry() -> Result<()> {
++        for required in [false, true] {
++            configure_erofs_source(required, Ok(()), || {
++                panic!("A successful source-fd configuration must not retry")
++            })?;
++        }
++        Ok(())
++    }
++
++    #[test]
++    fn source_fd_refusal_preserves_errno_and_diagnostics() {
++        for required in [false, true] {
++            for errno in [Errno::INVAL, Errno::OPNOTSUPP, Errno::IO] {
++                let mut diagnostics = vec!["e source fd refused"];
++                let mut fallback_calls = 0;
++                let result = configure_erofs_source(required, Err(errno), || {
++                    fallback_calls += 1;
++                    diagnostics.clear();
++                    Ok(())
++                });
++                if !required && matches!(errno, Errno::INVAL | Errno::OPNOTSUPP) {
++                    assert!(result.is_ok());
++                    assert_eq!(fallback_calls, 1);
++                    assert!(diagnostics.is_empty());
++                } else {
++                    assert_eq!(
++                        result.unwrap_err().raw_os_error(),
++                        Some(errno.raw_os_error())
++                    );
++                    assert_eq!(fallback_calls, 0);
++                    assert_eq!(diagnostics, ["e source fd refused"]);
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn source_fd_compatibility_propagates_retry_error() {
++        for errno in [Errno::INVAL, Errno::OPNOTSUPP] {
++            let error = configure_erofs_source(false, Err(errno), || Err(Errno::ACCESS.into()))
++                .unwrap_err();
++            assert_eq!(error.raw_os_error(), Some(Errno::ACCESS.raw_os_error()));
++        }
++    }
++
+     // Older kernels consume an oversized record; newer kernels leave it queued.
+     fn read_message(
+         pending: &mut VecDeque<Vec<u8>>,

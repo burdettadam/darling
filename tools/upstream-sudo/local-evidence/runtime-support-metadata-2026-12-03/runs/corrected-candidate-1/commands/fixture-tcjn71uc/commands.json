@@ -1,0 +1,84 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/source",
+      "-B",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/prefix with spaces"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/tmp"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/command-000.log",
+    "output_sha256": "e3c4d895d5eae7df2d1b7218ff6fd736e17c90005a26ed0b18d7ec40f260f5bb"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/refused-source-bytes"
+    },
+    "returncode": 1,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/command-001.log",
+    "output_sha256": "45436917a0dccb5a254c43c70d8316f42f99520e553ca6bd8be03ec4008f5d56"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/refused-source-symlink"
+    },
+    "returncode": 1,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/command-002.log",
+    "output_sha256": "ad265d2b4ea11d7c6485a8b9effc325a1510ae80b361e8b5bd278ccfdb89a880"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/refused-source-missing"
+    },
+    "returncode": 1,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/command-003.log",
+    "output_sha256": "4c0fe07afccdb8649af31b6f0eba9c4ebe412793f034db9c0e3fd40752d05a10"
+  }
+]

@@ -1,0 +1,51 @@
+test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) ... 
+  test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component=None) ... FAIL
+  test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component='core') ... FAIL
+  test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component='cli') ... FAIL
+  test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component='cli_gui_common') ... FAIL
+  test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component='system') ... FAIL
+
+======================================================================
+FAIL: test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py", line 245, in test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 2773 != 0 : missing 2773 authored paths; examples: ['usr/lib/darling/xtrace-mig', 'usr/lib/darling/xtrace-mig/libasl_ipc_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libclock_priv_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libclock_reply_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libclock_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libconfig_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libexc_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libfirehose_reply_xtrace_mig.dylib']
+
+======================================================================
+FAIL: test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py", line 245, in test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 2760 != 0 : missing 2760 authored paths; examples: ['usr/lib/darling/xtrace-mig', 'usr/lib/darling/xtrace-mig/libasl_ipc_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libclock_priv_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libclock_reply_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libclock_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libconfig_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libexc_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libfirehose_reply_xtrace_mig.dylib']
+
+======================================================================
+FAIL: test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component='cli')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py", line 245, in test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 1 != 0 : missing 1 authored paths; examples: ['usr/lib/darling/xtrace-mig/libkextmanager_xtrace_mig.dylib']
+
+======================================================================
+FAIL: test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component='cli_gui_common')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py", line 245, in test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 11 != 0 : missing 11 authored paths; examples: ['usr/lib/darling/xtrace-mig/libheim_ipc_async_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libheim_ipc_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libiokitmig_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libkextmanager_mig_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libmach_notify_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libocspd_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libpowermanagement_xtrace_mig.dylib', 'usr/lib/darling/xtrace-mig/libself_xtrace_mig.dylib']
+
+======================================================================
+FAIL: test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) (component='system')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py", line 245, in test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 1 != 0 : missing 1 authored paths; examples: ['usr/lib/darling/xtrace-mig/libmemberd_xtrace_mig.dylib']
+
+----------------------------------------------------------------------
+Ran 1 test in 10.947s
+
+FAILED (failures=5)

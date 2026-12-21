@@ -12,10 +12,15 @@ add_framework(Metadata
 	CURRENT_VERSION
 	VERSION ${SUBFRAMEWORK_VERSION}
 	PARENT "CoreServices"
+	PARENT_MANAGED
+	PARENT_COMPONENT cli_gui_common
 
 	SOURCES
 		MDQuery.c
 		MDItem.c
+		MDLabel.c
+		MDSchema.c
+		MDPrivate.c
 	RESOURCES
 		Info.plist Info.plist
 
@@ -23,3 +28,7 @@ add_framework(Metadata
 		CoreFoundation
 		system
 )
+
+if (DARLING_PPC)
+	darling_ppc_framework(Metadata PARENT CoreServices SOURCES MDQuery.c MDItem.c LIBRARIES CoreFoundation)
+endif ()

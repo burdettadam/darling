@@ -1,0 +1,630 @@
+ + strlen(value) + 2;
+      |            ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:151:14: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  151 |     char tmp[strlen(var)+strlen(value)+2];
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:151:21: note: function parameter 'var' with unknown value cannot be used in a constant expression
+  151 |     char tmp[strlen(var)+strlen(value)+2];
+      |                     ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:144:44: note: declared here
+  144 | void PathOverrides::setString(const char*& var, const char* value)
+      |                                            ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:194:21: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  194 |         char buffer[strlen(list)+1];
+      |                     ^~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:194:28: note: read of non-constexpr variable 'list' is not allowed in a constant expression
+  194 |         char buffer[strlen(list)+1];
+      |                            ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:191:22: note: declared here
+  191 |     for (const char* list : { list1, list2 }) {
+      |                      ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:350:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  350 |             char npath[strlen(path)+strlen(suffix)+8];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:350:31: note: function parameter 'path' with unknown value cannot be used in a constant expression
+  350 |             char npath[strlen(path)+strlen(suffix)+8];
+      |                               ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:343:52: note: declared here
+  343 | void PathOverrides::forEachImageSuffix(const char* path, bool isFallbackPath, bool pathIsInDyldCacheWhichCannotBeOverridden, bool& stop, void (^handler)(const char* possiblePath, bool isFallbackPath, bool& stop)) const
+      |                                                    ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:374:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  374 |                     char npath[strlen(frDir)+frameworkPartialPathLen+8];
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:374:39: note: function parameter 'frDir' with unknown value cannot be used in a constant expression
+  374 |                     char npath[strlen(frDir)+frameworkPartialPathLen+8];
+      |                                       ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:373:108: note: declared here
+  373 |                 forEachInColonList(_frameworkPathOverridesEnv, _frameworkPathOverridesExeLC, ^(const char* frDir, bool &innerStop) {
+      |                                                                                                            ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:390:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  390 |                     char npath[strlen(libDir)+libraryLeafNameLen+8];
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:390:39: note: function parameter 'libDir' with unknown value cannot be used in a constant expression
+  390 |                     char npath[strlen(libDir)+libraryLeafNameLen+8];
+      |                                       ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:389:100: note: declared here
+  389 |                 forEachInColonList(_dylibPathOverridesEnv, _dylibPathOverridesExeLC, ^(const char* libDir, bool &innerStop) {
+      |                                                                                                    ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:415:21: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  415 |         char rtpath[strlen("/System/iOSSupport")+strlen(initialPath)+8];
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:415:57: note: function parameter 'initialPath' with unknown value cannot be used in a constant expression
+  415 |         char rtpath[strlen("/System/iOSSupport")+strlen(initialPath)+8];
+      |                                                         ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:361:52: note: declared here
+  361 | void PathOverrides::forEachPathVariant(const char* initialPath, bool pathIsInDyldCacheWhichCannotBeOverridden, void (^handler)(const char* possiblePath, bool isFallbackPath, bool& stop), Platform platform) const
+      |                                                    ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:434:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  434 |             char npath[strlen(dir)+frameworkPartialPathLen+8];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:434:31: note: function parameter 'dir' with unknown value cannot be used in a constant expression
+  434 |             char npath[strlen(dir)+frameworkPartialPathLen+8];
+      |                               ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:433:58: note: declared here
+  433 |         forEachFrameworkFallback(platform, ^(const char* dir, bool& innerStop) {
+      |                                                          ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:450:26: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  450 |             char libpath[strlen(dir)+libraryLeafNameLen+8];
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:450:33: note: function parameter 'dir' with unknown value cannot be used in a constant expression
+  450 |             char libpath[strlen(dir)+libraryLeafNameLen+8];
+      |                                 ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:449:54: note: declared here
+  449 |         forEachDylibFallback(platform, ^(const char* dir, bool& innerStop) {
+      |                                                      ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:484:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  484 |                 char framework[len+1];
+      |                                ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:484:32: note: read of non-const variable 'len' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:483:24: note: declared here
+  483 |                 size_t len = dirDot - frameworkStart;
+      |                        ^
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/memory_entry_xtrace_mig.dir/mach/memory_entryXtraceMig.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fileport_makefd.c.o
+[ 40%] Linking C shared library libmemory_entry_xtrace_mig.dylib
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fileport_makeport.c.o
+10 warnings generated.
+[ 40%] Built target memory_entry_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fsctl.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/processor_xtrace_mig.dir/mach/processorXtraceMig.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/processor_set_xtrace_mig.dir/mach/processor_setXtraceMig.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/fsctl.c:28:9: warning: 'BSD_AT_SYMLINK_NOFOLLOW' macro redefined [-Wmacro-redefined]
+   28 | #define BSD_AT_SYMLINK_NOFOLLOW 0x0020
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/conversion/common_at.h:14:9: note: previous definition is here
+   14 | #define BSD_AT_SYMLINK_NOFOLLOW         0x20
+      |         ^
+[ 40%] Linking C shared library libprocessor_xtrace_mig.dylib
+1 warning generated.
+[ 40%] Built target processor_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fsgetpath.c.o
+[ 40%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/RootsChecker.cpp.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getentropy.c.o
+[ 40%] Linking C shared library libprocessor_set_xtrace_mig.dylib
+[ 40%] Built target processor_set_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/gethostuuid.c.o
+[ 40%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Tracing.cpp.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getlogin.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getrlimit.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getrusage.c.o
+2 warnings generated.
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/iopolicysys.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/task_xtrace_mig.dir/mach/taskXtraceMig.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/kdebug_trace.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/mac_syscall.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/proc_info.c.o
+[ 40%] Linking C shared library libtask_xtrace_mig.dylib
+[ 40%] Built target task_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/ptrace.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/thread_act_xtrace_mig.dir/mach/thread_actXtraceMig.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/vm_map_xtrace_mig.dir/mach/vm_mapXtraceMig.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/reboot.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/setlogin.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/setrlimit.c.o
+[ 40%] Linking C shared library libthread_act_xtrace_mig.dylib
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/shared_region_check_np.c.o
+[ 40%] Built target thread_act_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/syscall.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/sysctl.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/syscall.c:21:12: warning: passing arguments to a function without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 |         return ptr(a1, a2, a3, a4, a5, a6);
+      |                   ^
+1 warning generated.
+In file included from /home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/sysctl.c:10:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/conversion/misc/sysctl_inc.h:44:9: warning: 'HW_MAXID' macro redefined [-Wmacro-redefined]
+   44 | #define HW_MAXID        26
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/sysctl.h:1188:9: note: previous definition is here
+ 1188 | #define HW_MAXID        28              /* number of valid hw ids */
+      |         ^
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_vm_xtrace_mig.dir/mach/mach_vmXtraceMig.c.o
+1 warning generated.
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/thread_selfcounts.c.o
+[ 40%] Linking C shared library libvm_map_xtrace_mig.dylib
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/thread_selfid.c.o
+[ 40%] Built target vm_map_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/thread_selfusage.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_eventlink_xtrace_mig.dir/mach/mach_eventlinkXtraceMig.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mman/madvise.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mman/mman.c.o
+[ 40%] Linking C shared library libmach_vm_xtrace_mig.dylib
+[ 40%] Linking C shared library libmach_eventlink_xtrace_mig.dylib
+[ 40%] Built target mach_vm_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mman/msync.c.o
+[ 40%] Built target mach_eventlink_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mount/unmount.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/mman/mman.c:118:42: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+  118 |                 ret = (void*)(long) errno_linux_to_bsd((int) ret);
+      |                                                        ^~~~~~~~~
+1 warning generated.
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/accept.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/netname_xtrace_mig.dir/mach/servers/netnameXtraceMig.c.o
+[ 40%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/init.c.o
+[ 40%] Built target system_dyld_obj
+[ 40%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/force_libplatform_to_build.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/bind.c.o
+[ 40%] Linking C shared library libnetname_xtrace_mig.dylib
+[ 40%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_atfork.c.o
+[ 40%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/atomics/init.c.o
+[ 40%] Built target netname_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/connect.c.o
+[ 40%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/atomics/common/MKGetTimeBaseInfo.c.o
+/home/runner/work/darling/darling/src/external/libplatform/src/atomics/init.c:73:21: warning: incompatible integer to pointer conversion assigning to 'void *' from 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+   73 |                 commpage_pfz_base = base;
+      |                                   ^ ~~~~
+1 warning generated.
+[ 40%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread.c.o
+[ 40%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/cachecontrol/generic/cache.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_atfork.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/network/connect.c:126:59: warning: passing 'const void *' to parameter of type 'struct iovec *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  126 |                 long bytes = (ret == -EINPROGRESS) ? 0 : sys_writev(fd, iov, iovcnt);
+      |                                                                         ^~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/bsd/impl/unistd/writev.h:6:39: note: passing argument to parameter 'iovp' here
+    6 | long sys_writev(int fd, struct iovec* iovp, unsigned int len);
+      |                                       ^
+[ 40%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/alloc_once.c.o
+1 warning generated.
+[ 40%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/libtrace_assert.c.o
+1 warning generated.
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/getpeername.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/os/alloc_once.c:29:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 40%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_log.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:52:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/getsockname.c.o
+1 warning generated.
+[ 40%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/atomic.c.o
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:563:20: warning: incompatible pointer to integer conversion initializing 'mach_vm_address_t' (aka 'unsigned long long') with an expression of type 'void *' [-Wint-conversion]
+  563 |         mach_vm_address_t allocaddr = NULL;
+      |                           ^           ~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:603:12: warning: incompatible pointer to integer conversion assigning to 'mach_vm_address_t' (aka 'unsigned long long') from 'void *' [-Wint-conversion]
+  603 |         allocaddr = mmap(NULL, allocsize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+      |                   ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:604:16: warning: comparison between pointer and integer ('mach_vm_address_t' (aka 'unsigned long long') and 'void *') [-Wpointer-integer-compare]
+  604 |         if (allocaddr == (void*)-1) {
+      |             ~~~~~~~~~ ^  ~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:653:16: warning: incompatible integer to pointer conversion passing 'mach_vm_address_t' (aka 'unsigned long long') to parameter of type 'void *' [-Wint-conversion]
+  653 |                 if (mprotect(allocaddr, guardsize, PROT_NONE) == -1) {
+      |                              ^~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/mman.h:263:24: note: passing argument to parameter here
+  263 | int     mprotect(void *, size_t, int) __DARWIN_ALIAS(mprotect);
+      |                        ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:672:52: warning: incompatible integer to pointer conversion passing 'mach_vm_address_t' (aka 'unsigned long long') to parameter of type 'void *' [-Wint-conversion]
+  672 |         _pthread_struct_init(t, attrs, *stack, stacksize, allocaddr, allocsize);
+      |                                                           ^~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:205:40: note: passing argument to parameter 'freeaddr' here
+  205 |                 void *stack, size_t stacksize, void *freeaddr, size_t freesize);
+      |                                                      ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:687:46: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'mach_vm_address_t' (aka 'unsigned long long') [-Wint-conversion]
+  687 |                 ret = mach_vm_deallocate(mach_task_self(), t->freeaddr, t->freesize);
+      |                                                            ^~~~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach_vm.h:117:20: note: passing argument to parameter 'address' here
+  117 |         mach_vm_address_t address,
+      |                           ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:776:12: warning: incompatible pointer to integer conversion assigning to 'uintptr_t' (aka 'unsigned long') from 'void *' [-Wint-conversion]
+  776 |                 freeaddr = t->stackaddr - pthread_get_stacksize_np(t);
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:2164:68: warning: incompatible integer to pointer conversion passing 'pthread_priority_t' (aka 'unsigned long') to parameter of type 'void *' [-Wint-conversion]
+ 2164 |                 _pthread_setspecific_direct(_PTHREAD_TSD_SLOT_PTHREAD_QOS_CLASS, pp);
+      |                                                                                  ^~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:2238:17: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'int32_t *' (aka 'int *') [-Wint-conversion]
+ 2238 |                         (void*)data, (uintptr_t)sizeof(*data), data->dispatch_queue_offset);
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/imports_internal.h:66:272: note: passing argument to parameter here
+   66 | extern int      __bsdthread_register(void (*)(pthread_t, mach_port_t, void *(*)(void *), void *, size_t, unsigned int), void (*)(pthread_t, mach_port_t, void *, void *, int), int,void (*)(pthread_t, mach_port_t, void *(*)(void *), void *, size_t, unsigned int), int32_t *,__uint64_t);
+      |                                                                                                                                                                                                                                                                                ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:2302:5: warning: incompatible integer to pointer conversion passing 'pthread_priority_compact_t' (aka 'unsigned int') to parameter of type 'void *' [-Wint-conversion]
+ 2302 |                                 _pthread_priority_make_from_thread_qos(THREAD_QOS_USER_INITIATED, 0, 0));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:2557:15: warning: incompatible integer to pointer conversion initializing 'pthread_workqueue_function2_t' (aka 'void (*)(unsigned long)') with an expression of type 'uint64_t' (aka 'unsigned long long') [-Wint-conversion]
+ 2557 |                 .workq_cb = (uint64_t)(pthread_workqueue_function2_t)worker_func,
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/getsockopt.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/os/atomic.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/lock.c.o
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_log.c:28:
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/listen.c.o
+1 warning generated.
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_log_pack.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/os/lock.c:23:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/recvfrom.c.o
+/home/runner/work/darling/darling/src/external/libplatform/src/os/lock.c:352:9: warning: cast to smaller integer type 'os_lock_owner_t' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+  352 |         self = (os_lock_owner_t)_os_tsd_get_direct(__TSD_MACH_THREAD_SELF);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/recvmsg.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/sendmsg.c.o
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_log_pack.c:1:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log_private.h:4:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+12 warnings generated.
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_log_create.c.o
+[ 41%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_cond.c.o
+2 warnings generated.
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/sendfile.c.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/semaphore.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/os/semaphore.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/msg_x.c.o
+1 warning generated.
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/wait_on_address.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_cond.c:52:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_log_create.c:30:
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_activity.m.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/sendto.c.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/setjmp/generic/setjmperr.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/setsockopt.c.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/setjmp/generic/sigaction.c.o
+1 warning generated.
+[ 41%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_cwd.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/shutdown.c.o
+/home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_activity.m:39:17: warning: method definition for 'init' not found [-Wincomplete-implementation]
+   39 | @implementation OS_OBJECT_CLASS(os_activity)
+      |                 ^
+   40 | OS_OBJECT_NONLAZY_CLASS_LOAD
+   41 | 
+   42 | @end
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:85:1: note: expanded from here
+   85 | OS_os_activity
+      | ^
+/home/runner/work/darling/darling/src/external/libtrace/include/os/activity_private.h:7:1: note: method 'init' declared here
+    7 | OS_OBJECT_DECL_BASE(os_activity, OS_OBJECT_CLASS(object));
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:134:3: note: expanded from macro 'OS_OBJECT_DECL_BASE'
+  134 |                 - (instancetype)init OS_SWIFT_UNAVAILABLE("Unavailable in Swift"); \
+      |                 ^
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/setjmp/generic/sigtramp.c.o
+1 warning generated.
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/socket.c.o
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/stubs.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/setjmp/generic/sigtramp.c:35:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/simple/asl.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/socketpair.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_cwd.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 41%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_dependency.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/execve.c.o
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/stubs.c:28:
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/simple/getenv.c.o
+1 warning generated.
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/simple/string_io.c.o
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_signpost.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_dependency.c:25:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 41%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_mutex.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/simple/string_io.c:30:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_signpost.c:20:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/signpost.h:9:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_log_compose.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_mutex.c:54:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/fork.c.o
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_log_compose.c:1:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log_private.h:4:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+1 warning generated.
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/unpack_buffer.m.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/bzero.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/getpriority.c.o
+1 warning generated.
+[ 41%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_rwlock.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/posix_spawn.c.o
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/unpack_buffer.m:29:
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_rwlock.c:59:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/posix_spawn.c:343:34: warning: passing 'char **' to parameter of type 'const char **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  343 |                 ret = sys_execve((char*) path, argvp, envp);
+      |                                                ^~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/bsd/impl/process/execve.h:4:49: note: passing argument to parameter 'argvp' here
+    4 | long sys_execve(const char* fname, const char** argvp, const char** envp);
+      |                                                 ^
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/posix_spawn.c:343:41: warning: passing 'char **' to parameter of type 'const char **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  343 |                 ret = sys_execve((char*) path, argvp, envp);
+      |                                                       ^~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/bsd/impl/process/execve.h:4:69: note: passing argument to parameter 'envp' here
+    4 | long sys_execve(const char* fname, const char** argvp, const char** envp);
+      |                                                                     ^
+1 warning generated.
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/classes.m.o
+2 warnings generated.
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/process_policy.c.o
+1 warning generated.
+[ 41%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_tsd.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/setpriority.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/task_inspect_for_pid.c.o
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/classes.m:29:
+In file included from /home/runner/work/darling/darling/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/init.c.o
+[ 41%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsbuf/libsbuf.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_tsd.c:54:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/task_read_for_pid.c.o
+1 warning generated.
+[ 41%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_cancelable.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/vfork.c.o
+[ 41%] Built target system_trace_obj
+[ 41%] Generating src/protocolUser.c, src/protocol.h, src/protocolServer.c, src/protocolServer.h, src/protocolXtraceMig.c
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/wait4.c.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/ffsll.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_cancelable.c:53:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/flsll.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/waitid.c.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memccpy.c.o
+[ 41%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/resolver/resolver.c.o
+1 warning generated.
+[ 41%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/qos.c.o
+[ 41%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/allocator.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvbroad.c.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memchr.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvclrprepost.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/allocator.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/qos.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/home/runner/work/darling/darling/src/external/libpthread/src/qos.c:183:5: warning: incompatible pointer to integer conversion assigning to 'pthread_priority_t' (aka 'unsigned long') from 'void *' [-Wint-conversion]
+  183 |         pp = _pthread_getspecific_direct(_PTHREAD_TSD_SLOT_PTHREAD_QOS_CLASS);
+      |            ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/qos.c:259:6: warning: incompatible integer to pointer conversion passing 'pthread_priority_t' (aka 'unsigned long') to parameter of type 'void *' [-Wint-conversion]
+  259 |                                         priority);
+      |                                         ^~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/home/runner/work/darling/darling/src/external/libpthread/src/qos.c:306:20: warning: incompatible pointer to integer conversion initializing 'mach_vm_address_t' (aka 'unsigned long long') with an expression of type 'void *' [-Wint-conversion]
+  306 |         mach_vm_address_t vm_addr = malloc(sizeof(struct pthread_override_s));
+      |                           ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/qos.c:441:84: warning: incompatible pointer to integer conversion passing 'mach_port_t *' (aka 'unsigned int *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  441 |                 int res = __bsdthread_ctl(BSDTHREAD_CTL_QOS_OVERRIDE_DISPATCH, thread, priority, ulock_addr);
+      |                                                                                                  ^~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/imports_internal.h:64:90: note: passing argument to parameter 'arg3' here
+   64 | extern uint32_t __bsdthread_ctl(uintptr_t cmd, uintptr_t arg1, uintptr_t arg2, uintptr_t arg3);
+      |                                                                                          ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvsignal.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/allocator.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvwait.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/allocator.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+5 warnings generated.
+[ 41%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/resolver/resolver.c.o
+[ 41%] Building ASM object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_asm.S.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_inproc.c.o
+[ 41%] Linking C static library libpthread_static.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_atfork.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_dependency.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(resolver.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_asm.S.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_atfork.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_dependency.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(resolver.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_asm.S.o) has no symbols
+[ 41%] Built target pthread_static
+[ 41%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/apply.c.o
+4 warnings generated.
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memcmp.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/apply.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/kern_synch.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/apply.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/apply.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 41%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/benchmark.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/benchmark.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+4 warnings generated.
+[ 41%] Building C object src/duct/src/CMakeFiles/syste

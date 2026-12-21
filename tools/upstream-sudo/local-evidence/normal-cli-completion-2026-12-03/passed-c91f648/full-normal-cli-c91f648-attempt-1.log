@@ -1,0 +1,1930 @@
+[  0%] Built target bsdln
+[  0%] Built target x86_64-apple-darwin20-ar
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target stuff
+[  0%] Built target getuuid
+[  0%] Built target stuff_edit
+[  0%] Built target elfdep
+[  0%] Built target iconset2icns
+[  0%] Built target adhoc-sign
+[  0%] Building CXX object src/hosttools/CMakeFiles/darling-coredump.dir/src/coredump/main.cpp.o
+[  0%] Built target corebluetooth_wire_test
+[  0%] Built target wrapgen
+[  0%] Built target libsimple_darlingserver
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target rtsig
+[  0%] Built target darlingserver_dc_codesign
+[  0%] Built target migcom
+[  0%] Built target dserver_message_recv_test
+[  0%] Built target dserver_message_recv_reuse_test
+[  0%] Built target dserver_message_send_test
+[  0%] Built target dserver_message_direct_send_test
+[  0%] Built target dserver_message_credentials_test
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_workqueue_inline_test.dir/host/workqueue_inline_test.cpp.o
+[  0%] Linking CXX executable darling-coredump
+[  0%] Built target darling-coredump
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_workqueue_prepared_test.dir/host/workqueue_prepared_test.cpp.o
+[  0%] Linking CXX executable dserver_workqueue_inline_test
+[  0%] Built target dserver_workqueue_inline_test
+[  0%] Built target dserver_stack_pool_test
+[  0%] Built target dserver_registry_test
+[  0%] Built target dserver_task_credentials_test
+[  0%] Built target dserver_credential_pairs_test
+[  0%] Built target dserver_fork_reservation_test
+[  0%] Built target dserver_fork_completion_test
+[  0%] Built target dserver_fork_snapshot_test
+[  0%] Built target dserver_task_construction_test
+[  0%] Built target dserver_logging_test
+[  0%] Built target dserver_system_config_test
+[  0%] Built target dserver_platform_identity_test
+[  0%] Built target dserver_iosurface_registry_test
+[  0%] Built target dserver_prefix_setup_test
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_run_mode_test.dir/host/run_mode_test.cpp.o
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_run_mode_test.dir/__/src/run-mode.cpp.o
+[  0%] Linking CXX executable dserver_run_mode_test
+[  0%] Linking CXX executable dserver_workqueue_prepared_test
+[  0%] Built target dserver_workqueue_prepared_test
+[  0%] Built target dserver_process_memory_test
+[  0%] Built target dserver_test_rpc
+[  0%] Built target dserver_run_mode_test
+[  0%] Built target dserver_identity_readers_test
+[  0%] Built target dserver_mach_sq_attach_test
+[  0%] Built target dserver_test_call_inc
+[  0%] Built target dserver_arg_parse_test
+[  0%] Built target dserver_process_fork_architecture_test
+[  0%] Built target dserver_process_state_test
+[  0%] Built target dserver_prefix_preinit_test
+[  0%] Built target dserver_launchd_handshake_test
+[  0%] Built target dserver_guest_core_limit_test
+[  0%] Built target dserver_thread_discovery_test
+[  0%] Built target dserver_thread_registration_test
+[  0%] Built target dserver_ordinary_lifetime_test
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_ordinary_lifetime_scheduler_test.dir/host/ordinary_lifetime_scheduler_test.cpp.o
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_impersonation_admission_test.dir/host/impersonation_admission_test.cpp.o
+[  0%] Linking CXX executable dserver_ordinary_lifetime_scheduler_test
+[  0%] Built target dserver_ordinary_lifetime_scheduler_test
+[  1%] Built target dserver_machport_admission_test
+[  1%] Built target dserver_microthread_migration_test
+[  1%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_kernel_cleanup_test.dir/host/kernel_cleanup_test.cpp.o
+[  1%] Linking CXX executable dserver_impersonation_admission_test
+[  1%] Built target dserver_impersonation_admission_test
+[  1%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_kernel_async_test.dir/host/kernel_async_test.cpp.o
+[  1%] Linking CXX executable dserver_kernel_cleanup_test
+[  1%] Built target dserver_kernel_cleanup_test
+[  1%] Built target dserver_process_maps_test
+[  1%] Built target dserver_pthread_cancel_test
+[  1%] Built target dserver_exception_codes_test
+[  1%] Built target dserver_rpc_reply_fd_test
+[  1%] Built target dserver_filesystem_object_test
+[  1%] Built target dserver_filesystem_records_test
+[  1%] Built target dserver_filesystem_account_test
+[  1%] Built target dserver_filesystem_authority_test
+[  1%] Built target dserver_filesystem_path_bound_test
+[  1%] Built target dserver_filesystem_path_context_test
+[  1%] Built target dserver_filesystem_path_resolver_test
+[  1%] Built target dserver_filesystem_identity_profile_test
+[  1%] Built target dserver_filesystem_path_mutations_test
+[  1%] Built target dserver_image_generation_authority_test
+[  1%] Built target dserver_process_info_test
+[  1%] Built target dserver_process_filesystem_test
+[  1%] Built target dserver_readable_object_test
+[  1%] Built target adhoc-sign-check
+[  1%] Built target dtc_host
+[  1%] Building C object src/startup/CMakeFiles/darling.dir/darling.c.o
+[  1%] Building C object src/startup/CMakeFiles/darling.dir/launcher-path.c.o
+[  1%] Linking C executable darling
+[  2%] Built target darling
+[  2%] Built target darling-binfmt
+[  2%] Built target darling-binfmt-test
+[  2%] Built target darling-binfmt-stub
+[  2%] Building C object src/startup/CMakeFiles/darpath_host.dir/__/tools/darpath.c.o
+[  2%] Linking C executable darpath
+[  2%] Built target darpath_host
+[  2%] Built target shellspawn_fds_test
+[  2%] Built target shellspawn_shell_test
+[  2%] Built target od_passwd_file_test
+[  2%] Built target launcher_ids_test
+[  2%] Built target launcher_env_test
+[  2%] Built target launcher_locale_test
+[  2%] Built target launcher_hostlink_test
+[  2%] Built target launcher_pulse_test
+[  2%] Building C object src/startup/CMakeFiles/launcher_path_test.dir/launcher-path.c.o
+[  2%] Linking C executable launcher_path_test
+[  2%] Built target launcher_path_test
+[  2%] Built target launcher_openargs_test
+[  2%] Built target launcher_tmp_test
+[  2%] Built target launcher_mode_test
+[  2%] Built target launcher_rootless_ns_test
+[  2%] Built target launcher_prefix_test
+[  2%] Built target launcher_server_test
+[  2%] Built target launcher_prefix_state_test
+[  2%] Built target launcher_profile_prefix_test
+[  2%] Building C object src/startup/CMakeFiles/shellspawn_accept_test.dir/__/shellspawn/shellspawn.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/shellspawn/shellspawn.c:334:44: warning: format specifies type 'int' but the argument has type 'size_t' (aka 'unsigned long') [-Wformat]
+  334 |                                         if (DBG) printf("bad cmsg_len: %d\n", cmptr->cmsg_len);
+      |                                                                        ~~     ^~~~~~~~~~~~~~~
+      |                                                                        %zu
+1 warning generated.
+[  2%] Linking C executable shellspawn_accept_test
+[  2%] Built target shellspawn_accept_test
+[  2%] Building C object src/startup/CMakeFiles/shellspawn_identity_test.dir/__/shellspawn/shellspawn.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/shellspawn/shellspawn.c:334:44: warning: format specifies type 'int' but the argument has type 'size_t' (aka 'unsigned long') [-Wformat]
+  334 |                                         if (DBG) printf("bad cmsg_len: %d\n", cmptr->cmsg_len);
+      |                                                                        ~~     ^~~~~~~~~~~~~~~
+      |                                                                        %zu
+1 warning generated.
+[  2%] Linking C executable shellspawn_identity_test
+[  2%] Built target shellspawn_identity_test
+[  2%] Built target prefsd_validate_test
+[  2%] Built target mldr_socket_bitmap_test
+[  2%] Linking CXX executable dserver_kernel_async_test
+[  2%] Built target mldr_native_fork_test
+[  2%] Built target mldr_image_protection_test
+[  2%] Building C object src/startup/mldr/CMakeFiles/mldr_interpreter_path_test.dir/__/__/__/tests/mldr/interpreter_path.c.o
+[  2%] Built target dserver_kernel_async_test
+[  2%] Built target mldr_fat_slice_test
+[  2%] Building C object src/startup/mldr/CMakeFiles/mldr_interpreter_path_test.dir/interpreter_path.c.o
+[  2%] Built target mldr_thread_stack_test
+[  2%] Built target mldr_commpage_test
+[  2%] Built target mldr_tsd_rewrite_test
+[  2%] Linking C executable mldr_interpreter_path_test
+[  2%] Built target mldr_segment_mapping_test
+[  2%] Built target mldr_cpu_caps_x86_test
+[  3%] Built target mldr_exec_policy_test
+[  3%] Built target mldr_interpreter_path_test
+[  3%] Built target libc-x86_64
+[  3%] Built target libc-stdio_legacy
+[  3%] Built target libc-compat_legacy
+[  3%] Built target libc-stdlib_legacy
+[  3%] Built target libc-stdtime_legacy
+[  3%] Built target libc-gen_legacy
+[  3%] Built target libc-string_legacy
+[  3%] Built target libc-gdtoa_legacy
+[  3%] Built target libc-regex_legacy
+[  4%] Built target libc-locale_legacy
+[  4%] Built target libc-net_legacy
+[  4%] Built target libc-i386
+[  4%] Built target libc-hwplat_dyld
+[  4%] Built target generate-security-exp
+[  4%] Built target icu_data
+[  4%] Built target build-security-certificates
+[  4%] Built target ranlib
+[  4%] Built target lipo
+[  4%] Built target install_name_tool_host
+[  4%] Built target rtsig_h
+[  4%] Built target migexe
+[  4%] Built target dserver_process_credentials_test
+[  4%] Built target dserver_call_peer_uid_test
+[  4%] Built target dserver_call_pid_order_test
+[  4%] Built target dserver_call_push_reply_pipe_test
+[  4%] Built target dserver_call_thread_owner_test
+[  4%] Built target dserver_call_fork_checkin_test
+[  4%] Built target dserver_call_sigprocess_legacy_test
+[  4%] Built target dserver_call_refused_pending_test
+[  4%] Built target test_astc_block
+[  4%] Built target dserver_call_body_validation_test
+[  4%] Built target test_astc_decode
+[  4%] Built target test_astc_endpoint
+[  4%] Built target test_astc_file
+[  4%] Built target test_astc_image
+[  4%] Built target test_astc_partition
+[  4%] Built target test_astc_ise
+[  4%] Built target test_fuzz
+[  4%] Built target test_vectors
+[  4%] Built target mldr_dserver_rpc
+[  4%] Building C object src/startup/mldr/CMakeFiles/mldr_layout_retry_test.dir/__/__/__/tests/mldr/layout_retry.c.o
+[  4%] Built target darling_dbus_loader
+[  4%] Built target darling_texturecodec
+[  4%] Built target libsimple_darling
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/layout_retry.c:52:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/mldr.c:544:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:169:10: warning: 'POINTER_FORMAT' macro redefined [-Wmacro-redefined]
+  169 |         #define POINTER_FORMAT "%x"
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:167:10: note: previous definition is here
+  167 |         #define POINTER_FORMAT "%lx"
+      |                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/layout_retry.c:52:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/mldr.c:544:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:172:68: warning: format specifies type 'unsigned int' but the argument has type 'unsigned long' [-Wformat]
+  172 |         snprintf(elfcalls, sizeof(elfcalls), "elf_calls=" POINTER_FORMAT, (unsigned long)(uintptr_t)&_elfcalls);
+      |                                                           ~~~~~~~~~~~~~~  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:228:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  228 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:228:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  228 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:249:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  249 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:249:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  249 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+[  4%] Built target kqueue
+[  4%] Built target libsyscall_generate_mig_internal_headers
+[  4%] Built target libsyscall_generate_mig_headers
+6 warnings generated.
+[  4%] Linking C executable mldr_layout_retry_test
+[  4%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_kern.c.o
+[  4%] Built target mldr_layout_retry_test
+[  5%] Built target libsyscall_64
+[  7%] Built target emulation
+[  7%] Built target libsyscall_pre1050
+[  7%] Built target system_malloc_obj
+[  7%] Built target system_pthread_obj
+[  8%] Built target platform_obj
+[  8%] Built target platform_x86_64
+[  8%] Built target libc-db
+[  8%] Built target libc-compat
+[  8%] Built target libc-compat_cancelable
+[  8%] Built target libc-emulated
+[  8%] Built target libc-gdtoa
+[ 11%] Built target libsyscall
+[ 11%] Built target libc-gen_cancelable
+[ 12%] Built target libc-gen
+[ 12%] Built target libc-gen_extsn
+[ 12%] Built target libc-gen_noinode64
+[ 12%] Built target libc-gen_pre1050
+[ 12%] Built target libc-gmon
+[ 12%] Built target libc-os
+[ 12%] Built target libc-uuid
+[ 12%] Built target libc-util
+[ 12%] Built target libc-stdtime
+[ 12%] Built target libc-sys
+[ 12%] Built target libc-sys_noinode64
+[ 12%] Built target libc-string
+[ 12%] Built target libc-stdlib_cancelable
+[ 12%] Built target libc-stdlib_extsn
+[ 12%] Built target libc-stdlib
+[ 12%] Built target libc-stdio_extsn
+[ 12%] Built target libc-secure
+[ 12%] Built target libc-regex
+[ 12%] Built target libc-posix1e
+[ 12%] Built target libc-nls
+[ 13%] Built target libc-stdio
+[ 13%] Built target libc-net
+[ 13%] Built target libc-net_cancelable
+[ 13%] Built target libc-darwin
+[ 13%] Built target system_dyld_obj
+[ 13%] Built target libc-locale
+[ 14%] Built target compiler_rt_x86_64
+[ 14%] Built target mach_exc_xtrace_mig
+[ 14%] Built target exc_xtrace_mig
+[ 14%] Built target clock_xtrace_mig
+[ 14%] Built target clock_priv_xtrace_mig
+[ 14%] Built target clock_reply_xtrace_mig
+[ 14%] Built target host_priv_xtrace_mig
+[ 14%] Built target host_security_xtrace_mig
+[ 14%] Built target lock_set_xtrace_mig
+[ 14%] Built target mach_host_xtrace_mig
+[ 14%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_kern.c.o
+[ 14%] Built target mach_port_xtrace_mig
+[ 14%] Built target mach_voucher_xtrace_mig
+[ 14%] Built target memory_entry_xtrace_mig
+[ 14%] Built target processor_xtrace_mig
+[ 14%] Built target processor_set_xtrace_mig
+[ 14%] Built target task_xtrace_mig
+[ 14%] Built target thread_act_xtrace_mig
+[ 14%] Built target vm_map_xtrace_mig
+[ 16%] Built target emulation_dyld
+[ 16%] Built target mach_vm_xtrace_mig
+[ 16%] Built target mach_eventlink_xtrace_mig
+[ 16%] Built target netname_xtrace_mig
+[ 16%] Built target platform_static_x86_64
+[ 16%] Built target pthread_static
+[ 16%] Built target system_trace_obj
+[ 16%] Built target system_duct_obj
+[ 16%] Built target syslog_generate_mig_headers
+[ 16%] Built target asl_ipc_user
+[ 16%] Built target aslcommon
+[ 16%] Built target libdispatch_shared_obj
+[ 16%] Built target system_blocks_obj
+[ 16%] Built target system_trace_static
+[ 16%] Built target macho_obj
+[ 16%] Built target launch_obj
+[ 16%] Built target system_m_extra_x86_64
+[ 17%] Built target system_m_x86_64
+[ 17%] Built target objc_obj
+[ 17%] Built target darling-resolver
+[ 17%] Built target xpc_obj
+[ 17%] Built target info-util
+[ 17%] Built target info-gen
+[ 17%] Built target info-dns
+[ 18%] Built target info-nis
+[ 18%] Built target info-rpc
+[ 18%] Built target info-lookup
+[ 18%] Built target info-membership
+[ 18%] Built target system_notify_obj
+[ 18%] Built target corecrypto_obj
+[ 18%] Built target libc-gdtoa_dyld
+[ 19%] Built target libc-string_dyld
+[ 19%] Built target libc-gen_dyld
+[ 19%] Built target libc-sys_dyld
+[ 19%] Built target libc_static64
+[ 19%] Built target libc-stdlib_dyld
+[ 19%] Built target libc_static32
+[ 19%] Built target crt1.10.6
+[ 19%] Built target system_sandbox_obj
+[ 19%] Built target system_darwin_obj
+[ 19%] Built target unwind_obj
+[ 19%] Built target keymgr_obj
+[ 19%] Built target resolv-darwin_obj
+[ 19%] Built target system_coretls_obj
+[ 19%] Built target system_featureflags
+[ 19%] Built target libcache_obj
+[ 19%] Built target system_obj
+[ 20%] Built target commonCrypto_obj
+[ 20%] Built target cxxabi_obj
+[ 20%] Built target job_xtrace_mig
+[ 20%] Built target helper_xtrace_mig
+[ 20%] Built target internal_xtrace_mig
+[ 20%] Built target job_forward_xtrace_mig
+[ 20%] Built target job_reply_xtrace_mig
+[ 20%] Built target notify_xtrace_mig
+[ 20%] Built target cxx_obj
+[ 20%] Built target system_m_static_x86_64
+[ 20%] Built target macho_static
+[ 20%] Built target compiler_rt_static_x86_64
+[ 20%] Built target system_duct_static
+[ 20%] Built target system_blocks_static
+[ 20%] Built target keymgr_static
+[ 20%] Built target unwind_static
+[ 20%] Built target corecrypto_static
+[ 20%] Built target cxxabi_static_obj
+[ 20%] Built target cxx_static
+[ 20%] Built target clang_rt_osx
+[ 20%] Built target notify_ipc_xtrace_mig
+[ 20%] Built target asl_ipc_xtrace_mig
+[ 20%] Built target asl_ipc_server
+[ 21%] Built target CoreFoundation_obj
+[ 21%] Built target coretls_cfhelpers_obj
+[ 21%] Built target utilities_x86_64
+[ 21%] Built target Security_x86_64_only_stuff
+[ 22%] Built target SecureObjectSyncFramework
+[ 22%] Built target security_asn1
+[ 22%] Built target Security_obj
+[ 22%] Built target SecOtrOSX
+[ 22%] Built target SecTrustOSX
+[ 22%] Built target SecItemShimOSX_64bit_only
+[ 22%] Built target logging
+[ 22%] Built target security_apple_cspdl
+[ 22%] Built target security_apple_file_dl
+[ 22%] Built target security_apple_x509_cl
+[ 23%] Built target security_apple_csp
+[ 23%] Built target security_apple_x509_tp
+[ 23%] Built target security_authorization
+[ 23%] Built target security_cdsa_client
+[ 23%] Built target security_cdsa_plugin
+[ 23%] Built target security_cdsa_utils
+[ 23%] Built target security_checkpw
+[ 23%] Built target security_cms
+[ 24%] Built target security_cdsa_utilities
+[ 25%] Built target security_comcryption
+[ 25%] Built target security_cryptkit
+[ 25%] Built target security_cssm
+[ 25%] Built target security_filedb
+[ 25%] Built target security_codesigning
+[ 25%] Built target security_manifest
+[ 25%] Built target security_mds
+[ 25%] Built target security_ocspd
+[ 25%] Built target security_keychain
+[ 25%] Built target security_pkcs12
+[ 26%] Built target security_sd_cspdl
+[ 26%] Built target security_ssl
+[ 26%] Built target security_translocate
+[ 26%] Built target security_transform
+[ 26%] Built target securityd_client
+[ 26%] Built target system_coretls_firstpass
+[ 26%] Built target libcache_firstpass
+[ 26%] Built target config_xtrace_mig
+[ 26%] Built target system_firstpass
+[ 26%] Built target security_utilities
+[ 26%] Built target crt1
+[ 26%] Built target crt1.10.5
+[ 26%] Built target crt0
+[ 26%] Built target dylib1.10.5
+[ 26%] Built target dylib1
+[ 26%] Built target bundle1
+[ 26%] Built target lazydylib1
+[ 26%] Built target bz2_crc_x86_64
+[ 26%] Built target CoreAutoLayout_obj
+[ 26%] Built target CFNetwork_obj
+[ 26%] Built target iokit_generate_mig
+[ 26%] Built target acm
+[ 26%] Built target aks
+[ 26%] Built target DER
+[ 26%] Built target nc_dump_entry
+[ 26%] Built target nc_tparm_type
+[ 26%] Built target nc_transform
+[ 26%] Built target libressl_2_8_3_libcompat
+[ 26%] Built target crypto44_64
+[ 26%] Built target libressl_3_3_6_libcompat
+[ 26%] Built target crypto46_64
+[ 26%] Built target archive_fe
+[ 26%] Built target memberd_xtrace_mig
+[ 26%] Built target bash_sh
+[ 26%] Built target bash_intl
+[ 26%] Built target bash_glob
+[ 27%] Built target bash_readline
+[ 27%] Built target swift_prebuilt_rewritten
+[ 27%] Built target lzfse
+[ 29%] Built target Foundation_obj
+[ 30%] Built target heim_heimcred
+[ 30%] Built target heim_wind
+[ 30%] Built target heim_asn1-defs
+[ 30%] Built target heim_com_err
+[ 31%] Built target heim_roken
+[ 31%] Built target heim_roken-application
+[ 31%] Built target heim_vers
+[ 31%] Built target heim_error-tables
+[ 31%] Built target heim_hx509
+[ 31%] Built target heim_ipc-client
+[ 31%] Built target heim_hcrypto
+[ 31%] Built target heim_heimbase
+[ 31%] Built target heim_asn1-hx509
+[ 31%] Built target heim_asn1-digest
+[ 31%] Built target heim_krb5
+[ 31%] Built target gss-spnego
+[ 31%] Built target gss-krb5
+[ 32%] Built target gss-mechglue
+[ 32%] Built target gss-ntlm
+[ 32%] Built target gss-netlogon
+[ 32%] Built target gss-digest
+[ 32%] Built target liblber
+[ 32%] Built target telnet
+[ 32%] Built target libldap_r
+[ 32%] Built target kextmanager_xtrace_mig
+[ 33%] Built target magic
+[ 33%] Built target groff_driver
+[ 33%] Built target groff_bib
+[ 34%] Built target libgroff
+[ 34%] Built target bcstatic
+[ 34%] Built target zip_common
+[ 34%] Built target zip_commonutil
+[ 34%] Built target zip_commonutilcrypt
+[ 34%] Built target bind9_base
+[ 34%] Built target bind9_isccfg
+[ 34%] Built target bind9_isc
+[ 35%] Built target bind9_lwres
+[ 35%] Built target bind9_isccc
+[ 36%] Built target bind9_dns
+[ 36%] Built target bind9_irs
+[ 36%] Built target dighost
+[ 36%] Built target confgen_base
+[ 37%] Built target diffutils
+[ 37%] Built target openbsd_compat
+[ 38%] Built target libssh
+[ 38%] Built target libressl_2_2_9_libcompat
+[ 38%] Built target top-static
+[ 38%] Built target libressl_2_5_5_libcompat
+[ 38%] Built target libressl_2_6_5_libcompat
+[ 38%] Built target iokitmig_xtrace_mig
+[ 38%] Built target crypto42_64
+[ 38%] Built target powermanagement_xtrace_mig
+[ 38%] Built target kextmanager_mig_xtrace_mig
+[ 38%] Built target heim_ipc_xtrace_mig
+[ 38%] Built target heim_ipc_async_xtrace_mig
+[ 38%] Built target MobileKeyBag
+[ 38%] Built target opendirectory_internal
+[ 38%] Built target berkeley_db_util
+[ 38%] Built target protocol_xtrace_mig
+[ 38%] Built target firehose_xtrace_mig
+[ 38%] Built target firehose_reply_xtrace_mig
+[ 38%] Built target libdispatch_static
+[ 38%] Built target libstuff
+[ 38%] Built target libsecurityd_ios
+[ 39%] Built target berkeley_db
+[ 39%] Built target ocspd_xtrace_mig
+[ 39%] Built target mach_notify_xtrace_mig
+[ 39%] Built target ucsp_xtrace_mig
+[ 39%] Built target ucspNotify_xtrace_mig
+[ 39%] Built target securityd_server
+[ 39%] Built target self_xtrace_mig
+[ 39%] Built target SecureObjectSyncServer
+[ 39%] Built target securitydservice_client
+[ 39%] Built target security_tokend_client
+[ 39%] Built target tokend_xtrace_mig
+[ 39%] Built target ctf
+[ 39%] Built target elf
+[ 39%] Built target libtrustd
+[ 40%] Built target dwarf
+[ 41%] Built target kernel_mig_generate
+[ 41%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/mldr.c.o
+[ 41%] Built target libsyscall_dynamic
+[ 41%] Built target system_malloc_firstpass
+[ 41%] Built target system_pthread_firstpass
+[ 41%] Built target platform_firstpass
+[ 41%] Built target system_dyld_firstpass
+[ 41%] Built target compiler_rt_firstpass
+[ 41%] Linking C static library libsystem_kernel_static64.a
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/mldr.c:544:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:169:10: warning: 'POINTER_FORMAT' macro redefined [-Wmacro-redefined]
+  169 |         #define POINTER_FORMAT "%x"
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:167:10: note: previous definition is here
+  167 |         #define POINTER_FORMAT "%lx"
+      |                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/mldr.c:544:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:172:68: warning: format specifies type 'unsigned int' but the argument has type 'unsigned long' [-Wformat]
+  172 |         snprintf(elfcalls, sizeof(elfcalls), "elf_calls=" POINTER_FORMAT, (unsigned long)(uintptr_t)&_elfcalls);
+      |                                                           ~~~~~~~~~~~~~~  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:228:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  228 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:228:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  228 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:249:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  249 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:249:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  249 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_approximate_time.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_bridge_remote_time.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(varargs_wrappers.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(accept.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(bind.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(connect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getpeername.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getsockname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(kill.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(lchown.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(listen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mprotect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(msync.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(munmap.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvfrom.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(select.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendto.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(setattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sigsuspend.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(socketpair.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(dummy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(ksyn_jmp.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_approximate_time.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_bridge_remote_time.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(varargs_wrappers.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(accept.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(bind.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(connect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getpeername.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getsockname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(kill.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(lchown.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(listen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mprotect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(msync.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(munmap.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvfrom.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(select.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendto.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(setattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sigsuspend.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(socketpair.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(dummy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(ksyn_jmp.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_approximate_time.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_bridge_remote_time.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(varargs_wrappers.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(accept.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(bind.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(connect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getpeername.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getsockname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(kill.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(lchown.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(listen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mprotect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(msync.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(munmap.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvfrom.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(select.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendto.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(setattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sigsuspend.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(socketpair.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(dummy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(ksyn_jmp.S.o) has no symbols
+[ 41%] Built target system_kernel_static64
+[ 41%] Built target platform_static_lipo
+[ 41%] Building C object src/startup/mldr/CMakeFiles/mldr.dir/interpreter_path.c.o
+[ 41%] Built target system_trace_firstpass
+[ 41%] Built target libdispatch_shared_firstpass
+[ 41%] Built target system_duct_firstpass
+6 warnings generated.
+[ 41%] Linking C executable mldr
+[ 41%] Built target system_asl_obj
+[ 41%] Built target system_blocks_firstpass
+[ 41%] Built target objc_firstpass
+[ 41%] Built target macho_firstpass
+[ 41%] Built target mldr
+[ 41%] Built target system_m_firstpass
+[ 41%] Built target launch_firstpass
+[ 41%] Built target xpc_firstpass
+[ 41%] Built target system_info_firstpass
+[ 41%] Built target system_notify_firstpass
+[ 41%] Built target corecrypto_firstpass
+[ 41%] Built target libc_static
+[ 41%] Built target system_darwin_firstpass
+[ 41%] Built target system_sandbox_firstpass
+[ 41%] Built target unwind_firstpass
+[ 41%] Built target resolv-darwin_firstpass
+[ 41%] Built target keymgr_firstpass
+[ 41%] Built target commonCrypto_firstpass
+[ 41%] Built target system_m_static_lipo
+[ 41%] Built target compiler_rt_static_lipo
+[ 41%] Built target cxxabi_static
+[ 41%] Built target coretls_cfhelpers_firstpass
+[ 42%] Built target utilities
+[ 42%] Built target SecItemShimOSX
+[ 42%] Built target CoreAutoLayout_firstpass
+[ 42%] Built target CFNetwork_firstpass
+[ 42%] Built target csparser
+[ 42%] Linking C shared library libsystem_kernel_firstpass.dylib
+[ 42%] Built target system_kernel_firstpass
+[ 42%] Built target system_c_firstpass
+[ 42%] Built target system_asl_firstpass
+[ 42%] Linking C shared library libsystem_darwin.dylib
+[ 43%] Built target darlingserver_duct_tape
+[ 43%] Linking C shared library libmacho.dylib
+[ 43%] Built target system_darwin
+[ 43%] Built target macho
+[ 43%] Built target system_dyld
+[ 43%] Linking CXX shared library libdispatch.dylib
+[ 43%] Linking C shared library libcompiler_rt.dylib
+ld: warning: linker symbol '$ld$hide$os10.4$___divtc3' hides a non-existent symbol '___divtc3'
+ld: warning: linker symbol '$ld$hide$os10.5$___divtc3' hides a non-existent symbol '___divtc3'
+ld: warning: linker symbol '$ld$hide$os10.4$___fixtfdi' hides a non-existent symbol '___fixtfdi'
+ld: warning: linker symbol '$ld$hide$os10.5$___fixtfdi' hides a non-existent symbol '___fixtfdi'
+ld: warning: linker symbol '$ld$hide$os10.4$___fixunstfdi' hides a non-existent symbol '___fixunstfdi'
+ld: warning: linker symbol '$ld$hide$os10.5$___fixunstfdi' hides a non-existent symbol '___fixunstfdi'
+ld: warning: linker symbol '$ld$hide$os10.4$___floatditf' hides a non-existent symbol '___floatditf'
+ld: warning: linker symbol '$ld$hide$os10.5$___floatditf' hides a non-existent symbol '___floatditf'
+ld: warning: linker symbol '$ld$hide$os10.4$___floatunditf' hides a non-existent symbol '___floatunditf'
+ld: warning: linker symbol '$ld$hide$os10.5$___floatunditf' hides a non-existent symbol '___floatunditf'
+ld: warning: linker symbol '$ld$hide$os10.4$___multc3' hides a non-existent symbol '___multc3'
+ld: warning: linker symbol '$ld$hide$os10.5$___multc3' hides a non-existent symbol '___multc3'
+ld: warning: linker symbol '$ld$hide$os10.4$___powitf2' hides a non-existent symbol '___powitf2'
+ld: warning: linker symbol '$ld$hide$os10.5$___powitf2' hides a non-existent symbol '___powitf2'[ 43%] Built target libdispatch_shared
+
+[ 43%] Linking C shared library libsystem_malloc.dylib
+[ 43%] Built target compiler_rt
+[ 43%] Built target system_m
+[ 43%] Linking C shared library libxpc.dylib
+[ 43%] Built target system_malloc
+[ 43%] Linking C shared library libsystem_info.dylib
+clang: warning: argument unused during compilation: '-Xarch_x86_64 -msse' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-Xarch_x86_64 -msse2' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-Xarch_x86_64 -msse3' [-Wunused-command-line-argument]
+[ 43%] Built target xpc
+[ 43%] Linking C shared library libsystem_asl.dylib
+[ 43%] Built target system_info
+[ 43%] Linking CXX shared library libsystem_blocks.dylib
+[ 43%] Built target system_asl
+[ 43%] Linking C shared library libsystem_duct.dylib
+[ 43%] Built target system_blocks
+[ 43%] Linking C shared library libkeymgr.dylib
+[ 43%] Built target system_duct
+[ 43%] Built target keymgr
+[ 43%] Built target unwind
+[ 43%] Linking C shared library libsystem_coretls.dylib
+[ 43%] Linking C shared library libcorecrypto.dylib
+[ 43%] Built target system_coretls
+[ 43%] Built target corecrypto
+[ 43%] Linking C shared library libcache.dylib
+[ 43%] Linking C shared library libcommonCrypto.dylib
+[ 43%] Built target libcache
+[ 43%] Built target commonCrypto
+[ 43%] Linking C shared library libgcc_s.1.dylib
+[ 43%] Built target gcc_s
+[ 43%] Built target Security_x86_64_firstpass
+[ 43%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/darlingserver.cpp.o
+[ 43%] Linking CXX executable dyld
+ld: warning: prefered load addresses (-seg1addr) are disabled with chained fixups
+ld: warning: duplicate symbol '_memset' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libplatform/libplatform_static.a(bzero.c.o)
+ld: warning: duplicate symbol '___stdoutp' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libc/liblibc_static.a(findfp.c.o)
+ld: warning: duplicate symbol '___stderrp' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libc/liblibc_static.a(findfp.c.o)
+ld: warning: duplicate symbol '_uuid_unparse_upper' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libc/liblibc_static.a(unparse.c.o)
+ld: warning: duplicate symbol '__NSConcreteGlobalBlock' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(data.c.o)
+ld: warning: duplicate symbol '__NSConcreteStackBlock' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(data.c.o)
+ld: warning: duplicate symbol '__Block_object_assign' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(runtime.cpp.o)
+ld: warning: duplicate symbol '__Block_object_dispose' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(runtime.cpp.o)
+[ 43%] Built target system_loader
+[ 44%] Linking C shared library libsystem_kernel.dylib
+[ 44%] Built target system_kernel
+[ 44%] Linking C shared library libsystem_platform.dylib
+[ 44%] Built target platform
+[ 44%] Linking C shared library libsystem_pthread.dylib
+[ 44%] Built target system_pthread
+[ 44%] Linking C shared library libsystem_trace.dylib
+[ 44%] Built target system_trace
+[ 44%] Linking C shared library libsystem_c.dylib
+[ 44%] Built target system_c
+[ 44%] Linking C shared library liblaunch.dylib
+[ 44%] Built target launch
+[ 44%] Linking C shared library libquarantine.dylib
+[ 44%] Built target system_quarantine
+[ 44%] Linking C shared library libsystem_notify.dylib
+[ 44%] Built target system_notify
+[ 44%] Linking C shared library libsystem_coreservices.dylib
+[ 44%] Built target system_coreservices
+[ 44%] Linking C shared library libremovefile.dylib
+[ 44%] Built target removefile
+[ 44%] Linking C shared library libsystem_sandbox.dylib
+[ 44%] Built target system_sandbox
+[ 44%] Linking C shared library libsystem_networkextension.dylib
+[ 44%] Built target system_networkextension
+[ 44%] Linking C shared library libsystem_configuration.dylib
+[ 44%] Built target system_configuration
+[ 44%] Built target Security_firstpass_lipo
+[ 44%] Linking C shared library libsystem_dnssd.dylib
+[ 44%] Built target system_dnssd
+[ 44%] Linking C shared library libcopyfile.dylib
+[ 44%] Built target system_copyfile
+[ 44%] Linking C shared library libresolv.9.dylib
+[ 44%] Built target resolv-darwin
+[ 44%] Built target system
+[ 44%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/server.cpp.o
+[ 44%] Built target vchroot
+[ 44%] Built target DiskUnlock
+[ 44%] Built target cxxabi
+[ 44%] Built target bsm.0
+[ 45%] Built target ncurses
+[ 45%] Built target cxx
+[ 45%] Linking C executable launchproxy
+[ 45%] Built target launchproxy
+[ 45%] Built target notifyutil
+[ 45%] Built target notifyd
+[ 45%] Built target syslogd
+[ 46%] Built target z
+[ 46%] Built target syslog
+[ 46%] Built target coretls
+[ 47%] Built target objc-trampolines
+[ 47%] Built target shellspawn
+[ 47%] Built target bz2
+[ 47%] Built target lzma
+[ 47%] Built target sqlite3
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/call.cpp.o
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/registry.cpp.o
+[ 47%] Built target pam.2
+[ 47%] Built target energytrace
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/logging.cpp.o
+[ 47%] Built target libkxld
+[ 47%] Built target DiagnosticMessagesClient
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process.cpp.o
+[ 47%] Built target AppleFSCompression
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-filesystem.cpp.o
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-fork.cpp.o
+[ 47%] Built target clear
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/thread.cpp.o
+[ 47%] Built target infocmp
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/kqchan.cpp.o
+[ 47%] Built target tic
+[ 47%] Built target toe
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/async-writer.cpp.o
+[ 47%] Built target tput
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/image-generation.cpp.o
+[ 47%] Built target tset
+[ 47%] Built target menu
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-records.cpp.o
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-authority.cpp.o
+[ 47%] Built target panel
+[ 47%] Built target form
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-path-context.cpp.o
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-path-resolver.cpp.o
+[ 47%] Built target charset
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-process-state.cpp.o
+[ 47%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/run-mode.cpp.o
+[ 47%] Built target bzip2
+[ 47%] Linking CXX executable darlingserver
+[ 47%] Built target darlingserver
+[ 51%] Built target crypto44
+[ 51%] Built target xz
+[ 51%] Built target opendirectoryd
+[ 51%] Built target bash
+[ 51%] Built target periodic-wrapper
+[ 51%] Built target newsyslog
+[ 51%] Built target swift_errno
+[ 51%] Built target swiftWebKit
+[ 51%] Built target fuse
+[ 51%] Built target mkbom
+[ 54%] Built target crypto46
+[ 54%] Built target lsbom
+[ 54%] Built target util
+[ 54%] Built target xtracelib
+[ 54%] Built target nghttp2
+[ 54%] Built target sasl
+[ 54%] Built target sasl_anonymous
+[ 55%] Built target sasl_cram
+[ 55%] Built target sasl_digestmd5
+[ 55%] Built target heimdal-asn1
+[ 55%] Built target sasl_login
+[ 55%] Built target sasl_ntlm
+[ 55%] Built target sasl_plain
+[ 55%] Built target pcre
+[ 55%] Built target pcap
+[ 55%] Built target logger
+[ 55%] Built target talk
+[ 55%] Built target ntalkd
+[ 55%] Built target telnetd
+[ 55%] Built target tftpd
+[ 55%] Built target wall
+[ 55%] Built target CoreSymbolication
+[ 55%] Built target apr
+[ 59%] Built target crypto098
+[ 59%] Built target expat
+[ 59%] Built target file
+[ 59%] Built target basename
+[ 59%] Built target chroot
+[ 59%] Built target date
+[ 59%] Built target dirname
+[ 59%] Built target echo
+[ 59%] Built target pwd
+[ 59%] Built target env
+[ 59%] Built target yes
+[ 59%] Built target false
+[ 59%] Built target true
+[ 59%] Built target apply
+[ 59%] Built target getopt
+[ 59%] Built target hostname
+[ 59%] Built target kill
+[ 59%] Built target killall
+[ 59%] Built target mktemp
+[ 59%] Built target nice
+[ 59%] Built target nohup
+[ 59%] Built target printenv
+[ 59%] Built target printf
+[ 59%] Built target renice
+[ 59%] Built target script
+[ 59%] Built target seq
+[ 59%] Built target shlock
+[ 59%] Built target sleep
+[ 59%] Built target systime
+[ 59%] Built target tee
+[ 59%] Built target test-bin
+[ 59%] Built target time
+[ 59%] Built target uname
+[ 59%] Built target users
+[ 59%] Built target what
+[ 59%] Built target whereis
+[ 59%] Built target which
+[ 59%] Built target who
+[ 59%] Built target xargs
+[ 59%] Built target hexdump
+[ 59%] Built target find
+[ 59%] Built target jot
+[ 59%] Built target id
+[ 59%] Built target lastcomm
+[ 59%] Built target logname
+[ 59%] Built target path_helper
+[ 59%] Built target expr
+[ 59%] Built target chflags
+[ 59%] Built target chmod
+[ 59%] Built target chown
+[ 59%] Built target cksum
+[ 59%] Built target compress
+[ 59%] Built target cp
+[ 59%] Built target dd
+[ 59%] Built target df
+[ 59%] Built target du
+[ 59%] Built target gzip
+[ 59%] Built target install-bin
+[ 59%] Built target ipcrm
+[ 59%] Built target ln
+[ 59%] Built target ls
+[ 59%] Built target mkdir
+[ 59%] Built target mkfifo
+[ 59%] Built target mknod
+[ 59%] Built target mv
+[ 59%] Built target pathchk
+[ 59%] Built target rm
+[ 59%] Built target pax
+[ 59%] Built target rmdir
+[ 59%] Built target stat
+[ 59%] Built target touch
+[ 59%] Built target banner
+[ 59%] Built target cat
+[ 59%] Built target col
+[ 59%] Built target colrm
+[ 59%] Built target column
+[ 59%] Built target comm
+[ 59%] Built target cut
+[ 59%] Built target csplit
+[ 59%] Built target expand
+[ 59%] Built target ed
+[ 59%] Built target fmt
+[ 59%] Built target fold
+[ 59%] Built target head
+[ 59%] Built target join
+[ 59%] Built target lam
+[ 59%] Built target look
+[ 59%] Built target md5
+[ 59%] Built target nl
+[ 59%] Built target paste
+[ 59%] Built target pr
+[ 59%] Built target rs
+[ 59%] Built target rev
+[ 59%] Built target sed
+[ 59%] Built target sort
+[ 59%] Built target split
+[ 59%] Built target tr
+[ 59%] Built target tail
+[ 59%] Built target ul
+[ 59%] Built target unexpand
+[ 59%] Built target uniq
+[ 59%] Built target unvis
+[ 59%] Built target vis
+[ 59%] Built target wc
+[ 59%] Built target ps
+[ 59%] Built target stty
+[ 59%] Built target cap_mkdb
+[ 59%] Built target gencat
+[ 59%] Built target finger
+[ 59%] Built target locale
+[ 59%] Built target last
+[ 59%] Built target lsvfs
+[ 59%] Built target mklocale
+[ 59%] Built target tabs
+[ 59%] Built target tty
+[ 59%] Built target whois
+[ 59%] Built target arp
+[ 59%] Built target dnctl
+[ 59%] Built target kdumpd
+[ 59%] Built target ifconfig
+[ 59%] Built target ndp
+[ 59%] Built target ping
+[ 59%] Built target netstat
+[ 60%] Built target rarpd
+[ 60%] Built target route
+[ 60%] Built target rtsol
+[ 60%] Built target rtadvd
+[ 60%] Built target traceroute
+[ 60%] Built target ac
+[ 60%] Built target accton
+[ 60%] Built target at
+[ 60%] Built target atrun
+[ 60%] Built target cpuctl
+[ 60%] Built target dmesg
+[ 60%] Built target getconf
+[ 60%] Built target getty
+[ 60%] Built target kpgo
+[ 60%] Built target hostinfo
+[ 60%] Built target latency
+[ 60%] Built target login-exe
+[ 60%] Built target ltop
+[ 60%] Built target lsmp
+[ 60%] Built target mean
+[ 60%] Built target memory_pressure
+[ 60%] Built target mslutil
+[ 60%] Built target mkfile
+[ 60%] Built target newgrp
+[ 60%] Built target nologin
+[ 60%] Built target proc_uuid_policy
+[ 60%] Built target purge
+[ 60%] Built target pwd_mkdb
+[ 60%] Built target reboot
+[ 60%] Built target sa
+[ 60%] Built target sc_usage
+[ 60%] Built target sync
+[ 60%] Built target stackshot
+[ 60%] Built target taskpolicy
+[ 61%] Built target sysctl
+[ 61%] Built target vifs
+[ 61%] Built target trace
+[ 61%] Built target vm_purgeable_stat
+[ 61%] Built target vipw
+[ 61%] Built target wait4path
+[ 61%] Built target wordexp-helper
+[ 61%] Built target vm_stat
+[ 61%] Built target zdump
+[ 61%] Built target zic
+[ 61%] Built target biff
+[ 61%] Built target comsat
+[ 61%] Built target mail
+[ 61%] Built target msgs
+[ 61%] Built target checknr
+[ 61%] Built target colcrt
+[ 61%] Built target makewhatis
+[ 61%] Built target mesg
+[ 61%] Built target uudecode
+[ 61%] Built target uuencode
+[ 61%] Built target write
+[ 61%] Built target calendar
+[ 61%] Built target leave
+[ 61%] Built target ncal
+[ 61%] Built target cal
+[ 61%] Built target tsort
+[ 61%] Built target units
+[ 61%] Built target diffstat
+[ 61%] Built target lessecho
+[ 62%] Built target less
+[ 63%] Built target grep
+[ 63%] Built target awkexe
+[ 63%] Built target groff
+[ 63%] Built target troff
+[ 63%] Built target tbl
+[ 63%] Built target pic
+[ 63%] Built target eqn
+[ 63%] Built target grn
+[ 63%] Built target refer
+[ 63%] Built target soelim
+[ 63%] Built target grops
+[ 63%] Built target pre-grohtml
+[ 63%] Built target grotty
+[ 63%] Built target grodvi
+[ 63%] Built target grolj4
+[ 63%] Built target post-grohtml
+[ 63%] Built target grolbp
+[ 63%] Built target tfmtodit
+[ 63%] Built target hpftodit
+[ 63%] Built target lookbib
+[ 63%] Built target indxbib
+[ 63%] Built target lkbib
+[ 63%] Built target addftinfo
+[ 63%] Built target pfbtops
+[ 63%] Built target bc
+[ 63%] Built target nano
+[ 63%] Built target dc
+[ 63%] Built target zip
+[ 63%] Built target zipcloak
+[ 63%] Built target zipnote
+[ 63%] Built target zipsplit
+[ 63%] Built target funzip
+[ 63%] Built target unzip
+[ 63%] Built target unzipsfx
+[ 63%] Built target patch
+[ 63%] Built target cmp
+[ 63%] Built target diff3
+[ 63%] Built target diff
+[ 63%] Built target sdiff
+[ 63%] Building C object src/external/lsof/CMakeFiles/lsof.dir/lsof/usage.c.o
+[ 63%] Built target screen
+[ 63%] Built target rsync
+[ 63%] Built target quit
+[ 63%] Linking C executable lsof
+[ 63%] Built target ScreenReader
+[ 63%] Built target lzfse_cli
+[ 63%] Built target xcrun_clt
+[ 64%] Built target lsof
+[ 67%] Built target crypto41
+[ 70%] Built target crypto35
+[ 70%] Built target sqlite
+[ 70%] Built target pam.1
+[ 70%] Built target pam_deny
+[ 70%] Built target pam_permit
+[ 70%] Built target pam_env
+[ 70%] Built target pam_group
+[ 70%] Built target sandbox_not_system
+[ 70%] Built target pam_nologin
+[ 70%] Built target pam_rootok
+[ 70%] Built target pam_sacl
+[ 70%] Built target pam_self
+[ 70%] Built target pam_uwtmp
+[ 70%] Built target pmenergy
+[ 70%] Built target pmsample
+[ 70%] Built target systemstats
+[ 70%] Built target dbus
+[ 70%] Built target db_archive
+[ 70%] Built target db_checkpoint
+[ 70%] Built target db_codegen
+[ 70%] Built target db_deadlock
+[ 70%] Built target db_dump
+[ 70%] Built target db_hotbackup
+[ 70%] Built target db_load
+[ 70%] Built target db_printlog
+[ 70%] Built target db_recover
+[ 70%] Built target db_stat
+[ 70%] Built target db_upgrade
+[ 70%] Built target db_verify
+[ 70%] Built target xxd
+[ 70%] Built target sudo
+[ 70%] Built target codesign
+[ 70%] Built target dsmemberutil
+[ 70%] Built target softwareupdate
+[ 70%] Built target spctl
+[ 70%] Building C object src/tools/CMakeFiles/darpath.dir/darpath.c.o
+[ 70%] Linking C executable darpath
+[ 73%] Built target crypto42
+[ 73%] Linking C shared library vmnet
+[ 73%] Built target darpath
+[ 73%] Built target login
+[ 73%] Built target vmnet
+[ 73%] Built target coresymbolicationd
+[ 73%] Built target AppleSRP
+[ 73%] Built target lipo_cctools_misc
+[ 73%] Built target strings_cctools_misc
+[ 73%] Built target size_cctools_misc
+[ 73%] Built target checksyms_cctools_misc
+[ 73%] Built target indr_cctools_misc
+[ 73%] Built target strip_cctools_misc
+[ 73%] Built target segedit_cctools_misc
+[ 73%] Built target cmpdylib_cctools_misc
+[ 73%] Built target pagestuff_cctools_misc
+[ 73%] Built target redo_prebinding_cctools_misc
+[ 73%] Built target seg_addr_table_cctools_misc
+[ 73%] Built target check_dylib_cctools_misc
+[ 73%] Built target seg_hack_cctools_misc
+[ 73%] Built target install_name_tool_cctools_misc
+[ 73%] Built target ctf_insert_cctools_misc
+[ 73%] Built target codesign_allocate_cctools_misc
+[ 73%] Built target bitcode_strip_cctools_misc
+[ 73%] Built target nm_cctools_misc
+[ 73%] Built target vtool_cctools_misc
+[ 73%] Built target libtool_cctools_misc
+[ 73%] Built target securityd_ucspc
+[ 73%] Built target auto
+[ 73%] Built target launchd
+[ 73%] Built target edit
+[ 74%] Built target stdcxx
+[ 74%] Linking CXX shared library libobjc.A.dylib
+[ 74%] Built target objc
+[ 74%] Built target aslmanager
+[ 74%] Built target compression
+[ 74%] Built target iconv
+[ 74%] Built target ssl46
+[ 74%] Built target darling_ec_tls_regress
+[ 74%] Built target ssl48
+[ 74%] Built target archive
+[ 75%] Built target zsh
+[ 75%] Built target zmod_rlimits
+[ 75%] Built target zmod_sched
+[ 75%] Built target zmod_attr
+[ 75%] Built target zmod_cap
+[ 75%] Built target zmod_clone
+[ 75%] Built target zmod_curses
+[ 75%] Built target zmod_datetime
+[ 75%] Built target zmod_example
+[ 75%] Built target zmod_files
+[ 75%] Built target zmod_langinfo
+[ 75%] Built target zmod_mapfile
+[ 75%] Built target zmod_mathfunc
+[ 75%] Built target zmod_nearcolor
+[ 75%] Built target zmod_newuser
+[ 75%] Built target zmod_param_private
+[ 75%] Built target zmod_parameter
+[ 75%] Built target zmod_regex
+[ 75%] Built target zmod_socket
+[ 75%] Built target zmod_stat
+[ 75%] Built target zmod_system
+[ 75%] Built target zmod_tcp
+[ 75%] Built target zmod_termcap
+[ 75%] Built target zmod_terminfo
+[ 75%] Built target zmod_zftp
+[ 75%] Built target zmod_zprof
+[ 75%] Built target zmod_zpty
+[ 75%] Built target zmod_zselect
+[ 75%] Built target zmod_zutil
+[ 75%] Built target zmod_compctl
+[ 75%] Built target zmod_complete
+[ 75%] Built target zmod_complist
+[ 75%] Built target zmod_computil
+[ 75%] Built target zmod_deltochar
+[ 75%] Built target zmod_zle
+[ 75%] Built target zmod_zleparameter
+[ 76%] Built target tcsh
+[ 76%] Built target ssl098
+[ 76%] Built target pcregrep
+[ 76%] Built target pcretest
+[ 76%] Built target pcreposix
+[ 76%] Built target tftp
+[ 76%] Built target gcore
+[ 76%] Built target ditto
+[ 76%] Built target ssl35
+[ 77%] Built target ssl43
+[ 77%] Built target ssl44
+[ 77%] Linking C executable otool
+[ 77%] Built target otool
+[ 77%] Built target tls18
+[ 78%] Built target openssl
+[ 78%] Built target tls20
+[ 81%] Built target icucore
+[ 81%] Built target cpio
+[ 81%] Built target openssl_3_3_6
+[ 81%] Built target bsdtar
+[ 81%] Built target tls6
+[ 81%] Built target CommonAuth
+[ 81%] Built target tls15
+[ 81%] Linking C shared library CoreFoundation_x86_64
+[ 81%] Built target tls16
+ld: warning: static initializer found in 'CMakeFiles/CoreFoundation_obj.dir/NSBlock.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CoreFoundation_obj.dir/NSException.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CoreFoundation_obj.dir/NSRunLoopModes.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: instance method 'setArray:' in category from CMakeFiles/CoreFoundation_obj.dir/NSArray.m.o overrides method from class in CMakeFiles/CoreFoundation_obj.dir/NSArray.m.o
+ld: warning: instance method 'removeAllObjects' in category from CMakeFiles/CoreFoundation_obj.dir/NSArray.m.o overrides method from class in CMakeFiles/CoreFoundation_obj.dir/NSArray.m.o
+ld: warning: instance method 'objectEnumerator' in category from CMakeFiles/CoreFoundation_obj.dir/NSDictionary.m.o overrides method from class in CMakeFiles/CoreFoundation_obj.dir/NSDictionary.m.o
+[ 81%] Built target xml2
+ld: warning: linker symbol '$ld$add$os10.0$_OBJC_CLASS_$_NSObject' adds already existing symbol '_OBJC_CLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.1$_OBJC_CLASS_$_NSObject' adds already existing symbol '_OBJC_CLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.2$_OBJC_CLASS_$_NSObject' adds already existing symbol '_OBJC_CLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.3$_OBJC_CLASS_$_NSObject' adds already existing symbol '_OBJC_CLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.4$_OBJC_CLASS_$_NSObject' adds already existing symbol '_OBJC_CLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.5$_OBJC_CLASS_$_NSObject' adds already existing symbol '_OBJC_CLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.6$_OBJC_CLASS_$_NSObject' adds already existing symbol '_OBJC_CLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.7$_OBJC_CLASS_$_NSObject' adds already existing symbol '_OBJC_CLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.0$_OBJC_IVAR_$_NSObject.isa' adds already existing symbol '_OBJC_IVAR_$_NSObject.isa'
+ld: warning: linker symbol '$ld$add$os10.1$_OBJC_IVAR_$_NSObject.isa' adds already existing symbol '_OBJC_IVAR_$_NSObject.isa'
+ld: warning: linker symbol '$ld$add$os10.2$_OBJC_IVAR_$_NSObject.isa' adds already existing symbol '_OBJC_IVAR_$_NSObject.isa'
+ld: warning: linker symbol '$ld$add$os10.3$_OBJC_IVAR_$_NSObject.isa' adds already existing symbol '_OBJC_IVAR_$_NSObject.isa'
+ld: warning: linker symbol '$ld$add$os10.4$_OBJC_IVAR_$_NSObject.isa' adds already existing symbol '_OBJC_IVAR_$_NSObject.isa'
+ld: warning: linker symbol '$ld$add$os10.5$_OBJC_IVAR_$_NSObject.isa' adds already existing symbol '_OBJC_IVAR_$_NSObject.isa'
+ld: warning: linker symbol '$ld$add$os10.6$_OBJC_IVAR_$_NSObject.isa' adds already existing symbol '_OBJC_IVAR_$_NSObject.isa'
+ld: warning: linker symbol '$ld$add$os10.7$_OBJC_IVAR_$_NSObject.isa' adds already existing symbol '_OBJC_IVAR_$_NSObject.isa'
+ld: warning: linker symbol '$ld$add$os10.0$_OBJC_METACLASS_$_NSObject' adds already existing symbol '_OBJC_METACLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.1$_OBJC_METACLASS_$_NSObject' adds already existing symbol '_OBJC_METACLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.2$_OBJC_METACLASS_$_NSObject' adds already existing symbol '_OBJC_METACLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.3$_OBJC_METACLASS_$_NSObject' adds already existing symbol '_OBJC_METACLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.4$_OBJC_METACLASS_$_NSObject' adds already existing symbol '_OBJC_METACLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.5$_OBJC_METACLASS_$_NSObject' adds already existing symbol '_OBJC_METACLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.6$_OBJC_METACLASS_$_NSObject' adds already existing symbol '_OBJC_METACLASS_$_NSObject'
+ld: warning: linker symbol '$ld$add$os10.7$_OBJC_METACLASS_$_NSObject' adds already existing symbol '_OBJC_METACLASS_$_NSObject'
+[ 81%] Built target xar
+[ 81%] Built target CoreFoundation_x86_64
+[ 81%] Built target xslt
+[ 81%] Built target xip_extract_cpio
+[ 81%] Built target xarexe
+[ 81%] Running lipo to create CoreFoundation
+[ 81%] Built target CoreFoundation_lipo
+[ 81%] Built target darling-dmg
+[ 81%] Linking C shared library libxcselect.dylib
+[ 81%] Built target exslt
+[ 81%] Linking C executable arch
+[ 81%] Built target xcselect
+[ 81%] Linking C executable zlog
+[ 81%] Built target arch
+[ 81%] Linking C executable man
+[ 81%] Built target zlog
+[ 81%] Linking C executable PlistBuddy
+[ 81%] Built target man
+[ 81%] Linking C executable defaults
+[ 81%] Built target PlistBuddy
+[ 81%] Linking C shared library pam_akm.so.2
+[ 81%] Built target defaults
+[ 81%] Linking C shared library libIOReport.dylib
+[ 81%] Built target pam_akm
+[ 81%] Built target IOReport
+[ 81%] Linking C shared library libLaunchServicesSupport.dylib
+[ 81%] Linking C shared library SharedFileList
+[ 81%] Built target LaunchServicesSupport
+[ 81%] Built target SharedFileList
+[ 81%] Linking C shared library Metadata
+[ 81%] Linking C shared library DictionaryServices
+[ 81%] Built target Metadata
+[ 81%] Built target DictionaryServices
+[ 81%] Linking C shared library OSServices
+[ 81%] Linking C shared library SearchKit
+[ 81%] Built target OSServices
+[ 81%] Built target SearchKit
+[ 81%] Linking C executable sw_vers
+[ 81%] Linking C executable system_profiler
+[ 81%] Built target sw_vers
+[ 81%] Linking C shared library CoreDisplay
+[ 81%] Built target system_profiler
+[ 81%] Linking C executable diskarbitrationd
+[ 81%] Built target CoreDisplay
+[ 81%] Linking C shared library AppleSystemInfo
+[ 81%] Built target diskarbitrationd
+ld: warning: static initializer found in 'CMakeFiles/AppleSystemInfo.dir/src/functions.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 81%] Linking C shared library DisplayServices
+[ 81%] Built target AppleSystemInfo
+[ 81%] Built target DisplayServices
+[ 81%] Linking C executable launchctl
+[ 81%] Built target launchctl
+[ 81%] Linking C shared library libcoretls_cfhelpers.dylib
+[ 81%] Linking CXX shared library libdtrace.dylib
+[ 81%] Built target coretls_cfhelpers
+[ 81%] Built target libdtrace
+[ 81%] Linking CXX shared library SystemConfiguration
+[ 81%] Linking C executable plconvert
+[ 81%] Built target SystemConfiguration
+[ 81%] Built target plconvert
+[ 81%] Linking C executable darling-prefsd
+[ 81%] Linking C shared library Foundation_x86_64
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSCocoaErrorDescriptions.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSException.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 81%] Built target darling-prefsd
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSPlatform_Apportable.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSProcessInfo.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSThread.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: instance method 'isEqualToNumber:' in category from CMakeFiles/Foundation_obj.dir/src/NSNumber.m.o overrides method from class in CMakeFiles/Foundation_obj.dir/src/NSNumber.m.o
+ld: warning: instance method 'encodeWithCoder:' in category from CMakeFiles/Foundation_obj.dir/src/NSString.m.o overrides method from class in CMakeFiles/Foundation_obj.dir/src/NSString.m.o
+ld: warning: instance method 'initWithCoder:' in category from CMakeFiles/Foundation_obj.dir/src/NSString.m.o overrides method from class in CMakeFiles/Foundation_obj.dir/src/NSString.m.o
+ld: warning: instance method 'rangeValue' in category from CMakeFiles/Foundation_obj.dir/src/NSRange.m.o conflicts with same method from another category
+ld: warning: instance method 'URLByAppendingPathComponent:isDirectory:' in category from CMakeFiles/Foundation_obj.dir/src/NSURL.m.o conflicts with same method from another category
+ld: warning: instance method 'URLByAppendingPathComponent:' in category from CMakeFiles/Foundation_obj.dir/src/NSURL.m.o conflicts with same method from another category
+ld: warning: symbol '_OBJC_CLASS_$_NSObject' re-exported from CoreFoundation and libobjc.A.dylib
+ld: warning: symbol '_OBJC_METACLASS_$_NSObject' re-exported from CoreFoundation and libobjc.A.dylib
+ld: warning: symbol '_OBJC_IVAR_$_NSObject.isa' re-exported from CoreFoundation and libobjc.A.dylib
+[ 81%] Built target Foundation_x86_64
+[ 81%] Linking C shared library CFOpenDirectory
+ld: warning: static initializer found in 'CMakeFiles/CFOpenDirectory.dir/src/CFOpenDirectory.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 81%] Built target CFOpenDirectory
+[ 81%] Linking CXX shared library IOKit
+[ 81%] Built target darling-dmg-mount
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDEvent.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDEventSystemClient.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDEventSystemConnection.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDService.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDServiceClient.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDSession.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 81%] Linking C shared library DiskArbitration
+[ 82%] Built target IOKit
+ld: warning: static initializer found in 'CMakeFiles/DiskArbitration.dir/DADisk.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/DiskArbitration.dir/DADissenter.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/DiskArbitration.dir/DASession.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 82%] Linking C executable xcrun
+[ 82%] Built target DiskArbitration
+[ 82%] Linking C executable xcode-select
+[ 83%] Built target xcrun
+[ 83%] Linking C executable BuildStrings
+[ 83%] Built target xcode-select
+[ 83%] Linking C executable CpMac
+[ 83%] Built target BuildStrings_shim
+[ 83%] Linking C executable DeRez
+[ 83%] Built target CpMac_shim
+[ 83%] Linking C executable GetFileInfo
+[ 83%] Built target DeRez_shim
+[ 83%] Linking C executable MergePef
+[ 83%] Built target GetFileInfo_shim
+[ 83%] Linking C executable MvMac
+[ 83%] Built target MergePef_shim
+[ 83%] Linking C executable ResMerger
+[ 83%] Built target MvMac_shim
+[ 83%] Linking C executable Rez
+[ 83%] Built target ResMerger_shim
+[ 83%] Linking C executable RezDet
+[ 83%] Built target Rez_shim
+[ 83%] Linking C executable RezWack
+[ 83%] Built target RezDet_shim
+[ 83%] Linking C executable SetFile
+[ 83%] Built target RezWack_shim
+[ 83%] Linking C executable SplitForks
+[ 83%] Built target SetFile_shim
+[ 83%] Linking C executable UnRezWack
+[ 83%] Built target SplitForks_shim
+[ 83%] Linking C executable ar
+[ 83%] Built target UnRezWack_shim
+[ 83%] Linking C executable as
+[ 83%] Built target ar_shim
+[ 83%] Linking C executable asa
+[ 83%] Built target as_shim
+[ 83%] Linking C executable bison
+[ 83%] Built target asa_shim
+[ 83%] Linking C executable clang
+[ 83%] Built target bison_shim
+[ 83%] Linking C executable clang++
+[ 83%] Built target clang_shim
+[ 83%] Linking C executable cmpdylib
+[ 83%] Built target clang++_shim
+[ 83%] Linking C executable codesign_allocate
+[ 83%] Built target cmpdylib_shim
+[ 83%] Linking C executable cpp
+[ 83%] Built target codesign_allocate_shim
+[ 83%] Linking C executable ctags
+[ 83%] Built target cpp_shim
+[ 83%] Linking C executable ctf_insert
+[ 83%] Built target ctags_shim
+[ 83%] Built target ctf_insert_shim
+[ 83%] Linking C executable dsymutil
+[ 83%] Linking C executable dwarfdump
+[ 83%] Built target dsymutil_shim
+[ 83%] Built target dwarfdump_shim
+[ 83%] Linking C executable flex
+[ 83%] Linking C executable flex++
+[ 83%] Built target flex_shim
+[ 83%] Built target flex++_shim
+[ 83%] Linking C executable g++
+[ 83%] Linking C executable gatherheaderdoc
+[ 83%] Built target gatherheaderdoc_shim
+[ 83%] Built target g++_shim
+[ 83%] Linking C executable gcc
+[ 83%] Linking C executable gcov
+[ 83%] Built target gcc_shim
+[ 83%] Built target gcov_shim
+[ 83%] Linking C executable git
+[ 83%] Linking C executable git-cvsserver
+[ 83%] Built target git_shim
+[ 83%] Built target git-cvsserver_shim
+[ 83%] Linking C executable git-receive-pack
+[ 83%] Linking C executable git-shell
+[ 83%] Built target git-receive-pack_shim
+[ 83%] Built target git-shell_shim
+[ 83%] Linking C executable git-upload-archive
+[ 83%] Linking C executable git-upload-pack
+[ 83%] Built target git-upload-archive_shim
+[ 83%] Built target git-upload-pack_shim
+[ 83%] Linking C executable gm4
+[ 83%] Linking C executable gnumake
+[ 83%] Built target gm4_shim
+[ 83%] Built target gnumake_shim
+[ 83%] Linking C executable gperf
+[ 83%] Linking C executable hdxml2manxml
+[ 83%] Built target hdxml2manxml_shim
+[ 83%] Built target gperf_shim
+[ 83%] Linking C executable indent
+[ 83%] Linking C executable headerdoc2html
+[ 83%] Built target indent_shim
+[ 83%] Built target headerdoc2html_shim
+[ 83%] Linking C executable ld
+[ 83%] Linking C executable install_name_tool
+[ 83%] Built target ld_shim
+[ 83%] Built target install_name_tool_shim
+[ 83%] Linking C executable lex
+[ 83%] Linking C executable libtool
+[ 83%] Built target lex_shim
+[ 83%] Linking C executable lipo
+[ 83%] Built target libtool_shim
+[ 83%] Linking C executable lldb
+[ 83%] Built target lipo_shim
+[ 83%] Linking C executable llvm-g++
+[ 83%] Built target lldb_shim
+[ 83%] Linking C executable llvm-gcc
+[ 83%] Built target llvm-g++_shim
+[ 83%] Linking C executable lorder
+[ 83%] Built target lorder_shim
+[ 83%] Built target llvm-gcc_shim
+[ 83%] Linking C executable m4
+[ 83%] Linking C executable make
+[ 83%] Built target m4_shim
+[ 83%] Built target make_shim
+[ 83%] Linking C executable mig
+[ 83%] Linking C executable mkdep
+[ 83%] Built target mig_shim
+[ 83%] Built target mkdep_shim
+[ 83%] Linking C executable nasm
+[ 83%] Linking C executable ndisasm
+[ 83%] Built target nasm_shim
+[ 83%] Built target ndisasm_shim
+[ 83%] Linking C executable nm
+[ 83%] Linking C executable nmedit
+[ 83%] Built target nm_shim
+[ 83%] Built target nmedit_shim
+[ 83%] Linking C executable objdump
+[ 83%] Linking C executable otool
+[ 83%] Built target objdump_shim
+[ 83%] Built target otool_shim
+[ 83%] Linking C executable pagestuff
+[ 83%] Linking C executable ranlib
+[ 83%] Built target pagestuff_shim
+[ 83%] Built target ranlib_shim
+[ 83%] Linking C executable rebase
+[ 83%] Linking C executable redo_prebinding
+[ 83%] Built target rebase_shim
+[ 83%] Built target redo_prebinding_shim
+[ 83%] Linking C executable resolveLinks
+[ 83%] Linking C executable rpcgen
+[ 83%] Built target resolveLinks_shim
+[ 83%] Built target rpcgen_shim
+[ 83%] Linking C executable segedit
+[ 83%] Linking C executable size
+[ 83%] Built target segedit_shim
+[ 83%] Built target size_shim
+[ 83%] Linking C executable strings
+[ 83%] Linking C executable strip
+[ 83%] Built target strip_shim
+[ 83%] Built target strings_shim
+[ 83%] Linking C executable svn
+[ 83%] Linking C executable svnadmin
+[ 83%] Built target svnadmin_shim
+[ 83%] Built target svn_shim
+[ 83%] Linking C executable svnlook
+[ 83%] Linking C executable svndumpfilter
+[ 83%] Built target svnlook_shim
+[ 83%] Built target svndumpfilter_shim
+[ 83%] Linking C executable svnserve
+[ 83%] Linking C executable svnsync
+[ 83%] Built target svnserve_shim
+[ 83%] Built target svnsync_shim
+[ 83%] Linking C executable svnversion
+[ 83%] Linking C executable swift
+[ 83%] Built target svnversion_shim
+[ 83%] Built target swift_shim
+[ 83%] Linking C executable swiftc
+[ 83%] Linking C executable unifdef
+[ 83%] Built target unifdef_shim
+[ 83%] Built target swiftc_shim
+[ 83%] Linking C executable unifdefall
+[ 83%] Linking C executable xml2man
+[ 83%] Built target unifdefall_shim
+[ 83%] Built target xml2man_shim
+[ 83%] Linking C executable yacc
+[ 83%] Linking C executable agvtool
+[ 83%] Built target yacc_shim
+[ 83%] Built target agvtool_shim
+[ 83%] Linking C executable desdp
+[ 83%] Linking C executable genstrings
+[ 83%] Built target desdp_shim
+[ 83%] Built target genstrings_shim
+[ 83%] Linking C executable ibtool
+[ 83%] Linking C executable ictool
+[ 83%] Built target ibtool_shim
+[ 83%] Built target ictool_shim
+[ 83%] Linking C executable instruments
+[ 83%] Linking C executable iprofiler
+[ 83%] Built target instruments_shim
+[ 83%] Built target iprofiler_shim
+[ 83%] Linking C executable opendiff
+[ 83%] Linking C executable sdef
+[ 83%] Built target opendiff_shim
+[ 83%] Linking C executable sdp
+[ 83%] Built target sdef_shim
+[ 83%] Linking C executable xcodebuild
+[ 83%] Built target sdp_shim
+[ 83%] Built target xcodebuild_shim
+[ 83%] Linking C executable xcscontrol
+[ 83%] Linking C executable xcsdiagnose
+[ 83%] Built target xcsdiagnose_shim
+[ 83%] Built target xcscontrol_shim
+[ 83%] Linking C executable xed
+[ 83%] Linking C executable dynamic_pager
+[ 83%] Built target xed_shim
+[ 83%] Built target dynamic_pager
+[ 83%] Linking C executable iostat
+[ 83%] Linking C executable iosim
+[ 83%] Built target iosim
+[ 83%] Built target iostat
+[ 83%] Linking C executable nvram
+[ 83%] Linking C executable shutdown
+[ 83%] Built target shutdown
+[ 83%] Built target nvram
+[ 83%] Linking C executable zprint
+[ 83%] Linking C executable top
+[ 83%] Built target zprint
+[ 83%] Linking C executable dtrace
+[ 84%] Built target top
+[ 84%] Linking C executable lockstat
+[ 84%] Built target dtrace
+[ 84%] Linking C executable plockstat
+[ 84%] Built target lockstat
+[ 84%] Built target plockstat
+[ 84%] Linking C executable usdtheadergen
+[ 84%] Running lipo to create Foundation
+[ 84%] Built target Foundation_lipo
+[ 84%] Linking C shared library DirectoryService
+[ 84%] Built target usdtheadergen
+[ 84%] Linking CXX executable hdiutil
+[ 84%] Built target DirectoryService
+[ 84%] Linking C shared library CFNetwork
+[ 84%] Built target hdiutil
+[ 84%] Linking C executable ioreg
+[ 84%] Built target ioreg
+[ 84%] Built target CFNetwork
+[ 84%] Linking C executable ioclasscount
+[ 84%] Linking C executable ioalloccount
+[ 84%] Built target ioclasscount
+[ 84%] Built target ioalloccount
+[ 84%] Linking C shared library OpenDirectory
+ld: warning: static initializer found in 'CMakeFiles/OpenDirectory.dir/src/OpenDirectory.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 84%] Linking CXX executable installer
+[ 84%] Built target OpenDirectory
+[ 84%] Linking C shared library libsysmon.dylib
+[ 84%] Built target installer
+ld: warning: static initializer found in 'CMakeFiles/sysmon.dir/src/sysmon.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 84%] Linking C shared library CoreAutoLayout
+[ 84%] Built target sysmon
+[ 84%] Linking C executable plutil
+[ 84%] Built target CoreAutoLayout
+[ 84%] Linking C executable filecoordinationd
+[ 84%] Built target plutil
+[ 84%] Linking C shared library NetFS
+[ 85%] Built target filecoordinationd
+ld: warning: static initializer found in 'CMakeFiles/NetFS.dir/src/NetFS.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target NetFS
+[ 85%] Linking C shared library ConfigurationProfiles
+[ 85%] Linking CXX shared library IOHIDLib
+ld: warning: static initializer found in 'CMakeFiles/ConfigurationProfiles.dir/src/ConfigurationProfiles.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target ConfigurationProfiles
+[ 85%] Built target IOHIDLib
+[ 85%] Linking C executable runningboardd
+[ 85%] Linking C shared library FMDB
+[ 85%] Built target runningboardd
+[ 85%] Built target FMDB
+[ 85%] Linking C shared library FSEvents
+[ 85%] Linking CXX shared library CarbonCore
+[ 85%] Built target FSEvents
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/CoreEndian.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/Multiprocessing.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/MacMemory.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/MacLocales.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/Script.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/FileManager.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/Components.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/Resources.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Linking C executable usernoted
+[ 85%] Built target CarbonCore
+[ 85%] Built target usernoted
+[ 85%] Linking C executable mediaremoted
+[ 85%] Linking C executable fseventsd
+[ 85%] Built target mediaremoted
+[ 85%] Built target fseventsd
+[ 85%] Linking C shared library CoreData
+ld: warning: static initializer found in 'CMakeFiles/CoreData.dir/src/main.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target CoreData
+[ 85%] Linking C shared library Accounts
+[ 85%] Linking C shared library CoreLocation
+ld: warning: static initializer found in 'CMakeFiles/Accounts.dir/src/Accounts.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CoreLocation.dir/src/CoreLocation.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target Accounts
+[ 85%] Built target CoreLocation
+[ 85%] Linking C shared library JavaVM
+ld: warning: static initializer found in 'CMakeFiles/JavaVM.dir/src/JavaVM.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Linking C shared library JavaRuntimeSupport
+[ 85%] Built target JavaVM
+ld: warning: static initializer found in 'CMakeFiles/JavaRuntimeSupport.dir/src/JavaRuntimeSupport.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target JavaRuntimeSupport
+[ 85%] Linking C shared library AuthKit
+ld: warning: static initializer found in 'CMakeFiles/AuthKit.dir/src/functions.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 86%] Built target AuthKit
+[ 86%] Linking C shared library CPAnalytics
+[ 86%] Built target CPAnalytics
+[ 86%] Linking C shared library CrashReporterSupport
+ld: warning: static initializer found in 'CMakeFiles/CrashReporterSupport.dir/src/functions.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 86%] Built target CrashReporterSupport
+[ 86%] Linking C shared library MobileAsset
+ld: warning: static initializer found in 'CMakeFiles/MobileAsset.dir/src/MobileAsset.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 86%] Built target MobileAsset
+[ 86%] Linking C shared library ProtocolBuffer
+ld: warning: static initializer found in 'CMakeFiles/ProtocolBuffer.dir/src/ProtocolBuffer.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 86%] Built target ProtocolBuffer
+[ 86%] Linking C shared library AppleAccount
+ld: warning: static initializer found in 'CMakeFiles/AppleAccount.dir/src/AppleAccount.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 86%] Linking C shared library TrustedPeers
+[ 87%] Built target AppleAccount
+[ 87%] Linking C shared library MonitorPanel
+ld: warning: static initializer found in 'CMakeFiles/TrustedPeers.dir/src/TrustedPeers.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 87%] Built target MonitorPanel
+[ 88%] Built target TrustedPeers
+[ 88%] Linking C shared library libMobileGestalt.dylib
+[ 88%] Linking C shared library OSD
+ld: warning: static initializer found in 'CMakeFiles/MobileGestalt.dir/src/MobileGestalt.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 88%] Built target MobileGestalt
+[ 88%] Built target OSD
+[ 88%] Linking C shared library LocalAuthentication
+[ 88%] Linking C shared library CryptoTokenKit
+ld: warning: static initializer found in 'CMakeFiles/CryptoTokenKit.dir/src/ctkclient.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 88%] Built target LocalAuthentication
+[ 88%] Built target CryptoTokenKit
+[ 88%] Linking C executable memberd
+[ 88%] Linking C executable chpass
+[ 88%] Built target memberd
+[ 88%] Built target chpass
+[ 88%] Linking C shared library pam_mount.so.2
+[ 88%] Linking C shared library pam_opendirectory.so.2
+[ 88%] Built target pam_mount
+[ 88%] Built target pam_opendirectory
+[ 88%] Linking C shared library AE
+[ 88%] Built target AE
+[ 88%] Linking CXX shared library Security_x86_64
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(RequirementLexer.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(RequirementParser.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(Token.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(BaseAST.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 88%] Built target Security_x86_64
+[ 88%] Linking CXX shared library LaunchServices
+ld: warning: static initializer found in 'CMakeFiles/LaunchServices.dir/LaunchServices.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/LaunchServices.dir/UTType.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 88%] Built target LaunchServices
+[ 88%] Running lipo to create Security
+[ 88%] Built target Security_lipo
+[ 88%] Linking C shared library CoreServices
+ld: warning: missing line-end at end of file "/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/reexport.exp"
+ld: warning: symbol '__kCFStreamPropertySocketSecurityAuthenticatesServerCertificate' re-exported from CFNetwork and CoreFoundation
+ld: warning: symbol '_kCFStreamPropertySocketSSLContext' re-exported from CFNetwork and CoreFoundation
+ld: warning: symbol '_kCFStreamPropertyShouldCloseNativeSocket' re-exported from CFNetwork and CoreFoundation
+[ 88%] Built target CoreServices
+[ 88%] Linking C shared library CloudKit
+ld: warning: static initializer found in 'CMakeFiles/CloudKit.dir/src/CloudKit.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 90%] Built target CloudKit
+[ 90%] Linking CXX shared library PCSC
+ld: warning: static initializer found in 'CMakeFiles/PCSC.dir/src/PCSC/winscard_clnt.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 90%] Built target PCSC
+[ 90%] Linking C shared library SecurityFoundation
+[ 90%] Linking C executable trustdFileHelper
+ld: warning: static initializer found in 'CMakeFiles/SecurityFoundation.dir/src/SecurityFoundation.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 90%] Built target trustdFileHelper
+[ 91%] Built target SecurityFoundation
+[ 91%] Linking CXX shared library SecurityTokend
+[ 91%] Linking C executable authd
+[ 91%] Built target SecurityTokend
+[ 92%] Built target authd
+[ 92%] Linking C executable darling-hostcerts-import
+[ 92%] Built target darling-hostcerts-import
+[ 92%] Linking C shared library LDAP
+ld: warning: static initializer found in 'CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/init.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 92%] Built target LDAP
+[ 92%] Linking C shared library pam_launchd.so.2
+[ 92%] Built target pam_launchd
+[ 92%] Linking C shared library pam_localauthentication.so.2
+[ 92%] Built target pam_localauthentication
+[ 92%] Linking C shared library pam_smartcard.so.2
+[ 92%] Linking C shared library libnetwork.dylib
+ld: warning: static initializer found in 'CMakeFiles/libnetwork.dir/src/nw/connection.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/libnetwork.dir/src/nw/stubs.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 92%] Built target pam_smartcard
+[ 93%] Built target libnetwork
+[ 93%] Linking C shared library pam_tid.so.2
+[ 93%] Linking C executable eventmonitor
+[ 93%] Built target eventmonitor
+[ 93%] Built target pam_tid
+[ 93%] Linking C executable launchservicesd
+[ 93%] Built target launchservicesd
+[ 93%] Linking C shared library Network
+[ 93%] Linking CXX executable securityd
+ld: warning: static initializer found in 'CMakeFiles/Network.dir/src/Network.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 94%] Built target Network
+[ 94%] Linking CXX executable secd
+[ 95%] Built target securityd_exe
+[ 95%] Linking C shared library Heimdal
+[ 95%] Built target secd
+[ 95%] Built target Heimdal
+[ 95%] Linking C shared library libaprutil-1.0.dylib
+[ 95%] Linking C executable nc
+[ 96%] Built target aprutil
+[ 96%] Built target nc
+[ 97%] Linking C shared library pam_krb5.so.2
+[ 97%] Built target pam_krb5
+[ 97%] Linking CXX executable trustd
+[ 97%] Linking CXX executable security
+[ 97%] Built target trustd
+[ 97%] Linking C shared library GSS
+[ 97%] Built target securitytool_macos
+ld: warning: pointer not aligned at address 0x37344 (_krb5_mech + 20 from libgss-krb5.a(external.c.o))
+ld: warning: pointer not aligned at address 0x3753C (_iakerb_mech + 20 from libgss-krb5.a(external.c.o))
+ld: warning: pointer not aligned at address 0x37734 (_pku2u_mech + 20 from libgss-krb5.a(external.c.o))
+ld: warning: pointer not aligned at address 0x3791C (___gss_appl_lkdc_supported_desc + 4 from libgss-krb5.a(external.c.o))
+ld: warning: pointer not aligned at address 0x37F6C (___gss_c_attr_stream_sizes_oid_desc + 4 from libgss-mechglue.a(gss_aeap.c.o))
+ld: warning: pointer not aligned at address 0x37FD4 (___gss_krb5_copy_ccache_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x37FEC (___gss_krb5_extract_authz_data_from_sec_context_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38004 (___gss_krb5_register_acceptor_identity_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3801C (___gss_krb5_export_lucid_context_v1_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38034 (___gss_krb5_get_subkey_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3804C (___gss_krb5_get_acceptor_subkey_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38064 (___gss_krb5_get_authtime_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3807C (___gss_krb5_set_allowable_enctypes_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38094 (___gss_krb5_ccache_name_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x380AC (___gss_krb5_get_time_offset_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x380C4 (___gss_ntlm_get_session_key_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x380DC (___gss_c_nt_dn_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x380F4 (___gss_c_ntlm_guest_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3810C (___gss_c_ntlm_v2_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38124 (___gss_c_ntlm_force_v1_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3813C (___gss_c_nt_uuid_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38154 (___gss_c_ntlm_support_lm2_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3816C (___gss_c_ntlm_reset_keys_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38184 (___gss_c_cred_validate_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3819C (___gss_c_cred_get_default_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x381B4 (___gss_c_ctx_pfs_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x381CC (___gss_c_ma_mech_name_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x381E4 (___gss_c_cred_password_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x381FC (___gss_c_cred_secidentity_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38214 (___gss_sasl_digest_md5_mechanism_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3822C (___gss_appl_lkdc_supported_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38244 (___gss_netlogon_set_sign_algorithm_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3825C (___gss_c_inq_win2k_pac_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38274 (___gss_krb5_mechanism_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3828C (___gss_iakerb_mechanism_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x382A4 (___gss_spnego_mechanism_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x382BC (___gss_c_nt_user_name_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x382D4 (___gss_c_nt_string_uid_name_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x382EC (___gss_c_nt_hostbased_service_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38304 (___gss_c_nt_export_name_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3831C (___gss_krb5_nt_principal_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38334 (___gss_c_ma_mech_concrete_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3834C (___gss_c_ma_mech_composite_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38364 (___gss_c_ma_mech_glue_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3837C (___gss_c_ma_deprecated_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38394 (___gss_c_ma_itok_framed_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x383AC (___gss_c_ma_auth_targ_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x383C4 (___gss_c_ma_auth_targ_init_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x383DC (___gss_c_ma_auth_targ_anon_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x383F4 (___gss_c_ma_integ_prot_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3840C (___gss_c_ma_mic_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38424 (___gss_c_ma_prot_ready_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3843C (___gss_c_ma_oos_det_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38454 (___gss_c_ma_pfs_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3846C (___gss_c_ma_ctx_trans_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38924 (__gss_spnego_mskrb_mechanism_oid_desc + 4 from libgss-spnego.a(compat.c.o))
+ld: warning: pointer not aligned at address 0x38954 (_spnego_mech + 20 from libgss-spnego.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38C84 (_ntlm_mech + 20 from libgss-ntlm.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38E6C (___gss_c_ntlm_v1 + 4 from libgss-ntlm.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38E84 (___gss_c_ntlm_session_key + 4 from libgss-ntlm.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38E9C (___gss_c_ntlm_support_channelbindings + 4 from libgss-ntlm.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38FE4 (_scram_mech + 20 from libgss-digest.a(external.c.o))
+ld: warning: pointer not aligned at address 0x39234 (_netlogon_mech + 20 from libgss-netlogon.a(external.c.o))
+[ 97%] Built target GSS
+[ 97%] Linking C shared library libHeimdalProxy.dylib
+[ 97%] Linking C shared library libgs2.so
+[ 97%] Built target HeimdalProxy
+[ 97%] Built target sasl_gs2
+[ 97%] Linking C shared library pam_ntlm.so.2
+[ 97%] Built target pam_ntlm
+[ 97%] Linking C shared library Kerberos
+ld: warning: pointer not aligned at address 0x13744 (_krb5_gss_oid_array + 52 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x1372C (_krb5_gss_oid_array + 28 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13714 (_krb5_gss_oid_array + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13AB4 (_gss_c_nt_user_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13ACC (_gss_c_nt_machine_uid_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13AE4 (_gss_c_nt_string_uid_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13AFC (_gss_c_nt_hostbased_service_x_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B14 (_gss_c_nt_hostbased_service_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B3C (_gss_c_nt_anonymous_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B54 (_gss_c_nt_export_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B74 (_gss_krb5_nt_principal_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B94 (_gss_krb5_nt_principal_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13BDC (_gss_krb5_mechanism_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13BFC (_gss_krb5_mechanism_old_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+[ 97%] Built target Kerberos
+[ 97%] Linking C shared library libgssapiv2.2.0.18.so
+[ 97%] Built target sasl_gssapi
+[ 97%] Linking C executable telnet
+[ 97%] Built target telnetexe
+[ 97%] Linking C executable dig
+[ 97%] Linking C shared library libcurl.4.dylib
+[ 98%] Built target curl
+[ 98%] Linking C executable host
+[ 98%] Built target dig
+[ 98%] Linking C executable nslookup
+[ 98%] Built target host
+[ 98%] Linking C executable nsupdate
+[ 98%] Built target nslookup
+[ 98%] Linking C executable delv
+[ 98%] Built target nsupdate
+[ 98%] Linking C executable ddns-confgen
+[ 98%] Built target delv
+[ 98%] Built target ddns-confgen
+[ 98%] Linking C executable ssh
+[ 98%] Built target ssh
+[ 98%] Linking C executable scp
+[ 98%] Linking C executable sshd
+[ 98%] Built target sshd
+[ 98%] Built target scp
+[ 98%] Linking C executable ssh-add
+[ 98%] Linking C executable ssh-agent
+[ 98%] Built target ssh-add
+[ 98%] Linking C executable ssh-keygen
+[ 98%] Built target ssh-agent
+[ 98%] Linking C executable ssh-keysign
+[ 99%] Built target ssh-keygen
+[ 99%] Linking C executable ssh-pkcs11-helper
+[ 99%] Built target ssh-keysign
+[ 99%] Linking C executable ssh-keyscan
+[ 99%] Built target ssh-pkcs11-helper
+[ 99%] Built target ssh-keyscan
+[ 99%] Linking C executable sftp-server
+[ 99%] Linking C executable sftp
+[ 99%] Built target sftp-server
+[ 99%] Linking C executable sshd-keygen-wrapper
+[ 99%] Built target sftp
+[ 99%] Built target sshd-keygen-wrapper
+[ 99%] Linking C executable curl
+[100%] Built target curlexe

@@ -1,0 +1,1338 @@
+{
+  "base_tree": "be629769c7d5c839a75aeaf52ea1e6c586b0d9d3",
+  "expected_tree": "fadb3faa34beb43717bbe6a8f370dc7114311b16",
+  "files": [
+    {
+      "bytes": 4311,
+      "mode": "100644",
+      "path": ".github/workflows/native-generation-fid.yaml",
+      "sha": "7c132ad230f01ea2eb17cfef691a6e7a459bc130",
+      "sha256": "edd033e401df8d6ee12dced46b4b8736faa2040038d3dfcadc832dde6aebed4e"
+    },
+    {
+      "bytes": 25334,
+      "mode": "100644",
+      "path": "CMakeLists.txt",
+      "sha": "602049f138c976cf52161095ec8bae20cd3d63d1",
+      "sha256": "f7e892962b4323a7e08f3ae231eeb21dce50d8a459c4092b190c9d36dc93493d"
+    },
+    {
+      "bytes": 11149,
+      "mode": "100644",
+      "path": "cmake/darling_complete_image.cmake",
+      "sha": "aca2c57d3e4d179d2e98fbc4925f45b5f7722f78",
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "mode": "160000",
+      "path": "src/external/darlingserver",
+      "sha": "c5f028e79402a8155c0c9f30e13d1a9788228465"
+    },
+    {
+      "bytes": 24171,
+      "mode": "100644",
+      "path": "tests/complete-image-envelope.py",
+      "sha": "dab900075470285b8b646a4cf71e2c2485b544a4",
+      "sha256": "b7e504717757be98ecaf8e387f3f6f2c605a56f28eebee4847544154ac515796"
+    },
+    {
+      "bytes": 164851,
+      "mode": "100644",
+      "path": "tools/install/complete-image-coverage-2026-12-03.json",
+      "sha": "919a9a0be7c2e76a97031b2bfb4f17b58847a8a4",
+      "sha256": "165951bf54a872aa18b0cd6fe48d5edaba86a7d55a5f925b3ceb758cadee4be8"
+    },
+    {
+      "bytes": 19230,
+      "mode": "100644",
+      "path": "tools/install/complete-image-coverage-2026-12-03.md",
+      "sha": "a2269569ef6610c8f2bc33822e72027ba600ce44",
+      "sha256": "bc31e10d206e6b27075b05bab9c12c06d0e60381f5b635bcbc35545482f06c9c"
+    },
+    {
+      "bytes": 11800,
+      "mode": "100644",
+      "path": "tools/install/complete-image-envelope.md",
+      "sha": "e6f7fe7086c7ecc30ee1a8ee9ffb19dabcfc0809",
+      "sha256": "7dda71a510d31abb23ceb30ce340e88691ec71b702d433e986a2d38ff53e1944"
+    },
+    {
+      "bytes": 18161,
+      "mode": "100644",
+      "path": "tools/install/complete-image-envelope.py",
+      "sha": "a0e40042c3cf8c3f1d56a229fbdefef8a0ca4500",
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "bytes": 20849,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/CONTINUATION-APPROVED-DEVELOPMENT-2026-12-03.md",
+      "sha": "5f36aced8760edb3b601cf7cba30293dcf29a100",
+      "sha256": "f7629ab9404c7da70283c519c88053156eb2850a92213738cb3cd21b1393f53b"
+    },
+    {
+      "bytes": 11285,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/PATH-AND-IMAGE-DEVELOPMENT-RESULTS-2026-12-03.md",
+      "sha": "5bf4ad42927269c1b6c8ba3a16b98fe35be7c5c9",
+      "sha256": "8d35f86fb9fbcb9dd76257ae65926945d1f823c843430f3311ff3b2585dec4d6"
+    },
+    {
+      "bytes": 56820,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/acceptance.py",
+      "sha": "ca9a28d77bfbf9931107a0e71d258fce9fc06cfd",
+      "sha256": "807a57acccbd4a70042b3243145d5d7569616983d81fa638fd1833b03f976659"
+    },
+    {
+      "bytes": 4728,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/image-generation-native/README.md",
+      "sha": "2b274fc4ad913cc8f4bda375fee79b8bf3cdcd54",
+      "sha256": "ad8f5da7bf0c5b989d3b329689d0517255ee7c36b75698f904270d59e5e035aa"
+    },
+    {
+      "bytes": 26796,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/image-generation-native/native.py",
+      "sha": "8fdb1b619e703d4927abe0f2a82bc3ef30f8edda",
+      "sha256": "6d997778d80b17d184aa123b3f0fd9d3f2c6d8631be66c7d991ba405e57f4b10"
+    },
+    {
+      "bytes": 7694,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/image-generation-native/run.py",
+      "sha": "e6ae231a703f63618730916d6ef70fe035c4868d",
+      "sha256": "fef6ed1baabf4ee45608f7c164ea6051538000ab7b9a663408ab71e21ef6dfac"
+    },
+    {
+      "bytes": 3965,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/image-generation-native/spec.py",
+      "sha": "bd30cf2b4df9750eb32c65eeb6b7f3a02070d5f9",
+      "sha256": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892"
+    },
+    {
+      "bytes": 11442,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/image-generation-native/tests.py",
+      "sha": "1f205c1f49cea78788e358e7c80ae1d369f68902",
+      "sha256": "2819994b0287a1dfcaa35b1a03ebfbe05f6422aa8026bb1ac353e7c3dd38441b"
+    },
+    {
+      "bytes": 173,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/authority-preservation-command.json",
+      "sha": "e5909ecfb8ad3b4531db3c22f54f694adb8db032",
+      "sha256": "54ab7b849ebf487fece948b5236118bb0823277325c6f8698b39887da865fb1e"
+    },
+    {
+      "bytes": 17,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/authority-preservation-exit.json",
+      "sha": "43623d1415926747ecda096c7cb1fbd13120a287",
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "bytes": 13985,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/authority-preservation.log",
+      "sha": "a359859d9e99b5cb1888d15f70126a0a6742fd1c",
+      "sha256": "629703c7b3b6cb7d199d8b902c1d56951a686a120cf00b994a2338d80e5409e3"
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-build.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 945,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-command.json",
+      "sha": "ac11e5b5831362e89c593af6670ffb4c153affa2",
+      "sha256": "5bd83534ef48be46f77a44303c6b71e7fad0f8430f61babf21e64be8c20d6a03"
+    },
+    {
+      "bytes": 506,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-contract.log",
+      "sha": "bf7f69a157d477a97e20de571be4aa6627a796be",
+      "sha256": "53e466601c481e9db0509f4722422a8c3d5e0602409f6a3fd4aff3a3edd6602a"
+    },
+    {
+      "bytes": 6049,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-fixture/filesystem_authority_support.hpp",
+      "sha": "90558f1c5ce2e56c598bfc24d69e02c5822cda34",
+      "sha256": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578"
+    },
+    {
+      "bytes": 11147,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-fixture/filesystem_path_context_test.cpp",
+      "sha": "8311314a6c3409a8af648d80c3a77d59e3bb8c54",
+      "sha256": "7f01e6654be1187098c5a438ca924339d95830c7d02e5e33dc6308aff54d2609"
+    },
+    {
+      "bytes": 983,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-fixture/filesystem_path_support.hpp",
+      "sha": "be6e88f33ff8f4950b8a07701cfcc5911022eeb8",
+      "sha256": "d3ce09c547ca5bba0e7a0132c42cbc8ce7d71f9ee4912e61fbf4ed0ead8358dd"
+    },
+    {
+      "bytes": 1739,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-production.json",
+      "sha": "cbc6e510dcbb0e05ee3997112da26cafc2ad979f",
+      "sha256": "52256f205869e805941a65b9bb56de444ff4049ddc62df3dd527679f0f45fe0f"
+    },
+    {
+      "bytes": 5107,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-production/internal-include/darlingserver/filesystem-authority.hpp",
+      "sha": "9d96f8e099b35923cd80868c3211d170d5d534cb",
+      "sha256": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8"
+    },
+    {
+      "bytes": 3624,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-production/internal-include/darlingserver/filesystem-records.hpp",
+      "sha": "67c03d2c4b3e0f3abdcb91bcbae3df5582847174",
+      "sha256": "3e78e044b3e5c9b26a1c3fa5cd5ebd64e866225306ded6a94446ed4eb0f3f071"
+    },
+    {
+      "bytes": 452,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-production/internal-include/darlingserver/utility.hpp",
+      "sha": "03883ca56aca79d464fef6cc5a39b3c0f13edf2b",
+      "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5"
+    },
+    {
+      "bytes": 42153,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-production/src/filesystem-authority.cpp",
+      "sha": "3e418e4d269d1f95a77c9292dd72b3a27b3dc732",
+      "sha256": "bd27b04d46ab506548c0a9dc95135617e23721cea76e9680b94e79daf12041a5"
+    },
+    {
+      "bytes": 17947,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-production/src/filesystem-records.cpp",
+      "sha": "2d11a3a6007f1b6e613e7fe8c16d2ba31e986be6",
+      "sha256": "583bb6e78b149ae26a7fcf23124e6bf43767a697486a39294b839f26ef915005"
+    },
+    {
+      "bytes": 625,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline-production/src/utility.cpp",
+      "sha": "2e0c7cb6e6b673298015416bb0dd0a6402326304",
+      "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+    },
+    {
+      "bytes": 437,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline.json",
+      "sha": "2e746065c8897b26ab5722c4fc6f0a02121d2f5a",
+      "sha256": "d734d6ec709405ab145918f89a3542715e122062104bdd5c3699a1bd5f2aea5f"
+    },
+    {
+      "bytes": 5107,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline/internal-include/darlingserver/filesystem-authority.hpp",
+      "sha": "9d96f8e099b35923cd80868c3211d170d5d534cb",
+      "sha256": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8"
+    },
+    {
+      "bytes": 42153,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/baseline/src/filesystem-authority.cpp",
+      "sha": "3e418e4d269d1f95a77c9292dd72b3a27b3dc732",
+      "sha256": "bd27b04d46ab506548c0a9dc95135617e23721cea76e9680b94e79daf12041a5"
+    },
+    {
+      "bytes": 12170,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/bundle-index.json",
+      "sha": "0a53705611d51a867fe75be599dde7c10a78b3b2",
+      "sha256": "2c59ae4f8dd2202c58f0b482520917f768646c40f17ef6e5e6d08a359859c5a7"
+    },
+    {
+      "bytes": 2486,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-manifest.json",
+      "sha": "aba65aaac8a4a7ccdfd669c88c1974c8f54064f2",
+      "sha256": "dc012a8871c3b9daa06d6f5e35b6d62055045ff77873c14505bb672b50c8706c"
+    },
+    {
+      "bytes": 6540,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/internal-include/darlingserver/filesystem-authority.hpp",
+      "sha": "edffd92514bda736b4d0773be0785c7efa16a8b4",
+      "sha256": "f023db193ece5916d0a6ea829a3cad4754393a67d1f9d6b94889c4d0725100a0"
+    },
+    {
+      "bytes": 985,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/internal-include/darlingserver/filesystem-path-context.hpp",
+      "sha": "0cb43631bcc43ebe2f5e95fd1e00ac5c95c6a496",
+      "sha256": "401d95a3a274609f788a4ced518a0c07fffbb3237480b07adc61495161b7d8cb"
+    },
+    {
+      "bytes": 2801,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "sha": "49810f91dabe3b813500e1ad1d7145fa8771e659",
+      "sha256": "b475ad3fe170747d4d864d364e3590b83e409dbcf33f5a97fcbdbdbb8a05b4e9"
+    },
+    {
+      "bytes": 3624,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/internal-include/darlingserver/filesystem-records.hpp",
+      "sha": "67c03d2c4b3e0f3abdcb91bcbae3df5582847174",
+      "sha256": "3e78e044b3e5c9b26a1c3fa5cd5ebd64e866225306ded6a94446ed4eb0f3f071"
+    },
+    {
+      "bytes": 452,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/internal-include/darlingserver/utility.hpp",
+      "sha": "03883ca56aca79d464fef6cc5a39b3c0f13edf2b",
+      "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5"
+    },
+    {
+      "bytes": 46543,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/src/filesystem-authority.cpp",
+      "sha": "ab94d5a4122d3bad3c7a95075c2ecdbe03273b86",
+      "sha256": "b6faf02ca9728c75c47662475df188e27bfa82f716c6d7260e4d33533d99b9f6"
+    },
+    {
+      "bytes": 825,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/src/filesystem-path-context.cpp",
+      "sha": "ee86d55d1c07f76bff932df159703dec94f278c1",
+      "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158"
+    },
+    {
+      "bytes": 8199,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/src/filesystem-path-resolver.cpp",
+      "sha": "6647f3274fd01f3ab300be55c936d12267b6b94c",
+      "sha256": "7751d90699e812073c8743a027d48fd635b40595646de89183d4a9ee78fd7bb6"
+    },
+    {
+      "bytes": 17947,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/src/filesystem-records.cpp",
+      "sha": "2d11a3a6007f1b6e613e7fe8c16d2ba31e986be6",
+      "sha256": "583bb6e78b149ae26a7fcf23124e6bf43767a697486a39294b839f26ef915005"
+    },
+    {
+      "bytes": 625,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/src/utility.cpp",
+      "sha": "2e0c7cb6e6b673298015416bb0dd0a6402326304",
+      "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+    },
+    {
+      "bytes": 34764,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/CMakeLists.txt",
+      "sha": "c2e3518facc258ae57613900ebac4734da3a31d3",
+      "sha256": "a5ea0fe2edb40d0f6814263626111f2cb8ac18ac34ca4283f999e2797f891f95"
+    },
+    {
+      "bytes": 10094,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/filesystem-path-results.json",
+      "sha": "e1df087c702462c7a80aea92a558b6349271c741",
+      "sha256": "db6dbf13cf8821f7f45003bf792a5fd39e88eb2db488d665d6f7993b6d9c91c1"
+    },
+    {
+      "bytes": 13979,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/filesystem-path.md",
+      "sha": "5ba8008b1768cfd9c6466bf276889d27ebabdb70",
+      "sha256": "f2069a624a6322c6f06184d1f32098406d49fd280b817ab3a4ce065058e39190"
+    },
+    {
+      "bytes": 1858,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/host/filesystem_account_test.cpp",
+      "sha": "dd793fb393effbb28825ed69a6660c6961321ece",
+      "sha256": "afe698e30ccb335e4dde35861633b5f223b54a9f412cfcf7793111ffa5dad8df"
+    },
+    {
+      "bytes": 6049,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/host/filesystem_authority_support.hpp",
+      "sha": "90558f1c5ce2e56c598bfc24d69e02c5822cda34",
+      "sha256": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578"
+    },
+    {
+      "bytes": 32792,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/host/filesystem_authority_test.cpp",
+      "sha": "5e03d3f0f22e26532d879e9f8d10224d806cc52a",
+      "sha256": "b614a1a99a5112cf0653da89c7655434289c39df6a55f3540cb0442315e6f299"
+    },
+    {
+      "bytes": 13932,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/host/filesystem_path_bound_test.cpp",
+      "sha": "c0b424012fcfbdcc4a9df9fa918c17998884d7be",
+      "sha256": "f75701f4ba9e3fb38a699c1771666aec46aba7d076b7263d2f57284d66015c45"
+    },
+    {
+      "bytes": 11147,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/host/filesystem_path_context_test.cpp",
+      "sha": "8311314a6c3409a8af648d80c3a77d59e3bb8c54",
+      "sha256": "7f01e6654be1187098c5a438ca924339d95830c7d02e5e33dc6308aff54d2609"
+    },
+    {
+      "bytes": 22251,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/host/filesystem_path_resolver_test.cpp",
+      "sha": "470e421543200524e32596f2139fd1782395e11c",
+      "sha256": "912e2e548a070ee5774176a23d11dc266dba84294e16dc437cea8f2a19d9cace"
+    },
+    {
+      "bytes": 983,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/host/filesystem_path_support.hpp",
+      "sha": "be6e88f33ff8f4950b8a07701cfcc5911022eeb8",
+      "sha256": "d3ce09c547ca5bba0e7a0132c42cbc8ce7d71f9ee4912e61fbf4ed0ead8358dd"
+    },
+    {
+      "bytes": 9871,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/host/filesystem_records_test.cpp",
+      "sha": "cbc1b76daeb0922aef81fa08b2b78833ef84066c",
+      "sha256": "7a7e9a144c33b05d885fdc64155617eedab1eed20ddfbfa809df707563e57b58"
+    },
+    {
+      "bytes": 1537,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/run-filesystem-authority.sh",
+      "sha": "94e5ca0e18dcf74c17282972e200914b478b17c9",
+      "sha256": "3b63fda1800c693d27e251d33c93af8afa4eda2b83bb44075bbf25fb21514d5d"
+    },
+    {
+      "bytes": 1205,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/run-filesystem-path.sh",
+      "sha": "02287fdac88afdd4a61bcdf5329855187398afc2",
+      "sha256": "532f4da8b4c576ae8b0e163a1ebd67c44470d4d4001f53bb0855e763966fa296"
+    },
+    {
+      "bytes": 21660,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/candidate-source/tests/run-host.sh",
+      "sha": "fd9b6652726c2aea6ad8e01bdd829a807feaba06",
+      "sha256": "79b62d352e59f91ad21ffb7b583dea9d3726580a762dc69547682846f6f46b94"
+    },
+    {
+      "bytes": 1050,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/cmake-commands.json",
+      "sha": "0613e5d1c3445f0d427c7ba401e8521a2b3d9d1d",
+      "sha256": "c247a337a41b2a9b9c782888c6717f067b1159cf2e6818e7c28422012b598706"
+    },
+    {
+      "bytes": 10094,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/component-receipt.json",
+      "sha": "e1df087c702462c7a80aea92a558b6349271c741",
+      "sha256": "db6dbf13cf8821f7f45003bf792a5fd39e88eb2db488d665d6f7993b6d9c91c1"
+    },
+    {
+      "bytes": 147,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-command.json",
+      "sha": "1d39dce06801dccaa42cf22cc80dae2fef0003d9",
+      "sha256": "6c7a5568b7e5b4ee4ef3aa6392d1f4779daea87edab54a0da5cb6e798faf504d"
+    },
+    {
+      "bytes": 1785,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source.json",
+      "sha": "4e56ceac6213fc5285119d09fb11866e24f84605",
+      "sha256": "47847fd34a6ca45434a6a5dfb6d4122888d9c098317fbc2f6e023a27f80cf6cd"
+    },
+    {
+      "bytes": 6546,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/internal-include/darlingserver/filesystem-authority.hpp",
+      "sha": "40c3305d8bdc48d839f9ae9551ed193ff3466aba",
+      "sha256": "ab631193bb26c52eb6670a75c77b5ab2415ec518929f32cf929fe0526cb96360"
+    },
+    {
+      "bytes": 985,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/internal-include/darlingserver/filesystem-path-context.hpp",
+      "sha": "0cb43631bcc43ebe2f5e95fd1e00ac5c95c6a496",
+      "sha256": "401d95a3a274609f788a4ced518a0c07fffbb3237480b07adc61495161b7d8cb"
+    },
+    {
+      "bytes": 2801,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "sha": "49810f91dabe3b813500e1ad1d7145fa8771e659",
+      "sha256": "b475ad3fe170747d4d864d364e3590b83e409dbcf33f5a97fcbdbdbb8a05b4e9"
+    },
+    {
+      "bytes": 46543,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/src/filesystem-authority.cpp",
+      "sha": "ab94d5a4122d3bad3c7a95075c2ecdbe03273b86",
+      "sha256": "b6faf02ca9728c75c47662475df188e27bfa82f716c6d7260e4d33533d99b9f6"
+    },
+    {
+      "bytes": 825,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/src/filesystem-path-context.cpp",
+      "sha": "ee86d55d1c07f76bff932df159703dec94f278c1",
+      "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158"
+    },
+    {
+      "bytes": 8199,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/src/filesystem-path-resolver.cpp",
+      "sha": "6647f3274fd01f3ab300be55c936d12267b6b94c",
+      "sha256": "7751d90699e812073c8743a027d48fd635b40595646de89183d4a9ee78fd7bb6"
+    },
+    {
+      "bytes": 9086,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/tests/host/filesystem_path_context_test.cpp",
+      "sha": "e5a839574d763ebb02a3b4d6dc144836ff561042",
+      "sha256": "5bb1aa3cea0a5d3d8b887d5acc034a2f6f150eb45adccd696062ac3b5876e0f0"
+    },
+    {
+      "bytes": 22251,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/tests/host/filesystem_path_resolver_test.cpp",
+      "sha": "470e421543200524e32596f2139fd1782395e11c",
+      "sha256": "912e2e548a070ee5774176a23d11dc266dba84294e16dc437cea8f2a19d9cace"
+    },
+    {
+      "bytes": 983,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/tests/host/filesystem_path_support.hpp",
+      "sha": "be6e88f33ff8f4950b8a07701cfcc5911022eeb8",
+      "sha256": "d3ce09c547ca5bba0e7a0132c42cbc8ce7d71f9ee4912e61fbf4ed0ead8358dd"
+    },
+    {
+      "bytes": 1205,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-source/tests/run-filesystem-path.sh",
+      "sha": "02287fdac88afdd4a61bcdf5329855187398afc2",
+      "sha256": "532f4da8b4c576ae8b0e163a1ebd67c44470d4d4001f53bb0855e763966fa296"
+    },
+    {
+      "bytes": 676,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-syntax-command.json",
+      "sha": "9379fbb4e50cc80a496d22e9c838aad29ba8257b",
+      "sha256": "e83a22bd0209c954fd579c9591c73b2d2301d10286c688abc9fc344b6f93f36d"
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial-syntax.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 9126,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/initial.log",
+      "sha": "56481e08709ea7009111bb67b0a4877ffea56e58",
+      "sha256": "208d8c14b043231be1bb2fbe6a3b8c6d306df4ee12443eb6c03c3e5f7f0ff26a"
+    },
+    {
+      "bytes": 2201,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/path-cmake-build.log",
+      "sha": "724e66fd2f2080ab4198062d9368a34ef48811c9",
+      "sha256": "cbb511cb7b148aa021d9a5ff2abe05bb3af33aa2e6f868cc70a6e8293fff3f3a"
+    },
+    {
+      "bytes": 147,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/path-cmake-configure.log",
+      "sha": "ea27400387fc802ab603072450c9e644d71fee88",
+      "sha256": "63459e39904d675ee08026c63ccda878c2cbcbe87866ba392a1f90fc39ab545e"
+    },
+    {
+      "bytes": 11655,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/path-ctest.log",
+      "sha": "688b40c9bffbdea558f54f2ea2a46045d05e6931",
+      "sha256": "d96f31e955a5051b07aca02415d035ad20b71120371afa37361af14586789f84"
+    },
+    {
+      "bytes": 245,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/path-sanitizer-command.json",
+      "sha": "bafb6522357eb56b1e0d45a5958bfc376ff98658",
+      "sha256": "1980704b2cc2a380ec42b82909084d697be0d59d3697d60aff4ba986a1783c1f"
+    },
+    {
+      "bytes": 17,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/path-sanitizer-exit.json",
+      "sha": "43623d1415926747ecda096c7cb1fbd13120a287",
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "bytes": 9472,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/filesystem-path-2026-12-03/path-sanitizer.log",
+      "sha": "9eefbb68162716303b7599f70e957805c4937ea0",
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "bytes": 14359,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/baseline-9729c2/README.md",
+      "sha": "8c75a0e6fdeddf0e124e8d745d2c42a6a2f55370",
+      "sha256": "0a23fb945b640945a02a3acc633f7ef02b6fb0e579246ada3abda3f296bb8086"
+    },
+    {
+      "bytes": 31017,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/baseline-9729c2/feature-evaluator.ast",
+      "sha": "81bc30b2542ab88daf99c6aeab9cfe4199bc540b",
+      "sha256": "c3dd0341f60b2db9840ceab5d0f39e02f322630f807e1cf17093e05c908260b7"
+    },
+    {
+      "bytes": 3197,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/baseline-9729c2/manifest.json",
+      "sha": "d0569b3f64a6f4b5a49341d45ee33d6a89905f9b",
+      "sha256": "91fa65aeb0a2192e196b39e7f00f5e547a37fbc9f970f86ccb88e26cfd633916"
+    },
+    {
+      "bytes": 62378,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/baseline-9729c2/probe.c",
+      "sha": "afe0bdf48c6dc5178f78b82fd336da22b593d72a",
+      "sha256": "45f0d5d98fd191938437d8f39a5c0ff710c64e39573331519ad26c283d71625b"
+    },
+    {
+      "bytes": 55603,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/baseline-9729c2/run.py",
+      "sha": "4f9dd864ea753d5f84257387131d3d597d26f8cc",
+      "sha256": "141760a8148d11bc6dde0c125584ee56ce2d4f1c72cbae6da5ed358a484f9f80"
+    },
+    {
+      "bytes": 53268,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/baseline-9729c2/tests.py",
+      "sha": "c16c2713a69147eafab736c294adc09f8dd472fd",
+      "sha256": "9af6adc7c1441f43c0405d1555665f298d9ab56e37fbd3512e9d5ee2a0104beb"
+    },
+    {
+      "bytes": 3086,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/bundle-index.json",
+      "sha": "67f3aa3c3437d626adf28ab3c65eb186ffbd7033",
+      "sha256": "a9442be0ab92d8ff16ac6217220da295280039eb62babce0ac5e80573ba3bc65"
+    },
+    {
+      "bytes": 54135,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/candidate.patch",
+      "sha": "2d436de0da423a47555141433b9fa36a23cd7c2d",
+      "sha256": "d05445be05340eddfdaab8e2a90e97fa6107c554055094f0f04934819f92f912"
+    },
+    {
+      "bytes": 18608,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/draft-1/README.md",
+      "sha": "e57222b5059049d7666a41d4c75f6fe5980d319f",
+      "sha256": "2cebf7a36e83cb2229117798047895d29cadec0b0a2495dae306def4fe73908a"
+    },
+    {
+      "bytes": 494,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/draft-1/controls.json",
+      "sha": "5f7ce2f2a5e3e99af2de046859d1afec261da186",
+      "sha256": "82121a02b60c6b51ef12abc187581d7ffadb2bed8062527e3509e795996e285e"
+    },
+    {
+      "bytes": 11091,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/draft-1/controls.stderr",
+      "sha": "7030bbf77e66e1e052e833105a0f9765bc763f2e",
+      "sha256": "c79b597d040ce11fbb3d8ea9555048a598d4b6007cb3ad727db1f373cfd01719"
+    },
+    {
+      "bytes": 158,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/draft-1/controls.stdout",
+      "sha": "7359b63ae572cf557b64003db7c5754e546ae57c",
+      "sha256": "69ddd4e1f75ade94ab8cb399171085f8f67794d544f3ccab0f2fd016bd273866"
+    },
+    {
+      "bytes": 63335,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/draft-1/probe.c",
+      "sha": "89baf6da5257bcb914baf87f8bc878c01025ad8c",
+      "sha256": "45103167af082f2c6e725d48e9bba7028a8181d79c10124135f41bae969f4937"
+    },
+    {
+      "bytes": 57532,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/draft-1/run.py",
+      "sha": "d54c4af4034fcb20d59ad3619b36ff613db24e16",
+      "sha256": "531060f8de7d0033407f7f90c804e4e48c3747f4d5c57c64d631d9fdbbcd6ce2"
+    },
+    {
+      "bytes": 489,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/draft-1/source-manifest.json",
+      "sha": "6ecafd3ca2eaf4902ded48f67f787be862d7c437",
+      "sha256": "3ec32b41689760efe84fe2cb2403057679c2886dbcc1e20777d436ccf9b44e31"
+    },
+    {
+      "bytes": 66689,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/draft-1/tests.py",
+      "sha": "b11a0d6bb7a6f3909df1b5bcd66b2bd676b730da",
+      "sha256": "5f679636d16dffdab58bd850a56e51caf73f468259cbe64f5f5f57a85894ba53"
+    },
+    {
+      "bytes": 2650,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/evidence-index.json",
+      "sha": "fa678d7bf3bb1cb01f003a03a69664b00b9bb3e1",
+      "sha256": "0dd46f1d370da74e5354fee4599f7ce585bbd51f9c67fca13740967bd9dae0e7"
+    },
+    {
+      "bytes": 3035,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/frozen-files.json",
+      "sha": "d889b0b230e81534f99b179f995716bc1f4b927b",
+      "sha256": "15aabb8c1a43116a927d198afc3be860a1b1942198e6bdfeb6f4a8da3f682148"
+    },
+    {
+      "bytes": 2842,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/indexed-fid-candidate-2026-12-03/semantic-and-history-verification.json",
+      "sha": "cd76daca553ed35e22b02d147331766c37be04a9",
+      "sha256": "76efb8442355de7b3ab7fd589595be61afb23cc1f0202c3df1e46788f9bed61e"
+    },
+    {
+      "bytes": 4895,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/installation-envelope-2026-12-03/controls.log",
+      "sha": "07a20c783c97149fe91843552e9e843c54aeb4b7",
+      "sha256": "b1a688469867215eba24fe2ee0e4b5e717b73f764041a4e9bf900737a6e7533b"
+    },
+    {
+      "bytes": 1999,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/installation-envelope-2026-12-03/frozen-files.json",
+      "sha": "5d08cb7f69b4221769fe828868a4827ec0d2a195",
+      "sha256": "210a44a5aaa4604835f09553a1c0b732e251c20ec33fe9eebbbc406417eb8c4f"
+    },
+    {
+      "bytes": 828,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/installation-envelope-2026-12-03/index.json",
+      "sha": "7ff7645c77a70c4ff643dd9d2c4213781aee30b5",
+      "sha256": "683224b5d10c3abba80c2b3e4179263f13038a9f6982aa6ba31a8af589ca3e71"
+    },
+    {
+      "bytes": 3384,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/installation-envelope-2026-12-03/receipt.json",
+      "sha": "0b311d185a67abb1733acd5fc8934b79217718fb",
+      "sha256": "a136d577537106be75dbc9d06c1e3450e6a60e9f8a9537380beee90d5dd65f06"
+    },
+    {
+      "bytes": 1744,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/installation-envelope-2026-12-03/source-after.json",
+      "sha": "40c85828ddbc26e02382a82203d52bc28c3b1491",
+      "sha256": "3c7157e66914cfc68fa36551c2bff9af5cb1e32eb9d804f05125567990954266"
+    },
+    {
+      "bytes": 1744,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/installation-envelope-2026-12-03/source-before.json",
+      "sha": "40c85828ddbc26e02382a82203d52bc28c3b1491",
+      "sha256": "3c7157e66914cfc68fa36551c2bff9af5cb1e32eb9d804f05125567990954266"
+    },
+    {
+      "bytes": 2729,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/bundle-index.json",
+      "sha": "19beba6e909d245c7f0908a95d77824472a5b7f5",
+      "sha256": "64db0bd301933aa90722e28a41b9d9dd606b9506eac8dc25e9c1323b42e79499"
+    },
+    {
+      "bytes": 2763,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/child-retirement-controls/current.log",
+      "sha": "60512540620c53f8fdfa28a6fcdaee299c4d51eb",
+      "sha256": "afd45b5b5c78a6baeb07b9ba730ad780d7000d702faf1dff28b625318ea70785"
+    },
+    {
+      "bytes": 1239,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/child-retirement-controls/exact-unpublished-draft.log",
+      "sha": "126cdcc967b40b8a668b9c644032a9697fc293e9",
+      "sha256": "c9b9d331e02024b5f3b8936d5e8c5b8f090f773e62fbfa0668a3fa4d58d81f56"
+    },
+    {
+      "bytes": 639,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/child-retirement-controls/result.json",
+      "sha": "3e55bab8f3ee3f6cefa9424d17b012b2e5ae9a81",
+      "sha256": "88d889da542a1923817f11f5fef15dc18234e0d4da327f9400f5028752976e77"
+    },
+    {
+      "bytes": 554,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/child-retirement-controls/runner.py",
+      "sha": "c1231573f95d54c2e9382dec413d1141f4169195",
+      "sha256": "70316276af71a078aa7f4cc800c34f1bc937f34c659b1cfceea2adb153679d20"
+    },
+    {
+      "bytes": 3388,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/final-host-controls/controls.json",
+      "sha": "812fe4b08e16831c1a29dd036df9df83614afca0",
+      "sha256": "b194f86250e5d74706ea1510d5e2027bc67de98dca09fc02e8c3fff1bff8325e"
+    },
+    {
+      "bytes": 2542,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/final-host-controls/controls.log",
+      "sha": "05c078c890057beb68ed7260dea12dac91f8dd05",
+      "sha256": "85353c3b981a978fa3fff210bda914805ea4520606ee4f98f0d4fd5ec3c1d38a"
+    },
+    {
+      "bytes": 2644,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/first-host-controls.json",
+      "sha": "466d5446606eea8937600fee121e7cbcad934943",
+      "sha256": "04d0a08af2413dfa393e3b7b58ce498b2db2ec665c8fa26f9162da1c0d18b628"
+    },
+    {
+      "bytes": 115,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/first-host-controls.log",
+      "sha": "68f786116b135620990bfcede2f8ee4e7c0e3bc5",
+      "sha256": "976c1a99f11d2ca7fe50a4b1e7a7799518a08c8f8b7e8ab45d8b8fd90921efec"
+    },
+    {
+      "bytes": 1582,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/frozen-files.json",
+      "sha": "856f03957822e351079bc2fe8b6e80def5e402e9",
+      "sha256": "bc197cfe450b806f52e2376db4df6845561c4516626e5d67eb2e8028442deca2"
+    },
+    {
+      "bytes": 4022,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/pre-child-retirement/README.md",
+      "sha": "7835c82576ff4c70e5e2b14304d8d9b013e64cb0",
+      "sha256": "a9c1386fafa9c692fbbe2ca0f5c58e059a34e8755d788c8488a6b000023d9858"
+    },
+    {
+      "bytes": 25205,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/pre-child-retirement/native.py",
+      "sha": "4ccf61f017700e8c0cfa0a05a7fe20013ce98c49",
+      "sha256": "4dfa1e4aeb989aa06239c44e1ede19cfbb0e7188c42020f5f06217ae2ad13ba9"
+    },
+    {
+      "bytes": 7694,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/pre-child-retirement/run.py",
+      "sha": "e6ae231a703f63618730916d6ef70fe035c4868d",
+      "sha256": "fef6ed1baabf4ee45608f7c164ea6051538000ab7b9a663408ab71e21ef6dfac"
+    },
+    {
+      "bytes": 723,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/pre-child-retirement/source-manifest.json",
+      "sha": "bfcc3f2dee1ee31c66b6a691c54b5de243595e14",
+      "sha256": "92ea9fe110a2fcf794328e98107adaf029bd733db123e60f06862abcb3ba9f50"
+    },
+    {
+      "bytes": 3965,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/pre-child-retirement/spec.py",
+      "sha": "bd30cf2b4df9750eb32c65eeb6b7f3a02070d5f9",
+      "sha256": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892"
+    },
+    {
+      "bytes": 8050,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/native-image-publication-2026-12-03/pre-child-retirement/tests.py",
+      "sha": "fa7d8540218ca5975d3616b5672cf11ad07a2e2e",
+      "sha256": "f1f488fea452f5f3dc8607df2287bdb410909b5abb9d222284a33d16a106b1f8"
+    },
+    {
+      "bytes": 4895,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/complete_image_envelope.log",
+      "sha": "3974a3e3bb93a53bd9929c11ed440e9572e48b28",
+      "sha256": "1ba98cab1467072367fa23ec0e69a02307202646036701eae809c0f792337f80"
+    },
+    {
+      "bytes": 1377,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_call_fork_checkin.log",
+      "sha": "a02008a37deca8c2b5df87165d36ad91532e2aee",
+      "sha256": "67d5e039e4532e464325fbf39d93e3f0ca417fb744a1200206580830ab756c4e"
+    },
+    {
+      "bytes": 1058,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_call_thread_owner.log",
+      "sha": "6bfdc30d4e4b884715f307497d2e3248b7d45fbb",
+      "sha256": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b"
+    },
+    {
+      "bytes": 2618,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_credential_pairs.log",
+      "sha": "b5b2e47fe1ba0d705f71a963cac9c1f8067c5563",
+      "sha256": "762ca29402b34edd1379ea997327207e7a5548f8487d23c68329e728a026fd01"
+    },
+    {
+      "bytes": 12092,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_exec_attempts.log",
+      "sha": "2c32f0370e2e004a9b941bae1a3153c6c7015cd0",
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    {
+      "bytes": 11955,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_exec_protocol_transport.log",
+      "sha": "e647f9e92ad3d4ea4972f754a40fb348c595e916",
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea"
+    },
+    {
+      "bytes": 13985,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_filesystem_authority.log",
+      "sha": "04369807a2dec45b16410fd87100a6f993dac925",
+      "sha256": "9574f52ab76d8d518bf45b72b86ac2ed2a3f0f6173ac65e4cbc9abf7ee48c753"
+    },
+    {
+      "bytes": 2273,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_filesystem_object.log",
+      "sha": "e931dcd1396091bbe59270c790f047a26dbaccae",
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f"
+    },
+    {
+      "bytes": 9472,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_filesystem_path.log",
+      "sha": "9eefbb68162716303b7599f70e957805c4937ea0",
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "bytes": 4454,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_fork_completion.log",
+      "sha": "48e2384acb550a41b686523b0b51058f968063b1",
+      "sha256": "1abf05b0684378c6170b88b89a17ab643131b37bb8f042381e4556eb39c23a60"
+    },
+    {
+      "bytes": 3512,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_fork_reservation.log",
+      "sha": "7c9ff12dace6c74f5755db0f3bb29269515c7e8e",
+      "sha256": "abd91f87f572e2656f8f23f213a0f45919aa858502d4b2faa00069a49fdb5689"
+    },
+    {
+      "bytes": 4342,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_fork_snapshot.log",
+      "sha": "1277ccc8457824db96046f5856205c804b2fc364",
+      "sha256": "8d64ca848cbc8d74adfc715a03c1c362ec69d6fb5995e72890fec8af4532ba97"
+    },
+    {
+      "bytes": 14829,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_guest_metadata.log",
+      "sha": "234504e3285ee96e6417eaa64ffc16c11cf6aa09",
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909"
+    },
+    {
+      "bytes": 5306,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_impersonation_admission.log",
+      "sha": "eb588b910ad1a089e88dd196d4debf32fde97584",
+      "sha256": "1bc68346a281f2b302cd0a58cddc610c16ea7610a511ca2eb0fe161489543467"
+    },
+    {
+      "bytes": 4636,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_kernel_async.log",
+      "sha": "1830d6658151181f0f3a53684f8e162f51c90582",
+      "sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1"
+    },
+    {
+      "bytes": 3792,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_kernel_cleanup.log",
+      "sha": "8b5ce369801f982ebfb5760327fba5ffe0caba45",
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461"
+    },
+    {
+      "bytes": 721,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_logging.log",
+      "sha": "7adf3192400c7bb77ce5b67fb871bbe5fb73e640",
+      "sha256": "c5d5003518a2a0b145ea62dbb8643ea63d6130b7ec39fb8ea0c4f69b6a1c3096"
+    },
+    {
+      "bytes": 1881,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_machport_admission.log",
+      "sha": "cb2abf9f59e8e6a8c6ad516feaefa488f0d21b8a",
+      "sha256": "dd0b9b50fac290bff4a3dc463098714b850e7e07bb673b4e4188e1ba1368f716"
+    },
+    {
+      "bytes": 1027,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_ordinary_lifetime.log",
+      "sha": "aae2cd90352fd731bcf77c576d885e3074e8269c",
+      "sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956"
+    },
+    {
+      "bytes": 3828,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_ordinary_lifetime_scheduler.log",
+      "sha": "ed0059c9431f70b50c32cb5bf0c42739c0c4966a",
+      "sha256": "691e0288bc63a3916e81748abe236190fe1a2184650908451f0425e8999427ec"
+    },
+    {
+      "bytes": 3061,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_process_fork_architecture.log",
+      "sha": "ff343e47244c8cb2719a9fda38f86be262cd5d5e",
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e"
+    },
+    {
+      "bytes": 6249,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_registry.log",
+      "sha": "7714088f0dda7bb51ef6a4471421a8c5d38508b3",
+      "sha256": "66d337c0221d0a1252def483f89a846ceace4a9a4d0fa1bd2e2215edd26c7c39"
+    },
+    {
+      "bytes": 632,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_stack_pool.log",
+      "sha": "a621365b5c31339227902c2eccfe7d458be765af",
+      "sha256": "11e70905d8ed4ddd0003fff0b77e8d13381721f2f52d4b0d9efbdc3f0225fc26"
+    },
+    {
+      "bytes": 4766,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_startup_directories.log",
+      "sha": "3418d3c162a5d8e7575345f9e3f5b6c9ab3af5e5",
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad"
+    },
+    {
+      "bytes": 2859,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_thread_registration.log",
+      "sha": "d08a219f8d06814768b81d2c6fff26c24a336d81",
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    },
+    {
+      "bytes": 739,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/darlingserver_workqueue_prepared.log",
+      "sha": "882603f1761e4f7cca19976fa37ea7829104076e",
+      "sha256": "90ae0535434cb9f2ec4a2cef514b1e9d07c624ddb291febbb7c0a2d9f332f21c"
+    },
+    {
+      "bytes": 132,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/direct_uninstall.log",
+      "sha": "547afb1e4e0ea01ac7877e1ab2e3c42c2849b2cf",
+      "sha256": "47939acdeb3378c3ab32772011cf4de1d91d84f632f1fa474efa6930e045ed7c"
+    },
+    {
+      "bytes": 140,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/guest_metadata_declarations.log",
+      "sha": "717ce418604b2bc39cb600c1552c243920cc903a",
+      "sha256": "6b761de4aaa36761db7ab817dc0269b5aef6dee80ceedaa0ba0592a2ece4e82a"
+    },
+    {
+      "bytes": 131,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/guest_metadata_payloads.log",
+      "sha": "4aec834c1f6638a0a9f4682a5eb9df7637c7886b",
+      "sha256": "b2169d974eebf7a05505df8649727532420b532230f835dab75f4bb80efed291"
+    },
+    {
+      "bytes": 6723,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/image_generation_publisher.log",
+      "sha": "23a7e56601cc11904e9bf801527ed42757170b1a",
+      "sha256": "5cfca457d3b28cd2c73d9ce7e5261d769eb82e9a5bb0e4647d76076fe44ecd10"
+    },
+    {
+      "bytes": 11249,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/managed_volume_backend_host_controls.log",
+      "sha": "3e5de95d24e8ca16acc07ff151d641d00749f646",
+      "sha256": "a2e91e06786748286c0be6381de260ca06aa003d741125758ce81a10619cb5da"
+    },
+    {
+      "bytes": 8838,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/mldr_exec_transition.log",
+      "sha": "5904aaa3bcff4f291b6c13d7d74463b367839dff",
+      "sha256": "ec50f40f640c76a230ecf4db80e1236f225f932206e7a1efd75314892801fde0"
+    },
+    {
+      "bytes": 11810,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/mldr_xnu_exec_transition.log",
+      "sha": "1b7201988abc5428de4a9ce586849312f4173ec2",
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    {
+      "bytes": 346,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/native_image_publication_control.log",
+      "sha": "4f245d632c8b16fd83804cdbf7086fab442bbab8",
+      "sha256": "ce8e8a8393c15fadef8b359b535d1ec7ab4f9071785274db59e1ca400bd2707f"
+    },
+    {
+      "bytes": 124,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/package_metadata.log",
+      "sha": "6a197366ce419678b7f79d5fb13939111f205297",
+      "sha256": "cdb38ba0f870c686c66791029db262727fa4ee66f5248ce9fb14e88378651c06"
+    },
+    {
+      "bytes": 948,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/package_metadata_triggers.log",
+      "sha": "b6dbde275d91ff1723cb262bac23bb65b2a9cc6f",
+      "sha256": "53d3d13d46a05a163d8d2541d3afba3e0c2e9b394b355b8369cec5fd55839c12"
+    },
+    {
+      "bytes": 30587,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/report.json",
+      "sha": "7b72fcc07bb1aa7e0c9aad34e73a1d696d494a5d",
+      "sha256": "90f340f414c5f06dcb38480c628b18eba7ec716d582e9e7cc92170bbbe1c61fc"
+    },
+    {
+      "bytes": 234885,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/sources-after.json",
+      "sha": "5ae300c0d973c6aa42d764ef2c91abeaf6304b8d",
+      "sha256": "8f90f0699ba4b00dfe755af1007c97653ed3afb4fd2bb8291c310a6488b16a16"
+    },
+    {
+      "bytes": 234885,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/sources-before.json",
+      "sha": "5ae300c0d973c6aa42d764ef2c91abeaf6304b8d",
+      "sha256": "8f90f0699ba4b00dfe755af1007c97653ed3afb4fd2bb8291c310a6488b16a16"
+    },
+    {
+      "bytes": 119,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/upstream_sudo_package_lifecycle.log",
+      "sha": "8293918bf8df061782e5ecd37a231cf619228b34",
+      "sha256": "80cc3a5cc132994528c6428284b522579ae7e92b4aff511bb1d97366621e0f9f"
+    },
+    {
+      "bytes": 114,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/upstream_sudo_saved_id_decision.log",
+      "sha": "54e084c0818b31e9ea8b1b3d506235718c509a00",
+      "sha256": "23a7a2a8082fb0cea24d36304a1e8d37fb1ecf3c0e4115bbad7a88b76a88518b"
+    },
+    {
+      "bytes": 3308,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/upstream_sudo_saved_id_fixture.log",
+      "sha": "aebd92a1bf1fb5ad4998ba8ff96c062dfbc1baa1",
+      "sha256": "856cdeef21e6814f0f6e408aa08f626a309cd958ac0d1958eaf9312822a2995a"
+    },
+    {
+      "bytes": 4463,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/xnu_credential_pairs_client.log",
+      "sha": "5a1847fea391e45db4f5913a9c22db46c796129d",
+      "sha256": "897f39e816b23a4136ec67a41888a3223d86c1104f7c56bf503669d5296fbd6d"
+    },
+    {
+      "bytes": 188,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/xnu_getattrlist_basic_metadata.log",
+      "sha": "35bcaaace8f0415fdc16b71d51230ea01c0592ef",
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f"
+    },
+    {
+      "bytes": 43,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/xnu_metadata_mutations.log",
+      "sha": "33e411b561c80bd24886a37540d62d4de3b83a5e",
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938"
+    },
+    {
+      "bytes": 85,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/xnu_shared_path_operations.log",
+      "sha": "ac657bd0644109c4a28308abcae19e498ebb06a3",
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    {
+      "bytes": 2929,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/xnu_vchroot_ancestor_resolution.log",
+      "sha": "5946d67348e60b3d9e8faf007c5bad42596a6f07",
+      "sha256": "fdfbde06266097a5eed627a5a65357b3309fcd6e953b2d65e1507931613092d5"
+    },
+    {
+      "bytes": 26383,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/focused/xnu_vchroot_object_metadata.log",
+      "sha": "5f8d75fcaf5075bbcb91eccbbd6928740227b31a",
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    },
+    {
+      "bytes": 3223,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/independent-reviews.json",
+      "sha": "f09342ef1c17b11037246f54922e385bf0886c86",
+      "sha256": "6dd8a6f28d5fdc51dcf18ee49ee4e21a3c9d02e13a80d4b8a73a563901201e35"
+    },
+    {
+      "bytes": 9948,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/index.json",
+      "sha": "89ecd1ecb6e6175ef8800878e22b4c2e4d8dca83",
+      "sha256": "a272392f2b739e49574e7e6c66846a802a94a63f5690185f3c1c56acca2c9915"
+    },
+    {
+      "bytes": 3058,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/native-publication-independent-review.json",
+      "sha": "dabbf58d58aa0dca7835215efc396d0190ef38f7",
+      "sha256": "bdf7c996051050fa68d361a7938875b3efaf98c48695e6fe7aff4e69e5726389"
+    },
+    {
+      "bytes": 214,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/registration/CMakeLists.txt",
+      "sha": "fb7e3109a8239657f09618c2781ae7077da89c86",
+      "sha256": "38321af61df338fd06d1733ba2146c9faa228c23d1dbd41467584a3d2aa83a22"
+    },
+    {
+      "bytes": 608,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/registration/acceptance.log",
+      "sha": "93957987b77644ffddc5436ac27f31d93e03adac",
+      "sha256": "656ff2b76573f19b11d55e1503ea16b3efcb5e5acaf20a547f0ba958d92d9206"
+    },
+    {
+      "bytes": 245,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/registration/configure.log",
+      "sha": "da3d60825a45472c2d39147ae357efea823bd372",
+      "sha256": "d2a1b6fb39a8f6ce4d39b42077bcb9ed4aed79dbcb3b88a555a1986183fbd6e9"
+    },
+    {
+      "bytes": 6777,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/registration/ctest.log",
+      "sha": "2a5c96a3f6f112e844eba3f8c32a2e0e9acdaa41",
+      "sha256": "78b5e328fe112aab060c804579819c9eb8b044fb6435cd9516eaa53b91c29d25"
+    },
+    {
+      "bytes": 1706,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/registration/receipt.json",
+      "sha": "93f71f4c8624e2293731f5662867b22a8dd8264f",
+      "sha256": "07e6dded08dba43228e46729cc7c19dc698be71728f653515875b4d3428c0340"
+    },
+    {
+      "bytes": 568,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/registration/registration.cmake",
+      "sha": "be6e42084e79a17bcd352b1a7423d38b5178dd77",
+      "sha256": "17ffa8e1ce47e7c94ed72157deafae97c7d546df1dca4277e895ef31dec176a0"
+    },
+    {
+      "bytes": 4394,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/local-evidence/path-image-composition-2026-12-03/server-publication.json",
+      "sha": "5ae44380e28b9fb21e7bd3bea5a338d0eaead19f",
+      "sha256": "86dd51f166b445483f0697ab83087e70b17861146bb0d613129b21263c4131bc"
+    },
+    {
+      "bytes": 18608,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/managed-volume-backend/README.md",
+      "sha": "e57222b5059049d7666a41d4c75f6fe5980d319f",
+      "sha256": "2cebf7a36e83cb2229117798047895d29cadec0b0a2495dae306def4fe73908a"
+    },
+    {
+      "bytes": 63335,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/managed-volume-backend/probe.c",
+      "sha": "89baf6da5257bcb914baf87f8bc878c01025ad8c",
+      "sha256": "45103167af082f2c6e725d48e9bba7028a8181d79c10124135f41bae969f4937"
+    },
+    {
+      "bytes": 57532,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/managed-volume-backend/run.py",
+      "sha": "d54c4af4034fcb20d59ad3619b36ff613db24e16",
+      "sha256": "531060f8de7d0033407f7f90c804e4e48c3747f4d5c57c64d631d9fdbbcd6ce2"
+    },
+    {
+      "bytes": 66689,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/managed-volume-backend/tests.py",
+      "sha": "b11a0d6bb7a6f3909df1b5bcd66b2bd676b730da",
+      "sha256": "5f679636d16dffdab58bd850a56e51caf73f468259cbe64f5f5f57a85894ba53"
+    },
+    {
+      "bytes": 23792,
+      "mode": "100755",
+      "path": "tools/upstream-sudo/run-local-checks.py",
+      "sha": "c76b390b652422d9a0b0624fb6914b2fbb4c53e9",
+      "sha256": "865402a9f412075adf2a2b585785c65917d3d509e260d659478310128fac35be"
+    },
+    {
+      "bytes": 65629,
+      "mode": "100644",
+      "path": "tools/upstream-sudo/tests/acceptance.py",
+      "sha": "1fe7dd5e8e7754e33ac17424def5a3c7d45db2d9",
+      "sha256": "f2fe22422ba30fd76d20996350d11f37e13dde46804db3497d81dc4060340502"
+    }
+  ],
+  "manifest_sha256": "910a2a550a7e9c1561005dacaa864c24f585dc0990b0282bc2ad9df04bcdd1d8",
+  "old_head": "791ed6fc6d407308c826287540df94df95e9fdd3",
+  "payload": "/workspace/scratch/4f20db6481f9/path-image-root-publish-prepared-tree-payload.json",
+  "repository_local": "/workspace/scratch/8c7f57c41726/darling"
+}

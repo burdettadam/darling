@@ -1,0 +1,27 @@
+{
+  "after": {
+    "commit": "9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be",
+    "files": {
+      ".github/workflows/managed-volume-backend.yaml": "a59ab171729e61b2edd6856f0f1133448b150b07700fc41f6035971b02f0160e",
+      ".gitmodules": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c",
+      "tools/upstream-sudo/managed-volume-backend/README.md": "f0cfeddb59ffdf419ba3f4a76fe118f69403023162073d9f821d2858d298b832",
+      "tools/upstream-sudo/managed-volume-backend/probe.c": "4246d47a7430203ebeb92fc92cccdb62b0e031c52a52f2c732c6678e96e40200",
+      "tools/upstream-sudo/managed-volume-backend/run.py": "e2a0f268570ab429fcd73e869727821a25df2f61684c019d19ce404da8a2c94a",
+      "tools/upstream-sudo/managed-volume-backend/tests.py": "bae93a4f37335fe30b01825096b100c72b4f909a072a728a6358909ac750833d"
+    },
+    "recipe": "The fixed configuration in this exact native probe; not the production launcher recipe"
+  },
+  "before": {
+    "commit": "9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be",
+    "files": {
+      ".github/workflows/managed-volume-backend.yaml": "a59ab171729e61b2edd6856f0f1133448b150b07700fc41f6035971b02f0160e",
+      ".gitmodules": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c",
+      "tools/upstream-sudo/managed-volume-backend/README.md": "f0cfeddb59ffdf419ba3f4a76fe118f69403023162073d9f821d2858d298b832",
+      "tools/upstream-sudo/managed-volume-backend/probe.c": "4246d47a7430203ebeb92fc92cccdb62b0e031c52a52f2c732c6678e96e40200",
+      "tools/upstream-sudo/managed-volume-backend/run.py": "e2a0f268570ab429fcd73e869727821a25df2f61684c019d19ce404da8a2c94a",
+      "tools/upstream-sudo/managed-volume-backend/tests.py": "bae93a4f37335fe30b01825096b100c72b4f909a072a728a6358909ac750833d"
+    },
+    "recipe": "The fixed configuration in this exact native probe; not the production launcher recipe"
+  },
+  "unchanged": true
+}

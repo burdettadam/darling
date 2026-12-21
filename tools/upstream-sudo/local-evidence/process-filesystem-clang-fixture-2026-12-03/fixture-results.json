@@ -1,0 +1,211 @@
+{
+  "commit": "137a49e8017285365ffe375705b0ffd0efee7528",
+  "parent": "851ce5df2307289d3b3b0cf3a71e359110e6017e",
+  "tree": "faadd202c4a8c5d946d1c4834629c53022878a69",
+  "branch": "work/process-filesystem-clang-fixture",
+  "worktree": "/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree",
+  "scope": {
+    "changed_files": 2,
+    "insertions": 15,
+    "deletions": 3,
+    "patch_bytes": 2321,
+    "full_changed_file_bytes": 73505,
+    "production_changed": false,
+    "warning_policy_changed": false,
+    "test_assertions_changed": false
+  },
+  "files": {
+    "tests/host/exec_attempts_test.cpp": {
+      "bytes": 72612,
+      "sha256": "75e0faa705d917c4fe58bf623c161e5ef4137f4a963f20a674db3897865ff480"
+    },
+    "tests/host/process-filesystem-stubs/darlingserver/thread.hpp": {
+      "bytes": 893,
+      "sha256": "b6cff2187cc70e673ec743e5459a3d995927ee5d2319c327d627d24b6e7c7119"
+    }
+  },
+  "preserved_base_failures": {
+    "base": "851ce5df2307289d3b3b0cf3a71e359110e6017e",
+    "results": [
+      {
+        "name": "filesystem-exact-clang",
+        "command": [
+          "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+          "-DDARLING",
+          "-DDSERVER_ASAN=0",
+          "-DDSERVER_EXTENDED_DEBUG=0",
+          "-DDSERVER_SINGLE_THREADED=1",
+          "-DDSERVER_UBSAN=0",
+          "-DPROCESS_FILESYSTEM_DECLARATIONS=\"/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/generated/process_filesystem_declarations.inc\"",
+          "-DPROCESS_FILESYSTEM_LIFECYCLE=\"/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/generated/process_filesystem_lifecycle.inc\"",
+          "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/process-filesystem-stubs",
+          "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/credentials-stubs",
+          "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/../duct-tape/include",
+          "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/../include",
+          "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/../internal-include",
+          "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/include",
+          "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/include",
+          "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/include",
+          "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/internal-include",
+          "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include",
+          "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/startup",
+          "-isystem",
+          "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include",
+          "-isystem",
+          "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include",
+          "-isystem",
+          "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/generated/rpc/include",
+          "-Wno-nullability-completeness",
+          "-Wno-deprecated-declarations",
+          "-Wno-availability",
+          "-Wno-expansion-to-defined",
+          "-Wno-elaborated-enum-base",
+          "-Wno-undef-prefix",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=int-conversion",
+          "-Wno-error=incompatible-function-pointer-types",
+          "-O3",
+          "-pthread",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-attributes",
+          "-Wno-missing-field-initializers",
+          "-std=c++17",
+          "-fsyntax-only",
+          "/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/process_filesystem_test.cpp"
+        ],
+        "returncode": 1,
+        "seconds": 1.329,
+        "bytes": 806,
+        "sha256": "27c3ebe04ed265b4df0efc1e23c94f431a840e7df083a65fa929cda2d15c90b8"
+      },
+      {
+        "name": "exec-clang",
+        "command": [
+          "sh",
+          "tests/run-exec-attempts.sh",
+          "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+        ],
+        "returncode": 1,
+        "seconds": 2.012,
+        "bytes": 607,
+        "sha256": "7c43a83a6166c5378f1273bb4d64013a6cb9d2e16f7758182b1994048411eb6b"
+      }
+    ]
+  },
+  "normal_graph_failure": {
+    "path": "/workspace/scratch/79e0bb195ad2/normal-cli-8775f60/full-normal-cli-8775f60-attempt-1.log",
+    "bytes": 8008,
+    "sha256": "38048c861701e17a743c1d1f3e276d0f95adf6bbbde578a390a37cae0365fdcc"
+  },
+  "passing_evidence": {
+    "after-filesystem-exact-clang": {
+      "command": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "-DDARLING",
+        "-DDSERVER_ASAN=0",
+        "-DDSERVER_EXTENDED_DEBUG=0",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_UBSAN=0",
+        "-DPROCESS_FILESYSTEM_DECLARATIONS=\"/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/generated/process_filesystem_declarations.inc\"",
+        "-DPROCESS_FILESYSTEM_LIFECYCLE=\"/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/generated/process_filesystem_lifecycle.inc\"",
+        "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/process-filesystem-stubs",
+        "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/credentials-stubs",
+        "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/../duct-tape/include",
+        "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/../include",
+        "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/../internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/include",
+        "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/include",
+        "-I/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/startup",
+        "-isystem",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include",
+        "-isystem",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include",
+        "-isystem",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/generated/rpc/include",
+        "-Wno-nullability-completeness",
+        "-Wno-deprecated-declarations",
+        "-Wno-availability",
+        "-Wno-expansion-to-defined",
+        "-Wno-elaborated-enum-base",
+        "-Wno-undef-prefix",
+        "-Wno-error=implicit-function-declaration",
+        "-Wno-error=implicit-int",
+        "-Wno-error=int-conversion",
+        "-Wno-error=incompatible-function-pointer-types",
+        "-O3",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-attributes",
+        "-Wno-missing-field-initializers",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/process_filesystem_test.cpp"
+      ],
+      "returncode": 0,
+      "seconds": 1.284,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "clang-six-target-build": {
+      "command": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-evidence/cmake-build",
+        "-j2",
+        "--target",
+        "dserver_process_filesystem_test",
+        "dserver_open_file_description_test",
+        "dserver_fork_snapshot_test",
+        "dserver_fork_completion_test",
+        "dserver_fork_reservation_test",
+        "dserver_ordinary_lifetime_test"
+      ],
+      "returncode": 0,
+      "seconds": 30.539,
+      "sha256": "15f7d22d1edbae6399f6b10c33b0c7be6354461206c87340cf898fbeae66dfaf",
+      "bytes": 6904
+    },
+    "seven-clang-ctests": {
+      "command": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-evidence/cmake-build",
+        "--output-on-failure",
+        "-R",
+        "^darlingserver_(process_filesystem|open_file_description|fork_snapshot|fork_completion|fork_reservation|ordinary_lifetime|exec_attempts)$",
+        "-j2"
+      ],
+      "returncode": 0,
+      "seconds": 4.951,
+      "sha256": "0ad1a4905594e16d87b31f49d0031feb9b766e34fd5161b4b551162dca10bc0e",
+      "bytes": 1147
+    },
+    "exec-clang-after-explicit-exception": {
+      "command": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-evidence/cmake-build",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^darlingserver_exec_attempts$"
+      ],
+      "returncode": 0,
+      "seconds": 5.156,
+      "sha256": "8800e26b63ebd8b2ede1746e6da6ceac98b5732679389b04d9c22a68599edd4b",
+      "bytes": 14186,
+      "source_manifest_sha256": "5a2f5b04dc0a4a51b5fe6084716e4da333272645e143d5cbc8e86a6a56e0baec"
+    }
+  },
+  "validation_source_scope": "The six unaffected binaries retain the seven-suite result. Only the explicit <exception> include changed afterward; the affected exec suite was recompiled and passed 147 checks with the same normal Clang.",
+  "qualification": "Host fixture compile and lifecycle controls only. This does not establish full normal graph completion, guest runtime behavior, native fork activation, or privilege behavior.",
+  "publication": "Local commit only; parent publishes independently."
+}

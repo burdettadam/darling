@@ -1,0 +1,74 @@
+{
+  "kind": "observed-private-installed-namespace",
+  "stage": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/stage-normal-cli-1d8f70d-attempt-1",
+  "lower": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/stage-normal-cli-1d8f70d-attempt-1/usr/libexec/darling",
+  "receipt": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/stage-normal-cli-1d8f70d-attempt-1.json",
+  "receipt_sha256": "c0527ad7b88ac7392a8651a35ca45268272e5d9df5396234d602ddf4fdf268f2",
+  "entries": 11847,
+  "types": {
+    "directory": 993,
+    "file": 9578,
+    "symlink": 1276
+  },
+  "unique_native_objects_including_root": 11848,
+  "hardlink_alias_groups": 0,
+  "hardlink_alias_savings": 0,
+  "regular_file_logical_bytes": 269552627,
+  "unique_regular_file_bytes": 269552627,
+  "declared_paths": 523,
+  "catalogs": [
+    {
+      "name": "cli.json",
+      "component": "cli",
+      "sha256": "157f8546155a0e094c36a9423eef91163264096f20c487d3bef3052befc2a8aa",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 26
+    },
+    {
+      "name": "cli_gui_common.json",
+      "component": "cli_gui_common",
+      "sha256": "190b3b3bc35be685d8968e7fa4cc1dbce246c0a56b703ecfe664b86ce9f425ea",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 377
+    },
+    {
+      "name": "core.json",
+      "component": "core",
+      "sha256": "3097439e672ba04e8f707d3b1428c3ee77f8a59961b2409ab3beefebb66f6eb0",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 99
+    },
+    {
+      "name": "core_native.json",
+      "component": "core_native",
+      "sha256": "70c1a3fd921759a46e977c6d7d11b6860a1ea72e144f329dbbcd9cd6acabd336",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 3
+    },
+    {
+      "name": "system.json",
+      "component": "system",
+      "sha256": "b1b96ee0e2b635eae0439e1e758952baa4c660cee05ad137a12675650b709645",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 18
+    }
+  ],
+  "undeclared_paths": 11324,
+  "declarations_absent_from_stage": 0,
+  "duplicate_declarations": 0,
+  "shape_mismatches": 0,
+  "image_entry_limit": 4096,
+  "authority_object_limit": 1024,
+  "fits_image_entry_limit": false,
+  "fits_authority_object_limit": false,
+  "native_ownership_is_guest_policy": false,
+  "complete_guest_metadata": false,
+  "published_generation": false,
+  "guest_execution": false,
+  "runtime_qualified": false
+}

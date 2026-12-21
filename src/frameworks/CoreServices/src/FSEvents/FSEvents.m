@@ -18,8 +18,12 @@
 */
 
 #include <FSEvents/FSEvents.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/mount.h>
+#include <sys/stat.h>
+#include <time.h>
 #import "FSEventsImpl.h"
 
 FSEventStreamRef FSEventStreamCreate(
@@ -32,13 +36,31 @@ FSEventStreamRef FSEventStreamCreate(
 		FSEventStreamCreateFlags flags)
 {
 	return (FSEventStreamRef) [[FSEventsImpl alloc] initWithPaths: (NSArray*)pathsToWatch
+									device: 0
+									mountPath: nil
+									sinceWhen: sinceWhen
 									latency: latency
 									flags: flags
 									context: context
 									callback: callback];
 }
 
-extern FSEventStreamRef FSEventStreamCreateRelativeToDevice(
+// The mount point of the file system on the device, or nil if there is none.
+static NSString* mountPathForDevice(dev_t device)
+{
+	struct statfs* mounts = NULL;
+	const int count = getmntinfo(&mounts, MNT_NOWAIT);
+
+	for (int i = 0; i < count; i++)
+	{
+		struct stat st;
+		if (stat(mounts[i].f_mntonname, &st) == 0 && st.st_dev == device)
+			return [NSString stringWithUTF8String: mounts[i].f_mntonname];
+	}
+	return nil;
+}
+
+FSEventStreamRef FSEventStreamCreateRelativeToDevice(
 		CFAllocatorRef allocator,
 		FSEventStreamCallback callback,
 		FSEventStreamContext *context,
@@ -48,8 +70,23 @@ extern FSEventStreamRef FSEventStreamCreateRelativeToDevice(
 		CFTimeInterval latency,
 		FSEventStreamCreateFlags flags)
 {
-	printf("STUB %s\n", __PRETTY_FUNCTION__);
-    return nil;
+	// A device that is not listed as mounted still gets a stream, which reports nothing, as on macOS
+	// (black-box observation, 10.14.4 and 26.7.3).
+	NSString* mountPath = mountPathForDevice(deviceToWatch);
+
+	return (FSEventStreamRef) [[FSEventsImpl alloc] initWithPaths: (NSArray*)pathsToWatchRelativeToDevice
+									device: deviceToWatch
+									mountPath: mountPath
+									sinceWhen: sinceWhen
+									latency: latency
+									flags: flags
+									context: context
+									callback: callback];
+}
+
+dev_t FSEventStreamGetDeviceBeingWatched(ConstFSEventStreamRef streamRef)
+{
+	return [((FSEventsImpl*) streamRef) deviceBeingWatched];
 }
 
 CFArrayRef FSEventStreamCopyPathsBeingWatched(ConstFSEventStreamRef streamRef)
@@ -128,17 +165,39 @@ void FSEventStreamUnscheduleFromRunLoop(FSEventStreamRef streamRef, CFRunLoopRef
 												mode: runLoopMode];
 }
 
-// Event IDs are drawn from one counter shared by every stream of the process, and increase
-// monotonically. The counter starts above zero. It holds the last ID handed out.
-static uint64_t g_lastEventID = 1;
+// Event IDs are drawn from one counter shared by every stream of the process,
+// and increase monotonically. Seeding from the current wall-clock time in
+// microseconds avoids colliding with literal low IDs (such as 0 or 1) and with
+// event IDs persisted by earlier processes on a system with no persistent
+// event log.
+static uint64_t g_lastEventID __attribute__((aligned(8))) = 0;
+
+static void _FSEventsInitEventID(void)
+{
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		struct timespec ts;
+		uint64_t seed = 2;
+		if (clock_gettime(CLOCK_REALTIME, &ts) == 0 && ts.tv_sec > 0 && ts.tv_nsec >= 0 &&
+			(uint64_t) ts.tv_sec < (UINT64_MAX >> 1) / 1000000ULL)
+		{
+			uint64_t usec = (uint64_t) ts.tv_sec * 1000000ULL + (uint64_t) (ts.tv_nsec / 1000ULL);
+			if (usec >= 2 && usec < (UINT64_MAX >> 1))
+				seed = usec;
+		}
+		__atomic_store_n(&g_lastEventID, seed, __ATOMIC_RELEASE);
+	});
+}
 
 __attribute__((visibility("hidden"))) uint64_t _FSEventsAllocateEventID(void)
 {
+	_FSEventsInitEventID();
 	return __atomic_add_fetch(&g_lastEventID, 1, __ATOMIC_RELAXED);
 }
 
 FSEventStreamEventId FSEventsGetCurrentEventId(void)
 {
+	_FSEventsInitEventID();
 	return __atomic_load_n(&g_lastEventID, __ATOMIC_RELAXED);
 }
 

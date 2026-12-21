@@ -53,12 +53,42 @@ struct qt_mov_track_info {
     uint32_t handler_manufacturer; /* hdlr component manufacturer, 0 if absent */
     uint8_t handler_name[256];     /* hdlr counted component name, empty if absent */
     int enabled;               /* tkhd flag 0x1; 0 without a track header */
+    uint64_t track_duration;   /* tkhd duration, movie time units */
+    int has_track_duration;   /* distinguishes a recorded zero from absence */
+    uint64_t media_duration;   /* mdhd duration, media time units, when has_media */
+    int edit_list;             /* QT_MOV_EDITS_* */
+    uint32_t edit_count;       /* entries, when edit_list is QT_MOV_EDITS_PRESENT */
+};
+
+/* Edit list of a track (trak/edts/elst). */
+enum qt_mov_edits_state {
+    QT_MOV_EDITS_NONE = 0,        /* no edit list: the media plays from 0 */
+    QT_MOV_EDITS_PRESENT = 1,     /* one version 0 edit list */
+    QT_MOV_EDITS_UNSUPPORTED = 2, /* several lists, or another version */
+    QT_MOV_EDITS_BAD = 3          /* truncated or inconsistent atoms */
 };
 
 __attribute__((visibility("hidden")))
 int qt_mov_list_tracks(const void *data, size_t length,
                            struct qt_mov_track_info *tracks,
                            size_t capacity, size_t *count);
+
+/* Entry of a version 0 edit list (QTFF, Edit List Atoms): track duration
+ * in movie time units, media start time (-1 for an empty edit) and 16.16
+ * media rate. */
+struct qt_mov_edit_entry {
+    uint32_t duration;
+    int32_t media_time;
+    int32_t rate;
+};
+
+/* Copy the edit list entries of the track at index (0-based, in the order
+ * of qt_mov_list_tracks), whose edit_list is QT_MOV_EDITS_PRESENT. The
+ * outputs are unchanged on failure. */
+__attribute__((visibility("hidden")))
+int qt_mov_track_edits(const void *data, size_t length, size_t index,
+                       struct qt_mov_edit_entry *entries, size_t capacity,
+                       size_t *count);
 
 
 enum qt_mov_pcm_status {
@@ -74,10 +104,10 @@ enum qt_mov_pcm_status {
 };
 
 struct qt_mov_pcm_info {
-    uint32_t format;          /* 'twos' (big-endian) or 'sowt' (little-endian) */
+    uint32_t format;          /* 'raw ' (unsigned 8-bit), 'twos' or 'sowt' */
     uint32_t sample_rate;     /* Hz, integer part of the 16.16 description rate */
     uint16_t channels;        /* 1 or 2, interleaved */
-    uint16_t bits_per_sample; /* 16 */
+    uint16_t bits_per_sample; /* 8 or 16 */
     uint32_t frame_count;     /* media samples, one sample frame each */
     size_t byte_count;        /* bytes copied to the destination */
 };

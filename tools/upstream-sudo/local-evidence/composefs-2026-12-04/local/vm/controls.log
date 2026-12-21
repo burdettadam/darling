@@ -1,0 +1,22 @@
+PASS Cargo hardlinked output has a bounded stable ordinary read
+PASS fresh probe handoff has exactly one link
+PASS copied loader and eight linked libraries execute the real probe profile
+PASS complete synthetic input schema accepted
+PASS source digest substitution
+PASS unlisted build input
+PASS runtime path escape
+PASS runtime loader substitution
+PASS dependency feature promotion
+PASS unfixed kernel
+PASS completed investigation preserves blocked candidate
+PASS blocked identity cannot claim candidate support
+PASS blocked identity cannot claim adoption
+PASS missing cleanup cannot complete
+PASS runtime qualification cannot promote
+PASS runtime digest cannot change
+PASS consistent supported candidate schema accepted without promotion
+PASS nonadoptable candidate cannot claim support
+PASS shared preparation adapter stages exact runtime and selects verity without default-metacopy gate
+PASS preparation extras cannot stage twice
+PASS missing fs-verity config refuses
+{"passed": true, "controls": 21, "receipt": "/workspace/scratch/38e1d250c8b3/composefs-vm-local/controls.json"}

@@ -1,0 +1,105 @@
+{
+  "kind": "independent-final-composition-report-consistency-review",
+  "status": "APPROVED_AFTER_CORRECTION",
+  "blocking_findings": [],
+  "reports": [
+    {
+      "path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/TYPED-RESUME-AND-CLI-RESULTS-2026-12-03.md",
+      "sha256": "9830c4eabef1c3681a8775b2958e0826cdf3e61c02971bb8f6883cd3183cd550",
+      "relative_links_verified": 5
+    },
+    {
+      "path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/CONTINUATION-APPROVED-DEVELOPMENT-2026-12-03.md",
+      "sha256": "cbcd934096080597fd79f3d5a841af1537da4fa7e557fce198c67d19cc1b9d91",
+      "relative_links_verified": 31
+    }
+  ],
+  "evidence_index": {
+    "path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/local-evidence/typed-resume-and-cli-metadata-2026-12-03/index.json",
+    "sha256": "4108bbd084a7f51493a28762cec5293342b9074bdd6b17e596dbc0efa84ef1c6",
+    "payload_files": 537,
+    "payload_bytes": 5283281,
+    "all_payload_sizes_and_hashes_verified": true,
+    "all_payloads_indexed": true
+  },
+  "resolved_finding": {
+    "file": "CONTINUATION-APPROVED-DEVELOPMENT-2026-12-03.md",
+    "problem": "Initial wording incorrectly generalized all publication failures to an active checkpoint.",
+    "correction_verified": "Failures after active-record replacement retain that active checkpoint; earlier failures preserve the prior on-disk state and any observed pending residue.",
+    "production_or_test_changes": false
+  },
+  "focused": {
+    "passed": 52,
+    "unique_driver_names": 52,
+    "seconds": 94.781,
+    "source_stable": true,
+    "source_counts": {
+      ".": 319,
+      "src/external/darlingserver": 323,
+      "src/external/xnu": 558
+    },
+    "source_tuple": {
+      ".": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "src/external/darlingserver": "269a47bd37216f9e657ecfa5159e15486fccb546",
+      "src/external/xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb"
+    },
+    "full_build": false,
+    "guest_execution": false,
+    "runtime_qualified": false
+  },
+  "acceptance": {
+    "passed": 76,
+    "outer_seconds": 3.729,
+    "stable_inputs": 7
+  },
+  "unit_counts_consistent": {
+    "new_cli_entries": 110,
+    "five_tool": 5,
+    "xcselect": 105,
+    "declaration_methods": 65,
+    "resume_python": 54,
+    "resume_compiled": 151,
+    "resume_regressions": [
+      232,
+      105,
+      157,
+      143
+    ]
+  },
+  "server_publication": {
+    "commit": "269a47bd37216f9e657ecfa5159e15486fccb546",
+    "parent": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+    "tree": "eff6c1a24ae54ee27acadc27b2b7e0783201e909",
+    "verified_against_local_commit_object": true
+  },
+  "closed_normal_build_checkpoint": {
+    "attempts": 4,
+    "all_four_observed_failures_preserved": true,
+    "source_tuple": {
+      "root": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "tree": "1bbf27eb8490d478af8a8d458d451794f3d86694",
+      "server": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+      "xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+      "root_status": ""
+    },
+    "attempt_5_and_later_excluded": true,
+    "source_pins_and_selected_lfs_are_not_claimed_complete_image_closure": true,
+    "targeted_success_times_verified": {
+      "darling-coredump": 1.829,
+      "migcom": 2.881,
+      "system_dyld_obj": 11.446
+    },
+    "staged_installation": false,
+    "guest_execution": false
+  },
+  "independent_review_copies_match_originals": true,
+  "qualification_distinctions": [
+    "Unit CTest/sanitizer controls versus broader focused host composition are kept separate.",
+    "Execution root HEAD1d8 plus edits is distinguished from later root publication and published server269a.",
+    "Whole normal build/install, native-owner protection, authenticated public adapters, saved-ID guest execution, sudo and package runtime gates remain open.",
+    "Bounded47/147-entry fixtures do not qualify whole-image capacity.",
+    "Held follow-on drafts remain excluded; the indexed published baseline StackPool log is not a retry or implementation of the held follow-on."
+  ],
+  "repository_mutations_by_reviewer": false,
+  "tests_executed_by_reviewer": false
+}

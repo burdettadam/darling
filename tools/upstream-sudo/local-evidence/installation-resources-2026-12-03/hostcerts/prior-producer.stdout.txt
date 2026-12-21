@@ -1,0 +1,20 @@
+test_actual_producer_keeps_native_outputs_and_authors_six_objects (__main__.HostcertsMetadata.test_actual_producer_keeps_native_outputs_and_authors_six_objects) ... FAIL
+
+======================================================================
+FAIL: test_actual_producer_keeps_native_outputs_and_authors_six_objects (__main__.HostcertsMetadata.test_actual_producer_keeps_native_outputs_and_authors_six_objects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-hostcerts-metadata.py", line 168, in test_actual_producer_keeps_native_outputs_and_authors_six_objects
+    self.assertEqual(set(records), set(PARENTS) | set(OUTPUTS))
+AssertionError: Items in the second set but not the first:
+'usr/libexec/darling-hostcerts/certsTable.data'
+'usr/libexec/darling-hostcerts/certsIndex.data'
+'usr/libexec/darling-hostcerts/cert.pem'
+'usr/libexec/darling-hostcerts'
+'System/Library/LaunchDaemons/org.darlinghq.hostcerts.plist'
+'usr/libexec/darling-hostcerts-import'
+
+----------------------------------------------------------------------
+Ran 1 test in 1.028s
+
+FAILED (failures=1)

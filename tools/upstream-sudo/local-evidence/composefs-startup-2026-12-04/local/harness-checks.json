@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "tools/upstream-sudo/composefs-backing/test-vm-contract.py"
+      ],
+      "elapsed_seconds": 1.898,
+      "exit_code": 0,
+      "stderr": "...............s\n----------------------------------------------------------------------\nRan 16 tests in 1.789s\n\nOK (skipped=1)\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "tools/upstream-sudo/composefs-backing/test-startup-contract.py"
+      ],
+      "elapsed_seconds": 0.259,
+      "exit_code": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.095s\n\nOK\n",
+      "stdout": ""
+    }
+  ],
+  "root_parent": "6423317e746376484f66b13305f523b5c97aa1a6",
+  "scope": "Local VM/receipt and staged process protocol checks; no native mounts or guest qualification",
+  "source_after": {
+    ".github/workflows/composefs-authority-vm.yaml": "6e2a2c0163c6e40f8f61476079ce28fbbdbb9b9e2d8de98de8db26ca30279008",
+    "tools/upstream-sudo/composefs-backing/README.md": "e2fbfb7dfd5b0a6cb0d972f64c1e06c8b978b79ae9bbe8f6225af160e701f87f",
+    "tools/upstream-sudo/composefs-backing/authority.py": "c7edf4171953ca9d0b55ddaf57eeb5dd85c1673c9a15f9f21534e5e6af757341",
+    "tools/upstream-sudo/composefs-backing/run.py": "a72ac6743743880ac30c02ea285028dee57770be2d9dfb02a551b0e8e472242f",
+    "tools/upstream-sudo/composefs-backing/startup.py": "2a7118b5e222a2d0dfd72abe49d885e6c34d32087d624a1cc4caa2a8bf40dd97",
+    "tools/upstream-sudo/composefs-backing/test-startup-contract.py": "6cd27815c31474d2dfa58991072641988960707c3bec68b6466e901663e6599a",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py": "7f7b27c22117463c08e0eb58902f2341ec7c93e2c76b3e1c8b1e6c5d23e227d8",
+    "tools/upstream-sudo/composefs-backing/vm-guest.py": "e1a7b2e6e54143305617f8a30aa7c09404303d402d8d75043f10fd13e1edb984",
+    "tools/upstream-sudo/composefs-backing/vm-prepare.py": "524dc47176ef6fa22911fd9a961d0c821101a5f342595a6a6e10630414fe9b0f",
+    "tools/upstream-sudo/composefs-backing/vm-run.py": "ac48228afae5f71b16b78d5a63c7cab9696ecef9cc575b68eabc3a11e5c7cc9d"
+  },
+  "source_before": {
+    ".github/workflows/composefs-authority-vm.yaml": "6e2a2c0163c6e40f8f61476079ce28fbbdbb9b9e2d8de98de8db26ca30279008",
+    "tools/upstream-sudo/composefs-backing/README.md": "e2fbfb7dfd5b0a6cb0d972f64c1e06c8b978b79ae9bbe8f6225af160e701f87f",
+    "tools/upstream-sudo/composefs-backing/authority.py": "c7edf4171953ca9d0b55ddaf57eeb5dd85c1673c9a15f9f21534e5e6af757341",
+    "tools/upstream-sudo/composefs-backing/run.py": "a72ac6743743880ac30c02ea285028dee57770be2d9dfb02a551b0e8e472242f",
+    "tools/upstream-sudo/composefs-backing/startup.py": "2a7118b5e222a2d0dfd72abe49d885e6c34d32087d624a1cc4caa2a8bf40dd97",
+    "tools/upstream-sudo/composefs-backing/test-startup-contract.py": "6cd27815c31474d2dfa58991072641988960707c3bec68b6466e901663e6599a",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py": "7f7b27c22117463c08e0eb58902f2341ec7c93e2c76b3e1c8b1e6c5d23e227d8",
+    "tools/upstream-sudo/composefs-backing/vm-guest.py": "e1a7b2e6e54143305617f8a30aa7c09404303d402d8d75043f10fd13e1edb984",
+    "tools/upstream-sudo/composefs-backing/vm-prepare.py": "524dc47176ef6fa22911fd9a961d0c821101a5f342595a6a6e10630414fe9b0f",
+    "tools/upstream-sudo/composefs-backing/vm-run.py": "ac48228afae5f71b16b78d5a63c7cab9696ecef9cc575b68eabc3a11e5c7cc9d"
+  },
+  "source_stable": true
+}

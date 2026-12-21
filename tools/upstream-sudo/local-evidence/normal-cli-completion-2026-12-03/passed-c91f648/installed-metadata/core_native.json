@@ -1,0 +1,12 @@
+{
+  "format":1,
+  "kind":"darling-guest-metadata-declarations",
+  "component":"core_native",
+  "coverage":"partial",
+  "runtime_admitted":false,
+  "entries":[
+    {"path":"usr/libexec/darling/mldr","type":"file","uid":0,"gid":0,"mode":"0755"},
+    {"path":"bin/mldr","type":"file","uid":0,"gid":0,"mode":"0755"},
+    {"path":"bin/darling-binfmt","type":"file","uid":0,"gid":0,"mode":"0755"}
+  ]
+}

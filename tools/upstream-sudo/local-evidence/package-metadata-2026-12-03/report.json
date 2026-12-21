@@ -1,0 +1,47 @@
+{
+  "actual_Darling_package_qualified": false,
+  "checks": {
+    "helper_and_maintainer_scripts": 25,
+    "native_dpkg_triggers": 5,
+    "payload_regression": 31
+  },
+  "debhelper_staging": "not executed: required native debhelper unavailable",
+  "duration_seconds": 14.657,
+  "format": 1,
+  "guest_executed": false,
+  "kind": "normal-package-metadata-controls",
+  "native_target_dependencies_qualified": false,
+  "results": [
+    {
+      "executed": true,
+      "exit_code": 0,
+      "log": "package-metadata.log",
+      "log_sha256": "16b1d7dce27f0bc899f4522c5ae8444a9269c1b4fb9f07ff2b7234af268d1b42",
+      "name": "package-metadata"
+    },
+    {
+      "executed": true,
+      "exit_code": 0,
+      "log": "package-triggers.log",
+      "log_sha256": "f99f70648e000c126c35079341f01c920e7bf9d91d0351b6ac65dfa4cf53b033",
+      "name": "package-triggers"
+    },
+    {
+      "executed": true,
+      "exit_code": 0,
+      "log": "payload-regression.log",
+      "log_sha256": "d135f519a3710036397d1c5abc555a0dbaa75098525f6f764d008f9556e23144",
+      "name": "payload-regression"
+    },
+    {
+      "executed": false,
+      "exit_code": 77,
+      "log": "debhelper-staging.log",
+      "log_sha256": "dddf98489fac08737a4788acaf7979d34a369f92695fd3b2991dceb5019f617e",
+      "name": "debhelper-staging"
+    }
+  ],
+  "runtime_qualified": false,
+  "source_count": 15,
+  "source_stable": true
+}

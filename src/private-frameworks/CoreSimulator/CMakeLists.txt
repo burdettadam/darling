@@ -6,7 +6,7 @@ remove_sdk_framework(CoreSimulator
 )
 
 set(DYLIB_COMPAT_VERSION "1.0.0")
-set(DYLIB_CURRENT_VERSION "885.2.0")
+set(DYLIB_CURRENT_VERSION "1051.17.8")
 
 set(FRAMEWORK_VERSION "A")
 
@@ -32,6 +32,7 @@ add_framework(CoreSimulator
 		src/SimIdentityDevice.m
 		src/SimDiskImageIdentifier.m
 		src/SimMachPortServer.m
+		src/SimMachPort.m
 		src/SimDeviceIOServer.m
 		src/SimDevice.m
 		src/SimDeviceType.m
@@ -55,6 +56,7 @@ add_framework(CoreSimulator
 		src/SimDeviceNotificationManager.m
 		src/SimLegacyHIDDefaultDescriptorState.m
 		src/SimDiskImageManager.m
+		src/SimUsageTracker.m
 		src/SimAudioHostRouteDescriptorState.m
 		src/SimLibLaunchInstance.m
 		src/SimIdentityClient.m
@@ -87,6 +89,7 @@ add_framework(CoreSimulator
 		src/NSArray+SimPasteboardItem.m
 		src/NSString+SimPasteboardItem.m
 		src/NSPasteboardItem+SimPasteboardItem.m
+		src/SimConstants.m
 		src/CoreSimulator.m
 
 	DEPENDENCIES

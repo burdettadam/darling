@@ -1,0 +1,20 @@
+Internal ctest changing into directory: /workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-evidence/cmake-build
+Test project /workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-evidence/cmake-build
+    Start 15: darlingserver_fork_reservation
+    Start 16: darlingserver_fork_completion
+1/7 Test #16: darlingserver_fork_completion .........   Passed    0.00 sec
+    Start 17: darlingserver_fork_snapshot
+2/7 Test #15: darlingserver_fork_reservation ........   Passed    0.01 sec
+    Start 49: darlingserver_ordinary_lifetime
+3/7 Test #49: darlingserver_ordinary_lifetime .......   Passed    0.01 sec
+    Start 72: darlingserver_process_filesystem
+4/7 Test #17: darlingserver_fork_snapshot ...........   Passed    0.01 sec
+    Start 73: darlingserver_open_file_description
+5/7 Test #73: darlingserver_open_file_description ...   Passed    0.21 sec
+    Start 74: darlingserver_exec_attempts
+6/7 Test #72: darlingserver_process_filesystem ......   Passed    0.22 sec
+7/7 Test #74: darlingserver_exec_attempts ...........   Passed    4.70 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   4.94 sec

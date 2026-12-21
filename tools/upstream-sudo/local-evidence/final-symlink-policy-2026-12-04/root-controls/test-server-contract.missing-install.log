@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/composefs-backing/test-server-contract.py", line 25, in <module>
+    api = load('composefs_server_contract', HERE / 'server.py')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/composefs-backing/test-server-contract.py", line 21, in load
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/composefs-backing/server.py", line 32, in <module>
+    startup = load('composefs_actual_server_startup', HERE / 'startup.py')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/composefs-backing/server.py", line 28, in load
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/composefs-backing/startup.py", line 44, in <module>
+    selector_author = load('composefs_startup_selector_author', HERE.parents[1] / 'install' / 'select-composefs-installation.py')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/composefs-backing/startup.py", line 39, in load
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1190, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/ad610829ee8d/root-open-policy/tools/install/select-composefs-installation.py'

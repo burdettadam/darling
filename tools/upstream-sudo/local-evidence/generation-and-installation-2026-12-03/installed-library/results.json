@@ -1,0 +1,175 @@
+{
+  "format": 1,
+  "kind": "darling-installed-library-metadata-local-results",
+  "date": "2026-12-03",
+  "predecessor": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "result": "ready-for-independent-review-and-integration",
+  "scope": {
+    "owned_repository_files": 31,
+    "existing_files": 27,
+    "new_files": 4,
+    "owned_final_bytes": 111998,
+    "new_file_bytes": 50554,
+    "root_producer_files": 25,
+    "root_library_outputs": 26,
+    "selected_generated_wrapper_outputs": 1,
+    "literal_library_aliases": 2,
+    "shared_directories": 4,
+    "newly_authored_reference_profile_entries": 33,
+    "private_fixture_entries_with_existing_base": 75,
+    "private_fixture_regular_files": 27,
+    "source_snapshot": "final-source",
+    "owned_file_manifest": "scope.json"
+  },
+  "reference_profile": {
+    "COMPONENTS": "cli",
+    "DARLING_ARCHS": "x86_64",
+    "DARLING_BUILD_MACHO": true,
+    "CMAKE_BUILD_TYPE": "Release",
+    "note": "Source selection for the bounded family; the native fixtures do not configure or build the complete normal image."
+  },
+  "policy": {
+    "library_uid": 0,
+    "library_gid": 0,
+    "library_mode": "0755",
+    "alias_mode": "0777",
+    "directory_mode": "0755",
+    "directory_components": {
+      "usr/lib": "core",
+      "usr/lib/system": "core",
+      "usr/lib/darling": "core",
+      "usr/lib/native": "cli_gui_common"
+    },
+    "namespace": "literal physical paths; no guest-alias normalization",
+    "source_of_policy": "explicit project installation declarations, never native identity or mode",
+    "native_permission_change": "The exact predecessor controls observed library mode 0644. The migrated calls explicitly choose 0755 for both installed library permissions and intended guest metadata."
+  },
+  "current": {
+    "receipt": "current.json",
+    "log": "current.log",
+    "methods_passed": 17,
+    "methods_total": 17,
+    "unittest_seconds": 17.488,
+    "elapsed_seconds": 17.663754897999752,
+    "frozen_inputs": 44,
+    "source_stable": true,
+    "diff_check_exit": 0
+  },
+  "predecessor_controls": {
+    "receipt": "baseline.json",
+    "log": "baseline.log",
+    "methods_total": 3,
+    "unsuccessful_methods": 3,
+    "assertion_failure_events": 7,
+    "errors": 0,
+    "elapsed_seconds": 3.2536367990032886,
+    "source_stable": true,
+    "exact_predecessor_files": 27,
+    "new_files_absent_at_predecessor": [
+      "cmake/darling_install_library.cmake",
+      "cmake/darling_library_directories.cmake",
+      "tests/installed-library-metadata.py",
+      "tools/install/installed-library-metadata.md"
+    ],
+    "method": "Current test driver and unchanged declaration/parser modules, executing exact predecessor producer/root integration blocks; new installation API is not invoked by those predecessor blocks.",
+    "observations": [
+      "Core and non-x86 CLI fixture catalogs remained at 42 entries instead of the expected 58 and 74.",
+      "Full and selected-component library checks observed 0644 instead of the newly explicit 0755.",
+      "The complete-plan selection refused CLI because no CLI declaration catalog existed."
+    ],
+    "unaffected_control": "The Mach-O-disabled 42-entry base subcase still passed."
+  },
+  "historical_candidates": [
+    {
+      "receipt": "first-run-setup-failure.json",
+      "tests_executed": false,
+      "reason": "Evidence inventory initially named a nonexistent publisher file; corrected to publish-image-generation.py before test execution."
+    },
+    {
+      "receipt": "candidate-first.json",
+      "log": "candidate-first.log",
+      "source": "candidate-first-source",
+      "methods": 15,
+      "passed_methods": 10,
+      "unsuccessful_methods": 5,
+      "failure_events": 11,
+      "source_stable": true,
+      "reason": "Fixture root extraction matched generate_architecture() in a comment and included unrelated root setup. Fixed only the fixture boundary."
+    },
+    {
+      "receipt": "candidate-second.json",
+      "log": "candidate-second.log",
+      "source": "candidate-second-source",
+      "methods": 16,
+      "passed_methods": 14,
+      "unsuccessful_methods": 2,
+      "failure_events": 2,
+      "source_stable": true,
+      "reason": "The new 3.13 control exposed CMP0087 directory-end semantics; the helper was corrected to generated literal guard dispatch. The complete fixture also finalized its plan before catalogs; ordering and the ancestor-specific assertion were corrected."
+    },
+    {
+      "receipt": "candidate-third.json",
+      "log": "candidate-third.log",
+      "source": "candidate-third-source",
+      "methods": 17,
+      "passed_methods": 16,
+      "unsuccessful_methods": 1,
+      "error_events": 1,
+      "source_stable": true,
+      "reason": "Exact envelope rejection found neighboring xcselect compiler-shim aliases accidentally included in the library-only fixture. They are separate unauthored outputs; fixture extraction was corrected without changing any namespace check.",
+      "namespace_receipt": "candidate-third-namespace.json",
+      "declared_entries": 75,
+      "observed_entries": 77,
+      "unknown_paths": [
+        "usr/bin/c++",
+        "usr/bin/cc"
+      ]
+    }
+  ],
+  "important_controls": [
+    "Actual target installs in full and each selected component, comparing bytes to built native stand-ins.",
+    "Real selected wrap_elf custom generation using a small native generator, including a custom destination.",
+    "Native install UID/GID remain the ordinary installer while intended guest identity is 0:0.",
+    "Literal gcc_s and libsandbox targets; final envelope rejects changed literal targets and extra namespace entries.",
+    "Final filename/Debug postfix differences and late version/header/resource properties refuse before copying.",
+    "3.13 first inclusion and a 3.13 reset after declaration both exercise success and mismatch refusal with build paths containing spaces.",
+    "Unknown, path-like, semicolon-bearing and quoted installation configurations cannot select an include pathname.",
+    "Repeated/foreign path and parent owners retain global duplicate/ancestry refusals.",
+    "Macho, CLI and xtrace architecture selections preserve absent entries; uninstalled first-pass build targets are not declared.",
+    "One target installed at two paths creates independently declared files; equal contents do not imply a hard-link group.",
+    "A private 75-entry composition passes the existing complete envelope with all runtime/production qualification flags false."
+  ],
+  "tools_observed_after_execution": {
+    "cmake": "4.5.1",
+    "cmake_path": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+    "gcc": "Debian 14.2.0-19, 14.2.0",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "uid": 1000,
+    "gid": 1000,
+    "claim": "Version observations after execution, not a toolchain stability receipt."
+  },
+  "integration": {
+    "driver": "tests/installed-library-metadata.py",
+    "ctest_and_host_check_name": "installed_library_metadata",
+    "root_helper_include": "include(darling_install_library) beside darling_guest_metadata",
+    "root_directory_owner": "include(darling_library_directories) and darling_install_guest_library_directories() immediately after generate_architecture()",
+    "registration_owner": "parent agent",
+    "index_mutations_performed": false,
+    "commits_or_pushes_performed": false
+  },
+  "limits": [
+    "The complete normal image is not authored or built by this unit; catalogs remain partial and runtime_unadmitted.",
+    "Only the selected library installation family and existing base are in the private complete fixture; adjacent xcselect tools/aliases and the xtrace script remain separate producers.",
+    "External library/tool producers and additional generated/debug resources need independent source-bound authoring.",
+    "Shared framework ownership is being handled in a separate parent-owned unit and is not claimed here.",
+    "The separate source hydration/toolchain work is not qualified by these native installation fixtures.",
+    "No native-root publication, guest run, unchanged sudo, saved-ID, package lifecycle or production activation qualification.",
+    "No hosted CI, privileged install, held libkqueue or StackPool inspection/retry, upstream communication, staging, commit or push."
+  ],
+  "public_documentation": [
+    "https://cmake.org/cmake/help/latest/command/install.html",
+    "https://cmake.org/cmake/help/latest/manual/cmake-generator-expressions.7.html#genex:TARGET_FILE_NAME",
+    "https://cmake.org/cmake/help/latest/policy/CMP0087.html",
+    "https://cmake.org/cmake/help/latest/command/file.html#generate"
+  ]
+}

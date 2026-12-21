@@ -1,0 +1,121 @@
+{
+  "files": {
+    "author-index.json": {
+      "bytes": 2141,
+      "sha256": "9a70b3d24f85936fdc04bd27f4511b00bc52347a00f03e3a60adbd838b3ec592"
+    },
+    "frozen-files.json": {
+      "bytes": 3478,
+      "sha256": "e38703b703df1326cc380adb9f82f67dd667e5e271170588034525cd20f021dd"
+    },
+    "independent-review/constructor-boundary-replay.py": {
+      "bytes": 1416,
+      "sha256": "9967d8783a639efe7c099b71a7109bfd46095d3ca3336c8e7ebc5a4644641804"
+    },
+    "independent-review/constructor-boundary.json": {
+      "bytes": 1294,
+      "sha256": "d29c8901a05c3e20c1a6f6b3251396517eb55ee7b98ed0cc52b91685568a185e"
+    },
+    "independent-review/constructor-corrected.log": {
+      "bytes": 498,
+      "sha256": "dc607d40f8f49eb1599be6f9168a1f584097aa9fbd5778b1020f361f670c0c36"
+    },
+    "independent-review/constructor-intermediate.log": {
+      "bytes": 1149,
+      "sha256": "1a306b1dc8dc371f8b5add2184c23ea869e372b6157bd0adf0eadce1c4b51148"
+    },
+    "independent-review/publisher-before-review.py": {
+      "bytes": 48997,
+      "sha256": "63b8eb1ac4e9c7e514c9f315126414054d8bd0843cc1a4cd4532be46f7700279"
+    },
+    "independent-review/source-tree-substitution.json": {
+      "bytes": 1878,
+      "sha256": "fa1b9c71bb5c2a8ff8a956b6312b46028087961c4a4d3d2194fb62aa503d7961"
+    },
+    "initial-host-controls-receipt.json": {
+      "bytes": 856,
+      "sha256": "20aec4604b1fcda1101e2b7c5f6693e61e352b54f9f5a21c32e60333200a3ba6"
+    },
+    "initial-host-controls.log": {
+      "bytes": 5733,
+      "sha256": "11c838906e01a3e0883ee5576bd731eb78ddea1b3b83551da231420ff979d175"
+    },
+    "pre-pinned-cleanup-source/manifest.json": {
+      "bytes": 907,
+      "sha256": "4a094f51ef1c3621ef7f2aa9e871f4bc3612f3c51f241a585340b86e9bed2ecb"
+    },
+    "pre-pinned-cleanup-source/tests/image-generation.py": {
+      "bytes": 27121,
+      "sha256": "49a2e21717b750cecb4fe006a01197b8f3cb3605c8e6cf89ed6ed4be2b8cd0cc"
+    },
+    "pre-pinned-cleanup-source/tools/install/image-generation.md": {
+      "bytes": 14723,
+      "sha256": "4196a22031cf3cd432a75b941212c0712665b60466d76b19e93847f9fb9bf0fc"
+    },
+    "pre-pinned-cleanup-source/tools/install/publish-image-generation.py": {
+      "bytes": 46853,
+      "sha256": "92636f1e7ec8783de8dd15b8a31a77addb6e6e75f73afc4ef43a4d9ddf229c8c"
+    },
+    "registration/acceptance.json": {
+      "bytes": 785,
+      "sha256": "643e06d7ee25dd6849351219e8ef322268fad005b2b1cfd66c762dc5a9a8ed84"
+    },
+    "registration/acceptance.log": {
+      "bytes": 608,
+      "sha256": "19a18036196453744602cf6c2a84ad40494db38fb6b11abaa625712437fba2dc"
+    },
+    "registration/configure.log": {
+      "bytes": 251,
+      "sha256": "9c5feb4a35c86fcb51d77e735aa7b6457b97374c9aa2795051558f7a480e3fef"
+    },
+    "registration/ctest-list.json": {
+      "bytes": 1440,
+      "sha256": "31b4160a57034c9e959846097b8190bd3e34fbc424d6f1a957ba93dd750148af"
+    },
+    "registration/ctest.log": {
+      "bytes": 7773,
+      "sha256": "cd07a0666a3ddd593c487898b02b87130abc0ce38a95c150fccfd0b5e971ac32"
+    },
+    "registration/receipt.json": {
+      "bytes": 1584,
+      "sha256": "dcbafb19eb0ce8411972f1fee15a9168142d3f09bbf39728351060557b1eb80c"
+    },
+    "registration/source/CMakeLists.txt": {
+      "bytes": 237,
+      "sha256": "b07e2d3f79a3bb3b1e0f833e4f4d8538cb2e9d34d10b4cd50e2fefd36cb5ab24"
+    },
+    "registration/source/image-generation-registration.cmake": {
+      "bytes": 238,
+      "sha256": "0d034ab3c6e01012f7338b8964e5f83ed5ba7807eb551079f9036fe1ff97faa2"
+    },
+    "replay-review-controls.py": {
+      "bytes": 1914,
+      "sha256": "56e52fe6edfd9e561a471380288eee66ae4edc206792ca4f4f8e68c9009c293b"
+    },
+    "review-corrected-host-controls-receipt.json": {
+      "bytes": 1290,
+      "sha256": "707d76938b99e5dd3d6f0b75c516f098700a4c782f6d0a3c96dcc0d7ab804179"
+    },
+    "review-corrected-host-controls.log": {
+      "bytes": 6723,
+      "sha256": "a48a0898986e0157c68adaa82671d52c16d3b82e387625741e6dc5f12c27aa1d"
+    },
+    "review-regressions-after.log": {
+      "bytes": 1177,
+      "sha256": "5c755a8e04c5991a4b341734cfb40a224e5845178e66fe3e33e2e2441bcceb1a"
+    },
+    "review-regressions-before.log": {
+      "bytes": 6459,
+      "sha256": "5ec84b4486ca999b7aedfb3d39836a89e438a6670c41a093d49f70112e669afb"
+    },
+    "review-regressions-receipt.json": {
+      "bytes": 2018,
+      "sha256": "797b3f6b03e90db486979a58f01d68087435bd0f184d66128e3af2db0c5323ef"
+    }
+  },
+  "format": 1,
+  "kind": "standalone-image-generation-publisher-reviewed-evidence",
+  "native_root_publication_executed": false,
+  "runtime_qualified": false,
+  "scope": "Actual ordinary copy/publication and production CLI refusal, with source-bound controls, exact unpublished regression sources, independent root review and actual isolated CTest registration. No native-root success, runtime activation, package operation or power-loss qualification."
+}

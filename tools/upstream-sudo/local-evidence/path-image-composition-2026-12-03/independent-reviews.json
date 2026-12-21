@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "kind": "parent-recorded-independent-component-reviews",
+  "new_native_execution": false,
+  "reviews": [
+    {
+      "author": "/root/server_recovery",
+      "blocking_findings": [],
+      "frozen_manifest_sha256": "dc012a8871c3b9daa06d6f5e35b6d62055045ff77873c14505bb672b50c8706c",
+      "limits": [
+        "Legacy whole-ancestry API preserved",
+        "Selected open revalidates retained parent and exact final key; no complete namespace snapshot",
+        "Production activation EOPNOTSUPP",
+        "ASan/UBSan excludes leak scanning"
+      ],
+      "reviewer": "/root/native_backend_independent_review",
+      "unit": "retained-path",
+      "verdict": "approved-bounded-development-component",
+      "verified": {
+        "baseline_controls_passed": 5,
+        "baseline_controls_total": 7,
+        "command_receipts": 6,
+        "current_and_archived_files": 14,
+        "new_path_controls": 157,
+        "preserved_authority_controls": 204,
+        "raw_logs": 9,
+        "registered_ctests": 2,
+        "source_rows": 13,
+        "support_rows": 10
+      }
+    },
+    {
+      "author": "/root/package_metadata_review",
+      "blocking_findings": [],
+      "evidence_index_sha256": "683224b5d10c3abba80c2b3e4179263f13038a9f6982aa6ba31a8af589ca3e71",
+      "frozen_manifest_sha256": "210a44a5aaa4604835f09553a1c0b732e251c20ec33fe9eebbbc406417eb8c4f",
+      "limits": [
+        "Explicit guest metadata; complete real tree and alias checks",
+        "Coverage inventory historical at791ed6f",
+        "No complete normal image, native publication, or runtime admission"
+      ],
+      "reviewer": "/root/fid_candidate_review",
+      "unit": "complete-image-envelope",
+      "verdict": "approved-bounded-input-producer",
+      "verified": {
+        "authored_files": 6,
+        "controls": 34,
+        "coverage_source_blobs": 454,
+        "existing_dependencies": 3,
+        "framework_templates": 9,
+        "indexed_evidence_files": 5,
+        "literal_declarations": 47,
+        "missing_literal_ancestors": 14
+      }
+    },
+    {
+      "author": "/root/native_backend_independent_review",
+      "blocking_findings": [],
+      "evaluator_tail_sha256": "e216feccb5d2121a89ab874bd35718dd93958572e433f41106991dc97268debd",
+      "evidence_index_sha256": "0dd46f1d370da74e5354fee4599f7ce585bbd51f9c67fca13740967bd9dae0e7",
+      "frozen_manifest_sha256": "15aabb8c1a43116a927d198afc3be860a1b1942198e6bdfeb6f4a8da3f682148",
+      "limits": [
+        "Closed explicit profile; no fallback or weakened feature evaluator",
+        "Export default and historical failures preserved",
+        "Actual native FID success unmeasured at review"
+      ],
+      "reviewer": "/root/fid_candidate_review",
+      "unit": "indexed-fid",
+      "verdict": "approved-bounded-native-candidate",
+      "verified": {
+        "evidence_bytes": 498230,
+        "evidence_files": 17,
+        "ordinary_controls": 64,
+        "original_native_requirements": 27,
+        "replayed_historical_fail": 2,
+        "replayed_historical_pass": 25,
+        "source_files": 4,
+        "unchanged_historical_files": 24
+      },
+      "workflow_sha256": "edd033e401df8d6ee12dced46b4b8736faa2040038d3dfcadc832dde6aebed4e"
+    }
+  ]
+}

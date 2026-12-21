@@ -1,0 +1,29 @@
+{
+  "after": {
+    "cmake/guest-metadata-payloads.py": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151",
+    "tests/image-generation.py": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4",
+    "tools/install/image-generation.md": "57842042aa63ce0be2dc03ad2ee42f2b3487016e51def972b371d146a8cb4657",
+    "tools/install/publish-image-generation.py": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+  },
+  "before": {
+    "cmake/guest-metadata-payloads.py": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151",
+    "tests/image-generation.py": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4",
+    "tools/install/image-generation.md": "57842042aa63ce0be2dc03ad2ee42f2b3487016e51def972b371d146a8cb4657",
+    "tools/install/publish-image-generation.py": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+  },
+  "command": [
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "60",
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py"
+  ],
+  "elapsed_seconds": 0.515,
+  "log_sha256": "a48a0898986e0157c68adaa82671d52c16d3b82e387625741e6dc5f12c27aa1d",
+  "native_root_publication_executed": false,
+  "source_unchanged": true,
+  "status": 0
+}

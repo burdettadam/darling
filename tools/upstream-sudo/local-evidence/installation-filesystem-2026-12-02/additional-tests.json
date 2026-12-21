@@ -1,0 +1,57 @@
+{
+  "acceptance": {
+    "checks": 71,
+    "exit_code": 0,
+    "log": "acceptance.log"
+  },
+  "fork_before_controls": {
+    "constructor_failed_assertions": 2,
+    "counts_include_consequences": true,
+    "exec_failed_assertions": 12,
+    "exit_code": 1,
+    "logs": [
+      "fork-exec-before.log",
+      "fork-constructor-before.log"
+    ],
+    "production_commit": "e33db46bc39b24a2bba6ff68b34412c5b8a2e9ed"
+  },
+  "fork_exec_sanitized": {
+    "asan_options": "detect_leaks=0",
+    "checks": 146,
+    "exit_code": 0,
+    "log": "fork-exec-sanitized.log"
+  },
+  "format": 1,
+  "guest_executed": false,
+  "guest_metadata_sanitized": {
+    "asan_options": "detect_leaks=0",
+    "checks": 197,
+    "exit_code": 0,
+    "inputs": "guest-metadata-sanitized-inputs.json",
+    "log": "guest-metadata-sanitized.log",
+    "protected_root_fixture": "not_run"
+  },
+  "kind": "additional-focused-host-evidence",
+  "published_component_bytes_verified": {
+    "darling-xnu": "e39b5e105585acce056704e99ab84028bd4790b5",
+    "darlingserver": "32965c9cfba4bb11ce6ad562119355622b7e70fd"
+  },
+  "runtime_qualified": false,
+  "shared_path_ctest": {
+    "log": "shared-path-registration.log",
+    "passed": 1,
+    "seconds": 0.92,
+    "test": "xnu_shared_path_operations",
+    "total": 1
+  },
+  "xnu_sanitizer_observations": {
+    "asan_options": "detect_leaks=0",
+    "evidence": "agent tool transcript; standalone log files were not retained",
+    "exit_code": 0,
+    "getattrlist_continuity_checks": 54,
+    "getattrlist_native_checks": 2779,
+    "getattrlist_scalar_checks": 42,
+    "held_statfs_checks": 6,
+    "shared_path_checks": 110
+  }
+}

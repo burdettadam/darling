@@ -6,6 +6,23 @@ recipe=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${DARLING_PREFIX:?Set the installed Darling prefix}"
 : "${SUDO_SRC:?Set the unchanged upstream sudo checkout}"
 : "${BUILD_DIR:?Set an out-of-source sudo build directory}"
+case "${SUDO_LAYOUT:-isolated}" in
+    isolated)
+        set -- --prefix=/opt/sudo-upstream --sysconfdir=/opt/sudo-upstream/etc \
+            --with-rundir=/opt/sudo-upstream/var/run \
+            --with-vardir=/opt/sudo-upstream/var/db \
+            --with-iologdir=/opt/sudo-upstream/var/log \
+            --with-logpath=/opt/sudo-upstream/var/log/sudo.log \
+            --with-relaydir=/opt/sudo-upstream/var/log/sudo_logsrvd
+        ;;
+    system)
+        set -- --prefix=/usr --sysconfdir=/etc --mandir=/usr/share/man \
+            --with-rundir=/var/run/sudo --with-vardir=/var/db/sudo \
+            --with-iologdir=/var/log/sudo-io --with-logpath=/var/log/sudo.log \
+            --with-relaydir=/var/log/sudo_logsrvd
+        ;;
+    *) echo 'SUDO_LAYOUT must be isolated or system.' >&2; exit 2 ;;
+esac
 sdk="$DARLING_SRC/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
 cd "$BUILD_DIR"
 exec env \
@@ -24,13 +41,7 @@ exec env \
     "$SUDO_SRC/configure" \
         --build="$(sh "$SUDO_SRC/scripts/config.guess")" \
         --host=x86_64-apple-darwin19 \
-        --prefix=/opt/sudo-upstream \
-        --sysconfdir=/opt/sudo-upstream/etc \
-        --with-rundir=/opt/sudo-upstream/var/run \
-        --with-vardir=/opt/sudo-upstream/var/db \
-        --with-iologdir=/opt/sudo-upstream/var/log \
-        --with-logpath=/opt/sudo-upstream/var/log/sudo.log \
-        --with-relaydir=/opt/sudo-upstream/var/log/sudo_logsrvd \
+        "$@" \
         --enable-tmpfiles.d=no \
         --cache-file=/dev/null \
         --with-pam \

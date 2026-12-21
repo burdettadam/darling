@@ -17,10 +17,13 @@ contracts="$recipe/contracts"
 work="$SUDO_DARLING_EXPERIMENT/privilege-contracts"
 guest_dir=/opt/darling-privilege-contracts
 group_guest_dir=/opt/darling-group-contracts
+ownership_guest_dir=/opt/darling-ownership-contracts
+ownership_probe_dir=/opt/darling-ownership-probe
+ownership_root=/private/var/tmp/darling-ownership-persistence
 [[ ! -e "$work" && ! -e "$DARLING_ROOT$guest_dir" ]]
 mkdir -p "$work/bin" "$work/logs" "$work/results" "$work/build/toolchain"
 export DPREFIX="$work/prefix"
-unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD
+unset DARLING_NONROOT DARLING_ROOTLESS DARLING_NOOVERLAYFS LD_LIBRARY_PATH LD_PRELOAD
 host_uid=$(id -u)
 host_gid=$(id -g)
 started=false
@@ -132,17 +135,10 @@ PY
 # Every step must explicitly propagate failure because this function is called
 # in a conditional context, where bash does not apply errexit.
 prepare_ipc() {
-    local fixture name source
-    local -a libraries
-    for fixture in mach-ipc-contract:mach_ipc_contract.c mach-portsets:mach_portset_extract_member.c mach-ool-descriptors:mach-ool-descriptors.c; do
-        name=${fixture%%:*}
-        source=${fixture#*:}
-        libraries=()
-        [[ $name != mach-ipc-contract ]] || libraries=(-lbsm)
-        BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
-            "$DARLING_SRC/tests/src/$source" -Wl,-syslibroot,"$DARLING_ROOT" \
-            "${libraries[@]}" -o "$work/bin/$name" || return
-        "$SIGNER" "$work/bin/$name" || return
+    local name
+    source "$recipe/ordinary-ipc/build.sh" || return
+    build_ordinary_ipc "$work/build" "$DARLING_ROOT" "$work/bin" || return
+    for name in mach-ipc-contract mach-portsets mach-ool-descriptors; do
         sudo -n install -o 0 -g 0 -m 0755 "$work/bin/$name" "$DARLING_ROOT$guest_dir/$name" || return
         cmp "$work/bin/$name" "$DARLING_ROOT$guest_dir/$name" || return
         file "$work/bin/$name" || return
@@ -218,6 +214,172 @@ for phase in configure discovery ctest; do
     printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/groups-$phase.status"
 done
 
+# The same public paired-ID fixture used for native observations is a separate
+# guest gate. Its saved-ID output stays observation-only; no runtime rule is
+# inferred from it. A real set-ID invocation is required before its cases run.
+prepare_pairs() {
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE \
+        -Wall -Wextra -Werror \
+        "$DARLING_SRC/tools/darwin-credential-contracts/credential-pairs.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/credential-pairs" || return
+    "$SIGNER" "$work/bin/credential-pairs" || return
+    sudo -n install -o 0 -g 0 -m 6755 "$work/bin/credential-pairs" \
+        "$DARLING_ROOT$guest_dir/credential-pairs" || return
+    cmp "$work/bin/credential-pairs" "$DARLING_ROOT$guest_dir/credential-pairs" || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$guest_dir/credential-pairs") == 0:0:6755 ]] || return
+    file "$work/bin/credential-pairs"
+}
+pair_status=0
+prepare_pairs >"$work/logs/credential-pairs-build.log" 2>&1 || pair_status=$?
+cat "$work/logs/credential-pairs-build.log"
+printf '%s\n' "$pair_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs.status"
+
+# Preserve the reviewed uncertainty separately from actual guest outcomes.
+# Exit 2 is the documented unresolved review, never a successful runtime gate.
+review_status=0
+python3 "$recipe/credential-pairs/review.py" --source-root "$DARLING_SRC" \
+    --source-sha "$GITHUB_SHA" >"$work/results/credential-saved-id-review.json" \
+    2>"$work/logs/credential-saved-id-review.log" || review_status=$?
+cat "$work/results/credential-saved-id-review.json" "$work/logs/credential-saved-id-review.log"
+printf '%s\n' "$review_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-id-review.status"
+
+# The subsequent user-approved development decision is a separate record.
+# It preserves the historical unresolved review and never supplies guest XML.
+saved_decision_status=0
+python3 -I "$recipe/credential-saved-ids/decision.py" --source-root "$DARLING_SRC" \
+    --source-sha "$GITHUB_SHA" >"$work/results/credential-saved-id-decision.json" \
+    2>"$work/logs/credential-saved-id-decision.log" || saved_decision_status=$?
+cat "$work/results/credential-saved-id-decision.json" "$work/logs/credential-saved-id-decision.log"
+printf '%s\n' "$saved_decision_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-id-decision.status"
+
+observe_saved_ids() {
+    python3 -I "$recipe/credential-saved-ids/inputs.py" \
+        --source-sha "$GITHUB_SHA" --runtime-receipt "$SUDO_DARLING_EXPERIMENT/runtime-inputs.json" \
+        --decision-receipt "$work/results/credential-saved-id-decision.json" \
+        --built "$work/bin/credential-saved-ids" \
+        --installed "$DARLING_ROOT$guest_dir/credential-saved-ids"
+}
+prepare_saved_ids() {
+    (( saved_decision_status == 0 )) || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE \
+        -Wall -Wextra -Werror "$recipe/credential-saved-ids/credential-saved-ids.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/credential-saved-ids" || return
+    "$SIGNER" "$work/bin/credential-saved-ids" || return
+    sudo -n install -o 0 -g 0 -m 6755 "$work/bin/credential-saved-ids" \
+        "$DARLING_ROOT$guest_dir/credential-saved-ids" || return
+    observe_saved_ids >"$work/results/credential-saved-ids-before.json"
+}
+saved_status=0
+prepare_saved_ids >"$work/logs/credential-saved-ids-build.log" 2>&1 || saved_status=$?
+cat "$work/logs/credential-saved-ids-build.log"
+printf '%s\n' "$saved_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-ids-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-ids.status"
+
+# Thread visibility, fork activation and exec completion use an independent
+# public-contract fixture. Never mix the synthetic host controls into this build.
+completion_guest_dir=/opt/darling-credential-completion
+write_completion_invalid_image() {
+    # Four or more binary bytes with no recognised executable magic. Printable
+    # text enters the selected exec path's shell fallback instead of returning.
+    printf '\000\001\002\003\004\005\006\007' >"$1"
+}
+prepare_completion() {
+    local entry name mode
+    [[ ! -e "$DARLING_ROOT$completion_guest_dir" && ! -L "$DARLING_ROOT$completion_guest_dir" ]] || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE \
+        -Wall -Wextra -Werror \
+        "$recipe/credential-completion/credential-completion.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/credential-completion" || return
+    "$SIGNER" "$work/bin/credential-completion" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$completion_guest_dir" || return
+    for entry in ordinary:0755 privileged:6755; do
+        name=${entry%%:*}
+        mode=${entry#*:}
+        sudo -n install -o 0 -g 0 -m "$mode" "$work/bin/credential-completion" \
+            "$DARLING_ROOT$completion_guest_dir/$name" || return
+        cmp "$work/bin/credential-completion" "$DARLING_ROOT$completion_guest_dir/$name" || return
+    done
+    write_completion_invalid_image "$work/invalid-image" || return
+    sudo -n install -o 0 -g 0 -m 6755 "$work/invalid-image" \
+        "$DARLING_ROOT$completion_guest_dir/invalid" || return
+    cmp "$work/invalid-image" "$DARLING_ROOT$completion_guest_dir/invalid" || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$completion_guest_dir/ordinary") == 0:0:755 ]] || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$completion_guest_dir/privileged") == 0:0:6755 ]] || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$completion_guest_dir/invalid") == 0:0:6755 ]] || return
+    file "$work/bin/credential-completion"
+}
+completion_status=0
+prepare_completion >"$work/logs/credential-completion-build.log" 2>&1 || completion_status=$?
+cat "$work/logs/credential-completion-build.log"
+printf '%s\n' "$completion_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-completion-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-completion.status"
+
+# An external fixture-only controller orders the actual native fork boundary.
+# Its partial fork evidence does not supply the separate two-case fork/exec gate.
+fork_boundary_guest_dir=/opt/darling-credential-boundaries
+prepare_fork_boundary() {
+    [[ ! -e "$DARLING_ROOT$fork_boundary_guest_dir" && ! -L "$DARLING_ROOT$fork_boundary_guest_dir" ]] || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
+        "$recipe/credential-boundaries/fork-boundary.c" \
+        "$recipe/credential-boundaries/installed-groups.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/fork-boundary" || return
+    "$SIGNER" "$work/bin/fork-boundary" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$fork_boundary_guest_dir" || return
+    sudo -n install -o 0 -g 0 -m 6755 "$work/bin/fork-boundary" \
+        "$DARLING_ROOT$fork_boundary_guest_dir/fork-boundary" || return
+    cmp "$work/bin/fork-boundary" "$DARLING_ROOT$fork_boundary_guest_dir/fork-boundary" || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$fork_boundary_guest_dir/fork-boundary") == 0:0:6755 ]] || return
+    file "$work/bin/fork-boundary"
+}
+fork_boundary_build_status=0
+prepare_fork_boundary >"$work/logs/credential-fork-boundary-build.log" 2>&1 || fork_boundary_build_status=$?
+cat "$work/logs/credential-fork-boundary-build.log"
+printf '%s\n' "$fork_boundary_build_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-fork-boundary-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-fork-boundary.status"
+
+# Persistent guest metadata is checked by an ordinary image across a real
+# stop/restart. A separate lower file must copy up without changing the runtime.
+prepare_ownership() {
+    [[ ! -e "$DARLING_ROOT$ownership_probe_dir" && ! -L "$DARLING_ROOT$ownership_probe_dir" ]] || return 1
+    [[ ! -e "$DARLING_ROOT$ownership_guest_dir" && ! -L "$DARLING_ROOT$ownership_guest_dir" ]] || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
+        "$recipe/ownership-persistence/ownership-persistence.c" \
+        "$recipe/policy/legacy-stat.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/ownership-persistence" || return
+    "$SIGNER" "$work/bin/ownership-persistence" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$ownership_guest_dir" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$ownership_probe_dir" || return
+    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/ownership-persistence" \
+        "$DARLING_ROOT$ownership_probe_dir/ownership-persistence" || return
+    cmp "$work/bin/ownership-persistence" "$DARLING_ROOT$ownership_probe_dir/ownership-persistence" || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$ownership_probe_dir/ownership-persistence") == 0:0:755 ]] || return
+    printf 'Darling copy-up lower payload.\n' >"$work/copy-up-lower" || return
+    sudo -n install -o 0 -g 0 -m 0666 "$work/copy-up-lower" \
+        "$DARLING_ROOT$ownership_guest_dir/lower" || return
+    python3 "$recipe/ownership-persistence/backing.py" snapshot \
+        --runtime-root "$DARLING_ROOT" --guest-file "$ownership_guest_dir/lower" \
+        >"$work/results/ownership-lower-before.json" || return
+    # This separate inert parent permits ordinary rename by directory mode.
+    # Its two lower names must already be hard links before guest startup.
+    sudo -n install -d -o 0 -g 0 -m 0777 "$DARLING_ROOT$ownership_guest_dir/links" || return
+    sudo -n install -o 0 -g 0 -m 0666 "$work/copy-up-lower" \
+        "$DARLING_ROOT$ownership_guest_dir/links/source" || return
+    sudo -n ln -- "$DARLING_ROOT$ownership_guest_dir/links/source" \
+        "$DARLING_ROOT$ownership_guest_dir/links/alias" || return
+    python3 "$recipe/ownership-persistence/backing.py" snapshot-links \
+        --runtime-root "$DARLING_ROOT" --guest-file "$ownership_guest_dir/links" \
+        >"$work/results/ownership-links-lower-before.json" || return
+    file "$work/bin/ownership-persistence" || return
+    cat "$work/results/ownership-lower-before.json"
+    cat "$work/results/ownership-links-lower-before.json"
+}
+ownership_build_status=0
+prepare_ownership >"$work/logs/ownership-build.log" 2>&1 || ownership_build_status=$?
+cat "$work/logs/ownership-build.log"
+printf '%s\n' "$ownership_build_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/ownership-persistence.status"
+
 # Query-format coverage runs as an ordinary user, independently of the later
 # ownership and privilege assertions. Keep preparation failures visible too.
 prepare_attributes() {
@@ -254,8 +416,44 @@ fi
 for phase in configure discovery ctest; do
     printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/attributes-$phase.status"
 done
+
+# Prefix lifecycle has its own fresh/restarted prefix and cannot inherit a pass
+# from the ownership suite's separate preparation or cleanup. It runs in this
+# primitives invocation before any output is sealed.
+prepare_lifecycle() {
+    local lifecycle_guest_dir=/opt/darling-lifecycle-contracts
+    [[ ! -e "$DARLING_ROOT$lifecycle_guest_dir" && ! -L "$DARLING_ROOT$lifecycle_guest_dir" ]] || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
+        "$recipe/lifecycle/probe.c" -Wl,-syslibroot,"$DARLING_ROOT" \
+        -o "$work/bin/lifecycle-probe" || return
+    "$SIGNER" "$work/bin/lifecycle-probe" || return
+    cc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -Werror -I"$DARLING_SRC/src/startup" \
+        "$recipe/lifecycle/observe-mode.c" "$DARLING_SRC/src/startup/launcher-server.c" \
+        -o "$work/bin/lifecycle-mode" || return
+    chmod 0755 "$work/bin/lifecycle-mode" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$lifecycle_guest_dir" || return
+    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/lifecycle-probe" "$DARLING_ROOT$lifecycle_guest_dir/probe" || return
+    cmp "$work/bin/lifecycle-probe" "$DARLING_ROOT$lifecycle_guest_dir/probe" || return
+    file "$work/bin/lifecycle-probe" "$work/bin/lifecycle-mode" || return
+}
+lifecycle_status=0
+prepare_lifecycle >"$work/logs/lifecycle-build.log" 2>&1 || lifecycle_status=$?
+cat "$work/logs/lifecycle-build.log"
+printf '%s\n' "$lifecycle_status" >"$SUDO_DARLING_EXPERIMENT/results/lifecycle-build.status"
 sha256sum "$work/bin/"* >"$work/results/probes.sha256"
 cat "$work/results/probes.sha256"
+
+if (( lifecycle_status == 0 )); then
+    python3 "$recipe/lifecycle/run.py" --work "$SUDO_DARLING_EXPERIMENT" \
+        --root "$DARLING_ROOT" --launcher "$launcher" --observer "$work/bin/lifecycle-mode" \
+        --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
+        >"$work/logs/lifecycle.log" 2>&1 || lifecycle_status=$?
+    cat "$work/logs/lifecycle.log"
+fi
+printf '%s\n' "$lifecycle_status" >"$SUDO_DARLING_EXPERIMENT/results/lifecycle.status"
+# No later guest startup follows an unverified lifecycle stop, even if a failed
+# lifecycle result has already been written.
+assert_stopped
 
 started=true
 "$contracts/run-contract.sh" "$launcher" /usr/bin/id >"$work/logs/startup.log" 2>&1 || {
@@ -334,6 +532,88 @@ if (( group_status == 0 )); then
     fi
 fi
 printf '%s\n' "$group_status" >"$SUDO_DARLING_EXPERIMENT/results/groups.status"
+
+if (( pair_status == 0 )); then
+    cmake -S "$recipe/credential-pairs" -B "$work/pair-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_PAIR_FIXTURE="$guest_dir/credential-pairs" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
+        >"$work/logs/credential-pairs-configure.log" 2>&1 || pair_status=$?
+    cat "$work/logs/credential-pairs-configure.log"
+    if (( pair_status == 0 )); then
+        ctest --test-dir "$work/pair-ctest" --verbose --output-on-failure --no-tests=error \
+            --output-junit "$work/results/credential-pairs.xml" \
+            >"$work/logs/credential-pairs.log" 2>&1 || pair_status=$?
+        cat "$work/logs/credential-pairs.log"
+    fi
+fi
+printf '%s\n' "$pair_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs.status"
+
+if (( saved_status == 0 )); then
+    cmake -S "$recipe/credential-saved-ids" -B "$work/saved-id-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_SAVED_ID_FIXTURE="$guest_dir/credential-saved-ids" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
+        >"$work/logs/credential-saved-ids-configure.log" 2>&1 || saved_status=$?
+    cat "$work/logs/credential-saved-ids-configure.log"
+    if (( saved_status == 0 )); then
+        ctest --test-dir "$work/saved-id-ctest" --verbose --output-on-failure --no-tests=error \
+            --output-junit "$work/results/credential-saved-ids.xml" \
+            >"$work/logs/credential-saved-ids.log" 2>&1 || saved_status=$?
+        cat "$work/logs/credential-saved-ids.log"
+    fi
+    # Retain the after observation even when the guest test itself fails.
+    observe_saved_ids >"$work/results/credential-saved-ids-after.json" \
+        2>"$work/logs/credential-saved-ids-after.log" || saved_status=1
+    cat "$work/logs/credential-saved-ids-after.log"
+    cmp "$work/results/credential-saved-ids-before.json" \
+        "$work/results/credential-saved-ids-after.json" || saved_status=1
+fi
+printf '%s\n' "$saved_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-ids.status"
+
+if (( completion_status == 0 )); then
+    cmake -S "$recipe/credential-completion" -B "$work/completion-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_CREDENTIAL_DIR="$completion_guest_dir" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
+        >"$work/logs/credential-completion-configure.log" 2>&1 || completion_status=$?
+    cat "$work/logs/credential-completion-configure.log"
+    if (( completion_status == 0 )); then
+        ctest --test-dir "$work/completion-ctest" --verbose --output-on-failure --no-tests=error \
+            --output-junit "$work/results/credential-completion.xml" \
+            >"$work/logs/credential-completion.log" 2>&1 || completion_status=$?
+        cat "$work/logs/credential-completion.log"
+    fi
+fi
+printf '%s\n' "$completion_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-completion.status"
+fork_boundary_status=$fork_boundary_build_status
+if (( fork_boundary_status == 0 )); then
+    # The controller launches only this signed fixture as the exact ordinary
+    # native caller, verifies its identity before attachment, and owns bounded
+    # detach/reap cleanup. It neither traces nor starts the launcher as root.
+    # Re-read the caller's installed groups independently of the group suite's
+    # build outcome, so unrelated preparation cannot change this launch input.
+    fork_boundary_groups=$(python3 -c 'import os; print(",".join(map(str, os.getgroups())) or "none")') || fork_boundary_status=$?
+    if (( fork_boundary_status == 0 )); then
+        sudo -n python3 "$recipe/credential-boundaries/run.py" \
+        --work "$SUDO_DARLING_EXPERIMENT" --prefix "$DPREFIX" --runtime-prefix "$DARLING_PREFIX" \
+        --image "$DARLING_ROOT$fork_boundary_guest_dir/fork-boundary" \
+        --guest-image "$fork_boundary_guest_dir/fork-boundary" \
+        --uid "$host_uid" --gid "$host_gid" --groups "$fork_boundary_groups" \
+        --source-sha "$GITHUB_SHA" --input-manifest "$SUDO_DARLING_EXPERIMENT/runtime-inputs.json" \
+        --report "$work/results/credential-fork-boundary.json" \
+        --junit "$work/results/credential-fork-boundary.xml" \
+        --log "$work/logs/credential-fork-boundary.log" \
+        >"$work/logs/credential-fork-boundary-controller.log" 2>&1 || fork_boundary_status=$?
+        cat "$work/logs/credential-fork-boundary-controller.log"
+    fi
+    for fork_boundary_output in "$work/results/credential-fork-boundary.json" "$work/logs/credential-fork-boundary.log"; do
+        if [[ -f "$fork_boundary_output" ]]; then
+            tail -c 32768 "$fork_boundary_output"
+        fi
+    done
+fi
+printf '%s\n' "$fork_boundary_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-fork-boundary.status"
 # This ordinary-user object test has its own CTest project and result. Continue
 # to the privilege matrix on failure so both independent gaps remain visible.
 cmake -S "$recipe/file-identity" -B "$work/file-ctest" \
@@ -357,4 +637,141 @@ status=0
 ctest --test-dir "$work/ctest" --output-on-failure --no-tests=error \
     --output-junit "$work/results/ctest.xml" >"$work/logs/ctest.log" 2>&1 || status=$?
 cat "$work/logs/ctest.log"
-(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && status == 0 && file_status == 0 ))
+printf '%s\n' "$status" >"$SUDO_DARLING_EXPERIMENT/results/guest-privileges.status"
+
+stop_ownership() {
+    local label=$1 shutdown_status=0 survivor_status=0
+    timeout -s KILL 30 "$launcher" shutdown </dev/null \
+        >"$work/logs/ownership-stop-$label.log" 2>&1 || shutdown_status=$?
+    cat "$work/logs/ownership-stop-$label.log" || return
+    assert_stopped || survivor_status=$?
+    if (( shutdown_status != 0 || survivor_status != 0 )); then
+        printf '1\n' >"$SUDO_DARLING_EXPERIMENT/results/ownership-stop-$label.status"
+        return 1
+    fi
+    started=false
+    printf '0\n' >"$SUDO_DARLING_EXPERIMENT/results/ownership-stop-$label.status"
+}
+
+verify_ownership_backing() {
+    local label=$1 result=0 links_result=0
+    # Caller has just proved shutdown; no host-side prefix access while active.
+    python3 "$recipe/ownership-persistence/backing.py" verify \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
+        --guest-file "$ownership_guest_dir/lower" \
+        --receipt "$work/results/ownership-lower-before.json" \
+        --selection "$work/results/ownership-mode-selection.json" \
+        >"$work/results/ownership-backing-$label.json" \
+        2>"$work/logs/ownership-backing-$label.log" || result=$?
+    cat "$work/results/ownership-backing-$label.json" "$work/logs/ownership-backing-$label.log" || return
+    printf '%s\n' "$result" >"$SUDO_DARLING_EXPERIMENT/results/ownership-backing-$label.status" || return
+    python3 "$recipe/ownership-persistence/backing.py" verify-links \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
+        --guest-file "$ownership_guest_dir/links" \
+        --receipt "$work/results/ownership-links-lower-before.json" \
+        --selection "$work/results/ownership-links-selection.json" \
+        --mode-selection "$work/results/ownership-mode-selection.json" \
+        >"$work/results/ownership-links-backing-$label.json" \
+        2>"$work/logs/ownership-links-backing-$label.log" || links_result=$?
+    cat "$work/results/ownership-links-backing-$label.json" "$work/logs/ownership-links-backing-$label.log" || return
+    printf '%s\n' "$links_result" >"$SUDO_DARLING_EXPERIMENT/results/ownership-links-backing-$label.status" || return
+    (( result == 0 && links_result == 0 ))
+}
+
+observe_ownership_mount() {
+    local label=$1 result=0
+    python3 "$recipe/ownership-persistence/backing.py" observe-mount \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" --guest-file "$ownership_guest_dir/links" \
+        --mode-selection "$work/results/ownership-mode-selection.json" \
+        --experiment "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+        --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" --stage "$label" \
+        >"$work/results/ownership-mount-$label.json" \
+        2>"$work/logs/ownership-mount-$label-producer.log" || result=$?
+    cat "$work/results/ownership-mount-$label.json" "$work/logs/ownership-mount-$label-producer.log" || return
+    if [[ -f "$work/logs/ownership-mount-$label.log" ]]; then
+        cat "$work/logs/ownership-mount-$label.log" || return
+    fi
+    printf '%s\n' "$result" >"$SUDO_DARLING_EXPERIMENT/results/ownership-mount-$label.status" || return
+    return "$result"
+}
+
+run_ownership_sequence() {
+    local case lower prepare_status=0 operation_status=0 backing_status=0 mount_status=0 restart_status=0 configure_status=0 ctest_status=not-run
+    (( ownership_build_status == 0 )) || return 1
+    # A fresh default-overlay prefix may have no preference file. Select the
+    # existing documented mode while stopped, before any ownership mutation,
+    # and prove the upper file has not already been eagerly copied. The inherited
+    # DARLING_NOOVERLAYFS override is cleared above for every guest startup.
+    stop_ownership initialized || return 1
+    operation_status=0
+    python3 "$recipe/ownership-persistence/backing.py" select-mode \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
+        --guest-file "$ownership_guest_dir/lower" \
+        --receipt "$work/results/ownership-lower-before.json" \
+        >"$work/results/ownership-mode-selection.json" \
+        2>"$work/logs/ownership-mode-selection.log" || operation_status=$?
+    cat "$work/results/ownership-mode-selection.json" "$work/logs/ownership-mode-selection.log" || return
+    printf '%s\n' "$operation_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-mode-selection.status" || return
+    (( operation_status == 0 )) || return 1
+    operation_status=0
+    python3 "$recipe/ownership-persistence/backing.py" select-links \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
+        --guest-file "$ownership_guest_dir/links" --receipt "$work/results/ownership-links-lower-before.json" \
+        --mode-selection "$work/results/ownership-mode-selection.json" \
+        >"$work/results/ownership-links-selection.json" \
+        2>"$work/logs/ownership-links-selection.log" || operation_status=$?
+    cat "$work/results/ownership-links-selection.json" "$work/logs/ownership-links-selection.log" || return
+    printf '%s\n' "$operation_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-links-selection.status" || return
+    (( operation_status == 0 )) || return 1
+    started=true
+    "$contracts/run-contract.sh" "$launcher" /usr/bin/id \
+        >"$work/logs/ownership-mode-startup.log" 2>&1 || restart_status=$?
+    cat "$work/logs/ownership-mode-startup.log" || return
+    printf '%s\n' "$restart_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-mode-startup.status" || return
+    (( restart_status == 0 )) || return 1
+    observe_ownership_mount startup || mount_status=1
+    for case in persistence copy-up copy-up-links; do
+        operation_status=0
+        lower="$ownership_guest_dir/lower"
+        [[ $case != copy-up-links ]] || lower="$ownership_guest_dir/links"
+        "$contracts/run-contract.sh" "$launcher" "$ownership_probe_dir/ownership-persistence" \
+            prepare "$case" "$ownership_root" "$lower" \
+            "$host_uid" "$host_gid" 0 0 >"$work/logs/ownership-prepare-$case.log" 2>&1 || operation_status=$?
+        cat "$work/logs/ownership-prepare-$case.log" || return
+        printf '%s\n' "$operation_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-prepare-$case.status" || return
+        (( operation_status == 0 )) || prepare_status=1
+    done
+    stop_ownership prepared || return 1
+    verify_ownership_backing prepared || backing_status=1
+    started=true
+    "$contracts/run-contract.sh" "$launcher" /usr/bin/id \
+        >"$work/logs/ownership-restart.log" 2>&1 || restart_status=$?
+    cat "$work/logs/ownership-restart.log" || return
+    printf '%s\n' "$restart_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-restart.status" || return
+    (( restart_status == 0 )) || return 1
+    observe_ownership_mount restarted || mount_status=1
+    cmake -S "$recipe/ownership-persistence" -B "$work/ownership-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_OWNERSHIP_BINARY="$ownership_probe_dir/ownership-persistence" \
+        -DGUEST_PERSISTENT_ROOT="$ownership_root" -DGUEST_COPY_UP_FILE="$ownership_guest_dir/lower" \
+        -DGUEST_COPY_UP_LINK_DIRECTORY="$ownership_guest_dir/links" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
+        >"$work/logs/ownership-configure.log" 2>&1 || configure_status=$?
+    cat "$work/logs/ownership-configure.log" || return
+    if (( configure_status == 0 )); then
+        ctest_status=0
+        ctest --test-dir "$work/ownership-ctest" --verbose --output-on-failure --no-tests=error \
+            --output-junit "$work/results/ownership-persistence.xml" \
+            >"$work/logs/ownership-ctest.log" 2>&1 || ctest_status=$?
+        cat "$work/logs/ownership-ctest.log" || return
+    fi
+    printf '%s\n' "$configure_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-configure.status" || return
+    printf '%s\n' "$ctest_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-ctest.status" || return
+    stop_ownership verified || return 1
+    verify_ownership_backing verified || backing_status=1
+    (( prepare_status == 0 && backing_status == 0 && mount_status == 0 && configure_status == 0 && ctest_status == 0 ))
+}
+ownership_status=0
+run_ownership_sequence || ownership_status=$?
+printf '%s\n' "$ownership_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-persistence.status"
+(( lifecycle_status == 0 && ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && review_status == 2 && saved_decision_status == 0 && saved_status == 0 && completion_status == 0 && fork_boundary_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))

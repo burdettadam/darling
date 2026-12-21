@@ -1,0 +1,64 @@
+{
+  "root_cmake_sha256": "edcd1be7f8ca4420e4750e1c9980d64f871c13fbadecc60bb49d53354966d0ac",
+  "source_stable": true,
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/77906fa79d60/normal-cli-staging-registration/source",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-staging-registration/build"
+      ],
+      "returncode": 0,
+      "seconds": 1.023526793003839,
+      "log_sha256": "b5de94d0b0b1df9d64057f02a59a1d1526b4c84c44df87604b15fc3dfd6b8e3b"
+    },
+    {
+      "name": "enumerate",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-staging-registration/build",
+        "--show-only=json-v1"
+      ],
+      "returncode": 0,
+      "seconds": 0.013637782001751475,
+      "log_sha256": "67cc1e8f5bffae7c5a1ed7fdf4112ad151ca547f664184f07f86724367a9edd5"
+    }
+  ],
+  "test": {
+    "backtrace": 1,
+    "command": [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "-E",
+      "env",
+      "CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "/usr/bin/python3.13",
+      "-I",
+      "-B",
+      "/workspace/scratch/77906fa79d60/normal-cli-staging-registration/source/tests/setcap-install.py"
+    ],
+    "name": "setcap_installation_staging",
+    "properties": [
+      {
+        "name": "FAIL_REGULAR_EXPRESSION",
+        "value": [
+          "FAIL|BLOCKED"
+        ]
+      },
+      {
+        "name": "TIMEOUT",
+        "value": 60.0
+      },
+      {
+        "name": "WORKING_DIRECTORY",
+        "value": "/workspace/scratch/77906fa79d60/normal-cli-staging-registration/build"
+      }
+    ]
+  },
+  "driver_executed_here": false,
+  "driver_execution": "separate12-driver metadata composition",
+  "method": "Exact root registration block configured through native CMake and enumerated without running the driver"
+}

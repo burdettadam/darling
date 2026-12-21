@@ -1,0 +1,1422 @@
+name: Managed exec validation on Linux 7.3
+
+on:
+  push:
+    branches: [work/sudo-managed-exec, work/sudo-xar-integration]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Existing three-profile validation, one focused profile, or validated returning/user pair
+        required: true
+        default: all
+        type: choice
+        options: [all, returning, user, returning-and-user, parser, version, fork, birth, selected, childexec, refusal]
+      default_fork:
+        description: Run the fork profile with the default CLI fork implementation
+        type: boolean
+        default: false
+      indexed_copy_up:
+        description: Also probe indexed OverlayFS ownership and copy-up in a second isolated fork guest
+        type: boolean
+        default: false
+      generator:
+        description: Auto uses the validated generator for each profile; explicit Make or Ninja overrides it
+        type: choice
+        default: auto
+        options: [auto, make, ninja]
+      archive_cache:
+        description: Experiment with cache of signed upstream VM archives only
+        type: boolean
+        default: false
+      pair_parser:
+        description: Also qualify visudo in its own fresh VM after the version profile
+        type: boolean
+        default: false
+      prefetch_crates:
+        description: Experiment with locked crate archive downloads during core compilation
+        type: boolean
+        default: false
+      prefetch_archives:
+        description: Fetch verified public VM archives while the core is compiling (experimental)
+        type: boolean
+        default: false
+      wide_source_batches:
+        description: Experiment with interleaved independent repository hashing
+        type: boolean
+        default: false
+      parallel_related:
+        description: Overlap independent related VM preparation and serialize KVM boot when resources permit
+        type: boolean
+        default: false
+      pristine_packages_first:
+        description: Prepare fresh guest packages before the invocation payload (experimental)
+        type: boolean
+        default: false
+      fast_source_retry:
+        description: Experiment with 55-second first Git attempt; keep full 150-second retry deadline
+        type: boolean
+        default: false
+      parallel_host_checks:
+        description: Experiment with concurrent focused contracts and two isolated native filesystem suites
+        type: boolean
+        default: false
+      group_related:
+        description: Qualify compatible related callers from one freshly built core (experimental)
+        type: boolean
+        default: false
+      share_crates:
+        description: Reuse verified Cargo.lock crate archives only within the related or paired run
+        type: boolean
+        default: false
+      share_native:
+        description: Experiment with native Server build reuse after successful version VM
+        default: false
+        type: boolean
+      share_initrd:
+        description: Experiment with same-run initramfs reuse after fresh package inventory verification
+        type: boolean
+        default: false
+      share_helpers:
+        description: Reuse verified host probe and helper binaries within a paired or related run
+        type: boolean
+        default: false
+      share_upstream:
+        description: Reuse the validated signed upstream build for an explicit version/parser pair
+        default: true
+        type: boolean
+      profile_compiles:
+        description: Measure compiler CPU time by target (diagnostic overhead)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Native lifetime (${{ matrix.profile }}${{ matrix.native_jobs && format(', native jobs {0}', matrix.native_jobs) || '' }}${{ matrix.core_jobs && format(', core jobs {0}', matrix.core_jobs) || '' }}${{ matrix.core_generator && format(', {0}', matrix.core_generator) || '' }}${{ matrix.optimization && format(', opt {0}', matrix.optimization) || '' }})
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      (github.ref == 'refs/heads/work/sudo-managed-exec' ||
+       (github.ref == 'refs/heads/work/sudo-xar-integration' &&
+        github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]')) ||
+       (github.ref == 'refs/heads/work/ordinary-birth-integration-20261217' &&
+        github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') ||
+       (github.ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217' &&
+        github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') ||
+       (github.ref == 'refs/heads/work/selected-ci-profile-20261217' &&
+        github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') ||
+       (github.ref == 'refs/heads/work/selected-upstream-merge-20261217' &&
+        github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') ||
+       (github.ref == 'refs/heads/work/selected-child-exec-integration-20261217' &&
+        github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec')) &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' &&
+        (contains(github.event.head_commit.message, '[ci managed-exec]') ||
+         contains(github.event.head_commit.message, '[ci visudo-parser]') ||
+         contains(github.event.head_commit.message, '[ci ordinary-birth]') ||
+         contains(github.event.head_commit.message, '[ci ordinary-fork]') ||
+         contains(github.event.head_commit.message, '[ci sudo-version]') ||
+         contains(github.event.head_commit.message, '[ci user-exec]') ||
+         contains(github.event.head_commit.message, '[ci returning-exec]') ||
+         contains(github.event.head_commit.message, '[ci returning-and-user]') ||
+         contains(github.event.head_commit.message, '[ci ordinary-group]') ||
+         contains(github.event.head_commit.message, '[ci ordinary-refusal]') ||
+         contains(github.event.head_commit.message, '[ci selected-group]'))))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    strategy:
+      fail-fast: false
+      matrix:
+        # One integration SHA exercises the standard three cases plus the
+        # signed package, version and parser profiles in isolated runners.
+        profile: ${{ fromJSON((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]') && github.ref == 'refs/heads/work/sudo-xar-integration') && '["ordinary","inverse","refusal","fork","version","parser"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]') && contains(github.event.head_commit.message, '[ci selected-group]')) && '["ordinary","selected"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]')) && '["ordinary"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')) && '["selected"]' || (github.event_name == 'workflow_dispatch' && inputs.group_related && inputs.profile == 'all') && '["ordinary"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'refusal') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-refusal]'))) && '["refusal"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && (inputs.profile == 'returning' || inputs.profile == 'returning-and-user')) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-exec]') || contains(github.event.head_commit.message, '[ci returning-and-user]')))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
+        native_jobs: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-jobs]') && contains(github.event.head_commit.message, '[ci user-exec]') && '[3,4]' || '[0]') }}
+        core_jobs: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && '[4,6]' || '[0]') }}
+        core_generator: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-generator-benchmark]') && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]') && !contains(github.event.head_commit.message, '[ci xar-qualification]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && !contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-refusal]') && !contains(github.event.head_commit.message, '[ci returning-exec]') && !contains(github.event.head_commit.message, '[ci returning-and-user]') && !contains(github.event.head_commit.message, '[ci user-exec]') && !contains(github.event.head_commit.message, '[ci visudo-parser]') && !contains(github.event.head_commit.message, '[ci qualification-ninja]') && !contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && !contains(github.event.head_commit.message, '[ci native-jobs]') && '["make","ninja"]' || '[""]') }}
+        optimization: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci optimization-round]') && contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && !contains(github.event.head_commit.message, '[ci sudo-version]') && !contains(github.event.head_commit.message, '[ci paired-programs]') && !contains(github.event.head_commit.message, '[ci xar-qualification]') && !contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && !contains(github.event.head_commit.message, '[ci native-jobs]') && !contains(github.event.head_commit.message, '[ci full-generator-benchmark]') && !contains(github.event.head_commit.message, '[ci qualification-ninja]') && !contains(github.event.head_commit.message, '[ci returning-exec]') && !contains(github.event.head_commit.message, '[ci returning-and-user]') && !contains(github.event.head_commit.message, '[ci user-exec]') && !contains(github.event.head_commit.message, '[ci ordinary-refusal]') && !contains(github.event.head_commit.message, '[ci visudo-parser]') && !contains(github.event.head_commit.message, '[ci ordinary-fork]') && !contains(github.event.head_commit.message, '[ci ordinary-birth]') && '["make","ninja","link1","inventory","host-tail","pristine","source-priority","crate-prefetch"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-generator-benchmark]') && contains(github.event.head_commit.message, '[ci returning-and-user]') && !contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && !contains(github.event.head_commit.message, '[ci sudo-version]') && !contains(github.event.head_commit.message, '[ci paired-programs]') && !contains(github.event.head_commit.message, '[ci xar-qualification]') && !contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && !contains(github.event.head_commit.message, '[ci native-jobs]') && !contains(github.event.head_commit.message, '[ci full-generator-benchmark]') && !contains(github.event.head_commit.message, '[ci qualification-ninja]') && !contains(github.event.head_commit.message, '[ci user-exec]') && !contains(github.event.head_commit.message, '[ci ordinary-refusal]') && !contains(github.event.head_commit.message, '[ci visudo-parser]') && !contains(github.event.head_commit.message, '[ci ordinary-fork]') && !contains(github.event.head_commit.message, '[ci ordinary-birth]') && !contains(github.event.head_commit.message, '[ci optimization-round]')) && '["make","ninja"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-prep-benchmark]') && contains(github.event.head_commit.message, '[ci selected-group]') && !contains(github.event.head_commit.message, '[ci ordinary-group]') && !contains(github.event.head_commit.message, '[ci sudo-version]') && !contains(github.event.head_commit.message, '[ci paired-programs]') && !contains(github.event.head_commit.message, '[ci xar-qualification]') && !contains(github.event.head_commit.message, '[ci core-jobs-benchmark]') && !contains(github.event.head_commit.message, '[ci native-jobs]') && !contains(github.event.head_commit.message, '[ci full-generator-benchmark]') && !contains(github.event.head_commit.message, '[ci qualification-ninja]') && !contains(github.event.head_commit.message, '[ci returning-exec]') && !contains(github.event.head_commit.message, '[ci returning-and-user]') && !contains(github.event.head_commit.message, '[ci user-exec]') && !contains(github.event.head_commit.message, '[ci ordinary-refusal]') && !contains(github.event.head_commit.message, '[ci visudo-parser]') && !contains(github.event.head_commit.message, '[ci ordinary-fork]') && !contains(github.event.head_commit.message, '[ci ordinary-birth]') && !contains(github.event.head_commit.message, '[ci optimization-round]') && !contains(github.event.head_commit.message, '[ci returning-generator-benchmark]')) && '["vm-baseline","vm-io2","vm-apt"]' || '[""]') }}
+    env:
+      NATIVE_SERVER_JOBS: ${{ matrix.native_jobs }}
+      CORE_BUILD_JOBS: ${{ matrix.core_jobs || 4 }}
+      OPTIMIZATION_LANE: ${{ matrix.optimization }}
+      VM_CONVERT_JOBS: ${{ matrix.optimization == 'vm-io2' && '2' || '0' }}
+      VM_PACKAGE_EXPERIMENT: ${{ matrix.optimization == 'vm-apt' && 'true' || 'false' }}
+      CORE_LINK_JOBS: ${{ matrix.optimization == 'link1' && '1' || '0' }}
+      CI_SOURCE_PRIORITY: ${{ matrix.optimization == 'source-priority' && '1' || '0' }}
+      NATIVE_TAIL_BATCH: ${{ (matrix.optimization == 'host-tail' || (matrix.optimization == 'vm-baseline' || matrix.optimization == 'vm-io2' || matrix.optimization == 'vm-apt') || (matrix.optimization == '' && (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')))))) && 'true' || 'false' }}
+      NATIVE_CONTRACT_BATCH: ${{ ((matrix.profile == 'selected' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-contract-batch]')) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && 'true' || 'false' }}
+      OVERLAP_VM_BUILD: ${{ (matrix.profile == 'selected' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-vm-build]')) && 'true' || 'false' }}
+      MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
+      VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
+      PREFETCH_CRATES: ${{ (matrix.optimization == 'crate-prefetch' || (github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && 'true' || 'false' }}
+      PREFETCH_ARCHIVES: ${{ (((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.prefetch_archives) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-archives]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) || matrix.profile == 'user') && 'true' || 'false' }}
+      RELATED_PROFILES: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 'true' || 'false' }}
+      PARALLEL_RELATED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && 'true' || 'false' }}
+      PARALLEL_HOST_CHECKS: ${{ ((matrix.profile == 'user' || (github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && 'true' || 'false' }}
+      CI_SOURCE_FIRST_TIMEOUT: ${{ (((github.event_name == 'workflow_dispatch' && inputs.fast_source_retry) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci fast-source-qualification]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && '55' || '150' }}
+      PRISTINE_PACKAGES_FIRST: ${{ (matrix.optimization == 'pristine' || (github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && 'true' || 'false' }}
+      PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
+      SHARE_CRATES: ${{ ((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-crates]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'true' || 'false' }}
+      SHARE_NATIVE: ${{ ((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'true' || 'false' }}
+      SHARE_INITRD: ${{ (((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_initrd) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-initrd]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]'))))) && 'true' || 'false' }}
+      SHARE_HELPERS: ${{ (((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_helpers) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-helpers]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]'))))) && 'true' || 'false' }}
+      SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
+      CORE_GENERATOR: ${{ matrix.core_generator || (matrix.optimization == 'make' && 'make') || (matrix.optimization != '' && 'ninja') || ((github.event_name == 'workflow_dispatch' && (inputs.generator == 'make' || inputs.generator == 'ninja')) && inputs.generator) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]')) && 'ninja') || ((matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'ninja') || ((matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')))) && 'ninja') || 'make' }}
+    # The latest same-platform five-case jobs took 24-30 minutes. This focused
+    # attempt has a 45-minute ceiling; existing profile limits are unchanged.
+    timeout-minutes: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
+    # Only admitted jobs enter this group; an ordinary unmarked push must not
+    # cancel an explicitly requested validation already in progress.
+    # Each matrix profile has its own group so sibling jobs cannot cancel it.
+    concurrency:
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && '-crate-prefetch' || '' }}${{ matrix.native_jobs && format('-native-jobs-{0}', matrix.native_jobs) || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) && '-parallel-host' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.fast_source_retry) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci fast-source-qualification]'))) && '-fast-source' || '' }}${{ matrix.core_jobs && format('-core-jobs-{0}', matrix.core_jobs) || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-contract-batch]')) && '-native-batch' || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-vm-build]')) && '-overlap-vm' || '' }}${{ matrix.core_generator && format('-generator-benchmark-{0}', matrix.core_generator) || '' }}${{ matrix.optimization && format('-opt-{0}', matrix.optimization) || '' }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate workflow selectors before expensive setup
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+            ContractTests.test_validated_cache_and_combined_profile_defaults \
+            ContractTests.test_managed_exec_returning_selection_is_explicit_and_single_profile \
+            ContractTests.test_validated_paired_upstream_build_is_default_only_for_explicit_pair \
+            ContractTests.test_native_worker_budget_only_applies_to_fresh_server_build \
+            ContractTests.test_core_jobs_benchmark_is_scoped_and_resource_gated \
+            ContractTests.test_full_generator_benchmark_is_version_pair_only \
+            ContractTests.test_managed_exec_optimization_round_is_scoped_and_independent \
+            ContractTests.test_managed_exec_vm_conversion_only_changes_scheduling \
+            ContractTests.test_managed_exec_package_archives_require_fresh_exact_catalog \
+            ContractTests.test_managed_exec_package_archive_stage_rejects_tamper \
+            ContractTests.test_validated_full_generator_and_host_batch_defaults \
+            ContractTests.test_native_filesystem_parallel_experiment_keeps_both_checks_and_serial_fallback \
+            ContractTests.test_native_batch_retains_every_serial_contract \
+            ContractTests.test_vm_host_overlap_starts_probe_before_authority_and_joins \
+            ContractTests.test_hosted_kvm_refresh_runs_inside_lock_before_boot \
+            ContractTests.test_prefetched_crates_marker_binds_lock_and_run \
+            ContractTests.test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs
+
+      - name: Prepare dependencies and recursive sources in parallel
+        id: prepare
+        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 10 || 20 }}
+        env:
+          SOURCE_TIMEOUT: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && '8m' || '15m' }}
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          if [[ -n "$OPTIMIZATION_LANE" ]]; then
+            [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec && "$RELATED_PROFILES" == true ]]
+            case "$MANAGED_EXEC_PROFILE:$OPTIMIZATION_LANE" in
+              selected:*) ;;
+              returning:make|returning:ninja) ;;
+              *) exit 64 ;;
+            esac
+            echo "Optimization lane: $OPTIMIZATION_LANE"
+          fi
+          # Leave room for source, build, staging and the VM's 12 GiB floor.
+          free_kib=$(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}')
+          echo "Free before setup: $free_kib KiB"
+          if (( free_kib < 48 * 1024 * 1024 )); then
+            sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          # Most hosted images already include Git LFS. Only serialize the
+          # package index refresh when checkout actually needs that package.
+          if [[ "$RELATED_PROFILES" == true ]]; then
+            [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]]
+            case "$MANAGED_EXEC_PROFILE" in ordinary|returning|selected) ;; *) exit 64 ;; esac
+            [[ "$PAIR_PARSER" == false ]]
+          fi
+          if [[ "$PAIR_PARSER" == true && "$MANAGED_EXEC_PROFILE" != version ]]; then
+            echo 'Paired qualification requires the version profile' >&2
+            exit 64
+          fi
+          if [[ "$SHARE_UPSTREAM" == true && "$PAIR_PARSER" != true ]]; then exit 64; fi
+          if [[ ("$SHARE_HELPERS" == true || "$SHARE_INITRD" == true) && "$SHARE_NATIVE" != true ]]; then exit 64; fi
+          if [[ ("$SHARE_NATIVE" == true || "$SHARE_CRATES" == true) && "$PAIR_PARSER" != true && "$RELATED_PROFILES" != true ]]; then exit 64; fi
+          refresh_index=true
+          if ! git lfs version; then
+            sudo -n apt-get update
+            sudo -n apt-get install -y --no-install-recommends git-lfs
+            refresh_index=false
+          fi
+          export refresh_index
+
+          python3 -I -B tools/upstream-sudo/test-ci-checkout.py
+          # APT, the root checkout and the detached sudo checkout have
+          # disjoint write sets. Wait for every worker, including failures.
+          bash -euo pipefail <<'PACKAGES' &
+          started=$SECONDS
+          if [[ "$refresh_index" == true ]]; then sudo -n apt-get update; fi
+          sudo -n apt-get install -y --no-install-recommends dpkg-dev \
+            erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
+            gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+          # Let APT resolve the checked-in control file directly. No dummy
+          # package or buildinfo generation is needed on this fresh runner.
+          cd "$GITHUB_WORKSPACE"
+          sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
+          dpkg-checkbuilddeps debian/control
+          if [[ "$MANAGED_EXEC_PROFILE" == fork || "$MANAGED_EXEC_PROFILE" == birth ]]; then
+            sudo -n apt-get install -y --no-install-recommends busybox-static cpio zstd
+          fi
+          if [[ "$CORE_GENERATOR" == ninja ]]; then
+            sudo -n apt-get install -y --no-install-recommends ninja-build
+          fi
+          sudo -n apt-get clean
+          rustup toolchain install 1.100.1 --profile minimal
+          bash tools/upstream-sudo/ci-kvm-ready.sh
+          printf 'dependencies completed in %ss\n' "$((SECONDS - started))"
+          PACKAGES
+          packages_pid=$!
+
+          timeout -k 5s "$SOURCE_TIMEOUT" bash -euo pipefail <<'SOURCES' &
+          started=$SECONDS
+          # Defer LFS materialization until all pinned Git trees are present.
+          # The existing parallel recursive pulls then materialize every object
+          # before any source verification or build starts.
+          export GIT_LFS_SKIP_SMUDGE=1
+          checkout_started=$SECONDS
+          python3 tools/configure-submodule-remotes.py
+          # Initialize the parent config once before workers select pinned
+          # revisions. Keep each recursive tree in one worker, including LFS.
+          bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+          printf 'Git checkout seconds: %s\\n' "$((SECONDS - checkout_started))"
+          unset GIT_LFS_SKIP_SMUDGE
+          lfs_started=$SECONDS
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          printf 'LFS materialization seconds: %s\\n' "$((SECONDS - lfs_started))"
+          pins=$(git submodule status --recursive)
+          printf '%s\n' "$pins"
+          if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+          git diff --exit-code
+          git diff --cached --exit-code
+          printf 'sources completed in %ss\n' "$((SECONDS - started))"
+          SOURCES
+          sources_pid=$!
+
+          phases=(dependencies sources)
+          if [[ "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version || "$MANAGED_EXEC_PROFILE" == fork ]]; then
+            bash -euo pipefail <<'SUDO_SOURCE' &
+          started=$SECONDS
+          source_dir="$RUNNER_TEMP/visudo-source"
+          test ! -e "$source_dir"
+          commit=d1b48c651cec19fe37d1f0d3299d2283fb0f88e4
+          git init -q "$source_dir"
+          timeout -k 5s 90 git -C "$source_dir" fetch --no-tags --depth=1 https://github.com/sudo-project/sudo.git "$commit"
+          git -C "$source_dir" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$source_dir" rev-parse HEAD)" = "$commit"
+          printf 'upstream sudo source completed in %ss\n' "$((SECONDS - started))"
+          SUDO_SOURCE
+            sudo_source_pid=$!
+            phases+=(sudo_source)
+          fi
+
+          failed=0
+          for phase in "${phases[@]}"; do
+            case "$phase" in
+              dependencies) pid=$packages_pid ;;
+              sources) pid=$sources_pid ;;
+              sudo_source) pid=$sudo_source_pid ;;
+            esac
+            if wait "$pid"; then
+              echo "$phase=success" >> "$GITHUB_OUTPUT"
+            else
+              echo "::error::$phase failed (exit $?)"
+              echo "$phase=failure" >> "$GITHUB_OUTPUT"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+      - name: Run focused Server XNU and loader contracts
+        id: focused
+        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected' || matrix.profile == 'childexec'
+        timeout-minutes: ${{ env.RELATED_PROFILES == 'true' && matrix.profile == 'returning' && 6 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 3 || 20 }}
+        run: |
+          set -euo pipefail
+          host_logs="$RUNNER_TEMP/managed-exec-host"
+          server_source="$GITHUB_WORKSPACE/src/external/darlingserver"
+          xnu_tests="$GITHUB_WORKSPACE/src/external/xnu/darling/tests"
+          mkdir -p "$host_logs"
+          failed=0
+          check_seconds=180
+          # Keep each worker's output and scratch files separate. Only the
+          # independent Python suites below are queued; the isolated native pair
+          # is opt-in and resource gated.
+          pids=()
+          labels=()
+          run_worker() {
+            local label="$1" status=0 scratch started=$SECONDS
+            shift
+            scratch="$(mktemp -d /tmp/darling-ci.XXXXXXXX)" || return 1
+            printf 'COMMAND %s:' "$label" > "$host_logs/$label.log"
+            printf ' %q' "$@" >> "$host_logs/$label.log"
+            printf '\n' >> "$host_logs/$label.log"
+            TMPDIR="$scratch" timeout -s KILL "$check_seconds" "$@" >> "$host_logs/$label.log" 2>&1 || status=$?
+            rm -rf -- "$scratch"
+            printf '%ss\n' "$((SECONDS - started))" > "$host_logs/$label.seconds"
+            return "$status"
+          }
+          report_check() {
+            local label="$1" status="$2" token
+            if (( status != 0 )); then failed=1; fi
+            printf '%s\t%s\n' "$label" "$status" >> "$host_logs/results.tsv"
+            if [[ -f "$host_logs/$label.seconds" ]]; then printf 'Contract %s elapsed: %s\n' "$label" "$(cat "$host_logs/$label.seconds")"; fi
+            token="$(cat /proc/sys/kernel/random/uuid)"
+            printf '::group::%s (exit %s; last 32 KiB)\n::stop-commands::%s\n' "$label" "$status" "$token"
+            tail -c 32768 "$host_logs/$label.log"
+            printf '\n::%s::\n::endgroup::\n' "$token"
+          }
+          run_check() {
+            local label="$1" status=0
+            run_worker "$@" || status=$?
+            report_check "$label" "$status"
+          }
+          join_checks() {
+            local i status
+            for i in "${!pids[@]}"; do
+              status=0
+              wait "${pids[$i]}" || status=$?
+              report_check "${labels[$i]}" "$status"
+            done
+            pids=()
+            labels=()
+          }
+          queue_check() {
+            run_worker "$@" &
+            pids+=("$!")
+            labels+=("$1")
+            if (( ${#pids[@]} >= 2 )); then join_checks; fi
+          }
+          profile_check() {
+            if [[ "$PARALLEL_HOST_CHECKS" == true ]]; then queue_check "$@"; else run_check "$@"; fi
+          }
+          if [[ "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version ]]; then
+            check_seconds=60
+            profile_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+            profile_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+            join_checks
+            exit "$failed"
+          fi
+          if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then
+            check_seconds=60
+            profile_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+            profile_check namespace-failure-transport python3 -I -B tools/upstream-sudo/erofs-backing/test-native-namespace-failure.py
+            profile_check vm-setup python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+              ContractTests.test_managed_exec_download_join RuntimeTests \
+              ContractTests.test_initial_server_build_rechecks_the_same_optional_source_profile
+            profile_check returning-reply-link python3 -I -B tools/upstream-sudo/server-startup/test-build.py \
+              NativeSubmissionLink NativeDeallocationLink CMakeScopeModel.test_three_links_use_the_same_compiled_object
+            profile_check returning-reply-recovery python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py \
+              ServerRecovery.test_shared_object_receipt_requires_matching_pairs \
+              ServerRecovery.test_native_submission_proof_requires_exact_sources_objects_and_real_routes \
+              ServerRecovery.test_native_reply_entry_accepts_only_the_exact_generated_helper_hop
+            profile_check native-exec-return python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py \
+              NativeExecControls.test_exec_return_e2big_pair_preserves_signals_and_fresh_exec \
+              NativeExecControls.test_exec_return_wrong_real_errno_cannot_complete \
+              NativeExecControls.test_exec_return_successful_exec_cannot_supply_error_pair \
+              NativeExecControls.test_exec_return_missing_pair_deadline_wakes_blocked_child_wait \
+              NativeExecControls.test_exec_return_abort_retires_child_without_a_pair
+            if [[ "$RELATED_PROFILES" == true ]]; then
+              profile_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+              profile_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+            fi
+            join_checks
+            exit "$failed"
+          fi
+          queue_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          queue_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+          join_checks
+          run_check native-deallocation-observer sh tools/upstream-sudo/initial-macho/test-native-deallocation.sh
+          queue_check server-startup-build python3 -I -B tools/upstream-sudo/server-startup/test-build.py
+          queue_check build-diagnostics python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py
+          queue_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+          queue_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
+          queue_check native-exec-observer python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py
+          queue_check admit-standard-slot-observation python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+            AdmitStandardSlotObservation
+          queue_check memory-owner-channel python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+            ActualServerEvidence.test_initial_owner_channel_retirement_requires_actual_peer_eof \
+            ActualServerEvidence.test_replacement_channel_native_eof_retires_without_another_capture \
+            ActualServerEvidence.test_replacement_eof_keeps_exact_flags_controls_and_initial_refusal \
+            ActualServerEvidence.test_memory_owner_request_binds_the_actual_sender_and_retires_unexpected_fds
+          join_checks
+          # The audited suites create private scratch trees and have no
+          # dependency on each other's output. Keep the original serial
+          # sequence unless the explicit bounded experiment is admitted.
+          batch_started=$SECONDS
+          available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          if [[ "$NATIVE_CONTRACT_BATCH" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
+            echo 'Native contract batch mode: two workers'
+            queue_check server-filesystem-authority sh "$server_source/tests/run-filesystem-authority.sh"
+            queue_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+            queue_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
+            queue_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
+            queue_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
+            queue_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
+            queue_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
+            queue_check server-native-work sh "$server_source/tests/run-native-work.sh"
+            join_checks
+          else
+            echo 'Native contract batch mode: serial'
+            run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
+            run_check server-native-work sh "$server_source/tests/run-native-work.sh"
+            run_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
+            run_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
+            run_check server-filesystem-authority sh "$server_source/tests/run-filesystem-authority.sh"
+            run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
+            run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
+            run_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+          fi
+          printf 'Native contract batch elapsed: %ss\n' "$((SECONDS - batch_started))"
+          # The five run-host invocations use separate scratch roots.
+          # No executable or test result is shared; join every status.
+          if [[ "$NATIVE_TAIL_BATCH" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
+            echo 'Native tail batch: two workers'
+            queue_check server-fork-completion env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" fork_completion
+            queue_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
+            queue_check server-region-lookup env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" process_region_lookup
+            queue_check server-ordinary-lifetime env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" ordinary_lifetime
+            queue_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
+            join_checks
+          else
+            run_check server-fork-completion env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" fork_completion
+            run_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
+            run_check server-region-lookup env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" process_region_lookup
+            run_check server-ordinary-lifetime env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" ordinary_lifetime
+            run_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
+          fi
+          # Both suites compile only into their private TMPDIR and publish
+          # isolated fixture generations. Preserve both status records and
+          # wait for the pair before any subsequent test.
+          native_pair_check=run_check
+          available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          if [[ "$PARALLEL_HOST_CHECKS" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
+            native_pair_check=queue_check
+          fi
+          printf 'Native filesystem pair mode: %s\n' "$native_pair_check"
+          "$native_pair_check" server-process-filesystem env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+            sh "$server_source/tests/run-process-filesystem.sh"
+          "$native_pair_check" server-open-description env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+            sh "$server_source/tests/run-open-file-description.sh"
+          join_checks
+          run_check xnu-exec-prepare sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc exec-prepare
+          run_check xnu-readonly-descriptor sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc all
+          run_check xnu-rpc-receive-s2c sh "$xnu_tests/rpc-receive-s2c/run-host.sh" "$server_source"
+          run_check xnu-user-memory sh "$xnu_tests/user-memory/run-host.sh" cc
+          run_check xnu-elfcalls-selected-root python3 -I -B "$xnu_tests/elfcalls-selected-root/run-host.py" \
+            --root "$GITHUB_WORKSPACE"
+          run_check mldr-exec-transition python3 -I -B tests/mldr/run-exec-transition.py \
+            --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
+          run_check mldr-startup-transport python3 -I -B tests/mldr/run-startup-transport.py \
+            --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
+          run_check xnu-exec-transition python3 -I -B tests/mldr/run-xnu-exec-transition.py \
+            --cc /usr/bin/clang
+          exit "$failed"
+
+      - name: Build ordinary CLI and wait for 32 children in Linux 7.3
+        id: ordinary_fork
+        env:
+          DEFAULT_FORK: ${{ github.event_name == 'workflow_dispatch' && inputs.profile == 'fork' && inputs.default_fork }}
+          INDEXED_COPY_UP: ${{ github.event_name == 'workflow_dispatch' && inputs.profile == 'fork' && inputs.indexed_copy_up }}
+        if: matrix.profile == 'fork' || matrix.profile == 'birth'
+        timeout-minutes: 55
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+          python3 -I -B tools/upstream-sudo/ordinary-fork/tests.py
+          # Catch pinned Swift inventory drift before compiling the CLI.
+          python3 -I -B tests/installed-library-metadata.py InstalledLibraryMetadata.test_zsh_module_targets_and_swift_prebuilt_alias
+          bash tools/upstream-sudo/ordinary-fork/build.sh
+
+      - name: Build production core and ordinary replacement fixture
+        if: matrix.profile != 'fork' && matrix.profile != 'birth'
+        id: core
+        env:
+          WIDE_SOURCE_BATCHES: ${{ matrix.optimization == 'inventory' || (matrix.optimization == 'vm-baseline' || matrix.optimization == 'vm-io2' || matrix.optimization == 'vm-apt') || (matrix.optimization == '' && (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) || (github.event_name == 'workflow_dispatch' && inputs.wide_source_batches) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci wide-source-batches]')) }}
+          PROFILE_COMPILES: ${{ (github.event_name == 'workflow_dispatch' && inputs.profile_compiles) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci compile-profile]')) }}
+        timeout-minutes: ${{ env.RELATED_PROFILES == 'true' && 65 || (matrix.profile == 'version' && env.PAIR_PARSER == 'true') && 55 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 45 || (matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'returning' || matrix.profile == 'user') && 25 || 140 }}
+        run: |
+          set -euo pipefail
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          core_seconds=8100
+          core_jobs="$CORE_BUILD_JOBS"
+          case "$core_jobs" in
+            4) ;;
+            6)
+              available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+              if (( $(nproc) < 4 || available_kib < 12*1024*1024 )); then
+                echo 'Six-worker benchmark unavailable on this runner; using four workers'
+                core_jobs=4
+              fi ;;
+            *) exit 64 ;;
+          esac
+          printf 'Core compiler workers: requested=%s effective=%s CPUs=%s\n' "$CORE_BUILD_JOBS" "$core_jobs" "$(nproc)"
+          printf 'Core build generator: %s\n' "$CORE_GENERATOR"
+          case "$MANAGED_EXEC_PROFILE" in
+            ordinary) lifetime_options=(--ordinary-replacement-closed-stderr --ordinary-context-lifecycle) ;;
+            inverse) lifetime_options=(--ordinary-inverse-lifetime) ;;
+            refusal) lifetime_options=(--ordinary-replacement-refusal) ;;
+            parser|version)
+              # The preparation step joined the detached source fetch.
+              # Recheck the exact clean input immediately before using it.
+              source_dir="$RUNNER_TEMP/visudo-source"
+              commit=d1b48c651cec19fe37d1f0d3299d2283fb0f88e4
+              test "$(git -C "$source_dir" rev-parse HEAD)" = "$commit"
+              test -z "$(git -C "$source_dir" status --porcelain)"
+              # Both upstream programs require the full CLI before VM startup.
+              core_seconds=2400
+              if [[ "$MANAGED_EXEC_PROFILE" == version ]]; then
+                lifetime_options=(--ordinary-user-exec --sudo-version-source "$source_dir")
+              else
+                lifetime_options=(--ordinary-user-exec --visudo-source "$source_dir")
+              fi ;;
+            user) lifetime_options=(--ordinary-user-exec) ; core_seconds=1440 ;;
+            returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;
+            selected) lifetime_options=(--selected-fork) ; core_seconds=2400 ;;
+            childexec) lifetime_options=(--selected-fork --selected-child-exec) ; core_seconds=2400 ;;
+            *) exit 64 ;;
+          esac
+          if [[ "$CORE_GENERATOR" == ninja ]]; then
+            lifetime_options+=(--generator ninja)
+          fi
+          if [[ "$CORE_LINK_JOBS" != 0 ]]; then
+            [[ "$CORE_GENERATOR" == ninja ]]
+            lifetime_options+=(--link-jobs "$CORE_LINK_JOBS")
+          fi
+          if [[ "$OPTIMIZATION_LANE" == inventory || "$OPTIMIZATION_LANE" == vm-* || ( -z "$OPTIMIZATION_LANE" && "$MANAGED_EXEC_PROFILE" == selected && "$RELATED_PROFILES" == true && "$CORE_GENERATOR" == ninja ) ]]; then
+            lifetime_options+=(--local-dependency-batches)
+          fi
+          if [[ "$WIDE_SOURCE_BATCHES" == true ]]; then
+            lifetime_options+=(--wide-source-batches)
+          fi
+          if [[ "$PROFILE_COMPILES" == true ]]; then
+            lifetime_options+=(--profile-compiles)
+          fi
+          if [[ "$RELATED_PROFILES" == true ]]; then
+            lifetime_options+=(--related-profiles-root "$RUNNER_TEMP/related-profiles")
+            core_seconds=3600
+          fi
+          if [[ "$PAIR_PARSER" == true ]]; then
+            lifetime_options+=(--paired-parser-root "$RUNNER_TEMP/paired-parser")
+            if [[ "$SHARE_UPSTREAM" == true ]]; then lifetime_options+=(--share-upstream-program); fi
+            core_seconds=3000
+          fi
+          prefetch_pid=
+          crate_prefetch_pid=
+          cleanup_prefetch() {
+            for pid in "$prefetch_pid" "$crate_prefetch_pid"; do
+              if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fi
+            done
+          }
+          trap cleanup_prefetch EXIT
+          if [[ "$PREFETCH_CRATES" == true ]]; then
+            timeout -k 5s 360s python3 -I -B tools/upstream-sudo/ci-prefetch-crates.py &
+            crate_prefetch_pid=$!
+          fi
+          if [[ "$PREFETCH_ARCHIVES" == true && "$VM_ARCHIVE_CACHE" != true ]]; then
+            timeout -k 5s 180s python3 -I -B tools/upstream-sudo/ci-prefetch-vm.py &
+            prefetch_pid=$!
+          fi
+          timeout -s KILL "$core_seconds" python3 -I -B tools/upstream-sudo/initial-macho/build.py \
+            --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
+            --output "$RUNNER_TEMP/initial-macho-core" --jobs "$core_jobs" \
+            --startup-pipe-streams --regular-file-read --directory-descriptions \
+            --directory-enumeration --path-queries \
+            $([[ "$MANAGED_EXEC_PROFILE" == selected || "$MANAGED_EXEC_PROFILE" == childexec ]] || printf '%s' '--ordinary-replacement') \
+            "${lifetime_options[@]}" </dev/null
+          if [[ -n "$prefetch_pid" ]]; then
+            if ! wait "$prefetch_pid"; then echo 'Optional archive prefetch failed; VM will download independently'; fi
+            prefetch_pid=
+          fi
+          if [[ -n "$crate_prefetch_pid" ]]; then
+            if ! wait "$crate_prefetch_pid"; then echo 'Optional crate prefetch failed; VM will fetch independently'; fi
+            crate_prefetch_pid=
+          fi
+
+      - name: Report fresh Ninja target timings
+        if: steps.core.outcome == 'success' && env.CORE_GENERATOR == 'ninja'
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          timeout -k 2s 20s python3 -I -B tools/upstream-sudo/ci-target-closure.py \
+            "$RUNNER_TEMP/initial-macho-core-build/build" --ninja-timings || echo 'Warning: Ninja timing report unavailable'
+
+      - name: Run native message queue contracts from the production build
+        if: matrix.profile != 'fork' && matrix.profile != 'birth'
+        id: native_host
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          host_logs="$RUNNER_TEMP/managed-exec-host"
+          mkdir -p "$host_logs"
+          failed=0
+          # Run each exact name separately: a missing registration must fail,
+          # even when the other contract is present. No socket refusal is a skip.
+          for topic in message_recv_reuse message_send_stall; do
+            label="server-$topic"
+            status=0
+            if timeout -s KILL 45 ctest --test-dir "$RUNNER_TEMP/initial-macho-core-build/build" \
+                --no-tests=error --output-on-failure --timeout 30 \
+                -R "^darlingserver_${topic}$" > "$host_logs/$label.log" 2>&1; then
+              status=0
+            else
+              status=$?
+              failed=1
+            fi
+            printf '%s\t%s\n' "$label" "$status" >> "$host_logs/results.tsv"
+            token="$(cat /proc/sys/kernel/random/uuid)"
+            printf '::group::%s (exit %s; last 32 KiB)\n::stop-commands::%s\n' "$label" "$status" "$token"
+            tail -c 32768 "$host_logs/$label.log"
+            printf '\n::%s::\n::endgroup::\n' "$token"
+          done
+          exit "$failed"
+
+      # Only public upstream archives are eligible. No build, runtime,
+      # guest disk, trusted receipt, keyring or signature is restored.
+      - name: Restore optional upstream VM archive cache
+        if: env.VM_ARCHIVE_CACHE == 'true' && matrix.profile != 'fork' && matrix.profile != 'birth'
+        id: vm_archives
+        continue-on-error: true
+        uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: |
+            ${{ runner.temp }}/vm-archive-cache/kernel-image.deb
+            ${{ runner.temp }}/vm-archive-cache/kernel-modules.deb
+            ${{ runner.temp }}/vm-archive-cache/rootfs.tar.xz
+          key: vm-public-archives-v1-${{ runner.os }}-${{ hashFiles('tools/upstream-sudo/erofs-backing/vm-kernel.json') }}
+
+      - name: Run initial Mach-O and ordinary replacement cases in the fixed VM
+        if: matrix.profile != 'fork' && matrix.profile != 'birth'
+        id: baseline
+        timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 30 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 20 || 55 }}
+        run: |
+          set -euo pipefail
+          vm_started=$SECONDS
+          trap 'printf "Primary VM elapsed: %ss\n" "$((SECONDS - vm_started))"' EXIT
+          bash tools/upstream-sudo/ci-kvm-ready.sh
+          composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          vm_seconds=3000
+          if [[ "$MANAGED_EXEC_PROFILE" == returning || "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version ]]; then vm_seconds=1140; fi
+          if [[ "$MANAGED_EXEC_PROFILE" == selected || "$MANAGED_EXEC_PROFILE" == childexec ]]; then vm_seconds=1740; fi
+          archive_options=()
+          if [[ "$VM_ARCHIVE_CACHE" == true ]]; then
+            archive_options=(--download-cache "$RUNNER_TEMP/vm-archive-cache")
+          fi
+          if [[ "$PREFETCH_ARCHIVES" == true && -f "$RUNNER_TEMP/cli-vm-prefetch/complete" ]]; then
+            archive_options=(--download-cache "$RUNNER_TEMP/cli-vm-prefetch/downloads")
+          fi
+          if [[ "$PREFETCH_CRATES" == true && -f "$RUNNER_TEMP/cli-crate-prefetch/complete.json" ]]; then
+            archive_options+=(--prefetched-crates "$RUNNER_TEMP/cli-crate-prefetch")
+          fi
+          if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
+          if [[ "$VM_CONVERT_JOBS" != 0 ]]; then archive_options+=(--vm-convert-jobs "$VM_CONVERT_JOBS"); fi
+          if [[ "$VM_PACKAGE_EXPERIMENT" == true ]]; then archive_options+=(--package-archive-experiment); fi
+          if [[ "$NATIVE_SERVER_JOBS" != 0 ]]; then archive_options+=(--native-server-jobs "$NATIVE_SERVER_JOBS"); fi
+          if [[ "$OVERLAP_VM_BUILD" == true ]]; then
+            available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+            if (( $(nproc) >= 4 && available_kib >= 12*1024*1024 )); then
+              archive_options+=(--overlap-host-builds)
+              echo 'VM host compiler overlap: enabled (Cargo jobs 2)'
+            else
+              echo 'VM host compiler overlap: resource fallback'
+            fi
+          fi
+          timeout -s KILL "$vm_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+            --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+            --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" </dev/null
+
+      - name: Run independent visudo parser cases in a fresh fixed VM
+        if: ${{ !cancelled() && env.PAIR_PARSER == 'true' && steps.core.outcome == 'success' && steps.native_host.outcome == 'success' }}
+        id: paired_parser
+        env:
+          VERSION_OUTCOME: ${{ steps.baseline.outcome }}
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          vm_started=$SECONDS
+          trap 'printf "Paired parser VM elapsed: %ss\n" "$((SECONDS - vm_started))"' EXIT
+          bash tools/upstream-sudo/ci-kvm-ready.sh
+          composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          archive_options=()
+          if [[ "$VM_ARCHIVE_CACHE" == true ]]; then
+            archive_options=(--download-cache "$RUNNER_TEMP/vm-archive-cache")
+          fi
+          # Reuse only the public archive bytes from this run, never VM disks,
+          # keys, signatures, build products or qualification evidence.
+          previous_downloads="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/downloads"
+          if [[ -d "$previous_downloads" && ! -L "$previous_downloads" ]]; then
+            archive_options=(--download-cache "$previous_downloads")
+          fi
+          native_options=()
+          if [[ "$SHARE_NATIVE" == true && "$VERSION_OUTCOME" == success ]]; then
+            native_options=(--reuse-server-build "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
+          if [[ "$SHARE_INITRD" == true && "$VERSION_OUTCOME" == success ]]; then
+            native_options+=(--reuse-prepared-initrd)
+          fi
+          if [[ "$SHARE_HELPERS" == true && "$VERSION_OUTCOME" == success ]]; then
+            native_options+=(--reuse-host-helpers)
+          fi
+          if [[ "$SHARE_CRATES" == true && "$VERSION_OUTCOME" == success ]]; then
+            native_options+=(--reuse-crate-archives "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
+          # The VM controller insists its work directory is directly under
+          # RUNNER_TEMP. Use the dedicated fresh parser root for this process.
+          export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"
+          export MANAGED_EXEC_PROFILE=parser
+          if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
+          timeout -s KILL 1140 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+            --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+            --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" "${native_options[@]}" </dev/null
+
+      - name: Qualify related callers in independently initialized VMs
+        if: ${{ !cancelled() && env.RELATED_PROFILES == 'true' && steps.core.outcome == 'success' && steps.native_host.outcome == 'success' }}
+        id: related_vms
+        env:
+          PRIMARY_OUTCOME: ${{ steps.baseline.outcome }}
+        timeout-minutes: 105
+        run: |
+          set -euo pipefail
+          case "$MANAGED_EXEC_PROFILE" in
+            ordinary) profiles=(inverse refusal) ;;
+            returning) profiles=(user) ;;
+            selected) profiles=(childexec) ;;
+            *) exit 64 ;;
+          esac
+          parent="$RUNNER_TEMP"
+          cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          archive_options=()
+          downloads="$parent/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/downloads"
+          if [[ -d "$downloads" && ! -L "$downloads" ]]; then
+            archive_options=(--download-cache "$downloads")
+          fi
+          native_options=()
+          if [[ "$SHARE_NATIVE" == true && "$PRIMARY_OUTCOME" == success ]]; then
+            native_options=(--reuse-server-build "$parent/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
+          if [[ "$SHARE_INITRD" == true && "$PRIMARY_OUTCOME" == success ]]; then
+            native_options+=(--reuse-prepared-initrd)
+          fi
+          if [[ "$SHARE_HELPERS" == true && "$PRIMARY_OUTCOME" == success ]]; then
+            native_options+=(--reuse-host-helpers)
+          fi
+          if [[ "$SHARE_CRATES" == true && "$PRIMARY_OUTCOME" == success ]]; then
+            native_options+=(--reuse-crate-archives "$parent/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
+          run_related() (
+            local profile="$1"
+              export RUNNER_TEMP="$parent/related-profiles/$profile"
+              export MANAGED_EXEC_PROFILE="$profile"
+              bash tools/upstream-sudo/ci-kvm-ready.sh || exit 1
+              export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+              timeout_seconds=3000
+              case "$profile" in user) timeout_seconds=1140 ;; childexec) timeout_seconds=1740 ;; esac
+              if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
+              if [[ "$VM_CONVERT_JOBS" != 0 ]]; then archive_options+=(--vm-convert-jobs "$VM_CONVERT_JOBS"); fi
+              if [[ "$VM_PACKAGE_EXPERIMENT" == true ]]; then archive_options+=(--package-archive-experiment); fi
+              if [[ "$parallel" == true ]]; then native_options+=(--related-boot-lock "$parent/related-profiles/boot.lock"); fi
+              timeout -s KILL "$timeout_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+                --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+                --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
+                --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" "${native_options[@]}" </dev/null
+          )
+          failed=0
+          parallel=false
+          # Each VM uses two vCPUs and 2 GiB guest RAM; retain headroom for
+          # private preparation, host processes, and the independent disk floors.
+          free_kib=$(df -Pk "$parent" | awk 'END {print $4}')
+          available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          if [[ "$PARALLEL_RELATED" == true && "$PRIMARY_OUTCOME" == success &&
+                "${#profiles[@]}" == 2 ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 && free_kib >= 28*1024*1024 )); then
+            # Hosted KVM rejected a simultaneous boot. Keep the independent
+            # preparation lanes, but coordinate only the actual VM execution.
+            ( umask 077; set -o noclobber; : > "$parent/related-profiles/boot.lock" )
+            parallel=true
+          fi
+          printf 'Related concurrency: %s (available RAM %s KiB; free disk %s KiB)\n' "$parallel" "$available_kib" "$free_kib"
+          started=$SECONDS
+          pids=()
+          for profile in "${profiles[@]}"; do
+            if [[ "$parallel" == true ]]; then
+              run_related "$profile" >"$parent/related-profiles/$profile/parallel-vm.log" 2>&1 &
+              pids+=("$!")
+            else
+              status=success
+              if ! run_related "$profile"; then status=failure; failed=1; fi
+              printf '%s=%s\n' "$profile" "$status" >> "$GITHUB_OUTPUT"
+            fi
+          done
+          if [[ "$parallel" == true ]]; then
+            for i in "${!pids[@]}"; do
+              profile="${profiles[$i]}"
+              status=success
+              if ! wait "${pids[$i]}"; then status=failure; failed=1; fi
+              printf '%s=%s\n' "$profile" "$status" >> "$GITHUB_OUTPUT"
+              # The complete per-profile evidence remains in its own workdir.
+              printf 'Related VM %s: %s\n' "$profile" "$status"
+              token="$(cat /proc/sys/kernel/random/uuid)"
+              printf '::stop-commands::%s\n' "$token"
+              tail -c 65536 "$parent/related-profiles/$profile/parallel-vm.log"
+              printf '\n::%s::\n' "$token"
+            done
+          fi
+          printf 'Related VMs elapsed: %ss\n' "$((SECONDS - started))"
+          exit "$failed"
+
+      - name: Collect verified public archives after a successful VM run
+        if: env.VM_ARCHIVE_CACHE == 'true' && steps.baseline.outcome == 'success' && steps.vm_archives.outputs.cache-hit != 'true'
+        id: vm_archive_collect
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          source="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/downloads"
+          destination="$RUNNER_TEMP/vm-archive-cache"
+          mkdir -p "$destination"
+          for file in kernel-image.deb kernel-modules.deb rootfs.tar.xz; do
+            test -f "$source/$file" && test ! -L "$source/$file"
+            test ! -e "$destination/$file" && test ! -L "$destination/$file"
+            cp -- "$source/$file" "$destination/$file"
+          done
+
+      - name: Save optional upstream VM archive cache
+        if: steps.vm_archive_collect.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: |
+            ${{ runner.temp }}/vm-archive-cache/kernel-image.deb
+            ${{ runner.temp }}/vm-archive-cache/kernel-modules.deb
+            ${{ runner.temp }}/vm-archive-cache/rootfs.tar.xz
+          key: vm-public-archives-v1-${{ runner.os }}-${{ hashFiles('tools/upstream-sudo/erofs-backing/vm-kernel.json') }}
+
+      - name: Preserve bounded ordinary fork diagnostics
+        if: always() && (matrix.profile == 'fork' || matrix.profile == 'birth')
+        timeout-minutes: 2
+        env:
+          FORK_OUTCOME: ${{ steps.ordinary_fork.outcome }}
+        run: |
+          python3 -I -B tools/upstream-sudo/ordinary-fork/diagnostics.py "$RUNNER_TEMP/ordinary-fork" "$FORK_OUTCOME"
+
+      - name: Preserve bounded diagnostics and qualification limits
+        if: always() && matrix.profile != 'fork' && matrix.profile != 'birth'
+        timeout-minutes: 5
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.prepare.outputs.dependencies || steps.prepare.outcome }}
+          SOURCES_OUTCOME: ${{ steps.prepare.outputs.sources || 'skipped' }}
+          SUDO_SOURCE_OUTCOME: ${{ steps.prepare.outputs.sudo_source || 'skipped' }}
+          FOCUSED_OUTCOME: ${{ steps.focused.outcome }}
+          CORE_OUTCOME: ${{ steps.core.outcome }}
+          NATIVE_HOST_OUTCOME: ${{ steps.native_host.outcome }}
+          BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
+          PAIRED_PARSER_OUTCOME: ${{ steps.paired_parser.outcome }}
+          RELATED_INVERSE: ${{ steps.related_vms.outputs.inverse }}
+          RELATED_REFUSAL: ${{ steps.related_vms.outputs.refusal }}
+          RELATED_USER: ${{ steps.related_vms.outputs.user }}
+          RELATED_CHILDEXEC: ${{ steps.related_vms.outputs.childexec }}
+        run: |
+          set -euo pipefail
+          diagnostics() {
+          python3 -I -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import runpy
+          import uuid
+
+          temporary = Path(os.environ['RUNNER_TEMP'])
+          core = temporary / 'initial-macho-core-build'
+          vm = temporary / ('composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+          profile = os.environ.get('MANAGED_EXEC_PROFILE', 'ordinary')
+          summary = ['# Managed exec validation: ' + profile, '', 'Source: `' + os.environ['GITHUB_SHA'] + '`.', '',
+                     '| Stage | Outcome |', '| --- | --- |']
+          for name in ('dependencies', 'sources', 'sudo_source', 'focused', 'core', 'native_host', 'baseline'):
+              outcome = os.environ.get(name.upper() + '_OUTCOME', '')
+              if outcome not in ('success', 'failure', 'cancelled', 'skipped'):
+                  outcome = 'unavailable'
+              summary.append('| ' + name + ' | ' + outcome + ' |')
+          if profile == 'inverse':
+              scope = ('This separately bound profile runs the signed, unsigned and tampered initial controls, '
+                       'then ordinary replacement with current native objects freed before the retained predecessors. '
+                       'Its receipt also requires eventual Process/Thread weak-owner expiration. '
+                       'The ordinary profile runs the shared focused suite in this same workflow run. ')
+          elif profile == 'refusal':
+              scope = ('This separately bound profile retains the initial signing controls and a normal ordinary '
+                       'replacement, then exercises one current replacement-capture submission refusal. '
+                       'Its receipt joins the real refused submission, authenticated RPC reply, loader exit '
+                       'and terminal owner/channel retirement. This is a fixture-only admission seal. ')
+          elif profile == 'version':
+              scope = ('The CLI retains its shim. The detached signed sudo -V check uses ordinary mode 0755 '
+                       'and fixture owner 501/502 after a permanent drop to 503/504. Only the exact upstream '
+                       'refusal with exit 1 is expected. No version output, authentication or privilege is qualified. ')
+          elif profile == 'parser':
+              scope = ('The CLI build retains its shim. A separate signed upstream visudo runs in check-only '
+                       'mode with comment input after the guest drops to 503:504. The temporary executable '
+                       'belongs to 501:502. This cannot qualify installed ownership, policy or sudo activation. ')
+          elif profile == 'user':
+              scope = ('This separately bound profile retains the initial signing controls, then checks '
+                       'ordinary replacement after the guest drops to 503:504. The target belongs to 501:502. '
+                       'It does not qualify first launch as a user, sudo or privileged execution. ')
+          elif profile == 'returning':
+              scope = ('This single profile retains the initial signing controls and the normal ordinary '
+                       'replacement, then checks one native execve E2BIG return, exact selected-attempt '
+                       'cancellation, continued predecessor use and a fresh ordinary replacement. '
+                       'The small host controls cover receipt handling and the native observer separately; '
+                       'only the actual guest case can establish the composed transaction. ')
+          else:
+              scope = ('This retains the initial Mach-O path-query baseline and the original ordinary '
+                      'replacement case and the explicitly selected closed-stderr replacement, with owned '
+                      'Task/Thread reference-release and exact predecessor deallocation observations in both ordinary cases. '
+                      'A passing selected lifecycle receipt establishes the bounded handoff, owned-reference checks '
+                      'and completed native predecessor frees for those cases. Its phase identifies the first sample '
+                      'of both frees. ')
+          summary += ['', scope + 'Retirement of all old work, Mach observers, restricted startup, selected native fork, '
+                      'broader exec coverage and unmodified sudo remain separate gates. Production selection remains off.',
+                      '', 'No cross-run build or guest-state caches are used. Bounded log excerpts follow in this step; '
+                      'each focused control also has a bounded log group in its execution step.']
+          if profile == 'parser' and os.environ.get('PAIR_PARSER') == 'true':
+              summary += ['', 'Shared configure/build/install timings below refer to the same fresh version build, not a second compilation. Parser packaging and guest execution are independent.']
+          # The builder already measures commands. Publish only short, known
+          # timing fields, including when a later step failed.
+          timings = core / 'commands.json'
+          if timings.is_file() and not timings.is_symlink():
+              try:
+                  with timings.open('rb') as stream:
+                      rows = json.loads(stream.read(65536))
+                  for row in rows if isinstance(rows, list) else ():
+                      if not isinstance(row, dict):
+                          continue
+                      stage, seconds = row.get('stage'), row.get('elapsed_seconds')
+                      if stage in ('configure', 'build', 'install') and type(seconds) in (float, int) and 0 <= seconds <= 8100:
+                          summary.append(f'- Core {stage}: {seconds:.1f} s')
+              except (OSError, ValueError):
+                  pass
+          # VM setup has overlapping commands. Individual durations are
+          # useful for identifying slow inputs, but must not be added together.
+          timings = vm / 'commands.json'
+          if timings.is_file() and not timings.is_symlink():
+              try:
+                  with timings.open('rb') as stream:
+                      rows = json.loads(stream.read(262144))
+                  stages = {
+                      'build actual native Server and startup fixture on host': 'Native fixture build',
+                      'compile production-linked Composefs authority fixture on host': 'Composefs fixture build',
+                      'download kernel-modules.deb': 'Kernel modules download',
+                      'download kernel-image.deb': 'Kernel image download',
+                      'download rootfs.tar.xz': 'Root filesystem download',
+                      'build pinned source-FD-only Composefs probe': 'Composefs probe build',
+                      'build dedicated static Composefs mount helper': 'Composefs helper build',
+                      'prepare verity-enabled ext4 VM disk in private namespaces': 'VM disk preparation',
+                      'boot isolated Composefs Linux 7.3 investigation': 'VM boot and test',
+                      'materialize completed VM disk': 'VM output materialization',
+                      'replay completed disk journal': 'VM journal replay',
+                  }
+                  measured = []
+                  for row in rows if isinstance(rows, list) else ():
+                      if not isinstance(row, dict):
+                          continue
+                      stage, seconds = row.get('label'), row.get('elapsed_seconds')
+                      if isinstance(stage, str) and stage in stages and type(seconds) in (float, int) and 0 <= seconds <= 8100:
+                          measured.append((seconds, stages[stage]))
+                  if measured:
+                      summary += ['', '### VM command durations (may overlap)', '',
+                                  '| Command | Seconds |', '| --- | ---: |']
+                      for seconds, stage in sorted(measured, reverse=True):
+                          summary.append(f'| {stage} | {seconds:.1f} |')
+              except (OSError, ValueError):
+                  pass
+          # The private preparation controller already measures each command.
+          # Expose the bounded timing projection, not cached image state or receipts.
+          prepare_report = vm / 'prepare-report.json'
+          if prepare_report.is_file() and not prepare_report.is_symlink() and prepare_report.stat().st_size <= 1024 * 1024:
+              try:
+                  value = json.loads(prepare_report.read_text())
+                  labels = {
+                      'rootfs-extract': 'Root filesystem extraction',
+                      'kernel-image-extract': 'Kernel extraction',
+                      'kernel-modules-extract': 'Kernel modules extraction',
+                      'apt-update': 'Guest package index refresh',
+                      'apt-install': 'Guest dependency installation',
+                      'apt-download-only': 'Guest package archive prefetch',
+                      'apt-seed-catalog': 'Fresh guest archive metadata verification',
+                      'depmod': 'Kernel module dependency scan',
+                      'dracut': 'Initramfs generation',
+                      'ext4-image': 'Fresh ext4 image assembly',
+                      'verify-ext4-feature': 'Ext4 feature validation',
+                      'remove-rootfs': 'Temporary root cleanup',
+                  }
+                  measured = []
+                  for row in value.get('commands', []) if isinstance(value, dict) else ():
+                      if not isinstance(row, dict):
+                          continue
+                      label, seconds = row.get('name'), row.get('duration_seconds')
+                      if isinstance(label, str) and label in labels and type(seconds) in (float, int) and 0 <= seconds <= 8100:
+                          measured.append((seconds, labels[label]))
+                  if measured:
+                      summary += ['', '### Fresh VM image preparation durations', '',
+                                  '| Operation | Seconds |', '| --- | ---: |']
+                      for seconds, label in sorted(measured, reverse=True):
+                          summary.append(f'| {label} | {seconds:.1f} |')
+              except (OSError, ValueError, TypeError):
+                  pass
+          with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as summary_file:
+              summary_file.write('\n'.join(summary) + '\n\n')
+
+          # Project small per-case receipts before the bounded raw report excerpt.
+          # Missing/invalid input is diagnostic only; original stage outcomes stand.
+          def canonical_bytes(value):
+              return len((json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode())
+
+          def receipt_boundaries(authority, initial):
+              # The parent adds exactly this member after receiving the namespace
+              # message. Report its encoded size separately, never as raw evidence.
+              namespace = {key: value for key, value in authority.items() if key != 'namespace_reaped'}
+              return {
+                  'format': 1,
+                  'namespace_before_parent_bytes': canonical_bytes(namespace)
+                      if authority.get('namespace_reaped') is True else None,
+                  'namespace_after_parent_bytes': canonical_bytes(authority),
+                  'namespace_producer_limit_bytes': 250 * 1024,
+                  'namespace_pipe_limit_bytes': 256 * 1024,
+                  'initial_result_bytes': canonical_bytes(initial),
+                  'initial_result_limit_bytes': {2: 24 * 1024, 3: 24 * 1024, 4: 24 * 1024,
+                      5: 24 * 1024, 6: 24 * 1024, 7: 24 * 1024, 8: 32 * 1024,
+                      9: 32 * 1024, 10: 48 * 1024, 11: 48 * 1024, 12: 48 * 1024,
+                       13: 32 * 1024, 14: 48 * 1024, 15: 48 * 1024}.get(initial.get('format')),
+                  'guest_stream_limit_bytes': 16 * 1024,
+                  'actor_combined_output_limit_bytes': 128 * 1024,
+                  'outer_file_limit_bytes': 2 * 1024 * 1024,
+                  'diagnostic_read_limit_bytes': 1024 * 1024,
+              }
+
+          def returning_receipt(value):
+              # Preserve complete bounded records, including explicit null for
+              # malformed/oversized input. Diagnostic output is not acceptance.
+              return value if isinstance(value, dict) and canonical_bytes(value) <= 4096 else None
+
+          def standard_slot_summary(observation, phase=None):
+              if not isinstance(observation, dict):
+                  return None
+              rows = observation.get('slots')
+              if phase is not None and (
+                  type(observation.get('format')) is not int or observation['format'] != 3 or
+                  type(observation.get('phase')) is not int or observation['phase'] != phase or
+                  observation.get('scope') != 'replacement-' + ('admit' if phase == 2 else 'confirm') + '-standard-slots' or
+                  not isinstance(rows, list) or len(rows) != 3 or
+                  any(not isinstance(row, dict) or type(row.get('present')) is not int or
+                      row['present'] not in (0, 1) for row in rows)
+              ):
+                  return None
+              detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+              return {
+                  'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                  'slot_presence': [row.get('present') if isinstance(row, dict) and
+                                    type(row.get('present')) is int and row['present'] in (0, 1)
+                                    else None for row in rows]
+                                    if isinstance(rows, list) and len(rows) == 3 else None,
+                  **{field: observation[field] if type(observation.get(field)) is bool else None
+                     for field in ('quiescence_qualified', 'restricted_startup_qualified')},
+              }
+
+          def native_exec_summary(observation):
+              # Keep this bounded terminal proof complete: its exact event,
+              # source and child joins must survive the aggregate log tail.
+              if isinstance(observation, dict) and type(observation.get('format')) is int and (
+                  observation['format'] == 2 and
+                  observation.get('scope') == 'ordinary-fixture-native-exec-refusal'
+              ):
+                  detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+                  if len(detail) > 4096:
+                      return None
+                  return {'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                          'format': 2, 'detail': observation}
+              if not isinstance(observation, dict) or type(observation.get('format')) is not int or (
+                  observation['format'] != 1 or observation.get('scope') != 'ordinary-fixture-native-exec'
+              ):
+                  return None
+              events, captures, samples = (observation.get(key) for key in ('events', 'captures', 'samples'))
+              detached = observation.get('detach')
+              sample_fields = ('phase', 'generation', 'wait_status')
+              detach_fields = (*sample_fields, 'result')
+              detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+              return {
+                  'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                  'event_count': len(events) if isinstance(events, list) and 2 <= len(events) <= 18 and
+                      all(isinstance(row, dict) and all(type(row.get(key)) is int for key in
+                          ('generation', 'child_pid', 'former_tid', 'wait_status')) for row in events) else None,
+                  'capture_generations': [row['generation'] for row in captures]
+                      if isinstance(captures, list) and len(captures) == 2 and
+                      all(isinstance(row, dict) and type(row.get('generation')) is int for row in captures) else None,
+                  'samples': [{key: row[key] for key in sample_fields} for row in samples]
+                      if isinstance(samples, list) and len(samples) == 2 and all(isinstance(row, dict) and
+                          all(type(row.get(key)) is int for key in sample_fields) for row in samples) else None,
+                  'detach': {key: detached[key] for key in detach_fields} if isinstance(detached, dict) and
+                      all(type(detached.get(key)) is int for key in detach_fields) else None,
+                  **{field: observation[field] if type(observation.get(field)) is bool else None for field in
+                     ('signal_mask_restored', 'restricted_startup_qualified', 'continuous_quiescence_qualified',
+                      'mach_observer_retirement_qualified')},
+              }
+
+          native_path = vm / 'guest/native.json'
+          if native_path.is_file() and not native_path.is_symlink():
+              token = uuid.uuid4().hex
+              print('::group::Initial Mach-O case summaries')
+              print('::stop-commands::' + token)
+              try:
+                  with native_path.open('rb') as stream:
+                      raw_native = stream.read(1024 * 1024 + 1)
+                  if len(raw_native) > 1024 * 1024:
+                      raise ValueError('native report exceeds diagnostic read bound')
+                  native_report = json.loads(raw_native)
+                  authority_report = native_report.get('authority')
+                  if not isinstance(authority_report, dict):
+                      raise ValueError('authority report is unavailable')
+                  initial_report = authority_report.get('initial_macho')
+                  if not isinstance(initial_report, dict):
+                      raise ValueError('initial report is unavailable')
+                  cases = initial_report.get('cases')
+                  if not isinstance(cases, list) or len(cases) > 8:
+                      raise ValueError('initial case list is missing or exceeds diagnostic bound')
+                  print(json.dumps({'native_report_bytes': len(raw_native),
+                                    'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
+                                    'profile': profile,
+                                    'initial_result_format': initial_report.get('format'),
+                                    'case_count': len(cases),
+                                    'receipt_boundaries': receipt_boundaries(authority_report, initial_report)}, sort_keys=True))
+                  for case in cases:
+                      if not isinstance(case, dict):
+                          raise ValueError('initial case is not an object')
+                      fields = ('name', 'status', 'error', 'cleanup_error', 'all_children_reaped',
+                                'namespace_retired', 'prefix_fixture_removed', 'root_fixture_removed',
+                                'initial_descriptor_contract', 'payload_unchanged')
+                      item = {key: case[key] for key in fields if key in case}
+                      item['receipt_bytes'] = canonical_bytes(case)
+                      actor_output = case.get('actor_output_bytes')
+                      if type(actor_output) is not int:
+                          diagnostics = case.get('actor_diagnostics')
+                          actor_output = diagnostics.get('output_bytes_observed') if isinstance(diagnostics, dict) else None
+                      item['actor_output_bytes'] = actor_output if type(actor_output) is int else None
+                      # Native scalars include checks, signing, retirement and scoped qualification.
+                      observed = case.get('native', {})
+                      if isinstance(observed, dict):
+                          item['native'] = {key: value for key, value in observed.items()
+                                            if type(value) in (bool, int, str, type(None))}
+                          for field in ('initial_image_memory', 'startup_streams', 'ordinary_replacement',
+                                        'submission_observation'):
+                              if isinstance(observed.get(field), dict):
+                                  item['native'][field] = observed[field]
+                          if 'returning_exec_observation' in observed:
+                              item['native']['returning_exec_observation'] = returning_receipt(
+                                  observed['returning_exec_observation'])
+                      for field in ('returning_exec_controls', 'native_exec_return_observation'):
+                          if field in case:
+                              item[field] = returning_receipt(case[field])
+                      transport = case.get('replacement_image_memory_transport', {})
+                      if isinstance(transport, dict) and type(transport.get('capture_count')) is int:
+                          item['replacement_capture_count'] = transport['capture_count']
+                          proof_fields = ('format', 'scope', 'actor_pid', 'child_pid', 'process_identity',
+                                          'capture_count', 'last_capture', 'actor_channel_eof', 'supervisor_memory_retired',
+                                          'supervisor_source_retired', 'supervisor_channel_retired',
+                                          'runtime_qualified')
+                          proof = {key: transport[key] for key in proof_fields if key in transport and
+                                   type(transport[key]) in (bool, int, str, type(None))}
+                          for field in ('source_executable', 'last_capture'):
+                              if isinstance(transport.get(field), dict):
+                                  proof[field] = transport[field]
+                          if isinstance(transport.get('source_identity'), list):
+                              proof['source_identity'] = transport['source_identity']
+                          item['replacement_image_memory_transport'] = proof
+                      # Keep a compact independent observation even if native.json
+                      # exceeds the separate head/tail log limit. This is not a
+                      # qualification or a reconstruction of the guest receipt.
+                      observation = case.get('replacement_standard_slots')
+                      if 'replacement_standard_slots' in case:
+                          if isinstance(observation, dict) and (
+                              'admit' in observation or 'confirm' in observation or 'slots' not in observation
+                          ):
+                              # Always show both phases. Null means unavailable or
+                              # malformed, never an inferred successful observation.
+                              item['replacement_standard_slots'] = {
+                                  name: standard_slot_summary(observation.get(name), phase)
+                                  for name, phase in (('admit', 2), ('confirm', 3))}
+                          else:
+                              item['replacement_standard_slots'] = standard_slot_summary(observation)
+                      if 'native_exec_observation' in case:
+                          item['native_exec_observation'] = native_exec_summary(case['native_exec_observation'])
+                      diagnostics = case.get('actor_diagnostics', {})
+                      stderr = diagnostics.get('stderr') if isinstance(diagnostics, dict) else None
+                      for field, diagnostic in (('guest_stderr', stderr),
+                                                ('server_diagnostic', case.get('server_diagnostic'))):
+                          if isinstance(diagnostic, dict) and isinstance(diagnostic.get('text'), str):
+                              item[field] = {key: diagnostic[key] for key in ('bytes', 'sha256')
+                                             if key in diagnostic}
+                              item[field].update(text=diagnostic['text'][:2048],
+                                  truncated=diagnostic.get('truncated') is True or len(diagnostic['text']) > 2048)
+                      encoded = json.dumps(item, sort_keys=True)
+                      print_limit = 16384 if profile == 'returning' else 8192
+                      if len(encoded.encode()) > print_limit:
+                          raise ValueError('projected case exceeds diagnostic print bound')
+                      print(encoded)
+              except (OSError, ValueError, TypeError, AttributeError) as error:
+                  print(json.dumps({'case_summary_unavailable': str(error)[:1024]}))
+              print('::' + token + '::')
+              print('::endgroup::')
+
+          # Preserve this complete bounded result even when its enclosing native
+          # report exceeds the separate head/tail or case-summary read limits.
+          # This is a diagnostic copy, not another acceptance or qualification.
+          if profile in ('returning', 'user', 'parser', 'version', 'selected', 'childexec'):
+              token = uuid.uuid4().hex
+              print('::group::Complete ' + profile + ' initial Mach-O result')
+              print('::stop-commands::' + token)
+              try:
+                  if not native_path.is_file() or native_path.is_symlink():
+                      raise ValueError('native report is unavailable')
+                  with native_path.open('rb') as stream:
+                      raw_native = stream.read(2 * 1024 * 1024 + 1)
+                  if len(raw_native) > 2 * 1024 * 1024:
+                      raise ValueError('native report exceeds 2 MiB producer bound')
+                  initial_report = json.loads(raw_native)['authority']['initial_macho']
+                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != {'returning': 15, 'user': 16, 'parser': 21, 'version': 18, 'selected': 19, 'childexec': 20}[profile]:
+                      raise ValueError(profile + ' initial result format is unavailable')
+                  raw_result = (json.dumps(initial_report, sort_keys=True, separators=(',', ':'),
+                                           allow_nan=False) + '\n').encode()
+                  limit = 48 if profile in ('returning', 'parser') else 32
+                  if len(raw_result) > limit * 1024:
+                      raise ValueError(f'initial result exceeds {limit} KiB export bound')
+                  print(json.dumps({'format': 1, 'scope': 'diagnostic-only',
+                      'json_path': ['authority', 'initial_macho'],
+                      'native_report_bytes': len(raw_native),
+                      'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
+                      'initial_result_bytes': len(raw_result),
+                      'initial_result_sha256': hashlib.sha256(raw_result).hexdigest()}, sort_keys=True))
+                  print(raw_result.decode('utf-8'), end='')
+              except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+                  print(json.dumps({'full_initial_result_unavailable': str(error)[:1024]}))
+              print('::' + token + '::')
+              print('::endgroup::')
+
+          paths = [temporary / 'managed-exec-host/results.tsv', core / 'build-result.json',
+                   temporary / 'initial-macho-core/core-build-receipt.json',
+                   vm / 'server-startup-build/build/native-deallocation-link.json',
+                    vm / 'server-startup-build/build/native-submission-link.json',
+                   vm / 'report.json', vm / 'guest/guest-report.json', vm / 'guest/native.json',
+                   vm / 'guest/native.stderr', vm / 'commands.json', vm / 'build-report.json',
+                   vm / 'prepare-report.json', vm / 'serial.log']
+          paths += sorted(core.glob('*.log'))
+          paths += sorted((vm / 'server-startup-build').glob('*.log'))
+          paths += sorted(vm.glob('prepare-*.log'))
+          paths += sorted((vm / 'commands').glob('*'))[-8:]
+          # At most 32 files, each at most 64 KiB of head/tail diagnostics.
+          # Large inventories are deliberately omitted; truncation is explicit.
+          shown = 0
+          for path in paths:
+              if shown == 32 or not path.is_file() or path.is_symlink():
+                  continue
+              shown += 1
+              if path == core / 'build.log' and os.environ.get('CORE_OUTCOME') == 'failure':
+                  # A parallel build can hide its first error outside head/tail.
+                  # Scan the original log, but print at most 32 KiB of windows.
+                  token = uuid.uuid4().hex
+                  print('::group::' + str(path.relative_to(temporary)) + ' error windows')
+                  print('::stop-commands::' + token)
+                  try:
+                      helper = Path(os.environ['GITHUB_WORKSPACE']) / 'tools/upstream-sudo/build-diagnostics.py'
+                      render = runpy.run_path(str(helper))['render_build_diagnostics']
+                      print(render(path), end='')
+                  except (OSError, ValueError) as error:
+                      print('Build error windows unavailable: ' + str(error))
+                  print('::' + token + '::')
+                  print('::endgroup::')
+              with path.open('rb') as stream:
+                  size = os.fstat(stream.fileno()).st_size
+                  if size <= 65536:
+                      raw = stream.read(65536)
+                  else:
+                      raw = stream.read(32768) + b'\n[truncated; final 32 KiB follows]\n'
+                      stream.seek(-32768, 2)
+                      raw += stream.read(32768)
+              token = uuid.uuid4().hex
+              print('::group::' + str(path.relative_to(temporary)) + ' (' + str(size) + ' bytes)')
+              print('::stop-commands::' + token)
+              print(raw.decode('utf-8', 'replace'))
+              print('::' + token + '::')
+              print('::endgroup::')
+          PY
+          }
+          diagnostics
+          if [[ "$RELATED_PROFILES" == true ]]; then
+            parent="$RUNNER_TEMP"
+            case "$MANAGED_EXEC_PROFILE" in
+              ordinary) profiles=(inverse refusal) ;;
+              returning) profiles=(user) ;;
+              selected) profiles=(childexec) ;;
+              *) profiles=() ;;
+            esac
+            for profile in "${profiles[@]}"; do
+              (
+                export RUNNER_TEMP="$parent/related-profiles/$profile"
+                export MANAGED_EXEC_PROFILE="$profile"
+                outcome="RELATED_${profile^^}"
+                export BASELINE_OUTCOME="${!outcome:-skipped}"
+                diagnostics
+              )
+            done
+          fi
+          if [[ "$PAIR_PARSER" == true ]]; then
+            (
+              export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"
+              export MANAGED_EXEC_PROFILE=parser
+              export BASELINE_OUTCOME="$PAIRED_PARSER_OUTCOME"
+              diagnostics
+            )
+          fi
+
+  host-recipe:
+    name: Ordinary host package isolation and saved-ID review
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      (github.ref == 'refs/heads/work/sudo-managed-exec' ||
+       (github.ref == 'refs/heads/work/sudo-xar-integration' && contains(github.event.head_commit.message, '[ci xar-qualification]'))) &&
+      github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[ci host-recipe]')
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check committed inputs and ordinary host controls
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          test "$(id -u)" != 0
+          uname -r
+          git submodule update --init --depth 1 --jobs 2 -- src/external/darlingserver src/external/xnu
+          recipe=tools/upstream-sudo
+          python3 -I -B "$recipe/credential-saved-ids/decision.py" \
+            --source-root "$PWD" --source-sha "$GITHUB_SHA" >"$RUNNER_TEMP/development-review.json"
+          cmake -S "$recipe" -B "$RUNNER_TEMP/host-recipe"
+          ctest --test-dir "$RUNNER_TEMP/host-recipe" --no-tests=error --output-on-failure \
+            --timeout 90 -R '^upstream_sudo_(package_isolation|saved_id_review|saved_id_decision)$'
+

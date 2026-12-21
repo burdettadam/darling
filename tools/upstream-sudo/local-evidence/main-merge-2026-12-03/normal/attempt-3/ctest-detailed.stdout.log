@@ -1,0 +1,275 @@
+Start testing: Dec 03 17:55 MST
+----------------------------------------------------------
+174/194 Testing: mldr_xnu_exec_transition
+174/194 Test: mldr_xnu_exec_transition
+Command: "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3" "/workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/run-xnu-exec-transition.py" "--cc" "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+Directory: /workspace/scratch/77906fa79d60/normal-cli-build/src/startup/mldr
+"mldr_xnu_exec_transition" start time: Dec 03 17:55 MST
+Output:
+----------------------------------------------------------
+SOURCE /workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c sha256=b704beb12737faa0135897549660b0e4c36f8f41ad6ae08cb2ad01a7a4226188 protocol_adapter=3
+PASS an absent or unsupported protocol version is rejected
+PASS version rejection precedes image opening, listener creation and checkout
+PASS an absent or unsupported protocol version is rejected
+PASS version rejection precedes image opening, listener creation and checkout
+PASS an absent or unsupported protocol version is rejected
+PASS version rejection precedes image opening, listener creation and checkout
+PASS an absent or unsupported protocol version is rejected
+PASS version rejection precedes image opening, listener creation and checkout
+PASS loader-path RPC error is returned through the errno boundary
+PASS loader-path failure creates no executable or checkout descriptors
+PASS an oversized reported loader path is rejected before checkout
+PASS a managed invocation reaches native exec only after successful checkout
+PASS returned managed failure retires the exact tuple after descriptor cleanup and signal unblock
+PASS the outgoing carrier is exactly the returned Process identity and attempt in their defined order
+PASS supplied private carriers are removed while ordinary and similarly named entries survive
+PASS direct Mach-O replaces supplied image carriers with exactly its own classification descriptor
+PASS checkout independently retains the exact read-only classified image object
+PASS the same classification object remains open and inheritable at the native-exec boundary
+PASS carrier replacement leaves the caller's environment strings unchanged
+PASS managed argument routing retains the original guest program arguments
+PASS checkout descriptors are close-on-exec and the caller's read end is closed before native exec
+PASS returned native failure cancels once and restores the captured signal mask
+PASS returned native failure closes every caller-owned descriptor
+PASS the retained listener receives one failure byte followed by EOF
+PASS closing the caller image reference preserves the independent retained server reference
+PASS wide identities are formatted completely with a null incoming environment
+PASS wide identity formatting retains returned-error cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS checkout failure returns its converted error without attempting native exec
+PASS a possibly prepared failed checkout is cancelled before loader handoff
+PASS a refused or lost checkout reply uses its listener rather than acknowledging an unconfirmed tuple
+PASS checkout failure closes both local listener endpoints
+PASS the retained listener receives one failure byte followed by EOF
+PASS a prepared checkout refusal closes the local image without closing its transferred reference
+PASS an incomplete returned transition tuple is rejected after checkout
+PASS tuple rejection cancels without entering native exec preparation
+PASS an incomplete tuple cannot manufacture an exact cancellation request
+PASS tuple rejection closes all caller-owned descriptors
+PASS the retained listener receives one failure byte followed by EOF
+PASS an incomplete returned transition tuple is rejected after checkout
+PASS tuple rejection cancels without entering native exec preparation
+PASS an incomplete tuple cannot manufacture an exact cancellation request
+PASS tuple rejection closes all caller-owned descriptors
+PASS the retained listener receives one failure byte followed by EOF
+PASS path expansion failure returns before opening an image
+PASS an image-open error is preserved without checkout
+PASS classification read failure preserves its existing guest error
+PASS classification read failure closes the opened image descriptor
+PASS listener creation failure has no checkout or cancellation side effect
+PASS listener creation failure leaves no caller-owned descriptor
+PASS script routing uses the managed transition and preserves interpreter arguments
+PASS scripts receive the same exact newly issued carrier contract
+PASS scripts strip supplied image carriers and send no script descriptor in place of the interpreter
+PASS a returning script-loader failure acknowledges its managed attempt without an image descriptor
+PASS script native-exec failure closes caller-owned descriptors
+PASS the retained listener receives one failure byte followed by EOF
+PASS interpreter expansion failure occurs before checkout
+PASS interpreter expansion failure retains classification descriptor cleanup
+PASS non-managed routing does not require or mint a managed transition tuple
+PASS the scoped change preserves existing non-managed environment forwarding
+PASS native ELF forwarding has no image descriptor transfer or inheritance-flag changes
+PASS non-managed exec keeps its existing listener path without a managed cancellation RPC
+PASS non-managed returned failure retains cancellation and descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS a close-on-exec borrowed lifetime writer hands off an owned inheritable duplicate without changing its flags
+PASS returned failure closes the duplicate while preserving the borrowed lifetime descriptor and flags
+PASS borrowed handoff still closes all descriptors owned by this exec attempt
+PASS the retained listener receives one failure byte followed by EOF
+PASS failure to write cancellation does not overwrite the native exec error
+PASS a failed listener write still attempts acknowledged retirement after local cleanup
+PASS failed cancellation write still closes the local endpoints
+PASS the write-failure control records EOF rather than claiming delivered cancellation
+PASS failed cancellation still releases the local image while the independent server reference stays valid
+PASS a refused, interrupted or lost cancellation reply preserves the original exec error without retry
+PASS cancellation RPC failure preserves delivered listener fallback and local descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS a refused, interrupted or lost cancellation reply preserves the original exec error without retry
+PASS cancellation RPC failure preserves delivered listener fallback and local descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS a refused, interrupted or lost cancellation reply preserves the original exec error without retry
+PASS cancellation RPC failure preserves delivered listener fallback and local descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS a refused, interrupted or lost cancellation reply preserves the original exec error without retry
+PASS cancellation RPC failure preserves delivered listener fallback and local descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS a refused, interrupted or lost cancellation reply preserves the original exec error without retry
+PASS cancellation RPC failure preserves delivered listener fallback and local descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS even an unexpected nonzero tuple cannot make native exec send managed cancellation
+PASS native exec keeps only the original listener cancellation path
+PASS the retained listener receives one failure byte followed by EOF
+PASS native exec gets the temporary block and returned failure restores every pre-existing mask bit before cancellation
+PASS mask restoration retains the original error and descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS native exec gets the temporary block and returned failure restores every pre-existing mask bit before cancellation
+PASS mask restoration retains the original error and descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS native exec gets the temporary block and returned failure restores every pre-existing mask bit before cancellation
+PASS mask restoration retains the original error and descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS native exec gets the temporary block and returned failure restores every pre-existing mask bit before cancellation
+PASS mask restoration retains the original error and descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS native exec gets the temporary block and returned failure restores every pre-existing mask bit before cancellation
+PASS mask restoration retains the original error and descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS signal preparation and lifetime-query/duplicate failures cancel before exec and preserve the old mask
+PASS preparation failure closes its local image and checkout pipe endpoints
+PASS the retained listener receives one failure byte followed by EOF
+PASS signal preparation and lifetime-query/duplicate failures cancel before exec and preserve the old mask
+PASS failed lifetime preparation never changes or closes the borrowed writer
+PASS preparation failure closes its local image and checkout pipe endpoints
+PASS the retained listener receives one failure byte followed by EOF
+PASS signal preparation and lifetime-query/duplicate failures cancel before exec and preserve the old mask
+PASS failed lifetime preparation never changes or closes the borrowed writer
+PASS preparation failure closes its local image and checkout pipe endpoints
+PASS the retained listener receives one failure byte followed by EOF
+PASS a failed mask restoration keeps the original exec error and avoids waiting for cancellation under the temporary block
+PASS failed mask restoration retains listener fallback and descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS an already inheritable lifetime writer remains borrowed with no new descriptor or flag mutation
+PASS the borrowed lifetime route keeps its writer open after local cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS the fixture really renames/unlinks the classified object and replaces its former pathname
+PASS native handoff uses the retained unlinked image without a second classification open
+PASS the independent checkout reference still identifies the original object after pathname replacement
+PASS returned-error cleanup closes the image once and preserves an unrelated reuse of its descriptor number
+PASS pathname replacement does not change cancellation or local descriptor cleanup
+PASS the retained listener receives one failure byte followed by EOF
+PASS image inheritance-flag failure cancels the prepared attempt before native-exec preparation
+PASS post-checkout descriptor failure retires its exact attempt before returning the original error
+PASS flag-query/set failures preserve the transferred image and unrelated descriptor reuse
+PASS image inheritance-flag failure closes every local owned reference
+PASS the retained listener receives one failure byte followed by EOF
+PASS image inheritance-flag failure cancels the prepared attempt before native-exec preparation
+PASS post-checkout descriptor failure retires its exact attempt before returning the original error
+PASS flag-query/set failures preserve the transferred image and unrelated descriptor reuse
+PASS image inheritance-flag failure closes every local owned reference
+PASS the retained listener receives one failure byte followed by EOF
+PASS a short classification read closes the image before reporting ENOEXEC
+PASS a short classification read closes the image before reporting ENOEXEC
+PASS a malformed script closes its classification descriptor without an image handoff
+PASS descriptor zero is a valid owned direct-image handoff rather than an absent descriptor
+PASS descriptor-zero failure closes the owned image and listener endpoints
+PASS the retained listener receives one failure byte followed by EOF
+OK (145 checks, 0 failures; host caller controls only)
+<end of output>
+Test time =   0.78 sec
+----------------------------------------------------------
+Test Passed.
+"mldr_xnu_exec_transition" end time: Dec 03 17:55 MST
+"mldr_xnu_exec_transition" time elapsed: 00:00:00
+----------------------------------------------------------
+
+185/194 Testing: xnu_credential_pairs_client
+185/194 Test: xnu_credential_pairs_client
+Command: "/usr/bin/sh" "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/../../../tests/credential-client/run-host.sh" "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver" "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang" "pairs"
+Directory: /workspace/scratch/77906fa79d60/normal-cli-build/src/external/xnu/darling/src/libsystem_kernel/emulation
+"xnu_credential_pairs_client" start time: Dec 03 17:55 MST
+Output:
+----------------------------------------------------------
+CREDENTIAL_PAIRS_ROUTE_RESULT entries=2 source_bound=1 guest_executed=0
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: a paired setter does not synthesize a local credential cache
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+PASS: a paired setter does not synthesize a local credential cache
+PASS: paired setters neither emulate groups/taint locally nor use the collapsed-ID interface
+CREDENTIAL_PAIRS_CLIENT_RESULT checks=51 failures=0
+<end of output>
+Test time =   1.01 sec
+----------------------------------------------------------
+Test Passed.
+"xnu_credential_pairs_client" end time: Dec 03 17:55 MST
+"xnu_credential_pairs_client" time elapsed: 00:00:01
+----------------------------------------------------------
+
+186/194 Testing: xnu_process_info_credentials
+186/194 Test: xnu_process_info_credentials
+Command: "/usr/bin/sh" "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/../../../tests/process-info/run-host.sh" "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver" "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd" "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+Directory: /workspace/scratch/77906fa79d60/normal-cli-build/src/external/xnu/darling/src/libsystem_kernel/emulation
+"xnu_process_info_credentials" start time: Dec 03 17:55 MST
+Output:
+----------------------------------------------------------
+PASS: short process info reports six distinct target IDs
+PASS: target identity is checked before and after native metadata reads
+PASS: 64-bit short process info uses the public LP64 flag without marking the process exiting
+PASS: 32-bit short process info clears both public LP64 and exit flags
+PASS: later queries observe committed changes instead of caller-cached IDs
+PASS: registered PID replacement during a native read cannot combine targets
+PASS: observer permission errors propagate without substituting caller IDs
+PASS: an unavailable target is not presented with plausible cached IDs
+PASS: server identity does not bypass native metadata availability
+PASS: the short public record still requires sufficient buffer space
+PASS: a null public output pointer fails before projection
+PASS: full BSD info reports the target credentials through its existing short-info route
+PASS: full BSD info rejects registered replacement during its additional stat read
+PASS: combined task/BSD info projects all six target IDs
+PASS: combined task/BSD info requires the same registered identity through the final helper
+PASS: combined task/BSD info rejects a terminal lifetime reported at its final observation
+PASS: sysctl credentials describe the requested target
+PASS: sysctl publishes effective GID plus complete installed membership
+PASS: effective-UID selection uses target effective UID
+PASS: real-UID selection uses target real UID
+PASS: caller UID does not select an unrelated target
+PASS: sysctl retains effective GID when supplementary groups are empty
+PASS: maximum public group capacity is fully represented
+PASS: a group view that cannot fit fails explicitly instead of reporting truncation as complete
+PASS: sysctl discards metadata across registered PID replacement
+PASS: sysctl retains target observation errors
+26 process adapter checks, 0 failures
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"xnu_process_info_credentials" end time: Dec 03 17:55 MST
+"xnu_process_info_credentials" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 03 17:55 MST

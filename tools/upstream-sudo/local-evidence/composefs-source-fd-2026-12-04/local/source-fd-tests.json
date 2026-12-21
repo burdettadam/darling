@@ -1,0 +1,86 @@
+{
+  "before_trace_diagnostic_followup": {
+    "final_attempt": {
+      "elapsed_seconds": 0.015472,
+      "errors": 0,
+      "failures": 0,
+      "passed": 14,
+      "skipped": [
+        {
+          "reason": "local ptrace prerequisite denied (PTRACE_TRACEME EPERM); native VM controls remain mandatory",
+          "test": "test_strace_injects_the_second_fsconfig_and_preserves_the_first (source_fd_receipt_tests.NativeInjectionTooling.test_strace_injects_the_second_fsconfig_and_preserves_the_first)"
+        }
+      ],
+      "successful": true,
+      "tests": 15
+    },
+    "source_files": {
+      "tools/upstream-sudo/composefs-backing/source-fd.py": "84f24048fa13192b64b1a7bfd910386893d7abb1cfdd8065e36b7d0514220a2f",
+      "tools/upstream-sudo/composefs-backing/test-source-fd-contract.py": "5d9fafd3f9f83e42c32dca2e260c7599798609145b3942397a8de90b81696947"
+    },
+    "terminal_log": {
+      "bytes": 2998,
+      "path": "source-fd-tests-before-trace-diagnostics.log",
+      "sha256": "0461774e107dc7db41320d3f2be15912dce61048ba405bd3f899132b48c0f09b"
+    }
+  },
+  "execution": {
+    "bytecode_disabled": true,
+    "gid": 1000,
+    "isolated_python": true,
+    "machine": "x86_64",
+    "platform": "Linux",
+    "python": "3.12.16",
+    "uid": 1000
+  },
+  "final_attempt": {
+    "elapsed_seconds": 0.022273,
+    "errors": 0,
+    "failures": 0,
+    "passed": 15,
+    "skipped": [
+      {
+        "reason": "local ptrace prerequisite denied (PTRACE_TRACEME EPERM); native VM controls remain mandatory",
+        "test": "test_strace_injects_the_second_fsconfig_and_preserves_the_first (source_fd_receipt_tests.NativeInjectionTooling.test_strace_injects_the_second_fsconfig_and_preserves_the_first)"
+      }
+    ],
+    "successful": true,
+    "tests": 16
+  },
+  "initial_attempt": {
+    "diagnostic": "strace: is_exitkill_supported: PTRACE_TRACEME: Operation not permitted\nstrace: PTRACE_O_EXITKILL is not supported by the kernel\n",
+    "error_test": "NativeInjectionTooling.test_strace_injects_the_second_fsconfig_and_preserves_the_first",
+    "errors": 1,
+    "followup": "The test now records an explicit prerequisite skip only for PTRACE_TRACEME EPERM with no stdout and an absent or empty trace; native VM refusal cases remain mandatory.",
+    "passed": 14,
+    "reason": "strace --kill-on-exit failed before tracee execution; standalone /bin/true control reproduced the same prerequisite denial",
+    "skipped": 0,
+    "tests": 15
+  },
+  "kind": "darling-composefs-source-fd-local-tests",
+  "recorded_at": "2026-12-04T21:56:56.507502+00:00",
+  "scope": {
+    "local_invalid_descriptor_strace_control_executed": false,
+    "modeled_evidence_and_cleanup_tests": 15,
+    "native_mount_execution": false,
+    "native_source_fd_refusal_qualified": false,
+    "production_startup": false,
+    "runtime_admitted": false
+  },
+  "source_files": {
+    "tools/upstream-sudo/composefs-backing/source-fd.py": "147a7b561a51e6a752b485ba00e3719a6dda6636916da7a3a6f1ef3ddd25085e",
+    "tools/upstream-sudo/composefs-backing/test-source-fd-contract.py": "e1b3e9b0f552369add4ee4c76932d2f983e8206a0c6667f6b36527738a602082"
+  },
+  "terminal_log": {
+    "bytes": 3200,
+    "path": "source-fd-tests.log",
+    "sha256": "068876f210bb6126bfcdc7578af768c5851059cca2211e23a7b5805644d69d5b"
+  },
+  "trace_diagnostic_followup": {
+    "excerpt_limit_json_bytes": 8192,
+    "reason": "Preserve unexpected native trace evidence before strict parsing and enclosing fixture cleanup.",
+    "regression": "CleanupOwnership.test_trace_parser_refusal_retains_bounded_diagnostics_after_fixture_removal",
+    "text_retained_only_on_parser_failure": true,
+    "trace_hash_and_bytes_retained": true
+  }
+}

@@ -1,0 +1,65 @@
+[  0%] Generating generated/rpc/include/darlingserver/rpc.h, generated/rpc/internal-include/darlingserver/rpc.internal.h, generated/rpc/src/rpc.c
+[  0%] Built target dserver_test_rpc
+[  0%] Generating generated/process_filesystem_declarations.inc
+[  0%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-filesystem.cpp.o
+[ 16%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/host/process_filesystem_test.cpp.o
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-process-state.cpp.o
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-open-description.cpp.o
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-context.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp.o
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp.o
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp.o
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp.o
+[ 83%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/startup-directories.cpp.o
+[ 83%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/protected-installation.cpp.o
+[ 83%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-object.cpp.o
+[100%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/readable-object.cpp.o
+[100%] Building C object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c.o
+[100%] Linking CXX executable dserver_process_filesystem_test
+[100%] Built target dserver_process_filesystem_test
+[  0%] Built target dserver_test_rpc
+[ 16%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-filesystem.cpp.o
+[ 16%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/host/open_file_description_test.cpp.o
+[ 16%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-process-state.cpp.o
+[ 16%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-open-description.cpp.o
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp.o
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-context.cpp.o
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp.o
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp.o
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/startup-directories.cpp.o
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/protected-installation.cpp.o
+[ 83%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-object.cpp.o
+[ 83%] Building CXX object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/readable-object.cpp.o
+[ 83%] Building C object server-tests/CMakeFiles/dserver_open_file_description_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c.o
+[100%] Linking CXX executable dserver_open_file_description_test
+[100%] Built target dserver_open_file_description_test
+[ 25%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp.o
+[ 25%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/host/image_generation_authority_test.cpp.o
+[ 25%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp.o
+[ 25%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/startup-directories.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/protected-installation.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-object.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/readable-object.cpp.o
+[ 75%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp.o
+[ 75%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp.o
+[ 75%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-context.cpp.o
+[100%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp.o
+[100%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp.o
+[100%] Linking CXX executable dserver_image_generation_authority_test
+[100%] Built target dserver_image_generation_authority_test
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_records_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_records_test.dir/host/filesystem_records_test.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_records_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp.o
+[100%] Linking CXX executable dserver_filesystem_records_test
+[100%] Built target dserver_filesystem_records_test
+[  0%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_account_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-object.cpp.o
+[  0%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_account_test.dir/host/filesystem_account_test.cpp.o
+[100%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_account_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp.o
+[100%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_account_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp.o
+[100%] Linking CXX executable dserver_filesystem_account_test
+[100%] Built target dserver_filesystem_account_test

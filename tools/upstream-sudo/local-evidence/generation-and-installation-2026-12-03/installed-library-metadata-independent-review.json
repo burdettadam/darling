@@ -1,0 +1,31 @@
+{
+  "decision": "approved",
+  "blocking_findings": [],
+  "kind": "darling-installed-library-metadata-parent-review",
+  "predecessor": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "checked_evidence_files": 214,
+  "frozen_owned_files": 31,
+  "exact_predecessor_blobs_checked": 27,
+  "working_source_comparison": "All 30 non-root-CMake owned files match frozen final source. Root CMake receives coordinated separate test registration; its frozen production integration was reviewed.",
+  "reviewed": [
+    "Strict literal argument and physical-path/component contracts; real shared target only",
+    "Final property guards, literal generated configuration dispatch and CMP0087 compatibility",
+    "All 26 root library migration calls, generated wrapper and two explicit aliases",
+    "Explicit shared directory ownership and component/architecture selection",
+    "Native permission change 0644 to explicit 0755, guest identity independent from installer",
+    "Real install fixtures, payload equality and namespace rejection controls",
+    "Failed candidate preservation and exact predecessor negative controls"
+  ],
+  "validation_observed": {
+    "methods_passed": 17,
+    "methods_total": 17,
+    "stable_inputs": 44,
+    "predecessor_methods_unsuccessful": 3,
+    "predecessor_assertion_failures": 7
+  },
+  "limits": [
+    "Native fixtures replace Mach-O compilation/linking and do not prove the normal image build.",
+    "Normal catalogs remain partial and runtime unadmitted; no guest or production activation qualification.",
+    "No optional broad tests rerun during review."
+  ]
+}

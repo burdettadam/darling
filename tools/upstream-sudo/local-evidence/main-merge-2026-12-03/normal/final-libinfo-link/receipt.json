@@ -1,0 +1,64 @@
+{
+  "state": "failed",
+  "scope": "Final root synchronization, separate configure, and system_info/system_dnssd targets only. No CTest or runtime target repetition.",
+  "old_root": "d750c6a7ea0fa76b92c2755592706051ebfa4a07",
+  "final_expected": {
+    "root": "784cccc30a49f49cb583a809a46abecd651bcb96",
+    "darlingserver": "04fca0b245fa390097d953e4212bb5284856433d",
+    "xnu": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+    "Libinfo": "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8"
+  },
+  "expected_tree": "14869ff9e975da5e83e3d042e5a1f98908b73c2a",
+  "jobs": 2,
+  "reserve_bytes": 3221225472,
+  "commands": [
+    {
+      "name": "01-preserve-tested-root",
+      "argv": [
+        "git",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-before-published-libinfo",
+        "d750c6a7ea0fa76b92c2755592706051ebfa4a07",
+        "0000000000000000000000000000000000000000"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "timeout_seconds": 30,
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/final-libinfo-link/01-preserve-tested-root.log",
+      "minimum_free_bytes": 4859498496,
+      "state": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.007,
+      "free_bytes_after": 4859498496,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "02-fetch-final-root",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "784cccc30a49f49cb583a809a46abecd651bcb96:refs/normal-main-merge/2026-12-04/root-final-libinfo"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "timeout_seconds": 120,
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/final-libinfo-link/02-fetch-final-root.log",
+      "minimum_free_bytes": 4859490304,
+      "state": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.251,
+      "free_bytes_after": 4859490304,
+      "log_sha256": "7329a32ca7529f896ed227f27c45458266d6edb4a223f3f5b942f267359d7688"
+    }
+  ],
+  "prior_11_test_receipt": "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-3/receipt.json",
+  "changed_root_paths": [
+    "src/CMakeLists.txt",
+    "src/external/Libinfo",
+    "tools/upstream-sudo/local-evidence/main-merge-2026-12-03/README.md",
+    "tools/upstream-sudo/local-evidence/main-merge-2026-12-03/preparation/published-libinfo-sync.json",
+    "tools/upstream-sudo/local-evidence/main-merge-2026-12-03/publication/libinfo/browser-merge.json"
+  ],
+  "failure": ""
+}

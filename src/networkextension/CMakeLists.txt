@@ -17,4 +17,5 @@ target_link_libraries(system_networkextension
 )
 make_fat(system_networkextension)
 
-install(TARGETS system_networkextension DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET system_networkextension NAME libsystem_networkextension.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

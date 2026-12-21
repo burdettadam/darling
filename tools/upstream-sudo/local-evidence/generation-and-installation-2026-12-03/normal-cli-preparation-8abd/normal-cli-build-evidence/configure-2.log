@@ -1,0 +1,54 @@
+Including component: cli
+Including component: system
+Including component: core
+Python 2 not available; bytecode compilation is disabled
+-- Found dsymutil: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/dsymutil
+-- Swift toolchain: disabled by SWIFT_TOOLCHAIN=OFF; the Swift SDK overlays will not be built
+-- Compiler include path detected as /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include/
+-- Checking for module 'dbus-1'
+--   Found dbus-1, version 1.16.2
+-- Performing Test DSERVER_BIONIC
+-- Performing Test DSERVER_BIONIC - Failed
+-- Looking for bcmp
+-- Looking for bcmp - found
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.5.9", minimum required is "3") found components: Crypto
+-- Found LibXml2: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu/libxml2.so (found version "2.9.14")
+-- PipeWire backends: disabled (untested and known to be broken; -DENABLE_PIPEWIRE=ON builds them)
+-- Checking for module 'dbus-1'
+--   Found dbus-1, version 1.16.2
+-- Found Python3: /usr/bin/python3.13 (found version "3.13.5") found components: Interpreter
+-- Checking for one of the modules 'openssl'
+-- Checking for module 'fuse'
+--   Found fuse, version 2.9.9
+-- Performing Test CFLAG_Wall
+-- Performing Test CFLAG_Wall - Failed
+-- Performing Test CFLAG_Wno_unknown_pragmas
+-- Performing Test CFLAG_Wno_unknown_pragmas - Failed
+-- Performing Test CFLAG_Wno_unused_variable
+-- Performing Test CFLAG_Wno_unused_variable - Failed
+-- Foundation: no Swift toolchain, so no Swift overlay to re-export
+CMake Error at cmake/darling_open_source_sdk.cmake:239 (message):
+  7 of the SDK's header directories do not resolve, so the
+
+  headers they expose are missing and the build would fail later with
+
+  unrelated-looking errors.  They are symlinks into the submodules' include
+
+  directories, so the submodule working trees must be populated:
+
+      git submodule update --init --recursive
+
+  Unresolved:
+
+    /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/JavaNativeFoundation
+    /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/JavaScriptCore
+    /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Metal
+    /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/MetalKit
+    /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/MetalPerformanceShaders
+    /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Ruby
+    /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/WebKit
+Call Stack (most recent call first):
+  CMakeLists.txt:544 (verify_sdk_header_include)
+
+
+-- Configuring incomplete, errors occurred!

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "provenance": "Exact final commands reconstructed from this agent tool-call record; no checks were rerun to create this record.",
+  "focused_helper": {
+    "workdir": "/workspace/scratch/79e0bb195ad2/protected-generation-server",
+    "command": "sh tests/run-startup-protected-generation.sh /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+  },
+  "normal_real_translation_units": {
+    "workdir": "/workspace/scratch/79e0bb195ad2/protected-generation-server",
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport shlex\nimport subprocess\nimport time\nbuild = Path('/workspace/scratch/77906fa79d60/normal-cli-build')\nsource = Path('/workspace/scratch/79e0bb195ad2/protected-generation-server')\nold = '/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver'\ncompiler = '/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++'\nvalues = {}\nfor line in (build / 'src/external/darlingserver/CMakeFiles/darlingserver.dir/flags.make').read_text().splitlines():\n    if ' = ' in line:\n        key, value = line.split(' = ', 1)\n        values[key] = shlex.split(value.replace(old, str(source)))\nflags = sum((values[key] for key in ('CXX_DEFINES', 'CXX_INCLUDES', 'CXX_FLAGS')), [])\nfor name in ('darlingserver.cpp', 'server.cpp'):\n    started = time.monotonic()\n    result = subprocess.run([compiler, *flags, '-fsyntax-only', str(source / 'src' / name)], cwd=build, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)\n    print(f'{name}: exit={result.returncode} elapsed={time.monotonic()-started:.3f}s', flush=True)\n    if result.stdout:\n        print(result.stdout, flush=True)\n    if result.returncode:\n        raise SystemExit(result.returncode)\nPY",
+    "compiler_cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "configuration": "CXX_DEFINES, CXX_INCLUDES and CXX_FLAGS read from the existing normal build flags.make; source server path replaced with frozen worktree; -fsyntax-only applied to each real TU."
+  }
+}

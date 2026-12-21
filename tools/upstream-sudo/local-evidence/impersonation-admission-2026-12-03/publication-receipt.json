@@ -1,0 +1,113 @@
+{
+  "base_tree": "51e3a10ab03dd2a64fa989d33f30ec2da9398faf",
+  "branch": "work/sudo-runtime-foundations",
+  "commit": "5fe02e1f8ee25f76b2b8cd4d40672e728da06459",
+  "expected_tree": "80c37037b772410605085132cf8a663309d45817",
+  "files": {
+    "internal-include/darlingserver/server.hpp": {
+      "bytes": 3154,
+      "mode": "100644",
+      "sha256": "1d3c72edaaf8bc34cf7c6adfd3483d96e13d1f4b896c4cd89e2b2bbb2cb0fd84"
+    },
+    "internal-include/darlingserver/thread.hpp": {
+      "bytes": 17007,
+      "mode": "100644",
+      "sha256": "c2d14f1029af4fb77b7488d16a8c391e004516ee26e71c6ffac31f6e35066fc2"
+    },
+    "src/kqchan.cpp": {
+      "bytes": 33855,
+      "mode": "100644",
+      "sha256": "6551641dbb2ccc1b8c558e9791fb6c8ae58414f882510317e709466783aacbf7"
+    },
+    "src/server.cpp": {
+      "bytes": 39645,
+      "mode": "100644",
+      "sha256": "d56383989e6cb70747eb106d74965e29da2c11aaa705a3dc7ecf66a1580d9a76"
+    },
+    "src/thread.cpp": {
+      "bytes": 88446,
+      "mode": "100644",
+      "sha256": "91835d4918850485180cc5a241d2a67d8a404d3391d0c9a4aec2800b3d08d00e"
+    },
+    "tests/CMakeLists.txt": {
+      "bytes": 32751,
+      "mode": "100644",
+      "sha256": "ea54946fadc5208970f9b84882f6d1294bb0a352d6317e65fcf079f8d4e23df4"
+    },
+    "tests/host/exec_attempts_test.cpp": {
+      "bytes": 71215,
+      "mode": "100644",
+      "sha256": "fb9d9910123550e5249833d27b8ad938a97317d9912709ea0d1a1e069e0559f2"
+    },
+    "tests/host/impersonation-admission-inc.sh": {
+      "bytes": 824,
+      "mode": "100644",
+      "sha256": "57d8bd2aa063937b254606ddf3555a583dfb8b29d64231ed2dfc48c2279fb166"
+    },
+    "tests/host/impersonation_admission_test.cpp": {
+      "bytes": 22585,
+      "mode": "100644",
+      "sha256": "e6d08c571506a5a1053c49313916cc4b92d97e055ad7acfdeca84c445737f9f5"
+    },
+    "tests/host/machport-admission-inc.sh": {
+      "bytes": 911,
+      "mode": "100644",
+      "sha256": "845d2ae8d52195104dbdd87b869a9d88d9a310a70f291fbd8f51e5c293732c22"
+    },
+    "tests/host/machport_admission_test.cpp": {
+      "bytes": 16706,
+      "mode": "100644",
+      "sha256": "328eeb1ffebace3019fe5c1131d23b0392a93f3e7c30e8b530dcef72ea77bd5f"
+    },
+    "tests/host/microthread_stubs.hpp": {
+      "bytes": 11067,
+      "mode": "100644",
+      "sha256": "144c2cc679237af929d0ab512933dcda7404a210f93b8efed9e1142127f69107"
+    },
+    "tests/host/ordinary-lifetime-scheduler-inc.sh": {
+      "bytes": 1501,
+      "mode": "100644",
+      "sha256": "4b7eb169ba988c778821c1e7f8368092e6d5926859051b57f6ebbac40c849afa"
+    },
+    "tests/host/ordinary_lifetime_scheduler_test.cpp": {
+      "bytes": 10226,
+      "mode": "100644",
+      "sha256": "3ad137d2cb3c950a13a58fc2e8e93216b0f552c4b69cb72b48cf4c6a6524c47e"
+    },
+    "tests/host/ordinary_lifetime_test.cpp": {
+      "bytes": 21036,
+      "mode": "100644",
+      "sha256": "27e0bcbd76c07890fa050ea68303c3b8be0bac9bfd2c605cb90901a03788141e"
+    },
+    "tests/host/thread_registration_test.cpp": {
+      "bytes": 20402,
+      "mode": "100644",
+      "sha256": "303ac628d54aaf4917d9ee0bc6cc0927b19b9cd67cc476c6666529f0d1764252"
+    },
+    "tests/impersonation-admission-baseline.json": {
+      "bytes": 219270,
+      "mode": "100644",
+      "sha256": "015a7b9022d97a66b6363c4e1c50cf5a6f0dc8b59af1d8967ab7ce1ae4c78920"
+    },
+    "tests/impersonation-admission.md": {
+      "bytes": 15024,
+      "mode": "100644",
+      "sha256": "308da38a498e9dc7ee95a97f485ad2bd6c8be13eaf61382afef060d4afcdce89"
+    },
+    "tests/ordinary-lifetime-ownership.md": {
+      "bytes": 13141,
+      "mode": "100644",
+      "sha256": "795984161f65c55610967c008033c376c54d47c06c298d700636ff4da398487a"
+    },
+    "tests/run-host.sh": {
+      "bytes": 21073,
+      "mode": "100755",
+      "sha256": "52348f5ac80c52f374e508db45b949157976734053e1b4f9db0de2d4c0515433"
+    }
+  },
+  "old_head": "24af312792548551006c1666fb56f2e4a1174b6a",
+  "payload": "/workspace/scratch/4f20db6481f9/impersonation-admission-tree-payload.json",
+  "repository": "burdettadam/darlingserver",
+  "review": "Independent final review approved frozen20-file unit; exact unpublished candidate18/20 versus corrected20/20, published24af comparison kept separate;9/9 CTest and full Thread/Server/Kqchan/Call syntax pass; no guest or held-work qualification",
+  "review_manifest_sha256": "8a0cb5f91fe72268746721ddfc1ce52991c535769717ae6648eedf3759748c73"
+}

@@ -1,0 +1,32 @@
+{
+  "workflow_run": 47580915932,
+  "attempt": 1,
+  "job_id": 145864919809,
+  "root_commit": "54ba9490a9b8792a69d078032711cbe63e81d02f",
+  "root_tree": "c7edff876d39dc896ccdd6eb2c4cfeee791d583c",
+  "server_commit": "64dd31278ead816afef83c889e5c1e6f25672b08",
+  "xnu_commit": "b0d3a1ddac51b385d4db54188b3d3bf49b6c8029",
+  "counts": {
+    "memory": [
+      39,
+      39
+    ],
+    "adapter": [
+      172,
+      172
+    ],
+    "stat_projection": [
+      24,
+      24
+    ]
+  },
+  "source_selection_verified": true,
+  "tracked_sources_unchanged": true,
+  "conclusion": "success",
+  "decoded_log_utf8_bytes": 19767,
+  "scope": "production projector compiled on Linux x86_64 against selected public stat declarations with primitive mappings; no full SDK or guest execution",
+  "guest_stat_qualified": false,
+  "guest_identity_policy_qualified": false,
+  "public_routing_qualified": false,
+  "sudo_qualified": false
+}

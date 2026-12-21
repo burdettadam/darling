@@ -1,0 +1,16 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/8c7f57c41726/guest-metadata-registration/build
+Test project /workspace/scratch/8c7f57c41726/guest-metadata-registration/build
+    Start 1: darlingserver_guest_metadata
+1/1 Test #1: darlingserver_guest_metadata .....   Passed    4.45 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   4.45 sec

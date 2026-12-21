@@ -1,0 +1,19 @@
+SCOPE: actual startup helper; model capsule; native ordinary IDs/dumpability/fork/FD lifetime
+PASS: empty handoff preserves ordinary state and exposes no capsule
+PASS: dumpable model input is refused without repairing its earlier exposure
+PASS: model confinement observation failure preserves both owners and source descriptor
+PASS: actual native UID must match the intended final UID
+PASS: actual native GID must match the intended final GID
+PASS: root and invalid intended IDs cannot receive a populated handoff
+PASS: reader confinement refusal is propagated without transferring ownership
+PASS: successful model handoff moves the sole owner under existing non-dumpability
+PASS: confined owner exposes its exact model capsule
+PASS: occupied output rejects replacement before any dumpability change
+PASS: a second empty owner cannot make a retained capsule dumpable
+PASS: changed reader confinement clears caller output and retains ownership
+PASS: pre-worker Server transfer rejects changed confinement without consuming input
+PASS: pre-worker transfer moves a confined model capsule into Server ownership
+PASS: fork copy refuses model captured-PID mismatch while parent remains usable
+PASS: actual dumpability change prevents subsequent model capsule exposure
+PASS: final Server owner destruction closes the retained model descriptor
+RESULT: 17 checks, 0 failures; no native-root capture exercised

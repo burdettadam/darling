@@ -9,7 +9,7 @@ endif(COMMAND cmake_policy)
 
 enable_language(C ASM)
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=gnu11 -ggdb -O0")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=gnu11 -ggdb")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
 #set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-Ttext-segment,0x400000 -Wl,-Tbss,0x410000 -Wl,-Tdata,0x420000")
 add_definitions(-DINSTALL_PREFIX="${CMAKE_INSTALL_PREFIX}" -D_GNU_SOURCE -DMLDR_BUILD)
@@ -20,7 +20,80 @@ if (DARLING_ANDROID_HOST)
 	add_definitions(-DDARLING_ANDROID_HOST=1 -DDARLING_ANDROID_TMPDIR="${DARLING_ANDROID_TMPDIR}")
 endif()
 
-add_executable(darling darling.c launcher-env.c launcher-hostlink.c launcher-ids.c launcher-locale.c launcher-mode.c launcher-openargs.c launcher-prefix.c launcher-pulse.c launcher-server.c launcher-tmp.c launcher-path.c)
+# The emulation layer (mldr/emu/): the Mach-O architectures mldr runs through an emulator backend on
+# this host, besides the host's own. On aarch64 hosts the guests are x86_64 and i386, and the
+# backend is a library mldr loads at run time (FEX's libdarling-fexcore.so). On x86_64 hosts the
+# guest is i386, run natively in the processor's compatibility mode inside the 64-bit mldr
+# (mldr/emu/emu_compat32.h); a kernel that runs no 32-bit code runs no i386 programs. Adding ppc to the list
+# runs 32-bit PowerPC programs with the PowerPC backend (mldr/emu/ppc/emu_ppc.h).
+# Other guest architectures (and these, when left out of the list) can be run by the external
+# emulator backend instead, which is configured at run time (mldr/emu/emu_external.h).
+option(WITH_DYNARMIC "Build the Dynarmic backend for ARM64 guests on x86_64 hosts" OFF)
+
+if (NOT DEFINED DARLING_EMU_GUESTS)
+	if (CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
+		set(DARLING_EMU_GUESTS x86_64 i386)
+	elseif (CMAKE_SYSTEM_PROCESSOR MATCHES "x86[-_]64|AMD64|amd64")
+		set(DARLING_EMU_GUESTS i386)
+	else()
+		set(DARLING_EMU_GUESTS "")
+	endif()
+endif()
+if (WITH_DYNARMIC)
+	if (NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86[-_]64|AMD64|amd64)$")
+		message(FATAL_ERROR "WITH_DYNARMIC needs an x86_64 host")
+	endif()
+	list(APPEND DARLING_EMU_GUESTS arm64)
+	list(REMOVE_DUPLICATES DARLING_EMU_GUESTS)
+endif()
+set(DARLING_EMU_COMPAT32 OFF)
+set(DARLING_EMU_PPC OFF)
+set(DARLING_EMU_BACKEND_LIB "libdarling-fexcore.so" CACHE STRING
+	"File name of the emulator backend library mldr loads for guest architectures")
+set(DARLING_EMU_BACKEND_PAGE_SIZE 4096 CACHE STRING
+	"Page size the emulator backend's guests need; larger-page hosts run them in muvm")
+
+set(DARLING_EMU_DEFINITIONS "")
+if (DARLING_EMU_GUESTS)
+	if (CMAKE_SYSTEM_PROCESSOR MATCHES "x86[-_]64|AMD64|amd64")
+		set(x86_64_host_guests ${DARLING_EMU_GUESTS})
+		list(REMOVE_ITEM x86_64_host_guests ppc arm64)
+		if (NOT x86_64_host_guests STREQUAL "i386")
+			message(FATAL_ERROR "DARLING_EMU_GUESTS: x86_64 hosts run i386 guests and optionally ppc and arm64 guests")
+		endif()
+		set(DARLING_EMU_COMPAT32 ON)
+		list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_COMPAT32=1)
+	elseif (NOT CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
+		message(FATAL_ERROR "DARLING_EMU_GUESTS: the emulation layer's host side is implemented for aarch64 and x86_64 hosts only")
+	endif()
+	list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU=1
+		DARLING_EMU_BACKEND_LIB="${DARLING_EMU_BACKEND_LIB}"
+		DARLING_EMU_BACKEND_PAGE_SIZE=${DARLING_EMU_BACKEND_PAGE_SIZE})
+	foreach (guest IN LISTS DARLING_EMU_GUESTS)
+		if (guest STREQUAL "x86_64")
+			list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_GUEST_X86_64=1)
+		elseif (guest STREQUAL "i386")
+			list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_GUEST_I386=1)
+		elseif (guest STREQUAL "arm64")
+			if (NOT WITH_DYNARMIC)
+				message(FATAL_ERROR "DARLING_EMU_GUESTS arm64 needs -DWITH_DYNARMIC=ON")
+			endif()
+			list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_GUEST_ARM64=1)
+		elseif (guest STREQUAL "ppc")
+			list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_GUEST_PPC=1)
+			set(DARLING_EMU_PPC ON)
+		else()
+			message(FATAL_ERROR "DARLING_EMU_GUESTS: unknown guest architecture ${guest}")
+		endif()
+	endforeach()
+endif()
+
+add_executable(darling darling.c launcher-env.c launcher-hostlink.c launcher-ids.c launcher-locale.c launcher-marker.c launcher-mode.c launcher-openargs.c launcher-prefix.c launcher-pulse.c launcher-server.c launcher-status.c launcher-tmp.c launcher-path.c launcher-workdir.c muvm-trampoline.c)
+# The launcher hands emulated programs to muvm on hosts whose pages are too large for the backend; the
+# compatibility-mode backend runs on the host's own pages and needs none of it.
+if (NOT DARLING_EMU_COMPAT32)
+	target_compile_definitions(darling PRIVATE ${DARLING_EMU_DEFINITIONS})
+endif()
 
 # Bionic has forkpty() and openpty() in libc and no libutil
 if (NOT DARLING_ANDROID_HOST)
@@ -39,7 +112,9 @@ install(TARGETS darling DESTINATION bin
 # Optional binfmt_misc handler for Mach-O files on the host. It is installed outside lib/binfmt.d so
 # that distributions which scan that directory do not enable it without the administrator's consent.
 add_executable(darling-binfmt binfmt/darling-binfmt.c)
-install(TARGETS darling-binfmt DESTINATION libexec/darling/bin)
+install(TARGETS darling-binfmt DESTINATION libexec/darling/bin COMPONENT core_native)
+darling_declare_guest_metadata(PATH bin/darling-binfmt TYPE file
+	UID 0 GID 0 MODE 0755 COMPONENT core_native)
 configure_file(binfmt/darling-host.conf.in ${CMAKE_CURRENT_BINARY_DIR}/darling.conf @ONLY)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/darling.conf DESTINATION share/darling/binfmt)
 
@@ -53,9 +128,14 @@ target_compile_definitions(darling-binfmt-test PRIVATE
 	GUEST_MLDR=\"${Darling_binfmt_test_dir}/mldr\")
 
 # host build of darpath; the Darling build is in src/tools
-add_executable(darpath_host ${CMAKE_SOURCE_DIR}/src/tools/darpath.c)
+add_executable(darpath_host ${CMAKE_SOURCE_DIR}/src/tools/darpath.c ${CMAKE_SOURCE_DIR}/src/tools/darpath-map.c)
 set_target_properties(darpath_host PROPERTIES OUTPUT_NAME darpath)
 install(TARGETS darpath_host DESTINATION bin)
+
+# The prefix mappings darpath makes (--map/--unmap/--maps) are ordinary symbolic links in the prefix
+add_executable(darpath_map_test ${CMAKE_SOURCE_DIR}/tests/darpath/map.c ${CMAKE_SOURCE_DIR}/src/tools/darpath-map.c)
+target_include_directories(darpath_map_test PRIVATE ${CMAKE_SOURCE_DIR}/src/tools)
+add_test(NAME darpath_map COMMAND darpath_map_test)
 
 if (DARLING_CROSS_BUILD)
 	# rtsig cannot run when it is built for the target, so use the copy built
@@ -141,6 +221,11 @@ add_executable(launcher_tmp_test ${CMAKE_SOURCE_DIR}/tests/launcher/tmp.c launch
 target_include_directories(launcher_tmp_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME launcher_tmp COMMAND launcher_tmp_test)
 
+# the prefix's tmp and var directories become links to private/tmp and private/var
+add_executable(launcher_prefix_links_test ${CMAKE_SOURCE_DIR}/tests/launcher/prefix-links.c launcher-tmp.c)
+target_include_directories(launcher_prefix_links_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+add_test(NAME launcher_prefix_links COMMAND launcher_prefix_links_test)
+
 # the launcher's mode selection, install prefix and user name rules, and the process tree walk
 add_executable(launcher_mode_test ${CMAKE_SOURCE_DIR}/tests/launcher/mode.c launcher-mode.c launcher-server.c)
 target_include_directories(launcher_mode_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
@@ -156,6 +241,24 @@ add_executable(launcher_prefix_test ${CMAKE_SOURCE_DIR}/tests/launcher/prefix.c 
 target_include_directories(launcher_prefix_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME launcher_prefix COMMAND launcher_prefix_test)
 
+# when the launcher hands a program of an emulated architecture to muvm; the test models an
+# arm64 host with x86_64 and i386 guests whatever the build host is
+add_executable(launcher_muvm_trampoline_test
+	${CMAKE_SOURCE_DIR}/tests/launcher/muvm-trampoline.c muvm-trampoline.c)
+target_include_directories(launcher_muvm_trampoline_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(launcher_muvm_trampoline_test PRIVATE
+	DARLING_TARGET_NATIVE_SLICE=DARLING_TARGET_SLICE_ARM64 DARLING_EMU_GUEST_X86_64=1 DARLING_EMU_GUEST_I386=1
+	DARLING_EMU_GUEST_PPC=1)
+add_test(NAME launcher_muvm_trampoline COMMAND launcher_muvm_trampoline_test)
+
+# the same host without a ppc guest: a ppc program is not handed to muvm
+add_executable(launcher_muvm_trampoline_noppc_test
+	${CMAKE_SOURCE_DIR}/tests/launcher/muvm-trampoline.c muvm-trampoline.c)
+target_include_directories(launcher_muvm_trampoline_noppc_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(launcher_muvm_trampoline_noppc_test PRIVATE
+	DARLING_TARGET_NATIVE_SLICE=DARLING_TARGET_SLICE_ARM64 DARLING_EMU_GUEST_X86_64=1 DARLING_EMU_GUEST_I386=1)
+add_test(NAME launcher_muvm_trampoline_noppc COMMAND launcher_muvm_trampoline_noppc_test)
+
 # the setuid launcher's checks before it joins the server's mount namespace
 add_executable(launcher_server_test ${CMAKE_SOURCE_DIR}/tests/launcher/server.c launcher-server.c)
 target_include_directories(launcher_server_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
@@ -166,14 +269,29 @@ add_executable(launcher_prefix_state_test ${CMAKE_SOURCE_DIR}/tests/launcher/pre
 target_include_directories(launcher_prefix_state_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME launcher_prefix_state COMMAND launcher_prefix_state_test)
 
+# `darling prefix`: the marker, the kinds of directory a prefix command works from, and the tree
+# removal behind `prefix delete` (links are never followed)
+add_executable(launcher_marker_test ${CMAKE_SOURCE_DIR}/tests/launcher/marker.c launcher-marker.c)
+target_include_directories(launcher_marker_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+add_test(NAME launcher_marker COMMAND launcher_marker_test)
+
 # named profile selection is pure path construction and validation
 add_executable(launcher_profile_prefix_test ${CMAKE_SOURCE_DIR}/tests/launcher/profile-prefix.c)
 target_include_directories(launcher_profile_prefix_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME launcher_profile_prefix COMMAND launcher_profile_prefix_test)
 
+# `darling status` renders facts it is given as one JSON document, and the probes it gathers them
+# with read files this test makes itself
+add_executable(launcher_status_test ${CMAKE_SOURCE_DIR}/tests/launcher/status.c launcher-status.c launcher-mode.c)
+target_include_directories(launcher_status_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+add_test(NAME launcher_status COMMAND launcher_status_test)
+
 # Refusing a second init must precede all prefix mutation when a server is live.
 find_package(Python3 QUIET COMPONENTS Interpreter)
 if (Python3_Interpreter_FOUND)
+	# The document `darling status --json` prints has to be readable by a real JSON parser.
+	add_test(NAME launcher_status_json
+		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/launcher/status-json.py $<TARGET_FILE:launcher_status_test>)
 	add_test(NAME binfmt_host_config
 		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/binfmt-config.py
 			${CMAKE_CURRENT_BINARY_DIR}/darling.conf ${CMAKE_INSTALL_PREFIX}/libexec/darling/bin/darling-binfmt)

@@ -1,0 +1,916 @@
+name: Cached CLI development build
+
+# This feedback job deliberately never produces VM qualification receipts.
+on:
+  push:
+    branches: [work/sudo-managed-exec]
+  workflow_dispatch:
+    inputs:
+      cache_mode:
+        description: Same-revision direct cache (fastest replay) or preprocessed seed refresh
+        default: direct
+        required: true
+        type: choice
+        options: [direct, preprocessed]
+      scope:
+        description: Development feedback, paired sudo staging, dependency graph, or cold benchmark
+        default: build
+        required: true
+        type: choice
+        options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]
+      closure_stage:
+        description: Build candidate sudo dependency closure, test its installation, then finish full build only if needed
+        type: boolean
+        default: false
+      publish_dependency_image:
+        description: Publish the dependency image cache even for dependency-only feedback
+        type: boolean
+        default: false
+      refresh_portable:
+        description: Refresh a portable compiler seed older than seven days during a normal full build
+        type: boolean
+        default: true
+      replay_cache:
+        description: Repeat a full development build at identical paths with the warmed compiler cache
+        type: boolean
+        default: false
+      tune_parallel:
+        description: Compare warm direct-cache compilation and linker concurrency on the same runner
+        type: boolean
+        default: false
+      build_jobs:
+        description: Development compile concurrency (benchmark only)
+        type: choice
+        default: '4'
+        options: ['4', '6', '8']
+      link_jobs:
+        description: Development Ninja link pool size (0 uses generator default)
+        type: choice
+        default: '0'
+        options: ['0', '1', '2']
+      compile_tuning:
+        description: Experimental C/C++ Release flags (cold development benchmark only)
+        type: choice
+        default: baseline
+        options: [baseline, o1, o2, o2-lines, icu-o1, icu-o2]
+      overlap_checkout:
+        description: Overlap uncached pinned Git checkout with dependency-image preparation (normal build/dependencies only)
+        type: boolean
+        default: true
+      git_seed:
+        description: Experiment with bounded, pin-verified top-level Git object packs
+        type: boolean
+        default: false
+      lfs_cache:
+        description: Reuse only verified LFS object bytes in development feedback (128 MiB maximum)
+        type: boolean
+        default: false
+      feedback_target:
+        description: Exact component target for the loader development scope
+        type: choice
+        default: loader
+        options: [loader, server, pam, installer, sudo-closure]
+      source_first_timeout:
+        description: First pinned Git attempt in seconds; retries keep the full 150-second deadline
+        type: choice
+        default: '55'
+        options: ['55', '150']
+      source_batch:
+        description: Submodule checkout paths per worker batch
+        type: choice
+        default: '6'
+        options: ['1', '3', '6']
+      generator:
+        description: CMake build generator (development feedback only; Make is the comparison baseline)
+        default: ninja
+        required: true
+        type: choice
+        options: [make, ninja]
+
+permissions:
+  contents: read
+
+jobs:
+  cached-cli:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      (github.ref == 'refs/heads/work/sudo-managed-exec' ||
+       (github.ref == 'refs/heads/work/ci-feedback-optimization-20261217' && github.event_name == 'workflow_dispatch')) &&
+      (github.event_name == 'workflow_dispatch' ||
+       contains(github.event.head_commit.message, '[ci cached-cli]') ||
+       contains(github.event.head_commit.message, '[ci cached-cli-direct]') ||
+       contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') ||
+       contains(github.event.head_commit.message, '[ci refresh-portable]') ||
+       contains(github.event.head_commit.message, '[ci source-cache]') ||
+       contains(github.event.head_commit.message, '[ci overlap-cli]') ||
+       contains(github.event.head_commit.message, '[ci source-tune]') ||
+       contains(github.event.head_commit.message, '[ci closure-cli]') ||
+       contains(github.event.head_commit.message, '[ci closure-stage]') ||
+       contains(github.event.head_commit.message, '[ci source-priority]') ||
+       contains(github.event.head_commit.message, '[ci profile-cli]') ||
+       contains(github.event.head_commit.message, '[ci icu-tuning]') ||
+       contains(github.event.head_commit.message, '[ci fast-source-retry]') ||
+       contains(github.event.head_commit.message, '[ci optimization-batch]') ||
+       contains(github.event.head_commit.message, '[ci image-restore]') ||
+       contains(github.event.head_commit.message, '[ci parallel-cli]') ||
+       contains(github.event.head_commit.message, '[ci cached-cli-ninja]') ||
+       contains(github.event.head_commit.message, '[ci cache-replay]') ||
+       contains(github.event.head_commit.message, '[ci benchmark-cli]') ||
+       contains(github.event.head_commit.message, '[ci warm-cli]'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci fast-source-retry]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"retry-150","batch":"1"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"retry-55","batch":"1"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci icu-tuning]') && '[{"scope":"benchmark","generator":"ninja","variant":"full","source_variant":"icu-baseline","tuning":"baseline"},{"scope":"benchmark","generator":"ninja","variant":"full","source_variant":"icu-o1","tuning":"icu-o1"},{"scope":"benchmark","generator":"ninja","variant":"full","source_variant":"icu-o2","tuning":"icu-o2"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci image-restore]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"image-export"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"image-restore-only"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci optimization-batch]') && '[{"scope":"sudo-pair","generator":"ninja","variant":"full","source_variant":"closure-stage"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"priority"},{"scope":"profile","generator":"ninja","variant":"full","source_variant":"compile-profile"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci warm-cli]') && '[{"scope":"sudo-pair","generator":"make","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"focused"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-tune]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"baseline","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"dynamic","batch":"1"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"lfs","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"overlap","batch":"6"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
+    name: cached-cli (${{ matrix.generator || 'selected' }}, ${{ matrix.source_variant || matrix.variant }})
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 75
+    env:
+      BUILD_SCOPE: ${{ matrix.scope || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-stage]') && 'sudo-pair') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci profile-cli]') && 'profile') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-priority]') && 'dependencies') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-cli]') && 'loader') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci source-cache]') || contains(github.event.head_commit.message, '[ci overlap-cli]')) && 'dependencies') || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
+      CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'preprocessed') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') || contains(github.event.head_commit.message, '[ci benchmark-cli]') || contains(github.event.head_commit.message, '[ci warm-cli]')))) && 'preprocessed' || 'direct' }}
+      BUILD_GENERATOR: ${{ matrix.generator || (github.event_name == 'workflow_dispatch' && inputs.generator == 'make' && 'make') || 'ninja' }}
+      BUILD_VARIANT: ${{ matrix.variant }}
+      CLOSURE_STAGE: ${{ (matrix.source_variant == 'closure-stage' || (github.event_name == 'workflow_dispatch' && inputs.closure_stage) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-stage]'))) && 'true' || 'false' }}
+      CI_SOURCE_FIRST_TIMEOUT: ${{ matrix.source_variant == 'retry-55' && '55' || (matrix.scope != '' && '150') || (github.event_name == 'workflow_dispatch' && inputs.source_first_timeout) || '55' }}
+      CI_SOURCE_PRIORITY: ${{ (matrix.source_variant == 'priority' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-priority]'))) && '1' || '0' }}
+      REFRESH_PORTABLE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.refresh_portable) || (github.event_name == 'push' && matrix.scope == '')) && 'true' || 'false' }}
+      CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
+      PARALLEL_TUNE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.tune_parallel) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-cli]'))) && 'true' || 'false' }}
+      COMPILE_TUNING: ${{ matrix.tuning || (github.event_name == 'workflow_dispatch' && inputs.compile_tuning) || 'baseline' }}
+      OVERLAP_CHECKOUT: ${{ (matrix.source_variant == 'overlap' || matrix.source_variant == 'priority' || matrix.source_variant == 'image-export' || matrix.source_variant == 'image-restore-only' || matrix.source_variant == 'retry-150' || matrix.source_variant == 'retry-55' || (github.event_name == 'workflow_dispatch' && inputs.overlap_checkout && !inputs.git_seed && !inputs.lfs_cache && (inputs.scope == 'build' || inputs.scope == 'dependencies')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]')) || (github.event_name == 'push' && matrix.scope == '' && !contains(github.event.head_commit.message, '[ci source-cache]') && !contains(github.event.head_commit.message, '[ci source-tune]') && !contains(github.event.head_commit.message, '[ci parallel-cli]') && !contains(github.event.head_commit.message, '[ci cache-replay]') && !contains(github.event.head_commit.message, '[ci closure-cli]') && (contains(github.event.head_commit.message, '[ci cached-cli]') || contains(github.event.head_commit.message, '[ci cached-cli-direct]') || contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') || contains(github.event.head_commit.message, '[ci cached-cli-ninja]') || contains(github.event.head_commit.message, '[ci refresh-portable]')))) && 'true' || 'false' }}
+      GIT_SEED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.git_seed) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
+      LFS_CACHE: ${{ (matrix.source_variant == 'lfs' || (github.event_name == 'workflow_dispatch' && inputs.lfs_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
+      BUILD_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.build_jobs || '4' }}
+      LINK_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.link_jobs || '0' }}
+      FEEDBACK_TARGET: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-cli]') && 'sudo-closure') || github.event_name == 'workflow_dispatch' && inputs.feedback_target || 'loader' }}
+      SOURCE_BATCH: ${{ matrix.batch || github.event_name == 'workflow_dispatch' && inputs.source_batch || '6' }}
+    concurrency:
+      group: cached-cli-${{ github.ref }}-${{ matrix.generator || 'selected' }}-${{ matrix.variant }}${{ matrix.source_variant && format('-source-{0}', matrix.source_variant) || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]')) && '-source' || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]')) && '-overlap' || '' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check cached CLI workflow contracts
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+            ContractTests.test_managed_exec_performance_choices_preserve_source_and_cache_boundaries \
+            ContractTests.test_cached_cli_ninja_generator_defaults_and_stage_timings_are_reported \
+            ContractTests.test_cached_cli_extended_development_scopes \
+            ContractTests.test_dependency_only_feedback_restores_without_default_export \
+            ContractTests.test_validated_cache_and_combined_profile_defaults
+          python3 -I -B tools/upstream-sudo/test-ci-target-closure.py
+          python3 -I -B tools/upstream-sudo/test-ci-checkout.py
+          python3 -I -B tools/upstream-sudo/test-ci-git-seed.py
+
+      - name: Reserve hosted runner space
+        if: env.BUILD_SCOPE != 'contracts'
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          free_kib=$(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}')
+          if (( free_kib < 48 * 1024 * 1024 )); then
+            sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          mkdir -p "$RUNNER_TEMP/cached-cli-build" "$RUNNER_TEMP/cached-cli-objects"
+          case "$COMPILE_TUNING" in baseline|o1|o2|o2-lines|icu-o1|icu-o2) ;; *) exit 64 ;; esac
+          if [[ "$COMPILE_TUNING" != baseline && "$BUILD_SCOPE" != benchmark && "$BUILD_SCOPE" != profile ]]; then
+            echo 'Tuning requires a cold development experiment' >&2
+            exit 64
+          fi
+          case "$BUILD_JOBS" in 4|6|8) ;; *) exit 64 ;; esac
+          case "$LINK_JOBS" in 0|1|2) ;; *) exit 64 ;; esac
+          case "$SOURCE_BATCH" in 1|3|6) ;; *) exit 64 ;; esac
+          case "$FEEDBACK_TARGET" in loader|server|pam|installer|sudo-closure) ;; *) exit 64 ;; esac
+          if [[ "$CLOSURE_STAGE" == true ]]; then
+            [[ "$BUILD_SCOPE" == sudo-pair && "$BUILD_VARIANT" == full && "$BUILD_GENERATOR" == ninja &&
+               "$CACHE_REPLAY" == false && "$PARALLEL_TUNE" == false ]]
+          fi
+          if [[ "$CACHE_REPLAY" == true && ("$BUILD_SCOPE" != build || "$BUILD_VARIANT" != full) ]]; then
+            echo 'Cache replay requires a full development build' >&2
+            exit 64
+          fi
+          if [[ "$PARALLEL_TUNE" == true ]]; then
+            [[ "$BUILD_SCOPE" == build && "$BUILD_VARIANT" == full && "$BUILD_GENERATOR" == ninja &&
+               "$CACHE_MODE" == direct && "$COMPILE_TUNING" == baseline && "$CACHE_REPLAY" == false ]]
+          fi
+          if [[ "$OVERLAP_CHECKOUT" == true ]]; then
+            [[ "$GIT_SEED" == false && "$LFS_CACHE" == false && "$BUILD_VARIANT" == full ]]
+            [[ "$BUILD_SCOPE" == build || "$BUILD_SCOPE" == dependencies ]]
+          fi
+          # Record hardware and allocation so cross-cloud wall time is not
+          # mistaken for a generator-only speedup.
+          printf 'Runner image: %s / %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+          printf 'Available processors: %s\n' "$(nproc)"
+          awk -F: '/^model name/{print "CPU model:" $2; exit}' /proc/cpuinfo
+
+      - name: Start independent pinned Git checkout
+        if: env.OVERLAP_CHECKOUT == 'true'
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/cached-cli-build/overlap"
+          mkdir "$dir"
+          date +%s > "$dir/start"
+          # No Git/LFS cache mutation, Docker context, or compiler objects are
+          # shared by this child. Redirect all descriptors before detaching.
+          nohup bash tools/upstream-sudo/ci-overlap-checkout.sh "$dir" "$SOURCE_BATCH" \
+            </dev/null >"$dir/log" 2>&1 &
+
+      # The upstream Dockerfile already orders base, tools, LLVM and package
+      # dependencies by change frequency. Its context excludes Darling sources.
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        if: env.BUILD_SCOPE != 'contracts'
+      - name: Start dependency image timer
+        if: env.BUILD_SCOPE != 'contracts'
+        run: date +%s > "$RUNNER_TEMP/toolchain-image-start"
+
+      - name: Restore or build the dependency image
+        if: env.BUILD_SCOPE != 'contracts'
+        id: image
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: 'false'
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: debian
+          file: ci/Debian.Dockerfile
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: darling-cached-cli:local
+          cache-from: type=gha,scope=burdettie-cli-toolchain-amd64-v1
+          # Dependency-only checks can restore or build locally without
+          # publishing a redundant cache. Normal CLI builds still publish
+          # toolchain changes; the explicit comparison arms are unchanged.
+          cache-to: ${{ (matrix.source_variant == 'image-export' || (matrix.scope == '' && env.BUILD_SCOPE != 'benchmark' && (env.BUILD_SCOPE != 'dependencies' || (github.event_name == 'workflow_dispatch' && inputs.publish_dependency_image)))) && 'type=gha,scope=burdettie-cli-toolchain-amd64-v1,mode=min,ignore-error=true' || '' }}
+          provenance: false
+
+      - name: Record dependency image duration
+        if: env.BUILD_SCOPE != 'contracts'
+        id: image_time
+        run: |
+          set -euo pipefail
+          started=$(cat "$RUNNER_TEMP/toolchain-image-start")
+          [[ "$started" =~ ^[0-9]+$ ]]
+          echo "seconds=$(( $(date +%s) - started ))" >> "$GITHUB_OUTPUT"
+
+      - name: Fingerprint dependency image
+        if: env.BUILD_SCOPE != 'contracts'
+        id: toolchain
+        run: |
+          set -euo pipefail
+          fingerprint=$(
+            {
+              sha256sum ci/Debian.Dockerfile debian/control
+              docker run --rm --network none darling-cached-cli:local \
+                dpkg-query -W -f='${binary:Package}=${Version}\n' | LC_ALL=C sort
+            } | sha256sum | cut -d ' ' -f 1
+          )
+          [[ "$fingerprint" =~ ^[0-9a-f]{64}$ ]]
+          # Direct mode is revision-scoped: newly added
+          # headers in later revisions must not reuse a direct-mode manifest.
+          # Keep the established preprocessed cache namespace unchanged.
+          case "$CACHE_MODE" in
+            preprocessed) prefix="burdettie-cli-objects-v1-$fingerprint-" ;;
+            direct)
+              [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+              prefix="burdettie-cli-direct-v1-$fingerprint-$GITHUB_SHA-" ;;
+            *) exit 64 ;;
+          esac
+          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
+          echo "fingerprint=$fingerprint" >> "$GITHUB_OUTPUT"
+          fallback=""
+          case "$CACHE_MODE" in direct) fallback="burdettie-cli-objects-v1-$fingerprint-" ;; esac
+          echo "fallback=$fallback" >> "$GITHUB_OUTPUT"
+
+      - name: Start compiler cache restore timer
+        if: contains(fromJSON('["build","loader","sudo-pair"]'), env.BUILD_SCOPE)
+        run: date +%s > "$RUNNER_TEMP/compiler-cache-start"
+
+      - name: Restore compiler objects
+        if: contains(fromJSON('["build","loader","sudo-pair"]'), env.BUILD_SCOPE)
+        id: objects
+        uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cached-cli-objects
+          key: ${{ steps.toolchain.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ steps.toolchain.outputs.prefix }}
+            ${{ steps.toolchain.outputs.fallback }}
+
+      - name: Record compiler cache restore result
+        if: contains(fromJSON('["build","loader","sudo-pair"]'), env.BUILD_SCOPE)
+        id: cache_time
+        env:
+          MATCHED_KEY: ${{ steps.objects.outputs.cache-matched-key }}
+          CACHE_PRIMARY_KEY: ${{ steps.objects.outputs.cache-primary-key }}
+          PREPROCESSED_PREFIX: ${{ steps.toolchain.outputs.fallback }}
+        run: |
+          set -euo pipefail
+          started=$(cat "$RUNNER_TEMP/compiler-cache-start")
+          echo "seconds=$(( $(date +%s) - started ))" >> "$GITHUB_OUTPUT"
+          printf 'Compiler cache matched key: %s\n' "${MATCHED_KEY:-none}"
+          save_key="$CACHE_PRIMARY_KEY"
+          # Bootstrap a cross-revision seed on a new toolchain rather than
+          # stranding all cold objects in a single-revision direct cache.
+          refresh=false
+          if [[ "$CACHE_MODE" == direct && "${REFRESH_PORTABLE:-false}" == true &&
+                -n "$PREPROCESSED_PREFIX" && "$MATCHED_KEY" == "$PREPROCESSED_PREFIX"* ]]; then
+            stamp="$RUNNER_TEMP/cached-cli-objects/portable-seed-created"
+            created=0
+            if [[ -f "$stamp" && ! -L "$stamp" ]]; then
+              created=$(head -c 12 "$stamp")
+            fi
+            now=$(date +%s)
+            if [[ ! "$created" =~ ^[1-9][0-9]{9}$ ]] || (( created > now || now - created >= 604800 )); then
+              refresh=true
+            fi
+          fi
+          if [[ "$CACHE_MODE" == direct && ( -z "$MATCHED_KEY" || "$refresh" == true ) && "${CLOSURE_STAGE:-false}" == false &&
+                ( "$BUILD_SCOPE" == build || "$BUILD_SCOPE" == sudo-pair ) &&
+                "$BUILD_VARIANT" == full && "$CACHE_REPLAY" == false && "$PARALLEL_TUNE" == false ]]; then
+            [[ "$PREPROCESSED_PREFIX" =~ ^burdettie-cli-objects-v1-[a-f0-9]{64}-$ ]]
+            save_key="$PREPROCESSED_PREFIX$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            echo "CACHE_MODE=preprocessed" >> "$GITHUB_ENV"
+            if [[ "$refresh" == true ]]; then
+              echo "PORTABLE_REFRESHED=true" >> "$GITHUB_ENV"
+              echo 'Refreshing stale portable preprocessed seed'
+            else
+              echo 'No compatible seed: building portable preprocessed objects first'
+            fi
+          fi
+          echo "save-key=$save_key" >> "$GITHUB_OUTPUT"
+
+      - name: Restore optional pinned Git pack seed
+        if: env.GIT_SEED == 'true' && env.BUILD_SCOPE != 'contracts'
+        id: git_seed
+        uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cli-git-seed
+          key: cli-git-seed-v1-${{ runner.os }}-${{ hashFiles('.gitmodules') }}-${{ github.sha }}
+          restore-keys: |
+            cli-git-seed-v1-${{ runner.os }}-${{ hashFiles('.gitmodules') }}-
+
+      - name: Restore bounded development LFS objects
+        if: env.LFS_CACHE == 'true' && env.BUILD_SCOPE != 'contracts'
+        id: lfs_objects
+        uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cli-lfs-cache/objects
+          key: cli-lfs-v1-${{ runner.os }}-${{ hashFiles('.gitmodules') }}-${{ github.sha }}
+          restore-keys: |
+            cli-lfs-v1-${{ runner.os }}-${{ hashFiles('.gitmodules') }}-
+
+      - name: Materialize the selected source tree
+        if: env.BUILD_SCOPE != 'contracts'
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          git lfs version
+          if [[ "$LFS_CACHE" == true ]]; then
+            mkdir -p "$RUNNER_TEMP/cli-lfs-cache/objects"
+            # Only object bytes are restored; not Git metadata or configuration.
+            cache="$RUNNER_TEMP/cli-lfs-cache"
+            [[ -z "$(find "$cache" -type l -print -quit)" ]]
+            [[ "$(du -sk "$cache" | cut -f1)" -le 131072 ]]
+            python3 -I -B tools/upstream-sudo/ci-lfs-objects.py "$cache/objects"
+            export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=lfs.storage GIT_CONFIG_VALUE_0="$cache"
+          fi
+          # Defer LFS materialization until all pinned Git trees are present.
+          # The existing parallel recursive pulls then materialize every object
+          # before any source verification or build starts.
+          export GIT_LFS_SKIP_SMUDGE=1
+          source_started=$SECONDS
+          checkout_started=$SECONDS
+          if [[ "$OVERLAP_CHECKOUT" == true ]]; then
+            dir="$RUNNER_TEMP/cached-cli-build/overlap"
+            timeout 630s bash -c 'until [[ -f "$1/status" ]]; do sleep 1; done' _ "$dir" || {
+              tail -c 65536 "$dir/log"; exit 1;
+            }
+            tail -c 65536 "$dir/log"
+            [[ "$(cat "$dir/status")" == 0 ]]
+            git_checkout_seconds=$(cat "$dir/seconds")
+            [[ "$git_checkout_seconds" =~ ^[0-9]+$ ]]
+            checkout_wait_seconds=$((SECONDS - checkout_started))
+            printf 'Git checkout wait seconds: %s\n' "$checkout_wait_seconds"
+          else
+            python3 tools/configure-submodule-remotes.py
+            if [[ "$GIT_SEED" == true ]]; then
+              seed_started=$SECONDS
+              python3 -I -B tools/upstream-sudo/ci-git-seed.py restore "$RUNNER_TEMP/cli-git-seed"
+              printf 'Git seed validation and materialization seconds: %s\n' "$((SECONDS - seed_started))"
+            fi
+            bash tools/upstream-sudo/ci-checkout-submodules.sh "$SOURCE_BATCH"
+            git_checkout_seconds=$((SECONDS - checkout_started))
+          fi
+          printf 'Git checkout seconds: %s\n' "$git_checkout_seconds"
+          printf '%s\n' "$git_checkout_seconds" > "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds"
+          unset GIT_LFS_SKIP_SMUDGE
+          lfs_started=$SECONDS
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          if [[ "$LFS_CACHE" == true ]]; then
+            # SHA-256-check the actual object store; the repository also contains
+            # literal pointer examples that are not filter=lfs tracked objects.
+            python3 -I -B tools/upstream-sudo/ci-lfs-objects.py "$cache/objects"
+          fi
+          lfs_seconds=$((SECONDS - lfs_started))
+          printf 'LFS materialization seconds: %s\n' "$lfs_seconds"
+          printf '%s\n' "$lfs_seconds" > "$RUNNER_TEMP/cached-cli-build/lfs-seconds"
+          pins=$(git submodule status --recursive)
+          printf '%s\n' "$pins"
+          if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+          git diff --exit-code
+          git diff --cached --exit-code
+          source_seconds=$((SECONDS - source_started))
+          if [[ "$OVERLAP_CHECKOUT" == true ]]; then
+            # Record both source effort and the critical-path wall time.
+            source_seconds=$((source_seconds + git_checkout_seconds - checkout_wait_seconds))
+            printf '%s\n' "$(( $(date +%s) - $(cat "$dir/start") ))" > "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds"
+          fi
+          printf '%s\n' "$source_seconds" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
+          du -sk .git/modules 2>/dev/null | tee "$RUNNER_TEMP/cached-cli-build/git-module-kib" || true
+          if [[ "$BUILD_SCOPE" == benchmark ]]; then
+            sha256sum src/external/files/README.md
+            python3 -I -B cmake/verify-resource-source.py \
+              --inventory cmake/resource-source-inventories/system-resources.json \
+              --source-root src/external/files --family system-resources --component system
+          fi
+
+      - name: Generate bounded Git seed from fresh selected sources
+        if: env.GIT_SEED == 'true' && env.BUILD_SCOPE != 'contracts' && steps.git_seed.outputs.cache-matched-key == ''
+        id: git_seed_build
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          started=$SECONDS
+          python3 -I -B tools/upstream-sudo/ci-git-seed.py save "$RUNNER_TEMP/cli-git-seed"
+          printf 'Git seed preparation seconds: %s\n' "$((SECONDS - started))"
+          if [[ -n "$(find "$RUNNER_TEMP/cli-git-seed" -maxdepth 1 -name '*.pack' -print -quit)" ]]; then
+            echo 'save=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save only bounded pinned Git packs
+        if: steps.git_seed_build.outputs.save == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cli-git-seed
+          key: ${{ steps.git_seed.outputs.cache-primary-key }}
+
+      - name: Bound development LFS cache before saving
+        if: env.LFS_CACHE == 'true' && env.BUILD_SCOPE != 'contracts' && steps.lfs_objects.outputs.cache-matched-key == ''
+        id: lfs_bound
+        run: |
+          set -euo pipefail
+          cache="$RUNNER_TEMP/cli-lfs-cache/objects"
+          if [[ -d "$cache" && -z "$(find "$cache" -type l -print -quit)" &&
+                "$(du -sk "$cache" | cut -f1)" -le 131072 ]]; then
+            echo 'save=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save bounded development LFS object seed
+        if: steps.lfs_bound.outputs.save == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cli-lfs-cache/objects
+          key: ${{ steps.lfs_objects.outputs.cache-primary-key }}
+
+      - name: Fetch pinned upstream sudo for paired staging
+        if: env.BUILD_SCOPE == 'sudo-pair' || env.BUILD_SCOPE == 'benchmark'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/cached-cli-build/sudo-source"
+          commit=$(python3 -I -B - <<'PYTHON'
+          import ast
+          from pathlib import Path
+          tree = ast.parse(Path('tools/upstream-sudo/initial-macho/contract.py').read_text())
+          values = [ast.literal_eval(node.value) for node in tree.body
+                    if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name)
+                        and target.id == 'SUDO_COMMIT' for target in node.targets)]
+          assert len(values) == 1
+          print(values[0])
+          PYTHON
+          )
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          test ! -e "$source_dir"
+          git init -q "$source_dir"
+          timeout -k 5s 90 git -C "$source_dir" fetch --no-tags --depth=1 https://github.com/sudo-project/sudo.git "$commit"
+          git -C "$source_dir" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$source_dir" rev-parse HEAD)" = "$commit"
+          printf '%s\n' "$commit" > "$RUNNER_TEMP/cached-cli-build/sudo-commit"
+
+      - name: Compile and stage the CLI with reusable objects
+        if: env.BUILD_SCOPE != 'contracts'
+        id: build
+        timeout-minutes: 55
+        env:
+          CACHE_MATCHED_KEY: ${{ steps.objects.outputs.cache-matched-key }}
+          PREPROCESSED_PREFIX: ${{ steps.toolchain.outputs.fallback }}
+        run: |
+          set -euo pipefail
+          # Use stable paths for cache keys. The build and install directory is
+          # empty on every run; only ccache data crosses run boundaries.
+          case "$CACHE_MODE" in
+            preprocessed) cache_mode_env=CCACHE_NODIRECT=1 ;;
+            direct) cache_mode_env=CCACHE_DIRECT=1 ;;
+            *) exit 64 ;;
+          esac
+          docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/src" \
+            --mount "type=bind,source=$RUNNER_TEMP/cached-cli-build,target=/work" \
+            --mount "type=bind,source=$RUNNER_TEMP/cached-cli-objects,target=/objects" \
+            -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
+            -e BUILD_GENERATOR="$BUILD_GENERATOR" -e BUILD_SCOPE="$BUILD_SCOPE" \
+            -e CACHE_MODE="$CACHE_MODE" -e BUILD_VARIANT="$BUILD_VARIANT" -e CLOSURE_STAGE="$CLOSURE_STAGE" \
+            -e CACHE_REPLAY="$CACHE_REPLAY" -e PARALLEL_TUNE="$PARALLEL_TUNE" -e BUILD_JOBS="$BUILD_JOBS" -e LINK_JOBS="$LINK_JOBS" \
+            -e FEEDBACK_TARGET="$FEEDBACK_TARGET" -e COMPILE_TUNING="$COMPILE_TUNING" \
+            -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
+            -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
+          set -euo pipefail
+          touch "$CCACHE_CONFIGPATH"
+          # Measure actual cache configuration rather than enabling an option
+          # that the installed ccache may already enable by default.
+          ccache --version | head -n 1
+          ccache --show-config | grep -E 'inode_cache|temporary_dir|direct_mode|depend_mode' || true
+          ccache --zero-stats
+          if [[ "$CACHE_MODE" == direct ]]; then
+            if [[ "$BUILD_SCOPE" != benchmark && "$BUILD_SCOPE" != profile && "$BUILD_SCOPE" != dependencies ]]; then
+            seed_probe_dir=$(mktemp -d)
+            mkdir -p "$seed_probe_dir/cache"
+            cat > "$seed_probe_dir/header.h" <<'HEADER'
+          #define SEED_VALUE 17
+          HEADER
+            cat > "$seed_probe_dir/source.c" <<'SOURCE'
+          #include "header.h"
+          int seed_value(void) { return SEED_VALUE; }
+          SOURCE
+            # ccache may decline direct mode when a header is too new.
+            sleep 2
+            (
+              cd "$seed_probe_dir"
+              # Seed only this scratch cache. The build cache stays revision-scoped.
+              export CCACHE_DIR="$seed_probe_dir/cache"
+              env -u CCACHE_DIRECT -u CCACHE_NODIRECT CCACHE_NODIRECT=1 \
+                ccache clang -c source.c -o first.o
+              ccache --zero-stats
+              env -u CCACHE_DIRECT -u CCACHE_NODIRECT CCACHE_DIRECT=1 \
+                ccache clang -c source.c -o seeded.o
+              ccache --print-stats > stats
+              awk '$1 == "preprocessed_cache_hit" && $2 == 1 { found=1 } END { exit !found }' stats
+              ccache --zero-stats
+              env -u CCACHE_NODIRECT CCACHE_DIRECT=1 \
+                ccache clang -c source.c -o direct.o
+              ccache --print-stats > stats
+              cat stats
+              awk '$1 == "direct_cache_hit" && $2 == 1 { found=1 } END { exit !found }' stats
+            )
+            rm -rf "$seed_probe_dir"
+            echo 'Preprocessed cache seeding produced a direct-mode manifest'
+            fi
+          fi
+          if [[ "$BUILD_SCOPE" == benchmark ]]; then sha256sum /src/src/external/files/README.md; fi
+          configure_cli() {
+          python3 -I -B - <<'PY'
+          import importlib.util
+          import os
+          from pathlib import Path
+          import subprocess
+
+          spec = importlib.util.spec_from_file_location(
+              'cached_cli_profile', Path('/src/tools/upstream-sudo/initial-macho/build.py'))
+          builder = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(builder)
+          config, _, _ = builder.build_profile(True, regular_file_read=True,
+              directory_descriptions=True, directory_enumeration=True, path_queries=True,
+              ordinary_replacement=True, ordinary_user_exec=True, sudo_version=True)
+          generator = os.environ.get('BUILD_GENERATOR', 'ninja')
+          assert generator in ('make', 'ninja')
+          config = list(config)
+          if generator == 'ninja':
+              config[config.index('Unix Makefiles')] = 'Ninja'
+              link_jobs = os.environ['LINK_JOBS']
+              if link_jobs != '0':
+                  config.extend(['-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=/src/tools/upstream-sudo/ci-link-pool.cmake',
+                                 '-DBURDETTIE_CI_LINK_JOBS=' + link_jobs, '-DCMAKE_JOB_POOL_LINK=ci_link'])
+          assert config.count('-DDARLING_NO_CCACHE=ON') == 1
+          scope = os.environ['BUILD_SCOPE']
+          assert scope in ('build', 'loader', 'sudo-pair', 'dependencies', 'benchmark', 'profile')
+          if scope not in ('benchmark', 'profile', 'dependencies'):
+              config = ['-DDARLING_NO_CCACHE=OFF' if arg == '-DDARLING_NO_CCACHE=ON' else arg
+                        for arg in config]
+          tuning = os.environ['COMPILE_TUNING']
+          if tuning != 'baseline':
+              assert scope in ('benchmark', 'profile')
+              if tuning in ('icu-o1', 'icu-o2'):
+                  script = '/src/tools/upstream-sudo/ci-icu-tuning.cmake'
+                  for i, flag in enumerate(config):
+                      if flag.startswith('-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES='):
+                          config[i] += ';' + script
+                          break
+                  else:
+                      config.append('-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=' + script)
+                  config.append('-DBURDETTIE_CI_ICU_OPT=' + tuning[-1])
+              else:
+                  flags = {'o1': '-O1', 'o2': '-O2', 'o2-lines': '-O2 -gline-tables-only'}[tuning]
+                  config.extend([f'-DCMAKE_{language}_FLAGS_RELEASE:STRING={flags} -DNDEBUG' for language in ('C', 'CXX')])
+          if scope == 'profile':
+              config.extend(builder.profile_options(Path('/work/compile-times.log')))
+          variant = os.environ['BUILD_VARIANT']
+          assert variant in ('full', 'reduced', 'focused')
+          if variant == 'reduced':
+              assert scope == 'benchmark'
+              # src/CMakeLists.txt explicitly lists these three legacy versions
+              # as unused by anything we build. Never omit units in qualification.
+              config.append('-DDARLING_SKIP_UNITS=libressl-2.2.9;libressl-2.5.5;libressl-2.6.5')
+          if variant == 'focused':
+              assert scope == 'sudo-pair'
+              # These are independent leaf units in tools/ci/units.json.
+              # Keep system_cmds, shell/file commands and all linked libraries.
+              # This is a stage-only experiment; do not change qualification.
+              config.append('-DDARLING_SKIP_UNITS=libressl-2.2.9;libressl-2.5.5;libressl-2.6.5;curl;installer;openssh;vim')
+          if scope in ('dependencies', 'benchmark', 'sudo-pair', 'loader'):
+              query = Path('/work/build/.cmake/api/v1/query/codemodel-v2')
+              query.parent.mkdir(parents=True)
+              query.touch()
+          subprocess.run(['cmake', '-S', '/src', '-B', '/work/build', *config], check=True)
+          PY
+          }
+          configure_started=$SECONDS
+          configure_cli
+          if [[ "$COMPILE_TUNING" == icu-o? ]]; then
+            python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --verify-icu-tuning "${COMPILE_TUNING: -1}"
+          fi
+          printf '%s\n' "$((SECONDS - configure_started))" | tee /work/configure-seconds
+          grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' /work/build/CMakeCache.txt
+          grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' /work/build/CMakeCache.txt
+          start=$SECONDS
+          if [[ "$BUILD_SCOPE" == dependencies || "$BUILD_SCOPE" == benchmark || "$BUILD_SCOPE" == sudo-pair ]]; then
+            if python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build > /work/target-closure.txt; then
+              cat /work/target-closure.txt
+            elif [[ "$BUILD_SCOPE" == dependencies ]]; then
+              exit 1
+            else
+              echo 'Warning: target graph unavailable; continuing standalone benchmark'
+            fi
+            if [[ "$BUILD_SCOPE" == dependencies ]]; then exit 0; fi
+          fi
+          if [[ "$BUILD_SCOPE" == loader ]]; then
+            targets=$(python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --feedback-target "$FEEDBACK_TARGET")
+            mapfile -t target_list <<< "$targets"
+            [[ "${#target_list[@]}" -gt 0 && -n "${target_list[0]}" ]]
+            printf 'Focused development target: %s\n' "${target_list[@]}"
+            cmake --build /work/build --parallel "$BUILD_JOBS" --target "${target_list[@]}" > /work/build.log 2>&1 || {
+              tail -c 65536 /work/build.log
+              exit 1
+            }
+            printf "Focused target build seconds: %s\n" "$((SECONDS - start))" | tee /work/build-seconds
+            exit 0
+          fi
+          source /src/tools/upstream-sudo/ci-closure-stage.sh
+          printf 'CLI build seconds: %s\n' "$((SECONDS - start))" | tee /work/build-seconds
+          if [[ "$BUILD_GENERATOR" == ninja ]]; then
+            ninja --version
+            python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --ninja-timings || echo 'Warning: Ninja timing report unavailable'
+          fi
+          if [[ "$BUILD_SCOPE" == profile ]]; then
+            python3 -I -B - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('profile_report', Path('/src/tools/upstream-sudo/initial-macho/build.py'))
+          builder = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(builder)
+          builder.report_compile_times(Path('/work/compile-times.log'))
+          PY
+          fi
+          ccache --show-stats --verbose
+          ccache --print-stats > /work/cache-stats
+          ccache --cleanup
+          post_build_started=$SECONDS
+          DESTDIR=/work/stage cmake --install /work/build >/work/install.log 2>&1 || {
+            tail -c 65536 /work/install.log
+            exit 1
+          }
+          # Inspect the installed tree before saving this build's compiler cache.
+          python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
+            --runtime-root /work/stage/usr/libexec/darling > /work/startup.json || {
+            head -c 2048 /work/startup.json
+            exit 1
+          }
+          echo 'Installed CLI startup dependencies and shellspawn service verified'
+          if [[ "$BUILD_SCOPE" == sudo-pair || "$BUILD_SCOPE" == benchmark ]]; then
+            sudo_started=$SECONDS
+            recipe=/src/tools/upstream-sudo
+            sudo_commit=$(cat /work/sudo-commit)
+            python3 -I -B "$recipe/manifest.py" create --darling-source /src \
+              --sudo-source /work/sudo-source --prefix /work/stage/usr \
+              --darling-commit "$(git -C /src rev-parse HEAD)" --sudo-commit "$sudo_commit" > /work/sudo-inputs.json
+            DARLING_SRC=/src DARLING_PREFIX=/work/stage/usr SUDO_SRC=/work/sudo-source \
+              SUDO_LAYOUT=system INPUT_MANIFEST=/work/sudo-inputs.json STAGE_DIR=/work/sudo-stage \
+              BUILD_DIR=/work/sudo-build SIGNER=/work/build/src/buildtools/adhoc-sign JOBS=4 \
+              "$recipe/build-and-stage.sh" > /work/sudo-build.log 2>&1 || {
+                tail -c 32768 /work/sudo-build.log
+                for log in configure-output build-output install-output; do
+                  if [[ -f "/work/sudo-build/$log.log" ]]; then tail -c 8192 "/work/sudo-build/$log.log"; fi
+                done
+                exit 1
+              }
+            python3 -I -B "$recipe/delivery.py" inspect --stage /work/sudo-stage \
+              --build /work/sudo-build --runtime-root /work/stage/usr/libexec/darling \
+              --package-runtime /work/sudo-runtime --include-policy-plugin > /work/sudo-delivery.json
+            python3 -I -B - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = json.loads(Path('/work/sudo-delivery.json').read_text())
+          assert receipt['blockers'] == [] and receipt['replacement_qualified'] is False
+          for name, mode in [('usr/bin/sudo', 0o4755), ('usr/sbin/visudo', 0o755)]:
+              entry = receipt['files'][name]
+              assert entry['kind'] == 'file' and entry['mode'] == mode and len(entry['sha256']) == 64
+          print('Both upstream sudo and visudo staged and inspected (not executed)')
+          PY
+            printf '%s\n' "$((SECONDS - sudo_started))" > /work/sudo-pair-seconds
+          fi
+          for topic in message_recv_reuse message_send_stall; do
+            ctest --test-dir /work/build --no-tests=error --output-on-failure --timeout 30 \
+              -R "^darlingserver_${topic}$"
+          done
+          printf '%s\n' "$((SECONDS - post_build_started))" | tee /work/post-build-seconds
+          # Replay at the same stable absolute paths, from fresh build and stage
+          # directories; only compiler objects persist. This is development feedback.
+          if [[ "$CACHE_REPLAY" == true ]]; then
+            test "$BUILD_SCOPE" = build
+            rm -rf -- /work/build /work/stage
+            ccache --zero-stats
+            configure_cli
+            replay_started=$SECONDS
+            cmake --build /work/build --parallel "$BUILD_JOBS" >/work/cache-replay.log 2>&1 || {
+              tail -c 65536 /work/cache-replay.log; exit 1;
+            }
+            printf '%s\n' "$((SECONDS - replay_started))" > /work/cache-replay-seconds
+            ccache --print-stats > /work/cache-replay-stats
+            DESTDIR=/work/stage cmake --install /work/build >/work/cache-replay-install.log 2>&1
+            python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
+              --runtime-root /work/stage/usr/libexec/darling >/work/cache-replay-startup.json
+            for topic in message_recv_reuse message_send_stall; do
+              ctest --test-dir /work/build --no-tests=error --output-on-failure --timeout 30 \
+                -R "^darlingserver_${topic}$"
+            done
+          fi
+          if [[ "$PARALLEL_TUNE" == true ]]; then
+            # Compare on one host using the same warmed cache and canonical
+            # absolute paths. Every arm starts with a clean build and install.
+            printf 'jobs\tlink_pool\tconfigure_s\tbuild_s\tinstall_test_s\tdirect_hits\tmisses\n' > /work/parallel-tune.tsv
+            tune_arm() {
+              BUILD_JOBS=$1
+              LINK_JOBS=$2
+              rm -rf -- /work/build /work/stage
+              ccache --zero-stats
+              local started configure_seconds build_seconds post_seconds hits misses
+              started=$SECONDS
+              configure_cli
+              configure_seconds=$((SECONDS - started))
+              started=$SECONDS
+              cmake --build /work/build --parallel "$BUILD_JOBS" > /work/tune-build.log 2>&1 || {
+                tail -c 65536 /work/tune-build.log; return 1;
+              }
+              build_seconds=$((SECONDS - started))
+              ccache --print-stats > /work/tune-stats
+              hits=$(awk '$1 == "direct_cache_hit" {print $2}' /work/tune-stats)
+              misses=$(awk '$1 == "cache_miss" {print $2}' /work/tune-stats)
+              [[ "$hits" =~ ^[0-9]+$ && "$misses" =~ ^[0-9]+$ ]]
+              started=$SECONDS
+              DESTDIR=/work/stage cmake --install /work/build >/work/tune-install.log 2>&1
+              python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
+                --runtime-root /work/stage/usr/libexec/darling >/work/tune-startup.json
+              for topic in message_recv_reuse message_send_stall; do
+                ctest --test-dir /work/build --no-tests=error --output-on-failure --timeout 30 \
+                  -R "^darlingserver_${topic}$"
+              done
+              post_seconds=$((SECONDS - started))
+              printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$BUILD_JOBS" "$LINK_JOBS" "$configure_seconds" "$build_seconds" "$post_seconds" "$hits" "$misses" | tee -a /work/parallel-tune.tsv
+            }
+            for jobs in 4 6 8; do tune_arm "$jobs" 0; done
+            winner=$(awk 'NR > 1 { total=$3+$4+$5; if (NR==2 || total<best) {best=total; jobs=$1} } END {print jobs}' /work/parallel-tune.tsv)
+            case "$winner" in 4|6|8) ;; *) exit 64 ;; esac
+            for pool in 1 2; do tune_arm "$winner" "$pool"; done
+            # Repeat the default and best observed setting to expose timing noise.
+            best=$(awk 'NR > 1 { total=$3+$4+$5; if (NR==2 || total<best) {best=total; jobs=$1; pool=$2} } END {print jobs, pool}' /work/parallel-tune.tsv)
+            read -r winner pool <<< "$best"
+            tune_arm 4 0
+            if [[ "$winner" != 4 || "$pool" != 0 ]]; then tune_arm "$winner" "$pool"; fi
+          fi
+          CONTAINER
+          if [[ "$BUILD_SCOPE" == dependencies ]]; then
+            git diff --exit-code
+            git diff --cached --exit-code
+            {
+              echo '### Configured target closure (investigation only)'
+              printf 'Git checkout seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds")"
+              printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
+              printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
+              printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
+              printf 'Source worker batch: %s; LFS cache: %s; checkout overlap: %s; first retry deadline: %ss\n' "$SOURCE_BATCH" "$LFS_CACHE" "$OVERLAP_CHECKOUT" "$CI_SOURCE_FIRST_TIMEOUT"
+              if [[ -f "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds" ]]; then
+                printf 'Overlapped image and source wall seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds")"
+              fi
+              printf 'Git seed matched key: %s\n' '${{ steps.git_seed.outputs.cache-matched-key }}'
+              printf 'LFS seed matched key: %s\n' '${{ steps.lfs_objects.outputs.cache-matched-key }}'
+              printf 'CMake configure seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/configure-seconds")"
+              echo '~~~'
+              cat "$RUNNER_TEMP/cached-cli-build/target-closure.txt"
+              echo '~~~'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$BUILD_SCOPE" == loader ]]; then
+            git diff --exit-code
+            git diff --cached --exit-code
+            {
+              echo "### Focused development feedback: $FEEDBACK_TARGET (no installation or VM qualification)"
+              cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --exit-code
+          git diff --cached --exit-code
+          {
+            echo '### CLI development build'
+            printf 'Scope: %s\n' "$BUILD_SCOPE"
+            printf 'Build variant: %s\n' "$BUILD_VARIANT"
+            printf 'Revision: %s\n' "$GITHUB_SHA"
+            printf 'Dependency fingerprint: %s\n' '${{ steps.toolchain.outputs.fingerprint }}'
+            if [[ "$BUILD_SCOPE" == benchmark || "$BUILD_SCOPE" == profile ]]; then
+              echo 'Cold compiler build (dependency image may be cached; no compiler object reuse).'
+            fi
+            if [[ "$BUILD_SCOPE" == sudo-pair || "$BUILD_SCOPE" == benchmark ]]; then
+              printf 'Paired sudo staging seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/sudo-pair-seconds")"
+              echo 'sudo and visudo staged and inspected, not executed.'
+            fi
+            echo 'Feedback only. Run the uncached managed-exec VM for qualification.'
+            printf 'Compiler cache mode: %s\n' "$CACHE_MODE"
+            if [[ -f "$RUNNER_TEMP/cached-cli-build/closure-audit.txt" ]]; then cat "$RUNNER_TEMP/cached-cli-build/closure-audit.txt"; fi
+            printf 'CMake generator: %s\n' "$BUILD_GENERATOR"
+            printf 'Compiler tuning: %s\n' "$COMPILE_TUNING"
+            printf 'Source LFS cache: %s\n' "$LFS_CACHE"
+            printf 'First checkout attempt deadline: %ss\n' "$CI_SOURCE_FIRST_TIMEOUT"
+            printf 'Pinned Git seed: %s\n' "$GIT_SEED"
+            if [[ -f "$RUNNER_TEMP/cached-cli-build/git-module-kib" ]]; then cat "$RUNNER_TEMP/cached-cli-build/git-module-kib"; fi
+            printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
+            printf 'CMake configure seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/configure-seconds")"
+            printf 'Install and contract seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/post-build-seconds")"
+            printf 'Git checkout seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds")"
+            printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
+            printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
+            if [[ -f "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds" ]]; then
+              printf 'Overlapped image and source wall seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds")"
+            fi
+            cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
+            printf 'Compiler cache restore seconds: %s\n' '${{ steps.cache_time.outputs.seconds }}'
+            printf 'Compiler jobs: %s; Ninja link pool: %s\n' "$BUILD_JOBS" "$LINK_JOBS"
+            if [[ "$CACHE_REPLAY" == true ]]; then
+              printf 'Fresh cache replay build seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/cache-replay-seconds")"
+              echo 'Replay compiler cache counters:'
+              echo '~~~'
+              cat "$RUNNER_TEMP/cached-cli-build/cache-replay-stats"
+              echo '~~~'
+            fi
+            if [[ "$PARALLEL_TUNE" == true ]]; then
+              echo 'Warm direct-cache concurrency benchmark (seconds; same runner and source):'
+              echo '~~~'
+              cat "$RUNNER_TEMP/cached-cli-build/parallel-tune.tsv"
+              echo '~~~'
+            fi
+            echo 'Compiler cache counters:'
+            echo '~~~'
+            cat "$RUNNER_TEMP/cached-cli-build/cache-stats"
+            echo '~~~'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ "$BUILD_SCOPE" == benchmark || "$BUILD_SCOPE" == profile ]]; then exit 0; fi
+          misses=$(awk '$1 == "cache_miss" {print $2}' "$RUNNER_TEMP/cached-cli-build/cache-stats")
+          [[ "$misses" =~ ^[0-9]+$ ]]
+          # Avoid storing another full cache snapshot for a handful of misses.
+          # Measured warm caches had 6-33 misses across 15,569 calls.
+          # Persist direct manifests on the first seeded run, even with few misses.
+          if [[ "${PORTABLE_REFRESHED:-false}" == true ]] ||
+             [[ "$CACHE_MODE" == direct && -n "$PREPROCESSED_PREFIX" && "$CACHE_MATCHED_KEY" == "$PREPROCESSED_PREFIX"* ]] ||
+             (( misses >= 64 )); then
+            if [[ "$CACHE_MODE" == preprocessed ]]; then
+              rm -f -- "$RUNNER_TEMP/cached-cli-objects/portable-seed-created"
+              date +%s > "$RUNNER_TEMP/cached-cli-objects/portable-seed-created"
+            fi
+            echo "save=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save new compiler objects
+        if: env.CLOSURE_STAGE != 'true' && (env.BUILD_SCOPE == 'build' || env.BUILD_SCOPE == 'sudo-pair') && matrix.scope == '' && steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
+        uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cached-cli-objects
+          key: ${{ steps.cache_time.outputs.save-key }}

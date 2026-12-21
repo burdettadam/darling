@@ -1,0 +1,8 @@
+In file included from /workspace/scratch/4f20db6481f9/filesystem-path-enum-evidence/combined-headers.cpp:2:
+/workspace/scratch/4f20db6481f9/filesystem-path-enum-evidence/baseline/internal-include/darlingserver/filesystem-path-resolver.hpp:7:12: error: multiple definition of ‘enum class DarlingServer::Filesystem::FinalSymlink’
+    7 | enum class FinalSymlink { Follow, Retain, Reject };
+      |            ^~~~~~~~~~~~
+In file included from /workspace/scratch/4f20db6481f9/filesystem-path-enum-evidence/combined-headers.cpp:1:
+/workspace/scratch/4f20db6481f9/filesystem-path-enum-evidence/baseline/internal-include/darlingserver/filesystem-object.hpp:51:12: note: previous definition here
+   51 | enum class FinalSymlink { Follow, NoFollow };
+      |            ^~~~~~~~~~~~

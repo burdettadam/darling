@@ -1,0 +1,5 @@
+-- Install configuration: ""
+-- Install component: "cli_gui_common"
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-2yeezhvl/stage with spaces-5/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-2yeezhvl/project-1/prefix with spaces/libexec/darling/usr/libexec/eventmonitor
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-2yeezhvl/stage with spaces-5/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-2yeezhvl/project-1/prefix with spaces/libexec/darling/System/Library/LaunchDaemons/org.darlinghq.eventmonitor.plist
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-2yeezhvl/stage with spaces-5/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-2yeezhvl/project-1/prefix with spaces/share/darling/guest-metadata/cli_gui_common.json

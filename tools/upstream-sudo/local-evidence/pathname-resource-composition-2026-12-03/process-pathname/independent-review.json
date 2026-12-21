@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "38175c78eb7ed5939df1e13e33e65f866f216649477e83530d4abee9288a73c9",
+  "reviewer": "independent agent upload_recovery",
+  "files_verified": 5,
+  "blocking_findings": [],
+  "result": "passed",
+  "scope": "independent diff, caller, resolver and authority review; host component only",
+  "published_server": "b29c2f45acc64e306f4753814829a24d3c818f01"
+}

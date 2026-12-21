@@ -1,0 +1,32 @@
+{
+  "kind": "direct-native-self-process-vm-probe",
+  "utc": "2026-12-05T05:37:26.643754+00:00",
+  "pid": 5,
+  "readv": {
+    "result": -1,
+    "errno": 1,
+    "destination": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "writev": {
+    "result": -1,
+    "errno": 1,
+    "destination": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "environment": {
+    "TracerPid": "0",
+    "Seccomp": "2",
+    "Seccomp_filters": "1"
+  }
+}

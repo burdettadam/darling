@@ -1,0 +1,60 @@
+{
+  "component_commit": "c3de65d0e30487cfefd2e8cd335cd21734134348",
+  "files": {
+    "baseline-final.log": {
+      "sha256": "a6c750fee93337dbe1538a318af628cdeae1a96ed646336db6ecedff2d3ec162",
+      "size": 4551
+    },
+    "baseline-first.log": {
+      "sha256": "4f30458d3b69297de34069fc56fca0c46c53daf67080c4251cf994af1f5cd709",
+      "size": 4418
+    },
+    "cmake-build.log": {
+      "sha256": "f96abdb60fcbd79825c2c0dd2d38a88d492cb0feecf6a8af54f3d17ceebf8622",
+      "size": 8890
+    },
+    "completion.log": {
+      "sha256": "1abf05b0684378c6170b88b89a17ab643131b37bb8f042381e4556eb39c23a60",
+      "size": 4454
+    },
+    "component-receipt.json": {
+      "sha256": "3a5e6e779ff63d8f082b27df86ae7d432c32df79b8e877116a6ae07ae5229e06",
+      "size": 19722
+    },
+    "ctest.log": {
+      "sha256": "093346547dc119b7462dcc1be4a452f2af9f17f3d1e535c3f64b7e5b988333e2",
+      "size": 476
+    },
+    "current-final.log": {
+      "sha256": "8d64ca848cbc8d74adfc715a03c1c362ec69d6fb5995e72890fec8af4532ba97",
+      "size": 4342
+    },
+    "current-first.log": {
+      "sha256": "8d64ca848cbc8d74adfc715a03c1c362ec69d6fb5995e72890fec8af4532ba97",
+      "size": 4342
+    },
+    "frozen-files.json": {
+      "sha256": "799a05778eba7f3446249407e7ef74b54d51cd2df0b80aa4ce191f6bedabb9b3",
+      "size": 983
+    },
+    "publication.json": {
+      "sha256": "87c426926122ac89980957f3fb21d69ea2edea9288dad59e076897a08d314af1",
+      "size": 260
+    },
+    "reservation.log": {
+      "sha256": "abd91f87f572e2656f8f23f213a0f45919aa858502d4b2faa00069a49fdb5689",
+      "size": 3512
+    },
+    "syntax.json": {
+      "sha256": "99d55d75767db95b116a649a824e53b9c30e546d8df03bf196f67a72a050de6c",
+      "size": 951
+    },
+    "syntax.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "format": 1,
+  "runtime_qualified": false,
+  "scope": "Prepared exact-task release ownership for fork snapshots; explicit host dispatcher/native-object stand-ins and exact behavioral baseline retained. No guest fork result."
+}

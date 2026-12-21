@@ -3,6 +3,8 @@
 #include <LaunchServices/LaunchServices.h>
 #include <CoreFoundation/CFDictionary.h>
 #include <CoreFoundation/CFString.h>
+#include <mach/message.h>
+#include <dispatch/dispatch.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -63,6 +65,19 @@ extern const CFStringRef _kLSPIDKey;
 // Key of the options dictionary of the private open calls: a true value opens
 // the item without bringing the application to the front.
 extern const CFStringRef _kLSOpenOptionBackgroundLaunchKey;
+
+// Declared as in WebKit's LaunchServicesSPI.h.
+extern const CFStringRef _kLSOpenOptionActivateKey;
+extern const CFStringRef _kLSOpenOptionPreferRunningInstanceKey;
+extern const CFStringRef _kLSOpenOptionArchitectureSubtypeKey;
+extern const CFStringRef _kLSOpenOptionArgumentsKey;
+extern const CFStringRef _kLSOpenOptionEnvironmentVariablesKey;
+extern const CFStringRef _kLSAuditTokenKey;
+
+extern const CFStringRef _kLSLaunchBeforeTranslocationLaunchBundlePathKey;
+extern const CFStringRef _kLSOpenOptionAddToRecentsKey;
+extern const CFStringRef _kLSOpenOptionHideKey;
+
 extern const CFStringRef _kLSExecutablePathKey;
 extern const CFStringRef _kLSCheckInTimeKey;
 extern const CFStringRef _kLSDisplayNameKey;
@@ -85,6 +100,8 @@ extern const CFStringRef _kLSExecutableFormatCFMKey;
 // Normally to be called from -[NSApplication init]
 CFDictionaryRef _LSApplicationCheckIn(LSSessionID sessionID, CFDictionaryRef applicationInfo);
 
+OSStatus _LSRegisterURLWithOptions(CFURLRef url, CFOptionFlags options);
+
 CFTypeRef _LSGetCurrentApplicationASN(void);
 // Only the application type (_kLSApplicationTypeKey) of the calling process
 // can be changed; other processes and keys return unimpErr. There is no
@@ -97,7 +114,12 @@ OSStatus _LSSetApplicationInformationItem(LSSessionID sessionID, LSASNRef asn, C
 // no such application exists (or has never been tracked).
 LSASNRef _LSCopyFrontApplication(LSSessionID sessionID);
 
+#ifdef __BLOCKS__
 typedef bool (^LSServerConnectionAllowedBlock) ( CFDictionaryRef optionsRef );
+#else
+// (a block pointer, of which code built without Blocks can only pass NULL)
+typedef const void* LSServerConnectionAllowedBlock;
+#endif
 void _LSSetApplicationLaunchServicesServerConnectionStatus(uint64_t flags, LSServerConnectionAllowedBlock block);
 
 CFTypeRef _LSCopyApplicationInformationItem(LSSessionID sessionID, CFTypeRef asn, CFStringRef what);
@@ -105,17 +127,46 @@ CFTypeRef _LSCopyApplicationInformationItem(LSSessionID sessionID, CFTypeRef asn
 CFDictionaryRef _LSCopyApplicationInformation(LSSessionID sessionID, CFTypeRef asn, int);
 
 LSASNRef _LSASNCreateWithPid(CFAllocatorRef allocator, pid_t pid);
+// ASN as the two 32-bit halves macOS prints (hi=1 for a process, lo=its pid).
+LSASNRef _LSASNCreate(CFAllocatorRef allocator, uint32_t hi, uint32_t lo);
+uint64_t _LSASNToUInt64(LSASNRef asn);
+// -1 for NULL or a string that is not a valid identifier, 0 for a valid identifier nobody declared, 1 for a declared one, 2 for a dynamic one.
+long _UTTypeGetStatus(CFStringRef uti);
+LSNotificationID _LSScheduleNotificationOnQueueWithBlock(uint64_t options, dispatch_queue_t queue, void* block);
+OSStatus _LSModifyNotification(LSNotificationID notification, uint64_t options);
+OSStatus _LSUnscheduleNotificationFunction(void* function, void* context);
+OSStatus _LSUnregisterURL(CFURLRef url);
+LSASNRef _LSCopyLSASNForAuditToken(LSSessionID sessionID, audit_token_t token);
 
 OSStatus _LSLaunchApplication(CFURLRef appPath);
+
+#ifdef __BLOCKS__
+typedef void (^LSOpenCompletionHandler)(LSASNRef, Boolean, CFErrorRef);
+void _LSOpenURLsWithCompletionHandler(CFArrayRef urls, CFURLRef applicationURL,
+    CFDictionaryRef options, LSOpenCompletionHandler completion);
+#endif
+
+// Open URLs with optional arguments and environment for any newly launched application.
+// When requested, the PID identifies the same application as outLaunchedURL, or is zero if no guest app handled the request.
+OSStatus _LSOpenFromURLSpecWithParameters(const LSLaunchURLSpec *spec, CFArrayRef argv,
+    CFDictionaryRef environment, CFURLRef *outLaunchedURL, pid_t *outApplicationPID);
 
 // Shows a file or folder in the host desktop's file manager (the folder containing it with the item selected when
 // reveal is set, otherwise the item opened). No file manager lives in the prefix, so this reaches the host through the
 // desktop portal; kLSApplicationNotFoundErr when it cannot.
 OSStatus _LSOpenFileOnHost(CFURLRef fileURL, Boolean reveal);
 
+// Runs the classic code of a file (CODE or cfrg resources, a PEF container) with the classic launcher, whatever the file's Finder type is, in a process of its
+// own. For the Process Manager's LaunchApplication. kLSNoExecutableErr when the file has no classic code.
+OSStatus _LSOpenClassicProgram(const FSRef* file, ProcessSerialNumber* outPSN);
+
 Boolean _LSASNExtractHighAndLowParts(LSASNRef asn, UInt32* outHigh, UInt32* outLow);
 // ASNs of all live processes, ordered by PID.
 CFArrayRef _LSCopyApplicationArray(LSSessionID sessionID);
+// ASNs of running applications matching every requested information item.
+CFArrayRef _LSCopyMatchingApplicationsWithItems(LSSessionID sessionID, CFIndex count, CFTypeRef *keys, CFTypeRef *values);
+void _LSCopyAllApplicationURLs(CFArrayRef *outURLs);
+
 OSStatus _LSSetWeakBindingURLForType(LSSessionID sessionID, int unknown, CFStringRef contentType, LSRolesMask roles, CFURLRef appURL);
 
 // The URL of the icon file that shows documents of a content type, or NULL when no application declares one

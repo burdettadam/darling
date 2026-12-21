@@ -1,0 +1,197 @@
+﻿2026-12-03T05:49:55.3353065Z Current runner version: '2.338.2'
+2026-12-03T05:49:55.3378552Z ##[group]Runner Image Provisioner
+2026-12-03T05:49:55.3379570Z Hosted Compute Agent
+2026-12-03T05:49:55.3380672Z Version: 20261111.635
+2026-12-03T05:49:55.3381740Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T05:49:55.3383101Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T05:49:55.3384187Z Worker ID: {5850bdc2-e34c-41e6-a5fd-c0492a24b351}
+2026-12-03T05:49:55.3384946Z Region: eastus
+2026-12-03T05:49:55.3385548Z Cloud: Azure
+2026-12-03T05:49:55.3386212Z ##[endgroup]
+2026-12-03T05:49:55.3388361Z ##[group]Operating System
+2026-12-03T05:49:55.3389150Z Ubuntu
+2026-12-03T05:49:55.3389700Z 26.04.1
+2026-12-03T05:49:55.3390299Z LTS
+2026-12-03T05:49:55.3390902Z ##[endgroup]
+2026-12-03T05:49:55.3391477Z ##[group]Runner Image
+2026-12-03T05:49:55.3392150Z Image: ubuntu-26.04
+2026-12-03T05:49:55.3393060Z Version: 20261129.15.1
+2026-12-03T05:49:55.3394843Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T05:49:55.3396588Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T05:49:55.3397650Z ##[endgroup]
+2026-12-03T05:49:55.3398794Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T05:49:55.3401017Z Contents: read
+2026-12-03T05:49:55.3401678Z Metadata: read
+2026-12-03T05:49:55.3402315Z ##[endgroup]
+2026-12-03T05:49:55.3405188Z Secret source: Actions
+2026-12-03T05:49:55.3406135Z Cache mode: write
+2026-12-03T05:49:55.3407244Z Prepare workflow directory
+2026-12-03T05:49:55.3807200Z Prepare all required actions
+2026-12-03T05:49:55.3912926Z Getting action download info
+2026-12-03T05:49:55.6436674Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T05:49:55.8236492Z Complete job name: observe
+2026-12-03T05:49:55.9248649Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-03T05:49:55.9249730Z with:
+2026-12-03T05:49:55.9250228Z   persist-credentials: false
+2026-12-03T05:49:55.9250794Z   repository: burdettadam/darling
+2026-12-03T05:49:55.9254998Z   token: ***
+2026-12-03T05:49:55.9255465Z   ssh-strict: true
+2026-12-03T05:49:55.9255931Z   ssh-user: git
+2026-12-03T05:49:55.9256380Z   clean: true
+2026-12-03T05:49:55.9256851Z   sparse-checkout-cone-mode: true
+2026-12-03T05:49:55.9257401Z   fetch-depth: 1
+2026-12-03T05:49:55.9257853Z   fetch-tags: false
+2026-12-03T05:49:55.9258319Z   show-progress: true
+2026-12-03T05:49:55.9258792Z   lfs: false
+2026-12-03T05:49:55.9259234Z   submodules: false
+2026-12-03T05:49:55.9259703Z   set-safe-directory: true
+2026-12-03T05:49:55.9260226Z   allow-unsafe-pr-checkout: false
+2026-12-03T05:49:55.9261009Z ##[endgroup]
+2026-12-03T05:49:56.2133074Z Syncing repository: burdettadam/darling
+2026-12-03T05:49:56.2135301Z ##[group]Getting Git version info
+2026-12-03T05:49:56.2136785Z Working directory is '/home/runner/work/darling/darling'
+2026-12-03T05:49:56.2138442Z [command]/usr/bin/git version
+2026-12-03T05:49:56.2139144Z git version 2.56.1
+2026-12-03T05:49:56.2147084Z ##[endgroup]
+2026-12-03T05:49:56.2161911Z Temporarily overriding HOME='/home/runner/work/_temp/3a926000-ccb5-47d0-b99b-470ab69bb8e1' before making global git config changes
+2026-12-03T05:49:56.2163986Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T05:49:56.2167489Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-03T05:49:56.2253589Z Deleting the contents of '/home/runner/work/darling/darling'
+2026-12-03T05:49:56.2263242Z ##[group]Initializing the repository
+2026-12-03T05:49:56.2265093Z [command]/usr/bin/git init /home/runner/work/darling/darling
+2026-12-03T05:49:56.2364042Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T05:49:56.2366339Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T05:49:56.2368687Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T05:49:56.2371173Z hint: call:
+2026-12-03T05:49:56.2372251Z hint:
+2026-12-03T05:49:56.2373883Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T05:49:56.2375499Z hint:
+2026-12-03T05:49:56.2376891Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T05:49:56.2378958Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T05:49:56.2380820Z hint:
+2026-12-03T05:49:56.2381975Z hint: 	git branch -m <name>
+2026-12-03T05:49:56.2383660Z hint:
+2026-12-03T05:49:56.2385307Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T05:49:56.2387632Z Initialized empty Git repository in /home/runner/work/darling/darling/.git/
+2026-12-03T05:49:56.2392098Z [command]/usr/bin/git remote add origin https://github.com/burdettadam/darling
+2026-12-03T05:49:56.2466496Z ##[endgroup]
+2026-12-03T05:49:56.2468473Z ##[group]Disabling automatic garbage collection
+2026-12-03T05:49:56.2469924Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T05:49:56.2503101Z ##[endgroup]
+2026-12-03T05:49:56.2504944Z ##[group]Setting up auth
+2026-12-03T05:49:56.2514721Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T05:49:56.2557973Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T05:49:56.3081964Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T05:49:56.3133376Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T05:49:56.3411360Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T05:49:56.3447380Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T05:49:56.3757845Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T05:49:56.3801881Z ##[endgroup]
+2026-12-03T05:49:56.3804139Z ##[group]Fetching the repository
+2026-12-03T05:49:56.3814047Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b4b633a10aeef6716cd9da4d4e4845dad0b79254:refs/remotes/origin/test/sudo-installation-protection
+2026-12-03T05:49:58.3642691Z From https://github.com/burdettadam/darling
+2026-12-03T05:49:58.3645614Z  * [new ref]           b4b633a10aeef6716cd9da4d4e4845dad0b79254 -> origin/test/sudo-installation-protection
+2026-12-03T05:49:58.3650266Z ##[endgroup]
+2026-12-03T05:49:58.3651735Z ##[group]Determining the checkout info
+2026-12-03T05:49:58.3653517Z ##[endgroup]
+2026-12-03T05:49:58.3656438Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T05:49:58.3714138Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T05:49:58.3746301Z ##[group]Checking out the ref
+2026-12-03T05:49:58.3751443Z [command]/usr/bin/git checkout --progress --force -B test/sudo-installation-protection refs/remotes/origin/test/sudo-installation-protection
+2026-12-03T05:49:59.4120145Z Updating files:  81% (25120/30972)
+2026-12-03T05:49:59.4262346Z Updating files:  82% (25398/30972)
+2026-12-03T05:49:59.4366489Z Updating files:  83% (25707/30972)
+2026-12-03T05:49:59.4475476Z Updating files:  84% (26017/30972)
+2026-12-03T05:49:59.4594863Z Updating files:  85% (26327/30972)
+2026-12-03T05:49:59.4707237Z Updating files:  86% (26636/30972)
+2026-12-03T05:49:59.4834549Z Updating files:  87% (26946/30972)
+2026-12-03T05:49:59.4935852Z Updating files:  88% (27256/30972)
+2026-12-03T05:49:59.5050125Z Updating files:  89% (27566/30972)
+2026-12-03T05:49:59.5160494Z Updating files:  90% (27875/30972)
+2026-12-03T05:49:59.5276636Z Updating files:  91% (28185/30972)
+2026-12-03T05:49:59.5396522Z Updating files:  92% (28495/30972)
+2026-12-03T05:49:59.5546848Z Updating files:  93% (28804/30972)
+2026-12-03T05:49:59.5736269Z Updating files:  94% (29114/30972)
+2026-12-03T05:49:59.5939065Z Updating files:  95% (29424/30972)
+2026-12-03T05:49:59.6109931Z Updating files:  96% (29734/30972)
+2026-12-03T05:49:59.6312890Z Updating files:  97% (30043/30972)
+2026-12-03T05:49:59.6510860Z Updating files:  98% (30353/30972)
+2026-12-03T05:49:59.6759174Z Updating files:  99% (30663/30972)
+2026-12-03T05:49:59.6759726Z Updating files: 100% (30972/30972)
+2026-12-03T05:49:59.6760271Z Updating files: 100% (30972/30972), done.
+2026-12-03T05:49:59.7063904Z Switched to a new branch 'test/sudo-installation-protection'
+2026-12-03T05:49:59.7069632Z branch 'test/sudo-installation-protection' set up to track 'origin/test/sudo-installation-protection'.
+2026-12-03T05:49:59.7094292Z ##[endgroup]
+2026-12-03T05:49:59.7151367Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T05:49:59.7178330Z b4b633a10aeef6716cd9da4d4e4845dad0b79254
+2026-12-03T05:49:59.7190732Z ##[group]Removing auth
+2026-12-03T05:49:59.7195990Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T05:49:59.7231736Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T05:49:59.7589515Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T05:49:59.7616357Z http.https://github.com/.extraheader
+2026-12-03T05:49:59.7624536Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T05:49:59.7659190Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T05:49:59.8000604Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T05:49:59.8029592Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T05:49:59.8348617Z ##[endgroup]
+2026-12-03T05:49:59.8558966Z ##[group]Run set -euo pipefail
+2026-12-03T05:49:59.8559546Z [36;1mset -euo pipefail[0m
+2026-12-03T05:49:59.8560342Z [36;1mtest "$(git config -f .gitmodules --get submodule.src/external/darlingserver.url)" = "https://github.com/burdettadam/darlingserver.git"[0m
+2026-12-03T05:49:59.8561269Z [36;1mtimeout -s KILL 90 git -c protocol.file.allow=never submodule update --init --depth=1 -- src/external/darlingserver[0m
+2026-12-03T05:49:59.8598533Z shell: /usr/bin/bash -e {0}
+2026-12-03T05:49:59.8598809Z ##[endgroup]
+2026-12-03T05:49:59.9026163Z Submodule 'src/external/darlingserver' (https://github.com/burdettadam/darlingserver.git) registered for path 'src/external/darlingserver'
+2026-12-03T05:49:59.9058841Z Cloning into '/home/runner/work/darling/darling/src/external/darlingserver'...
+2026-12-03T05:50:00.9937522Z From https://github.com/burdettadam/darlingserver
+2026-12-03T05:50:00.9938463Z  * branch            32965c9cfba4bb11ce6ad562119355622b7e70fd -> FETCH_HEAD
+2026-12-03T05:50:01.2057614Z Submodule path 'src/external/darlingserver': checked out '32965c9cfba4bb11ce6ad562119355622b7e70fd'
+2026-12-03T05:50:01.2116469Z ##[group]Run set -euo pipefail
+2026-12-03T05:50:01.2116801Z [36;1mset -euo pipefail[0m
+2026-12-03T05:50:01.2117231Z [36;1mtimeout -s KILL 180 python3 -B tools/upstream-sudo/installation-protection/run.py \[0m
+2026-12-03T05:50:01.2117896Z [36;1m  --work "$RUNNER_TEMP/installation-protection-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null[0m
+2026-12-03T05:50:01.2152220Z shell: /usr/bin/bash -e {0}
+2026-12-03T05:50:01.2152683Z ##[endgroup]
+2026-12-03T05:50:01.3519307Z installation protection control refused or failed: Native dependency is not a protected file: /usr/local/bin/cmake
+2026-12-03T05:50:01.3613528Z ##[error]Process completed with exit code 1.
+2026-12-03T05:50:01.3679082Z ##[group]Run set -euo pipefail
+2026-12-03T05:50:01.3679410Z [36;1mset -euo pipefail[0m
+2026-12-03T05:50:01.3679645Z [36;1m{[0m
+2026-12-03T05:50:01.3679907Z [36;1m  printf '# Native installation protection\n\n'[0m
+2026-12-03T05:50:01.3680274Z [36;1m  printf 'Source: `%s`\n\n' "$GITHUB_SHA"[0m
+2026-12-03T05:50:01.3680662Z [36;1m  printf 'Run: `%s:%s`\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"[0m
+2026-12-03T05:50:01.3681140Z [36;1m  printf 'Measurement step outcome: **%s**.\n\n' "$OBSERVATION_OUTCOME"[0m
+2026-12-03T05:50:01.3681857Z [36;1m  printf 'This bounded native fixture exercises declaration protection using a real disposable overlay and ordinary native children. '[0m
+2026-12-03T05:50:01.3683036Z [36;1m  printf 'Full Darling build, guest execution, ownership/set-ID policy and replacement remain separately unqualified.\n'[0m
+2026-12-03T05:50:01.3683613Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-03T05:50:01.3684113Z [36;1mobservation_work="$RUNNER_TEMP/installation-protection-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"[0m
+2026-12-03T05:50:01.3684898Z [36;1mfor name in report.json native.jsonl native.stderr build.log producer.log source-inventory.json tool-inventory.json; do[0m
+2026-12-03T05:50:01.3761566Z [36;1m  if [[ -f "$observation_work/$name" ]]; then[0m
+2026-12-03T05:50:01.3762071Z [36;1m    printf '::group::installation-protection/%s\n' "$name"[0m
+2026-12-03T05:50:01.3762822Z [36;1m    cat "$observation_work/$name"[0m
+2026-12-03T05:50:01.3763187Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-03T05:50:01.3763481Z [36;1m  fi[0m
+2026-12-03T05:50:01.3763728Z [36;1mdone[0m
+2026-12-03T05:50:01.3797735Z shell: /usr/bin/bash -e {0}
+2026-12-03T05:50:01.3797992Z env:
+2026-12-03T05:50:01.3798198Z   OBSERVATION_OUTCOME: failure
+2026-12-03T05:50:01.3798443Z ##[endgroup]
+2026-12-03T05:50:01.3979162Z Post job cleanup.
+2026-12-03T05:50:01.4839718Z [command]/usr/bin/git version
+2026-12-03T05:50:01.4886659Z git version 2.56.1
+2026-12-03T05:50:01.4925709Z Temporarily overriding HOME='/home/runner/work/_temp/b1eda3c5-984f-443d-94ec-514e506ad045' before making global git config changes
+2026-12-03T05:50:01.4927057Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T05:50:01.4930822Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-03T05:50:01.4973257Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T05:50:01.5012310Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T05:50:01.5409142Z Entering 'src/external/darlingserver'
+2026-12-03T05:50:01.5515141Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T05:50:01.5560631Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T05:50:01.5930675Z Entering 'src/external/darlingserver'
+2026-12-03T05:50:01.6015979Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T05:50:01.6080892Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T05:50:01.6386321Z Entering 'src/external/darlingserver'
+2026-12-03T05:50:01.6409090Z file:/home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config	remote.origin.url
+2026-12-03T05:50:01.6457639Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T05:50:01.6635511Z Cleaning up orphan processes
+2026-12-03T05:50:01.7024833Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

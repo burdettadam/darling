@@ -1,0 +1,26 @@
+PASS: model owner tests require ordinary native IDs
+PASS: initial ordinary dumpability
+PASS: empty handoff does not inspect or change native confinement
+PASS: empty pre-worker handoff cannot create authority or repair dumpability
+PASS: preflight refusal from fixed factory preserves empty startup owner
+PASS: establish model capsule confinement before capture
+PASS: actual owner accepts successful complete model transaction
+PASS: owner retains independent selection after caller input changes
+PASS: occupied output refuses replacement before invoking native factory
+PASS: selection mismatch clears lookup output and retains owner
+PASS: pre-worker transfer refuses altered selection without consuming it
+PASS: selection mismatch cannot reach the shared authority constructor
+PASS: revoke model native confinement
+PASS: owner refuses changed confinement without repairing dumpability
+PASS: pre-worker validation refuses changed native confinement
+PASS: restore explicit model fixture confinement
+PASS: pre-worker transfer moves the exact completed owner without duplicating its descriptor
+PASS: fork explicit model PID confinement control
+PASS: forked model owner refuses a different capture PID while parent remains usable
+PASS: shared authority refusal preserves both owners
+PASS: successful consuming continuation preserves exact capability in authority
+PASS: consumed owner exposes no stale capability and cannot join twice
+PASS: final authority retirement closes the model root descriptor
+PASS: fork terminal post-transaction handoff failure control
+PASS: a failed post-transaction typed handoff terminates instead of returning to legacy startup
+PASS: 25 startup Composefs ownership checks; explicit model capsule and authority only

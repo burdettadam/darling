@@ -1,0 +1,27 @@
+PASS pidfd shared-owner allocation failure closes the just-opened native descriptor
+PASS supplied lifetime descriptor stays owned across shared-owner allocation failure
+PASS failed lifetime adoption preserves the independent caller descriptor
+PASS successful construction transfers the same native lifetime descriptor without duplicating it
+PASS destroying the constructed owner closes its lifetime descriptor
+PASS a later constructor exception releases the adopted lifetime descriptor
+PASS a fork child without a known parent keeps the reported architecture
+PASS the parent is found through PPid
+PASS a fork child's task takes its parent's architecture, not the reported one
+PASS construction reserves one fork notification only for the fork child
+PASS a process that is no fork child keeps the reported architecture
+PASS ordinary construction cannot later announce itself as a fork child
+PASS a fork child whose named parent is gone is marked, so that no one is woken for it
+PASS it still inherits from the process the kernel reports
+PASS a fork child takes the parent it names over the one PPid reports
+PASS and inherits that parent's architecture
+PASS a fork child that names no parent keeps the PPid lookup
+PASS task and dyld inheritance use the same retained parent across a parent exec
+PASS fork image path and UUID use the same parent-state selection before a later parent exec
+PASS the inherited task stays live until kernel work releases it
+PASS the inherited parent task is released in the queued kernel work
+PASS an exited parent is rejected through the existing registration failure path
+PASS a parent without a task is rejected before inheritance
+PASS failed construction schedules its parent task release
+PASS queued task release keeps the parent Process context alive
+PASS queued cleanup releases both the retained task and Process after a construction failure
+OK (0 failures)

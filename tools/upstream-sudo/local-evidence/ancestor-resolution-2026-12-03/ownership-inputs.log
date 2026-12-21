@@ -1,0 +1,72 @@
+PASS: fchown rejects negative fd with unchanged IDs
+PASS: fchown rejects closed fd with unchanged IDs
+PASS: fchown validates fd with supplied IDs
+PASS: fchown accepts valid unchanged target
+PASS: chown rejects missing target
+PASS: chown rejects null pathname
+PASS: chown rejects non-directory component
+PASS: chown follows dangling symlink
+PASS: lchown accepts dangling symlink itself
+PASS: lchown rejects missing target
+PASS: chown follows valid symlink
+PASS: lchown accepts valid symlink itself
+PASS: chown translates native symlink-loop error
+PASS: lchown accepts looping symlink itself
+PASS: fchownat rejects negative relative dirfd
+PASS: fchownat rejects closed relative dirfd
+PASS: fchownat rejects regular relative dirfd
+PASS: fchownat rejects pipe relative dirfd
+PASS: fchownat absolute path ignores invalid dirfd
+PASS: fchownat accepts directory-relative file
+PASS: fchownat accepts current-directory sentinel
+PASS: fchownat follows dangling symlink
+PASS: fchownat no-follow accepts dangling symlink
+PASS: fchownat rejects empty relative path
+PASS: fchownat rejects unrelated remove-directory flag
+PASS: fchownat rejects unsupported no-follow-any restriction
+PASS: fchownat rejects unsupported beneath restriction
+PASS: fchownat rejects unsupported descriptor-only extension
+PASS: fchownat rejects unknown flag bit
+PASS: chown rejects overlong input
+PASS: fchown denies ordinary give-away
+PASS: chown denies ordinary give-away
+PASS: fchownat denies give-away through a hard-link alias
+PASS: chown denies give-away through a followed symlink
+PASS: lchown denies changing a symlink's owner
+PASS: lchown denies changing a dangling symlink's owner
+PASS: fchownat denies a no-follow dangling symlink owner request
+PASS: absolute owner request ignores invalid directory fd before denial
+PASS: current-directory owner request reaches the same denial
+PASS: each supplied owner request reads current effective credentials
+PASS: real and saved root IDs do not permit another non-root owner
+PASS: a group argument does not bypass owner denial
+PASS: UID equal to EUID is not rejected by the necessary check
+PASS: effective root is not rejected despite ordinary real and saved IDs
+PASS: a later ordinary effective UID is read instead of cached root
+PASS: high unsigned UID is not mistaken for an error or unchanged sentinel
+PASS: different high unsigned owner remains denied
+PASS: a high unsigned requested owner is not the unchanged sentinel
+PASS: failed effective-UID read is preserved for descriptor request
+PASS: failed effective-UID read is preserved for pathname request
+PASS: failed effective-UID read cannot approve a same-UID request
+PASS: fchownat converts a credential transport error to Darwin errno
+PASS: lchown preserves the same converted credential transport error
+PASS: unexpected positive transport status supplies no guest identity
+PASS: unchanged owner does not require the new credential read
+PASS: invalid fd remains EBADF before owner denial or transport failure
+PASS: missing name remains ENOENT before owner denial or transport failure
+PASS: followed dangling link remains ENOENT before credential read
+PASS: invalid flags remain EINVAL before credential read
+PASS: unchanged or invalid targets do not query the owner precheck
+PASS: owner requests leave native regular ownership, mode, size and timestamps intact
+PASS: owner requests leave the native symlink unchanged
+PASS: owner requests leave the native dangling link unchanged
+PASS: owner requests leave file data intact
+PASS: the only credential operation was a read of effective UID
+PASS: fchown still denies give-away through a held unlinked object
+PASS: fchown accepts held fd after last unlink
+PASS: input tests preserve native owner
+PASS: input tests preserve native group
+PASS: input tests preserve native mode
+PASS: no native mutation syscall was attempted
+OWNERSHIP_INPUT_RESULT checks=71 failures=0

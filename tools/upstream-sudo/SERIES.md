@@ -7,10 +7,20 @@ reviews, or update branches backing existing upstream pull requests as part of
 this work. Upstream submission waits for an end-to-end replacement and the
 owner's review of the complete scope and the proposed split.
 
+The [recovered continuation](CONTINUATION-2026-12-02.md) includes milestone 1
+ownership and lifecycle implementation together with milestones 2–6, following
+the user's explicit 2 December instruction. The other conversation supplied
+maintainer questions and proposed answers; it was not a separate implementation
+owner. The current combined candidates run on `test/sudo-milestones-2-6` and
+select changed components through exact published gitlinks.
+
 Develop the component branches in parallel and qualify their exact revisions
-together on `burdettadam/darling:integration/sudo-replacement`. A passing component
-test does not qualify the replacement. The initial eight-way split was a review
-plan, not a limit on the number of fixes the experiment may uncover.
+together on that test branch. Preserve the existing
+`integration/sudo-replacement` head and the branch backing upstream PR #2831.
+A passing component test does not qualify the replacement. The initial
+eight-way split was a review plan, not a limit on the number of fixes the
+experiment may uncover. Current execution and remaining work are tracked in the
+recovered continuation; the checkpoints below preserve the earlier history.
 
 ## Parallel tracks
 
@@ -160,7 +170,13 @@ required tests keep the replacement unqualified. CTest registration is required
 for reusable regression suites. Full guest tests remain necessary even when all
 host CTests pass.
 
-## Current evidence and newly identified dependencies
+## Historical component evidence and outstanding dependencies
+
+The following paragraphs preserve the component checkpoints leading to the
+`c5a461469684328fa5fb47a4b9c9c4e192cbf0ba` baseline. Test counts and pending-run
+statements belong to the checkpoint discussed in each paragraph. The current
+continuation and its recorded runs are summarized in
+[MILESTONES-2-6.md](MILESTONES-2-6.md).
 
 The current candidate adds the independently reviewed
 [basic file attribute component](https://github.com/burdettadam/darling-xnu/commit/e61ed455cde64a992715ccc09afd2657d1eb9211),

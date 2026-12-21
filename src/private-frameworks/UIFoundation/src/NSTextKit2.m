@@ -30,6 +30,9 @@
 #import <AppKit/NSTextLayoutManager.h>
 #import <AppKit/NSTextRange.h>
 #import <AppKit/NSTextStorage.h>
+#import "NSLayoutManager-Private.h"
+#import "NSTextKit2-Private.h"
+#import <objc/runtime.h>
 
 NSString *const NSTextContentStorageUnsupportedAttributeAddedNotification =
         @"NSTextContentStorageUnsupportedAttributeAddedNotification";
@@ -38,14 +41,6 @@ NSAttributedStringDocumentReadingOptionKey const
                 @"NSTextKit1ListMarkerFormatDocumentOption";
 
 #pragma mark - Locations
-
-// A character offset into an NSTextContentStorage.
-@interface _NSTextOffsetLocation : NSObject <NSTextLocation, NSCopying> {
-    NSUInteger _offset;
-}
-+ (instancetype) locationWithOffset: (NSUInteger) offset;
-- (NSUInteger) offset;
-@end
 
 @implementation _NSTextOffsetLocation
 
@@ -89,6 +84,34 @@ NSAttributedStringDocumentReadingOptionKey const
 }
 
 @end
+
+NSTextRange *_NSTextRangeForCharacterRange(NSRange range) {
+    return [[[NSTextRange alloc]
+            initWithLocation: [_NSTextOffsetLocation locationWithOffset: range.location]
+                 endLocation: [_NSTextOffsetLocation locationWithOffset: NSMaxRange(range)]]
+            autorelease];
+}
+
+NSUInteger _NSTextOffsetOfLocation(id<NSTextLocation> location) {
+    return [(id) location isKindOfClass: [_NSTextOffsetLocation class]]
+                   ? ((_NSTextOffsetLocation *) location).offset
+                   : NSNotFound;
+}
+
+@implementation _NSTextLayoutManagerLayout
+@end
+
+static const char textLayoutManagerLayoutKey;
+
+_NSTextLayoutManagerLayout *_NSTextLayoutManagerLayoutOf(NSTextLayoutManager *manager) {
+    _NSTextLayoutManagerLayout *layout = objc_getAssociatedObject(manager, &textLayoutManagerLayoutKey);
+    if (layout == nil) {
+        layout = [[_NSTextLayoutManagerLayout alloc] init];
+        objc_setAssociatedObject(manager, &textLayoutManagerLayoutKey, layout, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        [layout release];
+    }
+    return layout;
+}
 
 #pragma mark - NSTextRange
 
@@ -221,9 +244,44 @@ NSAttributedStringDocumentReadingOptionKey const
 - (void) _setTextContentManager: (NSTextContentManager *) manager;
 @end
 
+// A factory view's own manager stays on its old storage (see _adoptLayoutManager:), and a manager whose container another
+// manager took no longer works for its views.
+static void updateClientTextViews(NSTextLayoutManager *manager, NSTextStorage *storage) {
+    if (!TLM_LAYOUT(manager)->_adoptedLayoutManager && [[manager textContainer] textLayoutManager] == manager)
+        [[manager _textKit1LayoutManager] _updateTextViewsForTextStorage: storage];
+}
+
 #pragma mark - NSTextContentManager
 
+@implementation _NSTextContentManagerDelegateBox
+
+- (void) dealloc {
+    objc_storeWeak(&_delegate, nil);
+    [super dealloc];
+}
+
+@end
+
+static const char contentManagerDelegateKey;
+
 @implementation NSTextContentManager
+
+- (id<NSTextContentManagerDelegate>) delegate {
+    _NSTextContentManagerDelegateBox *box = objc_getAssociatedObject(self, &contentManagerDelegateKey);
+    return box ? objc_loadWeak(&box->_delegate) : nil;
+}
+
+- (void) setDelegate: (id<NSTextContentManagerDelegate>) delegate {
+    _NSTextContentManagerDelegateBox *box = objc_getAssociatedObject(self, &contentManagerDelegateKey);
+    if (box == nil) {
+        if (delegate == nil)
+            return;
+        box = [[_NSTextContentManagerDelegateBox alloc] init];
+        objc_setAssociatedObject(self, &contentManagerDelegateKey, box, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        [box release];
+    }
+    objc_storeWeak(&box->_delegate, delegate);
+}
 
 - (instancetype) init {
     self = [super init];
@@ -285,15 +343,28 @@ NSAttributedStringDocumentReadingOptionKey const
         [_textLayoutManagers indexOfObjectIdenticalTo: manager] != NSNotFound)
         return;
 
-    // The old content manager may hold the only reference, so keep the manager
-    // alive while it moves.
+    // Detachment notifies client text views synchronously, which can re-enter;
+    // keep both self and manager alive across it and re-check membership afterwards.
+    [self retain];
     [manager retain];
-    [manager.textContentManager removeTextLayoutManager: manager];
-    [_textLayoutManagers addObject: manager];
-    if (_primaryTextLayoutManager == nil)
-        _primaryTextLayoutManager = manager;
-    [manager _setTextContentManager: self];
+    for (int attempts = 0; attempts < 8 && manager.textContentManager != nil && manager.textContentManager != self; attempts++) {
+        NSTextContentManager *old = manager.textContentManager;
+        [old removeTextLayoutManager: manager];
+        if (manager.textContentManager == old)
+            break;
+    }
+    if (manager.textContentManager == nil &&
+        [_textLayoutManagers indexOfObjectIdenticalTo: manager] == NSNotFound) {
+        [_textLayoutManagers addObject: manager];
+        if (_primaryTextLayoutManager == nil)
+            _primaryTextLayoutManager = manager;
+        [manager _setTextContentManager: self];
+        updateClientTextViews(manager, [self isKindOfClass: [NSTextContentStorage class]]
+                                               ? [(NSTextContentStorage *) self textStorage]
+                                               : nil);
+    }
     [manager release];
+    [self release];
 }
 
 - (void) removeTextLayoutManager: (NSTextLayoutManager *) manager {
@@ -306,6 +377,7 @@ NSAttributedStringDocumentReadingOptionKey const
     if (_primaryTextLayoutManager == manager)
         _primaryTextLayoutManager = [_textLayoutManagers firstObject];
     [manager _setTextContentManager: nil];
+    updateClientTextViews(manager, nil);
     [manager release];
 }
 
@@ -324,7 +396,7 @@ NSAttributedStringDocumentReadingOptionKey const
 - (NSInteger) offsetFromLocation: (id<NSTextLocation>) from
                       toLocation: (id<NSTextLocation>) to
 {
-    return 0;
+    return NSNotFound;
 }
 
 - (BOOL) hasEditingTransaction {
@@ -378,6 +450,8 @@ NSAttributedStringDocumentReadingOptionKey const
     _textStorage = textStorage;
     for (NSTextLayoutManager *manager in _textLayoutManagers)
         [manager _setTextContentManager: self];
+    for (NSTextLayoutManager *manager in [self textLayoutManagers])
+        updateClientTextViews(manager, _textStorage);
 }
 
 - (NSAttributedString *) attributedString {
@@ -393,10 +467,13 @@ NSAttributedStringDocumentReadingOptionKey const
                                                    initWithString: @""]
                                                    autorelease];
     [_textStorage beginEditing];
-    [_textStorage
-            replaceCharactersInRange: NSMakeRange(0, [_textStorage length])
-                withAttributedString: value];
-    [_textStorage endEditing];
+    @try {
+        [_textStorage
+                replaceCharactersInRange: NSMakeRange(0, [_textStorage length])
+                    withAttributedString: value];
+    } @finally {
+        [_textStorage endEditing];
+    }
 }
 
 - (NSTextRange *) documentRange {
@@ -411,24 +488,62 @@ NSAttributedStringDocumentReadingOptionKey const
 - (id<NSTextLocation>) locationFromLocation: (id<NSTextLocation>) location
                                  withOffset: (NSInteger) offset
 {
-    if (![(id) location isKindOfClass: [_NSTextOffsetLocation class]])
-        return nil;
+    if (location == nil ||
+        ![(id) location isKindOfClass: [_NSTextOffsetLocation class]])
+        [NSException raise: NSInvalidArgumentException
+                    format: @"-[%@ %@]: invalid location %@",
+                            [self class], NSStringFromSelector(_cmd),
+                            location];
 
-    NSInteger target =
-            (NSInteger) ((_NSTextOffsetLocation *) location).offset + offset;
-    if (target < 0 || target > (NSInteger) [_textStorage length])
-        return nil;
-    return [_NSTextOffsetLocation locationWithOffset: (NSUInteger) target];
+    NSUInteger base = ((_NSTextOffsetLocation *) location).offset;
+    NSUInteger length = [_textStorage length];
+    NSUInteger target;
+
+    if (offset < 0) {
+        NSUInteger back = (NSUInteger) 0 - (NSUInteger) offset;
+        if (back > base)
+            return nil;
+        target = base - back;
+        if (target > length)
+            return nil;
+    } else {
+        NSUInteger delta = (NSUInteger) offset;
+        if (base > length || delta > length - base)
+            return nil;
+        target = base + delta;
+    }
+    return [_NSTextOffsetLocation locationWithOffset: target];
 }
 
 - (NSInteger) offsetFromLocation: (id<NSTextLocation>) from
                       toLocation: (id<NSTextLocation>) to
 {
-    if (![(id) from isKindOfClass: [_NSTextOffsetLocation class]] ||
+    if (from == nil || to == nil ||
+        ![(id) from isKindOfClass: [_NSTextOffsetLocation class]] ||
         ![(id) to isKindOfClass: [_NSTextOffsetLocation class]])
-        return 0;
-    return (NSInteger) ((_NSTextOffsetLocation *) to).offset -
-           (NSInteger) ((_NSTextOffsetLocation *) from).offset;
+        [NSException raise: NSInvalidArgumentException
+                    format: @"-[%@ %@]: invalid location (%@, %@)",
+                            [self class], NSStringFromSelector(_cmd),
+                            from, to];
+
+    NSUInteger fromOffset = ((_NSTextOffsetLocation *) from).offset;
+    NSUInteger toOffset = ((_NSTextOffsetLocation *) to).offset;
+    if (toOffset >= fromOffset) {
+        NSUInteger diff = toOffset - fromOffset;
+        if (diff > (NSUInteger) NSIntegerMax)
+            [NSException raise: NSRangeException
+                        format: @"-[%@ %@]: offset overflow",
+                                [self class], NSStringFromSelector(_cmd)];
+        return (NSInteger) diff;
+    }
+    NSUInteger diff = fromOffset - toOffset;
+    if (diff > (NSUInteger) NSIntegerMax + 1)
+        [NSException raise: NSRangeException
+                    format: @"-[%@ %@]: offset overflow",
+                            [self class], NSStringFromSelector(_cmd)];
+    if (diff == (NSUInteger) NSIntegerMax + 1)
+        return NSIntegerMin;
+    return -(NSInteger) diff;
 }
 
 @end
@@ -445,8 +560,21 @@ NSAttributedStringDocumentReadingOptionKey const
 }
 
 - (void) dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver: self];
+    // Fragments the clients keep must not point at this manager any more.
+    [self _invalidateFragmentsFromOffset: 0];
+    [TLM_LAYOUT(self)->_laidOutFragments release];
+    [TLM_LAYOUT(self)->_extraLineFragment release];
+    [TLM_LAYOUT(self)->_renderingAttributes release];
+    [TLM_LAYOUT(self)->_renderingAttributesValidator release];
+    [TLM_LAYOUT(self)->_viewportLayoutController release];
+    [TLM_LAYOUT(self)->_cachedAttachments release];
+    [TLM_LAYOUT(self)->_cachedAttachmentProviders release];
+    objc_storeWeak(&TLM_LAYOUT(self)->_delegate, nil);
     [_textContentManager removeTextLayoutManager: self];
-    [[_layoutManager textStorage] removeLayoutManager: _layoutManager];
+    if (!TLM_LAYOUT(self)->_adoptedLayoutManager)
+        [[_layoutManager textStorage] removeLayoutManager: _layoutManager];
+    [_textContainer _darlingDetachFromTextLayoutManager: self];
     [_textContainer release];
     [_templateTextContainer release];
     [_layoutManager release];
@@ -465,7 +593,24 @@ NSAttributedStringDocumentReadingOptionKey const
     if ([manager isKindOfClass: [NSTextContentStorage class]])
         newStorage = ((NSTextContentStorage *) manager).textStorage;
 
-    if (oldStorage != newStorage) {
+    // The fragments laid out so far belong to the old content, and so do the rendering attributes.
+    [self _invalidateFragmentsFromOffset: 0];
+    [TLM_LAYOUT(self)->_renderingAttributes release];
+    TLM_LAYOUT(self)->_renderingAttributes = nil;
+    [TLM_LAYOUT(self)->_cachedAttachments release];
+    TLM_LAYOUT(self)->_cachedAttachments = nil;
+    [TLM_LAYOUT(self)->_cachedAttachmentProviders release];
+    TLM_LAYOUT(self)->_cachedAttachmentProviders = nil;
+    [[NSNotificationCenter defaultCenter] removeObserver: self];
+    TLM_LAYOUT(self)->_observedStorage = nil;
+    if (newStorage != nil) {
+        TLM_LAYOUT(self)->_observedStorage = newStorage;
+        [[NSNotificationCenter defaultCenter] addObserver: self
+                                                 selector: @selector(_textStorageDidProcessEditing:)
+                                                     name: NSTextStorageDidProcessEditingNotification
+                                                   object: newStorage];
+    }
+    if (oldStorage != newStorage && !TLM_LAYOUT(self)->_adoptedLayoutManager) {
         [_layoutManager retain];
         [oldStorage removeLayoutManager: _layoutManager];
         // Removal from a text storage leaves the layout manager's unretained
@@ -476,6 +621,21 @@ NSAttributedStringDocumentReadingOptionKey const
         [_layoutManager release];
     }
     _textContentManager = manager;
+}
+
+// An edit of the characters or of their attributes (fonts) leaves the fragments before the edited paragraph as they were.
+- (void) _textStorageDidProcessEditing: (NSNotification *) notification {
+    NSTextStorage *storage = [notification object];
+    if (TLM_LAYOUT(self)->_renderingAdjustedForEdit)
+        TLM_LAYOUT(self)->_renderingAdjustedForEdit = NO;
+    // A store made by an observer that ran before this one is already as long as the edited text: it has the edit.
+    else if (([storage editedMask] & NSTextStorageEditedCharacters) &&
+             !([storage changeInLength] != 0 && [TLM_LAYOUT(self)->_renderingAttributes length] == [storage length]))
+        [self _adjustRenderingAttributesForEditedRange: [storage editedRange] changeInLength: [storage changeInLength]];
+    [self _shiftWalksForEditAt: [storage editedRange].location editedLength: [storage editedRange].length changeInLength: [storage changeInLength]];
+    if ([TLM_LAYOUT(self)->_cachedAttachments count] > 0)
+        [self _pruneCachedAttachmentProvidersInStorage: storage];
+    [self _invalidateFragmentsFromOffset: [storage editedRange].location];
 }
 
 - (void) replaceTextContentManager: (NSTextContentManager *) manager {
@@ -492,6 +652,28 @@ NSAttributedStringDocumentReadingOptionKey const
     return _textContainer;
 }
 
+- (id<NSTextLayoutManagerDelegate>) delegate {
+    return objc_loadWeak(&TLM_LAYOUT(self)->_delegate);
+}
+
+- (void) setDelegate: (id<NSTextLayoutManagerDelegate>) delegate {
+    objc_storeWeak(&TLM_LAYOUT(self)->_delegate, delegate);
+}
+
+- (NSLayoutManager *) _textKit1LayoutManager {
+    return _layoutManager;
+}
+
+// For a text view that has TextKit 2 objects: this layout manager works for the view's own layout manager and container,
+// which stay attached to the view's text storage; none of them is changed or detached by this object.
+- (void) _adoptLayoutManager: (NSLayoutManager *) layoutManager textContainer: (NSTextContainer *) container {
+    [layoutManager retain];
+    [_layoutManager release];
+    _layoutManager = layoutManager;
+    TLM_LAYOUT(self)->_adoptedLayoutManager = YES;
+    [self setTextContainer: container];
+}
+
 - (NSArray *) textContainers {
     return _textContainer ? [NSArray arrayWithObject: _textContainer]
                           : [NSArray array];
@@ -500,8 +682,19 @@ NSAttributedStringDocumentReadingOptionKey const
 - (void) setTextContainer: (NSTextContainer *) container {
     if (container == _textContainer)
         return;
+    [self _invalidateFragmentsFromOffset: 0];
+    [TLM_LAYOUT(self)->_cachedAttachments release];
+    TLM_LAYOUT(self)->_cachedAttachments = nil;
+    [TLM_LAYOUT(self)->_cachedAttachmentProviders release];
+    TLM_LAYOUT(self)->_cachedAttachmentProviders = nil;
 
     [container retain];
+    // An adopted layout manager is the text view's own; its containers are not ours to move.
+    if (TLM_LAYOUT(self)->_adoptedLayoutManager) {
+        [_textContainer release];
+        _textContainer = container;
+        return;
+    }
     if (_textContainer != nil &&
         [_layoutManager respondsToSelector: @selector
                         (removeTextContainerAtIndex:)]) {
@@ -510,26 +703,27 @@ NSAttributedStringDocumentReadingOptionKey const
         if (index != NSNotFound)
             [_layoutManager removeTextContainerAtIndex: index];
     }
+    [_textContainer _darlingDetachFromTextLayoutManager: self];
     [_textContainer release];
     _textContainer = container;
-    if (container != nil)
+    if (container != nil) {
         [_layoutManager addTextContainer: container];
+        [container _darlingSetTextLayoutManager: self];
+    }
 }
 
+// The text laid out so far, without laying out more: the union of the layout fragments' lines.
 - (NSRect) usageBoundsForTextContainer {
-    if (_textContainer == nil)
-        return NSZeroRect;
-    [_layoutManager glyphRangeForTextContainer: _textContainer];
-    return [_layoutManager usedRectForTextContainer: _textContainer];
+    return [self _usageBoundsOfLaidOutFragments];
 }
 
 - (NSTextRange *) documentRange {
     return [_textContentManager documentRange];
 }
 
+// Lays the layout fragments out through the end of the range (the whole text for a nil range).
 - (void) ensureLayoutForRange: (NSTextRange *) range {
-    if (_textContainer != nil)
-        [_layoutManager glyphRangeForTextContainer: _textContainer];
+    [self _ensureFragmentsForRange: range];
 }
 
 - (NSTextContainer *) templateTextContainer {
@@ -550,31 +744,15 @@ NSAttributedStringDocumentReadingOptionKey const
     _usesDefaultHyphenation = flag;
 }
 
+// The one container holds the whole text: its layout does not stop at the container's height.
 - (NSTextRange *) rangeForTextContainerAtIndex: (NSUInteger) index {
-    if (index != 0)
-        return nil;
-    if (_textContainer == nil)
-        return [self documentRange];
-
-    NSRange glyphs = [_layoutManager glyphRangeForTextContainer: _textContainer];
-    NSRange characters = [_layoutManager characterRangeForGlyphRange: glyphs
-                                                     actualGlyphRange: NULL];
-    if (characters.length == 0)
-        return [self documentRange];
-    return [[[NSTextRange alloc]
-            initWithLocation: [_NSTextOffsetLocation
-                                      locationWithOffset: characters.location]
-                 endLocation: [_NSTextOffsetLocation
-                                      locationWithOffset: NSMaxRange(characters)]]
-            autorelease];
+    return index == 0 && _textContainer != nil ? [self documentRange] : nil;
 }
 
-// Locations don't map to glyphs here, so the whole document is invalidated.
+// The layout fragments from the one that holds the start of the range on are made again when they are next asked for.
 - (void) invalidateLayoutForRange: (NSTextRange *) range {
-    NSUInteger length = [[_layoutManager textStorage] length];
-    [_layoutManager invalidateLayoutForCharacterRange: NSMakeRange(0, length)
-                                               isSoft: NO
-                                 actualCharacterRange: NULL];
+    NSUInteger offset = _NSTextOffsetOfLocation([range location]);
+    [self _invalidateFragmentsFromOffset: offset == NSNotFound ? 0 : offset];
 }
 
 @end

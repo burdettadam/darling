@@ -1,0 +1,40 @@
+# Keep the ordinary shim until an explicitly selected, prerequisite-qualified
+# system stage can become the sole producer in the existing CLI component.
+set(DARLING_SUDO_PROVIDER "shim" CACHE STRING "CLI sudo producer: shim or qualified-stage")
+set_property(CACHE DARLING_SUDO_PROVIDER PROPERTY STRINGS shim qualified-stage)
+set(DARLING_SUDO_BUILD_SHIM TRUE)
+if(DARLING_SUDO_PROVIDER STREQUAL "qualified-stage")
+	if(NOT DARLING_ARCHS STREQUAL "x86_64")
+		message(FATAL_ERROR "The qualified sudo stage currently requires DARLING_ARCHS=x86_64")
+	endif()
+	if(NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr")
+		message(FATAL_ERROR "The qualified sudo package stage requires CMAKE_INSTALL_PREFIX=/usr")
+	endif()
+	set(DARLING_SUDO_WORK "" CACHE PATH "Experiment containing the sealed system sudo stage")
+	set(DARLING_SUDO_VERIFIED_CHECKOUT "${CMAKE_SOURCE_DIR}" CACHE PATH "Verified candidate checkout for package source comparison")
+	set(DARLING_SUDO_SOURCE_SHA "" CACHE STRING "Exact prerequisite source candidate")
+	set(DARLING_SUDO_RUN_ID "" CACHE STRING "Exact prerequisite run and attempt")
+	foreach(input DARLING_SUDO_WORK DARLING_SUDO_VERIFIED_CHECKOUT)
+		if(NOT IS_ABSOLUTE "${${input}}" OR NOT IS_DIRECTORY "${${input}}")
+			message(FATAL_ERROR "Set ${input} to an existing canonical absolute directory")
+		endif()
+	endforeach()
+	find_package(Python3 REQUIRED COMPONENTS Interpreter)
+	set(DARLING_SUDO_SELECTION "${CMAKE_BINARY_DIR}/sudo-package-selection.json")
+	set(DARLING_SUDO_PRODUCER "${CMAKE_SOURCE_DIR}/tools/upstream-sudo/package_producer.py")
+	execute_process(COMMAND "${Python3_EXECUTABLE}" "${DARLING_SUDO_PRODUCER}" select
+		--work "${DARLING_SUDO_WORK}" --verified-checkout "${DARLING_SUDO_VERIFIED_CHECKOUT}"
+		--source "${CMAKE_SOURCE_DIR}" --source-sha "${DARLING_SUDO_SOURCE_SHA}"
+		--run-id "${DARLING_SUDO_RUN_ID}" --selection "${DARLING_SUDO_SELECTION}"
+		RESULT_VARIABLE sudo_selection_status OUTPUT_VARIABLE sudo_selection_output ERROR_VARIABLE sudo_selection_error)
+	if(NOT sudo_selection_status EQUAL 0)
+		message(FATAL_ERROR "Qualified sudo selection failed: ${sudo_selection_output}${sudo_selection_error}")
+	endif()
+	message(STATUS "${sudo_selection_output}")
+	configure_file("${CMAKE_SOURCE_DIR}/tools/upstream-sudo/install-package.cmake.in"
+		"${CMAKE_CURRENT_BINARY_DIR}/install-sudo-package.cmake" @ONLY)
+	install(SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/install-sudo-package.cmake" COMPONENT cli)
+	set(DARLING_SUDO_BUILD_SHIM FALSE)
+elseif(NOT DARLING_SUDO_PROVIDER STREQUAL "shim")
+	message(FATAL_ERROR "DARLING_SUDO_PROVIDER must be shim or qualified-stage")
+endif()

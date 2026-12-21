@@ -1,0 +1,257 @@
+name: Guest libarchive XAR
+on:
+  push:
+    branches: [work/libarchive-modernization, work/sudo-xar-integration]
+    paths:
+      - .github/workflows/libarchive-xar.yaml
+      - src/libarchive-xar/**
+      - src/external/installer
+      - src/external/xar
+      - src/external/libarchive-upstream
+      - src/external/libarchive
+      - tests/installer.sh
+      - tests/installer-ui.sh
+      - tests/src/packagekit-flat-component.m
+      - src/CMakeLists.txt
+      - cmake/use_ld64.cmake
+      - cmake/darling_runtime_library_metadata.cmake
+      - tests/installed-library-metadata.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guest:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/work/libarchive-modernization' || github.ref == 'refs/heads/work/sudo-xar-integration')
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 240
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Resolve CLI dependencies and pinned sources
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends git-lfs libx11-dev libegl-dev xvfb openbox xdotool x11-utils fonts-dejavu-core libarchive-tools patch libexpat1-dev acl libacl1-dev libbz2-dev zlib1g-dev ninja-build clang llvm cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
+          sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
+          dpkg-checkbuilddeps debian/control
+          git lfs install --local
+          python3 tools/configure-submodule-remotes.py
+          GIT_LFS_SKIP_SMUDGE=1 bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          python3 -I -B tests/installed-library-metadata.py InstalledLibraryMetadata.test_shared_cli_libraries_follow_their_selected_producers
+          test ! -e src/external/xar/xar/lib
+          test ! -e src/external/installer/src/archive/ArchivedFileReader.cpp
+          git submodule status --recursive > "$RUNNER_TEMP/pins"
+          awk '/^[^ ]/ {print; bad=1} END {exit bad || !NR}' "$RUNNER_TEMP/pins"
+      - name: Verify the same release with host Expat and nested members
+        run: |
+          set -euo pipefail
+          upstream="$RUNNER_TEMP/upstream"
+          host="$RUNNER_TEMP/host"
+          release=src/external/libarchive-upstream
+          test "$(git -C "$release" rev-parse HEAD)" = 03036ffa409a2aa1c5bbad35be2202641a040fda
+          mkdir "$upstream"
+          git -C "$release" archive HEAD | tar -C "$upstream" -xf -
+          patch -d "$upstream" --batch --forward --fuzz=0 -p1 < src/libarchive-xar/mode.patch
+          patch -d "$upstream" --batch --forward --fuzz=0 -p1 < src/libarchive-xar/metadata.patch
+          cp src/libarchive-xar/darling_xar.h "$upstream/libarchive/"
+          # The stock CMake probe stops searching for Expat when libxml2 is present.
+          # Select Expat for input and libxml2 only for XML output, as in the guest.
+          cmake -S "$upstream" -B "$host" -G Ninja -DENABLE_TEST=OFF -DENABLE_LIBXML2=ON \
+            -DHAVE_LIBXML_XMLREADER_H=OFF -DHAVE_LIBEXPAT=1 -DHAVE_EXPAT_H=1 -DCMAKE_C_STANDARD_LIBRARIES=-lexpat
+          cmake --build "$host" --target archive --parallel 4
+          grep -E '^#define HAVE_EXPAT_H 1' "$host/config.h"
+          grep -E '^#define HAVE_LIBXML_XMLWRITER_H 1' "$host/config.h"
+          if grep -q '^#define HAVE_LIBXML_XMLREADER_H 1' "$host/config.h"; then exit 1; fi
+          cc -Wall -Wextra -Werror -I"$upstream/libarchive" src/libarchive-xar/writer-test.c \
+            -L"$host/libarchive" -Wl,-rpath,"$host/libarchive" -larchive -o "$host/writer"
+          for codec in none gzip bzip2 lzma; do
+            for digest in sha1 sha256 sha512; do
+              "$host/writer" "$host/$codec-$digest.xar" "$codec" "$digest"
+            done
+          done
+          cc -Wall -Wextra -Werror -DEXPECTED_ARCHIVE_VERSION=3008011 -I"$upstream/libarchive" \
+            src/libarchive-xar/{probe,nested}.c -L"$host/libarchive" -Wl,-rpath,"$host/libarchive" \
+            -larchive -lz -o "$host/probe"
+          python3 src/libarchive-xar/fixtures.py "$RUNNER_TEMP/nested.xar"
+          "$host/probe" "$RUNNER_TEMP/nested.xar"
+          head -c 100 "$RUNNER_TEMP/nested.xar" > "$RUNNER_TEMP/short.xar"
+          if "$host/probe" "$RUNNER_TEMP/short.xar"; then exit 1; else test "$?" = 1; fi
+          python3 src/libarchive-xar/package.py "$RUNNER_TEMP"
+          head -c 1200000 "$RUNNER_TEMP/large.pkg" > "$RUNNER_TEMP/cut.pkg"
+          bash src/libarchive-xar/host-native.sh "$upstream" "$host"
+          bash src/libarchive-xar/host-readers.sh "$upstream" "$host" "$RUNNER_TEMP"
+      - name: Build installer regression fixtures
+        run: |
+          set -euo pipefail
+          fixtures=$(mktemp -d /tmp/xar-suite.XXXXXX)
+          bash tests/installer.sh build "$fixtures"
+          echo "XAR_FIXTURES=$fixtures" >> "$GITHUB_ENV"
+      - name: Verify CLI and GUI installer source selection
+        run: |
+          set -euo pipefail
+          cmake -S . -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
+            -DCOMPONENTS=stock,jsc -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF \
+            -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON -DDARLING_XAR_TESTS=ON \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+          python3 - "$RUNNER_TEMP/build/compile_commands.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          commands = json.loads(Path(sys.argv[1]).read_text())
+          iokit = [x['command'].split() for x in commands if 'CMakeFiles/iokitd.dir/' in x['command']]
+          if not iokit or any('-I/usr/include' in args for args in iokit):
+              raise SystemExit('Missing iokitd or leaked host include root')
+          backend = 'CMakeFiles/darling_xar_archive.dir/'
+          xar = [x for x in commands if Path(x['file']).name == 'archive_read_support_format_xar.c'
+                 and '/external/libarchive/libarchive/' not in x['file']]
+          if len(xar) != 1 or backend not in xar[0]['command']:
+              raise SystemExit('Expected one shared pinned reader')
+          writers = [x for x in commands if Path(x['file']).name == 'archive_write_set_format_xar.c'
+                     and '/external/libarchive/libarchive/' not in x['file']]
+          if len(writers) != 1 or backend not in writers[0]['command']:
+              raise SystemExit('Expected one shared pinned writer')
+          if any('/external/xar/xar/lib/' in x['file'] for x in commands):
+              raise SystemExit('Standalone XAR engine is still built')
+          for target in ('installer', 'InstallerApp'):
+              names = [Path(x['file']).name for x in commands if f'CMakeFiles/{target}.dir/' in x['command']]
+              if names.count('XARArchive.cpp') != 1 or {'adapter.cpp', 'ArchivedFileReader.cpp',
+                      'archive_read_support_format_xar.c'}.intersection(names):
+                  raise SystemExit(f'Unexpected {target} source selection')
+              print(f'PASS: {target} uses the installer adapter')
+          PY
+          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader guest-xar-writer guest-libxar-test guest-xar-packagekit xarexe xip_extract_cpio securityd_exe installer InstallerApp iokitd --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+          file "$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-probe" | grep -F 'Mach-O 64-bit x86_64'
+      - name: Install matching GUI and JavaScriptCore runtime
+        id: runtime
+        run: |
+          set -euo pipefail
+          # Nested WebKit builds can finish thousands of lines after an unrelated failure.
+          log="$RUNNER_TEMP/build.log"
+          if ! cmake --build "$RUNNER_TEMP/build" --parallel 4 >"$log" 2>&1; then
+            grep -m 10 -A20 -E '^FAILED:|: fatal error:|: error:|No space left|Killed|undefined symbol|ld: file not found' "$log" | cut -c1-600 || true
+            df -h "$RUNNER_TEMP"
+            # A serial retry also isolates parallel build ordering or memory failures.
+            cmake --build "$RUNNER_TEMP/build" --parallel 1 >"$RUNNER_TEMP/retry.log" 2>&1 || {
+              tail -80 "$RUNNER_TEMP/retry.log" | cut -c1-600
+              exit 1
+            }
+          fi
+          sudo -n cmake --install "$RUNNER_TEMP/build" >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+          test -x /usr/libexec/darling/usr/bin/installer
+          test -x /usr/libexec/darling/System/Library/CoreServices/Installer.app/Contents/MacOS/Installer
+          guest=/usr/libexec/darling
+          lib=/usr/lib/libdarling_xar_archive.dylib
+          test -f "$guest$lib"
+          for executable in "$guest/usr/lib/libxar.1.dylib" "$guest/usr/bin/installer" "$guest/System/Library/CoreServices/Installer.app/Contents/MacOS/Installer" "$RUNNER_TEMP/build/src/libarchive-xar/"guest-xar-{reader,probe,writer}; do
+            llvm-objdump --macho --dylibs-used "$executable" | grep -F "$lib"
+          done
+      - name: Require pinned version and guest fixture results
+        run: |
+          set -euo pipefail
+          export DPREFIX="$RUNNER_TEMP/xar-prefix"
+          trap 'darling shutdown || true' EXIT
+          timeout -k 5s 120 darling shell "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-probe" "/Volumes/SystemRoot$RUNNER_TEMP/nested.xar" </dev/null >"$RUNNER_TEMP/report" 2>&1 || { cat "$RUNNER_TEMP/report"; exit 1; }
+          tr -d '\r' <"$RUNNER_TEMP/report" | tee "$RUNNER_TEMP/results"
+          grep -Fx 'libarchive 3.8.11' "$RUNNER_TEMP/results"
+          grep -Fx 'PASS: stored and compressed XAR entries, invalid magic and truncated TOC rejected' "$RUNNER_TEMP/results"
+          grep -Fx 'PASS: contiguous XAR data blocks' "$RUNNER_TEMP/results"
+          grep -Fx 'PASS: nested paths, modes, deflate and bzip2 members with inner gzip' "$RUNNER_TEMP/results"
+      - name: Check the guest Reader and a complete script-free package install
+        run: |
+          set -euo pipefail
+          export DPREFIX="$RUNNER_TEMP/xar-install-prefix"
+          trap 'darling shutdown || true' EXIT
+          root="/Volumes/SystemRoot$RUNNER_TEMP"
+          bin="$root/build/src/libarchive-xar"
+          mkdir "$RUNNER_TEMP/destination"
+          timeout -k 5s 180 darling shell "$bin/guest-xar-reader" "$root/large.pkg" "$root/expected.gz" "$root/cut.pkg" </dev/null
+          timeout -k 5s 180 darling shell /usr/sbin/installer -pkg "$root/large.pkg" -target "$root/destination" </dev/null
+          cmp "$RUNNER_TEMP/expected.bin" "$RUNNER_TEMP/destination/example.bin"
+          test "$(stat -c %a "$RUNNER_TEMP/destination/example.bin")" = 644
+          timeout -k 5s 60 darling shell /bin/sh -c 'test -s /private/var/db/receipts/org.darling.test.xarreader.plist' </dev/null
+          timeout -k 5s 60 darling shell /bin/cp /private/var/db/receipts/org.darling.test.xarreader.plist "$root/receipt.plist" </dev/null
+          python3 - "$RUNNER_TEMP/receipt.plist" <<'PY'
+          import plistlib
+          import sys
+          from pathlib import Path
+          receipt = plistlib.loads(Path(sys.argv[1]).read_bytes())
+          expected = {
+              'PackageIdentifier': 'org.darling.test.xarreader',
+              'PackageVersion': '1.0',
+              'InstallProcessName': 'installer',
+              'PackageFileName': 'large.pkg',
+          }
+          for key, value in expected.items():
+              if receipt.get(key) != value:
+                  raise SystemExit(f'Unexpected receipt {key}: {receipt.get(key)!r}')
+          print('PASS: installed payload, file mode and package receipt')
+          PY
+      - name: Run existing installer suite with the installed CLI and pkgutil
+        run: |
+          set -euo pipefail
+          export DPREFIX="$RUNNER_TEMP/xar-suite-prefix"
+          trap 'darling shutdown || true' EXIT
+          src="/Volumes/SystemRoot$GITHUB_WORKSPACE"
+          status=0
+          timeout -k 5s 600 darling shell /bin/bash "$src/src/libarchive-xar/run-suite.sh" \
+            "$XAR_FIXTURES" "$src/tests/installer.sh" </dev/null >"$RUNNER_TEMP/suite.log" 2>&1 || status=$?
+          tr -d '\r' <"$RUNNER_TEMP/suite.log" | tee "$RUNNER_TEMP/suite.txt"
+          test "$status" = 0
+          grep -Fx 'all passed' "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'PASS preinstall and postinstall also run on an upgrade of a flat package' "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'PASS a choice is selected by default' "$RUNNER_TEMP/suite.txt"
+          grep -Fx '(JavaScriptCore: yes)' "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'PASS a false JavaScript selected condition deselects the choice' "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'PASS the installer prompts before the terminal reply' "$RUNNER_TEMP/suite.txt"
+          grep -Fx "PASS system.run runs the program, runOnce only once, with the user's agreement" "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'PASS the exit code of the program decides the condition' "$RUNNER_TEMP/suite.txt"
+      - name: Walk through the installed Installer.app on a private display
+        if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
+        timeout-minutes: 6
+        run: bash src/libarchive-xar/run-gui.sh
+      - name: Install the isolated upstream sudo stage as package data
+        if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
+        timeout-minutes: 18
+        run: bash src/libarchive-xar/check-sudo-stage.sh
+      - name: Compare the installed xar command and the pinned writer
+        if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          export DPREFIX="$RUNNER_TEMP/xar-interop-prefix"
+          trap 'darling shutdown || true' EXIT
+          lib=/usr/libexec/darling/usr/lib
+          test "$(readlink "$lib/libxar.dylib")" = libxar.1.dylib
+          llvm-objdump --macho --dylib-id "$lib/libxar.1.dylib" | grep -Fx /usr/lib/libxar.1.dylib
+          llvm-nm --extern-only --defined-only -j "$lib/libxar.1.dylib" | grep '^_xar_' | LC_ALL=C sort -u > "$RUNNER_TEMP/xar.symbols"
+          diff -u src/libarchive-xar/public-symbols.txt "$RUNNER_TEMP/xar.symbols"
+          guest=/usr/libexec/darling
+          sdk=Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+          cmp "$sdk/usr/include/xar/xar.h" src/external/xar/gen/include/xar.h
+          for consumer in "$guest/usr/bin/xar" "$guest/usr/libexec/xip_extract_cpio" \
+              "$guest/System/Library/PrivateFrameworks/PackageKit.framework/PackageKit"; do
+            llvm-objdump --macho --dylibs-used "$consumer" | grep -F /usr/lib/libxar.1.dylib
+            llvm-nm --undefined-only -j "$consumer" | grep '^_xar_' | LC_ALL=C sort -u > "$RUNNER_TEMP/needs"
+            LC_ALL=C comm -23 "$RUNNER_TEMP/needs" "$RUNNER_TEMP/xar.symbols" > "$RUNNER_TEMP/missing"
+            test ! -s "$RUNNER_TEMP/missing" || { cat "$RUNNER_TEMP/missing"; exit 1; }
+          done
+          work=$(mktemp -d "$RUNNER_TEMP/xar-interop.XXXXXX")
+          printf 'Burdettie XAR fixture\n' > "$work/sample"
+          chmod 640 "$work/sample"
+          touch -d @1600000000 "$work/sample"
+          python3 src/libarchive-xar/package.py --xip "$work"
+          timeout -k 5s 240 darling shell /bin/bash "/Volumes/SystemRoot$GITHUB_WORKSPACE/src/libarchive-xar/compare-cli.sh" \
+            "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-writer" "/Volumes/SystemRoot$work" </dev/null
+          python3 src/libarchive-xar/compare-cli.py "$work"
+          timeout -k 5s 120 darling shell "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-packagekit" </dev/null
+          timeout -k 5s 120 darling shell "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-libxar-test" \
+            "/Volumes/SystemRoot$work/api.xar" </dev/null

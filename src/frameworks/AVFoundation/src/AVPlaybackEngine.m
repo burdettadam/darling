@@ -22,9 +22,13 @@
 #include <AudioToolbox/AudioToolbox.h>
 #include <CoreMedia/CoreMedia.h>
 #include <VideoToolbox/VideoToolbox.h>
+#include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
 #include <libavutil/avutil.h>
 #include <libavutil/mathematics.h>
+#include <libavutil/opt.h>
+#include <libavutil/spherical.h>
+#include <libavutil/stereo3d.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <pthread.h>
@@ -39,6 +43,10 @@
 extern int darling_avformat_available(void);
 extern int darling_avcodec_available(void);
 extern int darling_avutil_available(void);
+
+extern int darling_avformat_available_for(const char* const*, size_t) __attribute__((weak_import));
+extern int darling_avcodec_available_for(const char* const*, size_t) __attribute__((weak_import));
+extern int darling_avutil_available_for(const char* const*, size_t) __attribute__((weak_import));
 
 #define IO_BUFFER_SIZE 65536
 #define US_PER_SEC 1000000LL
@@ -199,10 +207,8 @@ static void quiet_ffmpeg_log(void)
 	av_log_set_level(AV_LOG_QUIET);
 }
 
-AVPEMedia *AVPEMediaOpen(const char *path)
+static AVPEMedia *media_open(const char *path)
 {
-	if (!path || !darling_avformat_available() || !darling_avcodec_available() || !darling_avutil_available())
-		return NULL;
 	pthread_once(&logOnce, quiet_ffmpeg_log);
 
 	AVPEMedia *media = calloc(1, sizeof(*media));
@@ -327,8 +333,123 @@ AVPEMedia *AVPEMediaOpen(const char *path)
 	return media;
 }
 
+static bool ffmpeg_available(void)
+{
+	return darling_avformat_available() && darling_avcodec_available() && darling_avutil_available();
+}
+
+AVPEMedia *AVPEMediaOpen(const char *path)
+{
+	return path && ffmpeg_available() ? media_open(path) : NULL;
+}
+
+AVPEMedia *AVPEMediaOpenForInspection(const char *path)
+{
+	if (!path)
+		return NULL;
+	if (ffmpeg_available())
+		return media_open(path);
+#if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(59, 39, 100)
+	// All of these calls are used by media_open, metadata inspection, or their cleanup.
+	static const char *const format[] = {
+		"avio_alloc_context", "avio_context_free", "avformat_alloc_context",
+		"avformat_open_input", "avformat_find_stream_info", "avformat_close_input",
+	};
+	static const char *const codec[] = {
+		"av_packet_side_data_get", "avcodec_find_decoder", "avcodec_alloc_context3",
+		"avcodec_parameters_to_context", "avcodec_open2", "avcodec_free_context",
+	};
+	static const char *const util[] = {
+		"av_log_set_level", "av_malloc", "av_free", "av_freep", "av_rescale_q",
+		"av_opt_get_array_size", "av_opt_get_array",
+	};
+	if (darling_avformat_available_for && darling_avcodec_available_for && darling_avutil_available_for &&
+		darling_avformat_available_for(format, sizeof(format) / sizeof(*format)) &&
+		darling_avcodec_available_for(codec, sizeof(codec) / sizeof(*codec)) &&
+		darling_avutil_available_for(util, sizeof(util) / sizeof(*util)))
+		return media_open(path);
+#endif
+	return NULL;
+}
+
 int64_t AVPEMediaDurationUs(const AVPEMedia *media) { return media->durationUs; }
 int AVPEMediaTrackCount(const AVPEMedia *media) { return media->trackCount; }
+#if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(59, 39, 100)
+static bool hevc_has_stereo_views(const AVCodecParameters *par)
+{
+    if (par->codec_id != AV_CODEC_ID_HEVC)
+        return false;
+
+    const AVCodec *decoder = avcodec_find_decoder(par->codec_id);
+    if (!decoder)
+        return false;
+    AVCodecContext *context = avcodec_alloc_context3(decoder);
+    if (!context)
+        return false;
+
+    unsigned count = 0;
+    bool left = false, right = false;
+    if (avcodec_parameters_to_context(context, par) >= 0 &&
+        avcodec_open2(context, decoder, NULL) >= 0 &&
+        av_opt_get_array_size(context, "view_pos_available", AV_OPT_SEARCH_CHILDREN, &count) >= 0) {
+        for (unsigned index = 0; index < count && !(left && right); index++) {
+            unsigned position;
+            if (av_opt_get_array(context, "view_pos_available", AV_OPT_SEARCH_CHILDREN,
+                                 index, 1, AV_OPT_TYPE_UINT, &position) < 0)
+                break;
+            left |= position == AV_STEREO3D_VIEW_LEFT;
+            right |= position == AV_STEREO3D_VIEW_RIGHT;
+        }
+    }
+    avcodec_free_context(&context);
+    return left && right;
+}
+
+static unsigned video_playback_configuration(const AVCodecParameters *par)
+{
+    const AVPacketSideData *side = av_packet_side_data_get(par->coded_side_data,
+            par->nb_coded_side_data, AV_PKT_DATA_STEREO3D);
+    const AVStereo3D *stereo = side && side->size >= sizeof(*stereo) ?
+            (const AVStereo3D *)side->data : NULL;
+    side = av_packet_side_data_get(par->coded_side_data, par->nb_coded_side_data,
+                                   AV_PKT_DATA_SPHERICAL);
+    const AVSphericalMapping *projection = side && side->size >= sizeof(*projection) ?
+            (const AVSphericalMapping *)side->data : NULL;
+
+    unsigned options = 0;
+    if (projection && projection->projection != AV_SPHERICAL_RECTILINEAR)
+        options |= AVPEPlaybackNonRectilinear;
+    if (stereo && stereo->view == AV_STEREO3D_VIEW_PACKED &&
+        stereo->type != AV_STEREO3D_2D && stereo->type != AV_STEREO3D_UNSPEC)
+        options |= AVPEPlaybackStereo;
+    if (hevc_has_stereo_views(par)) {
+        options |= AVPEPlaybackStereo | AVPEPlaybackStereoMultiview;
+        if (!(options & AVPEPlaybackNonRectilinear) && stereo && stereo->baseline > 0 &&
+            stereo->horizontal_disparity_adjustment.den > 0 &&
+            stereo->horizontal_field_of_view.num > 0 && stereo->horizontal_field_of_view.den > 0)
+            options |= AVPEPlaybackSpatial;
+    }
+    return options;
+}
+#endif
+
+unsigned AVPEMediaPlaybackConfiguration(const AVPEMedia *media)
+{
+    unsigned options = 0;
+#if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(59, 39, 100)
+    for (int index = 0; index < media->trackCount; index++) {
+        const AVPETrackInfo *track = &media->tracks[index];
+        if (track->type == AVPETrackVideo) {
+            const AVStream *stream = media->format->streams[track->streamIndex];
+            options |= video_playback_configuration(stream->codecpar);
+        }
+    }
+#else
+    (void)media;
+#endif
+    return options;
+}
+
 const AVPETrackInfo *AVPEMediaTrack(const AVPEMedia *media, int index)
 {
 	return (index >= 0 && index < media->trackCount) ? &media->tracks[index] : NULL;
@@ -699,7 +820,40 @@ static bool create_session(AVPEEngine *engine)
 	OSStatus status = VTDecompressionSessionCreate(kCFAllocatorDefault, engine->formatDescription, NULL,
 		attributes, &record, &engine->session);
 	CFRelease(attributes);
-	return status == noErr && engine->session != NULL;
+	if (status != noErr || engine->session == NULL)
+		return false;
+	// Decode on several threads (0 is one per core, at most 8): a high-resolution stream is otherwise decoded
+	// at a fraction of its frame rate. The decoder holds back a frame per thread but the first, which the
+	// preroll, the flush at the end of the stream and the matching of frames to packets already allow for.
+	int32_t threads = 0;
+	CFNumberRef count = CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt32Type, &threads);
+	OSStatus threadStatus = VTSessionSetProperty(engine->session, kVTDecompressionPropertyKey_ThreadCount, count);
+	CFRelease(count);
+	if (threadStatus != noErr)
+		NSLog(@"AVFoundation: the video decoder keeps one thread (%d)", (int)threadStatus);
+	return true;
+}
+
+// The extensions a client reads to judge the stream (range, bit depth, colour); only what the stream
+// states is set. The AVCOL_* values are H.273 code points, which CoreVideo maps to its names.
+static void add_video_color_extensions(CFMutableDictionaryRef extensions, const AVCodecParameters *par)
+{
+	if (par->color_range == AVCOL_RANGE_JPEG || par->color_range == AVCOL_RANGE_MPEG)
+		CFDictionarySetValue(extensions, kCMFormatDescriptionExtension_FullRangeVideo,
+			par->color_range == AVCOL_RANGE_JPEG ? kCFBooleanTrue : kCFBooleanFalse);
+	if (par->bits_per_raw_sample > 0) {
+		int bits = par->bits_per_raw_sample;
+		CFNumberRef number = CFNumberCreate(kCFAllocatorDefault, kCFNumberIntType, &bits);
+		CFDictionarySetValue(extensions, kCMFormatDescriptionExtension_BitsPerComponent, number);
+		CFRelease(number);
+	}
+	CFStringRef name;
+	if ((name = CVColorPrimariesGetStringForIntegerCodePoint(par->color_primaries)))
+		CFDictionarySetValue(extensions, kCMFormatDescriptionExtension_ColorPrimaries, name);
+	if ((name = CVTransferFunctionGetStringForIntegerCodePoint(par->color_trc)))
+		CFDictionarySetValue(extensions, kCMFormatDescriptionExtension_TransferFunction, name);
+	if ((name = CVYCbCrMatrixGetStringForIntegerCodePoint(par->color_space)))
+		CFDictionarySetValue(extensions, kCMFormatDescriptionExtension_YCbCrMatrix, name);
 }
 
 static CMVideoFormatDescriptionRef video_format_description(const AVCodecParameters *par)
@@ -723,10 +877,10 @@ static CMVideoFormatDescriptionRef video_format_description(const AVCodecParamet
 		default: break;
 	}
 
-	CFMutableDictionaryRef extensions = NULL;
+	CFMutableDictionaryRef extensions = CFDictionaryCreateMutable(kCFAllocatorDefault, 0,
+		&kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+	add_video_color_extensions(extensions, par);
 	if (atom && par->extradata_size > 0) {
-		extensions = CFDictionaryCreateMutable(kCFAllocatorDefault, 1,
-			&kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
 		CFMutableDictionaryRef atoms = CFDictionaryCreateMutable(kCFAllocatorDefault, 1,
 			&kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
 		CFDataRef data = CFDataCreate(kCFAllocatorDefault, par->extradata, par->extradata_size);
@@ -740,9 +894,8 @@ static CMVideoFormatDescriptionRef video_format_description(const AVCodecParamet
 
 	CMVideoFormatDescriptionRef description = NULL;
 	OSStatus status = CMVideoFormatDescriptionCreate(kCFAllocatorDefault, codec, par->width, par->height,
-		extensions, &description);
-	if (extensions)
-		CFRelease(extensions);
+		CFDictionaryGetCount(extensions) ? extensions : NULL, &description);
+	CFRelease(extensions);
 	return status == noErr ? description : NULL;
 }
 
@@ -795,7 +948,8 @@ static void decode_packet(AVPEEngine *engine, const AVPacket *packet)
 	if (status != noErr || !sample)
 		return;
 
-	// Synchronous: the frames this packet completes come out through decoded_frame before it returns.
+	// Synchronous: the frames this packet completes come out through decoded_frame before it returns (those
+	// the decoder's threads and B-frame reordering hold back come out with later packets, or in flush_decoder).
 	VTDecompressionSessionDecodeFrame(engine->session, sample, 0, NULL, NULL);
 	CFRelease(sample);
 }
@@ -833,18 +987,51 @@ static void video_reach_end(AVPEEngine *engine)
 
 static PNode *queue_take(AVPEEngine *engine, PQueue *queue);
 
+// Requires the lock. During the preroll of a seek the frames before the target are decoded only to be
+// dropped, and the frame shown depends on nothing before the last keyframe at or before the target. The
+// demuxer lands a second before the target (demux_seek) and the queue usually holds later keyframes, so
+// decoding starts at the last of them: first and every packet before that keyframe are freed and the
+// keyframe is returned and *skipped is set. Returns first when no keyframe qualifies.
+static PNode *skip_to_keyframe_locked(AVPEEngine *engine, PNode *first, bool *skipped)
+{
+	AVPEMedia *media = engine->media;
+	const AVStream *stream = media->format->streams[media->videoIndex];
+	const AVRational micro = { 1, US_PER_SEC };
+	PNode *last = NULL;
+	for (PNode *node = engine->videoQueue.head; node; node = node->next) {
+		if (!node->packet)
+			break; // a seek marker: what follows belongs to another seek
+		if (!(node->packet->flags & AV_PKT_FLAG_KEY))
+			continue;
+		int64_t pts = node->packet->pts != AV_NOPTS_VALUE ? node->packet->pts : node->packet->dts;
+		if (pts != AV_NOPTS_VALUE && av_rescale_q(pts, stream->time_base, micro) - media->startUs <= engine->prerollTargetUs)
+			last = node;
+	}
+	if (!last)
+		return first;
+	*skipped = true;
+	node_free(first);
+	PNode *node;
+	while ((node = queue_take(engine, &engine->videoQueue)) != last)
+		node_free(node);
+	return node;
+}
+
 static void *video_main(void *arg)
 {
 	AVPEEngine *engine = arg;
 	for (;;) {
 		PNode *node = NULL;
-		bool end = false;
+		bool end = false, skipped = false;
 		pthread_mutex_lock(&engine->lock);
 		for (;;) {
 			if (engine->exiting)
 				break;
 			if (engine->videoQueue.head) {
 				node = queue_take(engine, &engine->videoQueue);
+				if (node->packet && engine->prerolling) {
+					node = skip_to_keyframe_locked(engine, node, &skipped);
+				}
 				break;
 			}
 			if (engine->demuxEOF && !engine->videoEndSeen) {
@@ -862,6 +1049,11 @@ static void *video_main(void *arg)
 		} else if (!node->packet) {
 			video_begin_seek(engine, node);
 		} else {
+			if (skipped) {
+				// The decoder holds frames of the packets that were skipped.
+				create_session(engine);
+				release_held(engine);
+			}
 			decode_packet(engine, node->packet);
 		}
 		if (node)
@@ -1583,12 +1775,9 @@ static PNode *queue_take(AVPEEngine *engine, PQueue *queue)
 	return node;
 }
 
-static void demux_seek(AVPEEngine *engine, int64_t targetUs)
+// Positions the demuxer on a keyframe of the stream at or before the target.
+static void media_seek_to_keyframe(AVPEMedia *media, int index, int64_t targetUs)
 {
-	AVPEMedia *media = engine->media;
-	int index = media->videoIndex >= 0 && engine->hasVideo ? media->videoIndex : media->audioIndex;
-	if (index < 0)
-		return;
 	const AVStream *stream = media->format->streams[index];
 	// Some demuxers (MPEG-TS) compare the target with the decode timestamps of the keyframes, which are
 	// earlier than the presentation timestamps when the stream has B-frames, and then land after the
@@ -1599,6 +1788,15 @@ static void demux_seek(AVPEEngine *engine, int64_t targetUs)
 	if (av_seek_frame(media->format, index, ts, AVSEEK_FLAG_BACKWARD) < 0)
 		av_seek_frame(media->format, index, stream->start_time == AV_NOPTS_VALUE ? 0 : stream->start_time,
 			AVSEEK_FLAG_BACKWARD | AVSEEK_FLAG_ANY);
+}
+
+static void demux_seek(AVPEEngine *engine, int64_t targetUs)
+{
+	AVPEMedia *media = engine->media;
+	int index = media->videoIndex >= 0 && engine->hasVideo ? media->videoIndex : media->audioIndex;
+	if (index < 0)
+		return;
+	media_seek_to_keyframe(media, index, targetUs);
 }
 
 static void *demux_main(void *arg)
@@ -1937,6 +2135,14 @@ bool AVPEMediaReadPacket(AVPEMedia *media, AVPEPacket *out)
 	}
 	av_packet_free(&packet);
 	return found;
+}
+
+bool AVPEMediaSeek(AVPEMedia *media, int trackIndex, int64_t timeUs)
+{
+	if (trackIndex < 0 || trackIndex >= media->trackCount)
+		return false;
+	media_seek_to_keyframe(media, media->tracks[trackIndex].streamIndex, timeUs);
+	return true;
 }
 
 CFTypeRef AVPEMediaCopyFormatDescription(const AVPEMedia *media, int trackIndex)

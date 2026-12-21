@@ -1,0 +1,76 @@
+{
+  "captured_authority": false,
+  "failure": "C++ typed EROFS capture returned -95 before ready; the return alone did not localize the gate.",
+  "format": 1,
+  "guest_files": [
+    {
+      "bytes": 13934,
+      "path": "guest/authority.json",
+      "sha256": "df921a84a5069caa7203c40d43ec4a0a20c9cf00e5debc8fddd316b41314be27",
+      "transport_match": true
+    },
+    {
+      "bytes": 75,
+      "path": "guest/authority.stderr",
+      "sha256": "2fb71db3adc312210a944b8e95fb79435368c508e7935704387afe989d8f56bc",
+      "transport_match": true
+    },
+    {
+      "bytes": 14549,
+      "path": "guest/guest-report.json",
+      "sha256": "87b9fb3c580d0758aee0a70bb161972f2b1a6bcac027f3f60f458affa8f9a7de",
+      "transport_match": true
+    },
+    {
+      "bytes": 12896,
+      "path": "guest/sources-after.json",
+      "sha256": "659592144a2d77e6b2a204b54bfabd59371e131cf4d8571e88dd0a7fafeeeb83",
+      "transport_match": true
+    },
+    {
+      "bytes": 12896,
+      "path": "guest/sources-before.json",
+      "sha256": "659592144a2d77e6b2a204b54bfabd59371e131cf4d8571e88dd0a7fafeeeb83",
+      "transport_match": true
+    },
+    {
+      "bytes": 2305,
+      "path": "guest/tools-after.json",
+      "sha256": "4b4f149f821c955a01158cf2fd99a40ccb630c65ede8d50c58d1e722602a1e31",
+      "transport_match": true
+    },
+    {
+      "bytes": 2305,
+      "path": "guest/tools-before.json",
+      "sha256": "4b4f149f821c955a01158cf2fd99a40ccb630c65ede8d50c58d1e722602a1e31",
+      "transport_match": true
+    }
+  ],
+  "guest_status": "failed",
+  "host_status": "failed",
+  "native_children_reaped": true,
+  "native_fixture_removed": true,
+  "native_mount_removed": true,
+  "native_outer_mounts_unchanged": true,
+  "native_status": "failed",
+  "observed_kernel": "7.3.7-070307-generic",
+  "retrieved_job_log": {
+    "bytes": 421551,
+    "representation": "GitHub connector decoded job log, UTF-8; full compressed copy preserved",
+    "sha256": "fc759b092d4eaae64015e15d5c01d0daa3255e21179d2710b5fee4da0fef8239"
+  },
+  "review_findings": [
+    "The consumer inherited an ancestor PID namespace proc view, inconsistent with the existing singleNativeThread requirement.",
+    "The new EROFS helper guarded a nonexistent UAPI constant, independently compiling unconditional ENOTSUP; the actual name is EROFS_SUPER_MAGIC_V1."
+  ],
+  "root_commit": "bc0f53477f05ae79cf00ce71e9774e6233f6e685",
+  "server_commit": "79281ec764d7b2f3218be2e3e8659e28a1da4364",
+  "source_hashes_match_commits": true,
+  "source_input_counts": {
+    "authority": 75,
+    "native": 11,
+    "vm": 8
+  },
+  "workflow_job": 145081250750,
+  "workflow_run": 47344704253
+}

@@ -1,0 +1,14 @@
+test_shared_native_bytes_have_independent_guest_declarations (__main__.AuthoredPolicy.test_shared_native_bytes_have_independent_guest_declarations) ... ok
+test_compaction_keeps_only_exact_duplicate_json (__main__.NegativeClassification.test_compaction_keeps_only_exact_duplicate_json) ... ok
+test_missing_verity_is_not_generic_ioctl_failure (__main__.NegativeClassification.test_missing_verity_is_not_generic_ioctl_failure) ... ok
+test_wrong_image_requires_actual_digest_comparison (__main__.NegativeClassification.test_wrong_image_requires_actual_digest_comparison) ... ok
+test_close_retires_the_observed_context (__main__.SourceFdTrace.test_close_retires_the_observed_context) ... ok
+test_context_from_other_pid_cannot_authorize_source (__main__.SourceFdTrace.test_context_from_other_pid_cannot_authorize_source) ... ok
+test_overlay_source_and_reused_fd_are_not_erofs_fallback (__main__.SourceFdTrace.test_overlay_source_and_reused_fd_are_not_erofs_fallback) ... ok
+test_proc_path_fallback_is_retained_and_refused (__main__.SourceFdTrace.test_proc_path_fallback_is_retained_and_refused) ... ok
+test_unobserved_context_is_not_source_evidence (__main__.SourceFdTrace.test_unobserved_context_is_not_source_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.102s
+
+OK

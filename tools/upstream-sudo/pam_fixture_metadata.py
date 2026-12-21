@@ -1,0 +1,56 @@
+"""Guest account fixture expectations only. Native storage owners are independent."""
+
+
+import stat
+
+
+def expectations(manifest, source_names, profile):
+    accounts = manifest['accounts']
+    uid, gid = manifest.get('first_uid'), manifest.get('gid')
+    if (type(uid) is not int or type(gid) is not int or not 1000 <= uid < 2**32 - 4 or
+            not 1000 <= gid < 2**32 - 1 or manifest.get('unknown_uid') != uid + 3):
+        raise ValueError('Invalid disposable account identities')
+    expected = {name: ('file', 0o600 if name.endswith('master.passwd') else 0o644, 0, 0)
+                for name in source_names}
+    expected[profile] = ('file', 0o644, 0, 0)
+    for filename in ('correct-password', 'wrong-password'):
+        expected['opt/darling-pam-contracts/' + filename] = ('file', 0o600, 0, 0)
+    if manifest['include_sudo_service']:
+        expected['private/etc/pam.d/sudo'] = ('file', 0o644, 0, 0)
+    for offset, role in enumerate(('valid', 'locked', 'denied_shell')):
+        expected['Users/' + accounts[role]] = ('directory', 0o700, uid + offset, gid)
+    return expected
+
+
+def check_entry(item, name, expected):
+    kind, mode, guest_uid, guest_gid = expected[name]
+    if (item.get('kind', 'file') != kind or item.get('mode') != format(mode, '04o') or
+            type(item.get('guest_uid')) is not int or type(item.get('guest_gid')) is not int or
+            item['guest_uid'] != guest_uid or item['guest_gid'] != guest_gid):
+        raise ValueError('Requested fixture metadata is inconsistent: ' + name)
+    return kind, mode
+
+
+def guest_rows(manifest, *, include_sudo_service):
+    # Both runners request the same accounts. Only the isolated run stages
+    # a sudo service alias. Normal delivery must observe the packaged service.
+    user = 'darling-sudo-test-auth'
+    if (manifest.get('accounts') != {'valid': user, 'locked': user + '-locked',
+            'denied_shell': user + '-shell', 'unknown': user + '-unknown'} or
+            manifest.get('first_uid') != 60010 or manifest.get('gid') != 60020 or
+            manifest.get('include_sudo_service') is not include_sudo_service):
+        raise ValueError('Unexpected guest account fixture selection')
+    sources = {'private/etc/' + name for name in ('passwd', 'master.passwd', 'group')}
+    required = expectations(manifest, sources, 'private/etc/pam.d/darling-sudo-test')
+    rows = []
+    for item in manifest['files']:
+        name = item['path']
+        if name not in required:
+            raise ValueError('Unexpected or duplicate guest fixture path')
+        kind, mode = check_entry(item, name, required)
+        _, _, uid, gid = required.pop(name)
+        bits = stat.S_IFDIR if kind == 'directory' else stat.S_IFREG
+        rows.append(('/' + name, uid, gid, bits | mode))
+    if required:
+        raise ValueError('Incomplete guest account fixture')
+    return rows

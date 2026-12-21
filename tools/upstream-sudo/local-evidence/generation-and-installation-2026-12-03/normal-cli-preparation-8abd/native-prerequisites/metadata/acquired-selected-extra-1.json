@@ -1,0 +1,71 @@
+{
+  "packages": [
+    {
+      "name": "liblz4-dev",
+      "version": "1.10.0-4",
+      "file": "liblz4-dev_1.10.0-4_amd64.deb",
+      "bytes": 88404,
+      "sha256": "b56779767ce81a4648f9b78a5ebce8264f14af2ac28dccd6896eb0402c685b2a",
+      "extracted": true
+    },
+    {
+      "name": "m4",
+      "version": "1.4.19-8",
+      "file": "m4_1.4.19-8_amd64.deb",
+      "bytes": 293956,
+      "sha256": "221b3e224708c1da2a1a88b6824380593579b2254ae7d914afa14cbd5d343334",
+      "extracted": true
+    },
+    {
+      "name": "gperf",
+      "version": "3.2.1-1",
+      "file": "gperf_3.2.1-1_amd64.deb",
+      "bytes": 153464,
+      "sha256": "8a09d9ead1899a8ade3ed6205c06f1ce0b50792da8f92f6672a7060410fc226e",
+      "extracted": true
+    },
+    {
+      "name": "libncurses-dev",
+      "version": "6.5+20250216-2",
+      "file": "libncurses-dev_6.5+20250216-2_amd64.deb",
+      "bytes": 352848,
+      "sha256": "6bd7804e243fc08e2a2af380c341998bb6d21dd35550588ecc430d7c488a410d",
+      "extracted": true
+    },
+    {
+      "name": "unifdef",
+      "version": "2.12-1",
+      "file": "unifdef_2.12-1_amd64.deb",
+      "bytes": 61452,
+      "sha256": "83be6948b266df3cf5f37f0a5d66bf385b3f0c9df0c5be3c5759a0e50b978475",
+      "extracted": true
+    },
+    {
+      "name": "liblzma-dev",
+      "version": "5.8.1-1+deb13u2",
+      "file": "liblzma-dev_5.8.1-1+deb13u2_amd64.deb",
+      "bytes": 348376,
+      "sha256": "7b5104b0418b2e958447f74c135841aefda555293ac7f7494cfc7a16b7180816",
+      "extracted": true
+    },
+    {
+      "name": "libsystemd0",
+      "version": "257.13-1~deb13u1",
+      "file": "libsystemd0_257.13-1~deb13u1_amd64.deb",
+      "bytes": 454648,
+      "sha256": "ab0d4127b5e46e6f8c015a1db15a62ba9ae274cdefa150083adf90ada0600ea1",
+      "extracted": true
+    },
+    {
+      "name": "libsystemd-dev",
+      "version": "257.13-1~deb13u1",
+      "file": "libsystemd-dev_257.13-1~deb13u1_amd64.deb",
+      "bytes": 1358540,
+      "sha256": "4db2d02ce32dfd9f2994a565a51c640b8e7a96a2e2b277484f9a2de7c0cd63e4",
+      "extracted": true
+    }
+  ],
+  "system_installation": false,
+  "maintainer_scripts_executed": false,
+  "elapsed_seconds": 9.5
+}

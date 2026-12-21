@@ -1,0 +1,1 @@
+Synthetic mutation control, not historical or native code: current implementation with only saved-ID assignment made conditional on an explicit real operand or an effective operand differing from the previous real ID. The new unchanged tests must reject this alternate model. No mutation enters the worktree.

@@ -1,0 +1,6 @@
+[ 25%] Building C object CMakeFiles/darpath_host.dir/program.c.o
+[ 50%] Building C object CMakeFiles/darling-binfmt.dir/program.c.o
+[ 75%] Linking C executable darpath
+[100%] Linking C executable darling-binfmt
+[100%] Built target darpath_host
+[100%] Built target darling-binfmt

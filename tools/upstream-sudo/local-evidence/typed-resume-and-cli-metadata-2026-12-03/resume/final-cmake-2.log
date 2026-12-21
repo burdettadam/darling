@@ -1,0 +1,14 @@
+[  0%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp.o
+[  0%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/host/image_generation_authority_test.cpp.o
+[ 20%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp.o
+[ 20%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/startup-directories.cpp.o
+[ 40%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/protected-installation.cpp.o
+[ 40%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-object.cpp.o
+[ 40%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/readable-object.cpp.o
+[ 60%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp.o
+[ 60%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp.o
+[ 80%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-context.cpp.o
+[ 80%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp.o
+[ 80%] Building CXX object server-tests/CMakeFiles/dserver_image_generation_authority_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp.o
+[100%] Linking CXX executable dserver_image_generation_authority_test
+[100%] Built target dserver_image_generation_authority_test

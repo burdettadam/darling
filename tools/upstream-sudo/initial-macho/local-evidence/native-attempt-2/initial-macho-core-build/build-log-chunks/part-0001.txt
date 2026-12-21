@@ -1,0 +1,608 @@
+rling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1899:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1899 |         pint_t cfiStartsArray[cfiStartsCount+cuLsdaCount];
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1899:24: note: read of non-const variable 'cfiStartsCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1879:11: note: declared here
+ 1879 |         uint32_t cfiStartsCount = 0;
+      |                  ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:2516:28: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2516 |         uint8_t machOSectsStorage[sizeof(MachOSectionAndSectionClass<P>)*(_machOSectionsCount+2)]; // also room for tentative-defs and absolute symbols
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1843:2: note: in instantiation of member function 'mach_o::relocatable::Parser<arm>::makeSections' requested here
+ 1843 |         makeSections();
+      |         ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1022:26: note: in instantiation of member function 'mach_o::relocatable::Parser<arm>::parse' requested here
+ 1022 |                                                                                                                                 return p.parse(opts);
+      |                                                                                                                                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:8026:46: note: in instantiation of member function 'mach_o::relocatable::Parser<arm>::parse' requested here
+ 8026 |                                 return mach_o::relocatable::Parser<arm>::parse(fileContent, fileLength, path, modTime, ordinal, opts);
+      |                                                                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:2516:68: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 2516 |         uint8_t machOSectsStorage[sizeof(MachOSectionAndSectionClass<P>)*(_machOSectionsCount+2)]; // also room for tentative-defs and absolute symbols
+      |                                                                           ^
+[  2%] Linking C static library liblibsimple_darlingserver.a
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:3924:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3924 |                                                                 char symName[nameLen+2];
+      |                                                                              ^~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:3693:9: note: in instantiation of member function 'mach_o::relocatable::Parser<arm>::parseStabs' requested here
+ 3693 |                 this->parseStabs();
+      |                       ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:2055:8: note: in instantiation of member function 'mach_o::relocatable::Parser<arm>::parseDebugInfo' requested here
+ 2055 |         this->parseDebugInfo();
+      |               ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1022:26: note: in instantiation of member function 'mach_o::relocatable::Parser<arm>::parse' requested here
+ 1022 |                                                                                                                                 return p.parse(opts);
+      |                                                                                                                                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:8026:46: note: in instantiation of member function 'mach_o::relocatable::Parser<arm>::parse' requested here
+ 8026 |                                 return mach_o::relocatable::Parser<arm>::parse(fileContent, fileLength, path, modTime, ordinal, opts);
+      |                                                                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:3924:22: note: read of non-const variable 'nameLen' is not allowed in a constant expression
+ 3924 |                                                                 char symName[nameLen+2];
+      |                                                                              ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:3923:13: note: declared here
+ 3923 |                                                                 int nameLen = colon - symString;
+      |                                                                     ^
+[  2%] Built target libsimple_darlingserver
+[  2%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/parsers/archive_file.cpp.o
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1834:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1834 |         uint32_t sortedSectionIndexes[_machOSectionsCount];
+      |                                       ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1022:26: note: in instantiation of member function 'mach_o::relocatable::Parser<arm64>::parse' requested here
+ 1022 |                                                                                                                                 return p.parse(opts);
+      |                                                                                                                                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:8032:48: note: in instantiation of member function 'mach_o::relocatable::Parser<arm64>::parse' requested here
+ 8032 |                                 return mach_o::relocatable::Parser<arm64>::parse(fileContent, fileLength, path, modTime, ordinal, opts);
+      |                                                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1834:32: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 1834 |         uint32_t sortedSectionIndexes[_machOSectionsCount];
+      |                                       ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1839:31: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1839 |         uint32_t sortedSymbolIndexes[_symbolsInSections];
+      |                                      ^~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1839:31: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1850:2: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1850 |         STACK_ALLOC_IF_SMALL(typename CUSection<A>::Info, cuInfoArray, countOfCUs, 1024);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1801:23: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1801 |         _type _name##_buffer[_name##_stack_count]; \
+      |                              ^~~~~~~~~~~~~~~~~~~
+<scratch space>:9:1: note: expanded from here
+    9 | cuInfoArray_stack_count
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1850:2: note: read of non-const variable 'cuInfoArray_stack_count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1801:23: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1801 |         _type _name##_buffer[_name##_stack_count]; \
+      |                              ^
+<scratch space>:9:1: note: expanded from here
+    9 | cuInfoArray_stack_count
+      | ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1850:2: note: declared here
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1791:11: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1791 |         uint32_t _name##_stack_count = _actual_count ? _actual_count : 1; \
+      |                  ^
+<scratch space>:5:1: note: expanded from here
+    5 | cuInfoArray_stack_count
+      | ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1856:2: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1856 |         STACK_ALLOC_IF_SMALL(pint_t, cuStarts, countOfCUs, 1024);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1801:23: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1801 |         _type _name##_buffer[_name##_stack_count]; \
+      |                              ^~~~~~~~~~~~~~~~~~~
+<scratch space>:16:1: note: expanded from here
+   16 | cuStarts_stack_count
+      | ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1856:2: note: read of non-const variable 'cuStarts_stack_count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1801:23: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1801 |         _type _name##_buffer[_name##_stack_count]; \
+      |                              ^
+<scratch space>:16:1: note: expanded from here
+   16 | cuStarts_stack_count
+      | ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1856:2: note: declared here
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1791:11: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1791 |         uint32_t _name##_stack_count = _actual_count ? _actual_count : 1; \
+      |                  ^
+<scratch space>:12:1: note: expanded from here
+   12 | cuStarts_stack_count
+      | ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1872:2: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1872 |         STACK_ALLOC_IF_SMALL(typename CFISection<A>::CFI_Atom_Info, cfiArray, countOfCFIs, 1024);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1801:23: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1801 |         _type _name##_buffer[_name##_stack_count]; \
+      |                              ^~~~~~~~~~~~~~~~~~~
+<scratch space>:23:1: note: expanded from here
+   23 | cfiArray_stack_count
+      | ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1872:2: note: read of non-const variable 'cfiArray_stack_count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1801:23: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1801 |         _type _name##_buffer[_name##_stack_count]; \
+      |                              ^
+<scratch space>:23:1: note: expanded from here
+   23 | cfiArray_stack_count
+      | ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1872:2: note: declared here
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1791:11: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1791 |         uint32_t _name##_stack_count = _actual_count ? _actual_count : 1; \
+      |                  ^
+<scratch space>:19:1: note: expanded from here
+   19 | cfiArray_stack_count
+      | ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1878:2: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1878 |         STACK_ALLOC_IF_SMALL(uint8_t, ehBuffer, sectSize, 50*1024);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1801:23: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1801 |         _type _name##_buffer[_name##_stack_count]; \
+      |                              ^~~~~~~~~~~~~~~~~~~
+<scratch space>:30:1: note: expanded from here
+   30 | ehBuffer_stack_count
+      | ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1878:2: note: read of non-const variable 'ehBuffer_stack_count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1801:23: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1801 |         _type _name##_buffer[_name##_stack_count]; \
+      |                              ^
+<scratch space>:30:1: note: expanded from here
+   30 | ehBuffer_stack_count
+      | ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1878:2: note: declared here
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1791:11: note: expanded from macro 'STACK_ALLOC_IF_SMALL'
+ 1791 |         uint32_t _name##_stack_count = _actual_count ? _actual_count : 1; \
+      |                  ^
+<scratch space>:26:1: note: expanded from here
+   26 | ehBuffer_stack_count
+      | ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1899:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1899 |         pint_t cfiStartsArray[cfiStartsCount+cuLsdaCount];
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1899:24: note: read of non-const variable 'cfiStartsCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1879:11: note: declared here
+ 1879 |         uint32_t cfiStartsCount = 0;
+      |                  ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:2516:28: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2516 |         uint8_t machOSectsStorage[sizeof(MachOSectionAndSectionClass<P>)*(_machOSectionsCount+2)]; // also room for tentative-defs and absolute symbols
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1843:2: note: in instantiation of member function 'mach_o::relocatable::Parser<arm64>::makeSections' requested here
+ 1843 |         makeSections();
+      |         ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1022:26: note: in instantiation of member function 'mach_o::relocatable::Parser<arm64>::parse' requested here
+ 1022 |                                                                                                                                 return p.parse(opts);
+      |                                                                                                                                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:8032:48: note: in instantiation of member function 'mach_o::relocatable::Parser<arm64>::parse' requested here
+ 8032 |                                 return mach_o::relocatable::Parser<arm64>::parse(fileContent, fileLength, path, modTime, ordinal, opts);
+      |                                                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:2516:68: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 2516 |         uint8_t machOSectsStorage[sizeof(MachOSectionAndSectionClass<P>)*(_machOSectionsCount+2)]; // also room for tentative-defs and absolute symbols
+      |                                                                           ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:3924:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3924 |                                                                 char symName[nameLen+2];
+      |                                                                              ^~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:3693:9: note: in instantiation of member function 'mach_o::relocatable::Parser<arm64>::parseStabs' requested here
+ 3693 |                 this->parseStabs();
+      |                       ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:2055:8: note: in instantiation of member function 'mach_o::relocatable::Parser<arm64>::parseDebugInfo' requested here
+ 2055 |         this->parseDebugInfo();
+      |               ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:1022:26: note: in instantiation of member function 'mach_o::relocatable::Parser<arm64>::parse' requested here
+ 1022 |                                                                                                                                 return p.parse(opts);
+      |                                                                                                                                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:8032:48: note: in instantiation of member function 'mach_o::relocatable::Parser<arm64>::parse' requested here
+ 8032 |                                 return mach_o::relocatable::Parser<arm64>::parse(fileContent, fileLength, path, modTime, ordinal, opts);
+      |                                                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:3924:22: note: read of non-const variable 'nameLen' is not allowed in a constant expression
+ 3924 |                                                                 char symName[nameLen+2];
+      |                                                                              ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_relocatable_file.cpp:3923:13: note: declared here
+ 3923 |                                                                 int nameLen = colon - symString;
+      |                                                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:16: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  349 |                         char frname[strlen(leafName)+32];
+      |                                     ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:23: note: read of non-constexpr variable 'leafName' is not allowed in a constant expression
+  349 |                         char frname[strlen(leafName)+32];
+      |                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:348:16: note: declared here
+  348 |                         const char* leafName = lastSlash+1;
+      |                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:16: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  349 |                         char frname[strlen(leafName)+32];
+      |                                     ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:561:14: note: in instantiation of member function 'mach_o::dylib::File<x86_64>::File' requested here
+  561 |                 return new File<A>(fileContent, fileLength, path, mTime, ordinal, opts.flatNamespace(),
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:847:28: note: in instantiation of member function 'mach_o::dylib::Parser<x86_64>::parse' requested here
+  847 |                                 return Parser<x86_64>::parse(fileContent, fileLength, path, modTime, ordinal, opts, indirectDylib);
+      |                                                        ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:23: note: read of non-constexpr variable 'leafName' is not allowed in a constant expression
+  349 |                         char frname[strlen(leafName)+32];
+      |                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:348:16: note: declared here
+  348 |                         const char* leafName = lastSlash+1;
+      |                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:16: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  349 |                         char frname[strlen(leafName)+32];
+      |                                     ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:561:14: note: in instantiation of member function 'mach_o::dylib::File<x86>::File' requested here
+  561 |                 return new File<A>(fileContent, fileLength, path, mTime, ordinal, opts.flatNamespace(),
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:853:25: note: in instantiation of member function 'mach_o::dylib::Parser<x86>::parse' requested here
+  853 |                                 return Parser<x86>::parse(fileContent, fileLength, path, modTime, ordinal, opts, indirectDylib);
+      |                                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:23: note: read of non-constexpr variable 'leafName' is not allowed in a constant expression
+  349 |                         char frname[strlen(leafName)+32];
+      |                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:348:16: note: declared here
+  348 |                         const char* leafName = lastSlash+1;
+      |                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:395:18: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  395 |         char memberPath[strlen(this->path()) + strlen(memberName)+4];
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:474:31: note: in instantiation of member function 'archive::File<x86_64>::makeObjectFileForMember' requested here
+  474 |                         MemberState& state = this->makeObjectFileForMember(p);
+      |                                                    ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:290:10: note: in instantiation of member function 'archive::File<x86_64>::forEachAtom' requested here
+  290 | File<A>::File(const uint8_t fileContent[], uint64_t fileLength, const char* pth, time_t modTime, 
+      |          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:65:28: note: in instantiation of member function 'archive::File<x86_64>::File' requested here
+   65 |                                                                                                                          return new File<A>(fileContent, fileLength, path, mTime,
+      |                                                                                                                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:662:37: note: in instantiation of member function 'archive::Parser<x86_64>::parse' requested here
+  662 |                                 return archive::Parser<x86_64>::parse(fileContent, fileLength, path, modTime, ordinal, opts);
+      |                                                                 ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:395:25: note: use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  395 |         char memberPath[strlen(this->path()) + strlen(memberName)+4];
+      |                                ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:16: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  349 |                         char frname[strlen(leafName)+32];
+      |                                     ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:561:14: note: in instantiation of member function 'mach_o::dylib::File<arm>::File' requested here
+  561 |                 return new File<A>(fileContent, fileLength, path, mTime, ordinal, opts.flatNamespace(),
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:859:25: note: in instantiation of member function 'mach_o::dylib::Parser<arm>::parse' requested here
+  859 |                                 return Parser<arm>::parse(fileContent, fileLength, path, modTime, ordinal, opts, indirectDylib);
+      |                                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:23: note: read of non-constexpr variable 'leafName' is not allowed in a constant expression
+  349 |                         char frname[strlen(leafName)+32];
+      |                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:348:16: note: declared here
+  348 |                         const char* leafName = lastSlash+1;
+      |                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:395:18: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  395 |         char memberPath[strlen(this->path()) + strlen(memberName)+4];
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:474:31: note: in instantiation of member function 'archive::File<x86>::makeObjectFileForMember' requested here
+  474 |                         MemberState& state = this->makeObjectFileForMember(p);
+      |                                                    ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:290:10: note: in instantiation of member function 'archive::File<x86>::forEachAtom' requested here
+  290 | File<A>::File(const uint8_t fileContent[], uint64_t fileLength, const char* pth, time_t modTime, 
+      |          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:65:28: note: in instantiation of member function 'archive::File<x86>::File' requested here
+   65 |                                                                                                                          return new File<A>(fileContent, fileLength, path, mTime,
+      |                                                                                                                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:668:34: note: in instantiation of member function 'archive::Parser<x86>::parse' requested here
+  668 |                                 return archive::Parser<x86>::parse(fileContent, fileLength, path, modTime, ordinal, opts);
+      |                                                              ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:395:25: note: use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  395 |         char memberPath[strlen(this->path()) + strlen(memberName)+4];
+      |                                ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:395:18: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  395 |         char memberPath[strlen(this->path()) + strlen(memberName)+4];
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:474:31: note: in instantiation of member function 'archive::File<arm>::makeObjectFileForMember' requested here
+  474 |                         MemberState& state = this->makeObjectFileForMember(p);
+      |                                                    ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:290:10: note: in instantiation of member function 'archive::File<arm>::forEachAtom' requested here
+  290 | File<A>::File(const uint8_t fileContent[], uint64_t fileLength, const char* pth, time_t modTime, 
+      |          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:65:28: note: in instantiation of member function 'archive::File<arm>::File' requested here
+   65 |                                                                                                                          return new File<A>(fileContent, fileLength, path, mTime,
+      |                                                                                                                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:674:34: note: in instantiation of member function 'archive::Parser<arm>::parse' requested here
+  674 |                                 return archive::Parser<arm>::parse(fileContent, fileLength, path, modTime, ordinal, opts);
+      |                                                              ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:395:25: note: use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  395 |         char memberPath[strlen(this->path()) + strlen(memberName)+4];
+      |                                ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:16: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  349 |                         char frname[strlen(leafName)+32];
+      |                                     ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:561:14: note: in instantiation of member function 'mach_o::dylib::File<arm64>::File' requested here
+  561 |                 return new File<A>(fileContent, fileLength, path, mTime, ordinal, opts.flatNamespace(),
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:865:27: note: in instantiation of member function 'mach_o::dylib::Parser<arm64>::parse' requested here
+  865 |                                 return Parser<arm64>::parse(fileContent, fileLength, path, modTime, ordinal, opts, indirectDylib);
+      |                                                       ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:349:23: note: read of non-constexpr variable 'leafName' is not allowed in a constant expression
+  349 |                         char frname[strlen(leafName)+32];
+      |                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/macho_dylib_file.cpp:348:16: note: declared here
+  348 |                         const char* leafName = lastSlash+1;
+      |                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:395:18: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  395 |         char memberPath[strlen(this->path()) + strlen(memberName)+4];
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:474:31: note: in instantiation of member function 'archive::File<arm64>::makeObjectFileForMember' requested here
+  474 |                         MemberState& state = this->makeObjectFileForMember(p);
+      |                                                    ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:290:10: note: in instantiation of member function 'archive::File<arm64>::forEachAtom' requested here
+  290 | File<A>::File(const uint8_t fileContent[], uint64_t fileLength, const char* pth, time_t modTime, 
+      |          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:65:28: note: in instantiation of member function 'archive::File<arm64>::File' requested here
+   65 |                                                                                                                          return new File<A>(fileContent, fileLength, path, mTime,
+      |                                                                                                                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:680:36: note: in instantiation of member function 'archive::Parser<arm64>::parse' requested here
+  680 |                                 return archive::Parser<arm64>::parse(fileContent, fileLength, path, modTime, ordinal, opts);
+      |                                                                ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/parsers/archive_file.cpp:395:25: note: use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  395 |         char memberPath[strlen(this->path()) + strlen(memberName)+4];
+      |                                ^
+4 warnings generated.
+[  2%] Generating include/darlingserver/rpc.h, internal-include/darlingserver/rpc.internal.h, src/rpc.c
+[  2%] Built target generate_dserver_rpc_wrappers
+[  2%] Building C object src/startup/CMakeFiles/rtsig.dir/rtsig.c.o
+[  2%] Linking C executable rtsig
+[  2%] Built target rtsig
+[  2%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/Options.cpp.o
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:836:20: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  836 |         char possiblePath[strlen(dir)+strlen(rootName)+strlen(format)+8];
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:836:27: note: function parameter 'dir' with unknown value cannot be used in a constant expression
+  836 |         char possiblePath[strlen(dir)+strlen(rootName)+strlen(format)+8];
+      |                                  ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:834:60: note: declared here
+  834 | bool Options::checkForFile(const char* format, const char* dir, const char* rootName, FileInfo& result) const
+      |                                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:931:12: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  931 |         char temp[strlen(frameworkName)+1];
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:931:19: note: function parameter 'frameworkName' with unknown value cannot be used in a constant expression
+  931 |         char temp[strlen(frameworkName)+1];
+      |                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:927:54: note: declared here
+  927 | Options::FileInfo Options::findFramework(const char* frameworkName) const
+      |                                                      ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:1269:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1269 |                         char realFileOfPaths[realFileOfPathsLen+1];
+      |                                              ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:1269:25: note: read of non-const variable 'realFileOfPathsLen' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:1268:8: note: declared here
+ 1268 |                         int realFileOfPathsLen = comma-fileOfPaths;
+      |                             ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:1293:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1293 |                         char builtPath[strlen(prefix)+strlen(path)+2];
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:1293:26: note: read of non-constexpr variable 'prefix' is not allowed in a constant expression
+ 1293 |                         char builtPath[strlen(prefix)+strlen(path)+2];
+      |                                               ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:1262:14: note: declared here
+ 1262 |         const char* prefix = NULL;
+      |                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:1384:12: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1384 |         char buff[strlen(file)+strlen(symbol)+2];
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:1384:19: note: function parameter 'file' with unknown value cannot be used in a constant expression
+ 1384 |         char buff[strlen(file)+strlen(symbol)+2];
+      |                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:1374:84: note: declared here
+ 1374 | bool Options::SetWithWildcards::containsWithPrefix(const char* symbol, const char* file, bool& wildCardMatch) const
+      |                                                                                    ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:2783:21: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2783 |                                         char fixedPath[strlen(fFinalName)+1];
+      |                                                        ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:2783:28: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 2783 |                                         char fixedPath[strlen(fFinalName)+1];
+      |                                                               ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:4339:18: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4339 |                                 char newPath[libDirLen + sdkDirLen+4];
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:4339:18: note: initializer of 'libDirLen' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:4335:14: note: declared here
+ 4335 |                         const int libDirLen = strlen(libDir);
+      |                                   ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:4393:18: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4393 |                                 char newPath[frameworkDirLen + sdkDirLen+4];
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:4393:18: note: initializer of 'frameworkDirLen' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Options.cpp:4389:14: note: declared here
+ 4389 |                         const int frameworkDirLen = strlen(frameworkDir);
+      |                                   ^
+5 warnings generated.
+[  2%] Building C object src/external/darlingserver/CMakeFiles/darlingserver_dc_codesign.dir/src/codesign/dc_codesign.c.o
+[  2%] Building C object src/external/darlingserver/CMakeFiles/darlingserver_dc_codesign.dir/src/codesign/dc_entitlements.c.o
+[  2%] Linking C static library libdarlingserver_dc_codesign.a
+[  2%] Built target darlingserver_dc_codesign
+[  2%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/Resolver.cpp.o
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Resolver.cpp:1353:14: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1353 |                         char temp[strlen(name)+16];
+      |                                   ^~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Resolver.cpp:1353:21: note: function parameter 'name' with unknown value cannot be used in a constant expression
+ 1353 |                         char temp[strlen(name)+16];
+      |                                          ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Resolver.cpp:1346:30: note: declared here
+ 1346 |         bool operator()(const char* name) const {
+      |                                     ^
+1 warning generated.
+[  2%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/ld.cpp.o
+8 warnings generated.
+[  2%] [BISON][MyParser] Building parser with bison 3.8.2
+[  2%] [FLEX][MyScanner] Building scanner with flex 2.6.4
+[  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/error.c.o
+[  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/global.c.o
+[  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/header.c.o
+[  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/mig.c.o
+[  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/routine.c.o
+42 warnings generated.
+[  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/server.c.o
+[  2%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_recv_test.dir/host/message_recv_test.cpp.o
+[  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/statement.c.o
+[  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/string.c.o
+[  3%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/type.c.o
+[  3%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/user.c.o
+[  3%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_recv_test.dir/__/src/message.cpp.o
+[  3%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/utils.c.o
+[  3%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_recv_reuse_test.dir/host/message_recv_reuse_test.cpp.o
+[  3%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/darling/src/xtracemig.c.o
+/home/runner/work/darling/darling/src/external/bootstrap_cmds/darling/src/xtracemig.c:207:20: warning: passing arguments to 'WriteLogDefines' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  207 |     WriteLogDefines(file, "MACH_MSG_LOG_USER");
+      |                    ^
+/home/runner/work/darling/darling/src/external/bootstrap_cmds/darling/src/xtracemig.c:233:28: warning: passing arguments to 'WriteIdentificationString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  233 |   WriteIdentificationString(file);
+      |                            ^
+2 warnings generated.
+[  3%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/parser.c.o
+[  3%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/lexer.c.o
+[  3%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_recv_reuse_test.dir/__/src/message.cpp.o
+[  3%] Linking C executable migcom
+[  3%] Built target migcom
+[  3%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/Snapshot.cpp.o
+[  3%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_recv_test.dir/host/log_stub.cpp.o
+[  3%] Linking CXX executable dserver_message_recv_test
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Snapshot.cpp:556:26: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  556 |                 char buf[64+strlen(name)];
+      |                          ^~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Snapshot.cpp:556:36: note: function parameter 'name' with unknown value cannot be used in a constant expression
+  556 |                 char buf[64+strlen(name)];
+      |                                    ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/Snapshot.cpp:507:74: note: declared here
+  507 | void Snapshot::recordDylibSymbol(ld::dylib::File* dylibFile, const char *name)
+      |                                                                          ^
+[  3%] Built target dserver_message_recv_test
+[  3%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/branch_island.cpp.o
+[  3%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_recv_reuse_test.dir/host/log_stub.cpp.o
+1 warning generated.
+[  3%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_send_test.dir/host/message_send_test.cpp.o
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/branch_island.cpp:489:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  489 |     AtomToIsland* regionsMap[kIslandRegionsCount];
+      |                              ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/branch_island.cpp:489:30: note: initializer of 'kIslandRegionsCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/branch_island.cpp:485:12: note: declared here
+  485 |         const int kIslandRegionsCount = branchIslandInsertionPoints.size();
+      |                   ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/branch_island.cpp:490:27: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  490 |         uint64_t regionAddresses[kIslandRegionsCount];
+      |                                  ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/branch_island.cpp:490:27: note: initializer of 'kIslandRegionsCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/branch_island.cpp:485:12: note: declared here
+  485 |         const int kIslandRegionsCount = branchIslandInsertionPoints.size();
+      |                   ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/branch_island.cpp:491:47: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  491 |         std::vector<const ld::Atom*>* regionsIslands[kIslandRegionsCount];
+      |                                                      ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/branch_island.cpp:491:47: note: initializer of 'kIslandRegionsCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/branch_island.cpp:485:12: note: declared here
+  485 |         const int kIslandRegionsCount = branchIslandInsertionPoints.size();
+      |                   ^
+[  3%] Linking CXX executable dserver_message_recv_reuse_test
+[  3%] Built target dserver_message_recv_reuse_test
+[  3%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/compact_unwind.cpp.o
+[  3%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_send_test.dir/__/src/message.cpp.o
+3 warnings generated.
+[  3%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/code_dedup.cpp.o
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  186 |         const ld::Atom* secondLevelFirstFuncs[pageCount*3];
+      |                                               ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: note: initializer of 'pageCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  187 |         uint8_t* secondLevelPagesStarts[pageCount*3];
+      |                                         ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: note: initializer of 'pageCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  186 |         const ld::Atom* secondLevelFirstFuncs[pageCount*3];
+      |                                               ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:930:23: note: in instantiation of member function 'ld::passes::compact_unwind::UnwindInfoAtom<x86_64>::UnwindInfoAtom' requested here
+  930 |                         state.addAtom(*new UnwindInfoAtom<x86_64>(entries, ehFrameSize));
+      |                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: note: initializer of 'pageCount' is not a constant expression
+  186 |         const ld::Atom* secondLevelFirstFuncs[pageCount*3];
+      |                                               ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  187 |         uint8_t* secondLevelPagesStarts[pageCount*3];
+      |                                         ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: note: initializer of 'pageCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  186 |         const ld::Atom* secondLevelFirstFuncs[pageCount*3];
+      |                                               ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:935:23: note: in instantiation of member function 'ld::passes::compact_unwind::UnwindInfoAtom<x86>::UnwindInfoAtom' requested here
+  935 |                         state.addAtom(*new UnwindInfoAtom<x86>(entries, ehFrameSize));
+      |                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: note: initializer of 'pageCount' is not a constant expression
+  186 |         const ld::Atom* secondLevelFirstFuncs[pageCount*3];
+      |                                               ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  187 |         uint8_t* secondLevelPagesStarts[pageCount*3];
+      |                                         ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: note: initializer of 'pageCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  186 |         const ld::Atom* secondLevelFirstFuncs[pageCount*3];
+      |                                               ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:940:23: note: in instantiation of member function 'ld::passes::compact_unwind::UnwindInfoAtom<arm64>::UnwindInfoAtom' requested here
+  940 |                         state.addAtom(*new UnwindInfoAtom<arm64>(entries, ehFrameSize));
+      |                                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: note: initializer of 'pageCount' is not a constant expression
+  186 |         const ld::Atom* secondLevelFirstFuncs[pageCount*3];
+      |                                               ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  187 |         uint8_t* secondLevelPagesStarts[pageCount*3];
+      |                                         ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: note: initializer of 'pageCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  186 |         const ld::Atom* secondLevelFirstFuncs[pageCount*3];
+      |                                               ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:946:24: note: in instantiation of member function 'ld::passes::compact_unwind::UnwindInfoAtom<arm>::UnwindInfoAtom' requested here
+  946 |                                 state.addAtom(*new UnwindInfoAtom<arm>(entries, ehFrameSize));
+      |                                                    ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:186:40: note: initializer of 'pageCount' is not a constant expression
+  186 |         const ld::Atom* secondLevelFirstFuncs[pageCount*3];
+      |                                               ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  187 |         uint8_t* secondLevelPagesStarts[pageCount*3];
+      |                                         ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:187:34: note: initializer of 'pageCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/compact_unwind.cpp:169:21: note: declared here
+  169 |         const unsigned int pageCount = ((uniqueEntries.size() - 1)/entriesPerRegularPage) + 2;
+      |                            ^
+5 warnings generated.
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_direct_send_test.dir/host/message_direct_send_test.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_send_test.dir/host/log_stub.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_direct_send_test.dir/__/src/message.cpp.o
+[  4%] Linking CXX executable dserver_message_send_test
+10 warnings generated.
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/got.cpp.o
+[  4%] Built target dserver_message_send_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_direct_send_test.dir/host/log_stub.cpp.o
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/inits.cpp.o
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/thread_starts.cpp.o
+[  4%] Linking CXX executable dserver_message_direct_send_test
+[  4%] Built target dserver_message_direct_send_test
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/tlvp.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_credentials_test.dir/host/message_credentials_test.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_workqueue_inline_test.dir/host/workqueue_inline_test.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_credentials_test.dir/__/src/message.cpp.o
+[  4%] Building CXX o

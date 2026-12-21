@@ -1,0 +1,37 @@
+Including component: cli
+Including component: system
+Including component: core
+Python 2 not available; bytecode compilation is disabled
+-- Found dsymutil: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/dsymutil
+-- Swift toolchain: disabled by SWIFT_TOOLCHAIN=OFF; the Swift SDK overlays will not be built
+-- Compiler include path detected as /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include/
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.9") found components: Crypto
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.5.9", minimum required is "3") found components: Crypto
+-- PipeWire backends: disabled (untested and known to be broken; -DENABLE_PIPEWIRE=ON builds them)
+-- Found Python3: /usr/bin/python3.13 (found version "3.13.5") found components: Interpreter
+-- Foundation: no Swift toolchain, so no Swift overlay to re-export
+-- Found Python3: /usr/bin/python3.13 (found suitable version "3.13.5", minimum required is "3.7") found components: Interpreter
+-- Configuring done (18.2s)
+-- Generating done (8.5s)
+-- Build files have been written to: /workspace/scratch/77906fa79d60/normal-cli-build
+[  0%] Built target rtsig
+[  0%] Built target libsimple_darlingserver
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target darlingserver_dc_codesign
+[  0%] Built target rtsig_h
+[  0%] Built target migcom
+[  0%] Built target migexe
+[ 50%] Built target kernel_mig_generate
+[100%] Built target darlingserver_duct_tape
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/server.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/darlingserver.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/call.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/logging.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/thread.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/kqchan.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/async-writer.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/image-generation.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/run-mode.cpp.o
+[100%] Linking CXX executable darlingserver
+[100%] Built target darlingserver
+gmake: *** No rule to make target 'dserver_protected_generation_test'.  Stop.

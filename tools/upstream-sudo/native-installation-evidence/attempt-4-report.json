@@ -1,0 +1,105 @@
+{
+  "build": {
+    "binary_sha256": "c08ed0274ce087031a13dc2f27f19bccd1afd2810b311780939977d76a0a2c7a",
+    "command": [
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O1",
+      "-g",
+      "-D_FORTIFY_SOURCE=3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/runner/work/darling/darling/src/external/darlingserver/internal-include",
+      "-DINSTALLATION_FIXTURE_INC=\"/home/runner/work/_temp/installation-protection-47046407297-1/fixture.inc\"",
+      "-DSTARTUP_HELPERS_INC=\"/home/runner/work/_temp/installation-protection-47046407297-1/startup.inc\"",
+      "/home/runner/work/darling/darling/tools/upstream-sudo/installation-protection/probe.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/guest-metadata.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/protected-installation.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/startup-directories.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/filesystem-object.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/utility.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/prefix-setup.cpp",
+      "-lcrypto",
+      "-o",
+      "/home/runner/work/_temp/installation-protection-47046407297-1/probe"
+    ],
+    "fixture_bytes_sha256": "4dc5db6ab585bb76048fffc5aa365cf83f876a0a06ba96ea39cfa05ffdff8c44",
+    "startup_helpers_sha256": "0f21b1e3bfbec6f8009528c1b379d6aa1b3a8855d0ca9d609321e982386fbf5e"
+  },
+  "cleanup_established": false,
+  "command": [
+    "/usr/bin/sudo",
+    "-n",
+    "--",
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "70",
+    "/home/runner/work/_temp/installation-protection-47046407297-1/probe",
+    "1001",
+    "1001"
+  ],
+  "context": {
+    "attempt": "1",
+    "cmake_executable": "/usr/bin/cmake",
+    "event_sha256": "7ed7239b77b86b523f183acb390761380772202f2fbd05112c1413467094e6e7",
+    "kernel": "7.0.0-1020-azure",
+    "kernel_observation": {
+      "machine": "x86_64",
+      "release": "7.0.0-1020-azure",
+      "system": "Linux",
+      "version": "#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026"
+    },
+    "native_gid": 1001,
+    "native_uid": 1001,
+    "ref": "refs/heads/test/sudo-installation-protection",
+    "repository": "burdettadam/darling",
+    "run_id": "47046407297",
+    "runner": "ubuntu-26.04"
+  },
+  "errors": [],
+  "log_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.jsonl": "a1d89a1517916b91289ba63e1caefc0e96fd6a907d069b8dcfc4cb04bd83fe40",
+    "native.stderr": "8bc72b4d3587db978bc57c41274223a9befa80e62ff9c83f56b46307505d1566",
+    "producer.log": "59ce934416a9eb6aeee6dffcee0a0bd63d3be6576682bd6e22437d9ca7c8b7ae"
+  },
+  "missing_required_receipts": [
+    "all-native-children-reaped",
+    "cleanup",
+    "conflicting-held-hardlink-declarations",
+    "declared-child-through-writable-directory",
+    "kernel-overlay-capture",
+    "native-installation-protection",
+    "ordinary-owned-catalog",
+    "ordinary-owned-payload-node",
+    "protected-root-snapshot-and-final-directory",
+    "writable-catalog-directory",
+    "writable-intermediate-parent",
+    "writable-lower-root"
+  ],
+  "native_execution": "STARTED",
+  "observations": [
+    {
+      "errno": 0,
+      "event": "native-installation-protection",
+      "result": "FAIL"
+    }
+  ],
+  "production_protected_snapshot_observed": false,
+  "qualification": {
+    "credential_transition_qualified": false,
+    "fork_boundary_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_ownership_activation_qualified": false,
+    "installation_freshness_qualified": false,
+    "native_payload_immutable": false,
+    "prefix_migration_qualified": false,
+    "set_id_exec_qualified": false
+  },
+  "result": "FAIL",
+  "stage": "native-execution",
+  "status": 1
+}
+

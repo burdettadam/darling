@@ -1,0 +1,32 @@
+{
+  "base_root": "c821a3eafb2951322096f9d6fedee3bcbda4f176",
+  "files": {
+    "component-after.log": {
+      "bytes": 118,
+      "sha256": "d0a454e1ba5c276de79e83e35375dd4a5d75b2cfcc39f29a805b28103fc83983"
+    },
+    "component-before.log": {
+      "bytes": 3509,
+      "sha256": "d63be783abbd4225524f41802401e83520f308ae4e90c82d2e8024583c007b64"
+    },
+    "component-repair.patch": {
+      "bytes": 9450,
+      "sha256": "79e732dbaebdd5007c68429b34861bbe8ea8a43a5dd3a30bd19b7954a0778a2b"
+    },
+    "mdns-source/CMakeLists.txt": {
+      "bytes": 1595,
+      "sha256": "7ab18152d84e9a31c29b690b6842a07e3d702eb54ff3544270d5507b62bd11fc"
+    }
+  },
+  "format": 1,
+  "mDNSResponder": "3db63f1438ed0c9b987edef87f4926af182486b0",
+  "qualification": "Private native CMake installation fixture; actual wrapper component selection/generation/install/metadata. Mach-O compilation is substituted; full CI core build and guest execution remain required.",
+  "regression_after": {
+    "failures": 0,
+    "tests": 18
+  },
+  "regression_before": {
+    "failures": 5,
+    "tests": 2
+  }
+}

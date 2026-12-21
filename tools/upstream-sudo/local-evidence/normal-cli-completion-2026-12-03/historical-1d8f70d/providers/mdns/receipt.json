@@ -1,0 +1,100 @@
+{
+  "time_utc": "2026-12-03T17:51:24.553528+00:00",
+  "path": "src/external/mDNSResponder",
+  "pin": "7e38ef562b4f3d41bffabb3e30d844d8042d3bbd",
+  "url": "https://github.com/darlinghq/darling-mDNSResponder.git",
+  "source_trigger": "full-normal-cli-1d8f70d-attempt-5: Libinfo info-dns missing dns_sd.h",
+  "commands": [
+    [
+      "git",
+      "init",
+      "--quiet",
+      "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/mDNSResponder"
+    ],
+    [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/darlinghq/darling-mDNSResponder.git"
+    ],
+    [
+      "git",
+      "config",
+      "core.sparseCheckout",
+      "true"
+    ],
+    [
+      "git",
+      "fetch",
+      "--quiet",
+      "--filter=blob:none",
+      "--no-tags",
+      "--depth=1",
+      "origin",
+      "7e38ef562b4f3d41bffabb3e30d844d8042d3bbd"
+    ],
+    [
+      "git",
+      "checkout",
+      "--quiet",
+      "--detach",
+      "7e38ef562b4f3d41bffabb3e30d844d8042d3bbd"
+    ]
+  ],
+  "sparse": true,
+  "sparse_patterns": [
+    "/mDNSShared/*.h",
+    "/.gitmodules",
+    "/.gitattributes",
+    "/LICENSE*",
+    "/COPYING*",
+    "/README*"
+  ],
+  "code_changes": false,
+  "optional_components_enabled": false,
+  "lfs_payloads_requested": false,
+  "system_installation": false,
+  "guest_execution": false,
+  "completed": true,
+  "head": "7e38ef562b4f3d41bffabb3e30d844d8042d3bbd",
+  "tree": "719e50408a1a00ca0a254266ac38c2ec98ba6b18",
+  "status": "",
+  "materialized_tracked_files": 16,
+  "materialized_paths": [
+    "LICENSE",
+    "README.apple.txt",
+    "README.md",
+    "mDNSShared/ClientRequests.h",
+    "mDNSShared/CommonServices.h",
+    "mDNSShared/DebugServices.h",
+    "mDNSShared/GenLinkedList.h",
+    "mDNSShared/PlatformCommon.h",
+    "mDNSShared/dns_sd.h",
+    "mDNSShared/dns_sd_internal.h",
+    "mDNSShared/dns_sd_private.h",
+    "mDNSShared/dnsextd.h",
+    "mDNSShared/dnssd_clientstub_apple.h",
+    "mDNSShared/dnssd_ipc.h",
+    "mDNSShared/mDNSFeatures.h",
+    "mDNSShared/uds_daemon.h"
+  ],
+  "lfs_filter_paths": [],
+  "sdk_links": [
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dns_sd.h",
+      "target": "../../../../../../../../src/external/mDNSResponder/mDNSShared/dns_sd.h",
+      "resolved": "src/external/mDNSResponder/mDNSShared/dns_sd.h",
+      "sha256": "096611ffb045f3a8f58a6126f7d66c446b26145d6226a233d17f98528aed0c6b"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dns_sd_private.h",
+      "target": "../../../../../../../../src/external/mDNSResponder/mDNSShared/dns_sd_private.h",
+      "resolved": "src/external/mDNSResponder/mDNSShared/dns_sd_private.h",
+      "sha256": "c2d04ab488cc9e352ba917d7ed2227311ce7fa7335a91f5da069c5df858eb226"
+    }
+  ],
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "root_status": "",
+  "seconds": 16.864
+}

@@ -1,0 +1,47 @@
+{
+  "revision": "c5f028e79402a8155c0c9f30e13d1a9788228465",
+  "files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-object.hpp",
+      "sha256": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+      "bytes": 2957
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "sha256": "b475ad3fe170747d4d864d364e3590b83e409dbcf33f5a97fcbdbdbb8a05b4e9",
+      "bytes": 2801
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-path-context.hpp",
+      "sha256": "401d95a3a274609f788a4ced518a0c07fffbb3237480b07adc61495161b7d8cb",
+      "bytes": 985
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "sha256": "f023db193ece5916d0a6ea829a3cad4754393a67d1f9d6b94889c4d0725100a0",
+      "bytes": 6540
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "sha256": "3e78e044b3e5c9b26a1c3fa5cd5ebd64e866225306ded6a94446ed4eb0f3f071",
+      "bytes": 3624
+    },
+    {
+      "path": "internal-include/darlingserver/utility.hpp",
+      "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+      "bytes": 452
+    }
+  ],
+  "command": [
+    "c++",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fsyntax-only",
+    "-I/workspace/scratch/4f20db6481f9/filesystem-path-enum-evidence/baseline/internal-include",
+    "/workspace/scratch/4f20db6481f9/filesystem-path-enum-evidence/combined-headers.cpp"
+  ],
+  "exit_code": 1,
+  "classification": "compile-time combined-header regression, not a runtime failure"
+}

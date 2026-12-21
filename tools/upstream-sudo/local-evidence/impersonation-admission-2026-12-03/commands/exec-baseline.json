@@ -1,0 +1,11 @@
+{
+  "command": [
+    "sh",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-exec-attempts.sh",
+    "c++",
+    "/workspace/scratch/4f20db6481f9/impersonation-admission-evidence/baseline"
+  ],
+  "environment": {},
+  "exit_code": 0,
+  "seconds": 5.052736674002517
+}

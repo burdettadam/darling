@@ -1,0 +1,35 @@
+{
+  "sha": "769103c4834a25f42d2e36be0c8b385f57f9b923",
+  "node_id": "C_kwDOWC_BQ9oAKDc2OTEwM2M0ODM0YTI1ZjQyZDJlMzZiZTBjOGIzODVmNTdmOWI5MjM",
+  "url": "https://api.github.com/repos/burdettadam/darlingserver/git/commits/769103c4834a25f42d2e36be0c8b385f57f9b923",
+  "html_url": "https://github.com/burdettadam/darlingserver/commit/769103c4834a25f42d2e36be0c8b385f57f9b923",
+  "author": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T19:37:33Z"
+  },
+  "committer": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T19:37:33Z"
+  },
+  "tree": {
+    "sha": "a5b70cea02377ec0be36319d38b3737e163cad20",
+    "url": "https://api.github.com/repos/burdettadam/darlingserver/git/trees/a5b70cea02377ec0be36319d38b3737e163cad20"
+  },
+  "message": "filesystem: retain shared open descriptions and finite image pins\n\nShare regular-file offset and append status across internal duplicated handles,\nkeep per-handle close-on-exec state separate, and report actual short-write\nprogress even when subsequent accounting fails. Preserve task admission and\nretire native references outside Process/Thread locks.\n\nShare exact immutable object pins only for typed read-only image authorities,\nrelease them on confirmed close, and check actual complete native keys before\nselection. Bound images at 16,384 namespace entries and 16,385 objects with a\n32 MiB record ceiling; keep real descriptor exhaustion fail-closed.\n\nValidation: 218 ordinary and ASan/UBSan open-description controls; 57 final\nimage-authority sanitizer cases; composed 56-driver host and 76-control\nacceptance suites; actual Clang CMake/production compilation gates. Preserve\nfailed predecessor and close-lifetime controls in the matching root evidence.\nNo public routing, guest activation, fork/exec inheritance or runtime\nqualification is claimed.\n\nProvenance: public API contracts/standards and actual host observations. No\nrestricted source or Apple binary inspection. AI-assisted implementation,\nreview and tests.",
+  "parents": [
+    {
+      "sha": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+      "url": "https://api.github.com/repos/burdettadam/darlingserver/git/commits/e71d4d8961414a502c8034f5d9ea3185465753c5",
+      "html_url": "https://github.com/burdettadam/darlingserver/commit/e71d4d8961414a502c8034f5d9ea3185465753c5"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

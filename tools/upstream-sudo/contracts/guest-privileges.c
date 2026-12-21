@@ -38,6 +38,22 @@ static void check(bool passed, const char *description)
     printf("%s: %s\n", passed ? "PASS" : "FAIL", description);
 }
 
+/* Log the actual history separately from the matrix expectation. An
+ * unexpected entry value can persist through an otherwise unchanged call. */
+static int observe_taint(const char *point, bool expected)
+{
+    int actual = issetugid();
+    printf("TAINT point=%s observed=%d expected=%d\n", point, actual, expected ? 1 : 0);
+    return actual;
+}
+
+static void check_taint_after(const char *point, bool expected, int before, const char *description)
+{
+    int after = observe_taint(point, expected);
+    check(after == (expected ? 1 : 0), "taint matches the executable's expected state after rejection");
+    check(after == before, description);
+}
+
 static void check_ids(uid_t ruid, uid_t euid, gid_t rgid, gid_t egid)
 {
     printf("Observed IDs: ruid=%ju euid=%ju rgid=%ju egid=%ju\n",
@@ -151,7 +167,7 @@ int main(int argc, char **argv)
         mode |= S_ISGID;
 
     check_ids(ruid, euid, rgid, egid);
-    check(issetugid() == (tainted ? 1 : 0),
+    check(observe_taint("entry", tainted) == (tainted ? 1 : 0),
         "issetugid reports the executable's privilege transition");
     check_file(argv[0], mode);
     check_file(argv[6], 0400);
@@ -164,35 +180,38 @@ int main(int argc, char **argv)
     check_read(argv[7], false);
     check_native_child(argv[8], argv[9], argv[10]);
 
+    int before = observe_taint("before-exec", tainted);
     errno = 0;
     execv("", missing_arguments);
     error = errno;
     check(error == ENOENT, "failed exec reports ENOENT");
     check_ids(ruid, euid, rgid, egid);
-    check(issetugid() == (tainted ? 1 : 0), "failed exec preserves taint state");
+    check_taint_after("after-exec", tainted, before, "failed exec preserves taint state");
 
     /* A temporary drop must preserve saved IDs and must not authorize a third ID. */
     check(seteuid(ruid) == 0, "effective UID can be dropped to the real UID");
     check_ids(ruid, ruid, rgid, egid);
     unrelated_uid = ruid == 1 ? 2 : 1;
+    before = observe_taint("before-uid", tainted);
     errno = 0;
     result = seteuid(unrelated_uid);
     error = errno;
     check(result == -1 && error == EPERM,
         "unprivileged effective-UID change to an unrelated UID is rejected");
     check_ids(ruid, ruid, rgid, egid);
-    check(issetugid() == (tainted ? 1 : 0), "rejected UID change preserves taint state");
+    check_taint_after("after-uid", tainted, before, "rejected UID change preserves taint state");
 
     check(setegid(rgid) == 0, "effective GID can be dropped to the real GID");
     check_ids(ruid, ruid, rgid, rgid);
     unrelated_gid = rgid == 1 ? 2 : 1;
+    before = observe_taint("before-gid", tainted);
     errno = 0;
     result = setegid(unrelated_gid);
     error = errno;
     check(result == -1 && error == EPERM,
         "unprivileged effective-GID change to an unrelated GID is rejected");
     check_ids(ruid, ruid, rgid, rgid);
-    check(issetugid() == (tainted ? 1 : 0), "rejected GID change preserves taint state");
+    check_taint_after("after-gid", tainted, before, "rejected GID change preserves taint state");
     check(setegid(egid) == 0, "saved effective GID can be restored without root UID");
     check_ids(ruid, ruid, rgid, egid);
     check(seteuid(euid) == 0, "saved effective UID can be restored");

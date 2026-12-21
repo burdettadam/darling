@@ -1,0 +1,180 @@
+{
+  "kind": "independent-xcselect-tool-metadata-review",
+  "status": "APPROVED",
+  "blocking_findings": [],
+  "root_predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "working_predecessor": {
+    "exact_git_blobs": 47,
+    "reviewed_five_tool_overlays": 5,
+    "total_inputs": 52,
+    "all_origins_independently_verified": true
+  },
+  "evidence": {
+    "results": {
+      "path": "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/results.json",
+      "sha256": "e5600cf7a2fa88d4344bcdd5706721e43d805b022ead4a62cc2b5932d6cd5358"
+    },
+    "scope": {
+      "path": "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/scope.json",
+      "sha256": "dc582012200889791debb91ad72e8a2740f566498ed04fa772cc7ff13a08e2c7"
+    },
+    "index": {
+      "path": "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/index.json",
+      "sha256": "ff9d6cc5eb3bcd2044b7e4c3cb348dc6afb1ff168756c78b14182256970c9b0d",
+      "file_count": 179,
+      "total_bytes": 1736513,
+      "all_hashes_sizes_valid": true,
+      "no_unindexed_payloads": true
+    }
+  },
+  "approved_files": [
+    {
+      "path": "src/xcselect/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 2449,
+      "before_sha256": "fad085ad30adaa3061cd20505c0a5bb5b26a4bc552a9ef587b92c6de92087a4b",
+      "after_bytes": 3475,
+      "after_sha256": "bccd9e91e23a762c3c95f19607b70a97b1db384855ed4adcc13d4a9570e59d16",
+      "added_lines": 23,
+      "removed_lines": 5
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "status": "modified",
+      "before_bytes": 90450,
+      "before_sha256": "fe3e5726477800b87720b8c81be9fead1b672038b315114f9d00321c1eea5c83",
+      "after_bytes": 101715,
+      "after_sha256": "7c1353b72fa91de332d4be244282f7725ab99fbf3e764cf81f4d5878df016cb9",
+      "added_lines": 172,
+      "removed_lines": 0
+    },
+    {
+      "path": "tools/install/xcselect-tool-metadata.md",
+      "status": "new",
+      "before_bytes": 0,
+      "before_sha256": null,
+      "after_bytes": 2437,
+      "after_sha256": "9687cd59d4bdb5f47d8424ecf71bfbfa1972be539090b3ab886c440e0947d728",
+      "added_lines": 41,
+      "removed_lines": 0
+    }
+  ],
+  "reviewed_contracts": [
+    "The real src/CMakeLists.txt adds xcselect only inside COMPONENT_cli with default cli ownership. Explicit cli on these install/declaration/link clauses preserves that selected producer contract.",
+    "The 100 shim source names and OUTPUT_NAME properties remain unchanged; metadata uses installed names rather than internal _shim targets. The 86/14 group split and llvm-g++/llvm-gcc regular-file status are preserved.",
+    "The existing xcselect library/target-definition prefix is byte-identical. This unit adds exactly 103 guest regular executable-policy records 0:0/0755 and two 0:0/0777 literal symlinks (cc->clang, c++->clang++).",
+    "All 103 regular paths independently match the exact 1d8 configured installation inventory and cli component. Both link targets match source and archived generated installation commands. No native UID/GID/mode is inferred into guest policy.",
+    "Core already owns usr, usr/bin, usr/libexec and usr/libexec/darling. This producer adds no ancestor, global deduplication or DeveloperCLT declaration. Duplicate physical declarations remain errors.",
+    "Actual component-selected install controls retain the producer add_shim function, output-name properties, complete lists, install forms, installer payload and aliases. Only tool compilation/linking is replaced by a tiny ordinary native stand-in, producing independent files; no installed payload is executed.",
+    "The complete 147-entry fixture combines the 105 records with 42 existing core entries and checks actual inventory/content bindings. Unknown files, equivalent-but-different link text, changed installer bytes and CLI-only missing selected ancestors are refused. All runtime/native-protection qualification flags remain false."
+  ],
+  "validation": {
+    "current": {
+      "methods": 65,
+      "passed": 65,
+      "seconds": 34.232,
+      "stable_inputs": 53,
+      "all_archived_and_live_hashes_verified": true
+    },
+    "prior_controls": {
+      "methods": 60,
+      "functions_and_helpers": 84,
+      "all_ASTs_unchanged": true
+    },
+    "predecessor": {
+      "methods": 3,
+      "expected_assertion_failures": 4,
+      "errors": 0,
+      "seconds": 3.979,
+      "meaning": "Two duplicate-control subtests produce separate assertion failures; these are preserved observations, not failed current candidates."
+    },
+    "native_predecessor": [
+      {
+        "component": null,
+        "physical_entries": 147,
+        "catalog_counts": {
+          "core": 42
+        },
+        "new_paths": 105,
+        "missing_declared_records": 105,
+        "regular_identities": 103,
+        "all_expected_paths": true,
+        "literal_links_valid": true,
+        "regular_bytes_bound": true,
+        "native_ids": [
+          [
+            1000,
+            1000
+          ]
+        ],
+        "modes": [
+          "0755",
+          "0777"
+        ]
+      },
+      {
+        "component": "cli",
+        "physical_entries": 109,
+        "catalog_counts": {},
+        "new_paths": 105,
+        "missing_declared_records": 105,
+        "regular_identities": 103,
+        "all_expected_paths": true,
+        "literal_links_valid": true,
+        "regular_bytes_bound": true,
+        "native_ids": [
+          [
+            1000,
+            1000
+          ]
+        ],
+        "modes": [
+          "0755",
+          "0777"
+        ]
+      },
+      {
+        "component": "core",
+        "physical_entries": 42,
+        "catalog_counts": {
+          "core": 42
+        },
+        "new_paths": 0,
+        "missing_declared_records": 0,
+        "regular_identities": 0,
+        "all_expected_paths": true,
+        "literal_links_valid": true,
+        "regular_bytes_bound": true,
+        "native_ids": [],
+        "modes": []
+      }
+    ],
+    "native_source_mode_control": "All 103 regular fixture inputs changed to 0600 before actual install; predecessor and candidate retain 0755, with ordinary 1000:1000 native ownership.",
+    "all_log_hashes_verified": true,
+    "diff_check": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "reviewer_reran_tests": false
+  },
+  "parent_runner_coverage": {
+    "path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/run-local-checks.py",
+    "sha256": "35e07f48de64b4626b5b38c5fe240ce0402d35cce75b0c550852a2e6b51feddd",
+    "producer_already_covered": true,
+    "exact_installer_payload_added": true,
+    "registration_owned_by_parent": true
+  },
+  "verification": {
+    "path": "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-independent-verification.json",
+    "sha256": "b7bcab64b1dd9c806e933312af613c62684d068068d968d4c99e26299dc1d0a3"
+  },
+  "limits": [
+    "The fixture exercises actual installation contracts with native stand-in artifacts, not normal Mach-O tool builds or execution.",
+    "The already-authored xcselect dylib is outside this bounded tool fixture; its installation prefix remains unchanged.",
+    "No DeveloperCLT authoring, full normal-image closure, authority-size qualification, runtime admission or sudo qualification is asserted.",
+    "This review changed no repository or index bytes and executed no new tests or installations."
+  ],
+  "held_units_inspected": false,
+  "repository_mutations": false,
+  "test_execution": false
+}

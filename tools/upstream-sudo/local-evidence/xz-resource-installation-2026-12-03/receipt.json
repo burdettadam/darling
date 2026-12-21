@@ -1,0 +1,70 @@
+{
+  "provider_parent": "9f53b9bcc4c8abf5d5a439d0bd21c34a62fb937f",
+  "provider_candidate": "76f6178082de8840138f4931a79414c910d1e9ca",
+  "provider_tree": "c0123dbba2a65c1561938724e43cc417ba114358",
+  "provider_cmake_sha256": "76a8c21446cf136a0f787489d38b2a206c32cb2bb41c8aea1b6efe738c11a2ab",
+  "root_base": "54aea069b91efd5da26c3b2333dd5c8b957a4b96",
+  "source_hashes": {
+    "CMakeLists.txt": "ce4b590c51778d60c9246037eb1ba5f8a604f41673025719a51a3a2fb0172d29",
+    "cmake/resource-source-inventories/groff-static.json": "d7530ddd10d0afd1663fde7844233f4e0a858e59766ad5bf3938303950c2d30a",
+    "cmake/verify-resource-source.py": "2125f66846de93bcea1d2cf23894489cb60aba8186531cf2b4820c2485087161",
+    "src/launchd/CMakeLists.txt": "4bcfc482c51b4975ead2b778cb5b9b7515f3e000364ee0fe2a5b71a3ab3b34cc",
+    "tests/guest-command-manual-metadata.py": "584c153c60aca9619c16995d2243e7ae5045453974eb4e8ef3eb5c9531ba5a13",
+    "tests/guest-metadata-declarations.py": "5816d6bc6dec2dbcdb015a4257ba67ed4582d10371f2b4cd802d6e8f79ee69b5",
+    "tests/guest-resource-metadata.py": "a1a8901baaf76f9a89e553f0202c047d07a6924bd6b99a9545a8e6ca3275ce9d",
+    "tests/guest-lzma-archive.py": "4b6af6711e43832857918aa91000d7bc8f1a48c1dc13986dc0ed8529923104a6"
+  },
+  "selected_objects": 62,
+  "regular_files": 41,
+  "literal_links": 16,
+  "producer_directories": 5,
+  "shared_fixture_directories": 13,
+  "fixture_complete_objects": 75,
+  "new_cases": 6,
+  "parent_owner_cases": 4,
+  "final_result": "PASS",
+  "baseline_result": "native objects matched; missing system metadata refused",
+  "initial_parent_owner_failures": [
+    "Core catalog fixed expected counts still described previous shared-owner set; updated for new directory.",
+    "Command-manual fixture referenced removed _darling_resource_literal; switched to existing _darling_guest_metadata_literal."
+  ],
+  "scope": "Private native resource packaging and existing complete-image fixture only; no normal whole-image census, native-root activation, installed program execution or guest qualification",
+  "guest_execution": false,
+  "upstream_sudo": "NOT_QUALIFIED",
+  "evidence": {
+    "baseline.stdout": {
+      "bytes": 2188,
+      "sha256": "7373040eb1c545bf9bea6ab7611adff3aedd9c614f97a9a4cefcc151702f08f9"
+    },
+    "baseline-final.stdout": {
+      "bytes": 1184,
+      "sha256": "49ccedba31601e5d2b5b0ac04ae95779ad5ef0549e76de621ac053a30082e774"
+    },
+    "current-final.stdout": {
+      "bytes": 1146,
+      "sha256": "6d8f7355f6891cef808207670def6da1a4bf04685a828a8e696d8e6bf9dc6fb0"
+    },
+    "current-final.json": {
+      "bytes": 360,
+      "sha256": "7c08fb9b0a1de61d9d42b8e9e52f2c0de5336720f2860fcab3f5ac6329a97684"
+    },
+    "parent-owner.stdout": {
+      "bytes": 3063,
+      "sha256": "8fccd431b6e43642d725bb667329134ef2d9e502d28cf20fa9641fc3370bba8b"
+    },
+    "parent-owner.json": {
+      "bytes": 643,
+      "sha256": "00737b565b2f27347a0fe04f8389771bd60780b9a9a9a7eb95c68e11c4625cce"
+    },
+    "parent-owner-2.stdout": {
+      "bytes": 646,
+      "sha256": "12bd8b4a7747974fc03dd72941b4912e5875e56560ea1b38678a5f736d31a6ce"
+    },
+    "parent-owner-2.json": {
+      "bytes": 652,
+      "sha256": "43057d5eb8bcdfbfa316faa76c20658f4a2db67dc021c689958a04f472cbdd6b"
+    }
+  },
+  "provider_published": "5571a7bf2915eb43165e84d53cd298041dc6b7a1",
+  "provider_signed_object_reconstructed": true
+}

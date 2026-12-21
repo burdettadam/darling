@@ -1,0 +1,193 @@
+[  0%] Built target migcom
+[  0%] Built target stuff
+[  0%] Built target adhoc-sign
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target rtsig
+[  0%] Built target libc-x86_64
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target libc-stdio_legacy
+[  0%] Built target libc-compat_legacy
+[  0%] Built target libc-stdlib_legacy
+[  0%] Built target libc-stdtime_legacy
+[  0%] Built target libc-gen_legacy
+[  0%] Built target libc-string_legacy
+[  0%] Built target libc-gdtoa_legacy
+[  0%] Built target libc-regex_legacy
+[  0%] Built target libc-locale_legacy
+[  0%] Built target libc-net_legacy
+[  0%] Built target libc-i386
+[  0%] Built target migexe
+[  0%] Built target lipo
+[  0%] Built target rtsig_h
+[  0%] Built target syslog_generate_mig_headers
+[  0%] Built target asl_ipc_user
+[  0%] Built target aslcommon
+[  0%] Built target system_blocks_obj
+[  0%] Built target system_dnssd_obj
+[  0%] Built target resolv-darwin_obj
+[  0%] Built target system_malloc_obj
+[  0%] Built target libsyscall_generate_mig_internal_headers
+[  0%] Built target libsyscall_generate_mig_headers
+[  0%] Built target kqueue
+[  0%] Built target libdispatch_shared_obj
+[  0%] Built target libsyscall_64
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_kern.c.o
+[ 16%] Built target emulation
+[ 16%] Built target libsyscall_pre1050
+[ 16%] Built target platform_obj
+[ 16%] Built target platform_x86_64
+[ 16%] Built target system_pthread_obj
+[ 16%] Built target system_trace_obj
+[ 16%] Built target libc-db
+[ 16%] Built target libc-compat
+[ 16%] Built target libc-compat_cancelable
+[ 50%] Built target libsyscall
+[ 50%] Built target libc-emulated
+[ 50%] Built target libc-gdtoa
+[ 50%] Built target libc-gen_cancelable
+[ 50%] Built target libc-gen_noinode64
+[ 50%] Built target libc-gen_extsn
+[ 50%] Built target libc-gen_pre1050
+[ 58%] Built target libc-gen
+[ 58%] Built target libc-gmon
+[ 58%] Built target libc-os
+[ 58%] Built target libc-uuid
+[ 58%] Built target libc-util
+[ 58%] Built target libc-stdtime
+[ 58%] Built target libc-sys
+[ 66%] Built target libc-string
+[ 66%] Built target libc-sys_noinode64
+[ 66%] Built target libc-stdlib_cancelable
+[ 66%] Built target libc-stdlib_extsn
+[ 66%] Built target libc-stdlib
+[ 66%] Built target libc-stdio_extsn
+[ 66%] Built target libc-secure
+[ 66%] Built target libc-regex
+[ 66%] Built target libc-posix1e
+[ 66%] Built target libc-nls
+[ 66%] Built target libc-net
+[ 66%] Built target libc-net_cancelable
+[ 75%] Built target libc-stdio
+[ 75%] Built target libc-darwin
+[ 75%] Built target launch_obj
+[ 83%] Built target libc-locale
+[ 91%] Built target system_dyld_obj
+[ 91%] Built target info-gen
+[ 91%] Built target info-util
+[100%] Built target info-dns
+[100%] Built target xpc_obj
+[100%] Built target info-nis
+[100%] Built target info-rpc
+[100%] Built target info-membership
+[100%] Built target darling-resolver
+[100%] Built target info-lookup
+[100%] Built target system_notify_obj
+[100%] Built target system_duct_obj
+[100%] Built target compiler_rt_x86_64
+[100%] Built target system_asl_obj
+[100%] Built target system_blocks_firstpass
+[100%] Built target system_malloc_firstpass
+[100%] Built target system_dnssd_firstpass
+[100%] Built target resolv-darwin_firstpass
+[100%] Built target libdispatch_shared_firstpass
+[100%] Built target libsyscall_dynamic
+[100%] Built target platform_firstpass
+[100%] Built target system_pthread_firstpass
+[100%] Built target system_trace_firstpass
+[100%] Built target launch_firstpass
+[100%] Built target system_c_firstpass
+[100%] Built target system_dyld_firstpass
+[100%] Built target xpc_firstpass
+[100%] Built target compiler_rt_firstpass
+[100%] Built target system_notify_firstpass
+[100%] Built target system_duct_firstpass
+[100%] Built target system_asl_firstpass
+[100%] Linking C shared library libsystem_kernel_firstpass.dylib
+[100%] Built target system_kernel_firstpass
+[100%] Linking C shared library libsystem_info.dylib
+[100%] Built target system_info
+[  0%] Built target migcom
+[  0%] Built target stuff
+[  0%] Built target adhoc-sign
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target rtsig
+[  0%] Built target libc-x86_64
+[  0%] Built target libc-stdio_legacy
+[  0%] Built target libc-compat_legacy
+[  0%] Built target libc-stdlib_legacy
+[  0%] Built target libc-stdtime_legacy
+[  0%] Built target libc-gen_legacy
+[  0%] Built target libc-string_legacy
+[  0%] Built target libc-gdtoa_legacy
+[  0%] Built target libc-regex_legacy
+[  0%] Built target libc-locale_legacy
+[  0%] Built target libc-net_legacy
+[  0%] Built target libc-i386
+[  0%] Built target migexe
+[  0%] Built target lipo
+[  0%] Built target rtsig_h
+[  0%] Built target syslog_generate_mig_headers
+[  0%] Built target asl_ipc_user
+[  0%] Built target aslcommon
+[  0%] Built target system_blocks_obj
+[  0%] Built target system_dnssd_obj
+[  0%] Built target system_malloc_obj
+[  0%] Built target libsyscall_generate_mig_internal_headers
+[  0%] Built target libsyscall_generate_mig_headers
+[  0%] Built target libdispatch_shared_obj
+[  0%] Built target kqueue
+[  0%] Built target libsyscall_64
+[ 18%] Built target emulation
+[ 18%] Built target libsyscall_pre1050
+[ 18%] Built target platform_obj
+[ 18%] Built target platform_x86_64
+[ 18%] Built target system_pthread_obj
+[ 18%] Built target libc-db
+[ 18%] Built target libc-compat
+[ 54%] Built target libsyscall
+[ 54%] Built target libc-compat_cancelable
+[ 54%] Built target libc-emulated
+[ 54%] Built target libc-gdtoa
+[ 54%] Built target libc-gen_cancelable
+[ 54%] Built target libc-gen_noinode64
+[ 63%] Built target libc-gen
+[ 63%] Built target libc-gen_extsn
+[ 63%] Built target libc-gen_pre1050
+[ 63%] Built target libc-gmon
+[ 63%] Built target libc-os
+[ 63%] Built target libc-uuid
+[ 63%] Built target libc-util
+[ 63%] Built target libc-stdtime
+[ 72%] Built target libc-string
+[ 72%] Built target libc-sys
+[ 72%] Built target libc-sys_noinode64
+[ 72%] Built target libc-stdlib_cancelable
+[ 72%] Built target libc-stdlib
+[ 72%] Built target libc-stdlib_extsn
+[ 72%] Built target libc-stdio_extsn
+[ 72%] Built target libc-secure
+[ 72%] Built target libc-regex
+[ 72%] Built target libc-posix1e
+[ 72%] Built target libc-nls
+[ 81%] Built target libc-stdio
+[ 81%] Built target libc-net
+[ 81%] Built target libc-net_cancelable
+[ 81%] Built target libc-darwin
+[ 90%] Built target libc-locale
+[100%] Built target system_dyld_obj
+[100%] Built target compiler_rt_x86_64
+[100%] Built target system_blocks_firstpass
+[100%] Built target system_malloc_firstpass
+[100%] Built target system_asl_obj
+[100%] Built target libdispatch_shared_firstpass
+[100%] Built target libsyscall_dynamic
+[100%] Built target platform_firstpass
+[100%] Built target system_pthread_firstpass
+[100%] Built target system_dyld_firstpass
+[100%] Built target compiler_rt_firstpass
+[100%] Built target system_asl_firstpass
+[100%] Built target system_kernel_firstpass
+[100%] Built target system_c_firstpass
+[100%] Linking C shared library libsystem_dnssd.dylib
+[100%] Built target system_dnssd

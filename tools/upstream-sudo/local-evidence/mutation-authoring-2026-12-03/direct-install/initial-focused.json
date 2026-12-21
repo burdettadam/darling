@@ -1,0 +1,75 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "tests/guest-metadata-declarations.py",
+    "-v",
+    "GuestMetadataDeclarations.test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary",
+    "GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations",
+    "GuestMetadataDeclarations.test_direct_producer_shared_directories_refuse_duplicate_authoring",
+    "GuestMetadataDeclarations.test_direct_producer_complete_fixture_requires_exact_declared_namespace",
+    "GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories"
+  ],
+  "CMAKE": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+  "started_utc": "2026-12-03T16:00:46.902748+00:00",
+  "seconds": 4.873,
+  "returncode": 0,
+  "source_before": [
+    {
+      "path": "src/startup/CMakeLists.txt",
+      "bytes": 13584,
+      "sha256": "4b982c6ac951263e19ad194d87488c19e6fc8cfa4f9480ebe784470445cea2de"
+    },
+    {
+      "path": "src/PlistBuddy/CMakeLists.txt",
+      "bytes": 517,
+      "sha256": "fcb8a9334302e150bbcc1dec4b969d76aa195f200e39425323dfab1faa7dd478"
+    },
+    {
+      "path": "src/eventmonitor/CMakeLists.txt",
+      "bytes": 700,
+      "sha256": "50569d9a6216c17e6e971f600383dc7861ac9fd4466bfd7750546a4a22c668f7"
+    },
+    {
+      "path": "src/launchd/CMakeLists.txt",
+      "bytes": 1180,
+      "sha256": "e716db5f9d32dc6e5b23f813809b01b8552544b8f8d70ff640910e52dfb9bfbc"
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 69569,
+      "sha256": "98e57823ef9a2c46deb23e8dae13f9ef61760f6f9666d52e300b8684aa8dfa6b"
+    }
+  ],
+  "source_after": [
+    {
+      "path": "src/startup/CMakeLists.txt",
+      "bytes": 13584,
+      "sha256": "4b982c6ac951263e19ad194d87488c19e6fc8cfa4f9480ebe784470445cea2de"
+    },
+    {
+      "path": "src/PlistBuddy/CMakeLists.txt",
+      "bytes": 517,
+      "sha256": "fcb8a9334302e150bbcc1dec4b969d76aa195f200e39425323dfab1faa7dd478"
+    },
+    {
+      "path": "src/eventmonitor/CMakeLists.txt",
+      "bytes": 700,
+      "sha256": "50569d9a6216c17e6e971f600383dc7861ac9fd4466bfd7750546a4a22c668f7"
+    },
+    {
+      "path": "src/launchd/CMakeLists.txt",
+      "bytes": 1180,
+      "sha256": "e716db5f9d32dc6e5b23f813809b01b8552544b8f8d70ff640910e52dfb9bfbc"
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 69569,
+      "sha256": "98e57823ef9a2c46deb23e8dae13f9ef61760f6f9666d52e300b8684aa8dfa6b"
+    }
+  ],
+  "log_sha256": "476b406a3da4cdeda22de86b85c20f8eb112c3045fb6d94cb6304e56411a0bb5",
+  "uid": 1000,
+  "euid": 1000
+}

@@ -17,8 +17,21 @@
  along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include <Foundation/Foundation.h>
+#import <Foundation/Foundation.h>
 
-@interface SimDeviceSet : NSObject
+@interface SimDeviceSet : NSObject {
+@private
+    NSMutableDictionary *_notificationHandlers;
+    unsigned long long _nextNotificationToken;
+}
+
+- (NSArray *)devices;
+- (NSDictionary *)devicesByUDID;
+- (NSArray *)availableDevices;
+- (NSArray *)devicePairs;
+- (NSDictionary *)devicePairsByUUID;
+- (NSString *)setPath;
+- (unsigned long long)registerNotificationHandlerOnQueue:(dispatch_queue_t)queue handler:(id)handler;
+- (BOOL)unregisterNotificationHandler:(unsigned long long)token error:(NSError **)error;
 
 @end

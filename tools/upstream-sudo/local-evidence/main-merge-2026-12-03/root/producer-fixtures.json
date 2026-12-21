@@ -1,0 +1,53 @@
+{
+  "kind": "root-merge-producer-fixture-controls",
+  "source_sha256": {
+    "tests/installed-library-metadata.py": "196100e31cef30023a5883c387b0cf84407bdb9aeb87d9ddcb27020698a1382b",
+    "tests/guest-runtime-support-metadata.py": "6d0773dc8e48363296ff9a365ed9a7e3d87ac27ea4c992049a48b817610a172d"
+  },
+  "installed_library": {
+    "passed": 3,
+    "seconds": 3.093,
+    "cases": [
+      "test_actual_producer_installs_preserve_payloads_components_and_explicit_policy",
+      "test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries",
+      "test_imported_core_does_not_declare_an_uninstalled_dnssd_client"
+    ]
+  },
+  "terminfo": {
+    "passed": 3,
+    "seconds": 3.888,
+    "cases": [
+      "test_terminfo_install_rechecks_selected_source_before_copy",
+      "test_no_macho_configuration_emits_no_family_records",
+      "test_imported_core_emits_no_terminfo_metadata"
+    ]
+  },
+  "mDNSResponder_input": {
+    "commit": "3db63f1438ed0c9b987edef87f4926af182486b0",
+    "file": "CMakeLists.txt",
+    "sha256": "7ab18152d84e9a31c29b690b6842a07e3d702eb54ff3544270d5507b62bd11fc"
+  },
+  "scope": "Actual selected install clauses with controlled native fixture libraries; guest0755 is independent of observed fixture native0644; no full package installation or guest run.",
+  "logs": {
+    "root-merge-dnssd-original-failure.log": {
+      "bytes": 1671,
+      "sha256": "aa27cf6f337eb77138f9c74c0f3ae78309806736a86fbb53c8467059644374ac"
+    },
+    "root-merge-terminfo-original-failure.log": {
+      "bytes": 1500,
+      "sha256": "9b5f26adaca5d8c71e1aabe1ef1b34431edefcf334394d00a3f9f67e0ab4ae48"
+    },
+    "root-merge-dnssd-focused.log": {
+      "bytes": 1473,
+      "sha256": "112d46e185840a58f327258ea07a17e65c6453b6c3cf2e06cd375027d00b8d29"
+    },
+    "root-merge-dnssd-passed.log": {
+      "bytes": 101,
+      "sha256": "fbae0937aae6a514852e84542e88bd9db8b622badc25eea5f06dc7b571a92504"
+    },
+    "root-merge-terminfo-focused.log": {
+      "bytes": 101,
+      "sha256": "9d318faf5b88f2dc66e36be29fa4f3c6f617c0391d0ab3a57f02cff3d8e61fda"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/image-generation.cpp: In function ‘int DarlingServer::Filesystem::{anonymous}::singleNativeThread()’:
+/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/image-generation.cpp:513:49: error: ignoring attributes on template argument ‘int (*)(DIR*)’ [-Werror=ignored-attributes]
+  513 |         std::unique_ptr<DIR, decltype(&closedir)> directory(fdopendir(descriptor.fd()), closedir);
+      |                                                 ^
+cc1plus: all warnings being treated as errors

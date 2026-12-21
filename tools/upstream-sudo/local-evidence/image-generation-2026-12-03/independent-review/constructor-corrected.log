@@ -1,0 +1,7 @@
+{"source_label": "corrected", "source_sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff", "tests": 1, "failures": 0, "errors": 0, "skips": 0, "native_root_qualified": false}
+test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor (constructor_review_tests.ImageGeneration.test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

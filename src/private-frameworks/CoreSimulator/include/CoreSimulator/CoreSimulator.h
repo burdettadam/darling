@@ -34,6 +34,7 @@
 #import <CoreSimulator/ROCKMemoizable.h>
 #import <CoreSimulator/SimAudioDescriptorState.h>
 #import <CoreSimulator/SimAudioHostRouteDescriptorState.h>
+#import <CoreSimulator/SimConstants.h>
 #import <CoreSimulator/SimDevice.h>
 #import <CoreSimulator/SimDeviceBootInfo.h>
 #import <CoreSimulator/SimDeviceDataMigrationPluginResult.h>
@@ -105,6 +106,7 @@
 #import <CoreSimulator/SimSDKInfo.h>
 #import <CoreSimulator/SimSelectedRuntimePolicyResult.h>
 #import <CoreSimulator/SimServiceContext.h>
+#import <CoreSimulator/SimUsageTracker.h>
 #import <CoreSimulator/SimVolumeManager.h>
 #import <CoreSimulator/SimVolumeManagerNotification.h>
 #import <CoreSimulator/_SimDeallocSentinel.h>

@@ -1,0 +1,35 @@
+{
+  "gid": 1000,
+  "native_handles_available": true,
+  "rows": [
+    {
+      "errno": 0,
+      "hex": "78c40a009f2bcda7",
+      "kind": "file",
+      "mount_id": 214,
+      "reported_bytes": 8,
+      "requested": 128,
+      "type": 1
+    },
+    {
+      "errno": 0,
+      "hex": "79c40a00e2baf44e",
+      "kind": "directory",
+      "mount_id": 214,
+      "reported_bytes": 8,
+      "requested": 128,
+      "type": 1
+    },
+    {
+      "errno": 0,
+      "hex": "7ac40a00c976aa56",
+      "kind": "symlink",
+      "mount_id": 214,
+      "reported_bytes": 8,
+      "requested": 128,
+      "type": 1
+    }
+  ],
+  "scope": "ordinary test-owned objects, existing filesystem; no new mount or privileges",
+  "uid": 1000
+}

@@ -1,0 +1,141 @@
+{
+  "kind": "reconstructed-execution-metadata",
+  "as_of": "2026-12-03",
+  "qualification": "Reconstructed after the executions from retained runners, fixture, CMake cache/generated flags and logs, plus retained conversation summary. These are reproducible argv forms, not claimed verbatim recovery of original shell strings. No broad tests were rerun to prepare this receipt.",
+  "source_commit_now": "be08b1183f8d173bf75aeb7fee93ed572f11f8c1",
+  "candidate_manifest": "final-candidate-manifest.json",
+  "original_shell_command_strings_retained": false,
+  "ordinary": {
+    "cwd": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+    "reconstructed_argv": [
+      "tests/run-process-filesystem.sh"
+    ],
+    "compiler_selection": "Runner defaults to CC=cc and CXX=c++; original overrides, if any, are not retained as an execution record.",
+    "logs": [
+      "initial-run.log",
+      "corrected-run.log",
+      "lifetime-corrected-controls.log"
+    ],
+    "note": "initial-run.log precedes fixture correction and lifetime controls; the final ordinary lifetime-corrected run is 146/146. Current runner later gained Python -I -B/publisher configuration; do not assert its final wrapper bytes were used in every earlier run."
+  },
+  "predecessor": {
+    "cwd": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+    "reconstructed_argv": [
+      "tests/run-process-filesystem.sh",
+      "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server"
+    ],
+    "contract": "The runner keeps the current test harness via its own directory and takes the first argument as production-source root, so new lifetime controls can exercise the preserved old production implementation.",
+    "log": "lifetime-predecessor-controls.log",
+    "result": "134/146 passed, 12 failed",
+    "preserved_source": "pre-lifetime-review/manifest.json"
+  },
+  "sanitizers": {
+    "cwd": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+    "reconstructed_argv": [
+      "tests/run-process-filesystem.sh"
+    ],
+    "known_environment_settings": {
+      "PROCESS_FILESYSTEM_SANITIZE": "1",
+      "ASAN_OPTIONS_known_setting": "detect_leaks=0",
+      "UBSAN_OPTIONS_known_setting": "halt_on_error=1"
+    },
+    "exact_original_environment_strings_retained": false,
+    "runner_compile_flags": [
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=undefined"
+    ],
+    "leak_scanning": false,
+    "qualification": "AddressSanitizer and UndefinedBehaviorSanitizer result only; no LeakSanitizer qualification. The specific reason for choosing disabled leak scanning was not separately recorded.",
+    "log": "final-sanitizers.log",
+    "result": "146/146 passed"
+  },
+  "cmake": {
+    "configure_reconstructed_argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-fixture",
+      "-B",
+      "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build",
+      "-DCMAKE_BUILD_TYPE=Release"
+    ],
+    "explicit_publisher_reconfigure_reconstructed_argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-fixture",
+      "-B",
+      "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DDSERVER_IMAGE_PUBLISHER_ROOT=/workspace/scratch/8c7f57c41726/darling"
+    ],
+    "build_reconstructed_argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build",
+      "--target",
+      "dserver_process_filesystem_test"
+    ],
+    "original_build_parallelism": null,
+    "ctest_reconstructed_argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+      "--test-dir",
+      "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build",
+      "-R",
+      "^darlingserver_process_filesystem$",
+      "--output-on-failure"
+    ],
+    "exact_recorded_test_child_command": "\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\" \"-I\" \"-B\" \"/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../tests/process-filesystem-generation.py\" \"--publisher-root\" \"/workspace/scratch/8c7f57c41726/darling\" \"/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests/dserver_process_filesystem_test\"",
+    "exact_recorded_test_cwd": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests",
+    "logs": [
+      "cmake-configure.log",
+      "cmake-configure-final.log",
+      "cmake-build-attempt-1.log",
+      "cmake-build-attempt-2.log",
+      "cmake-build-attempt-3.log",
+      "ctest-final.log",
+      "ctest-explicit-publisher.log",
+      "ctest-final-wrapper.log"
+    ],
+    "version": "3.31.6",
+    "version_evidence": "CMakeCache.txt cache major/minor/patch fields; executable paths also retained there. Bare cmake is absent from the current PATH.",
+    "generator": "Unix Makefiles",
+    "build_type": "Release",
+    "C_compiler": {
+      "path": "/usr/bin/cc",
+      "id": "GNU",
+      "version": "14.2.0",
+      "evidence": "cmake-configure.log and CMake cache"
+    },
+    "CXX_compiler": {
+      "path": "/usr/bin/c++",
+      "id": "GNU",
+      "version": "14.2.0",
+      "evidence": "cmake-configure.log and CMake cache"
+    },
+    "flags_evidence": "cmake-build/server-tests/CMakeFiles/dserver_process_filesystem_test.dir/flags.make",
+    "link_evidence": "cmake-build/server-tests/CMakeFiles/dserver_process_filesystem_test.dir/link.txt",
+    "ctest_definition": "cmake-build/server-tests/CTestTestfile.cmake",
+    "actual_child_execution_log": "cmake-build/Testing/Temporary/LastTest.log"
+  },
+  "current_tool_inventory_read_only": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "cxx": "c++ (Debian 14.2.0-19) 14.2.0",
+    "python3": "Python 3.12.16",
+    "qualification": "Queried while writing this receipt; CMake historical compiler selection is independently preserved in its configure log. This is not a new test run."
+  },
+  "initial_failure_source_preservation": {
+    "exact_source_snapshot_preserved": false,
+    "log_preserved": "initial-run.log",
+    "note": "The initial test reused a correctly poisoned authority after an allocation refusal during native verification. Only its log was separately preserved. The pre-lifetime-review source copy was created after correcting that fixture assumption and must not be described as the initial failing source."
+  },
+  "preserved_evidence_sha256": {
+    "server/tests/run-process-filesystem.sh": "ccb47aa1c6f5676def8860527d9f9079cbb9a1cd25d7939c070688b88f15b81c",
+    "server/tests/process-filesystem-generation.py": "8b21dd10962fa3e79c77e44f34e63dd10b3f180c7fc643bbac24280308036f58",
+    "cmake-fixture/CMakeLists.txt": "07f61a511ca2da157d7f11b8d0c7bfa17e3f65d23fb059fd943b2b584b96b3ec",
+    "cmake-build/CMakeCache.txt": "7a8e97114fd87a74d3f64b27582efc2f31f2103bac644c6e42a7581254eafd05",
+    "cmake-build/server-tests/CMakeFiles/dserver_process_filesystem_test.dir/flags.make": "da90622f0870172169f73e58c045f0f8f9efe2edc52cdd2b991e9340b01d61fe",
+    "cmake-build/server-tests/CMakeFiles/dserver_process_filesystem_test.dir/link.txt": "dd5ba1a98c89eb8b953354b50f9869b7da52d0b866aac6d2625b0df01ce136b0",
+    "cmake-build/server-tests/CTestTestfile.cmake": "51d13e181e2d205aaf000c7c69ee15ad0c1a0836fc64a523f04ba58182038633",
+    "cmake-build/Testing/Temporary/LastTest.log": "b6cc6d4d0d4d1ca1964172d4eadfb26f7e04320ff5a57d1766bf8f8811e11fc3"
+  }
+}

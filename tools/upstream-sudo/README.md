@@ -2,6 +2,9 @@
 
 See [SERIES.md](SERIES.md) for the fork-only development policy and acceptance gate,
 and [FINDINGS.md](FINDINGS.md) for the prior experiments.
+The [working architecture](ARCHITECTURE.md) records the current Root-first scope,
+existing storage baseline, server credential authority and Libinfo →
+OpenDirectory → PAM dependency direction.
 
 This opt-in recipe cross-compiles unchanged upstream sudo, stages it under
 `/opt/sudo-upstream`, and ad-hoc signs the resulting x86_64 Mach-O images. It does
@@ -20,7 +23,7 @@ Darling revision needs its own build and guest qualification.
 Use matching, clean Darling sources and an installation built from those exact
 sources, including recursively pinned submodules. Build/install the complete
 `cli` component closure for a source-built runtime: `core` alone omits libutil,
-PAM, the shell and LibreSSL. The source-tree SDK supplies public headers; the
+PAM, the shell, `id`, `cat`, `stat` and LibreSSL. The source-tree SDK supplies public headers. The
 installed guest tree supplies libraries and Darling's ld64. The libutil header
 must expose its existing PTY declarations; this recipe applies no source patch.
 
@@ -29,6 +32,22 @@ and the native `adhoc-sign` program from the same Darling build. Use absolute
 paths without whitespace for these Autoconf build inputs, and keep build/stage
 directories outside both source checkouts. `BUILD_DIR` and `STAGE_DIR` must not
 already exist; each qualification starts with fresh outputs.
+
+### Additional tools for the full host regression suite
+
+The fork's Ubuntu 26.04 integration job installs these extra test dependencies
+so the Classic dispatch and Mac resource tests run during qualification.
+
+```sh
+sudo apt-get install --no-install-recommends binutils-m68k-linux-gnu bison \
+    libboost-wave-dev libboost-filesystem-dev libboost-thread-dev \
+    libboost-regex-dev libboost-program-options-dev
+```
+
+The job enables `-DMACFORK_BUILD_REZ=ON` for the Rez fixtures and runs the
+`cctools` stage of [the PowerPC toolchain recipe](../ppc-toolchain/README.md)
+for the CFM assembler checks. Only the host CTest invocation receives
+`DARLING_PPC_TOOLCHAIN`. The standalone sudo recipe below needs neither tool.
 
 ## Record the completed Darling build
 
@@ -47,9 +66,21 @@ python3 tools/upstream-sudo/manifest.py create \
 ```
 
 The JSON receipt records both source commits, all recursive Darling gitlinks,
-and SHA-256 hashes of the native launcher/server/loader, guest shell, dyld,
-libSystem, kernel, libc, libutil, PAM, matching TLS libraries and linker. The
-shell is recorded at its installed `/bin/sh` path, hashing the in-prefix target
+and SHA-256 hashes of the native launcher/server/loader, guest startup commands, dyld,
+linker and the 45 guest libraries referenced directly or transitively by
+sudo, libsudo_util and sudoers.so in the pinned CLI build. It also records
+`/usr/lib/libncurses.5.4.dylib` for the guest shell and
+`/usr/lib/libbsm.0.dylib` for launchd.
+Run the [Darwin link diagnostic](../../tests/mldr/exec-transition.md)
+with `--sudoers` to check the 45 libraries. Add `--guest-shell` to include
+the shell and ncurses in the load and binding checks. Use `--guest-startup`
+to cover launchd, launchctl, shellspawn, the shell, `id` for prefix startup, and
+`cat` and `stat` for the prefix state check. The receipt also records the shellspawn
+job definition. The CLI build needs `shell_cmds`, `text_cmds` and
+`file_cmds` for these three utilities. Runtime selection
+and libraries opened dynamically still need separate evidence. Earlier
+receipts missing any required path are incomplete for a new qualification.
+The shell is recorded at its installed `/bin/sh` path, hashing the in-prefix target
 when that path is a symlink. Creating it requires clean,
 initialized sources at the expected pins and every required installed file.
 Verification rejects changed files, changed source, missing components, or a

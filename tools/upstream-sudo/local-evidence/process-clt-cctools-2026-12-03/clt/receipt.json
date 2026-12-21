@@ -1,0 +1,63 @@
+{
+  "base_root": "30501b03c5079c4b1d3718ea950f580fa7366310",
+  "production_paths": [
+    "cmake/darling_clt_directories.cmake",
+    "cmake/darling_guest_metadata.cmake",
+    "src/CMakeLists.txt",
+    "src/clt/CMakeLists.txt"
+  ],
+  "test_paths": [
+    "tests/guest-metadata-declarations.py"
+  ],
+  "documentation_paths": [
+    "tools/install/clt-tool-metadata.md"
+  ],
+  "shared_file_note": "src/CMakeLists.txt includes the parent agent cctools insertion after external/cctools; this unit owns only the three-line shared CLT helper include/call after DARLING_BUILD_MACHO guard.",
+  "delta": "Four core CLT directory declarations plus one CLI xcrun file declaration; generated full-install metadata guard emits numeric booleans.",
+  "validation": {
+    "full_declaration_driver": {
+      "methods": 71,
+      "exit_code": 0,
+      "seconds": 35.479,
+      "source_count": 57,
+      "source_stable": true,
+      "receipt": "full-declarations.json",
+      "note": "Full run precedes only the new policy test portability adjustment; unchanged production bytes. Final changed policy method separately passes CMake3.31.6 and4.5.1."
+    },
+    "final_policy": "final-policy-results.json",
+    "historical_test_methods": 65,
+    "historical_method_ASTs_unchanged": true,
+    "predecessor": "predecessor-results.json",
+    "predecessor_clt": {
+      "methods": 5,
+      "failures": 7,
+      "errors": 0
+    },
+    "predecessor_policy": {
+      "methods": 1,
+      "failures": 2,
+      "errors": 0
+    },
+    "baseline_native": "predecessor-native-observation/receipt.json",
+    "candidate_native": "candidate-native-observation/receipt.json",
+    "baseline_native_count": 47,
+    "baseline_declarations": 42,
+    "candidate_native_count": 47,
+    "candidate_declarations": 47,
+    "native_uid_gid": [
+      1000,
+      1000
+    ],
+    "git_diff_check": 0
+  },
+  "initial_failure": "initial-failure.json",
+  "source": "final-source.json",
+  "next_cctools_mapping": "cctools-leaf-map.json",
+  "independent_review": "requested from parent",
+  "committed": false,
+  "pushed": false,
+  "runtime_admitted": false,
+  "guest_execution": false,
+  "system_installation": false,
+  "replacement_qualified": false
+}

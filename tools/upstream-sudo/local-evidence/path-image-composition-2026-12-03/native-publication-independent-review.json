@@ -1,0 +1,47 @@
+{
+  "all_frozen_file_hashes_verified": true,
+  "authored_files_reviewed": [
+    "tools/upstream-sudo/image-generation-native/spec.py",
+    "tools/upstream-sudo/image-generation-native/native.py",
+    "tools/upstream-sudo/image-generation-native/run.py",
+    "tools/upstream-sudo/image-generation-native/tests.py",
+    "tools/upstream-sudo/image-generation-native/README.md",
+    ".github/workflows/native-generation-fid.yaml"
+  ],
+  "blocking_findings": [],
+  "checks": [
+    "Fixed private /root fixture and exact cleanup-root identity; no-follow bounded recursive inventory and removal; no mounts or host installation.",
+    "Production publisher and envelope/parser copies keep exact protected layout and content hashes; actual production CLI receives no trust override.",
+    "Ordinary actor drops real/effective/saved IDs, supplementary groups and effective/permitted/inheritable/ambient capabilities, with no-new-privileges independently observed by parent before release.",
+    "CLI children and credential-dropped actor install parent-death signal with parent-race check; deadline paths retire children; success requires terminal observations.",
+    "Current ordinary parent-death control and exact unpublished-draft negative have verified retained log hashes; baseline child survived, current child terminated, both were ultimately reaped.",
+    "Exact root Git commit/current bytes and source/tool before/after binding; fixed public branch/workflow and separate CI approval jobs.",
+    "All feature keys are mandatory strict booleans, nonce/source/actor are bound, cleanup and reaping are mandatory, all wider qualification fields remain false."
+  ],
+  "existing_controls_receipt": {
+    "methods": 17,
+    "native_root_executed": false,
+    "returncode": 0,
+    "source_stable": true
+  },
+  "format": 1,
+  "frozen_manifest_sha256": "bc197cfe450b806f52e2376db4df6845561c4516626e5d67eb2e8028442deca2",
+  "kind": "native-image-publication-independent-review",
+  "limits": [
+    "Approval is for the bounded native observation fixture, not a successful native publication or complete normal image.",
+    "Ordinary access denials are for the actual protected hierarchy including /root; no claim isolates the leaf permission rule from its ancestors.",
+    "SIGKILL/deadline may prevent finally cleanup; absent cleanup evidence cannot pass.",
+    "The fixed cleanup is not production generation reclamation; held libkqueue and StackPool units were not read.",
+    "The envelope producer is this reviewer's authored dependency; its independent review remains parent-owned."
+  ],
+  "native_root_executed_by_review": false,
+  "new_suite_runs": 0,
+  "primary_sources": [
+    "https://man7.org/linux/man-pages/man2/PR_SET_PDEATHSIG.2const.html",
+    "https://docs.python.org/3/library/subprocess.html",
+    "https://docs.python.org/3/library/os.html"
+  ],
+  "reviewer": "/root/package_metadata_review",
+  "self_authored_dependency_not_independently_reviewed": "tools/install/complete-image-envelope.py",
+  "verdict": "approved-within-bounded-control-scope"
+}

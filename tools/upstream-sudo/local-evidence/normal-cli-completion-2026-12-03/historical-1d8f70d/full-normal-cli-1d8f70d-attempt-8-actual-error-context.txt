@@ -1,0 +1,18 @@
+[ 81%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/kext.subproj/OSKextVersion.c.o
+[ 81%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/kext.subproj/printPList_new.c.o
+[ 81%] Building C object src/frameworks/OpenDirectory/CFOpenDirectory/CMakeFiles/CFOpenDirectory.dir/src/od_passwd_file.c.o
+[ 81%] Building C object src/frameworks/OpenDirectory/CFOpenDirectory/CMakeFiles/CFOpenDirectory.dir/src/constants.c.o
+[ 81%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/network.subproj/IONetworkLib.c.o
+[ 81%] Building C object src/frameworks/OpenDirectory/CFOpenDirectory/CMakeFiles/CFOpenDirectory.dir/src/legacy_errors.c.o
+[ 81%] Linking C shared library CFOpenDirectory
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/network.subproj/IONetworkLib.c:31:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkLib.h:32:10: fatal error: 'IOKit/network/IONetworkData.h' file not found
+   32 | #include <IOKit/network/IONetworkData.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[2]: *** [src/external/IOKitUser/CMakeFiles/IOKit.dir/build.make:1033: src/external/IOKitUser/CMakeFiles/IOKit.dir/network.subproj/IONetworkLib.c.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:48996: src/external/IOKitUser/CMakeFiles/IOKit.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+ld: warning: static initializer found in 'CMakeFiles/CFOpenDirectory.dir/src/CFOpenDirectory.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 81%] Built target CFOpenDirectory
+gmake: *** [Makefile:146: all] Error 2

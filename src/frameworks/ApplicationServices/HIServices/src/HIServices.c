@@ -31,6 +31,15 @@ const CFStringRef kAXUIElementCopyHierarchyResultValueKey = CFSTR("value");
 const CFStringRef kAXUIElementCopyHierarchyReturnAttributeErrorsKey = CFSTR("AXCHRE");
 const CFStringRef kAXUIElementCopyHierarchySkipInspectionForAttributesKey = CFSTR("AXCHSIA");
 const CFStringRef kAXUIElementCopyHierarchyTruncateStringsKey = CFSTR("AXTRUNC");
+
+// Values printed from the constants of macOS's own HIServices; names from the public SDK headers.
+CFStringRef kAXFontFamilyKey = CFSTR("AXFontFamily");
+CFStringRef kAXFontNameKey = CFSTR("AXFontName");
+CFStringRef kAXFontSizeKey = CFSTR("AXFontSize");
+CFStringRef kAXFontTextAttribute = CFSTR("AXFont");
+CFStringRef kAXForegroundColorTextAttribute = CFSTR("AXForegroundColor");
+CFStringRef kAXLinkTextAttribute = CFSTR("AXLink");
+CFStringRef kAXUnderlineTextAttribute = CFSTR("AXUnderline");
 /* Not const for some reason */
 CFStringRef kAXTrustedCheckOptionPrompt = CFSTR("AXTrustedCheckOptionPrompt");
 
@@ -301,18 +310,6 @@ void* ApplicationTypeGet(void)
 void* ApplicationTypeSet(void)
 {
     if (verbose) puts("STUB: ApplicationTypeSet called");
-    return NULL;
-}
-
-void* CGPointInIconRef(void)
-{
-    if (verbose) puts("STUB: CGPointInIconRef called");
-    return NULL;
-}
-
-void* CGRectInIconRef(void)
-{
-    if (verbose) puts("STUB: CGRectInIconRef called");
     return NULL;
 }
 
@@ -1486,12 +1483,6 @@ void* GetIconFamilyData(void)
     return NULL;
 }
 
-void* GetIconRefVariant(void)
-{
-    if (verbose) puts("STUB: GetIconRefVariant called");
-    return NULL;
-}
-
 void* HIS_XPC_CFNotificationCenterPostNotification(void)
 {
     if (verbose) puts("STUB: HIS_XPC_CFNotificationCenterPostNotification called");
@@ -1942,33 +1933,9 @@ void* ICStop(void)
     return NULL;
 }
 
-void* IconRefContainsCGPoint(void)
-{
-    if (verbose) puts("STUB: IconRefContainsCGPoint called");
-    return NULL;
-}
-
-void* IconRefIntersectsCGRect(void)
-{
-    if (verbose) puts("STUB: IconRefIntersectsCGRect called");
-    return NULL;
-}
-
 void* IconRefToHIShape(void)
 {
     if (verbose) puts("STUB: IconRefToHIShape called");
-    return NULL;
-}
-
-void* IconRefToIconFamily(void)
-{
-    if (verbose) puts("STUB: IconRefToIconFamily called");
-    return NULL;
-}
-
-void* IsIconRefMaskEmpty(void)
-{
-    if (verbose) puts("STUB: IsIconRefMaskEmpty called");
     return NULL;
 }
 
@@ -2023,12 +1990,6 @@ void* MSHMIGSourceSetSendOnceCallback(void)
 void* PasteboardToggleDuplicateFlavorCheck(void)
 {
     if (verbose) puts("STUB: PasteboardToggleDuplicateFlavorCheck called");
-    return NULL;
-}
-
-void* PlotIconRefInContext(void)
-{
-    if (verbose) puts("STUB: PlotIconRefInContext called");
     return NULL;
 }
 

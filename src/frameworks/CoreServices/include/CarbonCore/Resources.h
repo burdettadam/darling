@@ -55,6 +55,26 @@ ResFileRefNum CurResFile(void);
 ResFileRefNum HomeResFile(Handle resource);
 void UseResFile(ResFileRefNum ref);
 
+// The resource chain: the open resource files that lookups search, topmost first.
+typedef SInt16 RsrcChainLocation;
+enum {
+	kRsrcChainBelowSystemMap = 0,
+	kRsrcChainBelowApplicationMap = 1,
+	kRsrcChainAboveApplicationMap = 2,
+	kRsrcChainAboveAllMaps = 4,
+};
+
+// resFNotFound, with *refNum 0, when the chain is empty
+OSErr GetTopResourceFile(ResFileRefNum* refNum);
+// noErr with *nextRefNum 0 at the end of the chain; resFNotFound, with 0, when curRefNum is not in the chain
+OSErr GetNextResourceFile(ResFileRefNum curRefNum, ResFileRefNum* nextRefNum);
+// kRsrcChainBelowSystemMap is refused (paramErr); the locations relative to the application's resource map need that map
+// in the chain (resFNotFound otherwise)
+OSErr InsertResourceFile(ResFileRefNum refNum, RsrcChainLocation where);
+// resFNotFound when the file is not in the chain
+OSErr DetachResourceFile(ResFileRefNum refNum);
+Boolean FSResourceFileAlreadyOpen(const FSRef* resourceFileRef, Boolean* inChain, ResFileRefNum* refNum);
+
 // NOTE: What's the difference between CountTypes() and Count1Types()?
 // CountTypes() applies to *all* open resource files.
 // Count1Types() applies to CurResFile() only.
@@ -68,6 +88,12 @@ void GetIndType(ResType* type, ResourceIndex index);
 void Get1IndType(ResType* type, ResourceIndex index);
 
 void SetResLoad(Boolean load);
+Boolean LMGetResLoad(void);
+void LMSetResLoad(Boolean value);
+// The reference number of the System file's resource map: kSystemResFile, the number that stands for the System file
+SInt16 LMGetSysMap(void);
+SInt16 LMGetResErr(void);
+void LMSetResErr(SInt16 value);
 
 ResourceCount CountResources(ResType type);
 ResourceCount Count1Resources(ResType type);
@@ -94,6 +120,15 @@ void SetResInfo(Handle res, ResID theID, ConstStr255Param name);
 
 void AddResource(Handle data, ResType type, ResID resId, ConstStr255Param name);
 long GetResourceSizeOnDisk(Handle res);
+
+#if !__LP64__
+ResFileRefNum FSpOpenResFile(const FSSpec* spec, SInt8 permission);
+ResFileRefNum HOpenResFile(FSVolumeRefNum vRefNum, SInt32 dirID, ConstStr255Param fileName, SInt8 permission);
+void FSpCreateResFile(const FSSpec* spec, OSType creator, OSType fileType, ScriptCode scriptTag);
+void HCreateResFile(FSVolumeRefNum vRefNum, SInt32 dirID, ConstStr255Param fileName);
+void CreateResFile(ConstStr255Param fileName);
+ResFileRefNum OpenResFile(ConstStr255Param fileName);
+#endif
 long GetMaxResourceSize(Handle res);
 
 void SetResAttrs(Handle res, ResAttributes attrs);

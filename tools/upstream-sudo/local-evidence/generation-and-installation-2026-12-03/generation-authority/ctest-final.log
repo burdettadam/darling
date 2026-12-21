@@ -1,0 +1,147 @@
+UpdateCTestConfiguration  from :/workspace/scratch/77906fa79d60/generation-authority-evidence/cmake-build/DartConfiguration.tcl
+Test project /workspace/scratch/77906fa79d60/generation-authority-evidence/cmake-build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 70
+    Start 70: darlingserver_image_generation_authority
+
+70: Test command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 "-B" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../../tests/image-generation-authority.py" "--consumer" "/workspace/scratch/77906fa79d60/generation-authority-evidence/cmake-build/server-tests/dserver_image_generation_authority_test"
+70: Working Directory: /workspace/scratch/77906fa79d60/generation-authority-evidence/cmake-build/server-tests
+70: Test timeout computed to be: 90
+70: test_actual_descriptor_exhaustion_preserves_output (__main__.GenerationAuthority.test_actual_descriptor_exhaustion_preserves_output) ... ok
+70: test_actual_publisher_to_authority_both_profiles (__main__.GenerationAuthority.test_actual_publisher_to_authority_both_profiles) ... ok
+70: test_container_extra_name_refuses (__main__.GenerationAuthority.test_container_extra_name_refuses) ... ok
+70: test_declaration_metadata_cannot_disagree_with_bound_catalog (__main__.GenerationAuthority.test_declaration_metadata_cannot_disagree_with_bound_catalog) ... ok
+70: test_declared_alias_cannot_be_replaced_by_equal_bytes (__main__.GenerationAuthority.test_declared_alias_cannot_be_replaced_by_equal_bytes) ... ok
+70: test_development_native_root_claim_refuses (__main__.GenerationAuthority.test_development_native_root_claim_refuses) ... ok
+70: test_duplicate_nested_field (__main__.GenerationAuthority.test_duplicate_nested_field) ... ok
+70: test_duplicate_root_field (__main__.GenerationAuthority.test_duplicate_root_field) ... ok
+70: test_every_qualification_claim_refuses (__main__.GenerationAuthority.test_every_qualification_claim_refuses) ... ok
+70: test_exact_catalog_input_bytes_are_bound (__main__.GenerationAuthority.test_exact_catalog_input_bytes_are_bound) ... ok
+70: test_expected_id_mismatch (__main__.GenerationAuthority.test_expected_id_mismatch) ... ok
+70: test_external_regular_alias_refuses (__main__.GenerationAuthority.test_external_regular_alias_refuses) ... ok
+70: test_external_symlink_alias_refuses (__main__.GenerationAuthority.test_external_symlink_alias_refuses) ... ok
+70: test_extra_tree_object_refuses (__main__.GenerationAuthority.test_extra_tree_object_refuses) ... ok
+70: test_generation_manifest_byte_bound_before_allocation (__main__.GenerationAuthority.test_generation_manifest_byte_bound_before_allocation) ... ok
+70: test_incomplete_input_envelope_refuses_even_rehashed (__main__.GenerationAuthority.test_incomplete_input_envelope_refuses_even_rehashed) ... ok
+70: test_input_envelope_byte_bound_before_allocation (__main__.GenerationAuthority.test_input_envelope_byte_bound_before_allocation) ... ok
+70: test_literal_symlink_text_must_match (__main__.GenerationAuthority.test_literal_symlink_text_must_match) ... ok
+70: test_metadata_extra_name_refuses (__main__.GenerationAuthority.test_metadata_extra_name_refuses) ... ok
+70: test_metadata_hard_alias_refuses (__main__.GenerationAuthority.test_metadata_hard_alias_refuses) ... ok
+70: test_metadata_manifest_hash_set_is_exact (__main__.GenerationAuthority.test_metadata_manifest_hash_set_is_exact) ... ok
+70: test_metadata_symlink_refuses (__main__.GenerationAuthority.test_metadata_symlink_refuses) ... ok
+70: test_missing_alias_declaration_refuses (__main__.GenerationAuthority.test_missing_alias_declaration_refuses) ... ok
+70: test_missing_explicit_ancestor_refuses (__main__.GenerationAuthority.test_missing_explicit_ancestor_refuses) ... ok
+70: test_missing_tree_object_refuses (__main__.GenerationAuthority.test_missing_tree_object_refuses) ... ok
+70: test_native_backing_owner_is_actual_caller (__main__.GenerationAuthority.test_native_backing_owner_is_actual_caller) ... ok
+70: test_nonprivate_native_tree_mode_refuses (__main__.GenerationAuthority.test_nonprivate_native_tree_mode_refuses) ... ok
+70: test_nonprivate_published_input_refuses (__main__.GenerationAuthority.test_nonprivate_published_input_refuses) ... ok
+70: test_overlapping_alias_groups_refuse (__main__.GenerationAuthority.test_overlapping_alias_groups_refuse) ... ok
+70: test_payload_bytes_must_match_published_manifest (__main__.GenerationAuthority.test_payload_bytes_must_match_published_manifest) ... ok
+70: test_payload_size_bound_even_with_consistent_input_hashes (__main__.GenerationAuthority.test_payload_size_bound_even_with_consistent_input_hashes) ... ok
+70: test_production_kind_and_claims_cannot_enter_development_reader (__main__.GenerationAuthority.test_production_kind_and_claims_cannot_enter_development_reader) ... ok
+70: test_record_error_after_publication (__main__.GenerationAuthority.test_record_error_after_publication) ... ok
+70: test_record_error_before_publication (__main__.GenerationAuthority.test_record_error_before_publication) ... ok
+70: test_root_metadata_is_explicit_and_bound (__main__.GenerationAuthority.test_root_metadata_is_explicit_and_bound) ... ok
+70: test_source_change_after_clean_record_replacement (__main__.GenerationAuthority.test_source_change_after_clean_record_replacement) ... ok
+70: test_source_change_after_record_publication (__main__.GenerationAuthority.test_source_change_after_record_publication) ... ok
+70: test_source_change_before_close (__main__.GenerationAuthority.test_source_change_before_close) ... ok
+70: test_source_change_before_construction (__main__.GenerationAuthority.test_source_change_before_construction) ... ok
+70: test_tighter_authority_unique_object_bound (__main__.GenerationAuthority.test_tighter_authority_unique_object_bound) ... ok
+70: test_tree_substitution_after_capture (__main__.GenerationAuthority.test_tree_substitution_after_capture) ... ok
+70: test_unknown_manifest_field (__main__.GenerationAuthority.test_unknown_manifest_field) ... ok
+70: test_unsupported_format_refuses (__main__.GenerationAuthority.test_unsupported_format_refuses) ... ok
+70: 
+70: ----------------------------------------------------------------------
+70: Ran 43 tests in 1.563s
+70: 
+70: OK
+70: PASS: actual mid-capture descriptor exhaustion preserves prior output without incomplete fallback
+70: PASS: failed partial capture releases its temporary descriptors
+70: RESULT: 2 passed, 0 failed
+70: PASS: complete input retains exact publisher ID, declarations and actual objects
+70: PASS: invalid expected ID preserves a prior retained output
+70: PASS: other explicit generation ID cannot select a lookalike input
+70: PASS: invalid profile refuses before record creation
+70: PASS: volume identity is independent, explicit and nonzero
+70: PASS: actual typed construction remains development-only
+70: PASS: explicit aliased guest metadata binds one actual opaque object
+70: PASS: key uses canonical 32 ASCII generation bytes and separate requested volume/profile
+70: PASS: retained input survives wrapper release and supplies actual published payload bytes
+70: PASS: native private projection remains separate from guest owner and set-ID mode
+70: PASS: recorded mode-zero data denies ordinary guest access and supports the internal guest-root read policy
+70: PASS: published symlink text is literal and grants no host export
+70: PASS: read-only generation never opens a writable data route
+70: PASS: recorded write and truncate refuse on the published tree
+70: PASS: recorded ownership and mode mutation refuse on the published tree
+70: PASS: pathname create cannot mutate the generation
+70: PASS: retained link, rename and remove cannot mutate the generation
+70: PASS: live pathname and open-object references prevent premature close
+70: PASS: orderly close revalidates the retained generation and publishes its checkpoint
+70: PASS: actual persisted snapshot retains read-only policy and exact requested identity domains
+70: PASS: fresh-only generation constructor cannot silently resume an existing record store
+70: RESULT: 21 passed, 0 failed
+70: PASS: complete input retains exact publisher ID, declarations and actual objects
+70: PASS: invalid expected ID preserves a prior retained output
+70: PASS: other explicit generation ID cannot select a lookalike input
+70: PASS: invalid profile refuses before record creation
+70: PASS: volume identity is independent, explicit and nonzero
+70: PASS: actual typed construction remains development-only
+70: PASS: explicit aliased guest metadata binds one actual opaque object
+70: PASS: key uses canonical 32 ASCII generation bytes and separate requested volume/profile
+70: PASS: retained input survives wrapper release and supplies actual published payload bytes
+70: PASS: native private projection remains separate from guest owner and set-ID mode
+70: PASS: recorded mode-zero data denies ordinary guest access and supports the internal guest-root read policy
+70: PASS: published symlink text is literal and grants no host export
+70: PASS: read-only generation never opens a writable data route
+70: PASS: recorded write and truncate refuse on the published tree
+70: PASS: recorded ownership and mode mutation refuse on the published tree
+70: PASS: pathname create cannot mutate the generation
+70: PASS: retained link, rename and remove cannot mutate the generation
+70: PASS: live pathname and open-object references prevent premature close
+70: PASS: orderly close revalidates the retained generation and publishes its checkpoint
+70: PASS: actual persisted snapshot retains read-only policy and exact requested identity domains
+70: PASS: fresh-only generation constructor cannot silently resume an existing record store
+70: RESULT: 21 passed, 0 failed
+70: PASS: failed binding never exposes a fresh authority
+70: PASS: the actual selected record-publication boundary executed
+70: PASS: failure retains exactly the observed publication state without guessed cleanup
+70: PASS: post-publication failure retains an active checkpoint
+70: PASS: generic development resume also refuses the unfinished initial publication
+70: RESULT: 5 passed, 0 failed
+70: PASS: failed binding never exposes a fresh authority
+70: PASS: the actual selected record-publication boundary executed
+70: PASS: failure retains exactly the observed publication state without guessed cleanup
+70: RESULT: 3 passed, 0 failed
+70: PASS: changed development input poisons close and preserves the observed record-publication boundary
+70: PASS: failure retains exactly the observed publication state without guessed cleanup
+70: PASS: source change executed after the actual clean record replacement
+70: PASS: uncertain close retains the already replaced clean snapshot without claiming typed resume
+70: RESULT: 4 passed, 0 failed
+70: PASS: failed binding never exposes a fresh authority
+70: PASS: the actual selected record-publication boundary executed
+70: PASS: failure retains exactly the observed publication state without guessed cleanup
+70: PASS: post-publication failure retains an active checkpoint
+70: PASS: generic development resume also refuses the unfinished initial publication
+70: RESULT: 5 passed, 0 failed
+70: PASS: changed development input poisons close and preserves the observed record-publication boundary
+70: PASS: failure retains exactly the observed publication state without guessed cleanup
+70: RESULT: 2 passed, 0 failed
+70: PASS: failed binding never exposes a fresh authority
+70: PASS: failure retains exactly the observed publication state without guessed cleanup
+70: RESULT: 2 passed, 0 failed
+70: PASS: failed binding never exposes a fresh authority
+70: PASS: failure retains exactly the observed publication state without guessed cleanup
+70: RESULT: 2 passed, 0 failed
+1/1 Test #70: darlingserver_image_generation_authority ...   Passed    2.14 sec
+
+The following tests passed:
+	darlingserver_image_generation_authority
+
+100% tests passed out of 1
+
+Total Test time (real) =   2.14 sec

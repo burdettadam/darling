@@ -55,6 +55,8 @@ enum
 	kCVPixelFormatType_TwoComponent8  = '2C08',
 	kCVPixelFormatType_30RGBLEPackedWideGamut = 'w30r',
 	kCVPixelFormatType_ARGB2101010LEPacked = 'l10r',
+	kCVPixelFormatType_OneComponent16 = 'L016',
+	kCVPixelFormatType_TwoComponent16 = '2C16',
 	kCVPixelFormatType_OneComponent16Half  = 'L00h',
 	kCVPixelFormatType_OneComponent32Float = 'L00f',
 	kCVPixelFormatType_TwoComponent16Half  = '2C0h',
@@ -111,6 +113,7 @@ extern const CFStringRef kCVPixelBufferCGImageCompatibilityKey;
 extern const CFStringRef kCVPixelBufferCGBitmapContextCompatibilityKey;
 extern const CFStringRef kCVPixelBufferMetalCompatibilityKey;
 extern const CFStringRef kCVPixelBufferBytesPerRowAlignmentKey;
+extern const CFStringRef kCVPixelBufferPlaneAlignmentKey;
 extern const CFStringRef kCVPixelBufferHeightKey;
 extern const CFStringRef kCVPixelBufferWidthKey;
 extern const CFStringRef kCVPixelBufferExtendedPixelsRightKey;
@@ -163,6 +166,22 @@ CV_EXPORT size_t CVPixelBufferGetWidthOfPlane(CVPixelBufferRef pixelBuffer, size
 CV_EXPORT size_t CVPixelBufferGetHeightOfPlane(CVPixelBufferRef pixelBuffer, size_t planeIndex);
 CV_EXPORT CVReturn CVPixelBufferLockBaseAddress(CVPixelBufferRef pixelBuffer, CVPixelBufferLockFlags lockFlags);
 CV_EXPORT CVReturn CVPixelBufferUnlockBaseAddress(CVPixelBufferRef pixelBuffer, CVPixelBufferLockFlags unlockFlags);
+
+extern const CFStringRef kCVPixelBufferExtendedPixelsLeftKey;
+extern const CFStringRef kCVPixelBufferExtendedPixelsTopKey;
+extern const CFStringRef kCVPixelBufferIOSurfacePurgeableKey;
+extern const CFStringRef kCVPixelBufferMemoryAllocatorKey;
+extern const CFStringRef kCVPixelBufferProResRAWKey_BlackLevel;
+extern const CFStringRef kCVPixelBufferProResRAWKey_ColorMatrix;
+extern const CFStringRef kCVPixelBufferProResRAWKey_GainFactor;
+extern const CFStringRef kCVPixelBufferProResRAWKey_MetadataExtension;
+extern const CFStringRef kCVPixelBufferProResRAWKey_RecommendedCrop;
+extern const CFStringRef kCVPixelBufferProResRAWKey_SenselSitingOffsets;
+extern const CFStringRef kCVPixelBufferProResRAWKey_WhiteBalanceBlueFactor;
+extern const CFStringRef kCVPixelBufferProResRAWKey_WhiteBalanceCCT;
+extern const CFStringRef kCVPixelBufferProResRAWKey_WhiteBalanceRedFactor;
+extern const CFStringRef kCVPixelBufferProResRAWKey_WhiteLevel;
+extern const CFStringRef kCVPixelBufferVersatileBayerKey_BayerPattern;
 
 __END_DECLS
 

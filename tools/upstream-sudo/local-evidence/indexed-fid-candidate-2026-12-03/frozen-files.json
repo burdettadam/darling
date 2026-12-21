@@ -1,0 +1,64 @@
+{
+  "baseline_commit": "9729c2a19a191e4065b97828339d4b5dbf9f03db",
+  "controller_arguments": [
+    "--profile",
+    "indexed-fid",
+    "--work",
+    "$RUNNER_TEMP/managed-volume-backend-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+  ],
+  "evidence": {
+    "baseline-9729c2/manifest.json": "91fa65aeb0a2192e196b39e7f00f5e547a37fbc9f970f86ccb88e26cfd633916",
+    "draft-1/controls.json": "82121a02b60c6b51ef12abc187581d7ffadb2bed8062527e3509e795996e285e",
+    "draft-1/controls.stderr": "c79b597d040ce11fbb3d8ea9555048a598d4b6007cb3ad727db1f373cfd01719",
+    "draft-1/controls.stdout": "69ddd4e1f75ade94ab8cb399171085f8f67794d544f3ccab0f2fd016bd273866",
+    "draft-1/source-manifest.json": "3ec32b41689760efe84fe2cb2403057679c2886dbcc1e20777d436ccf9b44e31",
+    "semantic-and-history-verification.json": "76efb8442355de7b3ab7fd589595be61afb23cc1f0202c3df1e46788f9bed61e"
+  },
+  "feature_count": 27,
+  "feature_evaluator_ast_sha256": "e216feccb5d2121a89ab874bd35718dd93958572e433f41106991dc97268debd",
+  "files": {
+    "tools/upstream-sudo/managed-volume-backend/README.md": {
+      "bytes": 18608,
+      "mode": 420,
+      "path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/README.md",
+      "sha256": "2cebf7a36e83cb2229117798047895d29cadec0b0a2495dae306def4fe73908a"
+    },
+    "tools/upstream-sudo/managed-volume-backend/probe.c": {
+      "bytes": 63335,
+      "mode": 420,
+      "path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/probe.c",
+      "sha256": "45103167af082f2c6e725d48e9bba7028a8181d79c10124135f41bae969f4937"
+    },
+    "tools/upstream-sudo/managed-volume-backend/run.py": {
+      "bytes": 57532,
+      "mode": 420,
+      "path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/run.py",
+      "sha256": "531060f8de7d0033407f7f90c804e4e48c3747f4d5c57c64d631d9fdbbcd6ce2"
+    },
+    "tools/upstream-sudo/managed-volume-backend/tests.py": {
+      "bytes": 66689,
+      "mode": 420,
+      "path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/tests.py",
+      "sha256": "5f679636d16dffdab58bd850a56e51caf73f468259cbe64f5f5f57a85894ba53"
+    }
+  },
+  "format": 1,
+  "handle_flags": 4608,
+  "historical_evidence_files_unchanged": 24,
+  "historical_export_result": "25/27; failed; unchanged",
+  "host_controls": {
+    "errors": 0,
+    "failures": 0,
+    "scope": "host parser/guard controls and ordinary native helpers; no mount or guest execution",
+    "status": "passed",
+    "tests": 64
+  },
+  "kind": "native-managed-volume-indexed-fid-candidate",
+  "native_fid_run_performed": false,
+  "profile": "indexed-fid",
+  "requested_options": ",index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on",
+  "required_ref": "refs/heads/test/sudo-generation-fid",
+  "required_workflow": ".github/workflows/native-generation-fid.yaml",
+  "required_workflow_name": "Native image generation and identity",
+  "workflow_owner": "parent; not included in this four-file freeze"
+}

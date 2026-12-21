@@ -46,7 +46,31 @@ enum
 	kFontsFolderType = 'font',
 	kPreferencesFolderType = 'pref',
 	kSystemPreferencesFolderType = 'sprf',
-	kTemporaryFolderType = 'temp'
+	kTemporaryFolderType = 'temp',
+	kVolumeRootFolderType = 'root',
+	kDomainTopLevelFolderType = 'dtop',
+	kDomainLibraryFolderType = 'dlib',
+	kUsersFolderType = 'usrs',
+	kCurrentUserFolderType = 'cusr',
+	kSharedUserDataFolderType = 'sdat',
+	kApplicationsFolderType = 'apps',
+	kDocumentsFolderType = 'docs',
+	kPictureDocumentsFolderType = 'pdoc',
+	kMovieDocumentsFolderType = 'mdoc',
+	kMusicDocumentsFolderType = 0xB5646F63, /* '\xb5doc' */
+	kApplicationSupportFolderType = 'asup',
+	kAudioPlugInsFolderType = 'aplg',
+	kContextualMenuItemsFolderType = 'cmnu',
+	kColorSyncFolderType = 'sync',
+	kPrinterDescriptionFolderType = 'ppdf',
+	kCachedDataFolderType = 'cach',
+	kPreferencePanesFolderType = 'ppan',
+	kSpeechFolderType = 'spch',
+	kDictionariesFolderType = 'dict',
+	kDocumentationFolderType = 'info',
+	kFavoritesFolderType = 'favs',
+	kKeychainFolderType = 'kchn',
+	kFrameworksFolderType = 'fram'
 };
 
 /* The volume (domain) and creation arguments of the two functions. */
@@ -70,9 +94,8 @@ enum
 
 OSStatus FSFindFolder(long vRefNum, OSType folderType, Boolean createFolder, struct FSRef* location);
 
-#ifndef __LP64__
-OSErr FindFolder(short volume, OSType folderType, Boolean createFolder, short* foundVolume, long* foundDirectory);
-#endif
+// (in the 64-bit CarbonCore as well, although the header of Apple hides it there)
+OSErr FindFolder(FSVolumeRefNum volume, OSType folderType, Boolean createFolder, FSVolumeRefNum* foundVolume, SInt32* foundDirectory);
 
 #ifdef __cplusplus
 }

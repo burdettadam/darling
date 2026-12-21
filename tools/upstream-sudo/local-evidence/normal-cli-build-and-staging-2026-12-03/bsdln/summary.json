@@ -1,0 +1,49 @@
+{
+  "schema": "darling.bsdln-native-dependency-validation/v1",
+  "root_predecessor": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "server_pin": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "changed_file": "src/bsdln/CMakeLists.txt",
+  "candidate_sha256": "c42e088d556ece7cfae12947db91f5fd6279b8a6c8ee11735f8240a52aed610b",
+  "main_file_matches_validated_candidate": true,
+  "baseline_actual_build_exit": 2,
+  "candidate_actual_build_exit": 0,
+  "compiled_source_unchanged_sha256": "0daffc12a64246d73bd49e1c969d314ba4925db72b96f1c84c1e7ab465640f00",
+  "scope_check": {
+    "before_targets": 1210,
+    "after_targets": 1210,
+    "changed_targets": [
+      "bsdln"
+    ],
+    "added_targets": [],
+    "removed_targets": [],
+    "guest_global_flags_changed": false
+  },
+  "native_smoke": "native-smoke.json",
+  "android_condition_unchanged": true,
+  "documentation": [
+    "https://cmake.org/cmake/help/v3.31/module/FindPkgConfig.html",
+    "https://cmake.org/cmake/help/v3.31/command/target_link_libraries.html"
+  ],
+  "held_units_changed": false,
+  "system_installation": false,
+  "guest_execution": false,
+  "full_build_retry": false,
+  "code_provenance": "CMake dependency metadata and the existing libbsd package metadata only; no source implementation change or external code copied.",
+  "evidence_sha256": {
+    "predecessor-build.json": "d26385c9b0f901734f077e917f8085f094486b2a8bc7bff7076ec9d777a7d778",
+    "predecessor-build.log": "f1f6d47a0c2ec43ab78ef1d88090065d0e19dbfe54e42a2d2a0de3c794f888ce",
+    "candidate-source.json": "f34459d12353457a244884d8c9ddb2c11f9e6d90ecd9a507146047ff05093f08",
+    "candidate.patch": "1ae9a7bd7cd24441c23607a40c2cc6bcdfeaf2ecbe930b685fabc4608793568c",
+    "candidate-CMakeLists.txt": "c42e088d556ece7cfae12947db91f5fd6279b8a6c8ee11735f8240a52aed610b",
+    "candidate-build-1.json": "4b209d80c0ebb3e8f82c3b8dcdbdcbe8543f87d82fb7dc60fe86c808aad9a3ca",
+    "candidate-build-1.log": "78f63de3e705525a45cb8d0f17d30ac2920005574d4d9a31881c1e18ead14c62",
+    "predecessor-flags.make": "0fd28d9eadfc5a03142706452a0fd9dc8fd7dd6209f92c9b1578fc26d824ff1e",
+    "predecessor-link.txt": "bca9663a3272721f5f2d6d620ff5d3cad2c83aaedc0b71ee73bbc290ff74450b",
+    "candidate-flags.make": "6c214c116d2661adddfccde3d5b8e2f430bc71f8ddf592754064f33afdf43fcb",
+    "candidate-link.txt": "418cd50602e8b83a89a965f4d431dfb9a3c70c593c913297702dc63bd1d1db1c",
+    "target-scope-check.json": "f666b7c7f863b305e9a71a49ff6d1426a50062344b1d227b008f251a1d3da97f",
+    "native-smoke.json": "2759818b43aee58264fa8ab7359576f6005cfb308f5cc5712f0f09b9ca5ca5a8",
+    "target-compile-link-semantics-before.json": "36a00db45da6c6582a7c946352fc8781d199e9c0aad86cf7126d69a88ce28901",
+    "target-compile-link-semantics-after.json": "d72f62aee9113f44689d8a4470cfb3514200f8a0517faecb2f2ba3a8fccd174e"
+  }
+}

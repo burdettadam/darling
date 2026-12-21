@@ -1,0 +1,12 @@
+{
+  "before": {
+    "path": "source-manifests/1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca.json",
+    "bytes": 687640,
+    "sha256": "1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca"
+  },
+  "after": {
+    "path": "source-manifests/1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca.json",
+    "bytes": 687640,
+    "sha256": "1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca"
+  }
+}

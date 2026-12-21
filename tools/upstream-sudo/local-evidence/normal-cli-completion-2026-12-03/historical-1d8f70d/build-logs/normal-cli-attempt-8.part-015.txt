@@ -1,0 +1,1866 @@
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/evp_acnf.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/locks/unix/thread_mutex.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/evp_cnf.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/locks/unix/thread_rwlock.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/evp_enc.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/memory/unix/apr_pools.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/evp_err.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/misc/unix/charset.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/evp_key.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/misc/unix/env.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/misc/unix/errorcodes.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/evp_lib.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/misc/unix/getopt.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/evp_pbe.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/evp_pkey.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/misc/unix/otherchild.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/misc/unix/rand.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/misc/unix/start.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_dss.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/misc/unix/version.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_dss1.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/mmap/unix/common.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/mmap/unix/mmap.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_ecdsa.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/network_io/unix/inet_ntop.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_md2.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/network_io/unix/inet_pton.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_md4.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_md5.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/network_io/unix/multicast.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_mdc2.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/network_io/unix/sendrecv.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_null.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_ripemd.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/network_io/unix/sockaddr.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_sha.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/m_sha1.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/network_io/unix/socket_util.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/names.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/network_io/unix/sockets.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/p_dec.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/p_enc.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/network_io/unix/sockopt.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/p_lib.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/p_open.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/passwd/apr_getpass.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/poll/unix/epoll.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/p_seal.c.o
+[ 57%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/poll/unix/kqueue.c.o
+[ 57%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/p_sign.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/p_verify.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/poll/unix/poll.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/p5_crpt.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/poll/unix/pollcb.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/evp/p5_crpt2.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/poll/unix/pollset.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/hmac/hmac.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/poll/unix/port.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/krb5/krb5_asn.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/poll/unix/select.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/lhash/lh_stats.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/poll/unix/z_asio.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/lhash/lhash.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/random/unix/apr_random.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/random/unix/sha2_glue.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/md2/md2_dgst.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/random/unix/sha2.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/md2/md2_one.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/shmem/unix/shm.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/md4/md4_dgst.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/strings/apr_cpystrn.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/md4/md4_one.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/md5/md5_dgst.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/strings/apr_fnmatch.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/strings/apr_snprintf.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/md5/md5_one.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/mdc2/mdc2_one.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/mdc2/mdc2dgst.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/objects/o_names.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/objects/obj_dat.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/strings/apr_strings.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/strings/apr_strnatcmp.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/strings/apr_strtok.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/support/unix/waitio.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/objects/obj_err.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/tables/apr_hash.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/objects/obj_lib.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ocsp/ocsp_asn.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/tables/apr_skiplist.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ocsp/ocsp_cl.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/tables/apr_tables.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ocsp/ocsp_err.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ocsp/ocsp_ext.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ocsp/ocsp_ht.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/threadproc/unix/proc.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ocsp/ocsp_lib.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/threadproc/unix/procsup.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/threadproc/unix/signals.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ocsp/ocsp_prn.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/threadproc/unix/thread.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ocsp/ocsp_srv.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/threadproc/unix/threadpriv.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ocsp/ocsp_vfy.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/time/unix/time.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_all.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/time/unix/timestr.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/user/unix/groupinfo.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_err.c.o
+[ 58%] Building C object src/external/apr/apr/apr/CMakeFiles/apr.dir/user/unix/userinfo.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_info.c.o
+[ 58%] Linking C shared library libapr-1.0.dylib
+[ 58%] Built target apr
+[ 58%] Building C object src/external/expat/CMakeFiles/expat.dir/expat/lib/xmlparse.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_lib.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_oth.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_pk8.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_pkey.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_seal.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_sign.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_x509.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pem/pem_xaux.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_add.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_asn.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_attr.c.o
+[ 58%] Building C object src/external/expat/CMakeFiles/expat.dir/expat/lib/xmlrole.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_crpt.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_crt.c.o
+[ 58%] Building C object src/external/expat/CMakeFiles/expat.dir/expat/lib/xmltok.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_decr.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_init.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_key.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_kiss.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_mutl.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_npas.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_p8d.c.o
+[ 58%] Linking C shared library libexpat.1.dylib
+[ 58%] Built target expat
+[ 58%] Building C object src/external/file/file/CMakeFiles/file.dir/src/file.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_p8e.c.o
+[ 58%] Linking C executable file
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/p12_utl.c.o
+[ 58%] Built target file
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/basename.dir/basename/basename.c.o
+[ 58%] Linking C executable basename
+[ 58%] Built target basename
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs12/pk12err.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/chroot.dir/chroot/chroot.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs7/pk7_asn1.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/chroot/chroot.c:69:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   69 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 58%] Linking C executable chroot
+[ 58%] Built target chroot
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/date.dir/date/date.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/date.dir/date/netdate.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs7/pk7_attr.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/date.dir/date/vary.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs7/pk7_doit.c.o
+[ 58%] Linking C executable date
+[ 58%] Built target date
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/dirname.dir/dirname/dirname.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs7/pk7_lib.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs7/pk7_mime.c.o
+[ 58%] Linking C executable dirname
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs7/pk7_smime.c.o
+[ 58%] Built target dirname
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/echo.dir/echo/echo.c.o
+[ 58%] Linking C executable echo
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pkcs7/pkcs7err.c.o
+[ 58%] Built target echo
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/pwd.dir/pwd/pwd.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/pqueue/pqueue.c.o
+[ 58%] Linking C executable pwd
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rand/md_rand.c.o
+[ 58%] Built target pwd
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/env.dir/env/env.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/env.dir/env/envopts.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rand/rand_egd.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rand/rand_eng.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rand/rand_err.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rand/rand_lib.c.o
+[ 58%] Linking C executable env
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rand/rand_unix.c.o
+[ 58%] Built target env
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/yes.dir/yes/yes.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/yes/yes.c:54:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   54 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 58%] Linking C executable yes
+[ 58%] Built target yes
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rand/randfile.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/false.dir/false/false.c.o
+[ 58%] Linking C executable false
+[ 58%] Built target false
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rc2/rc2_cbc.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/true.dir/true/true.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rc2/rc2_ecb.c.o
+[ 58%] Linking C executable true
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rc2/rc2_skey.c.o
+[ 58%] Built target true
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/apply.dir/apply/apply.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rc2/rc2cfb64.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rc2/rc2ofb64.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rc4/rc4_enc.c.o
+[ 58%] Linking C executable apply
+[ 58%] Built target apply
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rc4/rc4_fblk.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/getopt.dir/getopt/getopt.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rc4/rc4_skey.c.o
+[ 58%] Linking C executable getopt
+[ 58%] Built target getopt
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/hostname.dir/hostname/hostname.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ripemd/rmd_dgst.c.o
+[ 58%] Linking C executable hostname
+[ 58%] Built target hostname
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/kill.dir/kill/kill.c.o
+[ 58%] Linking C executable kill
+[ 58%] Built target kill
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ripemd/rmd_one.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_asn1.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/killall.dir/killall/killall.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_chk.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_depr.c.o
+[ 58%] Linking C executable killall
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_eay.c.o
+[ 58%] Built target killall
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/mktemp.dir/mktemp/mktemp.c.o
+[ 58%] Linking C executable mktemp
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_eng.c.o
+[ 58%] Built target mktemp
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/nice.dir/nice/nice.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_err.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_gen.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/nice/nice.c:68:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   68 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 58%] Linking C executable nice
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_lib.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_none.c.o
+[ 58%] Built target nice
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_null.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/nohup.dir/nohup/nohup.c.o
+[ 58%] Linking C executable nohup
+[ 58%] Built target nohup
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/printenv.dir/printenv/printenv.c.o
+[ 58%] Linking C executable printenv
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_oaep.c.o
+[ 58%] Built target printenv
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/printf.dir/printf/printf.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_pk1.c.o
+[ 58%] Linking C executable printf
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_pss.c.o
+[ 58%] Built target printf
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/renice.dir/renice/renice.c.o
+[ 58%] Linking C executable renice
+[ 58%] Built target renice
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_saos.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/script.dir/script/script.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_sign.c.o
+[ 58%] Linking C executable script
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_ssl.c.o
+[ 58%] Built target script
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/seq.dir/seq/seq.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_x931.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/rsa/rsa_x931g.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/seed/seed_cbc.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/seed/seed_cfb.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/seed/seed_ecb.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/seed/seed_ofb.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/seed/seed.c.o
+[ 58%] Linking C executable seq
+[ 58%] Built target seq
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/shlock.dir/shlock/shlock.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/sha/sha_dgst.c.o
+[ 58%] Linking C executable shlock
+[ 58%] Built target shlock
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/sleep.dir/sleep/sleep.c.o
+[ 58%] Linking C executable sleep
+[ 58%] Built target sleep
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/sha/sha_one.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/sha/sha1_one.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/systime.dir/systime/systime.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/sha/sha1dgst.c.o
+[ 58%] Linking C executable systime
+[ 58%] Built target systime
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/tee.dir/tee/tee.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/tee/tee.c:72:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   72 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/tee/tee.c:144:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  144 | add(fd, name)
+      | ^
+2 warnings generated.
+[ 58%] Linking C executable tee
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/sha/sha256.c.o
+[ 58%] Built target tee
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/test-bin.dir/test/test.c.o
+[ 58%] Linking C executable test-bin
+[ 58%] Built target test-bin
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/sha/sha512.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/time.dir/time/time.c.o
+[ 58%] Linking C executable time
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/stack/stack.c.o
+[ 58%] Built target time
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/uname.dir/uname/uname.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/uname/uname.c:73:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   73 | main(argc, argv) 
+      | ^
+1 warning generated.
+[ 58%] Linking C executable uname
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/store/str_err.c.o
+[ 58%] Built target uname
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/store/str_lib.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/users.dir/users/users.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/users/users.c:65:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   65 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/users/users.c:119:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  119 | scmp(p, q)
+      | ^
+2 warnings generated.
+[ 58%] Linking C executable users
+[ 58%] Built target users
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/what.dir/what/what.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/store/str_mem.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/what/what.c:60:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   60 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/store/str_meth.c.o
+[ 58%] Linking C executable what
+[ 58%] Built target what
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/txt_db/txt_db.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/whereis.dir/whereis/whereis.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/whereis/whereis.c:64:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   64 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 58%] Linking C executable whereis
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ui/ui_compat.c.o
+[ 58%] Built target whereis
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/which.dir/which/which.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ui/ui_err.c.o
+[ 58%] Linking C executable which
+[ 58%] Built target which
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ui/ui_lib.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/who.dir/who/who.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ui/ui_openssl.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/who.dir/who/utmpentry.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/ui/ui_util.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/by_dir.c.o
+[ 58%] Linking C executable who
+[ 58%] Built target who
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/xargs.dir/xargs/strnsubst.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/by_file.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/xargs.dir/xargs/xargs.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x_all.c.o
+[ 58%] Linking C executable xargs
+[ 58%] Built target xargs
+[ 58%] [BISON][DateParser] Building parser with bison 3.8.2
+find/getdate.y: warning: 10 shift/reduce conflicts [-Wconflicts-sr]
+find/getdate.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/find.dir/find/find.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/find.dir/find/function.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_att.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_cmp.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/find.dir/find/ls.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_d2.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/find.dir/find/main.c.o
+[ 58%] Building C object src/external/shell_cmds/CMakeFiles/find.dir/find/misc.c.o
+[ 58%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_def.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/find.dir/find/operator.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_err.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/find.dir/find/option.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_ext.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/find.dir/find_getdate.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_lu.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_obj.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_r2x.c.o
+[ 59%] Linking C executable find
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_req.c.o
+[ 59%] Built target find
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/hexdump.dir/hexdump/conv.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/hexdump.dir/hexdump/display.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/hexdump.dir/hexdump/hexdump.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_set.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/hexdump.dir/hexdump/hexsyntax.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/hexdump.dir/hexdump/odsyntax.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_trs.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/hexdump.dir/hexdump/parse.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_txt.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_v3.c.o
+[ 59%] Linking C executable hexdump
+[ 59%] Built target hexdump
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/jot.dir/jot/jot.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_vfy.c.o
+[ 59%] Linking C executable jot
+[ 59%] Built target jot
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/id.dir/id/id.c.o
+[ 59%] Linking C executable id
+[ 59%] Built target id
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509_vpm.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/lastcomm.dir/lastcomm/lastcomm.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509cset.c.o
+[ 59%] Linking C executable lastcomm
+[ 59%] Built target lastcomm
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509name.c.o
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/logname.dir/logname/logname.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/logname/logname.c:59:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   59 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 59%] Linking C executable logname
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509rset.c.o
+[ 59%] Built target logname
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/path_helper.dir/path_helper/path_helper.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509spki.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509/x509type.c.o
+[ 59%] Linking C executable path_helper
+[ 59%] Built target path_helper
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/pcy_cache.c.o
+[ 59%] [BISON][Expr] Building parser with bison 3.8.2
+[ 59%] Building C object src/external/shell_cmds/CMakeFiles/expr.dir/expr.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/pcy_data.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/pcy_lib.c.o
+[ 59%] Linking C executable expr
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/pcy_map.c.o
+[ 59%] Built target expr
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/chflags.dir/chflags/chflags.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/pcy_node.c.o
+[ 59%] Linking C executable chflags
+[ 59%] Built target chflags
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/chmod.dir/chmod/chmod.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/pcy_tree.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_addr.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_akey.c.o
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/chmod.dir/chmod/chmod_acl.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_akeya.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_alt.c.o
+[ 59%] Linking C executable chmod
+[ 59%] Built target chmod
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/chown.dir/chown/chown.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_asid.c.o
+[ 59%] Linking C executable chown
+[ 59%] Built target chown
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_bcons.c.o
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/cksum.dir/cksum/cksum.c.o
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/cksum.dir/cksum/crc32.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_bitst.c.o
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/cksum.dir/cksum/crc.c.o
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/cksum.dir/cksum/print.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_conf.c.o
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/cksum.dir/cksum/sum1.c.o
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/cksum.dir/cksum/sum2.c.o
+[ 59%] Linking C executable cksum
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_cpols.c.o
+[ 59%] Built target cksum
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/compress.dir/compress/compress.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_crld.c.o
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/compress.dir/compress/zopen.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_enum.c.o
+[ 59%] Linking C executable compress
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_extku.c.o
+[ 59%] Built target compress
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/cp.dir/cp/cp.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_genn.c.o
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/cp.dir/cp/utils.c.o
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_ia5.c.o
+[ 59%] Linking C executable cp
+[ 59%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_info.c.o
+[ 59%] Built target cp
+[ 59%] Building C object src/external/file_cmds/CMakeFiles/dd.dir/dd/args.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_int.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/dd.dir/dd/conv.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_lib.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/dd.dir/dd/conv_tab.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/dd.dir/dd/dd.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_ncons.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/dd.dir/dd/misc.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_ocsp.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/dd.dir/dd/position.c.o
+[ 60%] Linking C executable dd
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_pci.c.o
+[ 60%] Built target dd
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/df.dir/df/df.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_pcia.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_pcons.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/df.dir/df/vfslist.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/df/vfslist.c:57:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   57 | checkvfsname(vfsname, vfslist)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/df/vfslist.c:73:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   73 | makevfslist(fslist)
+      | ^
+2 warnings generated.
+[ 60%] Linking C executable df
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_pku.c.o
+[ 60%] Built target df
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/du.dir/du/du.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_pmaps.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_prn.c.o
+[ 60%] Linking C executable du
+[ 60%] Built target du
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_purp.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/gzip.dir/gzip/gzip.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_skey.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_sxnet.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3_utl.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/gzip.dir/gzip/futimens.c.o
+[ 60%] Linking C executable gzip
+[ 60%] Built target gzip
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/install-bin.dir/install/xinstall.c.o
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/crypto/x509v3/v3err.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/xinstall.c:107:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  107 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/xinstall.c:251:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  251 | numeric_id(name, type)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/xinstall.c:275:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  275 | install(from_name, to_name, fset, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/xinstall.c:602:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  602 | create_tempfile(path, temp, tsize)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/xinstall.c:625:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  625 | create_newfile(path, target, sbp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/xinstall.c:665:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  665 | copy(from_fd, from_name, to_fd, to_name, size)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/xinstall.c:721:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  721 | strip(to_name)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/xinstall.c:747:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  747 | install_dir(path)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/xinstall.c:799:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  799 | trymmap(fd)
+      | ^
+[ 60%] Building C object src/external/openssl/src/CMakeFiles/crypto098.dir/ssl/kssl.c.o
+9 warnings generated.
+[ 60%] Linking C executable install-bin
+[ 60%] Linking C shared library libcrypto.0.9.8.dylib
+[ 60%] Built target install-bin
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/ipcrm.dir/ipcrm/ipcrm.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/ipcrm/ipcrm.c:99:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   99 | int main(argc, argv)
+      |     ^
+[ 60%] Built target crypto098
+1 warning generated.
+[ 60%] Linking C executable ipcrm
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/ln.dir/ln/ln.c.o
+[ 60%] Built target ipcrm
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/ls.dir/ls/cmp.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/ls/cmp.c:175:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  175 | sizecmp(a, b)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/ls/cmp.c:187:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  187 | revsizecmp(a, b)
+      | ^
+[ 60%] Linking C executable ln
+2 warnings generated.
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/ls.dir/ls/ls.c.o
+[ 60%] Built target ln
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/mkdir.dir/mkdir/mkdir.c.o
+[ 60%] Linking C executable mkdir
+[ 60%] Built target mkdir
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/mkfifo.dir/mkfifo/mkfifo.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/ls.dir/ls/print.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mkfifo/mkfifo.c:68:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   68 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 60%] Linking C executable mkfifo
+[ 60%] Built target mkfifo
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/mknod.dir/mknod/mknod.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:64:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   64 | pack_native(n, numbers)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:92:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   92 | pack_netbsd(n, numbers)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:118:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  118 | pack_freebsd(n, numbers)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:144:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  144 | pack_8_8(n, numbers)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:170:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  170 | pack_12_20(n, numbers)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:196:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  196 | pack_14_18(n, numbers)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:222:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  222 | pack_8_24(n, numbers)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:250:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  250 | pack_bsdos(n, numbers)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:301:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  301 | compare_format(key, element)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.c:316:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  316 | main(argc, argv)
+      | ^
+10 warnings generated.
+[ 60%] Linking C executable mknod
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/ls.dir/ls/util.c.o
+[ 60%] Built target mknod
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/mv.dir/mv/mv.c.o
+[ 60%] Linking C executable ls
+[ 60%] Built target ls
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pathchk.dir/pathchk/pathchk.c.o
+[ 60%] Linking C executable mv
+[ 60%] Built target mv
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/ar_io.c.o
+[ 60%] Linking C executable pathchk
+[ 60%] Built target pathchk
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/rm.dir/rm/rm.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rm/rm.c:98:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   98 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rm/rm.c:180:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  180 | rm_tree(argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rm/rm.c:349:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  349 | rm_file(argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rm/rm.c:430:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  430 | rm_overwrite(file, sbp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rm/rm.c:503:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  503 | checkdir(path)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rm/rm.c:513:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  513 | check(path, name, sp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rm/rm.c:551:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  551 | checkdot(argv)
+      | ^
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/buf_subs.c.o
+7 warnings generated.
+[ 60%] Linking C executable rm
+[ 60%] Built target rm
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/rmdir.dir/rmdir/rmdir.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/cpio.c.o
+[ 60%] Linking C executable rmdir
+[ 60%] Built target rmdir
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/stat.dir/stat/stat.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/ftree.c.o
+[ 60%] Linking C executable stat
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/getoldopt.c.o
+[ 60%] Built target stat
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/touch.dir/touch/touch.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/pat_rep.c.o
+[ 60%] Linking C executable touch
+[ 60%] Built target touch
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/banner.dir/banner/banner.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/pax_format.c.o
+[ 60%] Linking C executable banner
+[ 60%] Built target banner
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/cat.dir/cat/cat.c.o
+[ 60%] Linking C executable cat
+[ 60%] Built target cat
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/tables.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/col.dir/col/col.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/tty_subs.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/ar_subs.c.o
+[ 60%] Linking C executable col
+[ 60%] Built target col
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/colrm.dir/colrm/colrm.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/cache.c.o
+[ 60%] Linking C executable colrm
+[ 60%] Built target colrm
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/column.dir/column/column.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/file_subs.c.o
+[ 60%] Linking C executable column
+[ 60%] Built target column
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/comm.dir/comm/comm.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/gen_subs.c.o
+[ 60%] Linking C executable comm
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/options.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/pax/options.c:1066:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1066 | mkpath(path)
+      | ^
+[ 60%] Built target comm
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/csplit.dir/csplit/csplit.c.o
+[ 60%] Linking C executable csplit
+1 warning generated.
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/pax.c.o
+[ 60%] Built target csplit
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/cut.dir/cut/cut.c.o
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/sel_subs.c.o
+[ 60%] Linking C executable cut
+[ 60%] Building C object src/external/file_cmds/CMakeFiles/pax.dir/pax/tar.c.o
+[ 60%] Built target cut
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/ed.dir/ed/buf.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/ed.dir/ed/cbc.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/ed.dir/ed/glbl.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/glbl.c:63:7: warning: logical not is only applied to the left hand side of this comparison [-Wlogical-not-parentheses]
+   63 |                 if (!regexec(pat, s, 0, NULL, 0) == isgcmd &&
+      |                     ^                            ~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/glbl.c:63:7: note: add parentheses after the '!' to evaluate the comparison first
+   63 |                 if (!regexec(pat, s, 0, NULL, 0) == isgcmd &&
+      |                     ^
+      |                      (                                    )
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/glbl.c:63:7: note: add parentheses around left hand side expression to silence this warning
+   63 |                 if (!regexec(pat, s, 0, NULL, 0) == isgcmd &&
+      |                     ^
+      |                     (                           )
+1 warning generated.
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/ed.dir/ed/io.c.o
+[ 60%] Linking C executable pax
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/io.c:56:40: warning: format string is empty [-Wformat-zero-length]
+   56 |         fprintf(stdout, !scripted ? "%lu\n" : "", size);
+      |                                               ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/io.c:164:40: warning: format string is empty [-Wformat-zero-length]
+  164 |         fprintf(stdout, !scripted ? "%lu\n" : "", size);
+      |                                               ^~
+[ 60%] Built target pax
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/ed.dir/ed/main.c.o
+2 warnings generated.
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/ed.dir/ed/re.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/main.c:213:10: warning: format string is empty [-Wformat-zero-length]
+  213 |                                             "", lineno, errmsg);
+      |                                             ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/main.c:246:9: warning: format string is empty [-Wformat-zero-length]
+  246 |                                     "", lineno, errmsg);
+      |                                     ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/main.c:253:35: warning: format string is empty [-Wformat-zero-length]
+  253 |                                     "script, line %d: %s\n" : "",
+      |                                                               ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/main.c:256:42: warning: format string is empty [-Wformat-zero-length]
+  256 |                                 fprintf(stderr, garrulous ? "%s\n" : "",
+      |                                                                      ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/main.c:263:35: warning: format string is empty [-Wformat-zero-length]
+  263 |                                     "script, line %d: %s\n" : "",
+      |                                                               ^~
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/ed.dir/ed/sub.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/ed.dir/ed/undo.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/expand.dir/expand/expand.c.o
+5 warnings generated.
+[ 60%] Linking C executable ed
+[ 60%] Linking C executable expand
+[ 60%] Built target ed
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/fmt.dir/fmt/fmt.c.o
+[ 60%] Built target expand
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/fold.dir/fold/fold.c.o
+[ 60%] Linking C executable fold
+[ 60%] Linking C executable fmt
+[ 60%] Built target fold
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/head.dir/head/head.c.o
+[ 60%] Built target fmt
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/join.dir/join/join.c.o
+[ 60%] Linking C executable head
+[ 60%] Built target head
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/lam.dir/lam/lam.c.o
+[ 60%] Linking C executable join
+[ 60%] Linking C executable lam
+[ 60%] Built target join
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/look.dir/look/look.c.o
+[ 60%] Built target lam
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.c:106:7: warning: assigning to 'const unsigned char *' from 'char[22]' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  106 |         file = _path_words;
+      |              ^ ~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.c:139:8: warning: assigning to 'const unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  139 |                 file = *argv++;
+      |                      ^ ~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.c:144:18: warning: passing 'const unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  144 |                 if ((fd = open(file, O_RDONLY, 0)) < 0 || fstat(fd, &sb))
+      |                                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:772:26: note: passing argument to parameter here
+  772 | int     open(const char *, int, ...) __DARWIN_ALIAS_C(open);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.c:157:31: warning: assigning to 'const unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  157 |         } while (argc-- > 2 && (file = *argv++));
+      |                                      ^ ~~~~~~~
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/md5.dir/md5/md5.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.c:197:8: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  197 |         front = binary_search(string, front, back);
+      |               ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.c:198:8: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  198 |         front = linear_search(string, front, back);
+      |               ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.c:267:9: warning: returning 'unsigned char *' from a function with result type 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  267 |         return (front);
+      |                ^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.c:287:11: warning: returning 'unsigned char *' from a function with result type 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  287 |                         return (front);
+      |                                ^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.c:334:24: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  334 |                 len2 = mbrtowc(&ch2, s2, back - s2, NULL);
+      |                                      ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/wchar.h:112:61: note: passing argument to parameter here
+  112 | size_t  mbrtowc(wchar_t * __restrict, const char * __restrict, size_t,
+      |                                                              ^
+9 warnings generated.
+[ 60%] Linking C executable look
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/md5.dir/md5/commoncrypto.c.o
+[ 60%] Built target look
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/nl.dir/nl/nl.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/nl/nl.c:143:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  143 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/nl/nl.c:388:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  388 | parse_numbering(argstr, section)
+      | ^
+[ 60%] Linking C executable md5
+2 warnings generated.
+[ 60%] Linking C executable nl
+[ 60%] Built target md5
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/paste.dir/paste/paste.c.o
+[ 60%] Built target nl
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/pr.dir/pr/egetopt.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/pr.dir/pr/pr.c.o
+[ 60%] Linking C executable paste
+[ 60%] Built target paste
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/rev.dir/rev/rev.c.o
+[ 60%] Linking C executable rev
+[ 60%] Built target rev
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/rs.dir/rs/rs.c.o
+[ 60%] Linking C executable pr
+[ 60%] Built target pr
+[ 60%] Linking C executable rs
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sed.dir/sed/compile.c.o
+[ 60%] Built target rs
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sort.dir/sort/bwstring.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/sort/bwstring.c:72:21: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+   72 |                                 m = sort_strdup(tmp);
+      |                                                 ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/sort/mem.h:43:31: note: passing argument to parameter here
+   43 | char *sort_strdup(const char *);
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/sort/bwstring.c:72:7: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+   72 |                                 m = sort_strdup(tmp);
+      |                                   ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/sort/bwstring.c:73:18: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+   73 |                                 len = strlen(tmp);
+      |                                              ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/string.h:86:28: note: passing argument to parameter '__s' here
+   86 | size_t   strlen(const char *__s);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/sort/bwstring.c:92:18: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+   92 |                                 len = strlen(tmp);
+      |                                              ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/string.h:86:28: note: passing argument to parameter '__s' here
+   86 | size_t   strlen(const char *__s);
+      |                             ^
+4 warnings generated.
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sed.dir/sed/main.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sort.dir/sort/coll.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sed.dir/sed/misc.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sed.dir/sed/process.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sort.dir/sort/commoncrypto.c.o
+[ 60%] Linking C executable sed
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sort.dir/sort/file.c.o
+[ 60%] Built target sed
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/split.dir/split/split.c.o
+[ 60%] Linking C executable split
+[ 60%] Built target split
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/tail.dir/tail/tail.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sort.dir/sort/mem.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/tail.dir/tail/forward.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sort.dir/sort/radixsort.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tail/forward.c:195:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  195 | rlines(fp, off, sbp)
+      | ^
+1 warning generated.
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/tail.dir/tail/reverse.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sort.dir/sort/sort.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/tail.dir/tail/misc.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/tail.dir/tail/read.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/sort.dir/sort/vsort.c.o
+[ 60%] Linking C executable tail
+[ 60%] Built target tail
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/tr.dir/tr/cmap.c.o
+[ 60%] Linking C executable sort
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/tr.dir/tr/cset.c.o
+[ 60%] Built target sort
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/cset.c:156:23: warning: ^ has lower precedence than !=; != will be evaluated first [-Wparentheses]
+  156 |                 if (csc->csc_invert ^ iswctype(ch, csc->csc_type) != 0)
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/cset.c:156:23: note: place parentheses around the '!=' expression to silence this warning
+  156 |                 if (csc->csc_invert ^ iswctype(ch, csc->csc_type) != 0)
+      |                                     ^                                 
+      |                                       (                               )
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/cset.c:156:23: note: place parentheses around the ^ expression to evaluate it first
+  156 |                 if (csc->csc_invert ^ iswctype(ch, csc->csc_type) != 0)
+      |                                     ^
+      |                     (                                            )
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/cset.c:160:25: warning: ^ has lower precedence than ==; == will be evaluated first [-Wparentheses]
+  160 |                 return (cs->cs_invert ^ cset_rangecmp(cs->cs_root, ch) == 0);
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/cset.c:160:25: note: place parentheses around the '==' expression to silence this warning
+  160 |                 return (cs->cs_invert ^ cset_rangecmp(cs->cs_root, ch) == 0);
+      |                                       ^                                    
+      |                                         (                                  )
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/cset.c:160:25: note: place parentheses around the ^ expression to evaluate it first
+  160 |                 return (cs->cs_invert ^ cset_rangecmp(cs->cs_root, ch) == 0);
+      |                                       ^
+      |                         (                                             )
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/ul.dir/ul/ul.c.o
+2 warnings generated.
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/tr.dir/tr/str.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/str.c:79:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   79 | next(s)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/str.c:168:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  168 | bracket(s)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/str.c:206:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  206 | genclass(s)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/str.c:223:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  223 | genequiv(s)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/str.c:354:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  354 | genseq(s)
+      | ^
+5 warnings generated.
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/tr.dir/tr/tr.c.o
+[ 60%] Linking C executable ul
+[ 60%] Built target ul
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/unexpand.dir/unexpand/unexpand.c.o
+[ 60%] Linking C executable tr
+[ 60%] Built target tr
+[ 60%] Linking C executable unexpand
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/uniq.dir/uniq/uniq.c.o
+[ 60%] Built target unexpand
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/unvis.dir/unvis/unvis.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/unvis/unvis.c:125:38: warning: format specifies type 'char *' but the argument has type 'FILE *' (aka 'struct __sFILE *') [-Wformat]
+  125 |                 errx(EX_IOERR, "Error reading %s", fp);
+      |                                               ~~   ^~
+1 warning generated.
+[ 60%] Linking C executable unvis
+[ 60%] Linking C executable uniq
+[ 60%] Built target uniq
+[ 60%] Built target unvis
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/wc.dir/wc/wc.c.o
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/vis.dir/vis/vis.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/wc/wc.c:243:37: warning: passing 'u_char *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  243 |                         } else if ((clen = mbrtowc(&wch, p, len, &mbs)) ==
+      |                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/wchar.h:112:61: note: passing argument to parameter here
+  112 | size_t  mbrtowc(wchar_t * __restrict, const char * __restrict, size_t,
+      |                                                              ^
+[ 60%] Building C object src/external/text_cmds/CMakeFiles/vis.dir/vis/foldit.c.o
+1 warning generated.
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/vis/foldit.c:47:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   47 | foldit(chunk, col, max)
+      | ^
+[ 60%] Linking C executable wc
+1 warning generated.
+[ 60%] Linking C executable vis
+[ 60%] Built target wc
+[ 60%] Built target vis
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/ps.dir/ps/fmt.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/stty.dir/stty/cchar.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/stty.dir/stty/gfmt.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/ps.dir/ps/keyword.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/stty.dir/stty/key.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/stty.dir/stty/modes.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/ps.dir/ps/nlist.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/stty.dir/stty/print.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/ps.dir/ps/print.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/stty.dir/stty/stty.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/stty.dir/stty/util.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/ps.dir/ps/ps.c.o
+[ 60%] Linking C executable stty
+[ 60%] Built target stty
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/cap_mkdb.dir/cap_mkdb/cap_mkdb.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/ps.dir/ps/tasks.c.o
+[ 60%] Linking C executable cap_mkdb
+[ 60%] Built target cap_mkdb
+[ 60%] Linking C executable ps
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/finger.dir/finger/finger.c.o
+[ 60%] Built target ps
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/gencat.dir/gencat/gencat.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/finger.dir/finger/lprint.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/gencat.dir/gencat/genlib.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/finger.dir/finger/net.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/finger.dir/finger/sprint.c.o
+[ 60%] Linking C executable gencat
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/finger.dir/finger/util.c.o
+[ 60%] Built target gencat
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/last.dir/last/last.c.o
+[ 60%] Linking C executable finger
+[ 60%] Linking C executable last
+[ 60%] Built target finger
+[ 60%] Built target last
+[ 60%] Building CXX object src/external/adv_cmds/CMakeFiles/locale.dir/locale/locale.cc.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/lsvfs.dir/lsvfs/lsvfs.c.o
+[ 60%] Linking C executable lsvfs
+[ 60%] Built target lsvfs
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/mklocale.dir/gen/mklocale/lex.yy.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/mklocale.dir/gen/mklocale/mklocale_vers.c.o
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/mklocale.dir/gen/mklocale/y.tab.c.o
+[ 60%] Linking C executable mklocale
+[ 60%] Built target mklocale
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/tabs.dir/tabs/tabs.c.o
+[ 60%] Linking C executable tabs
+[ 60%] Built target tabs
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/tty.dir/tty/tty.c.o
+[ 60%] Linking C executable tty
+[ 60%] Built target tty
+[ 60%] Building C object src/external/adv_cmds/CMakeFiles/whois.dir/whois/whois.c.o
+[ 60%] Linking C executable whois
+[ 60%] Built target whois
+[ 60%] Building C object src/external/network_cmds/arp.tproj/CMakeFiles/arp.dir/arp.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/arp.tproj/arp.c:973:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  973 | sec2str(total)
+      | ^
+1 warning generated.
+[ 60%] Linking C executable arp
+[ 60%] Built target arp
+[ 60%] Building C object src/external/network_cmds/dnctl/CMakeFiles/dnctl.dir/dnctl.c.o
+[ 60%] Linking C executable dnctl
+[ 60%] Built target dnctl
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/af_inet.c.o
+[ 60%] Linking CXX executable locale
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/af_inet6.c.o
+[ 60%] Built target locale
+[ 60%] Building C object src/external/network_cmds/kdumpd.tproj/CMakeFiles/kdumpd.dir/kdumpd.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/kdumpd.tproj/kdumpd.c:130:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  130 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/kdumpd.tproj/kdumpd.c:363:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  363 | kdump(tp, size)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/kdumpd.tproj/kdumpd.c:506:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  506 | recvfile(pf)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/kdumpd.tproj/kdumpd.c:661:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  661 | errtomsg(error)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/kdumpd.tproj/kdumpd.c:682:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  682 | nak(error)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/kdumpd.tproj/kdumpd.c:715:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  715 | verifyhost(fromp)
+      | ^
+6 warnings generated.
+[ 60%] Building C object src/external/network_cmds/kdumpd.tproj/CMakeFiles/kdumpd.dir/kdumpsubs.c.o
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/af_link.c.o
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/if6lowpan.c.o
+[ 60%] Linking C executable kdumpd
+[ 60%] Built target kdumpd
+[ 60%] Building C object src/external/network_cmds/ndp.tproj/CMakeFiles/ndp.dir/ndp.c.o
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/ifbond.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/ndp.tproj/ndp.c:775:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  775 | dump_ext(addr, xflag)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/ndp.tproj/ndp.c:1028:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1028 | getnbrinfo(addr, ifindex, warning)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/ndp.tproj/ndp.c:1605:12: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'size_t' (aka 'unsigned long') [-Wint-conversion]
+ 1605 |             NULL, NULL);
+      |                   ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/sysctl.h:1401:68: note: passing argument to parameter here
+ 1401 | int     sysctlbyname(const char *, void *, size_t *, void *, size_t);
+      |                                                                    ^
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/ifbridge.c.o
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/ifclone.c.o
+3 warnings generated.
+[ 60%] Linking C executable ndp
+[ 60%] Built target ndp
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/ifconfig.c.o
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/data.c.o
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/if.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/netstat.tproj/if.c:1131:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1131 | sec2str(total)
+      | ^
+1 warning generated.
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/inet.c.o
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/iffake.c.o
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/ifmedia.c.o
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/ifvlan.c.o
+[ 60%] Building C object src/external/network_cmds/ifconfig.tproj/CMakeFiles/ifconfig.dir/nexus.c.o
+[ 60%] Linking C executable ifconfig
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/inet6.c.o
+[ 60%] Built target ifconfig
+[ 60%] Building C object src/external/network_cmds/ping.tproj/CMakeFiles/ping.dir/ping.c.o
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/ipsec.c.o
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/main.c.o
+[ 60%] Building C object src/external/network_cmds/ping.tproj/CMakeFiles/ping.dir/__/ecnprobe/gmt2local.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/netstat.tproj/main.c:244:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  244 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/netstat.tproj/main.c:498:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  498 | printproto(tp, name)
+      | ^
+[ 60%] Linking C executable ping
+[ 60%] Built target ping
+[ 60%] Building C object src/external/network_cmds/rarpd.tproj/CMakeFiles/rarpd.dir/rarpd.c.o
+2 warnings generated.
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/mbuf.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:121:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  121 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:209:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  209 | init_one(ifname)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:301:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  301 | rarp_open(device)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:358:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  358 | rarp_check(p, len)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:481:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  481 | rarp_bootable(addr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:516:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  516 | choose_ipaddr(alist, net, netmask)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:532:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  532 | rarp_process(ii, pkt)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:570:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  570 | lookup_eaddr(ifname, eaddr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:622:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  622 | lookup_ipaddr(ifname, addrp, netmaskp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:660:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  660 | update_arptab(ep, ipaddr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:721:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  721 | rarp_reply(ii, ep, ipaddr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.c:757:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  757 | ipaddrtonetmask(addr)
+      | ^
+12 warnings generated.
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/mcast.c.o
+[ 60%] Linking C executable rarpd
+[ 60%] Built target rarpd
+[ 60%] Building C object src/external/network_cmds/route.tproj/CMakeFiles/route.dir/route.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:137:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  137 | usage(cp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:196:18: warning: passing arguments to 'keyword' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  196 |                 switch (keyword(*argv)) {
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:204:12: warning: passing arguments to 'newroute' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  204 |                         newroute(argc, argv);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:213:15: warning: passing arguments to 'flushroutes' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  213 |                         flushroutes(argc, argv);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:153:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  153 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:242:22: warning: passing arguments to 'keyword' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  242 |                     switch (keyword(*argv + 1)) {
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:278:15: warning: passing arguments to 'print_rtmsg' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  278 |                         print_rtmsg(rtm, rtm->rtm_msglen);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:301:15: warning: passing arguments to 'print_rtmsg' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  301 |                         print_rtmsg(rtm, rlen);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:305:17: warning: passing arguments to 'routename' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  305 |                             routename(sa) : netname(sa));
+      |                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:305:31: warning: passing arguments to 'netname' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  305 |                             routename(sa) : netname(sa));
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:307:40: warning: passing arguments to 'routename' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  307 |                         (void) printf("%-20.20s ", routename(sa));
+      |                                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:226:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  226 | flushroutes(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:124:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  124 | void    flushroutes(), newroute(), monitor(), sockaddr(), sodump(), bprintf();
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:314:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  314 | routename(sa)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:123:13: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  123 | const char      *routename(), *netname();
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:423:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  423 | netname(sa)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:123:27: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  123 | const char      *routename(), *netname();
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:533:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  533 | set_metric(value, key)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:577:25: warning: passing arguments to 'keyword' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  577 |                         switch (key = keyword(1 + *argv)) {
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:639:19: warning: passing arguments to 'getaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  639 |                                 (void) getaddr(RTA_IFA, *++argv, 0);
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:644:19: warning: passing arguments to 'getaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  644 |                                 (void) getaddr(RTA_IFP, *++argv, 0);
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:649:19: warning: passing arguments to 'getaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  649 |                                 (void) getaddr(RTA_GENMASK, *++argv, 0);
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:654:19: warning: passing arguments to 'getaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  654 |                                 (void) getaddr(RTA_GATEWAY, *++argv, 0);
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:659:21: warning: passing arguments to 'getaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  659 |                                 ishost = getaddr(RTA_DST, *++argv, &hp);
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:665:19: warning: passing arguments to 'getaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  665 |                                 (void) getaddr(RTA_NETMASK, *++argv, 0);
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:673:18: warning: passing arguments to 'prefixlen' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  673 |                                 if (prefixlen(*++argv) == -1) {
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:707:21: warning: passing arguments to 'getaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  707 |                                 ishost = getaddr(RTA_DST, *argv, &hp);
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:710:19: warning: passing arguments to 'getaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  710 |                                 (void) getaddr(RTA_GATEWAY, *argv, &hp);
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:712:19: warning: passing arguments to 'getaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  712 |                                 (void) getaddr(RTA_NETMASK, *argv, 0);
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:744:19: warning: passing arguments to 'rtmsg' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  744 |                 if ((ret = rtmsg(*cmd, flags)) == 0)
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:560:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  560 | newroute(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:124:21: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  124 | void    flushroutes(), newroute(), monitor(), sockaddr(), sodump(), bprintf();
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:835:11: warning: passing arguments to 'prefixlen' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  835 |         prefixlen(plen);
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:989:11: warning: passing arguments to 'sockaddr' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  989 |                 sockaddr(s, &su->sa);
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:845:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  845 | getaddr(which, s, hpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:126:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  126 | int     getaddr(), rtmsg(), x25_makemask();
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1042:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1042 | prefixlen(s)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:127:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  127 | int     prefixlen();
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1110:14: warning: passing arguments to 'print_rtmsg' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1110 |                 print_rtmsg(rtm, rtm->rtm_msglen);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1130:14: warning: passing arguments to 'print_rtmsg' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1130 |                 print_rtmsg((struct rt_msghdr *)msg, n);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1181:2: warning: passing arguments to 'sodump' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1181 |         NEXTADDR(RTA_DST, so_dst);
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1151:25: note: expanded from macro 'NEXTADDR'
+ 1151 |             if (verbose) sodump(&(u),"u");\
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1182:2: warning: passing arguments to 'sodump' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1182 |         NEXTADDR(RTA_GATEWAY, so_gate);
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1151:25: note: expanded from macro 'NEXTADDR'
+ 1151 |             if (verbose) sodump(&(u),"u");\
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1183:2: warning: passing arguments to 'sodump' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1183 |         NEXTADDR(RTA_NETMASK, so_mask);
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1151:25: note: expanded from macro 'NEXTADDR'
+ 1151 |             if (verbose) sodump(&(u),"u");\
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1184:2: warning: passing arguments to 'sodump' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1184 |         NEXTADDR(RTA_GENMASK, so_genmask);
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1151:25: note: expanded from macro 'NEXTADDR'
+ 1151 |             if (verbose) sodump(&(u),"u");\
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1185:2: warning: passing arguments to 'sodump' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1185 |         NEXTADDR(RTA_IFP, so_ifp);
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1151:25: note: expanded from macro 'NEXTADDR'
+ 1151 |             if (verbose) sodump(&(u),"u");\
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1186:2: warning: passing arguments to 'sodump' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1186 |         NEXTADDR(RTA_IFA, so_ifa);
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1151:25: note: expanded from macro 'NEXTADDR'
+ 1151 |             if (verbose) sodump(&(u),"u");\
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1189:14: warning: passing arguments to 'print_rtmsg' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1189 |                 print_rtmsg(&rtm, l);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1203:16: warning: passing arguments to 'print_getmsg' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1203 |                         print_getmsg(&rtm, l);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1140:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1140 | rtmsg(cmd, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:126:16: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  126 | int     getaddr(), rtmsg(), x25_makemask();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1300:10: warning: passing arguments to 'bprintf' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1300 |                 bprintf(stdout, ifm->ifm_flags, ifnetflags);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1301:13: warning: passing arguments to 'pmsg_addrs' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1301 |                 pmsg_addrs((char *)(ifm + 1), ifm->ifm_addrs);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1307:10: warning: passing arguments to 'bprintf' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1307 |                 bprintf(stdout, ifam->ifam_flags, routeflags);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1308:13: warning: passing arguments to 'pmsg_addrs' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1308 |                 pmsg_addrs((char *)(ifam + 1), ifam->ifam_addrs);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1314:13: warning: passing arguments to 'pmsg_addrs' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1314 |                 pmsg_addrs((char *)(ifmam + 1), ifmam->ifmam_addrs);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1325:10: warning: passing arguments to 'bprintf' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1325 |                 bprintf(stdout, rtm->rtm_flags, routeflags);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1326:14: warning: passing arguments to 'pmsg_common' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1326 |                 pmsg_common(rtm);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1278:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1278 | print_rtmsg(rtm, msglen)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:125:22: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  125 | void    print_getmsg(), print_rtmsg(), pmsg_common(), pmsg_addrs(), mask_addr();
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1396:9: warning: passing arguments to 'bprintf' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1396 |         bprintf(stdout, rtm->rtm_flags, routeflags);
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1417:14: warning: passing arguments to 'pmsg_common' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1417 |                 pmsg_common(rtm);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1420:10: warning: passing arguments to 'bprintf' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1420 |                 bprintf(stdout, rtm->rtm_addrs, addrnames);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1331:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1331 | print_getmsg(rtm, msglen)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:125:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  125 | void    print_getmsg(), print_rtmsg(), pmsg_common(), pmsg_addrs(), mask_addr();
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1431:9: warning: passing arguments to 'bprintf' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1431 |         bprintf(stdout, rtm->rtm_rmx.rmx_locks, metricnames);
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1433:9: warning: passing arguments to 'bprintf' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1433 |         bprintf(stdout, rtm->rtm_inits, metricnames);
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1434:12: warning: passing arguments to 'pmsg_addrs' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1434 |         pmsg_addrs(((char *)(rtm + 1)), rtm->rtm_addrs);
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1427:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1427 | pmsg_common(rtm)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:125:37: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  125 | void    print_getmsg(), print_rtmsg(), pmsg_common(), pmsg_addrs(), mask_addr();
+      |                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1450:9: warning: passing arguments to 'bprintf' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1450 |         bprintf(stdout, addrs, addrnames);
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1438:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1438 | pmsg_addrs(cp, addrs)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:125:52: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  125 | void    print_getmsg(), print_rtmsg(), pmsg_common(), pmsg_addrs(), mask_addr();
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1463:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1463 | bprintf(fp, b, s)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:124:66: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  124 | void    flushroutes(), newroute(), monitor(), sockaddr(), sodump(), bprintf();
+      |                                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1492:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1492 | keyword(cp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:115:60: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  115 | int     forcehost, forcenet, doflush, nflag, af, qflag, tflag, keyword();
+      |                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1503:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1503 | sodump(su, which)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:124:56: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  124 | void    flushroutes(), newroute(), monitor(), sockaddr(), sodump(), bprintf();
+      |                                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:1530:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1530 | sockaddr(addr, sa)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.c:124:44: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  124 | void    flushroutes(), newroute(), monitor(), sockaddr(), sodump(), bprintf();
+      |                                               ^
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/misc.c.o
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/mptcp.c.o
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/route.c.o
+80 warnings generated.
+[ 60%] Linking C executable route
+[ 60%] Built target route
+[ 60%] Building C object src/external/network_cmds/rtadvd.tproj/CMakeFiles/rtadvd.dir/advcap.c.o
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/systm.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:79:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd_logging.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:137:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  137 | tgetent(bp, name)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:86:18: note: expanded from macro 'tgetent'
+   86 | #define tgetent         agetent
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:147:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  147 | getent(bp, name, cp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:268:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  268 | tnamatch(np)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:88:18: note: expanded from macro 'tnamatch'
+   88 | #define tnamatch        anamatch
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:295:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  295 | tskip(bp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:340:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  340 | tgetnum(id)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:89:18: note: expanded from macro 'tgetnum'
+   89 | #define tgetnum         agetnum
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:376:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  376 | tgetflag(id)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:90:18: note: expanded from macro 'tgetflag'
+   90 | #define tgetflag        agetflag
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:404:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  404 | tgetstr(id, area)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:91:18: note: expanded from macro 'tgetstr'
+   91 | #define tgetstr         agetstr
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/advcap.c:430:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  430 | tdecode(str, area)
+      | ^
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/tp_astring.c.o
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/unix.c.o
+9 warnings generated.
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/netstat.tproj/unix.c:171:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  171 | unixdomainpr(xunp, so)
+      | ^
+[ 60%] Building C object src/external/network_cmds/rtadvd.tproj/CMakeFiles/rtadvd.dir/config.c.o
+1 warning generated.
+[ 60%] Building C object src/external/network_cmds/netstat.tproj/CMakeFiles/netstat.dir/vsock.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/netstat.tproj/vsock.c:109:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  109 | vsock_print_addr(buf, cid, port)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/netstat.tproj/vsock.c:126:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  126 | vsockdomainpr(xpcb)
+      | ^
+2 warnings generated.
+[ 60%] Linking C executable netstat
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/config.c:90:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd_logging.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/config.c:106:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  106 | getconfig(intface)
+      | ^
+[ 60%] Built target netstat
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/config.c:821:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  821 | makeentry(buf, len, id, string)
+      | ^
+[ 60%] Building C object src/external/network_cmds/rtsol.tproj/CMakeFiles/rtsol.dir/dump.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtsol.tproj/dump.c:129:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  129 | rtsold_dump_file(dumpfile)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtsol.tproj/dump.c:144:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  144 | sec2str(total)
+      | ^
+2 warnings generated.
+[ 60%] Building C object src/external/network_cmds/rtsol.tproj/CMakeFiles/rtsol.dir/if.c.o
+[ 60%] Building C object src/external/network_cmds/rtsol.tproj/CMakeFiles/rtsol.dir/probe.c.o
+3 warnings generated.
+[ 60%] Building C object src/external/network_cmds/rtadvd.tproj/CMakeFiles/rtadvd.dir/dump.c.o
+[ 60%] Building C object src/external/network_cmds/rtsol.tproj/CMakeFiles/rtsol.dir/rtsock.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtsol.tproj/rtsock.c:90:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   90 | rtsock_input(s)
+      | ^
+1 warning generated.
+[ 60%] Building C object src/external/network_cmds/rtsol.tproj/CMakeFiles/rtsol.dir/rtsol.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/dump.c:81:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd_logging.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/dump.c:101:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  101 | ether_str(sdl)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/dump.c:268:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  268 | rtadvd_dump_file(dumpfile)
+      | ^
+3 warnings generated.
+[ 60%] Building C object src/external/network_cmds/rtadvd.tproj/CMakeFiles/rtadvd.dir/if.c.o
+[ 60%] Building C object src/external/network_cmds/rtsol.tproj/CMakeFiles/rtsol.dir/rtsold.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtsol.tproj/rtsold.c:109:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  109 | main(argc, argv)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/if.c:48:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd_logging.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 60%] Linking C executable rtsol
+[ 60%] Built target rtsol
+[ 60%] Building C object src/external/network_cmds/traceroute.tproj/CMakeFiles/traceroute.dir/as.c.o
+1 warning generated.
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/traceroute.tproj/as.c:66:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   66 | as_setup(server)
+      | ^
+[ 60%] Building C object src/external/network_cmds/rtadvd.tproj/CMakeFiles/rtadvd.dir/rrenum.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/traceroute.tproj/as.c:141:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  141 | as_lookup(_asn, addr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/traceroute.tproj/as.c:226:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  226 | as_shutdown(_asn)
+      | ^
+3 warnings generated.
+[ 60%] Building C object src/external/network_cmds/traceroute.tproj/CMakeFiles/traceroute.dir/findsaddr-socket.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rrenum.c:49:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd_logging.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rrenum.c:201:27: warning: taking address of packed member 'rpm_prefix' of class or structure 'rr_pco_match' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  201 |                     IN6_ARE_ADDR_EQUAL(&rpm->rpm_prefix, &rpu->rpu_prefix) &&
+      |                                         ^~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/netinet6/in6.h:308:12: note: expanded from macro 'IN6_ARE_ADDR_EQUAL'
+  308 |         (memcmp(&(a)->s6_addr[0], &(b)->s6_addr[0], sizeof (struct in6_addr)) \
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rrenum.c:201:45: warning: taking address of packed member 'rpu_prefix' of class or structure 'rr_pco_use' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  201 |                     IN6_ARE_ADDR_EQUAL(&rpm->rpm_prefix, &rpu->rpu_prefix) &&
+      |                                                           ^~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/netinet6/in6.h:308:30: note: expanded from macro 'IN6_ARE_ADDR_EQUAL'
+  308 |         (memcmp(&(a)->s6_addr[0], &(b)->s6_addr[0], sizeof (struct in6_addr)) \
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rrenum.c:212:9: warning: taking address of packed member 'rpm_prefix' of class or structure 'rr_pco_match' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  212 |                                                  &rpm->rpm_prefix,
+      |                                                   ^~~~~~~~~~~~~~~
+[ 60%] Building C object src/external/network_cmds/traceroute.tproj/CMakeFiles/traceroute.dir/ifaddrlist.c.o
+4 warnings generated.
+[ 60%] Building C object src/external/network_cmds/traceroute.tproj/CMakeFiles/traceroute.dir/traceroute.c.o
+[ 60%] Building C object src/external/network_cmds/rtadvd.tproj/CMakeFiles/rtadvd.dir/rtadvd_logging.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd_logging.c:12:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log_private.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 60%] Building C object src/external/network_cmds/rtadvd.tproj/CMakeFiles/rtadvd.dir/rtadvd.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.c:86:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd_logging.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.c:175:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  175 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.c:336:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  336 | rtadvd_set_dump_file(sig)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.c:343:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  343 | set_die(sig)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.c:855:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  855 | set_short_delay(rai)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.c:1071:29: warning: taking address of packed member 'nd_opt_pi_prefix' of class or structure 'nd_opt_prefix_info' may result in an unaligned pointer value [-Waddress-of-packed-member]
+ 1071 |         if (IN6_IS_ADDR_LINKLOCAL(&pinfo->nd_opt_pi_prefix)) {
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/netinet6/in6.h:388:5: note: expanded from macro 'IN6_IS_ADDR_LINKLOCAL'
+  388 |         (((a)->s6_addr[0] == 0xfe) && (((a)->s6_addr[1] & 0xc0) == 0x80))
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.c:1071:29: warning: taking address of packed member 'nd_opt_pi_prefix' of class or structure 'nd_opt_prefix_info' may result in an unaligned pointer value [-Waddress-of-packed-member]
+ 1071 |         if (IN6_IS_ADDR_LINKLOCAL(&pinfo->nd_opt_pi_prefix)) {
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/netinet6/in6.h:388:35: note: expanded from macro 'IN6_IS_ADDR_LINKLOCAL'
+  388 |         (((a)->s6_addr[0] == 0xfe) && (((a)->s6_addr[1] & 0xc0) == 0x80))
+      |                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.c:1083:30: warning: taking address of packed member 'nd_opt_pi_prefix' of class or structure 'nd_opt_prefix_info' may result in an unaligned pointer value [-Waddress-of-packed-member]
+ 1083 |         if ((pp = find_prefix(rai, &pinfo->nd_opt_pi_prefix,
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.c:1517:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1517 | ra_output(rainfo)
+      | ^
+9 warnings generated.
+[ 60%] Building C object src/external/network_cmds/rtadvd.tproj/CMakeFiles/rtadvd.dir/timer.c.o
+[ 60%] Building C object src/external/network_cmds/traceroute.tproj/CMakeFiles/traceroute.dir/version.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/timer.c:39:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd_logging.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 60%] Linking C executable traceroute
+1 warning generated.
+[ 60%] Linking C executable rtadvd
+[ 60%] Built target traceroute
+[ 60%] Built target rtadvd
+[ 60%] Building C object src/external/system_cmds/ac.tproj/CMakeFiles/ac.dir/ac.c.o
+[ 60%] Building C object src/external/system_cmds/accton.tproj/CMakeFiles/accton.dir/accton.c.o
+[ 60%] Linking C executable accton
+[ 60%] Built target accton
+[ 60%] Building C object src/external/system_cmds/at.tproj/CMakeFiles/at.dir/at.c.o
+[ 60%] Linking C executable ac
+[ 60%] Built target ac
+[ 60%] Building C object src/external/system_cmds/atrun.tproj/CMakeFiles/atrun.dir/atrun.c.o
+[ 60%] Linking C executable atrun
+[ 60%] Building C object src/external/system_cmds/at.tproj/CMakeFiles/at.dir/panic.c.o
+[ 60%] Built target atrun
+[ 60%] Building C object src/external/system_cmds/at.tproj/CMakeFiles/at.dir/parsetime.c.o
+[ 60%] Building C object src/external/system_cmds/cpuctl.tproj/CMakeFiles/cpuctl.dir/cpuctl.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/at.tproj/parsetime.c:680:27: warning: incompatible pointer to integer conversion passing 'char *' to parameter of type 'int' [-Wint-conversion]
+  680 |                     plonk(sc_token);
+      |                           ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/at.tproj/parsetime.c:268:11: note: passing argument to parameter 'tok' here
+  268 | plonk(int tok)
+      |           ^
+[ 60%] Linking C executable cpuctl
+[ 60%] Built target cpuctl
+1 warning generated.
+[ 60%] Building C object src/external/system_cmds/at.tproj/CMakeFiles/at.dir/perm.c.o
+[ 60%] Building C object src/external/system_cmds/dmesg.tproj/CMakeFiles/dmesg.dir/dmesg.c.o
+[ 60%] Linking C executable dmesg
+[ 60%] Linking C executable at
+[ 60%] Built target dmesg
+[ 60%] Building C object src/external/system_cmds/getconf.tproj/CMakeFiles/getconf.dir/getconf.c.o
+[ 60%] Built target at
+[ 60%] Building C object src/external/system_cmds/getty.tproj/CMakeFiles/getty.dir/chat.c.o
+[ 60%] Building C object src/external/system_cmds/getconf.tproj/CMakeFiles/getconf.dir/__/gen/getconf.tproj/confstr.c.o
+[ 60%] Building C object src/external/system_cmds/getconf.tproj/CMakeFiles/getconf.dir/__/gen/getconf.tproj/limits.c.o
+[ 60%] Building C object src/external/system_cmds/getty.tproj/CMakeFiles/getty.dir/init.c.o
+[ 60%] Building C object src/external/system_cmds/getty.tproj/CMakeFiles/getty.dir/main.c.o
+[ 60%] Building C object src/external/system_cmds/getconf.tproj/CMakeFiles/getconf.dir/__/gen/getconf.tproj/pathconf.c.o
+[ 60%] Building C object src/external/system_cmds/getconf.tproj/CMakeFiles/getconf.dir/__/gen/getconf.tproj/progenv.c.o
+[ 60%] Building C object src/external/system_cmds/getconf.tproj/CMakeFiles/getconf.dir/__/gen/getconf.tproj/sysconf.c.o
+[ 60%] Building C object src/external/system_cmds/getty.tproj/CMakeFiles/getty.dir/subr.c.o
+[ 60%] Linking C executable getconf
+[ 60%] Built target getconf
+[ 60%] Building C object src/external/system_cmds/hostinfo.tproj/CMakeFiles/hostinfo.dir/hostinfo.c.o
+[ 60%] Linking C executable getty
+[ 60%] Built target getty
+[ 60%] Building C object src/external/system_cmds/kpgo.tproj/CMakeFiles/kpgo.dir/kpgo.c.o
+[ 60%] Linking C executable hostinfo
+[ 60%] Linking C executable kpgo
+[ 60%] Built target hostinfo
+[ 60%] Building C object src/external/system_cmds/latency.tproj/CMakeFiles/latency.dir/latency.c.o
+[ 60%] Built target kpgo
+[ 60%] Building C object src/external/system_cmds/login.tproj/CMakeFiles/login-exe.dir/login.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/latency.tproj/latency.c:2166:17: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 2166 |                         if (command1 == EMPTYSTRING) {
+      |                                      ^  ~~~~~~~~~~~
+[ 60%] Building C object src/external/system_cmds/login.tproj/CMakeFiles/login-exe.dir/login_audit.c.o
+[ 60%] Linking C executable login
+1 warning generated.
+[ 60%] Built target login-exe
+[ 60%] Linking C executable latency
+[ 60%] Building C object src/external/system_cmds/lsmp.tproj/CMakeFiles/lsmp.dir/lsmp.c.o
+[ 60%] Built target latency
+[ 60%] Building C object src/external/system_cmds/ltop.tproj/CMakeFiles/ltop.dir/ltop.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/lsmp.tproj/lsmp.c:168:17: warning: 'mach_task_is_self' is only available on macOS 11.3 or newer [-Wunguarded-availability-new]
+  168 |             if (mach_task_is_self(tasks[i])){
+      |                 ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach_init.h:79:18: note: 'mach_task_is_self' has been marked as being introduced in macOS 11.3 here, but the deployment target is macOS 11.0.0
+   79 | extern boolean_t mach_task_is_self(task_name_t task);
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/lsmp.tproj/lsmp.c:168:17: note: enclose 'mach_task_is_self' in a __builtin_available check to silence this warning
+  168 |             if (mach_task_is_self(tasks[i])){
+      |                 ^~~~~~~~~~~~~~~~~
+  169 |                 myTaskPosition = i;
+  170 |                 break;
+  171 |             }
+      |              
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/lsmp.tproj/lsmp.c:185:9: warning: 'task_read_for_pid' is only available on macOS 11.3 or newer [-Wunguarded-availability-new]
+  185 |                 ret = task_read_for_pid(mach_task_self(), lsmp_config.pid, &aTask);
+      |                       ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/System/sys/proc.h:511:5: note: 'task_read_for_pid' has been marked as being introduced in macOS 11.3 here, but the deployment target is macOS 11.0.0
+  511 | int task_read_for_pid(unsigned int target_tport, int pid, unsigned int *t);     /* Returns task read port */
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/lsmp.tproj/lsmp.c:185:9: note: enclose 'task_read_for_pid' in a __builtin_available check to silence this warning
+  185 |                 ret = task_read_for_pid(mach_task_self(), lsmp_config.pid, &aTask);
+      |                       ^~~~~~~~~~~~~~~~~                                            
+2 warnings generated.
+[ 60%] Building C object src/external/system_cmds/lsmp.tproj/CMakeFiles/lsmp.dir/port_details.c.o
+[ 60%] Linking C executable ltop
+[ 60%] Built target ltop
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/lsmp.tproj/port_details.c:129:16: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+  129 | static uint8_t voucher_contents[voucher_contents_size];
+      |                ^
+[ 60%] Building C object src/external/system_cmds/mean.tproj/CMakeFiles/mean.dir/mean.c.o
+[ 60%] Linking C executable mean
+[ 60%] Built target mean
+1 warning generated.
+[ 60%] Building C object src/external/system_cmds/memory_pressure.tproj/CMakeFiles/memory_pressure.dir/memory_pressure.c.o
+[ 60%] Building C object src/external/system_cmds/lsmp.tproj/CMakeFiles/lsmp.dir/task_details.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/lsmp.tproj/task_details.c:95:13: warning: incompatible pointer to integer conversion initializing 'task_read_t' (aka 'unsigned int') with an expression of type 'void *' [-Wint-conversion]
+   95 |     .task = NULL,
+      |             ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/lsmp.tproj/task_details.c:96:21: warning: incompatible pointer to integer conversion initializing 'vm_address_t' (aka 'unsigned long') with an expression of type 'void *' [-Wint-conversion]
+   96 |     .task_kobject = NULL,
+      |                     ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/lsmp.tproj/task_details.c:220:37: warning: incompatible pointer to integer conversion passing 'thread_act_array_t' (aka 'unsigned int *') to parameter of type 'vm_address_t' (aka 'unsigned long') [-Wint-conversion]
+  220 |     vm_deallocate(mach_task_self(), threadPorts, taskinfo->threadCount * sizeof(thread_act_t));
+      |                                     ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/vm_map.h:134:15: note: passing argument to parameter 'address' here
+  134 |         vm_address_t address,
+      |                      ^
+[ 60%] Linking C executable memory_pressure
+3 warnings generated.
+[ 60%] Linking C executable lsmp
+[ 60%] Built target memory_pressure
+[ 60%] Building C object src/external/system_cmds/mkfile.tproj/CMakeFiles/mkfile.dir/mkfile.c.o
+[ 60%] Built target lsmp
+[ 60%] Building C object src/external/system_cmds/mslutil/CMakeFiles/mslutil.dir/mslutil.c.o
+[ 60%] Linking C executable mkfile
+[ 60%] Linking C executable mslutil
+[ 60%] Built target mkfile
+[ 60%] Building C object src/external/system_cmds/newgrp.tproj/CMakeFiles/newgrp.dir/newgrp.c.o
+[ 60%] Built target mslutil
+[ 60%] Building C object src/external/system_cmds/nologin.tproj/CMakeFiles/nologin.dir/nologin.c.o
+[ 60%] Linking C executable nologin
+[ 60%] Linking C executable newgrp
+[ 60%] Built target nologin
+[ 60%] Built target newgrp
+[ 60%] Building C object src/external/system_cmds/proc_uuid_policy.tproj/CMakeFiles/proc_uuid_policy.dir/proc_uuid_policy.c.o
+[ 60%] Building C object src/external/system_cmds/purge.tproj/CMakeFiles/purge.dir/purge.c.o
+[ 60%] Linking C executable purge
+[ 60%] Built target purge
+[ 60%] Building C object src/external/system_cmds/pwd_mkdb.tproj/CMakeFiles/pwd_mkdb.dir/pw_scan.c.o
+[ 60%] Linking C executable proc_uuid_policy
+[ 60%] Built target proc_uuid_policy
+[ 60%] Building C object src/external/system_cmds/reboot.tproj/CMakeFiles/reboot.dir/reboot.c.o
+[ 60%] Building C object src/external/system_cmds/pwd_mkdb.tproj/CMakeFiles/pwd_mkdb.dir/pwd_mkdb.c.o
+[ 60%] Building C object src/external/system_cmds/reboot.tproj/CMakeFiles/reboot.dir/kextmanagerUser.c.o
+[ 60%] Linking C executable pwd_mkdb
+[ 60%] Built target pwd_mkdb
+[ 60%] Building C object src/external/system_cmds/sa.tproj/CMakeFiles/sa.dir/db.c.o
+[ 60%] Linking C executable reboot
+[ 60%] Building C object src/external/system_cmds/sa.tproj/CMakeFiles/sa.dir/main.c.o
+[ 60%] Built target reboot
+[ 60%] Building C object src/external/system_cmds/sc_usage.tproj/CMakeFiles/sc_usage.dir/sc_usage.c.o
+[ 60%] Building C object src/external/system_cmds/sa.tproj/CMakeFiles/sa.dir/pdb.c.o
+[ 60%] Building C object src/external/system_cmds/sa.tproj/CMakeFiles/sa.dir/usrdb.c.o
+[ 60%] Linking C executable sa
+[ 60%] Built target sa
+[ 60%] Building C object src/external/system_cmds/stackshot.tproj/CMakeFiles/stackshot.dir/stackshot.c.o
+[ 60%] Linking C executable sc_usage
+[ 60%] Built target sc_usage
+[ 60%] Building C object src/external/system_cmds/sync.tproj/CMakeFiles/sync.dir/sync.c.o
+[ 60%] Linking C executable stackshot
+[ 60%] Linking C executable sync
+[ 60%] Built target stackshot
+[ 60%] Building C object src/external/system_cmds/sysctl.tproj/CMakeFiles/sysctl.dir/sysctl.c.o
+[ 60%] Built target sync
+[ 60%] Building C object src/external/system_cmds/taskpolicy.tproj/CMakeFiles/taskpolicy.dir/taskpolicy.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/sysctl.tproj/sysctl.c:564:6: warning: incompatible integer to pointer conversion assigning to 'void *' from 'unsigned long' [-Wint-conversion]
+  564 |                         p = (uintptr_t)p + size;
+      |                           ^ ~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 60%] Linking C executable taskpolicy
+[ 60%] Linking C executable sysctl
+[ 60%] Built target taskpolicy
+[ 60%] Built target sysctl
+[ 60%] Building C object src/external/system_cmds/trace.tproj/CMakeFiles/trace.dir/trace.c.o
+[ 60%] Building C object src/external/system_cmds/vifs.tproj/CMakeFiles/vifs.dir/vifs.c.o
+[ 60%] Linking C executable vifs
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/trace.tproj/trace.c:1358:36: warning: passing arguments to 'argtoul' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1358 |                                 value1 = (unsigned int) argtoul('k', "hex number", optarg, 16);
+      |                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/trace.tproj/trace.c:1360:36: warning: passing arguments to 'argtoul' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1360 |                                 value2 = (unsigned int) argtoul('k', "hex number", optarg, 16);
+      |                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/trace.tproj/trace.c:1362:36: warning: passing arguments to 'argtoul' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1362 |                                 value3 = (unsigned int) argtoul('k', "hex number", optarg, 16);
+      |                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/trace.tproj/trace.c:1364:36: warning: passing arguments to 'argtoul' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1364 |                                 value4 = (unsigned int) argtoul('k', "hex number", optarg, 16);
+      |                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/trace.tproj/trace.c:224:22: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  224 | static unsigned long argtoul();
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/trace.tproj/trace.c:2023:1: note: conflicting prototype is here
+ 2023 | argtoul(int flag, char *req, char *str, int base)
+      | ^
+[ 60%] Built target vifs
+[ 60%] Building C object src/external/system_cmds/vipw.tproj/CMakeFiles/vipw.dir/pw_util.c.o
+[ 60%] Building C object src/external/system_cmds/vipw.tproj/CMakeFiles/vipw.dir/vipw.c.o
+[ 60%] Linking C executable vipw
+[ 60%] Built target vipw
+[ 60%] Building C object src/external/system_cmds/vm_purgeable_stat.tproj/CMakeFiles/vm_purgeable_stat.dir/vm_purgeable_stat.c.o
+5 warnings generated.
+[ 60%] Linking C executable trace
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/vm_purgeable_stat.tproj/vm_purgeable_stat.c:91:7: warning: 'task_inspect_for_pid' is only available on macOS 11.3 or newer [-Wunguarded-availability-new]
+   91 |         kr = task_inspect_for_pid(mach_task_self(), pid, task);
+      |              ^~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/System/sys/proc.h:509:5: note: 'task_inspect_for_pid' has been marked as being introduced in macOS 11.3 here, but the deployment target is macOS 11.0.0
+  509 | int task_inspect_for_pid(unsigned int target_tport, int pid, unsigned int *t);  /* Returns task inspect port */
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/vm_purgeable_stat.tproj/vm_purgeable_stat.c:91:7: note: enclose 'task_inspect_for_pid' in a __builtin_available check to silence this warning
+   91 |         kr = task_inspect_for_pid(mach_task_self(), pid, task);
+      |              ^~~~~~~~~~~~~~~~~~~~                              
+[ 60%] Built target trace
+[ 60%] Building C object src/external/system_cmds/vm_stat.tproj/CMakeFiles/vm_stat.dir/vm_stat.c.o
+1 warning generated.
+[ 60%] Linking C executable vm_purgeable_stat
+[ 60%] Built target vm_purgeable_stat
+[ 60%] Building C object src/external/system_cmds/wait4path/CMakeFiles/wait4path.dir/wait4path.c.o
+[ 60%] Linking C executable vm_stat
+[ 60%] Building C object src/external/system_cmds/wait4path/CMakeFiles/wait4path.dir/__/gen/wait4path/x86_64/darwin_version.c.o
+[ 60%] Built target vm_stat
+[ 60%] Building C object src/external/system_cmds/wordexp-helper.tproj/CMakeFiles/wordexp-helper.dir/wordexp-helper.c.o
+[ 60%] Linking C executable wait4path
+[ 60%] Linking C executable wordexp-helper
+[ 60%] Built target wait4path
+[ 60%] Building C object src/external/system_cmds/zdump.tproj/CMakeFiles/zdump.dir/zdump.c.o
+[ 60%] Built target wordexp-helper
+[ 60%] Building C object src/external/system_cmds/zic.tproj/CMakeFiles/zic.dir/ialloc.c.o

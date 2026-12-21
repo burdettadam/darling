@@ -1,0 +1,166 @@
+UpdateCTestConfiguration  from :/workspace/scratch/77906fa79d60/path-mutation-evidence/cmake-build/DartConfiguration.tcl
+Test project /workspace/scratch/77906fa79d60/path-mutation-evidence/cmake-build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 69
+    Start 69: darlingserver_filesystem_path_mutations
+
+69: Test command: /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/with-temp-dir.sh "/workspace/scratch/77906fa79d60/path-mutation-evidence/cmake-build/server-tests/dserver_filesystem_path_mutations_test"
+69: Working Directory: /workspace/scratch/77906fa79d60/path-mutation-evidence/cmake-build/server-tests
+69: Test timeout computed to be: 60
+69: PASS: native path prerequisite: .
+69: PASS: native path prerequisite: regular
+69: PASS: native path prerequisite: link
+69: PASS: exclusive creation follows prefix link through shared resolver
+69: PASS: creation shares actual data, explicit owner/parent group and umask accounting
+69: PASS: exclusive creation refuses a literal dangling link without output changes
+69: PASS: mkdir-like creation never follows a final dangling link with a slash
+69: PASS: directory creation accepts trailing slash with the selected parent
+69: PASS: regular creation cannot satisfy a missing trailing directory
+69: PASS: symbolic link creation preserves literal target input
+69: PASS: created link target is not normalized
+69: PASS: absolute creation ignores invalid relative descriptor
+69: PASS: relative creation validates the supplied directory reference
+69: PASS: empty and already-existing root creation refuse
+69: PASS: creation preserves nondirectory, missing and looping prefix refusals
+69: PASS: namespace selector preserves string and component bounds
+69: PASS: prefix expansion plus literal leaf admits exactly 4096 bytes
+69: PASS: namespace selection reserves final leaf bytes in the shared expansion budget
+69: PASS: explicit literal link source links the symbolic-link object
+69: PASS: explicit follow link source links the final regular object
+69: PASS: literal hardlink aliases share the same symbolic-link record
+69: PASS: link destinations stay exclusive and directory hardlinks remain refused
+69: PASS: explicit link-source no-follow refusal remains distinct from literal linking
+69: PASS: all absolute namespace operands ignore invalid relative-directory arguments
+69: PASS: relative source and destination operands validate their own directory arguments
+69: PASS: rename changes a final symbolic-link name without changing target data
+69: PASS: trailing namespace symlinks cannot retarget rename or removal
+69: PASS: rename trailing destination requires an existing directory
+69: PASS: directory rename and trailing directory removal use actual namespace operations
+69: PASS: dot and root are not converted into mutable leaf names
+69: PASS: remove preserves kind and nonempty-directory checks
+69: PASS: mode mutation shares final-follow and literal-link support limits
+69: PASS: mode change is visible through a hardlink alias
+69: PASS: literal ownership change affects the link record only
+69: PASS: follow ownership change targets the selected regular object
+69: PASS: ownership change is coherent across data aliases
+69: PASS: pathname truncate rechecks current effective write permission
+69: PASS: pathname truncate changes actual data through the existing accounted write route
+69: PASS: truncate cannot fabricate a directory or literal-link data descriptor
+69: PASS: unlink leaves an already-admitted data reference usable
+69: PASS: retained writes never recreate a removed name
+69: PASS: literal unlink updates link accounting without deleting its other name
+69: PASS: ordinary refused paths preserve development state without production activation
+69: PASS: clean resume preserves namespace, data size and shared metadata together
+69: PASS: legacy create retains conservative whole-ancestry policy
+69: PASS: relative cwd creation does not re-search an untraversed ancestor
+69: PASS: relative dirfd creation also uses retained parent object
+69: PASS: absolute traversal still searches the denied ancestor
+69: PASS: relative link rename and removal share retained-parent mutation routes
+69: PASS: relative metadata and data operations avoid unnecessary ancestor traversal
+69: PASS: cwd mutations follow retained object after a managed directory rename
+69: PASS: retained references cannot cache a parent write grant across credential or mode changes
+69: PASS: one rename can combine retained relative source and absolute destination
+69: PASS: expected permission refusals do not poison retained operation state
+69: PASS: selected remove refuses a replaced source before any mutation
+69: PASS: selected link refuses a replaced source before creating an alias
+69: PASS: selected rename cannot retarget a replaced source
+69: PASS: selected rename refuses a replaced destination before mutation
+69: PASS: empty target expectation is absence, not permission to replace a new object
+69: PASS: selected existing destination cannot silently become an absent destination
+69: PASS: matching explicit absence can receive a renamed source
+69: PASS: same selected object rename remains a byte-preserving no-op
+69: PASS: missing expected source never disables retained identity checks
+69: PASS: foreign expected identities cannot authorize mutation of this authority
+69: PASS: managed selection mismatches preserve active state
+69: PASS: sticky policy protects both source and replacement destination
+69: PASS: new pathname rename checks documented source and replaced-directory write permission
+69: PASS: removed retained parent refuses creation before staging or poisoning
+69: PASS: guest administrator retains documented sticky override
+69: PASS: all namespace mutation consumers retain read-only enforcement
+69: PASS: metadata and truncate consumers preserve read-only state and exact data
+69: PASS: retained mutation shares real post-native publication failure withdrawal
+69: PASS: uncertain commit withdraws reads and future mutations together
+69: PASS: exclusive creation follows prefix link through shared resolver
+69: PASS: creation shares actual data, explicit owner/parent group and umask accounting
+69: PASS: exclusive creation refuses a literal dangling link without output changes
+69: PASS: mkdir-like creation never follows a final dangling link with a slash
+69: PASS: directory creation accepts trailing slash with the selected parent
+69: PASS: regular creation cannot satisfy a missing trailing directory
+69: PASS: symbolic link creation preserves literal target input
+69: PASS: created link target is not normalized
+69: PASS: absolute creation ignores invalid relative descriptor
+69: PASS: relative creation validates the supplied directory reference
+69: PASS: empty and already-existing root creation refuse
+69: PASS: creation preserves nondirectory, missing and looping prefix refusals
+69: PASS: namespace selector preserves string and component bounds
+69: PASS: prefix expansion plus literal leaf admits exactly 4096 bytes
+69: PASS: namespace selection reserves final leaf bytes in the shared expansion budget
+69: PASS: explicit literal link source links the symbolic-link object
+69: PASS: explicit follow link source links the final regular object
+69: PASS: literal hardlink aliases share the same symbolic-link record
+69: PASS: link destinations stay exclusive and directory hardlinks remain refused
+69: PASS: explicit link-source no-follow refusal remains distinct from literal linking
+69: PASS: all absolute namespace operands ignore invalid relative-directory arguments
+69: PASS: relative source and destination operands validate their own directory arguments
+69: PASS: rename changes a final symbolic-link name without changing target data
+69: PASS: trailing namespace symlinks cannot retarget rename or removal
+69: PASS: rename trailing destination requires an existing directory
+69: PASS: directory rename and trailing directory removal use actual namespace operations
+69: PASS: dot and root are not converted into mutable leaf names
+69: PASS: remove preserves kind and nonempty-directory checks
+69: PASS: mode mutation shares final-follow and literal-link support limits
+69: PASS: mode change is visible through a hardlink alias
+69: PASS: literal ownership change affects the link record only
+69: PASS: follow ownership change targets the selected regular object
+69: PASS: ownership change is coherent across data aliases
+69: PASS: pathname truncate rechecks current effective write permission
+69: PASS: pathname truncate changes actual data through the existing accounted write route
+69: PASS: truncate cannot fabricate a directory or literal-link data descriptor
+69: PASS: unlink leaves an already-admitted data reference usable
+69: PASS: retained writes never recreate a removed name
+69: PASS: literal unlink updates link accounting without deleting its other name
+69: PASS: ordinary refused paths preserve development state without production activation
+69: PASS: clean resume preserves namespace, data size and shared metadata together
+69: PASS: legacy create retains conservative whole-ancestry policy
+69: PASS: relative cwd creation does not re-search an untraversed ancestor
+69: PASS: relative dirfd creation also uses retained parent object
+69: PASS: absolute traversal still searches the denied ancestor
+69: PASS: relative link rename and removal share retained-parent mutation routes
+69: PASS: relative metadata and data operations avoid unnecessary ancestor traversal
+69: PASS: cwd mutations follow retained object after a managed directory rename
+69: PASS: retained references cannot cache a parent write grant across credential or mode changes
+69: PASS: one rename can combine retained relative source and absolute destination
+69: PASS: expected permission refusals do not poison retained operation state
+69: PASS: selected remove refuses a replaced source before any mutation
+69: PASS: selected link refuses a replaced source before creating an alias
+69: PASS: selected rename cannot retarget a replaced source
+69: PASS: selected rename refuses a replaced destination before mutation
+69: PASS: empty target expectation is absence, not permission to replace a new object
+69: PASS: selected existing destination cannot silently become an absent destination
+69: PASS: matching explicit absence can receive a renamed source
+69: PASS: same selected object rename remains a byte-preserving no-op
+69: PASS: missing expected source never disables retained identity checks
+69: PASS: foreign expected identities cannot authorize mutation of this authority
+69: PASS: managed selection mismatches preserve active state
+69: PASS: sticky policy protects both source and replacement destination
+69: PASS: new pathname rename checks documented source and replaced-directory write permission
+69: PASS: removed retained parent refuses creation before staging or poisoning
+69: PASS: guest administrator retains documented sticky override
+69: PASS: all namespace mutation consumers retain read-only enforcement
+69: PASS: metadata and truncate consumers preserve read-only state and exact data
+69: PASS: retained mutation shares real post-native publication failure withdrawal
+69: PASS: uncertain commit withdraws reads and future mutations together
+69: filesystem_path_mutations: 143/143 controls passed
+1/1 Test #69: darlingserver_filesystem_path_mutations ...   Passed    0.05 sec
+
+The following tests passed:
+	darlingserver_filesystem_path_mutations
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.06 sec

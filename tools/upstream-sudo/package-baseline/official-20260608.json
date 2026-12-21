@@ -1,0 +1,504 @@
+{
+  "anchors": {
+    "usr/bin/darling": {
+      "file": {
+        "gid": 0,
+        "kind": "file",
+        "mode": 2541,
+        "sha256": "3b1522ee14d54da1501a6ff79ac4377bc92d84fd296407053480af0bb8541da2",
+        "size": 31648,
+        "uid": 0
+      },
+      "native_elf": true,
+      "package": "darling-core"
+    },
+    "usr/bin/darlingserver": {
+      "file": {
+        "gid": 0,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "fb25d4a70990229fee3d280d7c271c7f50bda031522e76829771aa8df456dedb",
+        "size": 2384544,
+        "uid": 0
+      },
+      "native_elf": true,
+      "package": "darling-core"
+    },
+    "usr/lib/darling/shutdown-user.sh": {
+      "file": {
+        "gid": 0,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "36ede39c8868752032e7397b0ecb2ea71287bacded9f0f6921e9b967fbf04182",
+        "size": 664,
+        "uid": 0
+      },
+      "native_elf": false,
+      "package": "darling-core"
+    },
+    "usr/libexec/darling/usr/bin/sudo": {
+      "file": {
+        "gid": 0,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "b03747b65db0fc9282b558e1ddfdd38bb4dfee62ea2c54870d2b588d3207e844",
+        "size": 17688,
+        "uid": 0
+      },
+      "native_elf": false,
+      "package": "darling-cli"
+    },
+    "usr/libexec/darling/usr/libexec/darling/mldr": {
+      "file": {
+        "gid": 0,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "0953a5e6db6f1f9ae2d89124ac9ef1ed65cb734488623eb9a66cd43596be47ea",
+        "size": 158664,
+        "uid": 0
+      },
+      "native_elf": true,
+      "package": "darling-core"
+    }
+  },
+  "archive": {
+    "asset_id": 443070782,
+    "members": [
+      {
+        "kind": "directory",
+        "path": "debs_20260609/",
+        "size": 0
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-cli-devenv-gui-common_0.1.20260609~noble_amd64.deb",
+        "sha256": "f50cb0573db3f6f99347aa4df51936eb57dd191225b4d9c5976a517c3f10a9cf",
+        "size": 2374658
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-cli-devenv-gui-stubs-common_0.1.20260609~noble_amd64.deb",
+        "sha256": "d6908656faabecf5017910eac2a18a1b2c6d27ff8cfdbc64e4fe143dbc129536",
+        "size": 1526138
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-cli-extra_0.1.20260609~noble_amd64.deb",
+        "sha256": "a710d06de3190401be47240dc73c3e11e3c8642dc81a97e932448c411c45fae4",
+        "size": 398720
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-cli-gui-common_0.1.20260609~noble_amd64.deb",
+        "sha256": "7cee217c1c230c249336768baebf773390146aa26ac7e21d5a7f0a2efde4a5a8",
+        "size": 12162496
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-cli-python2-common_0.1.20260609~noble_amd64.deb",
+        "sha256": "f502a9571001b24d801cac0798d076a7cbdb506bde9253772f84f05a7d2c84cd",
+        "size": 1120
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-cli_0.1.20260609~noble_amd64.deb",
+        "sha256": "d716affd060271c528c8f9cefd21852625f5e2631a3a26633fd9c5c6daee22c1",
+        "size": 14956740
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-core_0.1.20260609~noble_amd64.deb",
+        "sha256": "b4e4c66bf474326c9f10992e024076df0e9d1b1279e487483d93abf058824c87",
+        "size": 19837662
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-extra_0.1.20260609~noble_amd64.deb",
+        "sha256": "f46ebfd3d884dc6c732d483ef7a68a216fb6824a337d61feef4e99d3346d798f",
+        "size": 1084
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-ffi_0.1.20260609~noble_amd64.deb",
+        "sha256": "8e25c20e79733366bec1f4ec334778eaab7dae29277efeeb9263e0fd6514fc31",
+        "size": 29968
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-gui-stubs_0.1.20260609~noble_amd64.deb",
+        "sha256": "4b8b4da2f31370491c16740047d1d50a1f1e0c2c310cb9290ed766d18b693cce",
+        "size": 1355108
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-gui_0.1.20260609~noble_amd64.deb",
+        "sha256": "e805c6803ec9ed9292abb6e2363f94c3fcb85713c9e54a2db0f024440be3e251",
+        "size": 4350552
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-iokitd_0.1.20260609~noble_amd64.deb",
+        "sha256": "6a0c0ed5c68f0119acc66d2409e5cb26adca77df5eaae10b9c53994324ade01a",
+        "size": 126218
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-iosurface_0.1.20260609~noble_amd64.deb",
+        "sha256": "88cf28a6e83306f8ac03cbb892b4315fa4721a6eabcbcf694718613fb1be09d7",
+        "size": 14368
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-jsc-webkit-common_0.1.20260609~noble_amd64.deb",
+        "sha256": "fe0abac1ac435b0be1ee8661f159a928ff90f5846d7d4ef6d570e0dc066913ab",
+        "size": 3196
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-jsc_0.1.20260609~noble_amd64.deb",
+        "sha256": "b71bcebb09af2dd1dc538dd8f9c89458881cb80e45442d642721af10b2f26bbb",
+        "size": 11591606
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-perl_0.1.20260609~noble_amd64.deb",
+        "sha256": "eda27cc2a0f5d53614ff602e3c8a3a435824cefd44c258532413b71e1b728d12",
+        "size": 28846418
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-pyobjc_0.1.20260609~noble_amd64.deb",
+        "sha256": "f26028fab096cee155422982a41983198c2126f149fe289d7ff4939c0101f5c0",
+        "size": 694004
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-python2_0.1.20260609~noble_amd64.deb",
+        "sha256": "6af781843aa02130c139ea76481adb2b5a353bfa7b3f05e11b6fc88fb9e4a140",
+        "size": 4559358
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-ruby_0.1.20260609~noble_amd64.deb",
+        "sha256": "e9980fc585f2ce4c9b721ed1b1a0781561b64db70b18ae52147438aafcf301b4",
+        "size": 7950002
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling-system_0.1.20260609~noble_amd64.deb",
+        "sha256": "d3ed43f03c02cb6a8a5f6f578c526706596633c8c332c6b58b270173de1c5312",
+        "size": 7567496
+      },
+      {
+        "kind": "file",
+        "path": "debs_20260609/darling_0.1.20260609~noble_amd64.deb",
+        "sha256": "f13427dd2556cd4da31ab2752b02dac99f95f4fe03428179750a7c3adccdf6a3",
+        "size": 1474
+      }
+    ],
+    "name": "debs_20260608.zip",
+    "sha256": "27469ef3932da2e91dd7fb34b70e3628a3e54b7af9fb5480051f44af35eca1fd",
+    "size": 118018438,
+    "url": "https://github.com/darlinghq/darling/releases/download/v0.1.20260608/debs_20260608.zip"
+  },
+  "cli_packages": {
+    "darling-cli": {
+      "archive_member": "debs_20260609/darling-cli_0.1.20260609~noble_amd64.deb",
+      "archive_sha256": "d716affd060271c528c8f9cefd21852625f5e2631a3a26633fd9c5c6daee22c1",
+      "archive_size": 14956740,
+      "conffiles": [],
+      "control_fields": {
+        "architecture": "amd64",
+        "breaks": null,
+        "conflicts": null,
+        "depends": "libc6 (>= 2.2.5), libfuse2t64 (>= 2.2), darling-system, darling-cli-gui-common, darling-cli-python2-common",
+        "essential": null,
+        "multi-arch": null,
+        "package": "darling-cli",
+        "pre-depends": null,
+        "provides": null,
+        "replaces": null,
+        "source": "darling",
+        "version": "0.1.20260609~noble"
+      },
+      "control_members": {
+        "": {
+          "gid": 0,
+          "kind": "directory",
+          "mode": 493,
+          "uid": 0
+        },
+        "control": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "490a2b824a02ac0adcd80dfeaa30f5c0e9229f6717937745389697819aeb8b2d",
+          "size": 366,
+          "uid": 0
+        },
+        "md5sums": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "c6c20de0c1a2bcbfc29f36c133c9152f5605595dcc242383e95dbc2e59e7788a",
+          "size": 157475,
+          "uid": 0
+        }
+      }
+    },
+    "darling-cli-gui-common": {
+      "archive_member": "debs_20260609/darling-cli-gui-common_0.1.20260609~noble_amd64.deb",
+      "archive_sha256": "7cee217c1c230c249336768baebf773390146aa26ac7e21d5a7f0a2efde4a5a8",
+      "archive_size": 12162496,
+      "conffiles": [],
+      "control_fields": {
+        "architecture": "amd64",
+        "breaks": null,
+        "conflicts": null,
+        "depends": "libc6 (>= 2.2.5), darling-system",
+        "essential": null,
+        "multi-arch": null,
+        "package": "darling-cli-gui-common",
+        "pre-depends": null,
+        "provides": null,
+        "replaces": null,
+        "source": "darling",
+        "version": "0.1.20260609~noble"
+      },
+      "control_members": {
+        "": {
+          "gid": 0,
+          "kind": "directory",
+          "mode": 493,
+          "uid": 0
+        },
+        "control": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "6fcb18d0541e1535d248c1f551b648365b0d09e58c47db0e6a83f3cde7e7375b",
+          "size": 365,
+          "uid": 0
+        },
+        "md5sums": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "b1d196734101d8211daa78b47c79fbb0b9ad7353f720d16dc3824f4c55be036a",
+          "size": 16038,
+          "uid": 0
+        }
+      }
+    },
+    "darling-cli-python2-common": {
+      "archive_member": "debs_20260609/darling-cli-python2-common_0.1.20260609~noble_amd64.deb",
+      "archive_sha256": "f502a9571001b24d801cac0798d076a7cbdb506bde9253772f84f05a7d2c84cd",
+      "archive_size": 1120,
+      "conffiles": [],
+      "control_fields": {
+        "architecture": "amd64",
+        "breaks": null,
+        "conflicts": null,
+        "depends": "libc6 (>= 2.2.5), darling-core",
+        "essential": null,
+        "multi-arch": null,
+        "package": "darling-cli-python2-common",
+        "pre-depends": null,
+        "provides": null,
+        "replaces": null,
+        "source": "darling",
+        "version": "0.1.20260609~noble"
+      },
+      "control_members": {
+        "": {
+          "gid": 0,
+          "kind": "directory",
+          "mode": 493,
+          "uid": 0
+        },
+        "control": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "60cb2ba7219f4cd4d6eb4d61c4327736885d16bab9d8bfafe38d736621f521d2",
+          "size": 373,
+          "uid": 0
+        },
+        "md5sums": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "38c317ef27c3f0ffb2da13e57b9624049ffe34e11aa7c82fffb4b5a5f3775bd9",
+          "size": 173,
+          "uid": 0
+        }
+      }
+    },
+    "darling-core": {
+      "archive_member": "debs_20260609/darling-core_0.1.20260609~noble_amd64.deb",
+      "archive_sha256": "b4e4c66bf474326c9f10992e024076df0e9d1b1279e487483d93abf058824c87",
+      "archive_size": 19837662,
+      "conffiles": [],
+      "control_fields": {
+        "architecture": "amd64",
+        "breaks": null,
+        "conflicts": null,
+        "depends": "libc6 (>= 2.38), libc6-i386 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 12), xdg-user-dirs",
+        "essential": null,
+        "multi-arch": null,
+        "package": "darling-core",
+        "pre-depends": null,
+        "provides": null,
+        "replaces": null,
+        "source": "darling",
+        "version": "0.1.20260609~noble"
+      },
+      "control_members": {
+        "": {
+          "gid": 0,
+          "kind": "directory",
+          "mode": 493,
+          "uid": 0
+        },
+        "control": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "0b107649e46e990e2b84e08df34a3fd29cc2c2eebf6a8ab314063e501d422fa2",
+          "size": 355,
+          "uid": 0
+        },
+        "md5sums": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "14419feb4b8abe0e7888ea10792df1707e8f3d53ce2c70ad0b2de820dbee829e",
+          "size": 278271,
+          "uid": 0
+        },
+        "postinst": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 493,
+          "sha256": "e650b05fef19eb6a07194eb924ac7e58c8929a163e7b6ac12d28c7e914ae529e",
+          "size": 107,
+          "uid": 0
+        },
+        "prerm": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 493,
+          "sha256": "e650b05fef19eb6a07194eb924ac7e58c8929a163e7b6ac12d28c7e914ae529e",
+          "size": 107,
+          "uid": 0
+        }
+      }
+    },
+    "darling-system": {
+      "archive_member": "debs_20260609/darling-system_0.1.20260609~noble_amd64.deb",
+      "archive_sha256": "d3ed43f03c02cb6a8a5f6f578c526706596633c8c332c6b58b270173de1c5312",
+      "archive_size": 7567496,
+      "conffiles": [],
+      "control_fields": {
+        "architecture": "amd64",
+        "breaks": null,
+        "conflicts": null,
+        "depends": "libc6 (>= 2.2.5), darling-core",
+        "essential": null,
+        "multi-arch": null,
+        "package": "darling-system",
+        "pre-depends": null,
+        "provides": null,
+        "replaces": null,
+        "source": "darling",
+        "version": "0.1.20260609~noble"
+      },
+      "control_members": {
+        "": {
+          "gid": 0,
+          "kind": "directory",
+          "mode": 493,
+          "uid": 0
+        },
+        "control": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "c1014775a1a486a7e5776947ce96a2f3335d459c8b2c2f40907fed54e7232331",
+          "size": 299,
+          "uid": 0
+        },
+        "md5sums": {
+          "gid": 0,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "3a2453cf5ef97af1aba97f08634ac3ecf9667af08edcee1d663e0b842a143ed9",
+          "size": 195220,
+          "uid": 0
+        }
+      }
+    }
+  },
+  "format": 1,
+  "id": "darling-0.1.20260609-noble-amd64",
+  "kind": "darling-official-shim-baseline-spec",
+  "published_build": {
+    "attempt": 1,
+    "available_artifact_count_at_review": 0,
+    "build_environment_pinned": false,
+    "build_job_completed_at": "2026-06-09T06:29:28Z",
+    "build_job_id": 80249782170,
+    "build_job_started_at": "2026-06-09T04:41:13Z",
+    "conclusion": "success",
+    "event": "push",
+    "head_sha": "e947f0d5a3c6bba27e3631d9bf0da2a9840e6894",
+    "release_asset_binding_verified": false,
+    "run_id": 27184280697,
+    "url": "https://github.com/darlinghq/darling/actions/runs/27184280697",
+    "workflow_path": ".github/workflows/actions.yaml"
+  },
+  "release": {
+    "id": 336355927,
+    "repository": "darlinghq/darling",
+    "tag": "v0.1.20260608",
+    "url": "https://github.com/darlinghq/darling/releases/tag/v0.1.20260608"
+  },
+  "reviewed_date": "2026-12-02",
+  "source_association": {
+    "commit": "e947f0d5a3c6bba27e3631d9bf0da2a9840e6894",
+    "independent_source_to_binary_provenance_verified": false,
+    "published_source_archive": {
+      "asset_id": 443058044,
+      "download_verified": false,
+      "name": "darling-source.tar.xz",
+      "sha256": "4fc9eb9a94af2aa396d4fafa0b6bbf0bcd7e210170854d143c080de3b5bb8df7",
+      "size": 505807588,
+      "url": "https://github.com/darlinghq/darling/releases/download/v0.1.20260608/darling-source.tar.xz"
+    },
+    "recursive_checkout_verified": false,
+    "reviewed_root_blobs": {
+      ".github/workflows/actions.yaml": "39751e4625302d66d94ba1606cfbca2bbeeffd9c",
+      ".gitmodules": "0334fa35b3c380955a7e0403c023a1e902342591",
+      "debian/control": "d54f725cc170b19e23ad2abbf39f826c2bdd79ab",
+      "debian/darling-core.postinst": "94166e58c029788ae524a84ffa0e5673519c8de4",
+      "debian/darling-core.prerm": "94166e58c029788ae524a84ffa0e5673519c8de4",
+      "debian/rules": "120ee1d65792936da2c85bdd6a9f5f05f464c13f",
+      "src/tools/CMakeLists.txt": "d786b61900f796119b2cd121d46ce5cfd2eaea7b",
+      "src/tools/sudo.c": "692a1c31a03a89903df802785a7d37ba0f435a12",
+      "tools/debian/make-deb": "87c0f8dd0fba1810aeb8d0d27bedb577d34eb5a2",
+      "tools/shutdown-user.sh": "072a6e244bef754f430d072640f9e689fec0ced9"
+    },
+    "root_gitlinks": {
+      "canonical_json_sha256": "00e8a8bcb1c5ee940efd77c9c8ef44102d92eed573b3bce1fbf046f8e28441bf",
+      "count": 149,
+      "encoding": "UTF-8 JSON path-to-commit object; sorted keys; comma and colon separators; no final newline",
+      "selected": {
+        "src/external/Libinfo": "93d242ce3f86d1de67522279edb3a2dcb23f30c7",
+        "src/external/darlingserver": "89751e64bc6c2082f7725061824ee0e33395b0de",
+        "src/external/openpam": "8362545bac04032fcf59287cd66e6f4662a3692b",
+        "src/external/xnu": "fa29287aa2f0115271e091f1031f53c9e024005d"
+      }
+    },
+    "tree": "4132f563b64b019b92d65816a11bc8dc6b84feb2"
+  }
+}

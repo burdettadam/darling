@@ -1,0 +1,264 @@
+{
+  "baseline_server_commit": "6cf95cf0b66e6ffee2af93402a830cd52e6af8b0",
+  "corrected_hosted_source_commit": "c7e93bc14734533b999d3bd2baec26f1147a1db1",
+  "corrected_server_commit": "133749c3c826f4f7bf3ecfb66e77ad9553aa4e34",
+  "files": [
+    {
+      "bytes": 273,
+      "path": "after/clang19-apt-update.log",
+      "sha256": "96d5590ec31c0a91eeff74197751232933e9554ab0a0eab4449844a450c78ce7"
+    },
+    {
+      "bytes": 410,
+      "path": "after/clang19-download.log",
+      "sha256": "dc8bc3c8cef162cdb5497aada674a6d1a8df68bd4cf66d4b8d3fc53b1d1be7ce"
+    },
+    {
+      "bytes": 16488,
+      "path": "after/filesystem-authority.log",
+      "sha256": "4ab9e30439ac6b55720d0008b5073daf36df57af1e60109e92405bd13f53fcff"
+    },
+    {
+      "bytes": 9472,
+      "path": "after/filesystem-path.log",
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "bytes": 263,
+      "path": "after/generation-results.json",
+      "sha256": "cc6a6b691fb7b7c562127dd37b82308c61fb0d6e9e029532d3651c1ee484c2af"
+    },
+    {
+      "bytes": 23777,
+      "path": "after/image-generation-authority.log",
+      "sha256": "cb1063ddff77fc29a058376634926c091fa7a0f4eac4891325d2db82fd24a07c"
+    },
+    {
+      "bytes": 0,
+      "path": "after/new-fixture-build-attempt1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "after/new-fixture-build-attempt2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "after/new-fixture-build-attempt3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "after/new-fixture-build-attempt4.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 73,
+      "path": "after/new-fixture-ordinary-attempt1.log",
+      "sha256": "7ad191a493d461db4ac7c91ceb194c7fcefcf807542f33e24c4a717c9b80cb62"
+    },
+    {
+      "bytes": 73,
+      "path": "after/new-fixture-ordinary-attempt2.log",
+      "sha256": "7ad191a493d461db4ac7c91ceb194c7fcefcf807542f33e24c4a717c9b80cb62"
+    },
+    {
+      "bytes": 73,
+      "path": "after/new-fixture-ordinary-attempt3.log",
+      "sha256": "7ad191a493d461db4ac7c91ceb194c7fcefcf807542f33e24c4a717c9b80cb62"
+    },
+    {
+      "bytes": 17765,
+      "path": "after/open-file-description.log",
+      "sha256": "2117d532b1785983acdbd5d55a26b35f894566fd6fb0362ce143b808276d0f02"
+    },
+    {
+      "bytes": 1029,
+      "path": "after/proc-controls-receipt.json",
+      "sha256": "bf6819b615a3ad9e5c388572e215fd8e443136329bd01782ed4fc3fdb62c2c2a"
+    },
+    {
+      "bytes": 1494,
+      "path": "after/proc-controls.log",
+      "sha256": "fde3a303dfe4bc2e7730280d1529859694fe3a1c5dca1ec0f54086fd71efcca0"
+    },
+    {
+      "bytes": 850,
+      "path": "after/protected-generation-clang19-command.json",
+      "sha256": "fc5315118e6c269c9fafbb6cb0a8c1d9d6f057350a118f5e5555ceb6632a4076"
+    },
+    {
+      "bytes": 2519,
+      "path": "after/protected-generation-clang19.log",
+      "sha256": "bfd7d38caf0e8a72bb8a0d34f05cbc0a1bdde01635c74dc8ba467b86d4a48126"
+    },
+    {
+      "bytes": 5061,
+      "path": "after/protected-generation.log",
+      "sha256": "dd029b193abf5984372d2e796bd72d4e6722364fca94a325d657f0a97109c835"
+    },
+    {
+      "bytes": 794,
+      "path": "after/publication-final-receipt.json",
+      "sha256": "27893ffba18dfec0ade45ed1a0f5f8df874b226b3a92527fc9d39ff1dd058aa5"
+    },
+    {
+      "bytes": 1928,
+      "path": "after/publication-final-suite.log",
+      "sha256": "fde73f5d400d9f36e2156951dffd4b0fa88dfb3b00e3d23298fc20990b7686eb"
+    },
+    {
+      "bytes": 1412,
+      "path": "after/publication-initial-regression.log",
+      "sha256": "a0cf65597ad0b0aaded59d2d037d38509ba2a198c88883f881f715b276eeb83a"
+    },
+    {
+      "bytes": 168,
+      "path": "after/results.json",
+      "sha256": "5237880db259bdeeaa94dc7dce240e83e4aa3e80407759fa46790f4a5d039cac"
+    },
+    {
+      "bytes": 11237,
+      "path": "after/source-inventory-attempt2.json",
+      "sha256": "e04a3bb2525c59a3b875c20a34d7bdb48a83c8dc40374eec07b6a33a8192b6f6"
+    },
+    {
+      "bytes": 14136,
+      "path": "after/source-inventory.json",
+      "sha256": "9ffaf16d908232cd9b1fea15aa3fa045b98287dcd96503cb50a33157f6f489bc"
+    },
+    {
+      "bytes": 1213,
+      "path": "after/vm-controls-root-review.log",
+      "sha256": "0d2645997148537fbf7730e9fe64e838161dada5211f66efc39d4caecb91bd40"
+    },
+    {
+      "bytes": 16488,
+      "path": "baseline/filesystem-authority.log",
+      "sha256": "4ab9e30439ac6b55720d0008b5073daf36df57af1e60109e92405bd13f53fcff"
+    },
+    {
+      "bytes": 9472,
+      "path": "baseline/filesystem-path.log",
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "bytes": 585,
+      "path": "baseline/open-file-description.log",
+      "sha256": "11d4c48a2f10fa9da59fb71eede1ab4f3dfb16ccded162274c69d42f416da323"
+    },
+    {
+      "bytes": 254,
+      "path": "baseline/results.json",
+      "sha256": "42beacc35398b64da99989697383beaffad68b56d0be6b92265bf49f6e6923c8"
+    },
+    {
+      "bytes": 520,
+      "path": "clang19-packages.json",
+      "sha256": "dddc5558e35a4e14c5f22f67b8c9dbfe88374dfed227a073cfb3e5242f499124"
+    },
+    {
+      "bytes": 0,
+      "path": "erofs-magic-guard/after-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 337,
+      "path": "erofs-magic-guard/after-gcc-preprocessed-helper.txt",
+      "sha256": "2652bcab2b01466b4b38fa589cba8d1577a7c77901c50e9a52674441d1f01b9a"
+    },
+    {
+      "bytes": 0,
+      "path": "erofs-magic-guard/before-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 67,
+      "path": "erofs-magic-guard/before-gcc-preprocessed-helper.txt",
+      "sha256": "f1db241fd3b273916d247206a4242289302c8fa78c60e1d172f7547231a033ea"
+    },
+    {
+      "bytes": 785,
+      "path": "erofs-magic-guard/check.cpp",
+      "sha256": "a041ee7fe7774a281a22f89726fdd6a5395e19962e92df95fe5f703f11963c90"
+    },
+    {
+      "bytes": 4889,
+      "path": "erofs-magic-guard/evidence.json",
+      "sha256": "a44f9874f8e8fe488b5f66fc055722f7e79424cbf4bbdb193ebec77f1680356a"
+    },
+    {
+      "bytes": 2247,
+      "path": "erofs-magic-guard/run.py",
+      "sha256": "a8edcf134786582eef37135b324a4f594b98f6b03414685f78af5b3ff2bb4f2a"
+    }
+  ],
+  "format": 1,
+  "guest_execution_qualified": false,
+  "hosted_source_commit": "bc0f53477f05ae79cf00ce71e9774e6233f6e685",
+  "implementation_server_commit": "79281ec764d7b2f3218be2e3e8659e28a1da4364",
+  "kind": "darling-erofs-authority-local-validation",
+  "preserved_failures": [
+    "baseline/open-file-description.log",
+    "after/protected-generation.log",
+    "after/publication-initial-regression.log"
+  ],
+  "runtime_admitted": false,
+  "scope": "Ordinary Linux component regressions, compilation and refusal controls. Positive mounted-EROFS evidence is separate.",
+  "suites": [
+    {
+      "after": 0,
+      "baseline": 0,
+      "controls": 240,
+      "name": "filesystem-authority"
+    },
+    {
+      "after": 0,
+      "baseline": 0,
+      "controls": 157,
+      "name": "filesystem-path"
+    },
+    {
+      "after": 0,
+      "baseline": "GCC compilation refused existing closedir deleter attribute warning",
+      "controls": 218,
+      "name": "open-file-description"
+    },
+    {
+      "after": 0,
+      "cases": 57,
+      "name": "image-generation-authority"
+    },
+    {
+      "after": 0,
+      "compiler": "private Debian clang 19.1.7",
+      "controls": 28,
+      "first_attempt": "GCC private-implementation inclusion refused subobject-linkage warnings",
+      "name": "protected-generation"
+    },
+    {
+      "compile": 0,
+      "name": "erofs-authority-consumer",
+      "ordinary_refusal": 0,
+      "positive_native_executed_here": false
+    },
+    {
+      "after": 0,
+      "cases": 11,
+      "earlier_cases": 9,
+      "name": "vm-contract-controls"
+    },
+    {
+      "after": 0,
+      "name": "erofs-magic-guard-before-after",
+      "scope": "Actual production helper compiled under Clang; no native call replacement. Invalid FD changes from unconditional ENOTSUP to actual EBADF; actual wrong filesystem still refuses."
+    },
+    {
+      "after": 0,
+      "cases": 12,
+      "name": "sparse-checkpoint-publication"
+    }
+  ],
+  "upstream_sudo_qualified": false
+}

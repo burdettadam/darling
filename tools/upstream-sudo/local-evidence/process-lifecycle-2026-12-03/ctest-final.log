@@ -1,0 +1,17 @@
+Test project /workspace/scratch/6a66045ed456/server-lifecycle-evidence/continuation/cmake-build
+    Start 74: darlingserver_exec_attempts
+    Start 72: darlingserver_process_filesystem
+1/6 Test #72: darlingserver_process_filesystem ......   Passed    0.21 sec
+    Start 73: darlingserver_open_file_description
+2/6 Test #73: darlingserver_open_file_description ...   Passed    0.19 sec
+    Start 17: darlingserver_fork_snapshot
+3/6 Test #17: darlingserver_fork_snapshot ...........   Passed    0.01 sec
+    Start 15: darlingserver_fork_reservation
+4/6 Test #15: darlingserver_fork_reservation ........   Passed    0.01 sec
+    Start 16: darlingserver_fork_completion
+5/6 Test #16: darlingserver_fork_completion .........   Passed    0.01 sec
+6/6 Test #74: darlingserver_exec_attempts ...........   Passed    4.87 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   4.88 sec

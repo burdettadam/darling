@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "kind": "darling-protected-generation-startup-observed-check-receipt",
+  "client_date": "2026-12-03",
+  "provenance": {
+    "assembled_after_checks": true,
+    "no_checks_rerun": true,
+    "stdout_origin": "Exact visible final stdout transcribed from tool results, not a logfile captured during the original checks.",
+    "source_binding_origin": "SHA256 computed after checks from the frozen clean coherent server commit; these hashes are not claimed to have been sampled by the original test processes.",
+    "focused_tool_output_chunk": "fdcc20",
+    "syntax_start_tool_chunk": "a0f1e1",
+    "syntax_completion_tool_chunk": "3dff0f"
+  },
+  "server": {
+    "path": "/workspace/scratch/79e0bb195ad2/protected-generation-server",
+    "commit": "36ce2b417fe75d1997cb5f6a4010e6edb7cf747e",
+    "worktree_clean": true
+  },
+  "source_sha256": {
+    "internal-include/darlingserver/startup-protected-generation.hpp": "7652edffc780ab9b71d8d7e4b00c639cc9c618602342193f254acc5dff250e3e",
+    "internal-include/darlingserver/server.hpp": "f8cd9d70df3c80c32ccf229cd8d8ee86c15fa42174f6310b1d4a6a8cda1a678f",
+    "src/darlingserver.cpp": "00359e4410b0ace75f562ecc7bff63270828be59cd2ad8ea4c6b001238784be5",
+    "src/server.cpp": "238c542774e83b66a3815365283156b24dcccbdca910af2b27e5ae7306c67a59",
+    "tests/host/startup_protected_generation_test.cpp": "61dd1694e3af1e3802a166c41c495c979868dc70a108a0f8ddc17de45852c3f3",
+    "tests/run-startup-protected-generation.sh": "bcf0361456552cc37afc31725768c9caedcdc5ee8bf8ed6f276056882ebd10af",
+    "tests/startup-protected-generation.md": "ef735f83c2527c8017043e23569366818870e0225126baa70f246d091026a6a4"
+  },
+  "reader_dependency_sha256": {
+    "internal-include/darlingserver/image-generation.hpp": "8cad46a544224921520ed0bc4c029864efc7a89edd84515f7887cfacda1492fd",
+    "src/image-generation.cpp": "8df016086941851cec47103001928ed0837d26bbd8e115b40bfc14b15eef5476"
+  },
+  "normal_flags": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/CMakeFiles/darlingserver.dir/flags.make",
+    "sha256_at_receipt_assembly": "d8674aedb6e188f687ec4ddf800ec2d8529c41974ff691fc35034e42acebb8f0"
+  },
+  "compiler": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+  "commands_file": "commands.json",
+  "results": [
+    {
+      "name": "startup ownership helper",
+      "exit_code": 0,
+      "passed": 17,
+      "failed": 0,
+      "tool_wall_time_seconds": 0.467516902,
+      "stdout_file": "startup-helper.observed.stdout.txt",
+      "scope": "Actual production startup helper header with explicit model capsule; real ordinary native IDs, dumpability, fork and descriptor lifetime. No native-root capture or production Server boot."
+    },
+    {
+      "name": "normal darlingserver.cpp syntax",
+      "exit_code": 0,
+      "elapsed_seconds": 2.212,
+      "stdout_file": "normal-syntax.observed.stdout.txt",
+      "scope": "Actual changed real translation unit, normal Clang19 and existing normal build flags; syntax only."
+    },
+    {
+      "name": "normal server.cpp syntax",
+      "exit_code": 0,
+      "elapsed_seconds": 2.042,
+      "stdout_file": "normal-syntax.observed.stdout.txt",
+      "scope": "Actual changed real translation unit, normal Clang19 and existing normal build flags; syntax only."
+    }
+  ],
+  "limitations": [
+    "Production startup capture slot remains empty; no selector, mounted-lower association or activation was added.",
+    "Current-state confinement observations do not prove uninterrupted capture-to-native-privilege-drop protection.",
+    "No successful native-root capture, whole build, guest run, broad CTest run or log-validation run is claimed by this receipt."
+  ],
+  "evidence_sha256": {
+    "startup-helper.observed.stdout.txt": "06ea7de9e55ebd67c7b4d8cb25b0a6e047c75b48b2e5056b0bab5a4c378dff78",
+    "normal-syntax.observed.stdout.txt": "b4bb1010ac8c9b4a552a6c142afd01c26dca3795cfa10919348da9ed1c3f7d30",
+    "commands.json": "780eb0c2d3d158162c102d53e19469a74eb13cf8d218bcb2251f9228a80ad088"
+  }
+}

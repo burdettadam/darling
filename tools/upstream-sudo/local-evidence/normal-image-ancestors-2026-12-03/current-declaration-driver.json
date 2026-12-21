@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "tests/guest-metadata-declarations.py",
+    "-v"
+  ],
+  "label": "current-declaration-driver",
+  "log_bytes": 7396,
+  "log_sha256": "eb5aa67cc9ace08bda124e73b6d4043c38f7dc8d317a013557f27d0234b94ac7",
+  "methods_run": 45,
+  "returncode": 0,
+  "seconds": 12.656563,
+  "started_utc": "2026-12-03T15:15:26.490706+00:00"
+}

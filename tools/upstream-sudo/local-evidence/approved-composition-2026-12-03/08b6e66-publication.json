@@ -1,0 +1,14 @@
+{
+  "branch": "work/sudo-metadata-exec-batch",
+  "commit": "08b6e661d3515dffcf9c8e8f8591ee8bf8a61dfc",
+  "files": 42,
+  "gitlinks_changed": false,
+  "local_synced_preserving_worktree": true,
+  "old_head": "6518e0099983ef3edb39cb655c3bc3a805f14d5d",
+  "remote_updated": true,
+  "repository": "burdettadam/darling",
+  "review_manifest_sha256": "e38703b703df1326cc380adb9f82f67dd667e5e271170588034525cd20f021dd",
+  "scope": "Separate image-generation publisher, root registration and evidence; all runtime qualification remains false",
+  "timestamp_utc": "2026-12-03T12:28:52.085510+00:00",
+  "tree": "1b2e13d3e19c2a127d0d58581e6a0da75f6984b4"
+}

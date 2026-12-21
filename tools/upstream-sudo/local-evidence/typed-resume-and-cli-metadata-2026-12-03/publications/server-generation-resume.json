@@ -1,0 +1,35 @@
+{
+  "sha": "269a47bd37216f9e657ecfa5159e15486fccb546",
+  "node_id": "C_kwDOWC_BQ9oAKDI2OWE0N2JkMzcyMTZmOWU2NTdlY2ZhNTE1OWUxNTQ4NmZjY2I1NDY",
+  "url": "https://api.github.com/repos/burdettadam/darlingserver/git/commits/269a47bd37216f9e657ecfa5159e15486fccb546",
+  "html_url": "https://github.com/burdettadam/darlingserver/commit/269a47bd37216f9e657ecfa5159e15486fccb546",
+  "author": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T17:38:50Z"
+  },
+  "committer": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T17:38:50Z"
+  },
+  "tree": {
+    "sha": "eff6c1a24ae54ee27acadc27b2b7e0783201e909",
+    "url": "https://api.github.com/repos/burdettadam/darlingserver/git/trees/eff6c1a24ae54ee27acadc27b2b7e0783201e909"
+  },
+  "message": "Persist published image bindings for typed development resume\n\nClosed published-generation sessions could not safely resume because records\nomitted the original image-manifest digest. Add a distinct read-only V3 record\ncontract and an explicit resume constructor that verifies that digest, the\nrequested identity domains, every retained key, the complete graph and all\nauthored metadata before publishing a new active session.\n\nDefer native handle capture until persisted constraints pass, reject generic\ndowngrade of bound records, and preserve unfinished publication checkpoints.\nKeep unbound V1/V2 bytes and production activation behavior unchanged.\n\nValidate actual publisher inputs across separate processes for both native\nprofiles; include mismatch, publication-fault and allocation-failure controls.\nCTest and ASan/UBSan pass 54 cases and 151 compiled assertions. Record/authority\n232, identity 105, pathname 157 and mutation 143 controls pass. Independently\ncompiled predecessor encodings match both legacy formats byte-for-byte.\n\nProvenance: existing Darling publisher/record contracts and ordinary native\nfilesystem observations. No restricted implementation or Apple binary input.",
+  "parents": [
+    {
+      "sha": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+      "url": "https://api.github.com/repos/burdettadam/darlingserver/git/commits/72313679a4577ad48d40ca9fcd19a45e1035b99c",
+      "html_url": "https://github.com/burdettadam/darlingserver/commit/72313679a4577ad48d40ca9fcd19a45e1035b99c"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

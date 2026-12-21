@@ -1,0 +1,606 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4945,
+      "sha256": "204d46d1d584b39bba9dc99770379164f4907b6d1a07ccf439db14feecd380f0"
+    },
+    {
+      "path": "cmake/CMakeCache.txt",
+      "bytes": 20246,
+      "sha256": "16fe425770bf24b721a5ea9db43bb66504edcf16e6fa166ee41eabb1632e5812"
+    },
+    {
+      "path": "cmake/Testing/Temporary/LastTest.log",
+      "bytes": 62166,
+      "sha256": "ce23595013a47e82fbf805361c2cb9bed72d3f96661fcf7c67aedb734eea70fe"
+    },
+    {
+      "path": "cmake/dserver_filesystem_account_test/flags.make",
+      "bytes": 1214,
+      "sha256": "9780432ad121b2303f10182efc66abf6094a1abbfd965008e2f754e4502854a8"
+    },
+    {
+      "path": "cmake/dserver_filesystem_account_test/link.txt",
+      "bytes": 751,
+      "sha256": "fea69d02b9508fcd50d032f466fb83acf86d61da13346c33b090aee28165aa56"
+    },
+    {
+      "path": "cmake/dserver_filesystem_records_test/flags.make",
+      "bytes": 1214,
+      "sha256": "9780432ad121b2303f10182efc66abf6094a1abbfd965008e2f754e4502854a8"
+    },
+    {
+      "path": "cmake/dserver_filesystem_records_test/link.txt",
+      "bytes": 608,
+      "sha256": "8e48e361e83b2334a4d5ad655d067b5617366396ac4c0bb37294b33000a56ce0"
+    },
+    {
+      "path": "cmake/dserver_image_generation_authority_test/flags.make",
+      "bytes": 1309,
+      "sha256": "f7bb3efe748a5cd873bee970581c88abeec53ce9cf7285f29b0dee2f69b6f729"
+    },
+    {
+      "path": "cmake/dserver_image_generation_authority_test/link.txt",
+      "bytes": 2061,
+      "sha256": "b7b591437ccdea895eeceb4e799a2ac0f426883789e47a6f5083f1e2c574ca70"
+    },
+    {
+      "path": "cmake/dserver_open_file_description_test/flags.make",
+      "bytes": 4006,
+      "sha256": "b507957ad2a77396927ac5f1d6e93ecde3054f9e22faa441a0bfadf337a0aeff"
+    },
+    {
+      "path": "cmake/dserver_open_file_description_test/link.txt",
+      "bytes": 2754,
+      "sha256": "dc2ac00febc61d892775bedff8835e53a6ef634f3012af2de9802f0251764661"
+    },
+    {
+      "path": "cmake/dserver_process_filesystem_test/flags.make",
+      "bytes": 4006,
+      "sha256": "b507957ad2a77396927ac5f1d6e93ecde3054f9e22faa441a0bfadf337a0aeff"
+    },
+    {
+      "path": "cmake/dserver_process_filesystem_test/link.txt",
+      "bytes": 2670,
+      "sha256": "fd9a231eed56b026006cce6dd4e635a6bae7b7bea16109b347c6ade8d72cad0b"
+    },
+    {
+      "path": "cmake/server-tests/CTestTestfile.cmake",
+      "bytes": 49290,
+      "sha256": "949ac60992383f486e5b36bc70dc35d9d2f47689bcf64fcd49be425d56b770ec"
+    },
+    {
+      "path": "cmake-fixture/CMakeLists.txt",
+      "bytes": 1531,
+      "sha256": "0b8e504bbf4b10db4d972cb6b3bc4fb8c67f559d91e403a2da745d25047a65e2"
+    },
+    {
+      "path": "cmake-fixture/construction.json",
+      "bytes": 1827,
+      "sha256": "d34ba31f1f137431734360cb24733dcbbe020988fc802c42e6f9f558feb4d346"
+    },
+    {
+      "path": "cmake-fixture/normal-parent-flags.make",
+      "bytes": 4298,
+      "sha256": "5a0888c29cbd6773356f78216a6a27b36ae306ab3c6c01d6807d05b100225092"
+    },
+    {
+      "path": "curation-failure-1/curate-evidence.py",
+      "bytes": 16882,
+      "sha256": "9c7c22a3fba2ee729d58f7e66d70c814021b706cc517ddc045abf2a2edc23727"
+    },
+    {
+      "path": "curation-failure-1/failure.json",
+      "bytes": 678,
+      "sha256": "f276349266612703e83959babe79e5fc91312295fa272991007e0fa7b1dfd62b"
+    },
+    {
+      "path": "enclosing-inputs/AGENTS.md",
+      "bytes": 26580,
+      "sha256": "b0bc5a03452e717da22a05e2d450e0e2d40d3aa5152e5c6b8ca1621a08c2a0d2"
+    },
+    {
+      "path": "enclosing-inputs/cmake/guest-metadata-payloads.py",
+      "bytes": 15161,
+      "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d"
+    },
+    {
+      "path": "enclosing-inputs/tests/image-generation-authority.py",
+      "bytes": 18493,
+      "sha256": "4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5"
+    },
+    {
+      "path": "enclosing-inputs/tests/image-generation.py",
+      "bytes": 31343,
+      "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4"
+    },
+    {
+      "path": "enclosing-inputs/tools/install/publish-image-generation.py",
+      "bytes": 49228,
+      "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9"
+    },
+    {
+      "path": "executed-candidate/manifest.json",
+      "bytes": 10744,
+      "sha256": "a01acd192e1328670c3edf44da5e1befc57df129ef6ed8b521b0a591fc7aa99a"
+    },
+    {
+      "path": "executed-candidate/server/CMakeLists.txt",
+      "bytes": 7624,
+      "sha256": "a651cb969863e738c2f3b6f7ae9ffe613d9f751fea54a3ca7570ebb5a77b0a12"
+    },
+    {
+      "path": "executed-candidate/server/internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 11939,
+      "sha256": "4895cee7db4c7174576ba1543db03ab1d7cd52399a48a2cba71594f639dc94be"
+    },
+    {
+      "path": "executed-candidate/server/internal-include/darlingserver/filesystem-open-description.hpp",
+      "bytes": 2166,
+      "sha256": "2310df6663ca61944d669a99fd98307435737fa5b4bae03518d091dbe9c99b6c"
+    },
+    {
+      "path": "executed-candidate/server/internal-include/darlingserver/filesystem-process-state.hpp",
+      "bytes": 2083,
+      "sha256": "44f123ef6cbb26e78f3d51317f5e1561fc2cdd20db4d7fc61cc143c424755c7f"
+    },
+    {
+      "path": "executed-candidate/server/internal-include/darlingserver/filesystem-records.hpp",
+      "bytes": 4594,
+      "sha256": "c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b"
+    },
+    {
+      "path": "executed-candidate/server/internal-include/darlingserver/guest-metadata.hpp",
+      "bytes": 10221,
+      "sha256": "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37"
+    },
+    {
+      "path": "executed-candidate/server/internal-include/darlingserver/process.hpp",
+      "bytes": 23774,
+      "sha256": "352cec7cbff247ebec5b830620a2bc6d7564cf357dd7e38dbacdf91e042fab53"
+    },
+    {
+      "path": "executed-candidate/server/src/filesystem-authority.cpp",
+      "bytes": 59162,
+      "sha256": "1bcae8e34b0e3db6ea2db81095eaa2e4307af19b2b9a13742181e454c826d03f"
+    },
+    {
+      "path": "executed-candidate/server/src/filesystem-open-description.cpp",
+      "bytes": 3560,
+      "sha256": "1dc0e5edfebd8a6169066519380f98209fb78e43693cbe26599389d5d6f509c6"
+    },
+    {
+      "path": "executed-candidate/server/src/image-generation.cpp",
+      "bytes": 28742,
+      "sha256": "6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2"
+    },
+    {
+      "path": "executed-candidate/server/src/process-filesystem.cpp",
+      "bytes": 21862,
+      "sha256": "5fc123d77204b275c6caa7db604b3254b06df73c1335688a2e1be7653f0df8bd"
+    },
+    {
+      "path": "executed-candidate/server/tests/CMakeLists.txt",
+      "bytes": 43851,
+      "sha256": "3ffb2d1f56d06c7b7e98d5454ac7d03aa64210661ad5b1fb6802211922211818"
+    },
+    {
+      "path": "executed-candidate/server/tests/filesystem-authority.md",
+      "bytes": 17485,
+      "sha256": "ea025a00207a19b8c7e6f82718410433a7d3151b664e49324f4a237f37dc2c45"
+    },
+    {
+      "path": "executed-candidate/server/tests/guest-metadata.md",
+      "bytes": 23515,
+      "sha256": "d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2"
+    },
+    {
+      "path": "executed-candidate/server/tests/host/filesystem_records_test.cpp",
+      "bytes": 16875,
+      "sha256": "ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974"
+    },
+    {
+      "path": "executed-candidate/server/tests/host/image_generation_authority_test.cpp",
+      "bytes": 42032,
+      "sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409"
+    },
+    {
+      "path": "executed-candidate/server/tests/host/open_file_description_test.cpp",
+      "bytes": 53422,
+      "sha256": "6966423c8eaa74adb22936c56924237b09fe916a81ad250f81d5d585fa87ec12"
+    },
+    {
+      "path": "executed-candidate/server/tests/host/process_filesystem_test.cpp",
+      "bytes": 30979,
+      "sha256": "ea385494068c5463ee32ad1df9e39daf0b5fbe19cc476445d326bd84fb45b7f0"
+    },
+    {
+      "path": "executed-candidate/server/tests/image-generation-authority.md",
+      "bytes": 16199,
+      "sha256": "15b7eac324e0a3742d8230d215e02fae873f229621a271c2467c3080ff7e93e0"
+    },
+    {
+      "path": "executed-candidate/server/tests/open-file-description.md",
+      "bytes": 11819,
+      "sha256": "09c8258289e4e8e09d4360f4e14b1456bfadd70a644913b85037822a4f17a5db"
+    },
+    {
+      "path": "executed-candidate/server/tests/process-filesystem.md",
+      "bytes": 10053,
+      "sha256": "6370542b7e0cadff38e68a6ce59b29a148319126bad0b7e31abf60da3ba3e961"
+    },
+    {
+      "path": "executed-candidate/server/tests/run-filesystem-authority.sh",
+      "bytes": 1639,
+      "sha256": "5a9adcc0ae6380d256c61447471ec4d782d7b3e57e1215951d043f36572bb3bd"
+    },
+    {
+      "path": "executed-candidate/server/tests/run-filesystem-identity-profile.sh",
+      "bytes": 966,
+      "sha256": "2e45a9557dd29337c799480174030337c9f07774f62ea7732dd5823c120bce46"
+    },
+    {
+      "path": "executed-candidate/server/tests/run-filesystem-path-mutations.sh",
+      "bytes": 936,
+      "sha256": "427cf195003aa8a1618fdf81eec10a6fb4baca984a0542f8008bd356f4977e83"
+    },
+    {
+      "path": "executed-candidate/server/tests/run-filesystem-path.sh",
+      "bytes": 1273,
+      "sha256": "539a4b85bfdf1e08462b53fea7ffd9d49350f988c3e2086070459cff6de28799"
+    },
+    {
+      "path": "executed-candidate/server/tests/run-open-file-description.sh",
+      "bytes": 2162,
+      "sha256": "af947592607d985b711c49115e7931da64fbb6e50c0eab0753aee4d9060f5b16"
+    },
+    {
+      "path": "executed-candidate/server/tests/run-process-filesystem.sh",
+      "bytes": 2126,
+      "sha256": "9599b099a7429481d37ef610d1b1b05f159f11ae2c8f4dcbd02da00c8b7bd224"
+    },
+    {
+      "path": "executions/composed-clang-cmake-build/execution.json",
+      "bytes": 9952,
+      "sha256": "42f4dc95a49ecd14151b3dee703bdac223d67d003d8c76ce92110993679b9d8f"
+    },
+    {
+      "path": "executions/composed-clang-cmake-build/output.log",
+      "bytes": 10019,
+      "sha256": "95c4dce103c8ed62e5f42a8594618e8c0a226b6bba66379f691118934f35083d"
+    },
+    {
+      "path": "executions/composed-clang-cmake-build/source-manifest-links.json",
+      "bytes": 448,
+      "sha256": "1e2c22bd4eb9ffcd70d1ab8b3ed9dc6a1aaef1566fa3fa4cbc4d09099f8fa00e"
+    },
+    {
+      "path": "executions/composed-clang-cmake-configure/execution.json",
+      "bytes": 9350,
+      "sha256": "f5e266703f361d84334329331ad201b7b847a652ee23a4323c3facd46f4abaf2"
+    },
+    {
+      "path": "executions/composed-clang-cmake-configure/output.log",
+      "bytes": 909,
+      "sha256": "914c67d00d66afe31449658e730830bddbe75570a2c3bedf0bb4c732750d1b3c"
+    },
+    {
+      "path": "executions/composed-clang-cmake-configure/source-manifest-links.json",
+      "bytes": 448,
+      "sha256": "5e56ec6657b9e29bc168b7aaa07bad6140e202b36626299dd3424c6462d11516"
+    },
+    {
+      "path": "executions/composed-clang-cmake-ctest/execution.json",
+      "bytes": 10689,
+      "sha256": "27ad528b236eea9a30b3842b9508096a23c344e18bf1cad7fed0b8fac06b8a68"
+    },
+    {
+      "path": "executions/composed-clang-cmake-ctest/output.log",
+      "bytes": 948,
+      "sha256": "b54d7606c4dd411acfb495b4dafb7eb1954a1f863113ec5a2e9f13d399a40c88"
+    },
+    {
+      "path": "executions/composed-clang-cmake-ctest/source-manifest-links.json",
+      "bytes": 448,
+      "sha256": "02781dcdfab1b7f1eac539ad72319c6d2103f9dcdfdc1d91b74bc384e38cb7f3"
+    },
+    {
+      "path": "executions/production-tu-compile/execution.json",
+      "bytes": 12952,
+      "sha256": "71d75247e9f5381672778209b1bba2528e5d9d71899b328ed03571298b2ed9e2"
+    },
+    {
+      "path": "executions/production-tu-compile/output.log",
+      "bytes": 1013,
+      "sha256": "44b0b5ce1698d2837123d0086cb002aa79356117889d422d93e92cf018201b42"
+    },
+    {
+      "path": "executions/production-tu-compile/source-manifest-links.json",
+      "bytes": 448,
+      "sha256": "1c2d90f446e25b24fa15adcac1e8a645d8f835444df3d88e9eb3640f4af1a77d"
+    },
+    {
+      "path": "large-file-reassembly.json",
+      "bytes": 9866,
+      "sha256": "6b6e0762eed0281c0e1c731c6aea6b01e2ca76d9b43dd0d1855d36e955321b6d"
+    },
+    {
+      "path": "production/filesystem-authority.d",
+      "bytes": 691,
+      "sha256": "6d4e8294d8a972d2981fa1e5cc58190e5c2693f3d5455c077b6df61a2db27c37"
+    },
+    {
+      "path": "production/filesystem-authority.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/filesystem-open-description.d",
+      "bytes": 715,
+      "sha256": "ddbedc08993da43214702e7ccedc376b6d1881b4cb8ae8ad1723434ac6256e34"
+    },
+    {
+      "path": "production/filesystem-open-description.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/filesystem-process-state.d",
+      "bytes": 1101,
+      "sha256": "0b3c8c14bffe7f0a79311606c2f9319867ca8a0b0c1a4d6fba9b1d58ca937a5b"
+    },
+    {
+      "path": "production/filesystem-process-state.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/image-generation.d",
+      "bytes": 1412,
+      "sha256": "7c39926abee3fa919a3f1e26235eee35368e7b10dc72e50ba99a7b63e332e4d4"
+    },
+    {
+      "path": "production/image-generation.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/normal-flags-origin-receipt.json",
+      "bytes": 23543,
+      "sha256": "54d2d5079c3c729939e35265bfdfa0501a73de13dce22563bbd08286392ffbc9"
+    },
+    {
+      "path": "production/process-filesystem.d",
+      "bytes": 3263,
+      "sha256": "a6298a35e15883c0a09c2e94b25c722a2e862a2c292af742bb74740f75cac28c"
+    },
+    {
+      "path": "production/process-filesystem.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/process.d",
+      "bytes": 4046,
+      "sha256": "99b9c0b4dcdbcaf82c2b94738bd5f41bbcf7fbf791482a22691ea710efb2b03a"
+    },
+    {
+      "path": "production/process.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/thread.d",
+      "bytes": 4453,
+      "sha256": "2d0380ae3af6c031a9643e36f7bcb4754840a65a5e1f673d82ed159d81851e30"
+    },
+    {
+      "path": "production/thread.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published-tree-equivalence.json",
+      "bytes": 114466,
+      "sha256": "f18c77b2a112afaf784715a661511987f3e4f87dc32edfe692a9322e90d3a872"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 8326,
+      "sha256": "34ec8b73f27b0f65a58e5c58b8dcc0a2cd2b74eb1008eb8bb3b0147840700c22"
+    },
+    {
+      "path": "segments/cmake__compile_commands.json.part-001.txt",
+      "bytes": 159262,
+      "sha256": "1aa105693b4a3e9aade17e40be40882586767b5ee63d7421afdd5fb39f6682fa"
+    },
+    {
+      "path": "segments/cmake__compile_commands.json.part-002.txt",
+      "bytes": 159909,
+      "sha256": "626bce812247a0013707a27540916a21dde9c7b33798f65c3b3b6fee332c5a48"
+    },
+    {
+      "path": "segments/cmake__compile_commands.json.part-003.txt",
+      "bytes": 57587,
+      "sha256": "32f4df2f8d0bcb787c24b89a251620d45361b9c8c562c5378d156de02b2387f2"
+    },
+    {
+      "path": "segments/executed-candidate__all-server-inputs.json.part-001.txt",
+      "bytes": 159973,
+      "sha256": "2d4d69fdac56e59b51e4954c4a90ffacd8ba248345c3be4bbebd4bb7f61ae25e"
+    },
+    {
+      "path": "segments/executed-candidate__all-server-inputs.json.part-002.txt",
+      "bytes": 159943,
+      "sha256": "e57a6bd3725a83b8e3ba1b29652c1f81cdf7dfbc840fedb75d5cd2ca4d4f3513"
+    },
+    {
+      "path": "segments/executed-candidate__all-server-inputs.json.part-003.txt",
+      "bytes": 159982,
+      "sha256": "84255afef20a4d59621240fa2a6ddedafd315d08156916cdea1859b8a24791f7"
+    },
+    {
+      "path": "segments/executed-candidate__all-server-inputs.json.part-004.txt",
+      "bytes": 159965,
+      "sha256": "61d9b04d283f6ee5d09fa9fb0c664bfa5936cda57e940aa85d622ae8d31cedad"
+    },
+    {
+      "path": "segments/executed-candidate__all-server-inputs.json.part-005.txt",
+      "bytes": 44764,
+      "sha256": "16f8e4a2a68f9a9f2f6e2939e8b072a220a62dfefb89cce1c90245d093078f02"
+    },
+    {
+      "path": "segments/executed-candidate__changes.patch.part-001.txt",
+      "bytes": 159912,
+      "sha256": "24f3e2b5e0a1f751f4358793535b6e329aef1d3045d1abb92246a4ba273ac6ac"
+    },
+    {
+      "path": "segments/executed-candidate__changes.patch.part-002.txt",
+      "bytes": 1669,
+      "sha256": "d96890328a72097d117fc6c06982ddb8e46819a4043fa22ba86a4f9e2b009db0"
+    },
+    {
+      "path": "segments/source-manifests__1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca.json.part-001.txt",
+      "bytes": 159896,
+      "sha256": "eb37f1b942b392e6b4fe6279a6094ab31bdf922338bc8abd351566961216771d"
+    },
+    {
+      "path": "segments/source-manifests__1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca.json.part-002.txt",
+      "bytes": 159927,
+      "sha256": "31dd3a356f79cf8efbd0dca8becfe9166d53a3fcf3d1781dcbbf72ba6e430451"
+    },
+    {
+      "path": "segments/source-manifests__1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca.json.part-003.txt",
+      "bytes": 159927,
+      "sha256": "f80ed304edbde528687f098acbf011b82612a6f13bf83160a764582599f876a3"
+    },
+    {
+      "path": "segments/source-manifests__1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca.json.part-004.txt",
+      "bytes": 159940,
+      "sha256": "11ad04aea13a0f65de055ff12e0528c217614169c0d72034e22942532acf59fd"
+    },
+    {
+      "path": "segments/source-manifests__1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca.json.part-005.txt",
+      "bytes": 47950,
+      "sha256": "6fac51af9e725ac87178cb9bdfa3f85f91b0b17f0ad755a835791fb593ec36a0"
+    },
+    {
+      "path": "segments/source-manifests__465e3abb0b9e861bfceaf7ff284c281819fbaeaa18b22f5fa5e5bc16c0a9135d.json.part-001.txt",
+      "bytes": 159896,
+      "sha256": "eb37f1b942b392e6b4fe6279a6094ab31bdf922338bc8abd351566961216771d"
+    },
+    {
+      "path": "segments/source-manifests__465e3abb0b9e861bfceaf7ff284c281819fbaeaa18b22f5fa5e5bc16c0a9135d.json.part-002.txt",
+      "bytes": 159927,
+      "sha256": "31dd3a356f79cf8efbd0dca8becfe9166d53a3fcf3d1781dcbbf72ba6e430451"
+    },
+    {
+      "path": "segments/source-manifests__465e3abb0b9e861bfceaf7ff284c281819fbaeaa18b22f5fa5e5bc16c0a9135d.json.part-003.txt",
+      "bytes": 159927,
+      "sha256": "f80ed304edbde528687f098acbf011b82612a6f13bf83160a764582599f876a3"
+    },
+    {
+      "path": "segments/source-manifests__465e3abb0b9e861bfceaf7ff284c281819fbaeaa18b22f5fa5e5bc16c0a9135d.json.part-004.txt",
+      "bytes": 159940,
+      "sha256": "11ad04aea13a0f65de055ff12e0528c217614169c0d72034e22942532acf59fd"
+    },
+    {
+      "path": "segments/source-manifests__465e3abb0b9e861bfceaf7ff284c281819fbaeaa18b22f5fa5e5bc16c0a9135d.json.part-005.txt",
+      "bytes": 51899,
+      "sha256": "c671692625f9706e6a8e2e44a7a8027582fde30b28975cf13ddc00fe15edde5b"
+    },
+    {
+      "path": "segments/source-manifests__9bc9fd39d20327913fbdaec971ec634e6cb7d8a0862a8c9f71ab61e919d575c1.json.part-001.txt",
+      "bytes": 159896,
+      "sha256": "eb37f1b942b392e6b4fe6279a6094ab31bdf922338bc8abd351566961216771d"
+    },
+    {
+      "path": "segments/source-manifests__9bc9fd39d20327913fbdaec971ec634e6cb7d8a0862a8c9f71ab61e919d575c1.json.part-002.txt",
+      "bytes": 159927,
+      "sha256": "31dd3a356f79cf8efbd0dca8becfe9166d53a3fcf3d1781dcbbf72ba6e430451"
+    },
+    {
+      "path": "segments/source-manifests__9bc9fd39d20327913fbdaec971ec634e6cb7d8a0862a8c9f71ab61e919d575c1.json.part-003.txt",
+      "bytes": 159927,
+      "sha256": "f80ed304edbde528687f098acbf011b82612a6f13bf83160a764582599f876a3"
+    },
+    {
+      "path": "segments/source-manifests__9bc9fd39d20327913fbdaec971ec634e6cb7d8a0862a8c9f71ab61e919d575c1.json.part-004.txt",
+      "bytes": 159940,
+      "sha256": "11ad04aea13a0f65de055ff12e0528c217614169c0d72034e22942532acf59fd"
+    },
+    {
+      "path": "segments/source-manifests__9bc9fd39d20327913fbdaec971ec634e6cb7d8a0862a8c9f71ab61e919d575c1.json.part-005.txt",
+      "bytes": 50113,
+      "sha256": "5dc268ca0aa751e2691e20fcec1a8eeef3610e8785d138e125c7bb59e18f7ae0"
+    },
+    {
+      "path": "segments/source-manifests__decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json.part-001.txt",
+      "bytes": 159974,
+      "sha256": "f0ad4104df8f6fa63802941eafe0b99005437e86c91ee6c6c83ed88459badb2f"
+    },
+    {
+      "path": "segments/source-manifests__decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json.part-002.txt",
+      "bytes": 159951,
+      "sha256": "dfe4a738160df75aed929e654a957d20083bfe5e65b346cce31ad58e9ad46537"
+    },
+    {
+      "path": "segments/source-manifests__decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json.part-003.txt",
+      "bytes": 159988,
+      "sha256": "2d90ed055a17e0678fca5f90912e3101260717d9cd366dff6451f1f179536a15"
+    },
+    {
+      "path": "segments/source-manifests__decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json.part-004.txt",
+      "bytes": 159929,
+      "sha256": "669ae562f59abf8c708ed2d30295c4d710aec2a1f5265184cdc27ffb1f2689ca"
+    },
+    {
+      "path": "segments/source-manifests__decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json.part-005.txt",
+      "bytes": 48777,
+      "sha256": "7102ea5ad6a2530eb7c6db4bdc47ea1c51bc97111c26928c2089aeaa17cee0b9"
+    },
+    {
+      "path": "tools/cmake-gate-planned-commands.json",
+      "bytes": 3613,
+      "sha256": "0c17c1fd24c7a64eba3f16acb652b7b1d61d7050869b1159c8db0cba25f0552d"
+    },
+    {
+      "path": "tools/compile-production-units.py",
+      "bytes": 2454,
+      "sha256": "ec13b8feb3ad711650ec40ef9cda810eda15aecfd8e87a59fc4250d11d817397"
+    },
+    {
+      "path": "tools/curate-evidence.py",
+      "bytes": 19308,
+      "sha256": "b5b917bd8501d987581da453841fe962c968097626cd47ccb7d744a4cd8bbb52"
+    },
+    {
+      "path": "tools/production-dependency-coverage.json",
+      "bytes": 104,
+      "sha256": "66de09de20d9a006c4eda4ab6af6d3da8a0ee50c38ea130b438db8e3b51576cf"
+    },
+    {
+      "path": "tools/production-tu-commands.json",
+      "bytes": 37930,
+      "sha256": "dcef2f40d00ed1fc8702e4aa6aebae27784f3e8c59bcaf71b46ac57b5c0b836c"
+    },
+    {
+      "path": "tools/record-run.py",
+      "bytes": 6410,
+      "sha256": "a7d08cc6e60580d9478cd81473ee7a284ff15fabad9fd8906c534b5c1946ffdc"
+    },
+    {
+      "path": "tools/run-cmake-gate.py",
+      "bytes": 3670,
+      "sha256": "57b8accbaa607b34d5c3078eb0858799f47fd6fea5e885e757d3b57c320f1961"
+    },
+    {
+      "path": "tools/run-production-gate.py",
+      "bytes": 1269,
+      "sha256": "b3a2aed3ab352b98876f8482af41a5d319a7b95bc49b6599810e51447ab3644a"
+    }
+  ],
+  "total_bytes": 5069945,
+  "text_only": true
+}

@@ -1,0 +1,441 @@
+{
+  "actors": {
+    "actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 466,
+        "cross_generation_refused": true,
+        "descriptors_retired": true,
+        "entry_counts": [
+          12,
+          12
+        ],
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 2,
+        "native_fid_collision_observed": true,
+        "old_description_lifetime": true,
+        "policy_only_isolation": true,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "capture_drop_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 273,
+        "descriptors_retired": true,
+        "entry_count": 12,
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 1,
+        "native_transition_completed": true,
+        "production_startup": false,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true,
+        "signal_mask_restored": true
+      },
+      "retained_descriptors": 1,
+      "same_uid_siblings": 1,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "confinement_loss_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 205,
+        "confinement_loss_refused": true,
+        "descriptors_retired": true,
+        "runtime_admitted": false,
+        "sticky_withdrawal": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    }
+  },
+  "authority_joined": true,
+  "authority_source_digest": "49779644a5c78648638e89a5fc9569221125a5b190dfac02950ec793b0dddeb2",
+  "binaries_preserved": false,
+  "capture_drop_joined": true,
+  "cleanup": {
+    "all_children_reaped": true,
+    "outer_mounts_unchanged": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true,
+    "root_fixture_removed": true
+  },
+  "consumer_sha256": "502aa344ed11f5892c88e639ff278ad12b925897118771c68c6b352358b78f48",
+  "format": 1,
+  "frozen_validator_checks": {
+    "capture_drop_observations_validated": true,
+    "contract_validated": true,
+    "native_receipt_validated": true,
+    "positive_observations_validated": true,
+    "root_commit": "3530242a743154ca6315daa1212c19a1a55581bb",
+    "server_commit": "49bbe701d0b12df9a74fff9b4d27a5035c7d55d2",
+    "source": "112 hash-verified source files reconstructed from exact Git objects; no current working-tree validators used",
+    "withdrawal_observations_validated": true
+  },
+  "full_job_log_preserved": false,
+  "guest_status": "completed",
+  "guest_stdout_and_stderr_match_report": true,
+  "guest_transport_reconciliation": [
+    {
+      "bytes": 17996,
+      "guest_file": "guest-report.json",
+      "preserved_as": "guest/guest-report.json",
+      "sha256": "f8dda5e6f1efdec3829a9b53135731144d3cbab3ca5efc7b1543fa3aabbdb4c1",
+      "transport_match": true
+    },
+    {
+      "bytes": 36997,
+      "guest_file": "native.json",
+      "preserved_as": "guest/native.json",
+      "sha256": "13e64041972ffb1113a4c0fe00473be2caaaee5608e054b238d0c1b11586ec19",
+      "transport_match": true
+    },
+    {
+      "bytes": 0,
+      "guest_file": "native.stderr",
+      "preserved_as": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transport_match": true
+    },
+    {
+      "bytes": 15080,
+      "guest_file": "sources-after.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "324249c34f143469d574d6a780a6218f70e29b92eb700411493b019804afc29f",
+      "transport_match": true
+    },
+    {
+      "bytes": 15080,
+      "guest_file": "sources-before.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "324249c34f143469d574d6a780a6218f70e29b92eb700411493b019804afc29f",
+      "transport_match": true
+    },
+    {
+      "bytes": 2509,
+      "guest_file": "tools-after.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17",
+      "transport_match": true
+    },
+    {
+      "bytes": 2509,
+      "guest_file": "tools-before.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17",
+      "transport_match": true
+    }
+  ],
+  "host_cleanup": {
+    "host_mounts_unchanged": true,
+    "preparation_cleanup_observed": true,
+    "qemu_process_reaped": true
+  },
+  "host_status": "completed",
+  "inventory_comparison": "Exact UTF-8 JSON bytes and final newline compared in original decoded GitHub job log.",
+  "inventory_deduplication": [
+    {
+      "bytes": 15080,
+      "identical_originals": [
+        "sources-after.json",
+        "guest/sources-before.json",
+        "guest/sources-after.json"
+      ],
+      "preserved": "sources-before.json"
+    },
+    {
+      "bytes": 6479,
+      "identical_originals": [
+        "tools-after.json"
+      ],
+      "preserved": "tools-before.json"
+    },
+    {
+      "bytes": 2509,
+      "identical_originals": [
+        "guest/tools-after.json"
+      ],
+      "preserved": "guest/tools-before.json"
+    }
+  ],
+  "mounts": {
+    "a": {
+      "actual": {
+        "filesystem_magic": 2035054128,
+        "mount_flags": 4103,
+        "mount_id": 60,
+        "nodev": true,
+        "nosuid": true,
+        "readonly": true,
+        "record": "60 29 0:37 / /root/darling-image-control-gmws36ki/mounted-a ro,nosuid,nodev,relatime - overlay composefs:d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d ro,lowerdir+=/,datadir+=/root/darling-image-control-gmws36ki/repository/objects,redirect_dir=on,metacopy=on,verity=require"
+      },
+      "fsverity": {
+        "block_size": 4096,
+        "data_size": 16384,
+        "descriptor_digest_matches": true,
+        "descriptor_version": 1,
+        "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "hash_algorithm": "sha256",
+        "hash_algorithm_id": 1,
+        "log_block_size": 12,
+        "salt_size": 0
+      },
+      "proc_path_fallback_observed": false,
+      "selected_image": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+      "source_fd_observed": true
+    },
+    "b": {
+      "actual": {
+        "filesystem_magic": 2035054128,
+        "mount_flags": 4103,
+        "mount_id": 63,
+        "nodev": true,
+        "nosuid": true,
+        "readonly": true,
+        "record": "63 29 0:41 / /root/darling-image-control-gmws36ki/mounted-b ro,nosuid,nodev,relatime - overlay composefs:c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65 ro,lowerdir+=/,datadir+=/root/darling-image-control-gmws36ki/repository/objects,redirect_dir=on,metacopy=on,verity=require"
+      },
+      "fsverity": {
+        "block_size": 4096,
+        "data_size": 16384,
+        "descriptor_digest_matches": true,
+        "descriptor_version": 1,
+        "digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+        "hash_algorithm": "sha256",
+        "hash_algorithm_id": 1,
+        "log_block_size": 12,
+        "salt_size": 0
+      },
+      "proc_path_fallback_observed": false,
+      "selected_image": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+      "source_fd_observed": true
+    }
+  },
+  "namespace_cleanup": {
+    "all_children_reaped": true,
+    "mounts_removed": true,
+    "namespace_reaped": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true
+  },
+  "native_status": "completed",
+  "observed_kernel": "7.3.7-070307-generic",
+  "payload_sha256": "9cdeeac90d60dea59e51fbfe024da43cf0014b42ddec1a8d4ba83bd9310054d1",
+  "preserved_files": [
+    {
+      "bytes": 1423,
+      "path": "build-report.json",
+      "sha256": "5f0c810257e2901e7ad79728c429261535e220b06d7375e568719a243872c961"
+    },
+    {
+      "bytes": 17996,
+      "guest_transport_match": true,
+      "path": "guest/guest-report.json",
+      "sha256": "f8dda5e6f1efdec3829a9b53135731144d3cbab3ca5efc7b1543fa3aabbdb4c1"
+    },
+    {
+      "bytes": 36997,
+      "guest_transport_match": true,
+      "path": "guest/native.json",
+      "sha256": "13e64041972ffb1113a4c0fe00473be2caaaee5608e054b238d0c1b11586ec19"
+    },
+    {
+      "bytes": 0,
+      "guest_transport_match": true,
+      "path": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2509,
+      "guest_transport_match": true,
+      "path": "guest/tools-before.json",
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17"
+    },
+    {
+      "bytes": 18869,
+      "path": "guest-input.json",
+      "sha256": "6d51e5f871febd6669e484e61cbac0e382384946d4f198d0283f1aa739e22e9b"
+    },
+    {
+      "bytes": 97,
+      "path": "probe-runtime.json",
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    {
+      "bytes": 19015,
+      "path": "report.json",
+      "sha256": "c185b92ec1c55bfac59fe13420d57e1bf04e48de31010574f1a26add62acb92f"
+    },
+    {
+      "bytes": 15080,
+      "path": "sources-before.json",
+      "sha256": "324249c34f143469d574d6a780a6218f70e29b92eb700411493b019804afc29f"
+    },
+    {
+      "bytes": 6479,
+      "path": "tools-before.json",
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    {
+      "bytes": 2330,
+      "path": "workflow.json",
+      "sha256": "8689bbd32c5839fd3ecad4b3dd59dbe80f4a5d48ce9286e5ba43b3d789f244e8"
+    }
+  ],
+  "probe_runtime_sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3",
+  "probe_sha256": "6cc8e28072cf253c54820faa21a6e22fc79e6c539b77b883147e334e3431adf7",
+  "qualification_flags": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "recovery_verification": "passed",
+  "root_commit": "3530242a743154ca6315daa1212c19a1a55581bb",
+  "root_server_gitlink_matches": true,
+  "runtime_outcome": "passed",
+  "server_commit": "49bbe701d0b12df9a74fff9b4d27a5035c7d55d2",
+  "source_digest": "704054978ede531f1daa4bc26939c2a75f2aaaec1e4944e404f071f6cdf14a7c",
+  "source_hashes_match_commits": true,
+  "source_input_counts": {
+    "root": 35,
+    "server": 77
+  },
+  "stable_inputs": {
+    "authority_source_stable": true,
+    "base_and_boot_artifacts_stable": true,
+    "consumer_stable": true,
+    "source_stable": true,
+    "tools_stable": true
+  },
+  "workflow_attempt": 1,
+  "workflow_job": 145336101803,
+  "workflow_run": 47417239407,
+  "wrong_image_actor": {
+    "child_reaped": true,
+    "production_startup": false,
+    "returncode": 71,
+    "runtime_admitted": false,
+    "stderr": "Cannot complete protected generation startup: Stale file handle\n",
+    "stdout": "",
+    "wrong_image_digest": true
+  }
+}

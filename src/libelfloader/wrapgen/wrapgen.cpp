@@ -8,7 +8,9 @@
 #include <elf.h>
 #include <errno.h>
 #include <dlfcn.h>
-#include <sys/mman.h>
+#include <gelf.h>
+#include <memory>
+#include <climits>
 #include <sstream>
 #include <stdexcept>
 #include <fstream>
@@ -24,9 +26,8 @@
 // TODO: use wrapgen32 to generate 32-bit wrappers.
 
 void parse_elf(const char* elf, std::string& soname_out, std::set<std::string>& functions_out, std::set<std::string>& vars_out);
-void generate_wrapper(std::ofstream& output, const char* soname, const std::set<std::string>& symbols, const std::string& availabilitySymbol);
+void generate_wrapper(std::ofstream& output, const char* soname, const std::set<std::string>& symbols, const std::set<std::string>& vars, const std::string& availabilitySymbol);
 void generate_var_wrappers(std::ofstream& output, std::ofstream& outputHeader, const std::set<std::string>& vars);
-Elf64_Off vaddr_to_offset(const Elf64_Ehdr* ehdr, Elf64_Addr vaddr);
 
 int main(int argc, const char** argv)
 {
@@ -79,7 +80,7 @@ int main(int argc, const char** argv)
 		}
 
 		parse_elf(elfLibrary.c_str(), soname, functions, vars);
-		generate_wrapper(output, soname.c_str(), functions, argc == 5 ? argv[4] : "");
+		generate_wrapper(output, soname.c_str(), functions, vars, argc == 5 ? argv[4] : "");
 
 		if (!vars.empty())
 		{
@@ -101,133 +102,78 @@ int main(int argc, const char** argv)
 
 void parse_elf(const char* elf, std::string& soname, std::set<std::string>& symbols, std::set<std::string>& vars)
 {
-	int fd;
-	const Elf64_Ehdr* ehdr;
-	const char* strings = NULL;
-	uint64_t length;
+	if (elf_version(EV_CURRENT) == EV_NONE)
+		throw std::runtime_error("Cannot initialize libelf");
 
-	fd = open(elf, O_RDONLY);
-	if (fd < 0)
+	struct Input {
+		int fd;
+		~Input() { if (fd >= 0) close(fd); }
+	} input{open(elf, O_RDONLY)};
+	if (input.fd < 0)
+		throw std::runtime_error(std::string("Error opening ") + elf + ": " + strerror(errno));
+
+	std::unique_ptr<Elf, decltype(&elf_end)> file(elf_begin(input.fd, ELF_C_READ, nullptr), elf_end);
+	GElf_Ehdr header;
+	if (!file || !gelf_getehdr(file.get(), &header) || gelf_getclass(file.get()) != ELFCLASS64)
+		throw std::runtime_error(std::string(elf) + " is not a 64-bit ELF");
+	if (header.e_type != ET_DYN)
+		throw std::runtime_error(std::string(elf) + " is not a dynamic library ELF");
+	if (header.e_machine != EM_X86_64 && header.e_machine != EM_AARCH64)
+		throw std::runtime_error(std::string(elf) + " is not a supported 64-bit ELF (expected x86-64 or aarch64)");
+
+	size_t sections;
+	if (elf_getshdrnum(file.get(), &sections) != 0)
+		throw std::runtime_error("Cannot read ELF section count");
+
+	// Each table identifies its own string section through sh_link.
+	for (size_t index = 1; index < sections; ++index)
 	{
-		std::stringstream ss;
-		ss << "Error opening " << elf << ": " << strerror(errno);
-		throw std::runtime_error(ss.str());
-	}
+		Elf_Scn* section = elf_getscn(file.get(), index);
+		GElf_Shdr sh;
+		if (!section || !gelf_getshdr(section, &sh))
+			throw std::runtime_error("Cannot read ELF section header");
+		if (sh.sh_type != SHT_DYNAMIC && sh.sh_type != SHT_DYNSYM)
+			continue;
 
-	length = lseek(fd, 0, SEEK_END);
+		Elf_Data* data = elf_getdata(section, nullptr);
+		const auto type = sh.sh_type == SHT_DYNAMIC ? ELF_T_DYN : ELF_T_SYM;
+		const size_t size = gelf_fsize(file.get(), type, 1, EV_CURRENT);
+		if (!data || !size || sh.sh_entsize != size || data->d_size != sh.sh_size ||
+		    data->d_size % size || data->d_size / size > INT_MAX)
+			throw std::runtime_error("Invalid ELF dynamic or symbol table");
 
-	ehdr = (Elf64_Ehdr*) mmap(NULL, length, PROT_READ, MAP_SHARED, fd, 0);
-	if (ehdr == MAP_FAILED)
-	{
-		std::stringstream ss;
-		ss << "Cannot mmap ELF file: " << strerror(errno);
-		throw std::runtime_error(ss.str());
-	}
+		auto name = [&](size_t offset) {
+			const char* value = elf_strptr(file.get(), sh.sh_link, offset);
+			if (!value)
+				throw std::runtime_error("Cannot read ELF string");
+			return value;
+		};
 
-	close(fd);
-
-	if (memcmp(ehdr->e_ident, ELFMAG, SELFMAG) != 0 || ehdr->e_ident[EI_CLASS] != ELFCLASS64)
-	{
-		std::stringstream ss;
-		ss << elf << " is not a 64-bit ELF";
-		throw std::runtime_error(ss.str());
-	}
-
-	if (ehdr->e_type != ET_DYN)
-	{
-		std::stringstream ss;
-		ss << elf << " is not a dynamic library ELF";
-		throw std::runtime_error(ss.str());
-	}
-
-	if (ehdr->e_machine != EM_X86_64 && ehdr->e_machine != EM_AARCH64)
-	{
-		std::stringstream ss;
-		ss << elf << " is not a supported 64-bit ELF (expected x86-64 or aarch64)";
-		throw std::runtime_error(ss.str());
-	}
-
-	// Now read program headers, find a PT_DYNAMIC segment type
-	for (int i = 0; i < ehdr->e_phnum; i++)
-	{
-		const Elf64_Phdr* phdr;
-
-		phdr = (const Elf64_Phdr*) (((char*) ehdr) + ehdr->e_phoff + (i * ehdr->e_phentsize));
-
-		if (phdr->p_type == PT_DYNAMIC)
+		const int count = static_cast<int>(data->d_size / size);
+		for (int i = 0; i < count; ++i)
 		{
-			Elf64_Xword off_strtab, off_soname;
-
-			off_strtab = off_soname = 0;
-
-			for (int j = 0; j < phdr->p_filesz; j += sizeof(Elf64_Dyn))
+			if (sh.sh_type == SHT_DYNAMIC)
 			{
-				const Elf64_Dyn* dyn;
-
-				dyn = (const Elf64_Dyn*) (((char*) ehdr) + phdr->p_offset + j);
-				
-				switch (dyn->d_tag)
-				{
-					case DT_STRTAB:
-						off_strtab = vaddr_to_offset(ehdr, dyn->d_un.d_val);
-						break;
-					case DT_SONAME:
-						off_soname = vaddr_to_offset(ehdr, dyn->d_un.d_val);
-						break;
-					case DT_NULL:
-						goto end_dyn;
-				}
-			}
-end_dyn:
-
-			if (off_strtab != 0)
-			{
-				strings = (const char*) ((char*) ehdr) + off_strtab;
-
-				if (off_soname != 0)
-				{
-					// Read DT_SONAME value from the string table
-					soname = strings + off_soname;
-				}
+				GElf_Dyn entry;
+				if (!gelf_getdyn(data, i, &entry))
+					throw std::runtime_error("Cannot read ELF dynamic entry");
+				if (entry.d_tag == DT_NULL)
+					break;
+				if (entry.d_tag == DT_SONAME && entry.d_un.d_val)
+					soname = name(entry.d_un.d_val);
+				continue;
 			}
 
-			break;
-		}
-	}
-
-	if (strings != NULL)
-	{
-		// Load symbol list
-		const Elf64_Shdr* shdr;
-
-		for (int i = 0; i < ehdr->e_shnum; i++)
-		{
-			shdr = (const Elf64_Shdr*) (((char*) ehdr) + ehdr->e_shoff + (i * ehdr->e_shentsize));
-			if (shdr->sh_type == SHT_DYNSYM)
-			{
-				for (int j = 0; j < shdr->sh_size; j += sizeof(Elf64_Sym))
-				{
-					const Elf64_Sym* sym;
-
-					sym = (const Elf64_Sym*) (((char*) ehdr) + shdr->sh_offset + j);
-
-					if (ELF64_ST_TYPE(sym->st_info) != STT_OBJECT && ELF64_ST_TYPE(sym->st_info) != STT_FUNC)
-						continue;
-					if (ELF64_ST_BIND(sym->st_info) != STB_GLOBAL)
-						continue;
-					if (sym->st_shndx == SHN_UNDEF || sym->st_value == 0)
-						continue;
-					if (ELF64_ST_VISIBILITY(sym->st_other) != STV_DEFAULT)
-						continue;
-
-					if (ELF64_ST_TYPE(sym->st_info) == STT_FUNC)
-						symbols.insert(strings + sym->st_name);
-					else
-						vars.insert(strings + sym->st_name);
-				}
-
-				break;
-			}
+			GElf_Sym sym;
+			if (!gelf_getsym(data, i, &sym))
+				throw std::runtime_error("Cannot read ELF symbol");
+			if (GELF_ST_BIND(sym.st_info) != STB_GLOBAL || sym.st_shndx == SHN_UNDEF ||
+			    !sym.st_value || GELF_ST_VISIBILITY(sym.st_other) != STV_DEFAULT)
+				continue;
+			if (GELF_ST_TYPE(sym.st_info) == STT_FUNC)
+				symbols.insert(name(sym.st_name));
+			else if (GELF_ST_TYPE(sym.st_info) == STT_OBJECT)
+				vars.insert(name(sym.st_name));
 		}
 	}
 
@@ -247,16 +193,15 @@ end_dyn:
 		ss << "No symbols found in " << elf;
 		throw std::runtime_error(ss.str());
 	}
-
-	munmap((void*) ehdr, length);
 }
 
 // With a non-empty availabilitySymbol the library is optional: a missing ELF library
 // does not abort the process when the wrapper is loaded. The wrapper then exports
-// "int <availabilitySymbol>(void)", which tells whether the library could be loaded.
+// "int <availabilitySymbol>(void)", which tells whether the library is usable. ARM64 loaders can bridge
+// individual symbols, which an optional wrapper also exposes through <availabilitySymbol>_for.
 // Calling any wrapped function while the library is missing still fails fatally, so a
 // client has to check the availability function first.
-void generate_wrapper(std::ofstream& output, const char* soname, const std::set<std::string>& symbols, const std::string& availabilitySymbol)
+void generate_wrapper(std::ofstream& output, const char* soname, const std::set<std::string>& symbols, const std::set<std::string>& vars, const std::string& availabilitySymbol)
 {
 	output << "#include <elfcalls.h>\n"
 		"extern struct elf_calls* _elfcalls;\n\n"
@@ -275,24 +220,76 @@ void generate_wrapper(std::ofstream& output, const char* soname, const std::set<
 		"#define WRAPGEN_RESOLVER\n"
 		"#endif\n\n";
 
+	// State: 0 = uninitialized, 1 = opening in progress, 2 = resolved (lib_handle valid or unavailable).
 	output << "static void* lib_handle;\n"
+		"static int lib_state;\n"
+		"extern int sched_yield(void);\n\n"
+		"static void* acquire_library(int fatal) {\n"
+		"\tif (__builtin_expect(__atomic_load_n(&lib_state, __ATOMIC_ACQUIRE) == 2, 1)) {\n"
+		"\t\tvoid* h = __atomic_load_n(&lib_handle, __ATOMIC_ACQUIRE);\n"
+		"\t\tif (h || !fatal)\n"
+		"\t\t\treturn h;\n"
+		"\t}\n"
+		"\tif (!fatal && (!_elfcalls || !_elfcalls->dlopen))\n"
+		"\t\treturn 0;\n"
+		"\tfor (;;) {\n"
+		"\t\tint expected = 0;\n"
+		"\t\tif (__atomic_compare_exchange_n(&lib_state, &expected, 1, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {\n"
+		"\t\t\tvoid* h = fatal ? _elfcalls->dlopen_fatal(__elfname) : _elfcalls->dlopen(__elfname);\n"
+		"\t\t\t__atomic_store_n(&lib_handle, h, __ATOMIC_RELEASE);\n"
+		"\t\t\t__atomic_store_n(&lib_state, 2, __ATOMIC_RELEASE);\n"
+		"\t\t\treturn h;\n"
+		"\t\t}\n"
+		"\t\tif (expected == 1) {\n"
+		"\t\t\tsched_yield();\n"
+		"\t\t\tcontinue;\n"
+		"\t\t}\n"
+		"\t\tvoid* h = __atomic_load_n(&lib_handle, __ATOMIC_ACQUIRE);\n"
+		"\t\tif (h || !fatal)\n"
+		"\t\t\treturn h;\n"
+		"\t\t// An optional availability check recorded a missing library, yet a wrapped symbol was called.\n"
+		"\t\tint done = 2;\n"
+		"\t\tif (__atomic_compare_exchange_n(&lib_state, &done, 1, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {\n"
+		"\t\t\tvoid* rh = _elfcalls->dlopen_fatal(__elfname);\n"
+		"\t\t\t__atomic_store_n(&lib_handle, rh, __ATOMIC_RELEASE);\n"
+		"\t\t\t__atomic_store_n(&lib_state, 2, __ATOMIC_RELEASE);\n"
+		"\t\t\treturn rh;\n"
+		"\t\t}\n"
+		"\t\tsched_yield();\n"
+		"\t}\n"
+		"}\n\n"
 		"static void open_library(void) {\n"
-		"\tif (!lib_handle)\n"
-		"\t\tlib_handle = _elfcalls->dlopen_fatal(__elfname);\n"
+		"\tacquire_library(1);\n"
 		"}\n\n";
-	// A mandatory host library is opened when a function in it is first resolved, not when this
-	// wrapper loads: hosts without it (Android has no libpulse) can still run programs that
-	// link it without calling it.
+	// A mandatory or optional host library is opened lazily when first needed (not in a constructor),
+	// so linking an unused wrapper pays no ELF dlopen() cost during process startup.
 
 	if (!availabilitySymbol.empty())
 	{
-		// Initialize optional libraries once before clients can call from threads.
-		// Optional libraries use non-fatal dlopen and expose the result separately.
-		output << "__attribute__((constructor)) static void initializer() {\n"
-			"\tlib_handle = _elfcalls->dlopen(__elfname);\n"
+		// Open optional libraries lazily and thread-safely on the first availability check.
+		// Do not transition lib_state until _elfcalls and _elfcalls->dlopen are available.
+		output << "__attribute__((visibility(\"default\"))) int " << availabilitySymbol <<
+			"_for(const char* const* names, size_t count) {\n"
+			"\tvoid* h = acquire_library(0);\n"
+			"\tif (!h || !_elfcalls || !_elfcalls->dlsym)\n"
+			"\t\treturn 0;\n"
+			"\tfor (size_t i = 0; i < count; ++i)\n"
+			"\t\tif (!_elfcalls->dlsym(h, names[i]))\n"
+			"\t\t\treturn 0;\n"
+			"\treturn 1;\n"
 			"}\n\n"
 			"__attribute__((visibility(\"default\"))) int " << availabilitySymbol << "(void) {\n"
-			"\treturn lib_handle != 0;\n"
+			"#ifdef __arm64__\n"
+			"\tstatic const char* const symbols[] = {\n";
+		for (const std::string& name : symbols)
+			output << "\t\t\"" << name << "\",\n";
+		for (const std::string& name : vars)
+			output << "\t\t\"" << name << "\",\n";
+		output << "\t};\n"
+			"\treturn " << availabilitySymbol << "_for(symbols, sizeof(symbols) / sizeof(*symbols));\n"
+			"#else\n"
+			"\treturn acquire_library(0) != 0;\n"
+			"#endif\n"
 			"}\n\n";
 	}
 
@@ -311,11 +308,13 @@ void generate_wrapper(std::ofstream& output, const char* soname, const std::set<
 		"struct lazy_symbol { void* address; const char* name; };\n\n"
 		"__attribute__((visibility(\"hidden\"), used))\n"
 		"void* __elf_lazy_resolve(struct lazy_symbol* symbol) {\n"
-		"\tif (!symbol->address) {\n"
+		"\tvoid* addr = __atomic_load_n(&symbol->address, __ATOMIC_ACQUIRE);\n"
+		"\tif (!addr) {\n"
 		"\t\topen_library();\n"
-		"\t\tsymbol->address = _elfcalls->dlsym_fatal(lib_handle, symbol->name);\n"
+		"\t\taddr = _elfcalls->dlsym_fatal(__atomic_load_n(&lib_handle, __ATOMIC_ACQUIRE), symbol->name);\n"
+		"\t\t__atomic_store_n(&symbol->address, addr, __ATOMIC_RELEASE);\n"
 		"\t}\n"
-		"\treturn symbol->address;\n"
+		"\treturn addr;\n"
 		"}\n\n"
 		"__asm__(\".text\\n.p2align 2\\n.private_extern ___elf_lazy_common\\n"
 		"___elf_lazy_common:\\n"
@@ -337,6 +336,50 @@ void generate_wrapper(std::ofstream& output, const char* soname, const std::set<
 		"\\tmov sp, x29\\n"
 		"\\tldp x29, x30, [sp], #16\\n"
 		"\\tbr x17\\n\");\n"
+		"#endif\n\n";
+
+	// ld64 has no symbol resolvers for PowerPC. A wrapped function there is a trampoline of its own: the first
+	// call looks the host symbol up (the registers that carry arguments are kept across the lookup) and every call
+	// jumps to the host function with the caller's arguments in place. The symbol's lazy_symbol is in r11.
+	output << "#if defined(__ppc__)\n"
+		"struct lazy_symbol { void* address; const char* name; };\n\n"
+		"__attribute__((visibility(\"hidden\"), used))\n"
+		"void* __elf_lazy_resolve(struct lazy_symbol* symbol) {\n"
+		"\tvoid* addr = __atomic_load_n(&symbol->address, __ATOMIC_ACQUIRE);\n"
+		"\tif (!addr) {\n"
+		"\t\topen_library();\n"
+		"\t\taddr = _elfcalls->dlsym_fatal(__atomic_load_n(&lib_handle, __ATOMIC_ACQUIRE), symbol->name);\n"
+		"\t\t__atomic_store_n(&symbol->address, addr, __ATOMIC_RELEASE);\n"
+		"\t}\n"
+		"\treturn addr;\n"
+		"}\n\n"
+		"__asm__(\".text\\n.align 2\\n.private_extern ___elf_lazy_common\\n"
+		"___elf_lazy_common:\\n"
+		"\\tlwz r12, 0(r11)\\n"
+		"\\tcmpwi r12, 0\\n"
+		"\\tbeq Lelf_lazy_resolve\\n"
+		"\\tmtctr r12\\n"
+		"\\tbctr\\n"
+		"Lelf_lazy_resolve:\\n"
+		"\\tmflr r0\\n"
+		"\\tstw r0, 8(r1)\\n"
+		"\\tstwu r1, -192(r1)\\n";
+	for (int i = 3; i <= 10; i++)
+		output << "\\tstw r" << i << ", " << 56 + (i - 3) * 4 << "(r1)\\n";
+	for (int i = 1; i <= 13; i++)
+		output << "\\tstfd f" << i << ", " << 88 + (i - 1) * 8 << "(r1)\\n";
+	output << "\\tmr r3, r11\\n"
+		"\\tbl ___elf_lazy_resolve\\n"
+		"\\tmr r12, r3\\n";
+	for (int i = 3; i <= 10; i++)
+		output << "\\tlwz r" << i << ", " << 56 + (i - 3) * 4 << "(r1)\\n";
+	for (int i = 1; i <= 13; i++)
+		output << "\\tlfd f" << i << ", " << 88 + (i - 1) * 8 << "(r1)\\n";
+	output << "\\taddi r1, r1, 192\\n"
+		"\\tlwz r0, 8(r1)\\n"
+		"\\tmtlr r0\\n"
+		"\\tmtctr r12\\n"
+		"\\tbctr\\n\");\n"
 		"#endif\n\n";
 
 	// Guest call sites bind directly to the host function through the resolver generated below, so a
@@ -413,6 +456,20 @@ void generate_wrapper(std::ofstream& output, const char* soname, const std::set<
 				"\\tret\\n\");\n"
 				"#endif\n";
 		}
+		output << "#if defined(__ppc__)\n"
+			"__attribute__((visibility(\"hidden\"), used))\n"
+			"struct lazy_symbol __elf_lazy_symbol_" << sym << " = { 0, \"" << sym << "\" };\n"
+			"__asm__(\".text\\n.align 2\\n.globl _" << sym << "\\n"
+			"_" << sym << ":\\n"
+			"\\tmflr r0\\n"
+			"\\tbcl 20, 31, L" << sym << "$pb\\n"
+			"L" << sym << "$pb:\\n"
+			"\\tmflr r11\\n"
+			"\\tmtlr r0\\n"
+			"\\taddis r11, r11, ha16(___elf_lazy_symbol_" << sym << "-L" << sym << "$pb)\\n"
+			"\\taddi r11, r11, lo16(___elf_lazy_symbol_" << sym << "-L" << sym << "$pb)\\n"
+			"\\tb ___elf_lazy_common\\n\");\n"
+			"#else\n";
 		output << "WRAPGEN_RESOLVER void* " << sym << "() {\n"
 			"\t__asm__(\".symbol_resolver _" << sym << "\");\n"
 			"#if defined(__arm64__)\n";
@@ -423,11 +480,16 @@ void generate_wrapper(std::ofstream& output, const char* soname, const std::set<
 			output << "\treturn __elf_lazy_" << sym << ";\n";
 		output <<
 			"#endif\n"
+			"#if !defined(__arm64__)\n"
 			"\topen_library();\n"
-			"\treturn _elfcalls->dlsym_fatal(lib_handle, \"" << sym << "\");\n"
-			"}\n\n";
+			"\treturn _elfcalls->dlsym_fatal(__atomic_load_n(&lib_handle, __ATOMIC_ACQUIRE), \"" << sym << "\");\n"
+			"#endif\n"
+			"}\n"
+			"#endif\n\n";
 	}
-	output << "asm(\".section __TEXT,__elfname\\n"
+	// The run-time loader uses the private symbol; package tooling also
+	// uses the section to distinguish an optional dependency.
+	output << "asm(\".section __TEXT," << (availabilitySymbol.empty() ? "__elfname" : "__elfoptional") << "\\n"
 		".private_extern ___elfname\\n"
 		"___elfname: .asciz \\\"" << soname << "\\\"\");\n";
 }
@@ -443,7 +505,7 @@ void generate_var_wrappers(std::ofstream& output, std::ofstream& outputHeader, c
 	{
 		output << "void* __elf_get_" << sym << "(void) {\n"
 			"\topen_library();\n"
-			"\treturn _elfcalls->dlsym_fatal(lib_handle, \"" << sym << "\");\n"
+			"\treturn _elfcalls->dlsym_fatal(__atomic_load_n(&lib_handle, __ATOMIC_ACQUIRE), \"" << sym << "\");\n"
 			"}\n\n";
 		
 		outputHeader << "extern __typeof(" << sym << ")* __elf_get_" << sym << "(void);\n"
@@ -453,22 +515,4 @@ void generate_var_wrappers(std::ofstream& output, std::ofstream& outputHeader, c
 	outputHeader << "\n\n#ifdef __cplusplus\n"
 		"}\n"
 		"#endif\n\n";
-}
-
-Elf64_Off vaddr_to_offset(const Elf64_Ehdr* ehdr, Elf64_Xword vaddr)
-{
-	for (int i = 0; i < ehdr->e_phnum; i++)
-	{
-		const Elf64_Phdr* phdr;
-		Elf64_Addr vstart, vend;
-
-		phdr = (const Elf64_Phdr*) (((char*) ehdr) + ehdr->e_phoff + (i * ehdr->e_phentsize));
-		vstart = phdr->p_vaddr;
-		vend = phdr->p_vaddr + phdr->p_memsz;
-		if (vstart <= vaddr && vaddr < vend) {
-			return phdr->p_offset + vaddr - vstart;
-		}
-	}
-
-	return 0;
 }

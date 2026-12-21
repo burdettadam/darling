@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "bytes": 26125,
+      "path": "CMakeLists.txt",
+      "sha256": "d0d990949e827a52b3c01a2f3ddf501db9fed536324bd26d6b6f9b9c8c3222b7"
+    },
+    {
+      "bytes": 56413,
+      "path": "tests/guest-metadata-declarations.py",
+      "sha256": "b3951a4a5622d01305a57e1745b408d5dcf6272167a8b9d81ecde310d4d2b03d"
+    }
+  ],
+  "kind": "unpublished-initial-ancestor-fixture-draft",
+  "observation": "4 of 5 focused methods passed; complete positive fixture was correctly refused because its test header included the metadata module under CMP0082 OLD before setting NEW. No production correction required."
+}

@@ -41,6 +41,8 @@ script = os.path.join(root, "tools", "shutdown-user.sh")
 
 STUBS = {
     "whoami": "echo root\n",
+    "darling": "exit 0\n",
+    "darlingserver": "exit 0\n",
     "sleep": ":\n",
     "timeout": 'echo "$1" >> "$TIMEOUTS"\nshift\nexec "$@"\n',
     # ps -eo pid=,stat=,args=   |   ps -o uname=|args=|ppid= -p PID
@@ -57,6 +59,20 @@ elif [ "$1" = "-o" ]; then
 fi
 exit 0
 ''',
+    # Never inspect a real process that happens to have one of the fake PIDs.
+    # Canonicalization still uses the real utility on private fixture paths.
+    "readlink": r'''
+if [ "$1" = -f ]; then exec /usr/bin/readlink "$@"; fi
+case "$1" in
+/proc/*/exe)
+	pid=${1#/proc/}; pid=${pid%/exe}
+	while read -r server binary; do
+		if [ "$server" = "$pid" ]; then echo "$binary"; exit 0; fi
+	done < "$TABLE.servers"
+	exit 1;;
+esac
+exit 1
+''',
     # pgrep -f PATTERN: every entry whose command line contains PATTERN
     "pgrep": r'''
 while read -r pid st user args; do
@@ -68,10 +84,13 @@ echo "$*" >> "$CALLS"
 if [ "$MODE" = stops ]; then grep -v ' /sbin/launchd$' "$TABLE" > "$TABLE.new"; mv "$TABLE.new" "$TABLE"; fi
 if [ "$MODE" = many ]; then awk -v u="$2" '$3 != u' "$TABLE" > "$TABLE.new"; mv "$TABLE.new" "$TABLE"; fi
 if [ "$MODE" = mixed ] && [ "$2" = bob ]; then awk -v u="$2" '$3 != u' "$TABLE" > "$TABLE.new"; mv "$TABLE.new" "$TABLE"; fi
-if [ "$MODE" = prefix ] && [ "$4" = "DPREFIX='/srv/dp' darling shutdown" ]; then grep -v ' /sbin/launchd$' "$TABLE" > "$TABLE.new"; mv "$TABLE.new" "$TABLE"; fi
+if [ "$MODE" = prefix ] && [ "$4" = "$EXPECTED_COMMAND" ]; then grep -v ' /sbin/launchd$' "$TABLE" > "$TABLE.new"; mv "$TABLE.new" "$TABLE"; fi
 if [ "$MODE" = flap ]; then
 	n=$(wc -l < "$CALLS")
-	if [ "$n" -gt 50 ]; then : > "$TABLE"; else awk -v n="$n" '{ $1 = 9000 + n } 1' "$TABLE" > "$TABLE.new"; mv "$TABLE.new" "$TABLE"; fi
+	if [ "$n" -gt 50 ]; then : > "$TABLE"; else
+		awk -v n="$n" '{ $1 = 9000 + n } 1' "$TABLE" > "$TABLE.new"; mv "$TABLE.new" "$TABLE"
+		awk -v n="$n" '{ $1 = 9000 + n } 1' "$TABLE.parents" > "$TABLE.parents.new"; mv "$TABLE.parents.new" "$TABLE.parents"
+	fi
 fi
 exit 0
 ''',
@@ -102,6 +121,22 @@ CASES = [
 PARENTS = {"prefix": ["4260 4259"], "badprefix": ["4270 4269"]}
 SU_COMMAND = {"prefix": "DPREFIX='/srv/dp' darling shutdown"}
 
+
+def installation_attribution(table_path, table, parents, bindir):
+    """Supply process identity inputs required by the unchanged shutdown helper."""
+    links = dict(line.split() for line in parents)
+    for index, line in enumerate(table):
+        pid, _, _, args = line.split(" ", 3)
+        if args.split()[0] == "/sbin/launchd" and pid not in links:
+            # No argv row is needed for these servers: those original cases
+            # deliberately have no discoverable non-default container prefix.
+            links[pid] = str(100000 + index)
+    with open(table_path + ".parents", "w", encoding="utf-8") as output:
+        output.write("".join(f"{child} {parent}\n" for child, parent in links.items()))
+    with open(table_path + ".servers", "w", encoding="utf-8") as output:
+        output.write("".join(f"{parent} {bindir}/darlingserver\n" for parent in sorted(set(links.values()))))
+
+
 failed = False
 with tempfile.TemporaryDirectory(prefix="shutdown-user-") as d:
     bindir = os.path.join(d, "bin")
@@ -117,15 +152,15 @@ with tempfile.TemporaryDirectory(prefix="shutdown-user-") as d:
         calls_path = os.path.join(d, name + ".calls")
         with open(table_path, "w", encoding="utf-8") as f:
             f.write("\n".join(table) + "\n")
-        if name in PARENTS:
-            with open(table_path + ".parents", "w", encoding="utf-8") as f:
-                f.write("\n".join(PARENTS[name]) + "\n")
-        su_command = SU_COMMAND.get(name, "darling shutdown")
+        installation_attribution(table_path, table, PARENTS.get(name, []), bindir)
+        su_command = SU_COMMAND.get(name, "darling shutdown").replace(
+            "darling shutdown", f"'{bindir}/darling' shutdown")
         timeouts_path = os.path.join(d, name + ".timeouts")
         open(calls_path, "w").close()
         open(timeouts_path, "w").close()
         env = dict(os.environ, PATH=bindir + ":" + os.environ.get("PATH", "/usr/bin:/bin"),
-                   TABLE=table_path, CALLS=calls_path, MODE=name, TIMEOUTS=timeouts_path)
+                   TABLE=table_path, CALLS=calls_path, MODE=name, TIMEOUTS=timeouts_path,
+                   EXPECTED_COMMAND=su_command)
         try:
             res = subprocess.run(["/bin/sh", script], env=env, capture_output=True, text=True, timeout=20)
         except subprocess.TimeoutExpired:
@@ -200,6 +235,8 @@ ROOTLESS_STUBS = {
     "sleep": ":\n",
     "timeout": 'echo "$1" >> "$TIMEOUTS"\nshift\nexec "$@"\n',
     "ps": STUBS["ps"],
+    "readlink": STUBS["readlink"],
+    "darlingserver": "exit 0\n",
     "darling": r'''
 echo "${DPREFIX:-}|$*" >> "$CALLS"
 grep -v ' /sbin/launchd$' "$TABLE" > "$TABLE.new"; mv "$TABLE.new" "$TABLE"
@@ -233,9 +270,7 @@ with tempfile.TemporaryDirectory(prefix="shutdown-user-rootless-") as d:
         timeouts_path = os.path.join(d, name + ".timeouts")
         with open(table_path, "w", encoding="utf-8") as f:
             f.write("\n".join(table) + "\n")
-        if parents:
-            with open(table_path + ".parents", "w", encoding="utf-8") as f:
-                f.write("\n".join(parents) + "\n")
+        installation_attribution(table_path, table, parents, bindir)
         for path in (calls_path, sudo_path, timeouts_path):
             open(path, "w").close()
         env = dict(os.environ, PATH=bindir + ":" + os.environ.get("PATH", "/usr/bin:/bin"),

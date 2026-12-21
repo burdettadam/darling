@@ -1,0 +1,17 @@
+{
+  "repository": "burdettadam/darling",
+  "branch": "work/sudo-metadata-exec-batch",
+  "commit": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "tree": "ae65fac6d1916a18b34112675ebea02fa66a5345",
+  "parent": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "server": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "lease_checked": true,
+  "force": false,
+  "exact_remote_tree_verified": true,
+  "hosted_workflow_runs_observed": 0,
+  "protected_refs_observed_after_publication": {
+    "integration/sudo-replacement": "c5a461469684328fa5fb47a4b9c9c4e192cbf0ba",
+    "fix/sudo-command-listing-path-iteration": "e90c7efd507719a14f83a31f6870991bb04a01ad"
+  },
+  "runtime_qualified": false
+}

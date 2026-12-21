@@ -1,0 +1,21 @@
+{
+  "id": 47049643523,
+  "run_attempt": 1,
+  "head_sha": "11c9d069a30a6fcc364b5cbef4974bfd1331ff64",
+  "head_branch": "test/sudo-installation-protection",
+  "html_url": "https://github.com/burdettadam/darling/actions/runs/47049643523",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-03T06:23:19Z",
+  "run_started_at": "2026-12-03T06:23:19Z",
+  "updated_at": "2026-12-03T06:23:53Z",
+  "job_id": 144058025486,
+  "root_tree": "ac8171ef38b326f4bb491154dfb73c65357df0a9",
+  "server_commit": "50b8925be31f7dd2c296d901dec188fa9a2a3028",
+  "xnu_commit": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+  "native_execution": "started_and_completed",
+  "production_protected_snapshot_observed": true,
+  "cleanup_established": true,
+  "guest_qualification": false
+}

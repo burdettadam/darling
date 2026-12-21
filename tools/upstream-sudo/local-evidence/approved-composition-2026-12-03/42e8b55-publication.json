@@ -1,0 +1,23 @@
+{
+  "acceptance_passed": 75,
+  "branch": "work/sudo-metadata-exec-batch",
+  "commit": "42e8b558cad6c8a32184427d1b812282d0101a6d",
+  "execution_root_head": "08b6e661d3515dffcf9c8e8f8591ee8bf8a61dfc",
+  "execution_used_manifested_root_edits": true,
+  "focus_drivers_passed": 42,
+  "full_build_executed": false,
+  "guest_executed": false,
+  "independent_final_review": "Approved; no scope/count/hash/registration/source-binding mismatch; direct published-object and complete indexed-evidence verification; no reruns or held-work inspection",
+  "local_synced_preserving_worktree": true,
+  "old_head": "08b6e661d3515dffcf9c8e8f8591ee8bf8a61dfc",
+  "published_root_files": 283,
+  "published_utc": "2026-12-03T12:56:45.738640+00:00",
+  "remote_updated": true,
+  "repository": "burdettadam/darling",
+  "runtime_qualified": false,
+  "server_gitlink": "46ca29cc770a4b3866ac5b885e122ad2891343f2",
+  "source_files_stable": 1074,
+  "tree": "0ee980d6e68a0dca09d3ff5c2b26cea58dcbf9e9",
+  "worktree_clean": true,
+  "xnu_gitlink": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb"
+}

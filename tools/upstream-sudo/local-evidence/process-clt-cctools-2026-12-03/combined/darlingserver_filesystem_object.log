@@ -1,0 +1,47 @@
+PASS: metadata describes the opened file
+PASS: metadata remains native ownership
+PASS: object reference is close-on-exec
+PASS: lookup reference does not open file contents
+PASS: directory belongs to pinned mount
+PASS: same-mount sibling membership alone is not managed-object authority
+PASS: hard link resolves to the same pinned object
+PASS: followed alias resolves to the same pinned object
+PASS: no-follow retains the symbolic link object
+PASS: alias controls retain readable native contents
+PASS: same-filesystem sibling escape is rejected
+PASS: absolute name is rejected
+PASS: relative symlink outside supplied directory is rejected
+PASS: absolute symlink is rejected
+PASS: rejected lookups preserve the previous output reference
+PASS: missing target preserves native ENOENT
+PASS: empty path preserves native ENOENT
+PASS: null path returns EFAULT
+PASS: unknown final-symlink policy is rejected
+PASS: non-directory base preserves native ENOTDIR
+PASS: invalid descriptor does not replace output
+PASS: invalid metadata query leaves its output unchanged
+PASS: unknown domain cannot classify an object
+PASS: file cannot become a mount domain
+PASS: ordinary subtree cannot stand in for an entire mount
+PASS: followed dangling link fails
+PASS: unfollowed dangling link is a valid object
+PASS: symlink loop preserves native ELOOP
+PASS: unfollowed loop pins the link itself
+PASS: foreign mount is not in the domain
+PASS: foreign mount directory is refused before resolution
+PASS: lookup cannot cross an existing mount point
+PASS: magic-link following is rejected
+PASS: no-follow magic link is inspected without opening its target
+PASS: native directory search denial remains EACCES
+PASS: borrowed descriptor is duplicated
+PASS: duplicated descriptor is close-on-exec
+PASS: caller descriptor reuse cannot retarget a pin
+PASS: rename does not retarget the reference
+PASS: last unlink preserves held object metadata
+PASS: unlinked held object retains its mount domain
+PASS: move transfers one reference without duplicating ownership
+PASS: destructor closes the owned reference
+PASS: destructor retains caller's borrowed descriptor
+PASS: object operations preserve native ownership and mode
+PASS: native invoking identity is unchanged
+FILESYSTEM_OBJECT_RESULT checks=46 failures=0

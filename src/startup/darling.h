@@ -72,6 +72,8 @@ void darlingPreInit(void);
 
 void checkPrefixOwner(void);
 void ensureSystemAccounts(void);
+void writeAccountFiles(void);
+void ensureSystemDirLinks(void);
 void ensureZoneinfoLink(void);
 void ensureGlobalPreferences(void);
 void ensureSharedTmpModes(void);

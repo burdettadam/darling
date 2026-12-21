@@ -1,0 +1,21 @@
+{
+  "kind": "actual-ordinary-cli-parent-death-discriminator",
+  "native_root_executed": false,
+  "production_publisher_qualified": false,
+  "results": {
+    "current": {
+      "expected_returncode": 0,
+      "log_bytes": 2763,
+      "log_sha256": "afd45b5b5c78a6baeb07b9ba730ad780d7000d702faf1dff28b625318ea70785",
+      "returncode": 0,
+      "wall_seconds": 0.3926559030005592
+    },
+    "exact-unpublished-draft": {
+      "expected_returncode": 1,
+      "log_bytes": 1239,
+      "log_sha256": "c9b9d331e02024b5f3b8936d5e8c5b8f090f773e62fbfa0668a3fa4d58d81f56",
+      "returncode": 1,
+      "wall_seconds": 3.274962969000626
+    }
+  }
+}

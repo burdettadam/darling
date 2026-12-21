@@ -1,0 +1,52 @@
+{
+  "full_build_executed": false,
+  "guest_executed": false,
+  "kind": "actual-two-root-registration-and-expanded-acceptance",
+  "registration_sha256": "17ffa8e1ce47e7c94ed72157deafae97c7d546df1dca4277e895ef31dec176a0",
+  "root_cmake_sha256": "f7e892962b4323a7e08f3ae231eeb21dce50d8a459c4092b190c9d36dc93493d",
+  "runs": [
+    {
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/4f20db6481f9/path-image-registration/source",
+        "-B",
+        "/workspace/scratch/4f20db6481f9/path-image-registration/build"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d2a1b6fb39a8f6ce4d39b42077bcb9ed4aed79dbcb3b88a555a1986183fbd6e9",
+      "name": "configure",
+      "wall_seconds": 1.286863501998596
+    },
+    {
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/4f20db6481f9/path-image-registration/build",
+        "-V",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "log_sha256": "78b5e328fe112aab060c804579819c9eb8b044fb6435cd9516eaa53b91c29d25",
+      "name": "ctest",
+      "wall_seconds": 2.321534688999236
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/acceptance.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "656ff2b76573f19b11d55e1503ea16b3efcb5e5acaf20a547f0ba958d92d9206",
+      "name": "acceptance",
+      "wall_seconds": 3.738667809004255
+    }
+  ],
+  "runtime_qualified": false,
+  "tests": [
+    "complete_image_envelope",
+    "native_image_publication_control"
+  ]
+}

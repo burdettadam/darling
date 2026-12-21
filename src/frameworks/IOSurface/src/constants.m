@@ -19,6 +19,7 @@
 #import <IOSurface/IOSurfaceRef.h>
 #import <IOSurface/IOSurfaceObjC.h>
 
+const CFStringRef kIOSurfaceCreationProperties = CFSTR("CreationProperties");
 const CFStringRef kIOSurfaceAllocSize = CFSTR("IOSurfaceAllocSize");
 const CFStringRef kIOSurfaceWidth = CFSTR("IOSurfaceWidth");
 const CFStringRef kIOSurfaceHeight = CFSTR("IOSurfaceHeight");
@@ -57,25 +58,30 @@ const CFStringRef kIOSurfaceYCbCrMatrix = CFSTR("IOSurfaceYCbCrMatrix");
 const CFStringRef kIOSurfaceYCbCrMatrix_ITU_R_601_4_String = CFSTR("ITU_R_601_4");
 const CFStringRef kIOSurfaceYCbCrMatrix_ITU_R_709_2_String = CFSTR("ITU_R_709_2");
 
-IOSurfacePropertyKey IOSurfacePropertyKeyAllocSize = @"IOSurfacePropertyKeyAllocSize";
-IOSurfacePropertyKey IOSurfacePropertyKeyWidth = @"IOSurfacePropertyKeyWidth";
-IOSurfacePropertyKey IOSurfacePropertyKeyHeight = @"IOSurfacePropertyKeyHeight";
-IOSurfacePropertyKey IOSurfacePropertyKeyBytesPerRow = @"IOSurfacePropertyKeyBytesPerRow";
-IOSurfacePropertyKey IOSurfacePropertyKeyBytesPerElement = @"IOSurfacePropertyKeyBytesPerElement";
-IOSurfacePropertyKey IOSurfacePropertyKeyElementWidth = @"IOSurfacePropertyKeyElementWidth";
-IOSurfacePropertyKey IOSurfacePropertyKeyElementHeight = @"IOSurfacePropertyKeyElementHeight";
-IOSurfacePropertyKey IOSurfacePropertyKeyOffset = @"IOSurfacePropertyKeyOffset";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneInfo = @"IOSurfacePropertyKeyPlaneInfo";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneWidth = @"IOSurfacePropertyKeyPlaneWidth";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneHeight = @"IOSurfacePropertyKeyPlaneHeight";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneBytesPerRow = @"IOSurfacePropertyKeyPlaneBytesPerRow";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneOffset = @"IOSurfacePropertyKeyPlaneOffset";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneSize = @"IOSurfacePropertyKeyPlaneSize";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneBase = @"IOSurfacePropertyKeyPlaneBase";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneBytesPerElement = @"IOSurfacePropertyKeyPlaneBytesPerElement";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneElementWidth = @"IOSurfacePropertyKeyPlaneElementWidth";
-IOSurfacePropertyKey IOSurfacePropertyKeyPlaneElementHeight = @"IOSurfacePropertyKeyPlaneElementHeight";
-IOSurfacePropertyKey IOSurfacePropertyKeyCacheMode = @"IOSurfacePropertyKeyCacheMode";
-IOSurfacePropertyKey IOSurfacePropertyKeyPixelFormat = @"IOSurfacePropertyKeyPixelFormat";
-IOSurfacePropertyKey IOSurfacePropertyKeyPixelSizeCastingAllowed = @"IOSurfacePropertyKeyPixelSizeCastingAllowed";
+IOSurfacePropertyKey IOSurfacePropertyKeyAllocSize = @"IOSurfaceAllocSize";
+IOSurfacePropertyKey IOSurfacePropertyKeyWidth = @"IOSurfaceWidth";
+IOSurfacePropertyKey IOSurfacePropertyKeyHeight = @"IOSurfaceHeight";
+IOSurfacePropertyKey IOSurfacePropertyKeyBytesPerRow = @"IOSurfaceBytesPerRow";
+IOSurfacePropertyKey IOSurfacePropertyKeyBytesPerElement = @"IOSurfaceBytesPerElement";
+IOSurfacePropertyKey IOSurfacePropertyKeyElementWidth = @"IOSurfaceElementWidth";
+IOSurfacePropertyKey IOSurfacePropertyKeyElementHeight = @"IOSurfaceElementHeight";
+IOSurfacePropertyKey IOSurfacePropertyKeyOffset = @"IOSurfaceOffset";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneInfo = @"IOSurfacePlaneInfo";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneWidth = @"IOSurfacePlaneWidth";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneHeight = @"IOSurfacePlaneHeight";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneBytesPerRow = @"IOSurfacePlaneBytesPerRow";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneOffset = @"IOSurfacePlaneOffset";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneSize = @"IOSurfacePlaneSize";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneBase = @"IOSurfacePlaneBase";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneBytesPerElement = @"IOSurfacePlaneBytesPerElement";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneElementWidth = @"IOSurfacePlaneElementWidth";
+IOSurfacePropertyKey IOSurfacePropertyKeyPlaneElementHeight = @"IOSurfacePlaneElementHeight";
+IOSurfacePropertyKey IOSurfacePropertyKeyCacheMode = @"IOSurfaceCacheMode";
+IOSurfacePropertyKey IOSurfacePropertyKeyPixelFormat = @"IOSurfacePixelFormat";
+IOSurfacePropertyKey IOSurfacePropertyKeyPixelSizeCastingAllowed = @"IOSurfacePixelSizeCastingAllowed";
+IOSurfacePropertyKey IOSurfacePropertyAllocSizeKey = @"IOSurfaceAllocSize";
 
+
+// Values printed from the constants of macOS's own IOSurface; names from the public SDK headers.
+const CFStringRef kIOSurfaceContentHeadroom = CFSTR("IOSurfaceContentHeadroom");
+const CFStringRef kIOSurfaceICCProfile = CFSTR("IOSurfaceICCProfile");

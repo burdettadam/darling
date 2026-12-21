@@ -1,0 +1,258 @@
+{
+  "completed_utc": "2026-12-03T17:11:09.039925+00:00",
+  "format": 1,
+  "full_build_executed": false,
+  "guest_executed": false,
+  "jobs": 4,
+  "kind": "darling-focused-host-checks",
+  "passed": true,
+  "profiles": [
+    "metadata"
+  ],
+  "requested_tools": {
+    "cc": "cc",
+    "cmake": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+    "cxx": "c++"
+  },
+  "runtime_qualified": false,
+  "sanitizers": false,
+  "source_root": "/workspace/scratch/8c7f57c41726/darling",
+  "source_stable": true,
+  "sources_after": {
+    "file": "sources-after.json",
+    "sha256": "9066539215b1d787b1db6c3638a5de6170534cde4c294fe67af40dc1121cae79"
+  },
+  "sources_before": {
+    "file": "sources-before.json",
+    "sha256": "9066539215b1d787b1db6c3638a5de6170534cde4c294fe67af40dc1121cae79"
+  },
+  "started_utc": "2026-12-03T17:10:34.644597+00:00",
+  "tests": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py"
+      ],
+      "driver": "tests/guest-metadata-declarations.py",
+      "duration_seconds": 23.298,
+      "environment": {},
+      "exit_code": 0,
+      "log": "guest_metadata_declarations.log",
+      "log_sha256": "067513bf8ed4e56a06d44ba55fa60d81acb0eafe40d50410e77564f4f5f4f0bc",
+      "name": "guest_metadata_declarations",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py"
+      ],
+      "driver": "tests/framework-resource-metadata.py",
+      "duration_seconds": 11.57,
+      "environment": {},
+      "exit_code": 0,
+      "log": "framework_resource_metadata.log",
+      "log_sha256": "cef497a46b0bf6ce36a18d99046fc29ee2ea13738862955db1cf65bc9594a729",
+      "name": "framework_resource_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py"
+      ],
+      "driver": "tests/installed-library-metadata.py",
+      "duration_seconds": 18.936,
+      "environment": {
+        "CMAKE": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake"
+      },
+      "exit_code": 0,
+      "log": "installed_library_metadata.log",
+      "log_sha256": "5c26d7b1ed970e62d3accd00a0c0379e4b146a3af9a63227f25e7c1a895f1c0a",
+      "name": "installed_library_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py"
+      ],
+      "driver": "tests/framework-install-ownership.py",
+      "duration_seconds": 15.345,
+      "environment": {
+        "CMAKE": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake"
+      },
+      "exit_code": 0,
+      "log": "framework_install_ownership.log",
+      "log_sha256": "dd1d3102c28f03e1e05b16319c61dc55707831d7d0714fa8c0a5b1da2a00a2f3",
+      "name": "framework_install_ownership",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/setcap-install.py"
+      ],
+      "driver": "tests/setcap-install.py",
+      "duration_seconds": 1.073,
+      "environment": {
+        "CMAKE": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake"
+      },
+      "exit_code": 0,
+      "log": "setcap_installation_staging.log",
+      "log_sha256": "f126f64dc03a56cf4bb09c7c2933914a6904bc4e5cdc6b4cab48050281789845",
+      "name": "setcap_installation_staging",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-payloads.py"
+      ],
+      "driver": "tests/guest-metadata-payloads.py",
+      "duration_seconds": 12.691,
+      "environment": {},
+      "exit_code": 0,
+      "log": "guest_metadata_payloads.log",
+      "log_sha256": "c64ce5a0c0781792d1ab788587a13f996ace530e043a398d5274791445504e6f",
+      "name": "guest_metadata_payloads",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py"
+      ],
+      "driver": "tests/direct-uninstall.py",
+      "duration_seconds": 18.795,
+      "environment": {},
+      "exit_code": 0,
+      "log": "direct_uninstall.log",
+      "log_sha256": "87369197b893a5b497a1e76aaa499b98f090af4ab3198f4047df3b201c253706",
+      "name": "direct_uninstall",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/package-metadata.py"
+      ],
+      "driver": "tests/package-metadata.py",
+      "duration_seconds": 1.939,
+      "environment": {},
+      "exit_code": 0,
+      "log": "package_metadata.log",
+      "log_sha256": "c1a1842884611888cc695b86ee901a35ac1140c86d7b973c24afb49ec542f9d7",
+      "name": "package_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/package-metadata-triggers.py"
+      ],
+      "driver": "tests/package-metadata-triggers.py",
+      "duration_seconds": 1.096,
+      "environment": {},
+      "exit_code": 0,
+      "log": "package_metadata_triggers.log",
+      "log_sha256": "793bafd0a1b33e1886645a381787ce54cf10411e38072caf0f3ba3c98ca678f7",
+      "name": "package_metadata_triggers",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py"
+      ],
+      "driver": "tests/image-generation.py",
+      "duration_seconds": 0.519,
+      "environment": {},
+      "exit_code": 0,
+      "log": "image_generation_publisher.log",
+      "log_sha256": "036c12c7b1b5dfa74c4cd1646d67abed46c670d0aca7ed23565bc18fc739265a",
+      "name": "image_generation_publisher",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/complete-image-envelope.py"
+      ],
+      "driver": "tests/complete-image-envelope.py",
+      "duration_seconds": 1.573,
+      "environment": {},
+      "exit_code": 0,
+      "log": "complete_image_envelope.log",
+      "log_sha256": "7ef5e56cf836c3a0b4952ca41d4dc85a5ac687e29f9520a088826ded5bf663bd",
+      "name": "complete_image_envelope",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/image-generation-native/tests.py"
+      ],
+      "driver": "tools/upstream-sudo/image-generation-native/tests.py",
+      "duration_seconds": 0.315,
+      "environment": {},
+      "exit_code": 0,
+      "log": "native_image_publication_control.log",
+      "log_sha256": "b9a97f08a0469f61a7154a5ccff70591fce182862473602d81a9f03e70c646f1",
+      "name": "native_image_publication_control",
+      "status": "passed"
+    }
+  ],
+  "timeout_seconds": 90,
+  "tools": {
+    "cc": {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+    },
+    "cmake": {
+      "path": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "sha256": "17dcf15d92e03ba4f5f642997ee960319b09276e4c58578f49c1fbea67462005",
+      "version": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake)."
+    },
+    "cxx": {
+      "path": "/usr/bin/x86_64-linux-gnu-g++-14",
+      "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+      "version": "x86_64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+    },
+    "python": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version": "Python 3.12.16"
+    },
+    "sh": {
+      "path": "/usr/bin/dash",
+      "sha256": "a6f559e00b69a4aa4d8cb607be18d9386c5aee55c509e2c075549dcf00e00fc7",
+      "version": null
+    }
+  }
+}

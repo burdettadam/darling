@@ -1,0 +1,3 @@
+[ 50%] Building C object CMakeFiles/Example.dir/fixture.c.o
+[100%] Linking C shared library Example
+[100%] Built target Example

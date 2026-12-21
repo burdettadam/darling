@@ -1,0 +1,20 @@
+{
+  "environment_overrides": {
+    "IMAGE_GENERATION_AUTHORITY_SANITIZE": "1",
+    "ASAN_OPTIONS": "detect_leaks=0"
+  },
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/image-generation-authority.py"
+      ],
+      "exit_code": 0,
+      "seconds": 35.273,
+      "log": "final-sanitized-1.log",
+      "sha256": "5fcae7cb8991f896975381eb6eb570921fdf1a14a5e090ab2adda9983163710a"
+    }
+  ],
+  "passed": true
+}

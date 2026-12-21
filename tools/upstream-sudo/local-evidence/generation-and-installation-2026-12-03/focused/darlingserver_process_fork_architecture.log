@@ -1,0 +1,41 @@
+PASS pidfd shared-owner allocation failure closes the just-opened native descriptor
+PASS supplied lifetime descriptor stays owned across shared-owner allocation failure
+PASS failed lifetime adoption preserves the independent caller descriptor
+PASS successful construction transfers the same native lifetime descriptor without duplicating it
+PASS destroying the constructed owner closes its lifetime descriptor
+PASS a later constructor exception releases the adopted lifetime descriptor
+PASS cleanup preparation failure happens before task acquisition and closes the lifetime descriptor
+PASS a NULL task refuses registration without scheduling a nonexistent resource
+PASS a post-task failure retains its already-owned callback context until queued cleanup
+PASS fork semaphore acquisition failure releases its task and callback context in kernel work
+PASS a post-task failure retains its already-owned callback context until queued cleanup
+PASS cleanup callback return preserves the Process while an extra dtape reference remains
+PASS actual final disposal releases the retained Process exactly once
+PASS rollback destroys an acquired fork semaphore before releasing its task
+PASS task creation sees both its shared Process owner and its reserved eternal identity
+PASS preparation alone acquires no task before registry slots are ready
+PASS pending-registration rollback posts its prepared owner without allocating
+PASS abandoning an initialized unpublished Process performs final cleanup
+PASS move assignment retires the old pending Process and transfers one new rollback owner
+PASS commit disarms the prepared rollback without releasing a published task
+PASS a fork child without a known parent keeps the reported architecture
+PASS the parent is found through PPid
+PASS a fork child's task takes its parent's architecture, not the reported one
+PASS construction reserves one fork notification only for the fork child
+PASS a process that is no fork child keeps the reported architecture
+PASS ordinary construction cannot later announce itself as a fork child
+PASS a fork child whose named parent is gone is marked, so that no one is woken for it
+PASS it still inherits from the process the kernel reports
+PASS a fork child takes the parent it names over the one PPid reports
+PASS and inherits that parent's architecture
+PASS a fork child that names no parent keeps the PPid lookup
+PASS task and dyld inheritance use the same retained parent across a parent exec
+PASS fork image path and UUID use the same parent-state selection before a later parent exec
+PASS the inherited task stays live until kernel work releases it
+PASS the inherited parent task is released in the queued kernel work
+PASS an exited parent is rejected through the existing registration failure path
+PASS a parent without a task is rejected before inheritance
+PASS failed construction schedules its parent task release
+PASS queued task release keeps the parent Process context alive
+PASS queued cleanup releases both the retained task and Process after a construction failure
+OK (0 failures)

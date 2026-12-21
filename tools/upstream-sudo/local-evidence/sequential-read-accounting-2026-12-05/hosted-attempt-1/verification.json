@@ -1,0 +1,47 @@
+{
+  "format_version": 1,
+  "verified": true,
+  "run_id": 47545616491,
+  "attempt": 1,
+  "job_id": 145753447876,
+  "url": "https://github.com/burdettadam/darling/actions/runs/47545616491",
+  "root_commit": "13b3572c6ec4cc0e3b95765427f833978812ae43",
+  "root_tree": "7abf92c9fed6868fc59e999607461c656407fefd",
+  "server_commit": "04d080d0b3844bab07d86b6eb70f68fc33d05cdf",
+  "server_tree": "748a81d15721cf1db882bfd8e8d63cef1e4ed7b9",
+  "conclusion": "success",
+  "successful_steps": 9,
+  "controls": {
+    "open_file_description": {
+      "passed": 282,
+      "total": 282
+    },
+    "process_filesystem": {
+      "passed": 394,
+      "total": 394
+    }
+  },
+  "files": {
+    "job.log": {
+      "bytes": 105562,
+      "sha256": "a76b6ed6e921900fc50d0ec04c8b8499b05ec5d1a6d409292769e463e4b17e3d"
+    },
+    "workflow.json": {
+      "bytes": 13668,
+      "sha256": "e798235f7abd645599f95a763337954e0a2ed0ff86296881a1d6723808fa2316"
+    },
+    "jobs.json": {
+      "bytes": 3654,
+      "sha256": "5989aabe461a9cedc0a3ea3559f63b0c24f65d5314df773da1306bb619e7636f"
+    }
+  },
+  "scope": "Actual native file reads and published-generation fixtures with explicit trusted accepted counts; existing Process/Thread test seams.",
+  "qualifies": {
+    "prepared_read_accounting": true,
+    "actual_guest_memory_delivery": false,
+    "full_server_or_guest_runtime": false,
+    "public_managed_routing": false,
+    "cancellation_or_native_target_lifetime": false,
+    "unchanged_sudo": false
+  }
+}

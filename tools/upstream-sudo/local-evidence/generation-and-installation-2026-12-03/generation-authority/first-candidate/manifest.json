@@ -1,0 +1,57 @@
+[
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/src/image-generation.cpp",
+    "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/src/guest-metadata.cpp",
+    "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/src/filesystem-authority.cpp",
+    "sha256": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/image-generation.hpp",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/internal-include/darlingserver/image-generation.hpp",
+    "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/metadata-parser.hpp",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/internal-include/darlingserver/metadata-parser.hpp",
+    "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-authority.hpp",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/internal-include/darlingserver/filesystem-authority.hpp",
+    "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/image_generation_authority_test.cpp",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/tests/host/image_generation_authority_test.cpp",
+    "sha256": "1c12ef9902e9250695623f8d9d350958b9837f4403c3db953f96a63fec04da7c"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/CMakeLists.txt",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/CMakeLists.txt",
+    "sha256": "d83c4de3e54dfeebe160e705386ca21feade1176d5d94e8f1608f4d8c7bea834"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/tests/run-host.sh",
+    "sha256": "c95929a176310f2032d8989046d5c81cd0c017a066536acb30ced2d60eb693b9"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-image-generation-authority.sh",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/server/tests/run-image-generation-authority.sh",
+    "sha256": "dd871941ae1e3b6595410861e78fec05628b31b427d1a149bb3e77284226c745"
+  },
+  {
+    "source": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+    "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/first-candidate/root/tests/image-generation-authority.py",
+    "sha256": "87f3126fab5913fe1d720b4d625f89e3af9afb64c3c40781a6218d8abc9ca471"
+  }
+]

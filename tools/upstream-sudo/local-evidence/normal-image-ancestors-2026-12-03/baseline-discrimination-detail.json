@@ -1,0 +1,23 @@
+{
+  "baseline": "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/baseline-2ca800ab",
+  "current_test_source": "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+  "error_events": 0,
+  "expected_discrimination_observed": true,
+  "expected_failed_methods": [
+    "test_actual_core_layout_installs_42_partial_declarations",
+    "test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths",
+    "test_shared_ancestor_composition_preserves_component_selection",
+    "test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse"
+  ],
+  "failed_methods": [
+    "test_actual_core_layout_installs_42_partial_declarations",
+    "test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths",
+    "test_shared_ancestor_composition_preserves_component_selection",
+    "test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse"
+  ],
+  "failure_events": 6,
+  "kind": "current-ancestor-controls-against-exact-committed-baseline",
+  "methods_run": 5,
+  "native_root_executed": false,
+  "skipped": 0
+}

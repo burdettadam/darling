@@ -1,0 +1,5177 @@
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_url_cleanup.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_url_cleanup.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_url_dup.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_url_dup.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_url_get.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_url_get.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_url_set.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_url_set.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_url_strerror.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_url_strerror.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_version.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_version.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_version_info.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_version_info.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_ws_meta.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_ws_meta.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_ws_recv.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_ws_recv.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/curl_ws_send.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/curl_ws_send.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-easy.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-easy.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-env-dbg.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-env-dbg.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-env.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-env.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-errors.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-errors.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-multi.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-multi.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-security.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-security.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-share.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-share.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-symbols.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-symbols.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-thread.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-thread.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-tutorial.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-tutorial.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-url.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-url.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl-ws.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl-ws.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/libcurl.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/libcurl.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_ACTIVESOCKET.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_ACTIVESOCKET.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_APPCONNECT_TIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_APPCONNECT_TIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_APPCONNECT_TIME_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_APPCONNECT_TIME_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CAINFO.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CAINFO.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CAPATH.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CAPATH.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CERTINFO.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CERTINFO.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CONDITION_UNMET.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONDITION_UNMET.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CONNECT_TIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONNECT_TIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CONNECT_TIME_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONNECT_TIME_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CONN_ID.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONN_ID.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CONTENT_LENGTH_DOWNLOAD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_LENGTH_DOWNLOAD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CONTENT_LENGTH_DOWNLOAD_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_LENGTH_DOWNLOAD_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CONTENT_LENGTH_UPLOAD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_LENGTH_UPLOAD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CONTENT_LENGTH_UPLOAD_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_LENGTH_UPLOAD_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_CONTENT_TYPE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_TYPE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_COOKIELIST.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_COOKIELIST.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_EFFECTIVE_METHOD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_EFFECTIVE_METHOD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_EFFECTIVE_URL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_EFFECTIVE_URL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_FILETIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_FILETIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_FILETIME_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_FILETIME_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_FTP_ENTRY_PATH.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_FTP_ENTRY_PATH.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_HEADER_SIZE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_HEADER_SIZE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_HTTPAUTH_AVAIL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_HTTPAUTH_AVAIL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_HTTP_CONNECTCODE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_HTTP_CONNECTCODE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_HTTP_VERSION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_HTTP_VERSION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_LASTSOCKET.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_LASTSOCKET.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_LOCAL_IP.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_LOCAL_IP.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_LOCAL_PORT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_LOCAL_PORT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_NAMELOOKUP_TIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_NAMELOOKUP_TIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_NAMELOOKUP_TIME_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_NAMELOOKUP_TIME_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_NUM_CONNECTS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_NUM_CONNECTS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_OS_ERRNO.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_OS_ERRNO.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_PRETRANSFER_TIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRETRANSFER_TIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_PRETRANSFER_TIME_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRETRANSFER_TIME_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_PRIMARY_IP.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRIMARY_IP.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_PRIMARY_PORT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRIMARY_PORT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_PRIVATE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRIVATE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_PROTOCOL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_PROTOCOL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_PROXYAUTH_AVAIL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_PROXYAUTH_AVAIL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_PROXY_ERROR.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_PROXY_ERROR.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_PROXY_SSL_VERIFYRESULT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_PROXY_SSL_VERIFYRESULT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_QUEUE_TIME_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_QUEUE_TIME_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_REDIRECT_COUNT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_REDIRECT_COUNT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_REDIRECT_TIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_REDIRECT_TIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_REDIRECT_TIME_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_REDIRECT_TIME_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_REDIRECT_URL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_REDIRECT_URL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_REFERER.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_REFERER.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_REQUEST_SIZE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_REQUEST_SIZE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_RESPONSE_CODE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_RESPONSE_CODE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_RETRY_AFTER.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_RETRY_AFTER.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_RTSP_CLIENT_CSEQ.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_RTSP_CLIENT_CSEQ.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_RTSP_CSEQ_RECV.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_RTSP_CSEQ_RECV.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_RTSP_SERVER_CSEQ.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_RTSP_SERVER_CSEQ.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_RTSP_SESSION_ID.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_RTSP_SESSION_ID.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SCHEME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SCHEME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SIZE_DOWNLOAD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SIZE_DOWNLOAD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SIZE_DOWNLOAD_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SIZE_DOWNLOAD_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SIZE_UPLOAD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SIZE_UPLOAD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SIZE_UPLOAD_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SIZE_UPLOAD_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SPEED_DOWNLOAD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SPEED_DOWNLOAD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SPEED_DOWNLOAD_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SPEED_DOWNLOAD_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SPEED_UPLOAD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SPEED_UPLOAD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SPEED_UPLOAD_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SPEED_UPLOAD_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SSL_ENGINES.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SSL_ENGINES.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_SSL_VERIFYRESULT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_SSL_VERIFYRESULT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_STARTTRANSFER_TIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_STARTTRANSFER_TIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_STARTTRANSFER_TIME_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_STARTTRANSFER_TIME_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_TLS_SESSION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_TLS_SESSION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_TLS_SSL_PTR.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_TLS_SSL_PTR.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_TOTAL_TIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_TOTAL_TIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_TOTAL_TIME_T.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_TOTAL_TIME_T.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLINFO_XFER_ID.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLINFO_XFER_ID.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_MAXCONNECTS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAXCONNECTS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_MAX_CONCURRENT_STREAMS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAX_CONCURRENT_STREAMS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_MAX_HOST_CONNECTIONS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAX_HOST_CONNECTIONS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_MAX_PIPELINE_LENGTH.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAX_PIPELINE_LENGTH.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_MAX_TOTAL_CONNECTIONS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAX_TOTAL_CONNECTIONS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_PIPELINING.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PIPELINING.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_PIPELINING_SERVER_BL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PIPELINING_SERVER_BL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_PIPELINING_SITE_BL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PIPELINING_SITE_BL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_PUSHDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PUSHDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_PUSHFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PUSHFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_SOCKETDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_SOCKETDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_SOCKETFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_SOCKETFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_TIMERDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_TIMERDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLMOPT_TIMERFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLMOPT_TIMERFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_ABSTRACT_UNIX_SOCKET.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_ABSTRACT_UNIX_SOCKET.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_ACCEPTTIMEOUT_MS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_ACCEPTTIMEOUT_MS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_ACCEPT_ENCODING.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_ACCEPT_ENCODING.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_ADDRESS_SCOPE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_ADDRESS_SCOPE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_ALTSVC.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_ALTSVC.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_ALTSVC_CTRL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_ALTSVC_CTRL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_APPEND.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_APPEND.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_AUTOREFERER.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_AUTOREFERER.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_AWS_SIGV4.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_AWS_SIGV4.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_BUFFERSIZE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_BUFFERSIZE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CAINFO.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CAINFO.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CAINFO_BLOB.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CAINFO_BLOB.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CAPATH.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CAPATH.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CA_CACHE_TIMEOUT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CA_CACHE_TIMEOUT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CERTINFO.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CERTINFO.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CHUNK_BGN_FUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CHUNK_BGN_FUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CHUNK_DATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CHUNK_DATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CHUNK_END_FUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CHUNK_END_FUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CLOSESOCKETDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CLOSESOCKETDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CLOSESOCKETFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CLOSESOCKETFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CONNECTTIMEOUT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONNECTTIMEOUT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CONNECTTIMEOUT_MS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONNECTTIMEOUT_MS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CONNECT_ONLY.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONNECT_ONLY.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CONNECT_TO.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONNECT_TO.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CONV_FROM_NETWORK_FUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONV_FROM_NETWORK_FUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CONV_FROM_UTF8_FUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONV_FROM_UTF8_FUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CONV_TO_NETWORK_FUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONV_TO_NETWORK_FUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_COOKIE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_COOKIEFILE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIEFILE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_COOKIEJAR.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIEJAR.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_COOKIELIST.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIELIST.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_COOKIESESSION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIESESSION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_COPYPOSTFIELDS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_COPYPOSTFIELDS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CRLF.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CRLF.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CRLFILE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CRLFILE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CURLU.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CURLU.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_CUSTOMREQUEST.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_CUSTOMREQUEST.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DEBUGDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DEBUGDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DEBUGFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DEBUGFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DEFAULT_PROTOCOL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DEFAULT_PROTOCOL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DIRLISTONLY.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DIRLISTONLY.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DISALLOW_USERNAME_IN_URL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DISALLOW_USERNAME_IN_URL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DNS_CACHE_TIMEOUT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_CACHE_TIMEOUT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DNS_INTERFACE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_INTERFACE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DNS_LOCAL_IP4.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_LOCAL_IP4.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DNS_LOCAL_IP6.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_LOCAL_IP6.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DNS_SERVERS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_SERVERS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DNS_SHUFFLE_ADDRESSES.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_SHUFFLE_ADDRESSES.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DNS_USE_GLOBAL_CACHE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_USE_GLOBAL_CACHE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DOH_SSL_VERIFYHOST.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DOH_SSL_VERIFYHOST.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DOH_SSL_VERIFYPEER.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DOH_SSL_VERIFYPEER.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DOH_SSL_VERIFYSTATUS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DOH_SSL_VERIFYSTATUS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_DOH_URL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_DOH_URL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_EGDSOCKET.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_EGDSOCKET.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_ERRORBUFFER.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_ERRORBUFFER.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_EXPECT_100_TIMEOUT_MS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_EXPECT_100_TIMEOUT_MS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FAILONERROR.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FAILONERROR.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FILETIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FILETIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FNMATCH_DATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FNMATCH_DATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FNMATCH_FUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FNMATCH_FUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FOLLOWLOCATION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FOLLOWLOCATION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FORBID_REUSE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FORBID_REUSE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FRESH_CONNECT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FRESH_CONNECT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTPPORT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTPPORT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTPSSLAUTH.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTPSSLAUTH.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTP_ACCOUNT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_ACCOUNT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTP_ALTERNATIVE_TO_USER.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_ALTERNATIVE_TO_USER.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTP_CREATE_MISSING_DIRS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_CREATE_MISSING_DIRS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTP_FILEMETHOD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_FILEMETHOD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTP_SKIP_PASV_IP.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_SKIP_PASV_IP.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTP_SSL_CCC.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_SSL_CCC.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTP_USE_EPRT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_USE_EPRT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTP_USE_EPSV.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_USE_EPSV.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_FTP_USE_PRET.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_USE_PRET.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_GSSAPI_DELEGATION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_GSSAPI_DELEGATION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HAPPY_EYEBALLS_TIMEOUT_MS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HAPPY_EYEBALLS_TIMEOUT_MS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HAPROXYPROTOCOL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HAPROXYPROTOCOL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HAPROXY_CLIENT_IP.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HAPROXY_CLIENT_IP.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HEADER.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HEADER.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HEADERDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HEADERDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HEADERFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HEADERFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HEADEROPT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HEADEROPT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HSTS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HSTSREADDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTSREADDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HSTSREADFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTSREADFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HSTSWRITEDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTSWRITEDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HSTSWRITEFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTSWRITEFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HSTS_CTRL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTS_CTRL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTP09_ALLOWED.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP09_ALLOWED.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTP200ALIASES.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP200ALIASES.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTPAUTH.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPAUTH.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTPGET.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPGET.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTPHEADER.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPHEADER.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTPPOST.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPPOST.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTPPROXYTUNNEL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPPROXYTUNNEL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTP_CONTENT_DECODING.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP_CONTENT_DECODING.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTP_TRANSFER_DECODING.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP_TRANSFER_DECODING.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_HTTP_VERSION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP_VERSION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_IGNORE_CONTENT_LENGTH.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_IGNORE_CONTENT_LENGTH.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_INFILESIZE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_INFILESIZE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_INFILESIZE_LARGE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_INFILESIZE_LARGE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_INTERFACE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_INTERFACE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_INTERLEAVEDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_INTERLEAVEDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_INTERLEAVEFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_INTERLEAVEFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_IOCTLDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_IOCTLDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_IOCTLFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_IOCTLFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_IPRESOLVE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_IPRESOLVE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_ISSUERCERT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_ISSUERCERT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_ISSUERCERT_BLOB.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_ISSUERCERT_BLOB.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_KEEP_SENDING_ON_ERROR.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_KEEP_SENDING_ON_ERROR.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_KEYPASSWD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_KEYPASSWD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_KRBLEVEL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_KRBLEVEL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_LOCALPORT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_LOCALPORT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_LOCALPORTRANGE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_LOCALPORTRANGE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_LOGIN_OPTIONS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_LOGIN_OPTIONS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_LOW_SPEED_LIMIT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_LOW_SPEED_LIMIT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_LOW_SPEED_TIME.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_LOW_SPEED_TIME.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAIL_AUTH.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAIL_AUTH.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAIL_FROM.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAIL_FROM.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAIL_RCPT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAIL_RCPT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAIL_RCPT_ALLOWFAILS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAIL_RCPT_ALLOWFAILS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAXAGE_CONN.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAXAGE_CONN.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAXCONNECTS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAXCONNECTS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAXFILESIZE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAXFILESIZE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAXFILESIZE_LARGE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAXFILESIZE_LARGE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAXLIFETIME_CONN.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAXLIFETIME_CONN.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAXREDIRS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAXREDIRS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAX_RECV_SPEED_LARGE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAX_RECV_SPEED_LARGE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MAX_SEND_SPEED_LARGE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MAX_SEND_SPEED_LARGE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MIMEPOST.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MIMEPOST.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_MIME_OPTIONS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_MIME_OPTIONS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_NETRC.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_NETRC.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_NETRC_FILE.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_NETRC_FILE.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_NEW_DIRECTORY_PERMS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_NEW_DIRECTORY_PERMS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_NEW_FILE_PERMS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_NEW_FILE_PERMS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_NOBODY.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_NOBODY.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_NOPROGRESS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_NOPROGRESS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_NOPROXY.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_NOPROXY.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_NOSIGNAL.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_NOSIGNAL.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_OPENSOCKETDATA.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_OPENSOCKETDATA.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_OPENSOCKETFUNCTION.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_OPENSOCKETFUNCTION.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_PASSWORD.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_PASSWORD.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_PATH_AS_IS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_PATH_AS_IS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_PINNEDPUBLICKEY.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_PINNEDPUBLICKEY.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_PIPEWAIT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_PIPEWAIT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_PORT.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_PORT.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_POST.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_POST.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man3/CURLOPT_POSTFIELDS.3",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/curl/curl/docs/libcurl/opts/CURLOPT_POSTFIELDS.3",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 263,
+          "command": "install"

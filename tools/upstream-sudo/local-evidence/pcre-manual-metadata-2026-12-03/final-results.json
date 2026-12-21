@@ -1,0 +1,87 @@
+{
+  "schema": "darling.pcre-manual-metadata/v1",
+  "parent": "a7eac2af4fd151dc38c8e65808a3fdc6414c5b67",
+  "pcre_pin": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+  "manuals": 51,
+  "section1": 3,
+  "section3": 48,
+  "policy": {
+    "uid": 0,
+    "gid": 0,
+    "mode": "0644"
+  },
+  "component": "cli",
+  "full_resource_driver": {
+    "methods": 11,
+    "passed": 11,
+    "seconds": 32.559,
+    "test_file_sha256": "ba1d822a59c53af1d6d7578b9837a65fe3d9cf4be2c2e3d85deed1ea6db5f17c",
+    "preceded_test_cleanup_change": true
+  },
+  "final_affected_driver": {
+    "methods": 2,
+    "passed": 2,
+    "seconds": 1.589,
+    "test_file_sha256": "91a1286ff6f38d6e4fcb41c1cb2c9ce8a69bf54eecb7b885a64576e13330880a"
+  },
+  "predecessor_hook_control": {
+    "methods": 2,
+    "behavioral_failures": 5,
+    "errors": 0,
+    "seconds": 0.192,
+    "policy_root": "a7eac2af4fd151dc38c8e65808a3fdc6414c5b67",
+    "uses_current_helper_and_fixed_producer": true
+  },
+  "initial_predecessor_failure_retained": {
+    "test_source_sha256": "ba1d822a59c53af1d6d7578b9837a65fe3d9cf4be2c2e3d85deed1ea6db5f17c",
+    "log": "pcre-parent-hook-tests.log",
+    "log_sha256": "a6e55941f5390c05d7702a88cef2679c12fd8531a36fe8b80b4e625b3e35aceb",
+    "expected_behavioral_failures": 4,
+    "fixture_errors": 1,
+    "fixture_error": "A failed missing-file subtest skipped restoration; the next unlink raised FileNotFoundError.",
+    "correction": "Guard pre-iteration unlink by existence or symlink status, preserving all assertions."
+  },
+  "fixture_entries": 6250,
+  "logs": [
+    {
+      "path": "/workspace/scratch/79e0bb195ad2/pcre-focused-tests.log",
+      "bytes": 406,
+      "sha256": "74eda3ee7fc31573b29e66f0ccc3d2490c8b23037c993fa2f3f1ab0069f8f4fd"
+    },
+    {
+      "path": "/workspace/scratch/79e0bb195ad2/pcre-resource-tests.log",
+      "bytes": 1821,
+      "sha256": "8898ffd5c38769d42a09565bae750fa72eb29b9f6cead237e70f0723055bdee5"
+    },
+    {
+      "path": "/workspace/scratch/79e0bb195ad2/pcre-parent-hook-tests.log",
+      "bytes": 9683,
+      "sha256": "a6e55941f5390c05d7702a88cef2679c12fd8531a36fe8b80b4e625b3e35aceb"
+    },
+    {
+      "path": "/workspace/scratch/79e0bb195ad2/pcre-focused-final-tests.log",
+      "bytes": 406,
+      "sha256": "2dee8552053afae9d68c960a44352b8f74a3fa96413c0108f4d2caf15a567087"
+    },
+    {
+      "path": "/workspace/scratch/79e0bb195ad2/pcre-parent-hook-final-tests.log",
+      "bytes": 9439,
+      "sha256": "e6b82b8497e4945333e3a57dc236fe79c66be73905c17a89245dfb1f2b7829ca"
+    }
+  ],
+  "limits": {
+    "whole_normal_image_for_candidate": false,
+    "system_installation": false,
+    "installed_program_execution": false,
+    "guest_execution": false,
+    "runtime_admitted": false,
+    "sudo_replacement": "NOT_QUALIFIED"
+  },
+  "commit": "5fd7e5a78b0275412a970da11766a60e089c4ec1",
+  "tree": "da0bce06951d00a37e5207f06b301bcce1572834",
+  "branch": "work/sudo-pcre-manual-metadata",
+  "clean": true,
+  "composition_parent": "98a741a925a92bad0779fa7d140849e2589b62d8",
+  "seven_composed_source_files_match_reviewed_candidate": true,
+  "complete_local_evidence_directory": "/workspace/scratch/79e0bb195ad2/pcre-evidence"
+}

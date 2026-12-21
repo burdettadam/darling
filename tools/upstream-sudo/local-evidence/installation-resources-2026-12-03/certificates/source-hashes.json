@@ -1,0 +1,48 @@
+{
+  "root_parent": "d2bcdc2952c672c79e80bd7aca70e7c6eb4ce120",
+  "files": {
+    "cmake/darling_resource_metadata.cmake": {
+      "bytes": 5202,
+      "sha256": "360355b9d4d11af00f7e3c09deb14b45ac35bd68650f9e300bafd4c86deb5f47"
+    },
+    "cmake/verify-resource-source.py": {
+      "bytes": 32805,
+      "sha256": "d762022f4e46669484c2a8b7e881b890790cf41f5ecaa65816cf525338a11277"
+    },
+    "cmake/resource-source-inventories/certificate-resources.json": {
+      "bytes": 106296,
+      "sha256": "f0944083b9ffaac7a9a70500ee9fef1a2f9db8567f46fddf751c329f2f27caf9"
+    },
+    "tests/guest-resource-metadata.py": {
+      "bytes": 48883,
+      "sha256": "a21144d9728fa5d12f71aa402b0f4ac1a7d9268fbbf86dcd706b271d932bd91e"
+    },
+    "tools/install/resource-family-metadata.md": {
+      "bytes": 18317,
+      "sha256": "b0a1cbac5618905811f294da2ffa0979138d8354ad24165f0076ad20ff086aa4"
+    },
+    "src/CMakeLists.txt": {
+      "bytes": 30085,
+      "sha256": "2c73e22696f2b3c3878ca0e9dadd9b0f70b19e920c870e5c8e30585123dce919"
+    },
+    "src/launchd/CMakeLists.txt": {
+      "bytes": 1257,
+      "sha256": "7661e102e1802b885ab2c51e256befade88a4182296004e0ce4eeeec79489e1b"
+    }
+  },
+  "producer": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates",
+    "head": "134cc530f87754ef98b009ed2a2215689ab4a390",
+    "status": "",
+    "inputs": {
+      "CMakeLists.txt": {
+        "bytes": 2454,
+        "sha256": "365d32e709d81e22dd15104b92f906f1342ac26be0966b7b84d0752a6181776d"
+      },
+      "scripts/generate-ca-bundle.py": {
+        "bytes": 13790,
+        "sha256": "d0c994593ff37e70902c1c7fd12e26cacd233b1b69b88352e7fde8a077410ba7"
+      }
+    }
+  }
+}

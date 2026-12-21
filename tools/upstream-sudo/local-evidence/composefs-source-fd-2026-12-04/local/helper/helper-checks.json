@@ -1,0 +1,187 @@
+{
+  "checks": {
+    "corrected_unit_tests": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "UPSTREAM/Cargo.toml",
+        "-p",
+        "composefs",
+        "--lib",
+        "mount::tests",
+        "--no-default-features"
+      ],
+      "elapsed_seconds": 10.221543174000544,
+      "exit_code": 0,
+      "failed": 0,
+      "filtered_out": 250,
+      "ignored": 0,
+      "lockfile_sha256": "6354c78ad2c45c7a6966b556ff9d17f1168304831e932cea2f8a1aa00fa3a669",
+      "note": "The separate upstream test workspace resolves dev dependencies; its generated lock is not the fixed helper lock.",
+      "passed": 8,
+      "status": "passed"
+    },
+    "dependency_metadata": {
+      "metadata_sha256": "b670892f6caa9e8f9dbf637bc24929738931d5d1ed45eba9aeac469019d632a1",
+      "resolved_composefs": {
+        "composefs": {
+          "features": [],
+          "manifest_path": "/workspace/scratch/4008a53b65c5/recovery/composefs-strict-upstream/crates/composefs/Cargo.toml",
+          "source": null,
+          "version": "0.10.1"
+        },
+        "composefs-ioctls": {
+          "features": [],
+          "manifest_path": "/workspace/scratch/4008a53b65c5/recovery/composefs-strict-upstream/crates/composefs-ioctls/Cargo.toml",
+          "source": null,
+          "version": "0.10.1"
+        }
+      },
+      "status": "passed"
+    },
+    "final_locked_release_build": {
+      "binary_sha256": "f20477b10f4ddca45cdea69ca5c9524b3f6e86974a9bbcf729666c97e0ce37f5",
+      "command": [
+        "/workspace/scratch/4008a53b65c5/recovery/rust-1.100.1/bin/cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--config",
+        "patch.\"https://github.com/composefs/composefs-rs\".composefs.path=\"/workspace/scratch/4008a53b65c5/recovery/composefs-strict-upstream/crates/composefs\"",
+        "--config",
+        "patch.\"https://github.com/composefs/composefs-rs\".composefs-ioctls.path=\"/workspace/scratch/4008a53b65c5/recovery/composefs-strict-upstream/crates/composefs-ioctls\"",
+        "--manifest-path",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/probe/Cargo.toml"
+      ],
+      "elapsed_seconds": 7.954526370000167,
+      "log": "/workspace/scratch/4008a53b65c5/recovery/composefs-strict-build-corrected.log",
+      "source_after": {
+        "source_bytes": 3641398,
+        "source_digest": "3499b00d2f86d75be386ad61a3da9c00995cde39d5ab15de07949d9f27adb8f9",
+        "tracked_files": 295
+      },
+      "source_before": {
+        "source_bytes": 3641398,
+        "source_digest": "3499b00d2f86d75be386ad61a3da9c00995cde39d5ab15de07949d9f27adb8f9",
+        "tracked_files": 295
+      },
+      "status": 0
+    },
+    "initial_release_build": {
+      "elapsed_seconds": 29.732162657999652,
+      "note": "The initial test-only Errno::ACCES typo is excluded from release compilation.",
+      "patched_tree": "b6dc70ada507d3997fa8fd96e2d204603aad04f7",
+      "status": "passed"
+    },
+    "initial_unit_compilation": {
+      "elapsed_seconds": 30.532758057999672,
+      "exit_code": 101,
+      "reason": "The new test used Errno::ACCES; rustix spells the constant Errno::ACCESS.",
+      "status": "failed"
+    },
+    "patch_format": {
+      "git_diff_check": "passed",
+      "rustfmt_version": "rustfmt 1.11.0-stable (20ddd01716 2026-11-25)"
+    },
+    "runtime_profile": {
+      "command": "profile",
+      "composefs_commit": "9e20e108876790b34500e24607a76ff2e5377fc5",
+      "composefs_optional_features": [],
+      "composefs_version": "0.10.1",
+      "content_verity": "require",
+      "erofs_source_fd_required": true,
+      "fsverity_algorithm": "fsverity-sha256-12",
+      "fsverity_block_size": 4096,
+      "hardlinks": "tracked",
+      "image_format": "v1",
+      "integrity_policy": "explicit-enabled",
+      "ok": true,
+      "pre_6_15": false,
+      "proc_source_fallback": false,
+      "production_activation": false,
+      "rhel9": false,
+      "schema": 1,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "unpatched_dependency_compile_control": {
+      "command_exit_code": 101,
+      "elapsed_seconds": 16.22252196900081,
+      "expected_error": "no method named `set_require_erofs_source_fd`",
+      "note": "Current helper sources with original committed Git-source lockfile fail to compile against the pristine exact upstream dependency.",
+      "status": "passed"
+    }
+  },
+  "date": "2026-12-04",
+  "dependency_contract": {
+    "changed_paths": [
+      "crates/composefs/src/mount.rs"
+    ],
+    "erofs_source_fd_required": true,
+    "format": 1,
+    "optional_features": [],
+    "original_files": {
+      "crates/composefs/src/mount.rs": "ebe93122a116702385c19c4948a2499228ec969d3a5c3f3b874ba5ffbe770a33"
+    },
+    "patch_sha256": "1bf1400544a9b124b9024654d87e04a6e51c4ea04cb85873d2b1c3c0056cc5d9",
+    "patched_files": {
+      "crates/composefs/src/mount.rs": "08553ccced54616d2f8a24e9e26f3a14f461364a63783c247827eb779e1f7e3b"
+    },
+    "patched_tree": "635675f725ce05ad24f6f2accbbbc851db17720f",
+    "source_bytes": 3641398,
+    "source_digest": "3499b00d2f86d75be386ad61a3da9c00995cde39d5ab15de07949d9f27adb8f9",
+    "tracked_files": 295,
+    "upstream_revision": "9e20e108876790b34500e24607a76ff2e5377fc5",
+    "upstream_tree": "7f3394f71441abec6b9d810093943064969cb8b5",
+    "upstream_url": "https://github.com/composefs/composefs-rs"
+  },
+  "format": 1,
+  "kind": "darling-composefs-source-fd-local-helper",
+  "logs": {
+    "composefs-strict-build-corrected.log": {
+      "bytes": 301,
+      "sha256": "89d9b22913b581cb8905ff415adbfd80278141c87c7d0df7f698fdd870b015a9"
+    },
+    "composefs-strict-build.log": {
+      "bytes": 3940,
+      "sha256": "0de7979e1a0140cdaff7e8043eef4bd360950f0a8bca2c25a73129fd462d4649"
+    },
+    "composefs-strict-unit-tests-corrected.log": {
+      "bytes": 1822,
+      "sha256": "1554f93490a0b1621710108b6a67c50b44333c0652e718dcbd1c6217926716b7"
+    },
+    "composefs-strict-unit-tests.log": {
+      "bytes": 8725,
+      "sha256": "1258c04734a21b63a2c93e684543e9502ecae6b764bb1741457c2e321ed35c97"
+    },
+    "composefs-strict-unpatched-compile.log": {
+      "bytes": 2625,
+      "sha256": "1afd06c6d778a8eaa527ec75dba3396fa16b07dc3b27abee76e65cfcc65fb1e5"
+    }
+  },
+  "scope": {
+    "native_mount_executed": false,
+    "production_activation": false,
+    "production_startup_helper_installed": false,
+    "unchanged_sudo_qualified": false,
+    "upstream_tests": "four source selection/error route models and four existing diagnostic reader controls"
+  },
+  "source_files": {
+    "patches/LICENSE-MIT.composefs": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "patches/composefs-source-fd.json": "e5ec9e8bc924ef39f8faf88cf2aaab2c0951bde28faf15a2583762d5a301429a",
+    "patches/composefs-source-fd.patch": "1bf1400544a9b124b9024654d87e04a6e51c4ea04cb85873d2b1c3c0056cc5d9",
+    "probe/Cargo.lock": "d63f9f64d199835764b473495224067f7e943612424694fb36955ef411ead42d",
+    "probe/Cargo.toml": "0ed18461fcc039c20f9badd8ee7b231e093a29af0c8daab7755841c51b11a432",
+    "probe/src/kernel.rs": "33a7d2950b5901d0fa3407303c1a4dd93fcd77aa13532455cebc4f243c000a3d",
+    "probe/src/main.rs": "1b1d15a5611439856e9b4cd1aa176d0361003ed8c6c76a8959039c97a5b7142e"
+  },
+  "status": "passed",
+  "toolchain": {
+    "archive_sha256": "cf0d1dc00dbccc0bc63ec0bdb3da8bafe3e969cb3fbfa36dc5e6205467a50fea",
+    "archive_url": "https://static.rust-lang.org/dist/rust-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+    "cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "official_sha256_verified": true,
+    "rustc_vv": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  }
+}

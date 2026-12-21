@@ -1,0 +1,43 @@
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/fork-reservation.hpp:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork_reservation_test.cpp:3:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/fork-reservation.hpp:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/fork-reservation.cpp:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+PASS a reservation cannot be created without its originating Process
+PASS both authority endpoints close on exec
+PASS matching requires the actual pinned pipe object
+PASS invalid descriptors and the read endpoint grant no authority
+PASS a duplicate holds the same authority
+PASS an unrelated pipe cannot consume a reservation
+PASS consumption requires a valid native PID
+PASS a registry-reported existing process is rejected before consumption
+PASS consumption delivers the immutable complete snapshot
+PASS successful consumption binds the authority to one native PID
+PASS a duplicate cannot replay or rebind a consumed authority
+PASS closing a consumed authority does not turn it into an abandoned one
+PASS missing taint state fails closed instead of becoming untainted
+PASS competing consumers have exactly one winner
+PASS an SCM_RIGHTS reference queued in the kernel keeps the snapshot alive
+PASS received authority is checked by object identity and received with CLOEXEC
+PASS a received writer retains the reservation
+PASS closing the last writer releases an unconsumed snapshot
+PASS abandonment is terminal and releases state only once
+PASS an undelivered reply still owns its queued authority
+PASS discarding an undelivered reply reclaims its authority
+PASS an inherited child writer survives closure of the parent's copy
+PASS the holder exits cleanly
+PASS child death closes the inherited authority without a timeout or PID lookup
+PASS one native child inherits all concurrent pending authorities: normal clients must close unrelated ones
+PASS the child forwarding inherited descriptors exits cleanly
+PASS a preexisting recipient can deliberately receive the same authority: FD possession does not prove parentage
+PASS the explicit delegation recipient exits cleanly
+OK (0 failures)

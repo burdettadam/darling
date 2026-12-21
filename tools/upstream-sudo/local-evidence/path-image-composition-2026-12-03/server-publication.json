@@ -1,0 +1,113 @@
+{
+  "base_tree": "a333fe4a590c992f2426696d2e338a6761ec4ff4",
+  "branch": "work/sudo-runtime-foundations",
+  "commit": "c5f028e79402a8155c0c9f30e13d1a9788228465",
+  "expected_tree": "3deda8ac262a08a05fe655ec08135db7e4be4b67",
+  "files": [
+    {
+      "bytes": 6540,
+      "mode": "100644",
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "sha": "edffd92514bda736b4d0773be0785c7efa16a8b4",
+      "sha256": "f023db193ece5916d0a6ea829a3cad4754393a67d1f9d6b94889c4d0725100a0"
+    },
+    {
+      "bytes": 985,
+      "mode": "100644",
+      "path": "internal-include/darlingserver/filesystem-path-context.hpp",
+      "sha": "0cb43631bcc43ebe2f5e95fd1e00ac5c95c6a496",
+      "sha256": "401d95a3a274609f788a4ced518a0c07fffbb3237480b07adc61495161b7d8cb"
+    },
+    {
+      "bytes": 2801,
+      "mode": "100644",
+      "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "sha": "49810f91dabe3b813500e1ad1d7145fa8771e659",
+      "sha256": "b475ad3fe170747d4d864d364e3590b83e409dbcf33f5a97fcbdbdbb8a05b4e9"
+    },
+    {
+      "bytes": 46543,
+      "mode": "100644",
+      "path": "src/filesystem-authority.cpp",
+      "sha": "ab94d5a4122d3bad3c7a95075c2ecdbe03273b86",
+      "sha256": "b6faf02ca9728c75c47662475df188e27bfa82f716c6d7260e4d33533d99b9f6"
+    },
+    {
+      "bytes": 825,
+      "mode": "100644",
+      "path": "src/filesystem-path-context.cpp",
+      "sha": "ee86d55d1c07f76bff932df159703dec94f278c1",
+      "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158"
+    },
+    {
+      "bytes": 8199,
+      "mode": "100644",
+      "path": "src/filesystem-path-resolver.cpp",
+      "sha": "6647f3274fd01f3ab300be55c936d12267b6b94c",
+      "sha256": "7751d90699e812073c8743a027d48fd635b40595646de89183d4a9ee78fd7bb6"
+    },
+    {
+      "bytes": 34764,
+      "mode": "100644",
+      "path": "tests/CMakeLists.txt",
+      "sha": "c2e3518facc258ae57613900ebac4734da3a31d3",
+      "sha256": "a5ea0fe2edb40d0f6814263626111f2cb8ac18ac34ca4283f999e2797f891f95"
+    },
+    {
+      "bytes": 10094,
+      "mode": "100644",
+      "path": "tests/filesystem-path-results.json",
+      "sha": "e1df087c702462c7a80aea92a558b6349271c741",
+      "sha256": "db6dbf13cf8821f7f45003bf792a5fd39e88eb2db488d665d6f7993b6d9c91c1"
+    },
+    {
+      "bytes": 13979,
+      "mode": "100644",
+      "path": "tests/filesystem-path.md",
+      "sha": "5ba8008b1768cfd9c6466bf276889d27ebabdb70",
+      "sha256": "f2069a624a6322c6f06184d1f32098406d49fd280b817ab3a4ce065058e39190"
+    },
+    {
+      "bytes": 11147,
+      "mode": "100644",
+      "path": "tests/host/filesystem_path_context_test.cpp",
+      "sha": "8311314a6c3409a8af648d80c3a77d59e3bb8c54",
+      "sha256": "7f01e6654be1187098c5a438ca924339d95830c7d02e5e33dc6308aff54d2609"
+    },
+    {
+      "bytes": 22251,
+      "mode": "100644",
+      "path": "tests/host/filesystem_path_resolver_test.cpp",
+      "sha": "470e421543200524e32596f2139fd1782395e11c",
+      "sha256": "912e2e548a070ee5774176a23d11dc266dba84294e16dc437cea8f2a19d9cace"
+    },
+    {
+      "bytes": 983,
+      "mode": "100644",
+      "path": "tests/host/filesystem_path_support.hpp",
+      "sha": "be6e88f33ff8f4950b8a07701cfcc5911022eeb8",
+      "sha256": "d3ce09c547ca5bba0e7a0132c42cbc8ce7d71f9ee4912e61fbf4ed0ead8358dd"
+    },
+    {
+      "bytes": 1205,
+      "mode": "100755",
+      "path": "tests/run-filesystem-path.sh",
+      "sha": "02287fdac88afdd4a61bcdf5329855187398afc2",
+      "sha256": "532f4da8b4c576ae8b0e163a1ebd67c44470d4d4001f53bb0855e763966fa296"
+    },
+    {
+      "bytes": 21660,
+      "mode": "100755",
+      "path": "tests/run-host.sh",
+      "sha": "fd9b6652726c2aea6ad8e01bdd829a807feaba06",
+      "sha256": "79b62d352e59f91ad21ffb7b583dea9d3726580a762dc69547682846f6f46b94"
+    }
+  ],
+  "manifest_sha256": "dc012a8871c3b9daa06d6f5e35b6d62055045ff77873c14505bb672b50c8706c",
+  "old_head": "46ca29cc770a4b3866ac5b885e122ad2891343f2",
+  "payload": "/workspace/scratch/4f20db6481f9/filesystem-path-publish-prepared-tree-payload.json",
+  "published_utc": "2026-12-03T14:46:21.118016+00:00",
+  "repository": "burdettadam/darlingserver",
+  "repository_local": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "review": "Independent read-only review approved the exact14-file freeze;157 path controls and204 unchanged authority controls; production activation remains EOPNOTSUPP."
+}

@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-12-03 12:41:34 UTC",
+  "read_only": true,
+  "repository": "burdettadam/darling",
+  "refs": [
+    {
+      "ref": "refs/heads/integration/sudo-replacement",
+      "sha": "c5a461469684328fa5fb47a4b9c9c4e192cbf0ba",
+      "url": "https://api.github.com/repos/burdettadam/darling/git/refs/heads/integration/sudo-replacement"
+    },
+    {
+      "ref": "refs/heads/fix/sudo-command-listing-path-iteration",
+      "sha": "e90c7efd507719a14f83a31f6870991bb04a01ad",
+      "url": "https://api.github.com/repos/burdettadam/darling/git/refs/heads/fix/sudo-command-listing-path-iteration"
+    }
+  ],
+  "matches_preserved_values": true
+}

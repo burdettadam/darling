@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="3"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="1"
+	timestamp="2026-12-03T17:55:32"
+	>
+	<testcase name="mldr_xnu_exec_transition" classname="mldr_xnu_exec_transition" time="0.776325" status="run">
+		<properties/>
+		<system-out>SOURCE /workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c sha256=b704beb12737faa0135897549660b0e4c36f8f41ad6ae08cb2ad01a7a4226188 protocol_adapter=3
+PASS an absent or unsupported protocol version is rejected
+PASS version rejection precedes image opening, listener creation and checkout
+PASS an absent or unsupported protocol version is rejected
+PASS version rejection precedes image opening, listener creation and checkout
+PASS an absent or unsupported protocol version is rejected
+PASS version rejection precedes image opening, listener creation and checkout
+PASS an absent or unsupported protocol version is rejected
+PASS version rejection precedes image opening, listener creation and checkout
+PASS loader-path RPC error is returned through the errno boundary
+PASS loader-path failure creates no executable or checkout descriptors
+PASS an oversized reported loader path is rejected before checkout
+PASS a managed invocation ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="xnu_credential_pairs_client" classname="xnu_credential_pairs_client" time="1.01226" status="run">
+		<properties/>
+		<system-out>CREDENTIAL_PAIRS_ROUTE_RESULT entries=2 source_bound=1 guest_executed=0
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in the correct wire positions
+PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+PASS: both pair operands retain all 32 bits in t...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="xnu_process_info_credentials" classname="xnu_process_info_credentials" time="0.248417" status="run">
+		<properties/>
+		<system-out>PASS: short process info reports six distinct target IDs
+PASS: target identity is checked before and after native metadata reads
+PASS: 64-bit short process info uses the public LP64 flag without marking the process exiting
+PASS: 32-bit short process info clears both public LP64 and exit flags
+PASS: later queries observe committed changes instead of caller-cached IDs
+PASS: registered PID replacement during a native read cannot combine targets
+PASS: observer permission errors propagate without substituting caller IDs
+PASS: an unavailable target is not presented with plausible cached IDs
+PASS: server identity does not bypass native metadata availability
+PASS: the short public record still requires sufficient buffer space
+PASS: a null public output pointer fails before projection
+PASS: full BSD info reports the target credentials through its existing short-info route
+PASS: full BSD info rejects registered replacement during its additional stat read
+PASS: combined task/BSD info projects all six target IDs
+PASS: co...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>

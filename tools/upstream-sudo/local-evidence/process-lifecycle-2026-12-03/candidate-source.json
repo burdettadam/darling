@@ -1,0 +1,77 @@
+{
+  "base": "b29c2f45acc64e306f4753814829a24d3c818f01",
+  "files": {
+    "internal-include/darlingserver/filesystem-process-state.hpp": {
+      "sha256": "5f54b3bac32bdef103633678f6fd71b83055b5ebaa5e6940763a01c9f140974b",
+      "bytes": 2567
+    },
+    "internal-include/darlingserver/fork-reservation.hpp": {
+      "sha256": "87be7e883da34a48c6d85ce73c8c237148395424ae3808f203755df39d7cfc54",
+      "bytes": 5827
+    },
+    "internal-include/darlingserver/process.hpp": {
+      "sha256": "8b137e0a9711fcff7db7a4e8feb1733e66a31e505547fcbd8877b8a441f653a2",
+      "bytes": 28106
+    },
+    "src/fork-reservation.cpp": {
+      "sha256": "03b08e0797e11667720c536bc54b94c5eab6e94e27600d691c5a1ff4ce394b87",
+      "bytes": 7538
+    },
+    "src/process-filesystem.cpp": {
+      "sha256": "9eb4ca563519feecc96ac7bd50d40b84d06dd4b0ee796a7db7f9b01023cb477a",
+      "bytes": 33881
+    },
+    "src/process-fork.cpp": {
+      "sha256": "58c6df0e8e888b3cfe494945e63a5d9478181e9a434ae959d3e4238acc384584",
+      "bytes": 1941
+    },
+    "src/process.cpp": {
+      "sha256": "3e792c778bbd35aa88cec805272c9c1a793b2a00c1a344fdaa259ae6ae2c7e31",
+      "bytes": 64536
+    },
+    "tests/CMakeLists.txt": {
+      "sha256": "3922f8aba795bad561afe1ab1e9ed6f3e79a7f18535e91d4c5f34ef3d8e5a703",
+      "bytes": 44445
+    },
+    "tests/fork-reservation.md": {
+      "sha256": "6fdfe22f5233084177e0c57913417ea71bd6d0c2bdc11ad96a549bf635387ef1",
+      "bytes": 21104
+    },
+    "tests/host/exec_attempts_test.cpp": {
+      "sha256": "c03664f748a206529476195ecf4d21409113cc3e4a7c4bf579958fd42db0abe1",
+      "bytes": 72431
+    },
+    "tests/host/fork-stubs/darlingserver/process.hpp": {
+      "sha256": "9cf3eb0d87eb61be2932074170e52092e8902c0015272e765028b47a90718974",
+      "bytes": 848
+    },
+    "tests/host/process-filesystem-stubs/darlingserver/process.hpp": {
+      "sha256": "8e62d63bf122f71cd170a27c3815ac066affaeadc1dbd534cb9eec1ff93b7af8",
+      "bytes": 3980
+    },
+    "tests/host/process-filesystem-stubs/darlingserver/thread.hpp": {
+      "sha256": "7a993a78bdf9d44c41fa4cfa9fe699c344e713cea8b1daddb037af7dd0901e57",
+      "bytes": 750
+    },
+    "tests/host/process_filesystem_test.cpp": {
+      "sha256": "34d4d1f20bb92f88e23c38ab5f79a0557bfbadbac79aa51df9734c2c07dd632e",
+      "bytes": 66608
+    },
+    "tests/process-filesystem.md": {
+      "sha256": "28549f1caf3255b6ea79dbe8a69a4e3c6d7dc342db29535ab1c96db3af387222",
+      "bytes": 15787
+    },
+    "tests/run-open-file-description.sh": {
+      "sha256": "c5d760b16d223e469b9047b7a505e4b4cc1b3cab784d95f084aca4ac9b4b2f0d",
+      "bytes": 2201
+    },
+    "tests/run-process-filesystem.sh": {
+      "sha256": "0eba60046ca6bb62cb338eff3778c6dc1e5894ecf189a50ee1a15cde579c9c2a",
+      "bytes": 2494
+    },
+    "tests/host/process-filesystem-lifecycle-inc.sh": {
+      "sha256": "f2e93c176f31e9c8996118493e7d38ef14889b11d4a22b8b361b5f5fd53d0c10",
+      "bytes": 389
+    }
+  }
+}

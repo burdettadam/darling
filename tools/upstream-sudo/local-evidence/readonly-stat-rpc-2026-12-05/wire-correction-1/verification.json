@@ -1,0 +1,71 @@
+{
+  "run": 47590169820,
+  "attempt": 1,
+  "job": 145894441790,
+  "root": "6432644c46b3b6f21b43f0d03a62d5822bf73522",
+  "root_tree": "387c2b96d10f62057d388ff6472020ad0fcad385",
+  "server": "fc29c53268c02e11755b32c2b25292573508653d",
+  "conclusion": "failure",
+  "checks": {
+    "generator": [
+      13,
+      13
+    ],
+    "protocol": [
+      394,
+      394
+    ],
+    "no_cloexec": [
+      7,
+      7
+    ],
+    "dispatch": [
+      176,
+      176
+    ],
+    "queue": [
+      24,
+      24
+    ]
+  },
+  "blocker": "legacy extracted registration fixture: fortified libc warns about unchanged acknowledgment write, promoted by -Werror",
+  "decoded_log_utf8_bytes": 86264,
+  "job_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Materialize exact Server source",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actual generated protocol and dispatch controls",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Verify unchanged sources",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "corrected_server": "0ba642411f666eecd71aee726eb47a6e26b123e9"
+}

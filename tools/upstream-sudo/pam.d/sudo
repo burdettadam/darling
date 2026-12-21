@@ -1,0 +1,8 @@
+# Darling's production sudo policy. Account data comes from OpenDirectory.
+# Required modules propagate authentication, account and accounting failures.
+# Password changes are unsupported by this service. pam_uwtmp accounts for a
+# supplied terminal; it does not create nonterminal or launchd session state.
+auth required /usr/lib/pam/pam_opendirectory.so.2
+account required /usr/lib/pam/pam_opendirectory.so.2
+password required /usr/lib/pam/pam_deny.so.2
+session required /usr/lib/pam/pam_uwtmp.so.2

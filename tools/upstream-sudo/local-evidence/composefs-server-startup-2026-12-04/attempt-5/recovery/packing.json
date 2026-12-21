@@ -1,0 +1,110 @@
+{
+  "actions": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/pack-server-inventory.py",
+        "pack",
+        "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-framing-evidence/server-startup/build-inventory.json",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/local-evidence/composefs-server-startup-2026-12-04/attempt-5/server-startup/build-inventory-chunks"
+      ],
+      "exit_code": 0,
+      "observation": {
+        "action": "pack",
+        "chunks": 30,
+        "file": {
+          "bytes": 1938096,
+          "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+        },
+        "format": 1,
+        "independent_reference_matched": false
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/pack-server-inventory.py",
+        "verify",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/local-evidence/composefs-server-startup-2026-12-04/attempt-5/server-startup/build-inventory-chunks",
+        "--expected-bytes",
+        "1938096",
+        "--expected-sha256",
+        "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+      ],
+      "exit_code": 0,
+      "observation": {
+        "action": "verify",
+        "chunks": 30,
+        "file": {
+          "bytes": 1938096,
+          "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+        },
+        "format": 1,
+        "independent_reference_matched": true
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/pack-server-inventory.py",
+        "reassemble",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/local-evidence/composefs-server-startup-2026-12-04/attempt-5/server-startup/build-inventory-chunks",
+        "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-publication-reassembled.json",
+        "--expected-bytes",
+        "1938096",
+        "--expected-sha256",
+        "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+      ],
+      "exit_code": 0,
+      "observation": {
+        "action": "reassemble",
+        "chunks": 30,
+        "file": {
+          "bytes": 1938096,
+          "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+        },
+        "format": 1,
+        "independent_reference_matched": true
+      }
+    }
+  ],
+  "byte_for_byte_equal_to_original": true,
+  "chunk_count": 30,
+  "elapsed_seconds": 0.871,
+  "format": 1,
+  "helper": {
+    "bytes": 10717,
+    "path": "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/pack-server-inventory.py",
+    "sha256": "bcc784ec0eff0396252fca339e5ed4920ecba6172a4373a0dc85bd621243aa7b"
+  },
+  "helper_unchanged": true,
+  "independent_reference": {
+    "bytes": 1938096,
+    "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+  },
+  "independent_reference_origin": "guest-input.json server_startup.build_inventory and original build-receipt.json",
+  "index": {
+    "bytes": 5455,
+    "sha256": "26b6bbf756bb06a04fa0532ed92dbaced17d1d59b768501c824923e33f08b6a8"
+  },
+  "kind": "ci5-lossless-inventory-publication",
+  "log": {
+    "bytes": 582,
+    "sha256": "b9f6378d52bc8e6d595a058628fdab0ef1ee70f980242908113893f8c4255708"
+  },
+  "maximum_chunk_bytes": 65536,
+  "native_execution": false,
+  "original_inventory_unchanged": true,
+  "qualification_added": false,
+  "reassembled": {
+    "bytes": 1938096,
+    "path": "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-publication-reassembled.json",
+    "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+  }
+}

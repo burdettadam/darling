@@ -1,0 +1,316 @@
+{
+  "files": {
+    "baseline-helper-commands.jsonl": {
+      "bytes": 9940,
+      "sha256": "b914bff7689fb12bb3487d29cd901184a0fe09dacceb3b0f800663e23c61c52e"
+    },
+    "baseline-helper.log": {
+      "bytes": 13300,
+      "sha256": "ebf84d550b40034f8c322c067ea724ba79adbdfe04c22856cdcc264d4bdaf73b"
+    },
+    "baseline-source/cmake/darling_framework.cmake": {
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    "baseline-source/src/frameworks/CMakeLists.txt": {
+      "bytes": 7351,
+      "sha256": "0a3b9973588e609819012802b132babce5c2a32267184206565ab3fa874545c4"
+    },
+    "baseline-source/src/frameworks/System/CMakeLists.txt": {
+      "bytes": 719,
+      "sha256": "9873b82261d4df1be26a492f33c9549b09dc96eec9ccd0bdf94c4139354dc794"
+    },
+    "baseline-source/src/frameworks/System/Info.plist": {
+      "bytes": 594,
+      "sha256": "cb6a4f756d9e2f4e5b7b2c2f0fea7ca24c91f5c178e7034bc5a27f40d98f7dbf"
+    },
+    "baseline-system-commands.jsonl": {
+      "bytes": 1811,
+      "sha256": "59ad9a2227b39cd802343a4a46502f74cdccf68bc8d686a0a01206464afbf872"
+    },
+    "baseline-system.log": {
+      "bytes": 2135,
+      "sha256": "10bd055e1e1c2072828cadebca1a8867d33f968656a979f638584a62344f07b5"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/envelope-refusal.json": {
+      "bytes": 1021,
+      "sha256": "495b5c6b6d51e98b9428b306adc236a1bf6b36d672d88acfa3a65b1c9f0ce2b8"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/CMakeLists.txt": {
+      "bytes": 10449,
+      "sha256": "065d89445a0c5470268cd04d0dc304d102537e88da78c0e7b0c5ce4d4733bb13"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/AE/CMakeLists.txt": {
+      "bytes": 306,
+      "sha256": "94bd2292c66d128259a407327e01df45612e21dc303bd3d5a626ebea50dc32ef"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/CarbonCore/CMakeLists.txt": {
+      "bytes": 330,
+      "sha256": "a038f89d4d84960379c80e28673192d95f9f32e8f21acfd0cde555ec25d1ed70"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/DictionaryServices/CMakeLists.txt": {
+      "bytes": 318,
+      "sha256": "61992eae293bfb40f1f1eb87e7386cbc79d108ccf6c8fa113a7678c91f0a8ce7"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/FSEvents/CMakeLists.txt": {
+      "bytes": 274,
+      "sha256": "d6420af18ed9db218d2b8da082b147f55c036a5cadf38220491da6f7a0f4dd57"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/LaunchServices/CMakeLists.txt": {
+      "bytes": 557,
+      "sha256": "2171204cdb0120d66af95e6e68ab2c84dcb82a0b75c20a686ac97db243a11876"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/Metadata/CMakeLists.txt": {
+      "bytes": 291,
+      "sha256": "cbf84303a1b1bd219fdfc713e09d355db00e6017e70e039b4ee11b11e8cc91e2"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/OSServices/CMakeLists.txt": {
+      "bytes": 245,
+      "sha256": "e5a0ca733771535e64bb01a607b0c348f7c396942fb2e7575df7a9b9908b546e"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/SearchKit/CMakeLists.txt": {
+      "bytes": 310,
+      "sha256": "d4f280f277165293c7270698250dac0cd1f581cfb54f6dabba76d859dbbf2378"
+    },
+    "bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/SharedFileList/CMakeLists.txt": {
+      "bytes": 272,
+      "sha256": "17133b0a99fca79b7449f1fbc2673770b6722ab81736972880d9f58dbe0dd129"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/envelope-receipt.json": {
+      "bytes": 1103,
+      "sha256": "fb0e65d78f9e36f4342ae783f2fac16a88381a4d083cd32be915c13aae53f5af"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/CMakeLists.txt": {
+      "bytes": 10449,
+      "sha256": "065d89445a0c5470268cd04d0dc304d102537e88da78c0e7b0c5ce4d4733bb13"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/AE/CMakeLists.txt": {
+      "bytes": 306,
+      "sha256": "94bd2292c66d128259a407327e01df45612e21dc303bd3d5a626ebea50dc32ef"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/CarbonCore/CMakeLists.txt": {
+      "bytes": 330,
+      "sha256": "a038f89d4d84960379c80e28673192d95f9f32e8f21acfd0cde555ec25d1ed70"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/DictionaryServices/CMakeLists.txt": {
+      "bytes": 318,
+      "sha256": "61992eae293bfb40f1f1eb87e7386cbc79d108ccf6c8fa113a7678c91f0a8ce7"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/FSEvents/CMakeLists.txt": {
+      "bytes": 274,
+      "sha256": "d6420af18ed9db218d2b8da082b147f55c036a5cadf38220491da6f7a0f4dd57"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/LaunchServices/CMakeLists.txt": {
+      "bytes": 557,
+      "sha256": "2171204cdb0120d66af95e6e68ab2c84dcb82a0b75c20a686ac97db243a11876"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/Metadata/CMakeLists.txt": {
+      "bytes": 291,
+      "sha256": "cbf84303a1b1bd219fdfc713e09d355db00e6017e70e039b4ee11b11e8cc91e2"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/OSServices/CMakeLists.txt": {
+      "bytes": 245,
+      "sha256": "e5a0ca733771535e64bb01a607b0c348f7c396942fb2e7575df7a9b9908b546e"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/SearchKit/CMakeLists.txt": {
+      "bytes": 310,
+      "sha256": "d4f280f277165293c7270698250dac0cd1f581cfb54f6dabba76d859dbbf2378"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/SharedFileList/CMakeLists.txt": {
+      "bytes": 272,
+      "sha256": "17133b0a99fca79b7449f1fbc2673770b6722ab81736972880d9f58dbe0dd129"
+    },
+    "bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/image.json": {
+      "bytes": 448,
+      "sha256": "b5c5b8a93f2ab248d4a11f87fc435c075aedbfddad3f7164418d6b682030589c"
+    },
+    "final-commands.jsonl": {
+      "bytes": 88401,
+      "sha256": "980ab1e087ed7d554b313c0584ecdd880e084ca8ce63cd49528c4c7c25627e86"
+    },
+    "final-source-after.json": {
+      "bytes": 4751,
+      "sha256": "9f9871eb22a92bd17ceb54174805c516ff135183c6736d535cbdb83f25d36d8d"
+    },
+    "final-source-before.json": {
+      "bytes": 4751,
+      "sha256": "9f9871eb22a92bd17ceb54174805c516ff135183c6736d535cbdb83f25d36d8d"
+    },
+    "final.log": {
+      "bytes": 2620,
+      "sha256": "9dbd283715e8dd008271110dde5607cef370cef050ff36f29c3918111533a371"
+    },
+    "first-driver.py": {
+      "bytes": 23845,
+      "sha256": "f4a86bc1813b4fbb684b8c207184ed14fd2dd84d3aa241e4b36488c6cb24c9ec"
+    },
+    "first-run.log": {
+      "bytes": 2508,
+      "sha256": "f93f05434fe0b31eff3551641998e1f6f0ea1d11d98ef3320269237b921f76f0"
+    },
+    "first-source.json": {
+      "bytes": 4915,
+      "sha256": "9528d1658045eeb5a81570cbbdf149b53ee19433333e6cd81298954714ec8b0d"
+    },
+    "installs/test_actual_system_framework_and_roots_install_only_core/1-core/metadata/core.json": {
+      "bytes": 1571,
+      "sha256": "c5fd517d2489ad2fe4d9aba611c6a55e979a3d577fa205573bdecc45a6c3a689"
+    },
+    "installs/test_actual_system_framework_and_roots_install_only_core/1-core/parent-alias-actions.json": {
+      "bytes": 215,
+      "sha256": "42f5f107b6fcbe64c5d27db85e6694b59f8678ad381d13ecc7974cee85a4e722"
+    },
+    "installs/test_actual_system_framework_and_roots_install_only_core/2-cli_gui_common/parent-alias-actions.json": {
+      "bytes": 215,
+      "sha256": "42f5f107b6fcbe64c5d27db85e6694b59f8678ad381d13ecc7974cee85a4e722"
+    },
+    "installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/declarations.json": {
+      "bytes": 325,
+      "sha256": "3d1bbc5c6c3ef157e111d7329b4654673efc24a52bbc175cbddeb46c18de74ed"
+    },
+    "installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/metadata/cli_gui_common.json": {
+      "bytes": 13816,
+      "sha256": "d917d88cb8516a3d08d5592559b19adfac8a9fe5ab3ed51299d53e499542b5c3"
+    },
+    "installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/metadata/core.json": {
+      "bytes": 1723,
+      "sha256": "e3286c3e8d51e4ce5a8159bb4dc1c90e80905b39e98beafdf164246b3ab8538a"
+    },
+    "installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/metadata/generation.manifest": {
+      "bytes": 196,
+      "sha256": "04bdfee9e2da28b416c64acc10c65fb8e44f6d4e80615a567caa3bc6cdf56db3"
+    },
+    "installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/metadata/payloads.manifest": {
+      "bytes": 3824,
+      "sha256": "5304f92b5c3e301ae3dc763a5bb9b2147258448218413fb4a979cb1bd977821c"
+    },
+    "installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/parent-alias-actions.json": {
+      "bytes": 947,
+      "sha256": "bb5ae250e1c403da4d2d5461972c3fe8af9b0feee4d5ce491082f898395e920c"
+    },
+    "installs/test_component_selected_children_do_not_install_or_declare_parent_objects/1-core/metadata/core.json": {
+      "bytes": 1181,
+      "sha256": "6e2e6b29c42f1dcbd70055d78f0206d737ddb16864b019fa3a980ebeb24d8b9c"
+    },
+    "installs/test_component_selected_children_do_not_install_or_declare_parent_objects/1-core/parent-alias-actions.json": {
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    "installs/test_component_selected_children_do_not_install_or_declare_parent_objects/2-gui/metadata/gui.json": {
+      "bytes": 1978,
+      "sha256": "a53e12d13a8f2dbc6ee03849606f7e75a5712f16223aa5a201b58ce902018a49"
+    },
+    "installs/test_component_selected_children_do_not_install_or_declare_parent_objects/2-gui/parent-alias-actions.json": {
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    "installs/test_exact_coreservices_calls_have_one_parent_owner_and_generated_resources/1-cli_gui_common/metadata/cli_gui_common.json": {
+      "bytes": 13816,
+      "sha256": "d917d88cb8516a3d08d5592559b19adfac8a9fe5ab3ed51299d53e499542b5c3"
+    },
+    "installs/test_exact_coreservices_calls_have_one_parent_owner_and_generated_resources/1-cli_gui_common/parent-alias-actions.json": {
+      "bytes": 796,
+      "sha256": "fedfc1e193319e2926878668a3c5571db9d6f057c6c1a69f16d5335ddabfdb6f"
+    },
+    "installs/test_exact_coreservices_calls_have_one_parent_owner_and_generated_resources/2-core/parent-alias-actions.json": {
+      "bytes": 796,
+      "sha256": "fedfc1e193319e2926878668a3c5571db9d6f057c6c1a69f16d5335ddabfdb6f"
+    },
+    "installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/declarations.json": {
+      "bytes": 325,
+      "sha256": "3d1bbc5c6c3ef157e111d7329b4654673efc24a52bbc175cbddeb46c18de74ed"
+    },
+    "installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/metadata/cli_gui_common.json": {
+      "bytes": 13816,
+      "sha256": "d917d88cb8516a3d08d5592559b19adfac8a9fe5ab3ed51299d53e499542b5c3"
+    },
+    "installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/metadata/core.json": {
+      "bytes": 1723,
+      "sha256": "e3286c3e8d51e4ce5a8159bb4dc1c90e80905b39e98beafdf164246b3ab8538a"
+    },
+    "installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/metadata/generation.manifest": {
+      "bytes": 196,
+      "sha256": "04bdfee9e2da28b416c64acc10c65fb8e44f6d4e80615a567caa3bc6cdf56db3"
+    },
+    "installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/metadata/payloads.manifest": {
+      "bytes": 3824,
+      "sha256": "5304f92b5c3e301ae3dc763a5bb9b2147258448218413fb4a979cb1bd977821c"
+    },
+    "installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/parent-alias-actions.json": {
+      "bytes": 947,
+      "sha256": "bb5ae250e1c403da4d2d5461972c3fe8af9b0feee4d5ce491082f898395e920c"
+    },
+    "installs/test_legacy_children_keep_unowned_parent_install_behavior/1-all/metadata/generation.manifest": {
+      "bytes": 110,
+      "sha256": "c6e847bf8d372329d228ed953399a1841c7c07228eff599774454bd81dafe265"
+    },
+    "installs/test_legacy_children_keep_unowned_parent_install_behavior/1-all/metadata/gui.json": {
+      "bytes": 1978,
+      "sha256": "a53e12d13a8f2dbc6ee03849606f7e75a5712f16223aa5a201b58ce902018a49"
+    },
+    "installs/test_legacy_children_keep_unowned_parent_install_behavior/1-all/parent-alias-actions.json": {
+      "bytes": 64,
+      "sha256": "6ee3ce78d94e433cece94142c2507c068bf6268446fa6e8343e084cc1f7db4f9"
+    },
+    "installs/test_legacy_children_keep_unowned_parent_install_behavior/2-core/parent-alias-actions.json": {
+      "bytes": 64,
+      "sha256": "6ee3ce78d94e433cece94142c2507c068bf6268446fa6e8343e084cc1f7db4f9"
+    },
+    "installs/test_multiple_parent_versions_have_one_current_alias_owner/1-all/metadata/core.json": {
+      "bytes": 1518,
+      "sha256": "e1277ecd0dc7eb9e8b1471b0b98f414dfd3c967f23009509bedf5bb919de2dcb"
+    },
+    "installs/test_multiple_parent_versions_have_one_current_alias_owner/1-all/metadata/generation.manifest": {
+      "bytes": 185,
+      "sha256": "0cd3a2e895372418d1608cdc347ca1710e0e0e83442215aa1c693fbb826a0c38"
+    },
+    "installs/test_multiple_parent_versions_have_one_current_alias_owner/1-all/metadata/gui.json": {
+      "bytes": 1978,
+      "sha256": "321e967acf1440375fa4e534499dd6fba408c43b09526a0373cbdb2eb76f4410"
+    },
+    "installs/test_multiple_parent_versions_have_one_current_alias_owner/1-all/parent-alias-actions.json": {
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    "installs/test_no_install_child_stays_separate_from_parent_ownership/1-all/metadata/core.json": {
+      "bytes": 1181,
+      "sha256": "6e2e6b29c42f1dcbd70055d78f0206d737ddb16864b019fa3a980ebeb24d8b9c"
+    },
+    "installs/test_no_install_child_stays_separate_from_parent_ownership/1-all/metadata/generation.manifest": {
+      "bytes": 111,
+      "sha256": "21831e2be69a1593e305a728d13afe4be602369184e27c9b3cb9addde1af750d"
+    },
+    "installs/test_no_install_child_stays_separate_from_parent_ownership/1-all/parent-alias-actions.json": {
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    "installs/test_no_install_child_stays_separate_from_parent_ownership/2-gui/parent-alias-actions.json": {
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    "installs/test_owner_defaults_to_the_child_install_component_only_when_it_matches/1-gui/metadata/gui.json": {
+      "bytes": 1320,
+      "sha256": "5f9f7b7a9458630da7347a42a97ffaf257feda7cd372f0e5a2ba3a8af761f4fd"
+    },
+    "installs/test_owner_defaults_to_the_child_install_component_only_when_it_matches/1-gui/parent-alias-actions.json": {
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    "review.json": {
+      "bytes": 7371,
+      "sha256": "4777c5da7d8e4c52da174f6ff39d4b11143451ed0372a283301b47b8c3157365"
+    },
+    "run-evidence.py": {
+      "bytes": 7358,
+      "sha256": "254247687737adf78b6276d685e03aafe11d978530fd2719a43b01c648723e18"
+    },
+    "setup-error.txt": {
+      "bytes": 262,
+      "sha256": "6a73de38d91f22ff987fb14d87f5ea7b309c576d4bf493fd24d29bc3cf978778"
+    },
+    "test-results.json": {
+      "bytes": 1342,
+      "sha256": "acecfe96d540366c34b2daeb4bdafeb754bd625016f084e1944ce29eee1cf9ae"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+F
+======================================================================
+FAIL: test_source_symlink_and_selected_generated_kind_are_rejected (__main__.CertificateArchive.test_source_symlink_and_selected_generated_kind_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-certificate-archive.py", line 281, in test_source_symlink_and_selected_generated_kind_are_rejected
+    self.configure(expect=False)
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-certificate-archive.py", line 139, in configure
+    return self.fixture.configure(body, minimum='3.14', expect=expect,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 98, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for one of the modules 'openssl'
+-- Found Python3: /usr/bin/python3.13 (found suitable version "3.13.5", minimum required is "3.7") found components: Interpreter
+-- Configuring done (3.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/79e0bb195ad2/certificate-archive-evidence/directory-before/fixture-ydw2wvet/project-2/build
+
+
+----------------------------------------------------------------------
+Ran 1 test in 4.533s
+
+FAILED (failures=1)

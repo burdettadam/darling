@@ -1,0 +1,10 @@
+{
+  "omitted_temporary_source": [
+    {
+      "name": "native-thread-diagnosis.cpp",
+      "sha256": "71c5f7d1ae47afcb604eff010fab62101c7b2bd99451f0a0dcf7f0d58cc83e16",
+      "retained_original": "/workspace/scratch/79e0bb195ad2/remaining-startup-evidence/compact/native-thread-diagnosis.cpp"
+    }
+  ],
+  "reason": "Keep temporary diagnostic code out of final commits; original stdout and hashes remain."
+}

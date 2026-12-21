@@ -84,6 +84,11 @@ enum launcher_server_check launcherOpenRootlessNamespaces(int procfd, const stru
 int launcherFindPrefixServer(const char* procPath, const char* prefix, uid_t uid,
 	const char* serverPath, pid_t* pid);
 
+// Like launcherFindPrefixServer(), for a darlingserver whose prefix, however it was spelt, has the
+// work directory ("<prefix>.workdir", not followed if a link) that workdir describes.
+int launcherFindWorkdirServer(const char* procPath, const struct stat* workdir, uid_t uid,
+	const char* serverPath, pid_t* pid);
+
 // Whether a Linux status file describes a process that is the first process
 // (pid 1) of a pid namespace below the one the status was read in, that is,
 // its NSpid line has more than one entry and the last is 1.
@@ -105,6 +110,14 @@ int launcherFindOrphanedInit(const char* procPath, const char* prefix, uid_t uid
 bool launcherServerCommandLineMatchesPrefix(const char* cmdline, size_t length,
 	const char* prefix);
 
+// The prefix argument of such a command line, or NULL when it has another shape.
+const char* launcherServerCommandLinePrefix(const char* cmdline, size_t length,
+	size_t* prefixLength);
+
+// Whether the prefix argument of a darlingserver command line names the work directory that workdir describes.
+bool launcherServerCommandLineMatchesWorkdir(const char* cmdline, size_t length,
+	const struct stat* workdir);
+
 // Extract the real uid from the Linux Uid status line. The real uid remains
 // the invoking user even while darlingserver temporarily has effective uid 0.
 bool launcherServerStatusRealUid(const char* status, size_t length, uid_t* uid);
@@ -119,5 +132,9 @@ bool launcherStatHasExited(const char* stat);
 // the container has no PID namespace of its own to end all its processes at once.
 // procPath is normally /proc and is injectable for host-side tests.
 int launcherCollectDescendants(const char* procPath, pid_t root, pid_t* out, size_t max);
+
+// Wait for the captured /proc/<pid> directory handles to exit under one
+// monotonic timeout. Negative entries denote processes already gone.
+bool launcherWaitForDescendants(const int* processFds, size_t count, unsigned timeoutMs);
 
 #endif

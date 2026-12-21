@@ -1,0 +1,23 @@
+{
+  "control": "test_capture_handle_obeys_native_abi_request_bound_without_retry",
+  "elapsed_seconds": 1.469,
+  "errors": 0,
+  "failures": 0,
+  "label": "corrected",
+  "log_sha256": "dd7eefa40dc23f32b07ff7c56aae262bd91930176e4e8c6310870e4f4baeddd5",
+  "observations": [
+    {
+      "abi_max_handle_bytes": 128,
+      "bytes": 4,
+      "calls": 1,
+      "errno": 0,
+      "flags": 4096,
+      "record_cap_bytes": 256,
+      "reported_bytes": 4,
+      "requested_bytes": 128
+    }
+  ],
+  "skips": 0,
+  "source_sha256": "45f0d5d98fd191938437d8f39a5c0ff710c64e39573331519ad26c283d71625b",
+  "tests": 1
+}

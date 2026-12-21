@@ -22,15 +22,18 @@
 #import <IOSurface/IOSurfacePriv.h>
 #import <Foundation/Foundation.h>
 #import <IOKit/IOCFSerialize.h>
+#include "diag.h"
 #include "dmabuf.h"
 #include "gpubuffer.h"
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <os/log.h>
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <sys/file.h>
 #include <sys/fileport.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
@@ -51,6 +54,8 @@ static io_service_t g_surfaceService;
 // at dataOffset. The layout is the same for i386 and x86_64 processes.
 #define SHARED_MAGIC 0x49535246 // 'ISRF'
 #define SHARED_VERSION 3
+
+enum { kBulkAttachmentSize = 132 };
 
 enum
 {
@@ -95,12 +100,18 @@ struct SharedHeader
 	_Atomic uint32_t memoryProcesses;
 	// Not 0 once the IOSurface service keeps a GPU buffer for the surface.
 	_Atomic uint32_t hasGPUBuffer;
+	// Published after writing a property list outside the mapped planes.
+	// Older surfaces had zero-filled padding here.
+	_Atomic uint64_t attachmentsOffset;
+	// Bulk metadata occupies previously zeroed space in the header page.
+	uint8_t bulkAttachments[kBulkAttachmentSize];
 };
 
 _Static_assert(offsetof(struct SharedHeader, planes) == 40, "shared header layout");
 _Static_assert(offsetof(struct SharedHeader, cpuVersion) == 432, "shared header layout");
 _Static_assert(offsetof(struct SharedHeader, memoryProcesses) == 456, "shared header layout");
-_Static_assert(sizeof(struct SharedHeader) == 464, "shared header layout");
+_Static_assert(offsetof(struct SharedHeader, attachmentsOffset) == 464, "shared header layout");
+_Static_assert(offsetof(struct SharedHeader, bulkAttachments) == 472, "shared header layout");
 
 typedef struct
 {
@@ -129,6 +140,14 @@ typedef struct
 	// The planes exported as a DMA-BUF, or -1. Made on first request.
 	_Atomic int dmabuf;
 	bool dmabufTried;
+	// The DMA-BUFs of single planes after the first that start on a host
+	// page, or -1, and their sizes. Made on first request.
+	int planeDmabuf[MAX_PLANES];
+	uint64_t planeDmabufSize[MAX_PLANES];
+	bool planeDmabufTried[MAX_PLANES];
+	// Why there is no DMA-BUF after the export was tried: the step that failed
+	// (NULL while the export was skipped for alignment) and the host errno.
+	_IOSurfaceDMABufFailure dmabufFailure;
 	// The seed and the use count. Points into the mapping, or to memory
 	// owned by this object when there is no shared memory object.
 	struct SharedHeader* shared;
@@ -160,6 +179,13 @@ static void initState(ImplData* idata)
 	idata->dataOffset = 0;
 	idata->dmabuf = -1;
 	idata->dmabufTried = false;
+	for (int i = 0; i < MAX_PLANES; i++)
+	{
+		idata->planeDmabuf[i] = -1;
+		idata->planeDmabufSize[i] = 0;
+		idata->planeDmabufTried[i] = false;
+	}
+	idata->dmabufFailure = (_IOSurfaceDMABufFailure) { NULL, 0 };
 	idata->shared = NULL;
 	idata->registered = false;
 	idata->purgeability = kIOSurfacePurgeableNonVolatile;
@@ -169,10 +195,11 @@ static void initState(ImplData* idata)
 	idata->serviceID = 0;
 }
 
-// When the caller gives no element size, assume 4 bytes, the size of the
-// common 32-bit pixel formats, so that the allocation is never too small for
-// them.
-#define DEFAULT_BYTES_PER_ELEMENT 4
+// When the caller gives no element size, a surface has 1 byte per element,
+// whatever its pixel format: the pixel format does not select a size and does
+// not create planes. A caller that needs 4 bytes per element (BGRA, say) has
+// to pass kIOSurfaceBytesPerElement. This is what macOS 10.14 and 26 do.
+#define DEFAULT_BYTES_PER_ELEMENT 1
 
 // IDs of surfaces allocated in user space when the IOSurface service is not
 // available. They are unique only within this process.
@@ -187,16 +214,40 @@ static IOSurfaceID nextUserSpaceID(void)
 	return surfaceID;
 }
 
-// Whether an IOSurfaceRoot reply describes a complete surface.
+// Whether an IOSurfaceRoot reply is a complete, well-formed description of a
+// surface. length is the size the service reported for the reply, not the
+// capacity of the buffer it was given: an empty or short reply means the
+// service described no surface, and a reply whose size is not exactly that of
+// the structure its own plane count implies is not trusted. Only then are the
+// contents checked.
 static bool validResponse(const void* bytes, size_t length)
 {
-	const struct _IOSurfaceObjectRetval* surface = bytes;
-	size_t header = offsetof(struct _IOSurfaceObjectRetval, planes);
-	if (length < header + sizeof(struct _IOSurfacePlane))
+	const size_t header = offsetof(struct _IOSurfaceObjectRetval, planes);
+	if (bytes == NULL || length < sizeof(struct _IOSurfaceObjectRetval))
 		return false;
-	if (surface->planeCount == 0 || surface->planeCount > MAX_PLANES || surface->address == 0)
+
+	// The buffer need not be aligned for the structure.
+	struct _IOSurfaceObjectRetval first;
+	memcpy(&first, bytes, sizeof(first));
+	if (first.planeCount == 0 || first.planeCount > MAX_PLANES || first.address == 0)
 		return false;
-	return length >= header + surface->planeCount * sizeof(struct _IOSurfacePlane);
+	if (length != header + (size_t) first.planeCount * sizeof(struct _IOSurfacePlane))
+		return false;
+
+	for (uint32_t i = 0; i < first.planeCount; i++)
+	{
+		struct _IOSurfacePlane plane;
+		memcpy(&plane, (const uint8_t*) bytes + header + i * sizeof(plane), sizeof(plane));
+		if (plane.width == 0 || plane.height == 0 || plane.bytesPerElement == 0)
+			return false;
+		if ((uint64_t) plane.bytesPerRow < (uint64_t) plane.width * plane.bytesPerElement)
+			return false;
+		// The end of the plane has to be addressable, as planesEnd() computes it.
+		uint64_t end = plane.memoryOffset + (uint64_t) plane.bytesPerRow * plane.height;
+		if (end < plane.memoryOffset || end > SIZE_MAX)
+			return false;
+	}
+	return true;
 }
 
 static bool numberValue(id object, uint64_t* value)
@@ -1024,6 +1075,10 @@ static void writeBackGPUContents(IOSurface* surface, struct SharedHeader* shared
 		raiseVersion(&shared->cpuVersion, pending);
 }
 
+@interface IOSurface ()
+- (void)_setAttachment:(id)object forKey:(NSString *)key;
+@end
+
 @implementation IOSurface
 
 + (void)initialize
@@ -1330,6 +1385,28 @@ static void recordIdentity(ImplData* idata)
 			info[(NSString*) kIOSurfaceSubsampling] = subsampling;
 		if (info.count)
 			((ImplData*) _impl)->componentInfo = [info copy];
+
+		// QUIRK: macOS 26.7.3 exposes an immutable creation snapshot as a
+		// reserved attachment shared by surfaces imported from a Mach port.
+		// The shared-attachments fixture checks that ordinary setters and
+		// removals cannot change it.
+		NSMutableDictionary* snapshot = [properties mutableCopy];
+		if (snapshot == nil)
+			snapshot = [[NSMutableDictionary alloc] init];
+		if (snapshot[(NSString*) kIOSurfaceName] == nil)
+			snapshot[(NSString*) kIOSurfaceName] = [[NSProcessInfo processInfo] processName];
+		if (snapshot[(NSString*) kIOSurfacePixelSizeCastingAllowed] == nil)
+			snapshot[(NSString*) kIOSurfacePixelSizeCastingAllowed] = @YES;
+		[snapshot removeObjectForKey:(NSString*) kIOSurfaceCreationProperties];
+		NSDictionary* immutable = CFPropertyListIsValid((CFDictionaryRef) snapshot, kCFPropertyListBinaryFormat_v1_0)
+			? (NSDictionary*) CFPropertyListCreateDeepCopy(NULL, (CFDictionaryRef) snapshot, kCFPropertyListImmutable)
+			: [snapshot copy];
+		[snapshot release];
+		if (immutable != nil)
+		{
+			[self _setAttachment:immutable forKey:(NSString*) kIOSurfaceCreationProperties];
+			[immutable release];
+		}
 	}
 	return self;
 }
@@ -1443,6 +1520,11 @@ static void recordIdentity(ImplData* idata)
 
 		if (data->dmabuf >= 0)
 			close(data->dmabuf);
+		for (int i = 0; i < MAX_PLANES; i++)
+		{
+			if (data->planeDmabuf[i] >= 0)
+				close(data->planeDmabuf[i]);
+		}
 		if (data->fd >= 0)
 		{
 			munmap(data->mapping, data->mappingSize);
@@ -1631,14 +1713,220 @@ static void recordIdentity(ImplData* idata)
 
 // Attachments are values that belong to the surface object; the surface
 // itself does not interpret them.
+static int lockAttachmentFile(ImplData* data, int operation)
+{
+	if (!data->shared || data->fd < 0)
+		return -1;
+	int fd;
+	if (__darling_iosurface_reopen_memory(data->fd, &fd) != 0)
+		return -1;
+	int result;
+	do {
+		result = flock(fd, operation);
+	} while (result == -1 && errno == EINTR);
+	if (result == 0)
+		return fd;
+	close(fd);
+	return -1;
+}
+
+// Each mask bit selects one field even if the caller supplied a short
+// buffer. Bytes missing from a selected field are set to zero.
+static const struct { uint8_t offset, size; } bulkAttachmentFields[] = {
+	{0, 32}, {32, 16}, {48, 8}, {56, 1}, {57, 1}, {58, 1},
+	{59, 1}, {60, 1}, {61, 1}, {62, 1}, {63, 1}, {64, 24},
+	{88, 4}, {92, 8}, {100, 1}, {104, 8}, {112, 4}, {101, 1},
+	{102, 1}, {116, 12}, {128, 2}, {130, 2},
+};
+
+kern_return_t IOSurfaceSetBulkAttachments2(IOSurfaceRef surface, const void *bytes, size_t length, uint64_t mask)
+{
+	if (!surface || (!bytes && length > 0))
+		return kIOReturnBadArgument;
+	if (length > kBulkAttachmentSize)
+		return kIOReturnError;
+
+	IOSurface* object = (IOSurface*) surface;
+	ImplData* data = (ImplData*) object->_impl;
+	uint8_t input[kBulkAttachmentSize] = {0};
+	if (length > 0)
+		memcpy(input, bytes, length);
+
+	@synchronized (object) {
+		int fd = lockAttachmentFile(data, LOCK_EX);
+		if (data->fd >= 0 && fd < 0)
+			return kIOReturnError;
+		for (size_t bit = 0; bit < sizeof(bulkAttachmentFields) / sizeof(*bulkAttachmentFields); ++bit) {
+			if ((mask & (UINT64_C(1) << bit)) == 0)
+				continue;
+			size_t offset = bulkAttachmentFields[bit].offset;
+			memcpy(data->shared->bulkAttachments + offset, input + offset, bulkAttachmentFields[bit].size);
+		}
+		if (fd >= 0)
+			close(fd);
+	}
+	return kIOReturnSuccess;
+}
+
+kern_return_t IOSurfaceGetBulkAttachments(IOSurfaceRef surface, void *bytes, size_t *length)
+{
+	if (!surface || !bytes || !length)
+		return kIOReturnBadArgument;
+	size_t size = *length;
+	if (size > kBulkAttachmentSize)
+		return kIOReturnError;
+
+	IOSurface* object = (IOSurface*) surface;
+	ImplData* data = (ImplData*) object->_impl;
+	@synchronized (object) {
+		int fd = lockAttachmentFile(data, LOCK_SH);
+		if (data->fd >= 0 && fd < 0)
+			return kIOReturnError;
+		memcpy(bytes, data->shared->bulkAttachments, size);
+		if (fd >= 0)
+			close(fd);
+	}
+	return kIOReturnSuccess;
+}
+
+static uint64_t attachmentDataStart(ImplData* data)
+{
+	// Leave the whole last pixel page available for DMA-BUF export.
+	uint64_t pageSize = getpagesize();
+	uint64_t end = data->mappingSize;
+	if (end > INT64_MAX - pageSize)
+		return 0;
+	return (end + pageSize - 1) / pageSize * pageSize;
+}
+
+static bool transferAttachmentBytes(int fd, void* bytes, size_t remaining, uint64_t offset, bool write)
+{
+	while (remaining > 0) {
+		ssize_t result = write ? pwrite(fd, bytes, remaining, (off_t)offset) : pread(fd, bytes, remaining, (off_t)offset);
+		if (result == -1 && errno == EINTR)
+			continue;
+		if (result <= 0)
+			return false;
+		bytes = (char*) bytes + result;
+		remaining -= (size_t)result;
+		offset += (uint64_t)result;
+	}
+	return true;
+}
+
+// Called with the file locked. A NULL result denotes an unreadable record.
+static NSMutableDictionary* copySharedAttachments(ImplData* data, int fd, uint64_t offset, uint64_t* recordSize)
+{
+	if (offset == 0) {
+		*recordSize = 0;
+		return [[NSMutableDictionary alloc] init];
+	}
+
+	uint64_t base = attachmentDataStart(data);
+	struct stat st;
+	uint64_t length;
+	if (base == 0 || offset < base || fstat(fd, &st) != 0 || st.st_size < 0
+		|| offset > (uint64_t)st.st_size || (uint64_t)st.st_size - offset < sizeof(length)
+		|| !transferAttachmentBytes(fd, &length, sizeof(length), offset, false)
+		|| length == 0 || length > LONG_MAX || length > (uint64_t)st.st_size - offset - sizeof(length))
+		return nil;
+
+	void* bytes = malloc((size_t)length);
+	if (!bytes)
+		return nil;
+	if (!transferAttachmentBytes(fd, bytes, (size_t)length, offset + sizeof(length), false)) {
+		free(bytes);
+		return nil;
+	}
+	CFDataRef encoded = CFDataCreateWithBytesNoCopy(NULL, bytes, (CFIndex) length, kCFAllocatorMalloc);
+	if (encoded == NULL) {
+		free(bytes);
+		return nil;
+	}
+	CFPropertyListRef decoded = CFPropertyListCreateWithData(NULL, encoded, kCFPropertyListMutableContainers, NULL, NULL);
+	CFRelease(encoded);
+	if (decoded && CFGetTypeID(decoded) == CFDictionaryGetTypeID()) {
+		*recordSize = sizeof(length) + length;
+		return (NSMutableDictionary*) decoded;
+	}
+	if (decoded)
+		CFRelease(decoded);
+	return nil;
+}
+
+static bool updateSharedAttachments(ImplData* data, void (^update)(NSMutableDictionary*))
+{
+	int fd = lockAttachmentFile(data, LOCK_EX);
+	if (fd < 0)
+		return false;
+
+	bool committed = false;
+	uint64_t base = attachmentDataStart(data);
+	uint64_t oldOffset = atomic_load_explicit(&data->shared->attachmentsOffset, memory_order_acquire);
+	uint64_t oldSize = 0;
+	NSMutableDictionary* attachments = copySharedAttachments(data, fd, oldOffset, &oldSize);
+	if (attachments) {
+		update(attachments);
+		if (attachments.count == 0) {
+			atomic_store_explicit(&data->shared->attachmentsOffset, 0, memory_order_release);
+			committed = true;
+		} else if (base != 0) {
+			CFDataRef encoded = CFPropertyListCreateData(NULL, (CFPropertyListRef)attachments,
+				kCFPropertyListBinaryFormat_v1_0, 0, NULL);
+			if (encoded) {
+				uint64_t length = CFDataGetLength(encoded);
+				uint64_t recordSize = sizeof(length) + length;
+				// Reuse the leading space if the new record fits before the
+				// live one. Keep the live record intact until publication.
+				uint64_t offset = oldOffset == 0 || recordSize <= oldOffset - base
+					? base : oldOffset + oldSize;
+				if (recordSize <= INT64_MAX - offset
+					&& transferAttachmentBytes(fd, &length, sizeof(length), offset, true)
+					&& transferAttachmentBytes(fd, (void*) CFDataGetBytePtr(encoded), (size_t)length,
+						offset + sizeof(length), true)) {
+					atomic_store_explicit(&data->shared->attachmentsOffset, offset, memory_order_release);
+					committed = true;
+				}
+				CFRelease(encoded);
+			}
+		}
+		[attachments release];
+	}
+	close(fd);
+	return committed;
+}
+
+static NSDictionary* copySharedAttachmentSnapshot(ImplData* data)
+{
+	int fd = lockAttachmentFile(data, LOCK_SH);
+	if (fd < 0)
+		return nil;
+	uint64_t offset = atomic_load_explicit(&data->shared->attachmentsOffset, memory_order_acquire);
+	uint64_t recordSize;
+	NSDictionary* attachments = copySharedAttachments(data, fd, offset, &recordSize);
+	close(fd);
+	return attachments;
+}
+
 - (void)setAttachment:(id)anObject forKey:(NSString *)key
 {
-	if (!key)
+	if (!key || [key isEqualToString:(NSString*) kIOSurfaceCreationProperties])
 		return;
+	[self _setAttachment:anObject forKey:key];
+}
+
+- (void)_setAttachment:(id)anObject forKey:(NSString *)key
+{
 	ImplData* data = (ImplData*) _impl;
 	@synchronized(self)
 	{
-		if (anObject)
+		bool shared = updateSharedAttachments(data, ^(NSMutableDictionary* attachments) {
+			if (anObject)
+				[attachments setObject: anObject forKey: key];
+			else
+				[attachments removeObjectForKey: key];
+		});
+		if (anObject && !shared)
 			[data->attachments setObject: anObject forKey: key];
 		else
 			[data->attachments removeObjectForKey: key];
@@ -1656,6 +1944,11 @@ static void recordIdentity(ImplData* idata)
 	@synchronized(self)
 	{
 		value = [[data->attachments objectForKey: key] retain];
+		if (!value) {
+			NSDictionary* shared = copySharedAttachmentSnapshot(data);
+			value = [[shared objectForKey: key] retain];
+			[shared release];
+		}
 	}
 	return value;
 }
@@ -1667,21 +1960,27 @@ static void recordIdentity(ImplData* idata)
 
 - (void)removeAttachmentForKey:(NSString *)key
 {
-	if (!key)
-		return;
-	ImplData* data = (ImplData*) _impl;
-	@synchronized(self)
-	{
-		[data->attachments removeObjectForKey: key];
-	}
+	[self setAttachment: nil forKey: key];
 }
 
 - (void)setAllAttachments:(NSDictionary<NSString *, id> *)dict
 {
+	if (dict[(NSString*) kIOSurfaceCreationProperties] != nil)
+	{
+		NSMutableDictionary* values = [[dict mutableCopy] autorelease];
+		[values removeObjectForKey:(NSString*) kIOSurfaceCreationProperties];
+		dict = values;
+	}
 	ImplData* data = (ImplData*) _impl;
 	@synchronized(self)
 	{
-		[data->attachments addEntriesFromDictionary: dict];
+		if (updateSharedAttachments(data, ^(NSMutableDictionary* attachments) {
+			[attachments addEntriesFromDictionary: dict];
+		})) {
+			[data->attachments removeObjectsForKeys: [dict allKeys]];
+		} else {
+			[data->attachments addEntriesFromDictionary: dict];
+		}
 	}
 }
 
@@ -1691,7 +1990,17 @@ static void recordIdentity(ImplData* idata)
 	NSDictionary* copy;
 	@synchronized(self)
 	{
-		copy = [data->attachments copy];
+		NSDictionary* shared = copySharedAttachmentSnapshot(data);
+		if (shared && data->attachments.count > 0) {
+			NSMutableDictionary* merged = [shared mutableCopy];
+			[merged addEntriesFromDictionary: data->attachments];
+			copy = [merged copy];
+			[merged release];
+			[shared release];
+		} else {
+			copy = [(shared ?: data->attachments) copy];
+			[shared release];
+		}
 	}
 	return copy;
 }
@@ -1706,7 +2015,23 @@ static void recordIdentity(ImplData* idata)
 	ImplData* data = (ImplData*) _impl;
 	@synchronized(self)
 	{
+		NSString* key = (NSString*) kIOSurfaceCreationProperties;
+		updateSharedAttachments(data, ^(NSMutableDictionary* attachments) {
+			id creation = [[attachments objectForKey:key] retain];
+			[attachments removeAllObjects];
+			if (creation != nil)
+			{
+				[attachments setObject:creation forKey:key];
+				[creation release];
+			}
+		});
+		id creation = [[data->attachments objectForKey:key] retain];
 		[data->attachments removeAllObjects];
+		if (creation != nil)
+		{
+			[data->attachments setObject:creation forKey:key];
+			[creation release];
+		}
 	}
 }
 
@@ -1879,11 +2204,159 @@ static int surfaceDMABuf(ImplData* data)
 		data->dmabufTried = true;
 		size_t pageSize = (size_t) getpagesize();
 		if (data->dataOffset % pageSize == 0 && data->allocSize % pageSize == 0)
-			data->dmabuf = _IOSurfaceDMABufExport(data->fd, data->dataOffset, data->allocSize);
+			data->dmabuf = _IOSurfaceDMABufExport(data->fd, data->dataOffset, data->allocSize, &data->dmabufFailure);
 	}
 	dmabuf = data->dmabuf;
 	pthread_mutex_unlock(&g_dmabufLock);
 	return dmabuf;
+}
+
+// The DMA-BUF of one plane after the first, once, if the plane starts on a host
+// page; -1 if it does not (the caller uses the buffer of the whole surface),
+// -2 if the plane has no buffer because the export failed, which is tried once
+// and logged once: the whole-surface buffer at the plane's offset is not a
+// substitute, since some GL drivers ignore the offset and would read another
+// plane. The buffer covers whole pages of the plane, which the next plane or
+// the end of the allocation (both on host pages) bound. Called after the
+// surface's own DMA-BUF has been made, which the CPU access brackets use for
+// all planes.
+static int planeDMABuf(ImplData* data, size_t planeIndex, uint64_t* size)
+{
+	const struct _IOSurfacePlane* plane = &data->surface->planes[planeIndex];
+	size_t pageSize = (size_t) getpagesize();
+	if (planeIndex == 0 || plane->memoryOffset % pageSize != 0 || plane->memoryOffset >= data->allocSize)
+		return -1;
+
+	pthread_mutex_lock(&g_dmabufLock);
+	if (!data->planeDmabufTried[planeIndex])
+	{
+		data->planeDmabufTried[planeIndex] = true;
+		uint64_t bytes = (uint64_t) plane->bytesPerRow * plane->height;
+		bytes = (bytes + pageSize - 1) / pageSize * pageSize;
+		if (bytes > data->allocSize - plane->memoryOffset)
+			bytes = data->allocSize - plane->memoryOffset;
+		_IOSurfaceDMABufFailure planeFailure;
+		int fd = _IOSurfaceDMABufExport(data->fd, data->dataOffset + plane->memoryOffset, bytes, &planeFailure);
+		if (fd >= 0)
+		{
+			data->planeDmabuf[planeIndex] = fd;
+			data->planeDmabufSize[planeIndex] = bytes;
+		}
+		else
+		{
+			os_log_error(OS_LOG_DEFAULT, "IOSurface: no DMA-BUF for plane %zu (offset %llu, %llu bytes): the plane is left to the copy path",
+				planeIndex, (unsigned long long) plane->memoryOffset, (unsigned long long) bytes);
+		}
+	}
+	int fd = data->planeDmabuf[planeIndex];
+	*size = data->planeDmabufSize[planeIndex];
+	pthread_mutex_unlock(&g_dmabufLock);
+	return fd >= 0 ? fd : -2;
+}
+
+// The caller of _IOSurfaceGetDMABuf imports the memory without taking a lock, so
+// nothing else makes it wait for GPU work that another API submitted into it and
+// has not finished (a flush only submits the work). Ask the GPU APIs that report
+// their writes to wait for it, as the finish step of a lock with
+// kIOSurfaceLockAvoidSync does; they copy nothing.
+static void finishGPUContents(IOSurface* surface)
+{
+	if (t_inGPUWriteback)
+		return;
+	t_inGPUWriteback = true;
+	const _IOSurfaceGPUCallbacks* callbacks;
+	for (int i = 0; (callbacks = gpuCallbacks(i)) != NULL; i++)
+	{
+		if (callbacks->version == _IOSURFACE_GPU_CALLBACKS_VERSION_REPORTS_WRITES && callbacks->finish != NULL)
+			callbacks->finish((IOSurfaceRef) surface);
+	}
+	t_inGPUWriteback = false;
+}
+
+// Says in words whether and why the surface has no DMA-BUF, and, in kind, what it
+// is without the numbers that differ between surfaces.
+static void describeDMABuf(ImplData* data, char* text, size_t size, char* kind, size_t kindSize)
+{
+	size_t pageSize = (size_t) getpagesize();
+	// The export is made under this lock; wait for one that is under way.
+	pthread_mutex_lock(&g_dmabufLock);
+	_IOSurfaceDMABufFailure failure = data->dmabufFailure;
+	bool tried = data->dmabufTried;
+	pthread_mutex_unlock(&g_dmabufLock);
+	if (data->dmabuf >= 0)
+	{
+		snprintf(kind, kindSize, "exported");
+		snprintf(text, size, "exported");
+	}
+	else if (!_IOSurfaceDMABufAvailable())
+	{
+		snprintf(kind, kindSize, "unavailable");
+		snprintf(text, size, "export unavailable on this host (the org.darlinghq.iosurface DMABuf default is off, or /dev/udmabuf cannot be opened)");
+	}
+	else if (data->fd < 0)
+	{
+		snprintf(kind, kindSize, "no memory file");
+		snprintf(text, size, "not exportable: the surface is not in a memory file");
+	}
+	else if (!tried)
+	{
+		snprintf(kind, kindSize, "not tried");
+		snprintf(text, size, "not tried yet");
+	}
+	else if (failure.step == NULL)
+	{
+		snprintf(kind, kindSize, "unaligned");
+		snprintf(text, size, "export skipped: dataOffset %llu and allocSize %zu are not both multiples of the page size %zu",
+			(unsigned long long) data->dataOffset, data->allocSize, pageSize);
+	}
+	else
+	{
+		snprintf(kind, kindSize, "%s %d", failure.step, failure.error);
+		if (failure.error == 22 && strcmp(failure.step, "udmabuf create") == 0)
+			snprintf(text, size, "export failed at udmabuf create: errno 22 (EINVAL), allocSize %zu against the udmabuf size_limit_mb %d",
+				data->allocSize, _IOSurfaceDMABufSizeLimitMB());
+		else
+			snprintf(text, size, "export failed at %s: errno %d (%s)", failure.step,
+				failure.error, _IOSurfaceDMABufErrorName(failure.error));
+	}
+}
+
+void _IOSurfaceLogPlaneFailure(IOSurfaceRef buffer, size_t planeIndex, const char* step, const char* detail)
+{
+	if (!buffer || !step)
+		return;
+	ImplData* data = (ImplData*) ((IOSurface*) buffer)->_impl;
+	char state[256], kind[64];
+	describeDMABuf(data, state, sizeof(state), kind, sizeof(kind));
+
+	char format[16];
+	uint32_t pixelFormat = data->surface->pixelFormat;
+	bool printable = true;
+	for (int i = 0; i < 4; i++)
+		printable = printable && ((pixelFormat >> (24 - 8 * i)) & 0xff) >= 0x20 && ((pixelFormat >> (24 - 8 * i)) & 0xff) < 0x7f;
+	if (printable)
+		snprintf(format, sizeof(format), "'%c%c%c%c'", pixelFormat >> 24, (pixelFormat >> 16) & 0xff, (pixelFormat >> 8) & 0xff, pixelFormat & 0xff);
+	else
+		snprintf(format, sizeof(format), "0x%x", pixelFormat);
+
+	char message[512];
+	uint32_t planeCount = data->surface->planeCount;
+	if (planeIndex < planeCount)
+	{
+		const struct _IOSurfacePlane* plane = &data->surface->planes[planeIndex];
+		snprintf(message, sizeof(message), "IOSurface: %s: %s%ssurface plane %zu of %u is %ux%u, format %s, bytesPerRow %u, planeOffset %llu, allocSize %zu; DMA-BUF: %s",
+			step, detail ? detail : "", detail ? "; " : "", planeIndex, planeCount, plane->width, plane->height, format,
+			plane->bytesPerRow, (unsigned long long) plane->memoryOffset, data->allocSize, state);
+	}
+	else
+		snprintf(message, sizeof(message), "IOSurface: %s: %s%ssurface has %u planes, no plane %zu; format %s, allocSize %zu; DMA-BUF: %s",
+			step, detail ? detail : "", detail ? "; " : "", planeCount, planeIndex, format, data->allocSize, state);
+
+	// Reports of one step and one kind of DMA-BUF state are the same
+	// failure, whatever the sizes; those are in the message of the first.
+	char key[192];
+	snprintf(key, sizeof(key), "%s|%s", step, kind);
+	_IOSurfaceLogLimited(key, message);
 }
 
 bool _IOSurfaceGetDMABuf(IOSurfaceRef buffer, size_t planeIndex, _IOSurfaceDMABuf* out)
@@ -1897,14 +2370,28 @@ bool _IOSurfaceGetDMABuf(IOSurfaceRef buffer, size_t planeIndex, _IOSurfaceDMABu
 
 	int dmabuf = surfaceDMABuf(data);
 	if (dmabuf < 0)
+	{
+		_IOSurfaceLogPlaneFailure(buffer, planeIndex, "no DMA-BUF for a GPU API", NULL);
 		return false;
+	}
 	// The caller's GPU uses the memory itself.
 	serviceSetUsage(data, DSERVER_IOSURFACE_USAGE_USES_MEMORY, false);
+	finishGPUContents((IOSurface*) buffer);
 
 	const struct _IOSurfacePlane* plane = &data->surface->planes[planeIndex];
 	out->fd = dmabuf;
 	out->size = data->allocSize;
 	out->offset = plane->memoryOffset;
+	uint64_t planeSize = 0;
+	int planeBuffer = planeDMABuf(data, planeIndex, &planeSize);
+	if (planeBuffer == -2)
+		return false;
+	if (planeBuffer >= 0)
+	{
+		out->fd = planeBuffer;
+		out->size = planeSize;
+		out->offset = 0;
+	}
 	out->bytesPerRow = plane->bytesPerRow;
 	return true;
 }
@@ -1924,6 +2411,10 @@ bool _IOSurfaceIsShared(IOSurfaceRef buffer)
 	ImplData* data = (ImplData*) ((IOSurface*) buffer)->_impl;
 	if (data->fd < 0)
 		return false;
+	// A global surface can be looked up by ID, and its memory read, by any
+	// process at any time.
+	if (data->shared->flags & kSharedGlobal)
+		return true;
 	// The service counts this process too once it uses the memory, so more
 	// than one means another process may read it (UINT32_MAX: not known).
 	return atomic_load(&data->shared->memoryProcesses) > 1;
@@ -2058,3 +2549,19 @@ IOSurfaceID IOSurfaceGetID(IOSurfaceRef buffer)
 		return 0;
 	return ((ImplData*) ((IOSurface*) buffer)->_impl)->surface->surfaceID;
 }
+
+@implementation IOSurface (RemoteServer)
+
+// The server of the "Remote" service (IOSurfaceRemoteServer.m) shares a surface's memory object with
+// its clients.
+- (BOOL)_getSharedMemory:(void **)address length:(size_t *)length
+{
+	ImplData* data = (ImplData*) _impl;
+	if (!data->mapping)
+		return NO;
+	*address = data->mapping;
+	*length = data->mappingSize;
+	return YES;
+}
+
+@end

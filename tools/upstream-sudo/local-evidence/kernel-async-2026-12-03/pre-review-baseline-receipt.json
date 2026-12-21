@@ -1,0 +1,559 @@
+{
+  "format": "darling-kernel-async-lifetime-v1",
+  "baseline_revision": "f438fce97030a159570f04374c728dbf2ecfd498",
+  "runtime_qualified": false,
+  "baseline_source_sha256": {
+    "src/thread.cpp": "dbf1d861ea27ce705c3241cf82fcb83463a6a2afd89aaa06999d2fe76e9a0538",
+    "src/server.cpp": "246476221d612ff0fcdc31c8e8697774f145fd510ed2c41288c6ed5e259ba4f7",
+    "internal-include/darlingserver/thread.hpp": "26860e266ca1bf16e99c987f8c73a2c76527a9303ec47c0d64b178de4cb52dac",
+    "internal-include/darlingserver/workers.hpp": "0144774e93566645d93645a0777f128be2457987afaf0fa99de1a2c96b2961cb"
+  },
+  "current_source_sha256": {
+    "src/thread.cpp": "92f9888c46ae18a3e36a78156cb48d100d57e8684619c8ba769345c886577091",
+    "internal-include/darlingserver/thread.hpp": "b4d356ef14841472a560791d4d6d3f21970fb88db766c9dc9e722f4416b9aad6",
+    "tests/host/kernel_async_test.cpp": "f6338d820a49426ce853ae52c3d7eb239050c873e411e8b71797dcd7534c3b7b",
+    "tests/host/kernel-async-inc.sh": "09bf49eda4b9784d4bea8a5bffc9cea90095391bdfc0afb46c2ab097221809f7",
+    "tests/host/kernel-cleanup-inc.sh": "a001bf12a7fd7a8f2919fba6db5ecaa6f40a5e57ac2ba6f3a51d15b3a8b49466",
+    "tests/host/microthread_stubs.hpp": "aba27bc0712414e7a1768c9743b3b9e578575159e9b9670499a6710a0f06da33",
+    "tests/host/thread_registration_test.cpp": "ed77bd0c82577fad64746eb61682630cc3f1065f17747f7009dae6dd5696b29e",
+    "tests/run-host.sh": "bfcb6509cfffc55f216344e32e1a6f09b312b0b39166e2cb2fcdc5c8dc839bd6",
+    "tests/CMakeLists.txt": "0a38a6d7fa142bd7092c2aa4b9f2a3c79f6ad3d3c0cccf4a69f1c9fb82e15c02"
+  },
+  "runs": {
+    "single_native_worker": {
+      "log": "final-single.log",
+      "sha256": "e39095e3942806cd482ea11f56576d2d852b00f8b5f0cd04295406cc1ad1ce3a",
+      "checks": 13,
+      "failures": 0,
+      "cases": [
+        {
+          "passed": true,
+          "description": "submission before cleanup readiness rejects without native context acquisition"
+        },
+        {
+          "passed": true,
+          "description": "every admission allocation refusal releases owners and locks, accepts no job, and permits retry"
+        },
+        {
+          "passed": true,
+          "description": "NULL native creation leaves no accepted job or resource and later submission recovers"
+        },
+        {
+          "passed": true,
+          "description": "native acquisition, accepted startup and idle reuse need no further C++ allocation"
+        },
+        {
+          "passed": true,
+          "description": "submission and dispatch move a callback whose copy constructor would throw"
+        },
+        {
+          "passed": true,
+          "description": "last callback-capture destruction can submit new work outside the admission lock"
+        },
+        {
+          "passed": true,
+          "description": "a suspended general job can depend on another general job without blocking the cleanup lane"
+        },
+        {
+          "passed": true,
+          "description": "concurrent native submitters execute each accepted callback exactly once"
+        },
+        {
+          "passed": true,
+          "description": "temporary workers retire without allocation or self-cycles and extra native retention delays exact final disposal"
+        },
+        {
+          "passed": true,
+          "description": "kernelSync signals completion, rethrows the original callback exception, and permits subsequent work"
+        },
+        {
+          "passed": true,
+          "description": "kernelSync refuses a microthread caller before a native blocking wait"
+        },
+        {
+          "passed": true,
+          "description": "an unhandled async callback exception reaches the explicit fatal boundary"
+        },
+        {
+          "passed": true,
+          "description": "empty async callbacks are rejected before admission"
+        }
+      ]
+    },
+    "multiple_native_workers": {
+      "log": "final-multi.log",
+      "sha256": "e39095e3942806cd482ea11f56576d2d852b00f8b5f0cd04295406cc1ad1ce3a",
+      "checks": 13,
+      "failures": 0,
+      "cases": [
+        {
+          "passed": true,
+          "description": "submission before cleanup readiness rejects without native context acquisition"
+        },
+        {
+          "passed": true,
+          "description": "every admission allocation refusal releases owners and locks, accepts no job, and permits retry"
+        },
+        {
+          "passed": true,
+          "description": "NULL native creation leaves no accepted job or resource and later submission recovers"
+        },
+        {
+          "passed": true,
+          "description": "native acquisition, accepted startup and idle reuse need no further C++ allocation"
+        },
+        {
+          "passed": true,
+          "description": "submission and dispatch move a callback whose copy constructor would throw"
+        },
+        {
+          "passed": true,
+          "description": "last callback-capture destruction can submit new work outside the admission lock"
+        },
+        {
+          "passed": true,
+          "description": "a suspended general job can depend on another general job without blocking the cleanup lane"
+        },
+        {
+          "passed": true,
+          "description": "concurrent native submitters execute each accepted callback exactly once"
+        },
+        {
+          "passed": true,
+          "description": "temporary workers retire without allocation or self-cycles and extra native retention delays exact final disposal"
+        },
+        {
+          "passed": true,
+          "description": "kernelSync signals completion, rethrows the original callback exception, and permits subsequent work"
+        },
+        {
+          "passed": true,
+          "description": "kernelSync refuses a microthread caller before a native blocking wait"
+        },
+        {
+          "passed": true,
+          "description": "an unhandled async callback exception reaches the explicit fatal boundary"
+        },
+        {
+          "passed": true,
+          "description": "empty async callbacks are rejected before admission"
+        }
+      ]
+    },
+    "same_fixture_historical": {
+      "log": "final-baseline.log",
+      "sha256": "76341ab1d6695b2a18a56be31afaa49b11e6ebe887c1968248c4ab8dcc60e6fd",
+      "checks": 13,
+      "failures": 9,
+      "cases": [
+        {
+          "passed": false,
+          "description": "submission before cleanup readiness rejects without native context acquisition"
+        },
+        {
+          "passed": false,
+          "description": "every admission allocation refusal releases owners and locks, accepts no job, and permits retry"
+        },
+        {
+          "passed": false,
+          "description": "NULL native creation leaves no accepted job or resource and later submission recovers"
+        },
+        {
+          "passed": false,
+          "description": "native acquisition, accepted startup and idle reuse need no further C++ allocation"
+        },
+        {
+          "passed": false,
+          "description": "submission and dispatch move a callback whose copy constructor would throw"
+        },
+        {
+          "passed": true,
+          "description": "last callback-capture destruction can submit new work outside the admission lock"
+        },
+        {
+          "passed": true,
+          "description": "a suspended general job can depend on another general job without blocking the cleanup lane"
+        },
+        {
+          "passed": true,
+          "description": "concurrent native submitters execute each accepted callback exactly once"
+        },
+        {
+          "passed": false,
+          "description": "temporary workers retire without allocation or self-cycles and extra native retention delays exact final disposal"
+        },
+        {
+          "passed": false,
+          "description": "kernelSync signals completion, rethrows the original callback exception, and permits subsequent work"
+        },
+        {
+          "passed": false,
+          "description": "kernelSync refuses a microthread caller before a native blocking wait"
+        },
+        {
+          "passed": true,
+          "description": "an unhandled async callback exception reaches the explicit fatal boundary"
+        },
+        {
+          "passed": false,
+          "description": "empty async callbacks are rejected before admission"
+        }
+      ]
+    },
+    "cleanup_single": {
+      "log": "cleanup-current.log",
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+      "checks": 6,
+      "failures": 0,
+      "cases": [
+        {
+          "passed": true,
+          "description": "cleanup preparation refuses before the permanent worker is ready"
+        },
+        {
+          "passed": true,
+          "description": "every injected startup allocation fails before dtape acquisition and releases its ordinary stack/owner state"
+        },
+        {
+          "passed": true,
+          "description": "successful startup creates an owned dtape context and parks with all later C++ allocations denied"
+        },
+        {
+          "passed": true,
+          "description": "a NULL bootstrap thread leaves no raw context or prepared stack behind"
+        },
+        {
+          "passed": true,
+          "description": "bootstrap failure reaches startup while its existing raw context remains owned and registration stays unavailable"
+        },
+        {
+          "passed": true,
+          "description": "prepared posts, queued owner lifetime, lock suspension, resume wake and later reuse survive complete C++ allocation denial"
+        }
+      ]
+    },
+    "cleanup_multiple": {
+      "log": "cleanup-multi.log",
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+      "checks": 6,
+      "failures": 0,
+      "cases": [
+        {
+          "passed": true,
+          "description": "cleanup preparation refuses before the permanent worker is ready"
+        },
+        {
+          "passed": true,
+          "description": "every injected startup allocation fails before dtape acquisition and releases its ordinary stack/owner state"
+        },
+        {
+          "passed": true,
+          "description": "successful startup creates an owned dtape context and parks with all later C++ allocations denied"
+        },
+        {
+          "passed": true,
+          "description": "a NULL bootstrap thread leaves no raw context or prepared stack behind"
+        },
+        {
+          "passed": true,
+          "description": "bootstrap failure reaches startup while its existing raw context remains owned and registration stays unavailable"
+        },
+        {
+          "passed": true,
+          "description": "prepared posts, queued owner lifetime, lock suspension, resume wake and later reuse survive complete C++ allocation denial"
+        }
+      ]
+    },
+    "ordinary_thread_registration": {
+      "log": "registration-current.log",
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572",
+      "checks": 35,
+      "failures": 0,
+      "cases": [
+        {
+          "passed": true,
+          "description": "unavailable cleanup preparation acquires no native thread or semaphore"
+        },
+        {
+          "passed": true,
+          "description": "NULL native thread creation refuses registration before Process publication"
+        },
+        {
+          "passed": true,
+          "description": "NULL native thread creation leaves no semaphore resources"
+        },
+        {
+          "passed": true,
+          "description": "each partial semaphore acquisition refuses both public registries"
+        },
+        {
+          "passed": true,
+          "description": "partial initialization preserves its raw context until queued cleanup executes"
+        },
+        {
+          "passed": true,
+          "description": "cleanup releases only acquired semaphores before final native thread disposal"
+        },
+        {
+          "passed": true,
+          "description": "each partial semaphore acquisition refuses both public registries"
+        },
+        {
+          "passed": true,
+          "description": "partial initialization preserves its raw context until queued cleanup executes"
+        },
+        {
+          "passed": true,
+          "description": "cleanup releases only acquired semaphores before final native thread disposal"
+        },
+        {
+          "passed": true,
+          "description": "each partial semaphore acquisition refuses both public registries"
+        },
+        {
+          "passed": true,
+          "description": "partial initialization preserves its raw context until queued cleanup executes"
+        },
+        {
+          "passed": true,
+          "description": "cleanup releases only acquired semaphores before final native thread disposal"
+        },
+        {
+          "passed": true,
+          "description": "each partial semaphore acquisition refuses both public registries"
+        },
+        {
+          "passed": true,
+          "description": "partial initialization preserves its raw context until queued cleanup executes"
+        },
+        {
+          "passed": true,
+          "description": "cleanup releases only acquired semaphores before final native thread disposal"
+        },
+        {
+          "passed": true,
+          "description": "a late initialization exception leaves no published owner"
+        },
+        {
+          "passed": true,
+          "description": "a late initialization exception retires its entire native resource set"
+        },
+        {
+          "passed": true,
+          "description": "each registry index allocation fails before native acquisition and permits retry"
+        },
+        {
+          "passed": true,
+          "description": "each registry index allocation fails before native acquisition and permits retry"
+        },
+        {
+          "passed": true,
+          "description": "each registry index allocation fails before native acquisition and permits retry"
+        },
+        {
+          "passed": true,
+          "description": "Process-list allocation failure keeps the unpublished native owner on prepared cleanup"
+        },
+        {
+          "passed": true,
+          "description": "same native thread retries with a distinct reserved identity while failed cleanup is outstanding"
+        },
+        {
+          "passed": true,
+          "description": "first cleanup release keeps an extra-retained context alive and leaves its successor registered"
+        },
+        {
+          "passed": true,
+          "description": "final failed-context disposal cannot remove the retry's Process slot"
+        },
+        {
+          "passed": true,
+          "description": "retry and failed predecessor both release all of their resources"
+        },
+        {
+          "passed": true,
+          "description": "pending move assignment posts previous cleanup without allocating"
+        },
+        {
+          "passed": true,
+          "description": "pending move leaves one new owner and retires the old native context"
+        },
+        {
+          "passed": true,
+          "description": "native procfs identity is preserved and the callback context is owned before creation"
+        },
+        {
+          "passed": true,
+          "description": "all four ordinary semaphores retain their established initial counts"
+        },
+        {
+          "passed": true,
+          "description": "scheduled release retains its context while an independent native reference remains"
+        },
+        {
+          "passed": true,
+          "description": "actual final disposal releases the scheduled owner's self reference"
+        },
+        {
+          "passed": true,
+          "description": "stale native disposal cannot clear a replacement pointer or its owning context"
+        },
+        {
+          "passed": true,
+          "description": "a retired predecessor cannot erase its still-registered successor's Process membership"
+        },
+        {
+          "passed": true,
+          "description": "a predecessor retiring after its successor accepts an absent slot without a second death notification"
+        },
+        {
+          "passed": true,
+          "description": "the parent fixture ends without native resources or registry entries"
+        }
+      ]
+    }
+  },
+  "historical_comparison": {
+    "common_behavioral_controls": 10,
+    "common_failures": 6,
+    "new_guard_controls": 3,
+    "new_guard_failures": 3,
+    "new_guards": [
+      "cleanup readiness before submission",
+      "native-only kernelSync caller",
+      "empty async callback refusal"
+    ],
+    "production_bodies_rewritten": false,
+    "missing_api_compilation_failure": false
+  },
+  "fault_injection": {
+    "admission_allocation_refusals": 17,
+    "current_successful_native_acquisition_owned": true,
+    "native_null_refusal_and_retry": true,
+    "deny_all_cpp_allocations_after_native_acquisition": true,
+    "temporary_workers_held_simultaneously": 2,
+    "permanent_workers_held_simultaneously": 10,
+    "extra_native_retain_across_retirement": true,
+    "concurrent_native_producers": 4,
+    "concurrent_callbacks": 100
+  },
+  "sanitizers": {
+    "async_and_cleanup": "undefined; optimized native ucontext",
+    "ordinary_thread_registration": "address,undefined; ASAN_OPTIONS=detect_leaks=0"
+  },
+  "cmake": {
+    "tests": [
+      "darlingserver_kernel_async",
+      "darlingserver_kernel_cleanup",
+      "darlingserver_thread_registration"
+    ],
+    "passed": 3,
+    "failed": 0,
+    "log_sha256": "1cf6243db13445be89782acbb21f7fc5bf00b822a21db776eee0ab577734d709"
+  },
+  "full_source_syntax": {
+    "files": [
+      "src/thread.cpp",
+      "src/call.cpp"
+    ],
+    "commands": [
+      {
+        "command": [
+          "python3",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/scripts/generate-rpc-wrappers.py",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/include/darlingserver/rpc.h",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/internal-include/darlingserver/rpc.internal.h",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/src/rpc.c",
+          "\"../include/darlingserver/rpc.h\""
+        ],
+        "exit_code": 0,
+        "seconds": 0.06591133699839702
+      },
+      {
+        "command": [
+          "cc",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/../../startup/rtsig.c",
+          "-o",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/rtsig"
+        ],
+        "exit_code": 0,
+        "seconds": 0.04226691300209495
+      },
+      {
+        "command": [
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/rtsig",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/rtsig.h"
+        ],
+        "exit_code": 0,
+        "seconds": 0.0011501600019983016
+      },
+      {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-fsyntax-only",
+          "-Wno-attributes",
+          "-pthread",
+          "-DDSERVER_SINGLE_THREADED=1",
+          "-DDSERVER_ASAN=0",
+          "-I",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include",
+          "-I",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+          "-I",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include",
+          "-I",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/../../libsimple/include",
+          "-I",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/include",
+          "-I",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/internal-include",
+          "-I",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/thread.cpp"
+        ],
+        "exit_code": 0,
+        "seconds": 2.393494157000532
+      },
+      {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-fsyntax-only",
+          "-Wno-attributes",
+          "-pthread",
+          "-DDSERVER_SINGLE_THREADED=1",
+          "-DDSERVER_ASAN=0",
+          "-I",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include",
+          "-I",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+          "-I",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include",
+          "-I",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/../../libsimple/include",
+          "-I",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/include",
+          "-I",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax/internal-include",
+          "-I",
+          "/workspace/scratch/4f20db6481f9/kernel-async-syntax",
+          "-idirafter",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk",
+          "-idirafter",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd",
+          "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/call.cpp"
+        ],
+        "exit_code": 0,
+        "seconds": 3.451437203999376
+      }
+    ],
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "qualification_limit": "Host production-body components with real WorkQueue, futex locks and native ucontext; explicit dtape, StackPool/logging and surrounding-object stand-ins. No full server, guest, real XNU teardown, C allocator or package qualification.",
+  "remaining_release_callers": [
+    "ordinary Thread::_scheduleRelease",
+    "Process::notifyDead",
+    "Process::tryCaptureForkCredentials shared deleter"
+  ]
+}

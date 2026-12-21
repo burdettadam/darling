@@ -1,0 +1,49 @@
+{
+  "baseline_commit": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "baseline_files": {
+    "cmake/darling_framework.cmake": {
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    "src/frameworks/CMakeLists.txt": {
+      "bytes": 7351,
+      "sha256": "0a3b9973588e609819012802b132babce5c2a32267184206565ab3fa874545c4"
+    },
+    "src/frameworks/System/CMakeLists.txt": {
+      "bytes": 719,
+      "sha256": "9873b82261d4df1be26a492f33c9549b09dc96eec9ccd0bdf94c4139354dc794"
+    },
+    "src/frameworks/System/Info.plist": {
+      "bytes": 594,
+      "sha256": "cb6a4f756d9e2f4e5b7b2c2f0fea7ca24c91f5c178e7034bc5a27f40d98f7dbf"
+    }
+  },
+  "bound_inputs": 30,
+  "exact_old_helper_expected_failures": {
+    "errors": 0,
+    "failures": 8,
+    "seconds": 1.754,
+    "success": false,
+    "tests": 3
+  },
+  "exact_old_system_expected_failure": {
+    "errors": 1,
+    "failures": 0,
+    "seconds": 0.428,
+    "success": false,
+    "tests": 1
+  },
+  "final": {
+    "errors": 0,
+    "failures": 0,
+    "seconds": 13.808,
+    "success": true,
+    "tests": 14
+  },
+  "sources_stable": true,
+  "tool_versions": {
+    "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake": "cmake version 4.5.1",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "python3": "Python 3.12.16"
+  }
+}

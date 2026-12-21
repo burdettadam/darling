@@ -1,0 +1,982 @@
+{
+  "backtraceGraph" : 
+  {
+    "commands" : 
+    [
+      "add_test"
+    ],
+    "files" : 
+    [
+      "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/CMakeLists.txt"
+    ],
+    "nodes" : 
+    [
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 13,
+        "parent" : 0
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 15,
+        "parent" : 2
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 19,
+        "parent" : 4
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 21,
+        "parent" : 6
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 24,
+        "parent" : 8
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 26,
+        "parent" : 10
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 28,
+        "parent" : 12
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 30,
+        "parent" : 14
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 32,
+        "parent" : 16
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 35,
+        "parent" : 18
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 38,
+        "parent" : 20
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 41,
+        "parent" : 22
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 44,
+        "parent" : 24
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 47,
+        "parent" : 26
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 50,
+        "parent" : 28
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 52,
+        "parent" : 30
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 54,
+        "parent" : 32
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 56,
+        "parent" : 34
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 58,
+        "parent" : 36
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 60,
+        "parent" : 38
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 62,
+        "parent" : 40
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 64,
+        "parent" : 42
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 66,
+        "parent" : 44
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 68,
+        "parent" : 46
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 70,
+        "parent" : 48
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 72,
+        "parent" : 50
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 74,
+        "parent" : 52
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 76,
+        "parent" : 54
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 78,
+        "parent" : 56
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 92,
+        "parent" : 58
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 92,
+        "parent" : 60
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 92,
+        "parent" : 62
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 92,
+        "parent" : 64
+      }
+    ]
+  },
+  "kind" : "ctestInfo",
+  "tests" : 
+  [
+    {
+      "backtrace" : 1,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/manifest.py"
+      ],
+      "name" : "upstream_sudo_manifest",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 3,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/contract-runner.py",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest"
+      ],
+      "name" : "upstream_sudo_contract_runner",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 30.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 5,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/acceptance.py"
+      ],
+      "name" : "upstream_sudo_acceptance_ledger",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 7,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/policy/test-runner.py",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest"
+      ],
+      "name" : "upstream_sudo_policy_runner",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 9,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/delivery.py"
+      ],
+      "name" : "upstream_sudo_delivery",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 11,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/pam-policy.py"
+      ],
+      "name" : "upstream_sudo_production_pam",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 13,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/package-producer.py",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake"
+      ],
+      "name" : "upstream_sudo_package_producer",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 15,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/package-artifacts.py"
+      ],
+      "name" : "upstream_sudo_package_artifacts",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 17,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/package-baseline.py"
+      ],
+      "name" : "upstream_sudo_package_baseline",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 120.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 19,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/package-isolation/tests.py"
+      ],
+      "name" : "upstream_sudo_package_isolation",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 21,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/package-lifecycle.py"
+      ],
+      "name" : "upstream_sudo_package_lifecycle",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 23,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/account-contracts/tests.py",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest"
+      ],
+      "name" : "upstream_sudo_account_contracts",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 25,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/delivery-transaction.py",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest"
+      ],
+      "name" : "upstream_sudo_delivery_transaction",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 27,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/delivery-runtime.py",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest"
+      ],
+      "name" : "upstream_sudo_delivery_runtime",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 29,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/pam-contracts/tests.py"
+      ],
+      "name" : "upstream_sudo_pam_runner",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 31,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/pam-contracts/test-account.py"
+      ],
+      "name" : "upstream_sudo_pam_accounts",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 33,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/pam-contracts/test-install.py"
+      ],
+      "name" : "upstream_sudo_pam_install",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 35,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/pam-contracts/test-inputs.py"
+      ],
+      "name" : "upstream_sudo_pam_inputs",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 37,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/sudo-authentication/test-policy.py"
+      ],
+      "name" : "upstream_sudo_authenticated_policy",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 39,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/sudo-authentication/tests.py"
+      ],
+      "name" : "upstream_sudo_authentication",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 41,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/command-contracts/tests.py"
+      ],
+      "name" : "upstream_sudo_command_runner",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 43,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-completion/tests.py"
+      ],
+      "name" : "upstream_sudo_credential_completion",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 45,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-boundaries/tests.py"
+      ],
+      "name" : "upstream_sudo_credential_boundaries",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 47,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/direct-runner.py"
+      ],
+      "name" : "upstream_sudo_direct_runner",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 49,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/ownership-persistence/tests.py"
+      ],
+      "name" : "upstream_sudo_ownership_persistence",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 51,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/lifecycle/tests.py"
+      ],
+      "name" : "upstream_sudo_lifecycle",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 53,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-pairs/test-review.py"
+      ],
+      "name" : "upstream_sudo_saved_id_review",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 55,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/test-decision.py"
+      ],
+      "name" : "upstream_sudo_saved_id_decision",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 57,
+      "command" : 
+      [
+        "/usr/bin/python3.13",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/tests.py",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest"
+      ],
+      "name" : "upstream_sudo_saved_id_fixture",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 59,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "-n",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/darling-clang"
+      ],
+      "name" : "upstream_sudo_syntax_darling-clang",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 61,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "-n",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/configure-sudo.sh"
+      ],
+      "name" : "upstream_sudo_syntax_configure-sudo.sh",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 63,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "-n",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/build-and-stage.sh"
+      ],
+      "name" : "upstream_sudo_syntax_build-and-stage.sh",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    },
+    {
+      "backtrace" : 65,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "-n",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/prepare-libressl-prefix.sh"
+      ],
+      "name" : "upstream_sudo_syntax_prepare-libressl-prefix.sh",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/4f20db6481f9/approved-recipe-cmake"
+        }
+      ]
+    }
+  ],
+  "version" : 
+  {
+    "major" : 1,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,5 @@
+/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/composefs_authority_test.cpp: In function ‘int {anonymous}::nativeTransition(int, char**)’:
+/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/composefs_authority_test.cpp:268:51: error: ‘guarded’ was not declared in this scope; did you mean ‘added’?
+  268 |     std::set_difference(held.begin(), held.end(), guarded.begin(), guarded.end(), std::back_inserter(added));
+      |                                                   ^~~~~~~
+      |                                                   added

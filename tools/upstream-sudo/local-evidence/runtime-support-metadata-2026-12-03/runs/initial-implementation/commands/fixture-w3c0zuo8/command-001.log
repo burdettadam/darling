@@ -1,0 +1,7 @@
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:270 (message):
+  Guest metadata declarations: at most 128 component catalogs are supported
+Call Stack (most recent call first):
+  CMakeLists.txt:9 (darling_install_guest_metadata_declarations)
+
+
+-- Configuring incomplete, errors occurred!

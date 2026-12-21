@@ -1,0 +1,6 @@
+test_generation_component_guard_is_independent_of_install_script_boolean_policy (__main__.GuestMetadataDeclarations.test_generation_component_guard_is_independent_of_install_script_boolean_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+OK

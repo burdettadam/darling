@@ -1,0 +1,155 @@
+PASS: the actual private carrier round-trips maximum-width identities canonically
+PASS: a short carrier destination is completely unchanged
+PASS: exact carrier capacity writes one terminator and preserves the following byte
+PASS: zero identity formatting fails without touching the destination
+PASS: missing, wrong-version, zero, noncanonical, overflowing and trailing carrier fields fail unchanged
+PASS: null carrier arguments are rejected
+PASS: carrier recognition matches the exact private environment name
+PASS: an absent environment explicitly identifies initial launch
+PASS: the actual environment parser selects one exact valid carrier
+PASS: duplicate or malformed environment carriers never fall back to initial launch
+PASS: descriptor handoff and acknowledged cancellation use matched protocol three
+PASS: the actual image parser accepts canonical FD zero and INT_MAX
+PASS: invalid or overflowing image numbers leave the caller descriptor untouched
+PASS: a short image-carrier buffer remains completely unchanged
+PASS: the image formatter respects exact capacity and its following byte
+PASS: negative descriptors and null image destinations are rejected without publication
+PASS: the image formatter emits a literal canonical zero
+PASS: image environment matching cannot consume the tuple or a similarly named entry
+PASS: an absent image carrier is explicitly unbound
+PASS: the actual image environment parser preserves descriptor zero
+PASS: duplicate or malformed image carriers preserve both output fields
+PASS: the matched loader query returns the named exec protocol version
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: loader protocol discovery retains the known mldr_path request schema
+PASS: a legacy short loader reply fails before publishing protocol outputs
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: loader protocol discovery retains the known mldr_path request schema
+PASS: an oversized loader reply is not accepted as a supported version
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: loader protocol discovery retains the known mldr_path request schema
+PASS: an unexpected loader-reply descriptor is closed without publishing outputs
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: loader protocol discovery retains the known mldr_path request schema
+PASS: loader reply rejection restores the transport atomic scope
+PASS: checkout carries both full-width operation and Process identities
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: checkout preserves its declared request schema and ancillary indices
+PASS: checkout borrows its caller descriptor without closing or changing it
+PASS: a legacy empty checkout reply cannot manufacture an attempt identity
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: checkout preserves its declared request schema and ancillary indices
+PASS: an oversized checkout reply preserves both caller outputs
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: checkout preserves its declared request schema and ancillary indices
+PASS: a matched checkout refusal preserves the server error and zero identities
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: checkout preserves its declared request schema and ancillary indices
+PASS: checkout success and refusal leave no installed descriptor or atomic-scope leak
+PASS: the actual checkout wrapper carries its two input descriptors
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: checkout preserves its declared request schema and ancillary indices
+PASS: two-descriptor checkout keeps both caller descriptions and flags unchanged
+PASS: the actual exec-checkin wrapper transfers the loaded source descriptor
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: exec check-in preserves its tuple, stack hint and actual image ancillary index
+PASS: image handoff restores its native descriptors and transport atomic scope
+PASS: the actual cancellation wrapper preserves acknowledgement and server refusal results
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: the cancellation request preserves both full-width identities without descriptors
+PASS: the actual cancellation wrapper preserves acknowledgement and server refusal results
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: the cancellation request preserves both full-width identities without descriptors
+PASS: the actual cancellation wrapper preserves acknowledgement and server refusal results
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: the cancellation request preserves both full-width identities without descriptors
+PASS: a truncated cancellation reply cannot acknowledge retirement
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: the cancellation request preserves both full-width identities without descriptors
+PASS: an oversized cancellation reply cannot acknowledge retirement
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: the cancellation request preserves both full-width identities without descriptors
+PASS: an unexpected cancellation-reply descriptor is rejected and closed
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: the cancellation request preserves both full-width identities without descriptors
+PASS: a lost cancellation reply retains the transport failure instead of claiming acknowledgement
+PASS: the real wrapper sends its normal call number and caller identity
+PASS: the request transfers exactly its intended descriptor references
+PASS: the cancellation request preserves both full-width identities without descriptors
+PASS: every cancellation reply path restores descriptors and the transport atomic scope
+PASS: the complete wire control restores its original descriptor count
+exec protocol transport controls: 96 checks, 0 failures
+PASS: the generated constructor resolves both fields against their original ancillary indices
+PASS: selected fields own the exact native pipe descriptions transferred by SCM_RIGHTS
+PASS: duplicate, absent and missing indices do not transfer a descriptor twice
+PASS: generated and Message destructors close each received descriptor exactly once
+PASS: server-side ownership leaves both sender descriptors open
+PASS: constructor order and malformed-index controls restore their descriptor count
+PASS: the generated constructor resolves both fields against their original ancillary indices
+PASS: selected fields own the exact native pipe descriptions transferred by SCM_RIGHTS
+PASS: duplicate, absent and missing indices do not transfer a descriptor twice
+PASS: generated and Message destructors close each received descriptor exactly once
+PASS: server-side ownership leaves both sender descriptors open
+PASS: constructor order and malformed-index controls restore their descriptor count
+PASS: the generated constructor resolves both fields against their original ancillary indices
+PASS: selected fields own the exact native pipe descriptions transferred by SCM_RIGHTS
+PASS: duplicate, absent and missing indices do not transfer a descriptor twice
+PASS: generated and Message destructors close each received descriptor exactly once
+PASS: server-side ownership leaves both sender descriptors open
+PASS: constructor order and malformed-index controls restore their descriptor count
+PASS: the generated constructor resolves both fields against their original ancillary indices
+PASS: selected fields own the exact native pipe descriptions transferred by SCM_RIGHTS
+PASS: duplicate, absent and missing indices do not transfer a descriptor twice
+PASS: generated and Message destructors close each received descriptor exactly once
+PASS: server-side ownership leaves both sender descriptors open
+PASS: constructor order and malformed-index controls restore their descriptor count
+PASS: the generated constructor resolves both fields against their original ancillary indices
+PASS: selected fields own the exact native pipe descriptions transferred by SCM_RIGHTS
+PASS: duplicate, absent and missing indices do not transfer a descriptor twice
+PASS: generated and Message destructors close each received descriptor exactly once
+PASS: server-side ownership leaves both sender descriptors open
+PASS: constructor order and malformed-index controls restore their descriptor count
+PASS: the generated constructor resolves both fields against their original ancillary indices
+PASS: selected fields own the exact native pipe descriptions transferred by SCM_RIGHTS
+PASS: duplicate, absent and missing indices do not transfer a descriptor twice
+PASS: generated and Message destructors close each received descriptor exactly once
+PASS: server-side ownership leaves both sender descriptors open
+PASS: constructor order and malformed-index controls restore their descriptor count
+PASS: the generated constructor resolves both fields against their original ancillary indices
+PASS: selected fields own the exact native pipe descriptions transferred by SCM_RIGHTS
+PASS: duplicate, absent and missing indices do not transfer a descriptor twice
+PASS: generated and Message destructors close each received descriptor exactly once
+PASS: server-side ownership leaves both sender descriptors open
+PASS: constructor order and malformed-index controls restore their descriptor count
+PASS: the generated constructor resolves both fields against their original ancillary indices
+PASS: selected fields own the exact native pipe descriptions transferred by SCM_RIGHTS
+PASS: duplicate, absent and missing indices do not transfer a descriptor twice
+PASS: generated and Message destructors close each received descriptor exactly once
+PASS: server-side ownership leaves both sender descriptors open
+PASS: constructor order and malformed-index controls restore their descriptor count
+PASS: the generated constructor resolves both fields against their original ancillary indices
+PASS: selected fields own the exact native pipe descriptions transferred by SCM_RIGHTS
+PASS: duplicate, absent and missing indices do not transfer a descriptor twice
+PASS: generated and Message destructors close each received descriptor exactly once
+PASS: server-side ownership leaves both sender descriptors open
+PASS: constructor order and malformed-index controls restore their descriptor count
+PASS: snapshot allocation failure precedes every descriptor ownership transfer
+PASS: an unconstructed call leaves both native descriptors for Message cleanup
+PASS: all generated-constructor controls restore their original FD count
+exec request constructor controls: 57 checks, 0 failures

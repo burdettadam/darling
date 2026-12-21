@@ -1,0 +1,872 @@
+﻿2026-12-06T00:54:59.2491295Z Current runner version: '2.338.2'
+2026-12-06T00:54:59.2518724Z ##[group]Runner Image Provisioner
+2026-12-06T00:54:59.2519793Z Hosted Compute Agent
+2026-12-06T00:54:59.2520381Z Version: 20261111.635
+2026-12-06T00:54:59.2521166Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T00:54:59.2521916Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T00:54:59.2522598Z Worker ID: {f97ff734-d5ff-4b0e-8821-d7cf76a31e14}
+2026-12-06T00:54:59.2523409Z Region: centralus
+2026-12-06T00:54:59.2523950Z Cloud: Azure
+2026-12-06T00:54:59.2524454Z ##[endgroup]
+2026-12-06T00:54:59.2526295Z ##[group]Operating System
+2026-12-06T00:54:59.2526937Z Ubuntu
+2026-12-06T00:54:59.2527634Z 26.04.1
+2026-12-06T00:54:59.2528145Z LTS
+2026-12-06T00:54:59.2528633Z ##[endgroup]
+2026-12-06T00:54:59.2529254Z ##[group]Runner Image
+2026-12-06T00:54:59.2529848Z Image: ubuntu-26.04
+2026-12-06T00:54:59.2530482Z Version: 20261129.15.1
+2026-12-06T00:54:59.2531755Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T00:54:59.2533847Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T00:54:59.2534903Z ##[endgroup]
+2026-12-06T00:54:59.2536435Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T00:54:59.2538599Z Contents: read
+2026-12-06T00:54:59.2539327Z Metadata: read
+2026-12-06T00:54:59.2539888Z ##[endgroup]
+2026-12-06T00:54:59.2541970Z Secret source: Actions
+2026-12-06T00:54:59.2543038Z Cache mode: write
+2026-12-06T00:54:59.2544065Z Prepare workflow directory
+2026-12-06T00:54:59.2884624Z Prepare all required actions
+2026-12-06T00:54:59.2956037Z Getting action download info
+2026-12-06T00:54:59.5079054Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T00:54:59.6903432Z Complete job name: wire
+2026-12-06T00:54:59.7906703Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T00:54:59.7907820Z with:
+2026-12-06T00:54:59.7908300Z   persist-credentials: false
+2026-12-06T00:54:59.7908850Z   repository: burdettadam/darling
+2026-12-06T00:54:59.7912720Z   token: ***
+2026-12-06T00:54:59.7913158Z   ssh-strict: true
+2026-12-06T00:54:59.7913607Z   ssh-user: git
+2026-12-06T00:54:59.7914031Z   clean: true
+2026-12-06T00:54:59.7914476Z   sparse-checkout-cone-mode: true
+2026-12-06T00:54:59.7915000Z   fetch-depth: 1
+2026-12-06T00:54:59.7915876Z   fetch-tags: false
+2026-12-06T00:54:59.7916625Z   show-progress: true
+2026-12-06T00:54:59.7917088Z   lfs: false
+2026-12-06T00:54:59.7917510Z   submodules: false
+2026-12-06T00:54:59.7918192Z   set-safe-directory: true
+2026-12-06T00:54:59.7919031Z   allow-unsafe-pr-checkout: false
+2026-12-06T00:54:59.7919911Z ##[endgroup]
+2026-12-06T00:55:00.1002287Z Syncing repository: burdettadam/darling
+2026-12-06T00:55:00.1005064Z ##[group]Getting Git version info
+2026-12-06T00:55:00.1006342Z Working directory is '/home/runner/work/darling/darling'
+2026-12-06T00:55:00.1007629Z [command]/usr/bin/git version
+2026-12-06T00:55:00.1009711Z git version 2.56.1
+2026-12-06T00:55:00.1031186Z ##[endgroup]
+2026-12-06T00:55:00.1047087Z Temporarily overriding HOME='/home/runner/work/_temp/2b624543-2430-4cd7-ac15-c71b00932d7a' before making global git config changes
+2026-12-06T00:55:00.1049797Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T00:55:00.1053982Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-06T00:55:00.1133163Z Deleting the contents of '/home/runner/work/darling/darling'
+2026-12-06T00:55:00.1139728Z ##[group]Initializing the repository
+2026-12-06T00:55:00.1145740Z [command]/usr/bin/git init /home/runner/work/darling/darling
+2026-12-06T00:55:00.1271944Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T00:55:00.1274505Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T00:55:00.1276308Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T00:55:00.1277743Z hint: call:
+2026-12-06T00:55:00.1278373Z hint:
+2026-12-06T00:55:00.1279147Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T00:55:00.1285199Z hint:
+2026-12-06T00:55:00.1286617Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T00:55:00.1287808Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T00:55:00.1289127Z hint:
+2026-12-06T00:55:00.1290084Z hint: 	git branch -m <name>
+2026-12-06T00:55:00.1290912Z hint:
+2026-12-06T00:55:00.1291633Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T00:55:00.1292725Z Initialized empty Git repository in /home/runner/work/darling/darling/.git/
+2026-12-06T00:55:00.1298003Z [command]/usr/bin/git remote add origin https://github.com/burdettadam/darling
+2026-12-06T00:55:00.1373915Z ##[endgroup]
+2026-12-06T00:55:00.1375858Z ##[group]Disabling automatic garbage collection
+2026-12-06T00:55:00.1377800Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T00:55:00.1418206Z ##[endgroup]
+2026-12-06T00:55:00.1419059Z ##[group]Setting up auth
+2026-12-06T00:55:00.1427066Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T00:55:00.1473480Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T00:55:00.2031995Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T00:55:00.2081313Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T00:55:00.2372810Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T00:55:00.2407689Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T00:55:00.2684742Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T00:55:00.2727598Z ##[endgroup]
+2026-12-06T00:55:00.2729301Z ##[group]Fetching the repository
+2026-12-06T00:55:00.2740271Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +934e8913b06cbfbefce770bdc33d5ed5d3c640fc:refs/remotes/origin/test/sudo-readonly-stat-rpc-wire-native
+2026-12-06T00:55:02.8752442Z From https://github.com/burdettadam/darling
+2026-12-06T00:55:02.8756305Z  * [new ref]           934e8913b06cbfbefce770bdc33d5ed5d3c640fc -> origin/test/sudo-readonly-stat-rpc-wire-native
+2026-12-06T00:55:02.8761035Z ##[endgroup]
+2026-12-06T00:55:02.8762411Z ##[group]Determining the checkout info
+2026-12-06T00:55:02.8763829Z ##[endgroup]
+2026-12-06T00:55:02.8766785Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T00:55:02.8826270Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T00:55:02.8860020Z ##[group]Checking out the ref
+2026-12-06T00:55:02.8866190Z [command]/usr/bin/git checkout --progress --force -B test/sudo-readonly-stat-rpc-wire-native refs/remotes/origin/test/sudo-readonly-stat-rpc-wire-native
+2026-12-06T00:55:03.9259051Z Updating files:  65% (24524/37464)
+2026-12-06T00:55:03.9421903Z Updating files:  66% (24727/37464)
+2026-12-06T00:55:03.9557386Z Updating files:  67% (25101/37464)
+2026-12-06T00:55:03.9692589Z Updating files:  68% (25476/37464)
+2026-12-06T00:55:03.9825721Z Updating files:  69% (25851/37464)
+2026-12-06T00:55:03.9959097Z Updating files:  70% (26225/37464)
+2026-12-06T00:55:04.0106231Z Updating files:  71% (26600/37464)
+2026-12-06T00:55:04.0247843Z Updating files:  72% (26975/37464)
+2026-12-06T00:55:04.0376331Z Updating files:  73% (27349/37464)
+2026-12-06T00:55:04.0508825Z Updating files:  74% (27724/37464)
+2026-12-06T00:55:04.0639271Z Updating files:  75% (28098/37464)
+2026-12-06T00:55:04.0790126Z Updating files:  76% (28473/37464)
+2026-12-06T00:55:04.0964422Z Updating files:  77% (28848/37464)
+2026-12-06T00:55:04.1202229Z Updating files:  78% (29222/37464)
+2026-12-06T00:55:04.1439424Z Updating files:  79% (29597/37464)
+2026-12-06T00:55:04.1660298Z Updating files:  80% (29972/37464)
+2026-12-06T00:55:04.1905538Z Updating files:  81% (30346/37464)
+2026-12-06T00:55:04.2211091Z Updating files:  82% (30721/37464)
+2026-12-06T00:55:04.2534041Z Updating files:  83% (31096/37464)
+2026-12-06T00:55:04.2906273Z Updating files:  84% (31470/37464)
+2026-12-06T00:55:04.3195745Z Updating files:  85% (31845/37464)
+2026-12-06T00:55:04.3449022Z Updating files:  86% (32220/37464)
+2026-12-06T00:55:04.3731055Z Updating files:  87% (32594/37464)
+2026-12-06T00:55:04.3990174Z Updating files:  88% (32969/37464)
+2026-12-06T00:55:04.4269624Z Updating files:  89% (33343/37464)
+2026-12-06T00:55:04.4505720Z Updating files:  90% (33718/37464)
+2026-12-06T00:55:04.4744737Z Updating files:  91% (34093/37464)
+2026-12-06T00:55:04.5350408Z Updating files:  92% (34467/37464)
+2026-12-06T00:55:04.5825022Z Updating files:  93% (34842/37464)
+2026-12-06T00:55:04.6117977Z Updating files:  94% (35217/37464)
+2026-12-06T00:55:04.6330246Z Updating files:  95% (35591/37464)
+2026-12-06T00:55:04.6623683Z Updating files:  96% (35966/37464)
+2026-12-06T00:55:04.6906326Z Updating files:  97% (36341/37464)
+2026-12-06T00:55:04.7102684Z Updating files:  98% (36715/37464)
+2026-12-06T00:55:04.7345941Z Updating files:  99% (37090/37464)
+2026-12-06T00:55:04.7346628Z Updating files: 100% (37464/37464)
+2026-12-06T00:55:04.7347220Z Updating files: 100% (37464/37464), done.
+2026-12-06T00:55:04.7739749Z Switched to a new branch 'test/sudo-readonly-stat-rpc-wire-native'
+2026-12-06T00:55:04.7746231Z branch 'test/sudo-readonly-stat-rpc-wire-native' set up to track 'origin/test/sudo-readonly-stat-rpc-wire-native'.
+2026-12-06T00:55:04.7802501Z ##[endgroup]
+2026-12-06T00:55:04.7856105Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T00:55:04.7882346Z 934e8913b06cbfbefce770bdc33d5ed5d3c640fc
+2026-12-06T00:55:04.7895688Z ##[group]Removing auth
+2026-12-06T00:55:04.7905874Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T00:55:04.7931541Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T00:55:04.8282740Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T00:55:04.8309160Z http.https://github.com/.extraheader
+2026-12-06T00:55:04.8317268Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T00:55:04.8352033Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T00:55:04.8689205Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T00:55:04.8721543Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T00:55:04.9057257Z ##[endgroup]
+2026-12-06T00:55:04.9278245Z ##[group]Run set -euo pipefail
+2026-12-06T00:55:04.9278628Z [36;1mset -euo pipefail[0m
+2026-12-06T00:55:04.9278959Z [36;1m[[ "$RUNNER_ENVIRONMENT" == github-hosted ]][0m
+2026-12-06T00:55:04.9279591Z [36;1mgit config submodule.src/external/darlingserver.url https://github.com/burdettadam/darlingserver.git[0m
+2026-12-06T00:55:04.9280269Z [36;1mgit submodule update --init --depth 1 -- src/external/darlingserver[0m
+2026-12-06T00:55:04.9280933Z [36;1m[[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]][0m
+2026-12-06T00:55:04.9281713Z [36;1mprintf 'Selected src/external/darlingserver at %s\n' "$(git -C src/external/darlingserver rev-parse HEAD)"[0m
+2026-12-06T00:55:04.9282526Z [36;1mgit -C src/external/darlingserver diff --exit-code HEAD[0m
+2026-12-06T00:55:04.9282884Z [36;1mgit diff --exit-code HEAD[0m
+2026-12-06T00:55:04.9319732Z shell: /usr/bin/bash -e {0}
+2026-12-06T00:55:04.9320001Z ##[endgroup]
+2026-12-06T00:55:04.9770590Z Cloning into '/home/runner/work/darling/darling/src/external/darlingserver'...
+2026-12-06T00:55:06.6204712Z From https://github.com/burdettadam/darlingserver
+2026-12-06T00:55:06.6205224Z  * branch            0ba642411f666eecd71aee726eb47a6e26b123e9 -> FETCH_HEAD
+2026-12-06T00:55:06.8469849Z Submodule path 'src/external/darlingserver': checked out '0ba642411f666eecd71aee726eb47a6e26b123e9'
+2026-12-06T00:55:06.8543488Z Selected src/external/darlingserver at 0ba642411f666eecd71aee726eb47a6e26b123e9
+2026-12-06T00:55:07.6678135Z ##[group]Run set -euo pipefail
+2026-12-06T00:55:07.6678472Z [36;1mset -euo pipefail[0m
+2026-12-06T00:55:07.6678709Z [36;1mcc --version[0m
+2026-12-06T00:55:07.6678930Z [36;1mc++ --version[0m
+2026-12-06T00:55:07.6679184Z [36;1mpython3 --version[0m
+2026-12-06T00:55:07.6679645Z [36;1mtimeout -s KILL 180 sh src/external/darlingserver/tests/run-readonly-filesystem-protocol.sh[0m
+2026-12-06T00:55:07.6713507Z shell: /usr/bin/bash -e {0}
+2026-12-06T00:55:07.6713767Z ##[endgroup]
+2026-12-06T00:55:07.7324992Z cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+2026-12-06T00:55:07.7325841Z Copyright (C) 2025 Free Software Foundation, Inc.
+2026-12-06T00:55:07.7326590Z This is free software; see the source for copying conditions.  There is NO
+2026-12-06T00:55:07.7327527Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-06T00:55:07.7328081Z 
+2026-12-06T00:55:07.9518317Z c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+2026-12-06T00:55:07.9519136Z Copyright (C) 2025 Free Software Foundation, Inc.
+2026-12-06T00:55:07.9519884Z This is free software; see the source for copying conditions.  There is NO
+2026-12-06T00:55:07.9520603Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-06T00:55:07.9521063Z 
+2026-12-06T00:55:07.9534568Z Python 3.14.4
+2026-12-06T00:55:08.0801015Z test_all_prior_131_schemas_and_layouts_are_unchanged (__main__.GeneratorControls.test_all_prior_131_schemas_and_layouts_are_unchanged) ... ok
+2026-12-06T00:55:08.0802935Z test_appended_calls_are_managed_atomic_and_pointer_free (__main__.GeneratorControls.test_appended_calls_are_managed_atomic_and_pointer_free) ... ok
+2026-12-06T00:55:08.0804831Z test_array_length_and_capacity_types_are_not_inferred (__main__.GeneratorControls.test_array_length_and_capacity_types_are_not_inferred) ... ok
+2026-12-06T00:55:08.0813190Z test_atomic_descriptor_receive_is_scoped_to_bounded_descriptor_outputs (__main__.GeneratorControls.test_atomic_descriptor_receive_is_scoped_to_bounded_descriptor_outputs) ... ok
+2026-12-06T00:55:08.0815717Z test_bounded_calls_cannot_escape_to_unmanaged_or_interrupted_dispatch (__main__.GeneratorControls.test_bounded_calls_cannot_escape_to_unmanaged_or_interrupted_dispatch) ... ok
+2026-12-06T00:55:08.0817918Z test_bounded_calls_cannot_serialize_remote_pointers_or_boolean_representations (__main__.GeneratorControls.test_bounded_calls_cannot_serialize_remote_pointers_or_boolean_representations) ... ok
+2026-12-06T00:55:08.1083482Z test_initial_readonly_transport_remains_wire_compatible (__main__.GeneratorControls.test_initial_readonly_transport_remains_wire_compatible) ... ok
+2026-12-06T00:55:08.1086090Z test_invalid_array_capacity_spellings_fail_closed (__main__.GeneratorControls.test_invalid_array_capacity_spellings_fail_closed) ... ok
+2026-12-06T00:55:08.1088008Z test_native_pipe_reply_owns_both_descriptors_before_allocation (__main__.GeneratorControls.test_native_pipe_reply_owns_both_descriptors_before_allocation) ... ok
+2026-12-06T00:55:08.1096006Z test_payloads_are_not_logged_and_basic_errors_own_reply_descriptors (__main__.GeneratorControls.test_payloads_are_not_logged_and_basic_errors_own_reply_descriptors) ... ok
+2026-12-06T00:55:08.1127791Z test_previous_schemas_and_call_numbers_unchanged (__main__.GeneratorControls.test_previous_schemas_and_call_numbers_unchanged) ... ok
+2026-12-06T00:55:08.1130183Z test_server_inbox_uses_the_generated_envelope_and_descriptor_bounds (__main__.GeneratorControls.test_server_inbox_uses_the_generated_envelope_and_descriptor_bounds) ... ok
+2026-12-06T00:55:08.1132158Z test_valid_array_schema_requires_explicit_request_capacity (__main__.GeneratorControls.test_valid_array_schema_requires_explicit_request_capacity) ... ok
+2026-12-06T00:55:08.1133194Z 
+2026-12-06T00:55:08.1133834Z ----------------------------------------------------------------------
+2026-12-06T00:55:08.1134208Z Ran 13 tests in 0.037s
+2026-12-06T00:55:08.1208123Z 
+2026-12-06T00:55:08.1208274Z OK
+2026-12-06T00:55:11.9602488Z PASS: status publishes the version and bounded transport capabilities
+2026-12-06T00:55:11.9603553Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9614695Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9615648Z PASS: an operation refusal preserves all status output fields
+2026-12-06T00:55:11.9616568Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9617476Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9618286Z PASS: a status error carrying nonzero capability data is malformed and unpublished
+2026-12-06T00:55:11.9619326Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9620213Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9621113Z PASS: a successful open publishes one atomically CLOEXEC inert writer and exact recorded metadata
+2026-12-06T00:55:11.9622250Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9623219Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9623999Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9624662Z PASS: an ignored output writer is closed rather than leaked
+2026-12-06T00:55:11.9625722Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9626698Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9627446Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9628191Z PASS: a canonical open error leaves the caller writer and metadata unchanged
+2026-12-06T00:55:11.9629162Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9630104Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9630550Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9631217Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9631872Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9632414Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9632830Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9633373Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9634027Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9634563Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9634981Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9635732Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9636379Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9636909Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9637544Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9638072Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9638714Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9639246Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9639658Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9640157Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9640908Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9641441Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9641849Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9642361Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9642988Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9643510Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9643920Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9644416Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9645039Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9645884Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9646296Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9646798Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9647426Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9647952Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9648352Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9648848Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9649469Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9649989Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9650388Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9650891Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9651516Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9652065Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9652475Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9652983Z PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+2026-12-06T00:55:11.9653616Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9654145Z PASS: open carries only its bounded inline path and no native descriptor
+2026-12-06T00:55:11.9654551Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9655038Z PASS: each policy open adopts one atomically CLOEXEC writer and the validated recorded tuple
+2026-12-06T00:55:11.9655888Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9656558Z PASS: policy open carries a bounded path and explicit final-component policy without descriptor import
+2026-12-06T00:55:11.9657100Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9657715Z PASS: each policy open adopts one atomically CLOEXEC writer and the validated recorded tuple
+2026-12-06T00:55:11.9658305Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9658939Z PASS: policy open carries a bounded path and explicit final-component policy without descriptor import
+2026-12-06T00:55:11.9659456Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9659922Z PASS: a final-link refusal preserves every caller output and owns no received descriptor
+2026-12-06T00:55:11.9660504Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9661240Z PASS: policy open carries a bounded path and explicit final-component policy without descriptor import
+2026-12-06T00:55:11.9661769Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9662268Z PASS: a malformed policy reply closes its received writer without publishing metadata or ownership
+2026-12-06T00:55:11.9662900Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9663532Z PASS: policy open carries a bounded path and explicit final-component policy without descriptor import
+2026-12-06T00:55:11.9664140Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9664625Z PASS: read-at copies only its validated byte count and preserves the caller's surrounding storage
+2026-12-06T00:55:11.9665234Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9666366Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9666920Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9667347Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9667801Z PASS: zero-byte read permits a null byte destination without changing the explicit offset
+2026-12-06T00:55:11.9668398Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9668995Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9669518Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9669930Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9670324Z PASS: the full 4096-byte reply fits its declared caller capacity exactly
+2026-12-06T00:55:11.9670842Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9671432Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9671958Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9672367Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9672771Z PASS: a canonical read refusal preserves its output count and bytes
+2026-12-06T00:55:11.9673275Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9673858Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9674382Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9674789Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9675251Z PASS: read wrappers and the native peer retire all received duplicates
+2026-12-06T00:55:11.9676023Z PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+2026-12-06T00:55:11.9676670Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9677258Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9677936Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9678346Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9678817Z PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+2026-12-06T00:55:11.9679440Z PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+2026-12-06T00:55:11.9680072Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9680655Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9681171Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9681691Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9682152Z PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+2026-12-06T00:55:11.9682767Z PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+2026-12-06T00:55:11.9683388Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9683966Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9684492Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9684898Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9685528Z PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+2026-12-06T00:55:11.9686183Z PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+2026-12-06T00:55:11.9686816Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9687402Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9687929Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9688336Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9688800Z PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+2026-12-06T00:55:11.9689428Z PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+2026-12-06T00:55:11.9690044Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9690623Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9691142Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9691556Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9692011Z PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+2026-12-06T00:55:11.9692630Z PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+2026-12-06T00:55:11.9693248Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9693827Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9694344Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9694755Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9695234Z PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+2026-12-06T00:55:11.9696049Z PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+2026-12-06T00:55:11.9696690Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9697293Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9697957Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9698383Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9698850Z PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+2026-12-06T00:55:11.9699485Z PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+2026-12-06T00:55:11.9700111Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9700697Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9701229Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9701749Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9702221Z PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+2026-12-06T00:55:11.9702839Z PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+2026-12-06T00:55:11.9703467Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9704049Z PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+2026-12-06T00:55:11.9704568Z PASS: the generated client retains ownership of its borrowed input writer
+2026-12-06T00:55:11.9704978Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9705671Z PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+2026-12-06T00:55:11.9706204Z PASS: an oversized path length is rejected before copying its pointer
+2026-12-06T00:55:11.9706608Z PASS: a nonempty null path is rejected before sending
+2026-12-06T00:55:11.9706966Z PASS: an oversized read capacity is rejected before sending
+2026-12-06T00:55:11.9707349Z PASS: a nonzero read capacity requires a local byte destination
+2026-12-06T00:55:11.9707723Z PASS: a missing mandatory writer is rejected locally
+2026-12-06T00:55:11.9708113Z PASS: sequential read applies the same local bounded-output contract
+2026-12-06T00:55:11.9708618Z PASS: every captured-descriptor operation rejects a missing local operand before send
+2026-12-06T00:55:11.9709202Z PASS: local shape failures perform no send or atomic transition and preserve caller outputs
+2026-12-06T00:55:11.9709763Z PASS: the generated server gate accepts a complete initialized inline path envelope
+2026-12-06T00:55:11.9710312Z PASS: the server gate rejects short, surplus and unexpected-descriptor open envelopes
+2026-12-06T00:55:11.9710785Z PASS: the server gate rejects a nonzero unused inline path byte
+2026-12-06T00:55:11.9711244Z PASS: the server gate rejects an oversized path count before iterating its array
+2026-12-06T00:55:11.9711748Z PASS: the server gate accepts one mandatory writer and the maximum bounded read
+2026-12-06T00:55:11.9712206Z PASS: the server gate refuses missing and surplus read descriptors
+2026-12-06T00:55:11.9712641Z PASS: a missing wire index cannot claim a supplied ancillary descriptor
+2026-12-06T00:55:11.9713060Z PASS: a nonexistent wire index is rejected before extraction
+2026-12-06T00:55:11.9713465Z PASS: the read request bound is checked before Process registration
+2026-12-06T00:55:11.9713920Z PASS: noncanonical alignment padding in a read request is refused
+2026-12-06T00:55:11.9714371Z PASS: bounded request validation safely decodes an unaligned byte envelope
+2026-12-06T00:55:11.9714821Z PASS: sequential read has its own exact initialized envelope
+2026-12-06T00:55:11.9715212Z PASS: sequential read count is bounded before Process selection
+2026-12-06T00:55:11.9715923Z PASS: seek framing preserves signed values and requires exactly one captured descriptor
+2026-12-06T00:55:11.9716387Z PASS: seek alignment padding must remain canonical
+2026-12-06T00:55:11.9716817Z PASS: the interrupted-reply hook borrows the entire bounded inline read envelope
+2026-12-06T00:55:11.9717378Z PASS: the existing interrupt wrapper can forward one complete validated maximum read reply
+2026-12-06T00:55:11.9718125Z PASS: sequential-read replies validate shape and operation status before publishing the count
+2026-12-06T00:55:11.9718678Z PASS: sequential-read delivery touches only fully validated returned bytes
+2026-12-06T00:55:11.9719216Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9719826Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9720367Z PASS: sequential read carries a bounded count without a client-owned cursor
+2026-12-06T00:55:11.9720792Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9721314Z PASS: sequential reply errors retire all unexpected received descriptors
+2026-12-06T00:55:11.9721866Z PASS: sequential-read replies validate shape and operation status before publishing the count
+2026-12-06T00:55:11.9722415Z PASS: sequential-read delivery touches only fully validated returned bytes
+2026-12-06T00:55:11.9722954Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9723542Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9724078Z PASS: sequential read carries a bounded count without a client-owned cursor
+2026-12-06T00:55:11.9724511Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9724918Z PASS: sequential reply errors retire all unexpected received descriptors
+2026-12-06T00:55:11.9725638Z PASS: sequential-read replies validate shape and operation status before publishing the count
+2026-12-06T00:55:11.9726188Z PASS: sequential-read delivery touches only fully validated returned bytes
+2026-12-06T00:55:11.9726718Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9727301Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9727842Z PASS: sequential read carries a bounded count without a client-owned cursor
+2026-12-06T00:55:11.9728259Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9728659Z PASS: sequential reply errors retire all unexpected received descriptors
+2026-12-06T00:55:11.9729188Z PASS: sequential-read replies validate shape and operation status before publishing the count
+2026-12-06T00:55:11.9729737Z PASS: sequential-read delivery touches only fully validated returned bytes
+2026-12-06T00:55:11.9730259Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9730839Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9731371Z PASS: sequential read carries a bounded count without a client-owned cursor
+2026-12-06T00:55:11.9731791Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9732190Z PASS: sequential reply errors retire all unexpected received descriptors
+2026-12-06T00:55:11.9732723Z PASS: sequential-read replies validate shape and operation status before publishing the count
+2026-12-06T00:55:11.9733267Z PASS: sequential-read delivery touches only fully validated returned bytes
+2026-12-06T00:55:11.9733797Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9734384Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9734912Z PASS: sequential read carries a bounded count without a client-owned cursor
+2026-12-06T00:55:11.9735327Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9735972Z PASS: sequential reply errors retire all unexpected received descriptors
+2026-12-06T00:55:11.9736518Z PASS: sequential-read replies validate shape and operation status before publishing the count
+2026-12-06T00:55:11.9737075Z PASS: sequential-read delivery touches only fully validated returned bytes
+2026-12-06T00:55:11.9737940Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9738574Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9739135Z PASS: sequential read carries a bounded count without a client-owned cursor
+2026-12-06T00:55:11.9739576Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9740002Z PASS: sequential reply errors retire all unexpected received descriptors
+2026-12-06T00:55:11.9740561Z PASS: sequential-read replies validate shape and operation status before publishing the count
+2026-12-06T00:55:11.9741120Z PASS: sequential-read delivery touches only fully validated returned bytes
+2026-12-06T00:55:11.9742079Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9742729Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9743287Z PASS: sequential read carries a bounded count without a client-owned cursor
+2026-12-06T00:55:11.9743730Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9744169Z PASS: sequential reply errors retire all unexpected received descriptors
+2026-12-06T00:55:11.9744730Z PASS: sequential-read replies validate shape and operation status before publishing the count
+2026-12-06T00:55:11.9745300Z PASS: sequential-read delivery touches only fully validated returned bytes
+2026-12-06T00:55:11.9746127Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9746724Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9747268Z PASS: sequential read carries a bounded count without a client-owned cursor
+2026-12-06T00:55:11.9747702Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9748112Z PASS: sequential reply errors retire all unexpected received descriptors
+2026-12-06T00:55:11.9748658Z PASS: sequential-read replies validate shape and operation status before publishing the count
+2026-12-06T00:55:11.9749209Z PASS: sequential-read delivery touches only fully validated returned bytes
+2026-12-06T00:55:11.9749748Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9750333Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9750866Z PASS: sequential read carries a bounded count without a client-owned cursor
+2026-12-06T00:55:11.9751282Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9751690Z PASS: sequential reply errors retire all unexpected received descriptors
+2026-12-06T00:55:11.9752265Z PASS: native routing is an explicit successful result; a classification error leaves the route unpublished
+2026-12-06T00:55:11.9752903Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9753497Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9753976Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9754487Z PASS: native routing is an explicit successful result; a classification error leaves the route unpublished
+2026-12-06T00:55:11.9755128Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9755926Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9756407Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9756929Z PASS: native routing is an explicit successful result; a classification error leaves the route unpublished
+2026-12-06T00:55:11.9757568Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9758164Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9758780Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9759201Z PASS: a classification refusal cannot carry a contradictory successful route
+2026-12-06T00:55:11.9759768Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9760377Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9760864Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9761303Z PASS: seek returns the server's committed shared offset without client arithmetic
+2026-12-06T00:55:11.9761968Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9762573Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9763081Z PASS: seek preserves its signed displacement and explicit origin
+2026-12-06T00:55:11.9763476Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9763866Z PASS: a seek operation refusal preserves the previous caller offset
+2026-12-06T00:55:11.9764376Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9764966Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9765652Z PASS: seek preserves its signed displacement and explicit origin
+2026-12-06T00:55:11.9766073Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9766462Z PASS: a malformed seek error cannot publish an uncommitted offset
+2026-12-06T00:55:11.9766964Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9767553Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9768052Z PASS: seek preserves its signed displacement and explicit origin
+2026-12-06T00:55:11.9768438Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9768968Z PASS: description status publishes the recorded tuple, shared cursor and private access/flag values together
+2026-12-06T00:55:11.9769628Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9770225Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9770774Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9771165Z PASS: a description refusal preserves the entire prior caller tuple
+2026-12-06T00:55:11.9771691Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9772283Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9772757Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9773198Z PASS: nonzero description data in an error is rejected before output publication
+2026-12-06T00:55:11.9773758Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9774355Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9774832Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9775287Z PASS: set-flags confirms one server operation without reporting per-descriptor CLOEXEC
+2026-12-06T00:55:11.9776057Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9776644Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9777133Z PASS: set-flags carries its private status mask unchanged
+2026-12-06T00:55:11.9777499Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9777927Z PASS: unimplemented shared flag masks retain their terminal operation error
+2026-12-06T00:55:11.9778618Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9779213Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9779703Z PASS: set-flags carries its private status mask unchanged
+2026-12-06T00:55:11.9780062Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9780462Z PASS: generated stat RPC preserves the complete explicit scalar tuple
+2026-12-06T00:55:11.9780982Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9781575Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9782157Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9782583Z PASS: unbound stat policy returns no metadata and preserves caller outputs
+2026-12-06T00:55:11.9783117Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9783701Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9784171Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9784523Z PASS: nonzero error tuple is rejected before publication
+2026-12-06T00:55:11.9784995Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9785829Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9786312Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9786678Z PASS: truncated stat reply cannot publish partial metadata
+2026-12-06T00:55:11.9787158Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9787742Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9788219Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9788563Z PASS: stat reply never carries descriptor rights
+2026-12-06T00:55:11.9789014Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9789610Z PASS: the next-slice request borrows the same captured object without closing the input alias
+2026-12-06T00:55:11.9790083Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9790537Z PASS: pipe creation publishes both validated atomically CLOEXEC endpoint owners together
+2026-12-06T00:55:11.9791118Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9791675Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9792116Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9792493Z PASS: ignored pipe endpoint outputs close their received owners
+2026-12-06T00:55:11.9792992Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9793545Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9793980Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9794353Z PASS: ignored pipe endpoint outputs close their received owners
+2026-12-06T00:55:11.9794849Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9795609Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9796072Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9796448Z PASS: ignored pipe endpoint outputs close their received owners
+2026-12-06T00:55:11.9796940Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9797493Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9798063Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9798526Z PASS: capacity refusal publishes neither endpoint and preserves both existing output values
+2026-12-06T00:55:11.9799116Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9799661Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9800092Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9800517Z PASS: overlapping descriptor outputs are refused locally without losing an owner
+2026-12-06T00:55:11.9800973Z PASS: overlapping descriptor output refusal sends no request
+2026-12-06T00:55:11.9801665Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9802377Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9802942Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9803379Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9803951Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9804637Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9805197Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9805830Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9806415Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9807113Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9807670Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9808115Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9808682Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9809363Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9809912Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9810343Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9810910Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9811596Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9812147Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9812577Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9813141Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9813823Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9814376Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9814815Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9815547Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9816268Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9816830Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9817267Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9817826Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9818776Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9819328Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9819765Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9820315Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9820991Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9821538Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9822084Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9822639Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9823322Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9823876Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9824306Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9824859Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9825804Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9826365Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9826817Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9827394Z PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+2026-12-06T00:55:11.9828077Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9828645Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9829080Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9829492Z PASS: a failed pipe request send preserves both outputs and is not retried
+2026-12-06T00:55:11.9830002Z PASS: an uncertain pipe reply preserves caller ownership without resending creation
+2026-12-06T00:55:11.9830567Z PASS: generated request has exact identity fields, envelope, indices and initialized padding
+2026-12-06T00:55:11.9831127Z PASS: native pipe creation carries no descriptor import or claimed pipe identity
+2026-12-06T00:55:11.9831563Z PASS: every completed wrapper restores its atomic scope
+2026-12-06T00:55:11.9831978Z PASS: lost-reply handling issues exactly one native pipe creation request
+2026-12-06T00:55:11.9832506Z PASS: all bounded generated transport controls restore their original descriptor count
+2026-12-06T00:55:11.9832993Z readonly filesystem protocol controls: 394 checks, 0 failures
+2026-12-06T00:55:13.6992679Z PASS: a provider without atomic CLOEXEC receive refuses open and preserves every output
+2026-12-06T00:55:13.6993607Z PASS: a missing atomic receive provider refuses before reading any pathname bytes
+2026-12-06T00:55:13.6994425Z PASS: unsupported open performs no send, descriptor transfer or atomic transition
+2026-12-06T00:55:13.6995180Z PASS: policy open without atomic receive refuses before reading the path or transferring ownership
+2026-12-06T00:55:13.6996219Z PASS: a provider without atomic CLOEXEC receive refuses pipe creation and preserves both outputs
+2026-12-06T00:55:13.6996916Z PASS: unsupported pipe creation performs no send or descriptor transfer
+2026-12-06T00:55:13.6997597Z PASS: all bounded generated transport controls restore their original descriptor count
+2026-12-06T00:55:13.6998207Z readonly filesystem protocol controls: 7 checks, 0 failures
+2026-12-06T00:55:20.3854586Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3856340Z PASS: the actual handler passes the selected Thread and inline path and serializes the recorded tuple
+2026-12-06T00:55:20.3857452Z PASS: the actual generated reply owns exactly the inert writer returned by Process
+2026-12-06T00:55:20.3858416Z PASS: discarding the actual unsent Message closes its transferred writer once
+2026-12-06T00:55:20.3859262Z PASS: the actual open handler returns a canonical operation refusal
+2026-12-06T00:55:20.3860024Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3860869Z PASS: even a backend that supplies a writer on failure cannot leak it into the reply
+2026-12-06T00:55:20.3861751Z PASS: the actual open handler returns a canonical operation refusal
+2026-12-06T00:55:20.3862726Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3863579Z PASS: even a backend that supplies a writer on failure cannot leak it into the reply
+2026-12-06T00:55:20.3864433Z PASS: the actual open handler returns a canonical operation refusal
+2026-12-06T00:55:20.3865158Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3866082Z PASS: even a backend that supplies a writer on failure cannot leak it into the reply
+2026-12-06T00:55:20.3866596Z PASS: the actual open handler returns a canonical operation refusal
+2026-12-06T00:55:20.3867337Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3868013Z PASS: even a backend that supplies a writer on failure cannot leak it into the reply
+2026-12-06T00:55:20.3868549Z PASS: the actual open handler converts backend exceptions into canonical errors
+2026-12-06T00:55:20.3869017Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3869459Z PASS: exception paths retain exactly one owner of a created inert writer
+2026-12-06T00:55:20.3869946Z PASS: the actual open handler converts backend exceptions into canonical errors
+2026-12-06T00:55:20.3870392Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3870820Z PASS: exception paths retain exactly one owner of a created inert writer
+2026-12-06T00:55:20.3871292Z PASS: the actual open handler converts backend exceptions into canonical errors
+2026-12-06T00:55:20.3871743Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3872164Z PASS: exception paths retain exactly one owner of a created inert writer
+2026-12-06T00:55:20.3872674Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3873294Z PASS: the policy handler maps each wire value to the existing resolver policy and preserves owned metadata
+2026-12-06T00:55:20.3873938Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3874567Z PASS: the policy handler maps each wire value to the existing resolver policy and preserves owned metadata
+2026-12-06T00:55:20.3875182Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3875951Z PASS: invalid final-symlink policy returns a canonical empty refusal
+2026-12-06T00:55:20.3876398Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3876876Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3877383Z PASS: invalid final-symlink policy returns a canonical empty refusal
+2026-12-06T00:55:20.3877797Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3878256Z PASS: invalid final-symlink policy never reaches the Process or creates a writer
+2026-12-06T00:55:20.3878806Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3879340Z PASS: the final-symlink refusal passes through without retry or fallback
+2026-12-06T00:55:20.3879797Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3880216Z PASS: a refused policy open closes any backend writer exactly once
+2026-12-06T00:55:20.3880889Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3881321Z PASS: empty paths are refused
+2026-12-06T00:55:20.3881631Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3882098Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3882514Z PASS: relative paths are refused
+2026-12-06T00:55:20.3882815Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3883277Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3883695Z PASS: embedded NUL paths are refused
+2026-12-06T00:55:20.3884127Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3884591Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3885122Z PASS: a full-capacity path is an operation error rather than an unbounded copy
+2026-12-06T00:55:20.3885809Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3886214Z PASS: invalid path shapes never reach the Process open operation
+2026-12-06T00:55:20.3886692Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3887316Z PASS: the actual read handler publishes only initialized returned bytes with a zero inline tail
+2026-12-06T00:55:20.3887897Z PASS: read dispatch keeps the received writer alive throughout the Process operation
+2026-12-06T00:55:20.3888391Z PASS: a backend overrun is refused before any bytes are serialized
+2026-12-06T00:55:20.3888854Z PASS: a read failure never exposes private bytes left in a backend output vector
+2026-12-06T00:55:20.3889314Z PASS: read exceptions preserve the canonical empty error body
+2026-12-06T00:55:20.3889715Z PASS: read exceptions preserve the canonical empty error body
+2026-12-06T00:55:20.3890096Z PASS: read exceptions preserve the canonical empty error body
+2026-12-06T00:55:20.3890551Z PASS: the generated Call destructor closes only its received writer duplicate once
+2026-12-06T00:55:20.3891091Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3891593Z PASS: a reply-bearing open can send a canonical pending-call refusal
+2026-12-06T00:55:20.3892010Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3892473Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3892966Z PASS: a reply-bearing read can send a canonical pending-call refusal
+2026-12-06T00:55:20.3893458Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3893989Z PASS: a pending-call status refusal publishes no successful capability values
+2026-12-06T00:55:20.3894593Z PASS: the actual status handler publishes transport availability only after the Process operation succeeds
+2026-12-06T00:55:20.3895133Z PASS: a vanished managed Thread cannot perform an open
+2026-12-06T00:55:20.3895762Z PASS: an open error clears all recorded fields and wire padding
+2026-12-06T00:55:20.3896143Z PASS: a vanished managed Thread cannot perform a read
+2026-12-06T00:55:20.3896537Z PASS: a vanished managed Thread cannot advertise transport availability
+2026-12-06T00:55:20.3897035Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3897710Z PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+2026-12-06T00:55:20.3898378Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3899041Z PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+2026-12-06T00:55:20.3899699Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3900521Z PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+2026-12-06T00:55:20.3901180Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3901842Z PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+2026-12-06T00:55:20.3902507Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3903168Z PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+2026-12-06T00:55:20.3903822Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3904535Z PASS: sequential dispatch selects the authenticated Process read once with no client offset
+2026-12-06T00:55:20.3905116Z PASS: the generated sequential Call retains its captured writer through result commit
+2026-12-06T00:55:20.3905825Z PASS: sequential admission refusal serializes no private backend bytes
+2026-12-06T00:55:20.3906281Z PASS: sequential backend overrun cannot escape the requested capacity
+2026-12-06T00:55:20.3906779Z PASS: a sequential backend exception receives the canonical empty failure envelope
+2026-12-06T00:55:20.3907271Z PASS: sequential Call destruction retires only the captured duplicate
+2026-12-06T00:55:20.3907763Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3908284Z PASS: an oversized sequential read is refused even if it reaches the handler
+2026-12-06T00:55:20.3908711Z PASS: oversized read never enters the Process operation
+2026-12-06T00:55:20.3909162Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3909766Z PASS: classification returns an explicit route from the authenticated Process for the captured object
+2026-12-06T00:55:20.3910426Z PASS: classification returns an explicit route from the authenticated Process for the captured object
+2026-12-06T00:55:20.3910984Z PASS: a foreign or unknown writer classification error stays terminal
+2026-12-06T00:55:20.3911462Z PASS: an unrecognized backend disposition cannot become successful native fallback
+2026-12-06T00:55:20.3912003Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3912586Z PASS: seek dispatch maps every private origin and signed displacement to one Process operation
+2026-12-06T00:55:20.3913164Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3913739Z PASS: seek dispatch maps every private origin and signed displacement to one Process operation
+2026-12-06T00:55:20.3914317Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3914893Z PASS: seek dispatch maps every private origin and signed displacement to one Process operation
+2026-12-06T00:55:20.3915680Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3916270Z PASS: an unknown seek origin returns an initialized error before the Process operation
+2026-12-06T00:55:20.3916740Z PASS: invalid seek origins cannot mutate the shared cursor
+2026-12-06T00:55:20.3917208Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3917726Z PASS: a refused seek cannot expose a backend offset left in its output slot
+2026-12-06T00:55:20.3918182Z PASS: a seek backend exception preserves its native operation status
+2026-12-06T00:55:20.3918665Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3919254Z PASS: description maps recorded metadata and the shared status to the private wire values
+2026-12-06T00:55:20.3919829Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3920334Z PASS: set-flags accepts only the implemented private shared flag subset
+2026-12-06T00:55:20.3920932Z PASS: status observes accepted flag changes without granting write access
+2026-12-06T00:55:20.3921440Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3921940Z PASS: set-flags accepts only the implemented private shared flag subset
+2026-12-06T00:55:20.3922394Z PASS: status observes accepted flag changes without granting write access
+2026-12-06T00:55:20.3922898Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3923404Z PASS: set-flags accepts only the implemented private shared flag subset
+2026-12-06T00:55:20.3923852Z PASS: status observes accepted flag changes without granting write access
+2026-12-06T00:55:20.3924384Z PASS: unknown shared flags never enter the Process mutation
+2026-12-06T00:55:20.3924844Z PASS: description refuses backend metadata or flags outside this negotiated slice
+2026-12-06T00:55:20.3925547Z PASS: description refuses backend metadata or flags outside this negotiated slice
+2026-12-06T00:55:20.3926215Z PASS: description refuses backend metadata or flags outside this negotiated slice
+2026-12-06T00:55:20.3926734Z PASS: a description refusal returns no stale metadata or shared status fields
+2026-12-06T00:55:20.3927280Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3927798Z PASS: stat dispatcher publishes explicit metadata and no native rights
+2026-12-06T00:55:20.3928274Z PASS: malformed backend stat output cannot become a successful wire tuple
+2026-12-06T00:55:20.3928699Z PASS: unbound policy error publishes no backend metadata
+2026-12-06T00:55:20.3929077Z PASS: stat backend exception retains terminal operation status
+2026-12-06T00:55:20.3929453Z PASS: stat dispatch does not retry backend operations
+2026-12-06T00:55:20.3929897Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3930529Z PASS: lost sequential delivery preserves the single committed operation without replay or cursor rollback
+2026-12-06T00:55:20.3931155Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3931752Z PASS: lost seek delivery does not execute or undo the mutation a second time
+2026-12-06T00:55:20.3932266Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3932782Z PASS: lost flag delivery leaves exactly the committed server status change
+2026-12-06T00:55:20.3933294Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3933844Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3934395Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3934942Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3935662Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3936226Z PASS: pending or vanished-thread classification stays terminal
+2026-12-06T00:55:20.3936668Z PASS: pending or vanished-thread sequential read has an empty error body
+2026-12-06T00:55:20.3937092Z PASS: pending or vanished-thread seek publishes no offset
+2026-12-06T00:55:20.3937482Z PASS: pending or vanished-thread describe publishes no status
+2026-12-06T00:55:20.3937905Z PASS: pending or vanished-thread set-flags returns a terminal error
+2026-12-06T00:55:20.3938324Z PASS: pending or vanished-thread classification stays terminal
+2026-12-06T00:55:20.3938751Z PASS: pending or vanished-thread sequential read has an empty error body
+2026-12-06T00:55:20.3939169Z PASS: pending or vanished-thread seek publishes no offset
+2026-12-06T00:55:20.3939549Z PASS: pending or vanished-thread describe publishes no status
+2026-12-06T00:55:20.3939964Z PASS: pending or vanished-thread set-flags returns a terminal error
+2026-12-06T00:55:20.3940578Z PASS: no next-slice operation can enter the Process without its selected Thread
+2026-12-06T00:55:20.3941114Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3941698Z PASS: the real creation handler transfers both endpoint owners in canonical reader/writer order
+2026-12-06T00:55:20.3942252Z PASS: native creation uses the authenticated selected Process exactly once
+2026-12-06T00:55:20.3942776Z PASS: retiring the generated reply releases both transferred endpoint owners exactly once
+2026-12-06T00:55:20.3943383Z PASS: creation refusals close any prepared endpoints and publish only a canonical two-index error
+2026-12-06T00:55:20.3944122Z PASS: creation refusals close any prepared endpoints and publish only a canonical two-index error
+2026-12-06T00:55:20.3944752Z PASS: creation refusals close any prepared endpoints and publish only a canonical two-index error
+2026-12-06T00:55:20.3945596Z PASS: every backend exception retires both prepared pipe owners without publishing a partial result
+2026-12-06T00:55:20.3946301Z PASS: every backend exception retires both prepared pipe owners without publishing a partial result
+2026-12-06T00:55:20.3946950Z PASS: every backend exception retires both prepared pipe owners without publishing a partial result
+2026-12-06T00:55:20.3947461Z PASS: pending creation refusal carries neither endpoint
+2026-12-06T00:55:20.3947883Z PASS: vanished authenticated Thread cannot enter native pipe creation
+2026-12-06T00:55:20.3948395Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3949041Z PASS: buffer first-right second-right and delivery failures close both owners exactly once without replay
+2026-12-06T00:55:20.3949669Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3950301Z PASS: buffer first-right second-right and delivery failures close both owners exactly once without replay
+2026-12-06T00:55:20.3950944Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3951578Z PASS: buffer first-right second-right and delivery failures close both owners exactly once without replay
+2026-12-06T00:55:20.3952201Z PASS: the actual generated constructor transfers each declared request descriptor once
+2026-12-06T00:55:20.3952821Z PASS: buffer first-right second-right and delivery failures close both owners exactly once without replay
+2026-12-06T00:55:20.3953446Z PASS: all actual Message/generated dispatch controls restore their descriptor count
+2026-12-06T00:55:20.3953927Z readonly filesystem dispatch controls: 176 checks, 0 failures
+2026-12-06T00:55:21.4105798Z   log[message]: Dropping incoming message that did not fit the receive buffer (flags 1073741856)
+2026-12-06T00:55:21.4106974Z   log[message]: Dropping incoming message that did not fit the receive buffer (flags 1073741832)
+2026-12-06T00:55:21.4108069Z PASS: the generated maximum covers the complete open body plus its RPC header
+2026-12-06T00:55:21.4109141Z PASS: the production queue preserves every byte of a complete greater-than-4KiB open envelope
+2026-12-06T00:55:21.4109854Z PASS: the full inline request retains actual SCM credentials and validates without a data descriptor
+2026-12-06T00:55:21.4110539Z PASS: the production queue owns the exact received close-on-exec writer with actual sender credentials
+2026-12-06T00:55:21.4111289Z PASS: a queued request keeps its inert writer alive after the sender closes its alias
+2026-12-06T00:55:21.4111805Z PASS: retiring the actual queued Message closes the last received writer
+2026-12-06T00:55:21.4112281Z PASS: the production queue refuses truncated body and ancillary envelopes
+2026-12-06T00:55:21.4112790Z PASS: every refused native envelope releases all installed SCM_RIGHTS duplicates
+2026-12-06T00:55:21.4113288Z PASS: the production queue refuses truncated body and ancillary envelopes
+2026-12-06T00:55:21.4113773Z PASS: every refused native envelope releases all installed SCM_RIGHTS duplicates
+2026-12-06T00:55:21.4114827Z PASS: a complete but short bounded body is refused by the generated gate after queue receipt
+2026-12-06T00:55:21.4115619Z PASS: every refused native envelope releases all installed SCM_RIGHTS duplicates
+2026-12-06T00:55:21.4116401Z PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+2026-12-06T00:55:21.4117094Z PASS: queued operations independently retain the object until the last Message releases it
+2026-12-06T00:55:21.4117786Z PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+2026-12-06T00:55:21.4118456Z PASS: queued operations independently retain the object until the last Message releases it
+2026-12-06T00:55:21.4119270Z PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+2026-12-06T00:55:21.4119934Z PASS: queued operations independently retain the object until the last Message releases it
+2026-12-06T00:55:21.4120591Z PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+2026-12-06T00:55:21.4121237Z PASS: queued operations independently retain the object until the last Message releases it
+2026-12-06T00:55:21.4121893Z PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+2026-12-06T00:55:21.4122559Z PASS: queued operations independently retain the object until the last Message releases it
+2026-12-06T00:55:21.4123074Z PASS: the full next-slice batch retires without a leftover message
+2026-12-06T00:55:21.4123579Z PASS: all production queue controls retire their sockets, slots and descriptor references
+2026-12-06T00:55:21.4124072Z readonly filesystem queue controls: 24 checks, 0 failures
+2026-12-06T00:55:22.0926419Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/tests/host/readonly_filesystem_registration_test.cpp:6:
+2026-12-06T00:55:22.0933987Z /tmp/darling-readonly-wire.f1cVPd/call.inc: In static member function ‘static std::shared_ptr<DarlingServer::Call> DarlingServer::Call::callFromMessage(DarlingServer::Message&&)’:
+2026-12-06T00:55:22.0936094Z /tmp/darling-readonly-wire.f1cVPd/call.inc:265:22: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+2026-12-06T00:55:22.0937142Z   265 |                 write(pipeDesc.fd(), &tmp, sizeof(tmp));
+2026-12-06T00:55:22.0937554Z       |                 ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-06T00:55:23.4340207Z PASS: only an invalid bounded envelope triggers the new early refusal
+2026-12-06T00:55:23.4341046Z PASS: existing calls bypass the new descriptor-shape validator
+2026-12-06T00:55:23.4359293Z PASS: the actual dispatch gate runs before Process/Thread preparation or descriptor extraction
+2026-12-06T00:55:23.4359904Z PASS: a rejected bounded request leaves both registries unchanged
+2026-12-06T00:55:23.4360482Z PASS: a rejected bounded request preserves an existing reply address and pending-call state
+2026-12-06T00:55:23.4361115Z PASS: a request rejected before generated construction leaves its marker for Message cleanup
+2026-12-06T00:55:23.4361664Z PASS: only an invalid bounded envelope triggers the new early refusal
+2026-12-06T00:55:23.4362104Z PASS: existing calls bypass the new descriptor-shape validator
+2026-12-06T00:55:23.4362610Z PASS: a request rejected before generated construction leaves its marker for Message cleanup
+2026-12-06T00:55:23.4363128Z PASS: only an invalid bounded envelope triggers the new early refusal
+2026-12-06T00:55:23.4363725Z PASS: existing calls bypass the new descriptor-shape validator
+2026-12-06T00:55:23.4364625Z PASS: a request rejected before generated construction leaves its marker for Message cleanup
+2026-12-06T00:55:23.4365813Z PASS: only an invalid bounded envelope triggers the new early refusal
+2026-12-06T00:55:23.4366266Z PASS: existing calls bypass the new descriptor-shape validator
+2026-12-06T00:55:23.4367063Z PASS: the actual dispatch gate runs before Process/Thread preparation or descriptor extraction
+2026-12-06T00:55:23.4367589Z PASS: a rejected bounded request leaves both registries unchanged
+2026-12-06T00:55:23.4368107Z PASS: a rejected bounded request preserves an existing reply address and pending-call state
+2026-12-06T00:55:23.4368737Z PASS: a request rejected before generated construction leaves its marker for Message cleanup
+2026-12-06T00:55:23.4369303Z PASS: only an invalid bounded envelope triggers the new early refusal
+2026-12-06T00:55:23.4369744Z PASS: existing calls bypass the new descriptor-shape validator
+2026-12-06T00:55:23.4370260Z PASS: a request rejected before generated construction leaves its marker for Message cleanup
+2026-12-06T00:55:23.4370917Z PASS: only an invalid bounded envelope triggers the new early refusal
+2026-12-06T00:55:23.4371347Z PASS: existing calls bypass the new descriptor-shape validator
+2026-12-06T00:55:23.4371836Z PASS: a request rejected before generated construction leaves its marker for Message cleanup
+2026-12-06T00:55:23.4372385Z readonly filesystem registration controls: 24 checks, 0 failures
+2026-12-06T00:55:23.4421195Z ##[group]Run set -euo pipefail
+2026-12-06T00:55:23.4421530Z [36;1mset -euo pipefail[0m
+2026-12-06T00:55:23.4421891Z [36;1m[[ "$SOURCE_OUTCOME" == success && "$PROTOCOL_OUTCOME" == success ]][0m
+2026-12-06T00:55:23.4422288Z [36;1mgit diff --exit-code HEAD[0m
+2026-12-06T00:55:23.4422811Z [36;1m[[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]][0m
+2026-12-06T00:55:23.4423405Z [36;1mgit -C src/external/darlingserver diff --exit-code HEAD[0m
+2026-12-06T00:55:23.4456484Z shell: /usr/bin/bash -e {0}
+2026-12-06T00:55:23.4456742Z env:
+2026-12-06T00:55:23.4456937Z   SOURCE_OUTCOME: success
+2026-12-06T00:55:23.4457191Z   PROTOCOL_OUTCOME: success
+2026-12-06T00:55:23.4457429Z ##[endgroup]
+2026-12-06T00:55:24.0298892Z Post job cleanup.
+2026-12-06T00:55:24.1202670Z [command]/usr/bin/git version
+2026-12-06T00:55:24.1256036Z git version 2.56.1
+2026-12-06T00:55:24.1300919Z Temporarily overriding HOME='/home/runner/work/_temp/9fb5ab3a-4020-43a0-bec8-452c7eb86abf' before making global git config changes
+2026-12-06T00:55:24.1302240Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T00:55:24.1306490Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-06T00:55:24.1355144Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T00:55:24.1395979Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T00:55:24.1778106Z Entering 'src/external/darlingserver'
+2026-12-06T00:55:24.1896542Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T00:55:24.1939574Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T00:55:24.2322494Z Entering 'src/external/darlingserver'
+2026-12-06T00:55:24.2421103Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T00:55:24.2461741Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T00:55:24.2835664Z Entering 'src/external/darlingserver'
+2026-12-06T00:55:24.2863686Z file:/home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config	remote.origin.url
+2026-12-06T00:55:24.2918205Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T00:55:24.3109932Z Cleaning up orphan processes
+2026-12-06T00:55:24.3484875Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

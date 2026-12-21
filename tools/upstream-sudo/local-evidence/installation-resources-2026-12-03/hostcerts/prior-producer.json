@@ -1,0 +1,22 @@
+{
+  "scope": "Previous root hostcerts producer and root selection, current identical real data inputs with modeled executable and generated table bytes.",
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/guest-hostcerts-metadata.py",
+    "-v",
+    "HostcertsMetadata.test_actual_producer_keeps_native_outputs_and_authors_six_objects"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "environment": {
+    "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "DARLING_HOSTCERTS_SOURCE_ROOT": "/workspace/scratch/77906fa79d60/normal-cli-source",
+    "DARLING_HOSTCERTS_METADATA_EVIDENCE": "/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures-prior",
+    "DARLING_HOSTCERTS_POLICY_SOURCE_ROOT": "/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/prior-policy"
+  },
+  "exit": 1,
+  "expected_exit": 1,
+  "elapsed_seconds": 1.192,
+  "stdout_sha256": "59db82f5f77d0e6b5feb336cefb1e0a07d403d399d09a8d04051397c66a2bb70"
+}

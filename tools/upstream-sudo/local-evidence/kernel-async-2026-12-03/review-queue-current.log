@@ -1,0 +1,11 @@
+PASS every permanent native worker is occupied before the prepared wake
+PASS the queue owns both the prepared slot and its payload while pending
+PASS pending prepared work prevents an inline operation overtaking the queue
+PASS prepared posting progresses with busy workers and all caller allocations refused
+PASS repeated pending wakeups coalesce and both distinct items run once
+PASS a consumed prepared slot can be reused without allocating
+PASS draining the queue releases an otherwise unowned slot and payload
+PASS the existing inline-drain path also consumes prepared follow-up work
+prepared callbacks before queued ordinary item: 0
+PASS self-reposting prepared work cannot starve an already queued ordinary item
+9 checks, 0 failures

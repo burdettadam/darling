@@ -9,6 +9,9 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / 'tests'))
+from debian_staging import CORE_SUPPORT, check_core_support, copy_core_support
 
 
 class Packaging(unittest.TestCase):
@@ -26,7 +29,10 @@ class Packaging(unittest.TestCase):
         # (-a in the -arch targets) and other DH_* variables; they would limit the debhelper commands
         # run here to some of the packages.
         env = {k: v for k, v in os.environ.items() if not k.startswith('DH_')}
-        self.env = dict(env, DEB_HOST_ARCH='amd64', DEB_HOST_ARCH_OS='linux')
+        # This ordinary-user staging fixture checks program bytes and modes.
+        # Use debhelper's rootless build mode for the temporary control files.
+        self.env = dict(env, DEB_HOST_ARCH='amd64', DEB_HOST_ARCH_OS='linux',
+                        DEB_RULES_REQUIRES_ROOT='no')
 
     def run_command(self, *args):
         return subprocess.run(args, cwd=self.root, env=self.env,
@@ -36,6 +42,8 @@ class Packaging(unittest.TestCase):
         return self.run_command('make', '-f', 'debian/rules', target)
 
     def install_script(self, fail=False, builddir='debbuild'):
+        if builddir == 'debbuild':
+            copy_core_support(ROOT, self.root)
         (self.root / builddir / 'cmake_install.cmake').write_text(
             'file(APPEND "calls" "${COMPONENT}\\n")\n' +
             ('if(COMPONENT STREQUAL "core")\nmessage(FATAL_ERROR "fixture failure")\nendif()\n'
@@ -85,6 +93,38 @@ class Packaging(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
         payload = self.root / 'debian/darling-core-native/usr/share/darling-fixture/core_native'
         self.assertTrue(payload.is_file(), 'dh_install omitted the native payload')
+
+    def test_normal_core_metadata_programs_and_triggers_reach_package(self):
+        # Exercise real debhelper source selection, including the supplemental
+        # files outside component staging and the normal maintainer hooks.
+        self.install_script()
+        result = self.make('override_dh_auto_install-indep')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        for name in CORE_SUPPORT:
+            (self.root / name).unlink()
+        result = self.run_command('dh_install', '-pdarling-core', '--sourcedir=debian/tmp')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        package = self.root / 'debian/darling-core'
+        check_core_support(self, ROOT, package / 'usr/lib/darling')
+        result = self.run_command('dh_installdeb', '-pdarling-core')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        for name in ('postinst', 'prerm', 'postrm', 'triggers'):
+            self.assertEqual((package / 'DEBIAN' / name).read_bytes(),
+                             (ROOT / ('debian/darling-core.' + name)).read_bytes())
+
+    def test_dh_link_preserves_guest_zoneinfo(self):
+        package = self.root / 'debian/darling-core'
+        zoneinfo = package / 'usr/libexec/darling/private/var/db/timezone/zoneinfo'
+        host_link = package / 'usr/lib/host-test-link'
+        zoneinfo.parent.mkdir(parents=True)
+        host_link.parent.mkdir(parents=True, exist_ok=True)
+        zoneinfo.symlink_to('/usr/share/zoneinfo')
+        host_link.symlink_to('/usr/share/host-test')
+
+        result = self.make('override_dh_link')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(os.readlink(zoneinfo), '/usr/share/zoneinfo')
+        self.assertEqual(os.readlink(host_link), '../share/host-test')
 
     def test_only_the_native_package_is_architecture_specific(self):
         packages = {}

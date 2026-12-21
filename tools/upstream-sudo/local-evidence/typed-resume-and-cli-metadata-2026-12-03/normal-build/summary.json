@@ -1,0 +1,110 @@
+{
+  "schema": "darling.normal-cli-closed-checkpoint/v1",
+  "cutoff_utc": "2026-12-03T17:49:03.488855+00:00",
+  "source_tuple": {
+    "root": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+    "tree": "1bbf27eb8490d478af8a8d458d451794f3d86694",
+    "server": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+    "xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+    "root_status": ""
+  },
+  "status_at_cutoff": "Four full normal CLI build attempts completed with preserved concrete failures; all four observed causes corrected and independently targeted checks passed. Full attempt 5 has not started at this cutoff. No full normal CLI build or installed image is yet complete.",
+  "attempts": [
+    {
+      "status": "build_failed",
+      "exit_code": 2,
+      "seconds": 2.877,
+      "source_unchanged": true,
+      "log": "full-normal-cli-1d8f70d-attempt-1.log",
+      "log_sha256": "9331837b7ce7592e0f2c32686cb4a58488e7ba980ab467e0f0a3c87aaae22cc5",
+      "log_bytes": 2856,
+      "first_error_line": 27,
+      "error_context": "full-normal-cli-1d8f70d-attempt-1-error-context.txt"
+    },
+    {
+      "status": "build_failed",
+      "exit_code": 2,
+      "seconds": 5.009,
+      "source_unchanged": true,
+      "log": "full-normal-cli-1d8f70d-attempt-2.log",
+      "log_sha256": "db0cbecbf16cae437895446f05b48467c96e534f20384b33a1690b7a6d8adbce",
+      "log_bytes": 2300,
+      "first_error_line": 30,
+      "error_context": "full-normal-cli-1d8f70d-attempt-2-error-context.txt"
+    },
+    {
+      "status": "build_failed",
+      "exit_code": 2,
+      "seconds": 81.192,
+      "source_unchanged": true,
+      "log": "full-normal-cli-1d8f70d-attempt-3.log",
+      "log_sha256": "61d31a8f7e6bf0143b29f68b4410bdc4812bb225320fa40da59cbd9e93d42c88",
+      "log_bytes": 43672,
+      "first_error_line": 517,
+      "error_context": "full-normal-cli-1d8f70d-attempt-3-error-context.txt"
+    },
+    {
+      "status": "build_failed",
+      "exit_code": 2,
+      "seconds": 92.996,
+      "source_unchanged": true,
+      "log": "full-normal-cli-1d8f70d-attempt-4.log",
+      "log_sha256": "18d5919d31f5a468d57c94118d30a85f37fe1d267b34ef744884852a6b607134",
+      "log_bytes": 291112,
+      "first_error_line": 2789,
+      "error_context": "full-normal-cli-1d8f70d-attempt-4-error-context.txt"
+    }
+  ],
+  "source_changes": "No new production source edits in this 1d8 lane. The previously validated bsdln scoped libbsd dependency fix is already in the immutable 1d8 root. Additional declared source providers and exact LFS bytes were materialized; scratch environment adds BISON_PKGDATADIR and M4 for relocated tools.",
+  "hydration": {
+    "selected_repository_count": 143,
+    "architecture": "63162c4744e9bd07673d4c29f8825f105f670e44",
+    "AvailabilityVersions": "e28c029a8fa46fa933cbf6d6d9a1c00978c5fad1",
+    "icu_payload_bytes": 8351200,
+    "swift_payloads": 39,
+    "swift_payload_bytes": 36031552
+  },
+  "lfs_audit_scope": "The corrected audit checks the root plus 142 prior selected repositories (154576 materialized tracked paths), finding 40 verified payloads, one legitimate Git symlink, and zero remaining pointers/mismatches. The separately added AvailabilityVersions provider has 12 tracked files and no LFS filters; its closure receipt is included. Sparse unmaterialized optional paths and unknown transitive inputs are outside the audit.",
+  "lfs_audit_correction": "The original audit mistakenly classified one Git mode 120000 Swift alias as a noncanonical pointer. Both original and corrected mode-aware audits remain included.",
+  "swift_install_scope": "SWIFT_TOOLCHAIN=OFF does not omit existing selected system install rules for the 39 prebuilt runtime/overlay payloads. These bytes were hashed without implementation inspection, disassembly, or execution.",
+  "native_dependency_scope": "Native Clang/LLVM/Bison/Flex and dependency packages are privately extracted; existing host OpenSSL libcrypto is still selected by normal configure. No global native CPATH/CFLAGS were introduced.",
+  "resource_policy": {
+    "parallel_jobs": 2,
+    "per_attempt_seconds": 1200,
+    "reserve_bytes": 3221225472,
+    "available_disk_bytes_at_cutoff": 11377750016
+  },
+  "raw_logs_retained": [
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/full-normal-cli-1d8f70d-attempt-1.log",
+      "bytes": 2856,
+      "sha256": "9331837b7ce7592e0f2c32686cb4a58488e7ba980ab467e0f0a3c87aaae22cc5",
+      "copied": false
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/full-normal-cli-1d8f70d-attempt-2.log",
+      "bytes": 2300,
+      "sha256": "db0cbecbf16cae437895446f05b48467c96e534f20384b33a1690b7a6d8adbce",
+      "copied": false
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/full-normal-cli-1d8f70d-attempt-3.log",
+      "bytes": 43672,
+      "sha256": "61d31a8f7e6bf0143b29f68b4410bdc4812bb225320fa40da59cbd9e93d42c88",
+      "copied": false
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/full-normal-cli-1d8f70d-attempt-4.log",
+      "bytes": 291112,
+      "sha256": "18d5919d31f5a468d57c94118d30a85f37fe1d267b34ef744884852a6b607134",
+      "copied": false
+    }
+  ],
+  "large_inventory_and_file_api_archive_copied": false,
+  "payloads_binaries_or_build_artifacts_copied": false,
+  "system_installation": false,
+  "staged_installation": false,
+  "guest_execution": false,
+  "production_runtime_qualified": false,
+  "ongoing_work_excluded": "Any full attempt numbered 5 or above and subsequent fixes are outside this immutable checkpoint."
+}

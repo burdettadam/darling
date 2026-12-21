@@ -1,0 +1,297 @@
+{
+  "format": 1,
+  "kind": "darling-protected-generation-normal-integration",
+  "client_date": "2026-12-03",
+  "status": "passed",
+  "normal_source": "/workspace/scratch/77906fa79d60/normal-cli-source",
+  "normal_build": "/workspace/scratch/77906fa79d60/normal-cli-build",
+  "reserve_bytes": 3221225472,
+  "jobs": 2,
+  "commands": [
+    {
+      "name": "01-fetch-root-local",
+      "argv": [
+        "git",
+        "-c",
+        "fetch.recurseSubmodules=false",
+        "fetch",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "5658f64c8a107b379f1a7426ffc3e418883270e2"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "timeout_seconds": 120,
+      "log": "01-fetch-root-local.log",
+      "status": "passed",
+      "free_bytes_before": 4145569792,
+      "minimum_free_bytes": 4145565696,
+      "exit_code": 0,
+      "elapsed_seconds": 0.501,
+      "free_bytes_after": 4145565696,
+      "log_sha256": "20b6bca7487c6739ecb411359b59d9d9709c123a4536e9ebeed73051df73adec"
+    },
+    {
+      "name": "02-root-ancestor",
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+        "5658f64c8a107b379f1a7426ffc3e418883270e2"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "timeout_seconds": 30,
+      "log": "02-root-ancestor.log",
+      "status": "passed",
+      "free_bytes_before": 4145565696,
+      "minimum_free_bytes": 4145565696,
+      "exit_code": 0,
+      "elapsed_seconds": 0.501,
+      "free_bytes_after": 4145565696,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "03-fast-forward-root",
+      "argv": [
+        "git",
+        "-c",
+        "submodule.recurse=false",
+        "merge",
+        "--ff-only",
+        "5658f64c8a107b379f1a7426ffc3e418883270e2"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "timeout_seconds": 120,
+      "log": "03-fast-forward-root.log",
+      "status": "passed",
+      "free_bytes_before": 4145565696,
+      "minimum_free_bytes": 4145176576,
+      "exit_code": 0,
+      "elapsed_seconds": 0.501,
+      "free_bytes_after": 4145176576,
+      "log_sha256": "60aed15563d2ad6b70ce43c49d3698804a044fe35410009cb9a281aa916264ca"
+    },
+    {
+      "name": "04-fetch-server-local",
+      "argv": [
+        "git",
+        "-c",
+        "fetch.recurseSubmodules=false",
+        "fetch",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "9b4815e1d9508415a6ea0ae09f876661cb4a3915"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+      "timeout_seconds": 120,
+      "log": "04-fetch-server-local.log",
+      "status": "passed",
+      "free_bytes_before": 4145176576,
+      "minimum_free_bytes": 4145127424,
+      "exit_code": 0,
+      "elapsed_seconds": 0.501,
+      "free_bytes_after": 4145127424,
+      "log_sha256": "8900c0e45992bf35f931457e49a13ac6deb63d6fd9e51867229e023e66a7ee94"
+    },
+    {
+      "name": "05-server-ancestor",
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "784117e35ef90fc66fadfd5258495ccf94efb86e",
+        "9b4815e1d9508415a6ea0ae09f876661cb4a3915"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+      "timeout_seconds": 30,
+      "log": "05-server-ancestor.log",
+      "status": "passed",
+      "free_bytes_before": 4145127424,
+      "minimum_free_bytes": 4145123328,
+      "exit_code": 0,
+      "elapsed_seconds": 0.501,
+      "free_bytes_after": 4145123328,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "06-fast-forward-server",
+      "argv": [
+        "git",
+        "-c",
+        "submodule.recurse=false",
+        "merge",
+        "--ff-only",
+        "9b4815e1d9508415a6ea0ae09f876661cb4a3915"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+      "timeout_seconds": 120,
+      "log": "06-fast-forward-server.log",
+      "status": "passed",
+      "free_bytes_before": 4145123328,
+      "minimum_free_bytes": 4145033216,
+      "exit_code": 0,
+      "elapsed_seconds": 0.501,
+      "free_bytes_after": 4145033216,
+      "log_sha256": "7159b1a30b05dbeb38b8d0c803536b4f000453d59dc80ba5ae893ae4bc519670"
+    },
+    {
+      "name": "07-normal-targets-build",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--target",
+        "darlingserver",
+        "dserver_protected_generation_test",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 900,
+      "log": "07-normal-targets-build.log",
+      "status": "failed",
+      "free_bytes_before": 4145033216,
+      "minimum_free_bytes": 4144926720,
+      "exit_code": 2,
+      "elapsed_seconds": 51.144,
+      "free_bytes_after": 5264977920,
+      "log_sha256": "41d46c48864b9b3144916ed3ea6cac0b6a2660eb0ce8e70017e631f629397c7c"
+    },
+    {
+      "name": "08-new-test-target-build",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--target",
+        "dserver_protected_generation_test",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 600,
+      "log": "08-new-test-target-build.log",
+      "status": "passed",
+      "free_bytes_before": 5264969728,
+      "minimum_free_bytes": 5263400960,
+      "exit_code": 0,
+      "elapsed_seconds": 8.509,
+      "free_bytes_after": 5263400960,
+      "log_sha256": "4e7a5d971407a1c3ebb939dbbbd0956d05d2ced58cd6f551a9dd01f75272b93f"
+    },
+    {
+      "name": "09-new-ctests",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--timeout",
+        "120",
+        "--parallel",
+        "2",
+        "-R",
+        "^(darlingserver_protected_generation|darlingserver_startup_protected_generation)$"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 300,
+      "log": "09-new-ctests.log",
+      "status": "passed",
+      "free_bytes_before": 5263400960,
+      "minimum_free_bytes": 5263384576,
+      "exit_code": 0,
+      "elapsed_seconds": 1.003,
+      "free_bytes_after": 5263454208,
+      "log_sha256": "1c366ec10ee531f37eb3d22d0960adceb8f6da92e63a9c1953c5657facd68421"
+    }
+  ],
+  "scope": "Safe local-only fast-forwards, darlingserver and dserver_protected_generation_test build targets, and only the two newly registered protected-generation CTests.",
+  "exclusions": "No full CLI build, install, old CTests, guest run, log audit, remote action, source snapshot or source edit.",
+  "before": {
+    "root": {
+      "head": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+      "tree": "33a6d11068ae60bdcdd873de454690c92743273c",
+      "clean": true
+    },
+    "server": {
+      "head": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+      "tree": "faadd202c4a8c5d946d1c4834629c53022878a69",
+      "clean": true
+    },
+    "free_bytes": 4145573888
+  },
+  "gitlink_changes": {
+    "src/external/darlingserver": {
+      "before": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+      "after": "9b4815e1d9508415a6ea0ae09f876661cb4a3915"
+    }
+  },
+  "unchanged_gitlink_count": 157,
+  "tested_sources": {
+    "root": {
+      "head": "5658f64c8a107b379f1a7426ffc3e418883270e2",
+      "tree": "960b81a73e49e948a7183cbbe5e02ef9ed2eef0f",
+      "clean": true
+    },
+    "server": {
+      "head": "9b4815e1d9508415a6ea0ae09f876661cb4a3915",
+      "tree": "2942ba0561f657a5783cbcc5a3398bfb0cc58486",
+      "clean": true
+    }
+  },
+  "toolchain": {
+    "CMAKE_COMMAND": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "CMAKE_CXX_COMPILER": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_MAKE_PROGRAM": "/usr/bin/gmake"
+  },
+  "resolved_initial_failure": {
+    "failure": "07-normal-targets-build exited 2",
+    "server_build": "darlingserver compiled and linked successfully in the initial command.",
+    "diagnosis": "CMake automatically regenerated the build files while the outer Make process retained the old target table; its newly introduced second target was unavailable to that already-running invocation.",
+    "recovery": "Fresh normal CMake build of only dserver_protected_generation_test, then the two originally requested CTests. No source or configuration edit."
+  },
+  "detailed_test_log": {
+    "source": "/workspace/scratch/77906fa79d60/normal-cli-build/Testing/Temporary/LastTest.log",
+    "file": "10-two-ctests-detailed.log",
+    "sha256": "435d59e607ae679a98f615d728c2dd58e09603dcabc194e5b1fcab6bd87a7165"
+  },
+  "after": {
+    "root": {
+      "head": "5658f64c8a107b379f1a7426ffc3e418883270e2",
+      "tree": "960b81a73e49e948a7183cbbe5e02ef9ed2eef0f",
+      "clean": true
+    },
+    "server": {
+      "head": "9b4815e1d9508415a6ea0ae09f876661cb4a3915",
+      "tree": "2942ba0561f657a5783cbcc5a3398bfb0cc58486",
+      "clean": true
+    },
+    "free_bytes": 5263446016
+  },
+  "results": {
+    "darlingserver_build": "passed in initial command",
+    "dserver_protected_generation_test_build": "passed in fresh invocation",
+    "selected_ctests": "only darlingserver_protected_generation and darlingserver_startup_protected_generation; passed"
+  },
+  "ctest_results": {
+    "passed": 2,
+    "failed": 0,
+    "reported_total_real_seconds": 0.66,
+    "tests": [
+      {
+        "name": "darlingserver_protected_generation",
+        "status": "passed",
+        "reported_elapsed_seconds": 0.23
+      },
+      {
+        "name": "darlingserver_startup_protected_generation",
+        "status": "passed",
+        "reported_elapsed_seconds": 0.63
+      }
+    ],
+    "source": "09-new-ctests.log; exact current CTest summary, no additional run"
+  },
+  "minimum_observed_free_bytes": 4144926720
+}

@@ -1,0 +1,10 @@
+{
+  "root_predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "working_predecessor": "baseline-source.json",
+  "scope": "xcselect producer and installer payload are exact 1d8 blobs; other fixture inputs include the separately reviewed five-tool candidate. Only the expanded 65-method driver is overlaid for discrimination.",
+  "source_root": "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/predecessor-control-source",
+  "overlay": {
+    "path": "tests/guest-metadata-declarations.py",
+    "sha256": "7c1353b72fa91de332d4be244282f7725ab99fbf3e764cf81f4d5878df016cb9"
+  }
+}

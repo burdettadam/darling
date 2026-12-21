@@ -1,0 +1,14 @@
+test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) ... ok
+test_bound_producer_and_generated_aliases_cannot_drift (__main__.ResourceMetadata.test_bound_producer_and_generated_aliases_cannot_drift) ... ok
+test_changed_inventory_or_verifier_refuses_selected_install (__main__.ResourceMetadata.test_changed_inventory_or_verifier_refuses_selected_install) ... ok
+test_duplicate_hooks_and_invalid_components_refuse (__main__.ResourceMetadata.test_duplicate_hooks_and_invalid_components_refuse) ... ok
+test_explicit_script_policy_is_independent_of_native_permissions (__main__.ResourceMetadata.test_explicit_script_policy_is_independent_of_native_permissions) ... ok
+test_install_rechecks_selected_source_before_copy_and_ignores_unselected_family (__main__.ResourceMetadata.test_install_rechecks_selected_source_before_copy_and_ignores_unselected_family) ... ok
+test_malformed_inventory_and_finite_bounds_refuse (__main__.ResourceMetadata.test_malformed_inventory_and_finite_bounds_refuse) ... ok
+test_source_membership_content_kind_and_literal_links_are_bound (__main__.ResourceMetadata.test_source_membership_content_kind_and_literal_links_are_bound) ... ok
+test_vim_caller_component_and_disabled_family_selection (__main__.ResourceMetadata.test_vim_caller_component_and_disabled_family_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 31.209s
+
+OK

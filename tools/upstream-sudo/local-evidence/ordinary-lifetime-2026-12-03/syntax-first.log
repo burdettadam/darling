@@ -1,0 +1,4 @@
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process.cpp:30:10: fatal error: kern/cs_blobs.h: No such file or directory
+   30 | #include <kern/cs_blobs.h>
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.

@@ -159,8 +159,8 @@ enum {
 
 typedef UInt16 EventModifiers;
 
-// Apple's Events.h lays this out with 2-byte packing (message at 2, modifiers at 18, size 20);
-// apps pass EventRecords built with that layout.
+// Apple's Events.h lays this out with 2-byte packing; apps pass EventRecords built with that layout. 32-bit: message
+// at 2, when at 6, where at 10, modifiers at 14, size 16. LP64: unsigned long is 8 bytes (modifiers at 18, size 20).
 #pragma pack(push, 2)
 typedef struct EventRecord {
   EventKind what;
@@ -170,6 +170,27 @@ typedef struct EventRecord {
   EventModifiers modifiers;
 } EventRecord;
 #pragma pack(pop)
+
+// Event masks (WaitNextEvent, EventAvail, FlushEvents)
+enum {
+  mDownMask = 1 << 1,
+  mUpMask = 1 << 2,
+  keyDownMask = 1 << 3,
+  keyUpMask = 1 << 4,
+  autoKeyMask = 1 << 5,
+  updateMask = 1 << 6,
+  diskMask = 1 << 7,
+  activMask = 1 << 8,
+  networkMask = 1 << 10,
+  driverMask = 1 << 11,
+  app1Mask = 1 << 12,
+  app2Mask = 1 << 13,
+  app3Mask = 1 << 14,
+  app4Mask = 1 << 15,
+  highLevelEventMask = 0x0400,
+  osMask = 0x8000,
+  everyEvent = 0xFFFF
+};
 
 enum {
   nullEvent = 0,
@@ -249,6 +270,32 @@ enum {
 
 // Returns true if a Command-period or Escape is pending in the event queue.
 Boolean CheckEventQueueForUserCancel(void);
+
+#ifndef __LP64__
+// The classic Event Manager (32-bit only): events one at a time as EventRecords. (The region of WaitNextEvent() is
+// declared as the pointer it is: QuickDraw's header is not included here, as the window system backends that
+// only want the key codes of this header also include the headers of X11, which QuickDraw's clash with.)
+Boolean GetNextEvent(EventMask eventMask, EventRecord* theEvent);
+Boolean WaitNextEvent(EventMask eventMask, EventRecord* theEvent, UInt32 sleep, void* mouseRgn);
+Boolean EventAvail(EventMask eventMask, EventRecord* theEvent);
+OSErr PostEvent(EventKind eventNum, UInt32 eventMsg);
+Boolean Button(void);
+Boolean StillDown(void);
+Boolean WaitMouseUp(void);
+void GetMouse(Point* mouseLoc);
+void GetGlobalMouse(Point* globalMouse);
+UInt32 GetDblTime(void);
+UInt32 LMGetDoubleTime(void);
+UInt32 GetCaretTime(void);
+
+// The osEvt message: the high byte tells suspend or resume, mouse moved
+enum {
+  suspendResumeMessage = 1,
+  mouseMovedMessage = 0xFA,
+  resumeFlag = 1,
+  convertClipboardFlag = 2
+};
+#endif
 
 #ifdef __cplusplus
 }

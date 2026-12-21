@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/tests/test_checkpoint_publication.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/38e1d250c8b3/darling",
+  "exit_code": 0,
+  "log": "/workspace/scratch/38e1d250c8b3/erofs-authority-after/publication-final-suite.log",
+  "log_sha256": "fde73f5d400d9f36e2156951dffd4b0fa88dfb3b00e3d23298fc20990b7686eb",
+  "native_execution": false,
+  "publication_performed": false,
+  "source_sha256": {
+    "tools/upstream-sudo/prepare-checkpoint-publication.py": "6afa58ea23a5a0db4bcda252b5109990296d523f97a76be230a1f67bde369b72",
+    "tools/upstream-sudo/tests/test_checkpoint_publication.py": "7dbaad5ccdf8557bf5d13b66877691d1cd1ee5e8f5537a4ed68df3a83dd5146c"
+  }
+}

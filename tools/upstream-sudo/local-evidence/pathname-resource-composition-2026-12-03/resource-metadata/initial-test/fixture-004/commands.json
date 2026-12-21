@@ -1,0 +1,78 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/project-1/source",
+      "-B",
+      "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/project-1/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/project-1/prefix with spaces"
+    ],
+    "cwd": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/tmp"
+    },
+    "returncode": 0,
+    "output": "fixture-004/command-000.log",
+    "full_output_bytes": 284,
+    "full_output_sha256": "baccbc772efd34a4d1f8a89909b1022e1462c012d85b06d96b2c4d153106e9b0",
+    "full_output_retained_at": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/command-000.log",
+    "output_excerpted": false,
+    "published_output_sha256": "baccbc772efd34a4d1f8a89909b1022e1462c012d85b06d96b2c4d153106e9b0"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=cli",
+      "-P",
+      "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/project-1/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/tmp",
+      "DESTDIR": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/refused-tools"
+    },
+    "returncode": 1,
+    "output": "fixture-004/command-001.log",
+    "full_output_bytes": 309,
+    "full_output_sha256": "d5430b70edfb081251b96e74dfbb05a29c65e9dc5781f0d385844e82664fbf3c",
+    "full_output_retained_at": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/command-001.log",
+    "output_excerpted": false,
+    "published_output_sha256": "d5430b70edfb081251b96e74dfbb05a29c65e9dc5781f0d385844e82664fbf3c"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=cli",
+      "-P",
+      "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/project-1/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/tmp",
+      "DESTDIR": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/refused-tools"
+    },
+    "returncode": 1,
+    "output": "fixture-004/command-002.log",
+    "full_output_bytes": 310,
+    "full_output_sha256": "e74689bed769f1f374c7f1dfe91f840db5891a9ae6b67441b7a6171764d96196",
+    "full_output_retained_at": "/workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-ja62bjs4/command-002.log",
+    "output_excerpted": false,
+    "published_output_sha256": "e74689bed769f1f374c7f1dfe91f840db5891a9ae6b67441b7a6171764d96196"
+  }
+]

@@ -1,0 +1,15 @@
+-- The C compiler identification is Clang 19.1.7
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:200 (message):
+  Guest metadata declarations: duplicate physical PATH
+  usr/lib/darling/xtrace-mig/libjob_xtrace_mig.dylib
+Call Stack (most recent call first):
+  /workspace/scratch/8c7f57c41726/darling/cmake/darling_mig_metadata.cmake:52 (darling_declare_guest_metadata)
+  CMakeLists.txt:55 (darling_declare_guest_mig_output)
+
+
+-- Configuring incomplete, errors occurred!

@@ -1,0 +1,15 @@
+[  0%] Linking C executable rtsig
+[  0%] Built target rtsig
+[  0%] Building C object src/external/darlingserver/CMakeFiles/darlingserver_dc_codesign.dir/src/codesign/dc_codesign.c.o
+[  0%] Building C object src/external/darlingserver/CMakeFiles/darlingserver_dc_codesign.dir/src/codesign/dc_entitlements.c.o
+[  0%] Linking C static library libdarlingserver_dc_codesign.a
+[  0%] Built target darlingserver_dc_codesign
+[  0%] [BISON][MyParser] Building parser with bison 3.8.2
+/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/bison: /usr/share/bison/m4sugar/m4sugar.m4: cannot open: No such file or directory
+gmake[2]: *** [src/external/bootstrap_cmds/CMakeFiles/migcom.dir/build.make:74: src/external/bootstrap_cmds/parser.c] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:17365: src/external/bootstrap_cmds/CMakeFiles/migcom.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[  0%] Building C object src/hosttools/CMakeFiles/corebluetooth_wire_test.dir/__/libdarlingdbus/darling_dbus.c.o
+[  0%] Linking CXX executable corebluetooth_wire_test
+[  0%] Built target corebluetooth_wire_test
+gmake: *** [Makefile:146: all] Error 2

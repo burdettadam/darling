@@ -27,6 +27,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <time.h>
 #include <unistd.h>
 #include "launcher-server.h"
 
@@ -242,21 +243,69 @@ fail:
 	return result;
 }
 
-bool launcherServerCommandLineMatchesPrefix(const char* cmdline, size_t length,
-	const char* prefix)
+// The prefix argument of a darlingserver command line (its second argument), or NULL.
+static const char* serverPrefixArgument(const char* cmdline, size_t length, size_t* argumentLength)
 {
 	const char* firstEnd = memchr(cmdline, '\0', length);
 	if (!firstEnd || firstEnd + 1 >= cmdline + length)
-		return false;
+		return NULL;
 	if ((size_t)(firstEnd - cmdline) != sizeof("darlingserver") - 1
 		|| memcmp(cmdline, "darlingserver", sizeof("darlingserver") - 1) != 0)
-		return false;
+		return NULL;
 	const char* second = firstEnd + 1;
 	const char* secondEnd = memchr(second, '\0', (size_t)(cmdline + length - second));
 	if (!secondEnd)
-		return false;
+		return NULL;
+	*argumentLength = (size_t)(secondEnd - second);
+	return second;
+}
+
+// Returns the prefix argument of a darlingserver command line, or NULL when the
+// command line does not have the shape launcherServerCommandLineMatchesPrefix()
+// describes. The result points into cmdline and is not NUL-terminated;
+// *prefixLength receives its length.
+const char* launcherServerCommandLinePrefix(const char* cmdline, size_t length,
+	size_t* prefixLength)
+{
+	return serverPrefixArgument(cmdline, length, prefixLength);
+}
+
+bool launcherServerCommandLineMatchesPrefix(const char* cmdline, size_t length,
+	const char* prefix)
+{
+	size_t argumentLength;
+	const char* argument = serverPrefixArgument(cmdline, length, &argumentLength);
 	size_t prefixLength = strlen(prefix);
-	return (size_t)(secondEnd - second) == prefixLength && memcmp(second, prefix, prefixLength) == 0;
+
+	return argument != NULL && argumentLength == prefixLength && memcmp(argument, prefix, prefixLength) == 0;
+}
+
+bool launcherServerCommandLineMatchesWorkdir(const char* cmdline, size_t length,
+	const struct stat* workdir)
+{
+	static const char suffix[] = ".workdir";
+	char path[PATH_MAX + sizeof(suffix)];
+	size_t argumentLength;
+	const char* argument = serverPrefixArgument(cmdline, length, &argumentLength);
+	struct stat st;
+
+	if (argument == NULL || argumentLength == 0 || argumentLength >= PATH_MAX)
+		return false;
+	while (argumentLength > 1 && argument[argumentLength - 1] == '/')
+		argumentLength--;
+	memcpy(path, argument, argumentLength);
+	memcpy(path + argumentLength, suffix, sizeof(suffix));
+	return lstat(path, &st) == 0 && sameFile(&st, workdir);
+}
+
+static bool matchesPrefix(const char* cmdline, size_t length, const void* context)
+{
+	return launcherServerCommandLineMatchesPrefix(cmdline, length, (const char*) context);
+}
+
+static bool matchesWorkdir(const char* cmdline, size_t length, const void* context)
+{
+	return launcherServerCommandLineMatchesWorkdir(cmdline, length, (const struct stat*) context);
 }
 
 bool launcherServerStatusRealUid(const char* status, size_t length, uid_t* uid)
@@ -305,8 +354,23 @@ static bool parsePid(const char* name, pid_t* pid)
 // is not a reliable identity check. Candidates are pinned through /proc/<pid>
 // before status, executable and arguments are examined. The scan never signals
 // or otherwise changes a process.
+static int findServer(const char* procPath, bool (*matches)(const char*, size_t, const void*), const void* context,
+	uid_t uid, const char* serverPath, pid_t* serverPid);
+
 int launcherFindPrefixServer(const char* procPath, const char* prefix, uid_t uid,
 	const char* serverPath, pid_t* serverPid)
+{
+	return findServer(procPath, matchesPrefix, prefix, uid, serverPath, serverPid);
+}
+
+int launcherFindWorkdirServer(const char* procPath, const struct stat* workdir, uid_t uid,
+	const char* serverPath, pid_t* serverPid)
+{
+	return findServer(procPath, matchesWorkdir, workdir, uid, serverPath, serverPid);
+}
+
+static int findServer(const char* procPath, bool (*matches)(const char*, size_t, const void*), const void* context,
+	uid_t uid, const char* serverPath, pid_t* serverPid)
 {
 	struct stat serverExe, userNs, mntNs;
 	int procfd = -1, scanfd = -1;
@@ -457,7 +521,7 @@ int launcherFindPrefixServer(const char* procPath, const char* prefix, uid_t uid
 			errno = readError;
 			goto error;
 		}
-		if (!launcherServerCommandLineMatchesPrefix(cmdline, (size_t)length, prefix))
+		if (!matches(cmdline, (size_t)length, context))
 		{
 			close(processfd);
 			continue;
@@ -702,6 +766,54 @@ bool launcherStatHasExited(const char* stat)
 	pid_t parent;
 
 	return parseStat(stat, &state, &parent) && (state == 'Z' || state == 'X');
+}
+
+bool launcherWaitForDescendants(const int* processFds, size_t count, unsigned timeoutMs)
+{
+	struct timespec start, now;
+
+	if (clock_gettime(CLOCK_MONOTONIC, &start) != 0)
+		return false;
+	for (size_t i = 0; i < count; i++)
+	{
+		if (processFds[i] < 0)
+			continue;
+		for (;;)
+		{
+			char* record;
+			size_t length;
+			char state;
+			pid_t parent;
+
+			if (!readProcFile(processFds[i], "stat", 4096, &record, &length))
+			{
+				if (errno == ENOENT || errno == ESRCH)
+					break;
+				return false;
+			}
+			bool valid = parseStat(record, &state, &parent);
+			free(record);
+			if (!valid)
+			{
+				errno = EIO;
+				return false;
+			}
+			if (state == 'Z' || state == 'X')
+				break;
+			if (clock_gettime(CLOCK_MONOTONIC, &now) != 0)
+				return false;
+			long long elapsed = (now.tv_sec - start.tv_sec) * 1000LL +
+				(now.tv_nsec - start.tv_nsec) / 1000000;
+			if (elapsed >= timeoutMs)
+			{
+				errno = ETIMEDOUT;
+				return false;
+			}
+			unsigned remaining = timeoutMs - elapsed;
+			usleep((remaining < 10 ? remaining : 10) * 1000);
+		}
+	}
+	return true;
 }
 
 int launcherCollectDescendants(const char* procPath, pid_t root, pid_t* out, size_t max)

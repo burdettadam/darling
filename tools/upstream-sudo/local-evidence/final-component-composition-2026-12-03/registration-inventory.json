@@ -1,0 +1,66 @@
+{
+  "executed": false,
+  "files": {
+    "tools/upstream-sudo/acceptance.py": "3823b1deab61d3f443d532e8f6b9970724cd20afc56c49ae2d74965e4189ea45",
+    "tools/upstream-sudo/run-local-checks.py": "309c996e13f4d31a7ab29eb8ee4ed2896018ab70388b4730de428030e2ad2236",
+    "tools/upstream-sudo/tests/acceptance.py": "251d48a62ba164b1c3b9618c0abf52f92f349fdb93a79a42a805e60ab3cd2df7"
+  },
+  "focused_driver_count": 42,
+  "format": 1,
+  "kind": "static-registration-inventory",
+  "profiles": {
+    "exec": [
+      "darlingserver_exec_attempts",
+      "darlingserver_workqueue_prepared",
+      "darlingserver_kernel_cleanup",
+      "darlingserver_kernel_async",
+      "darlingserver_ordinary_lifetime",
+      "darlingserver_ordinary_lifetime_scheduler",
+      "darlingserver_impersonation_admission",
+      "darlingserver_machport_admission",
+      "darlingserver_stack_pool",
+      "darlingserver_logging",
+      "darlingserver_credential_pairs",
+      "xnu_credential_pairs_client",
+      "upstream_sudo_saved_id_decision",
+      "upstream_sudo_saved_id_fixture",
+      "darlingserver_process_fork_architecture",
+      "darlingserver_fork_snapshot",
+      "darlingserver_fork_reservation",
+      "darlingserver_fork_completion",
+      "darlingserver_registry",
+      "darlingserver_call_fork_checkin",
+      "darlingserver_thread_registration",
+      "darlingserver_call_thread_owner",
+      "darlingserver_exec_protocol_transport",
+      "mldr_xnu_exec_transition",
+      "mldr_exec_transition"
+    ],
+    "filesystem": [
+      "managed_volume_backend_host_controls",
+      "darlingserver_guest_metadata",
+      "darlingserver_startup_directories",
+      "darlingserver_filesystem_object",
+      "darlingserver_filesystem_authority",
+      "xnu_vchroot_object_metadata",
+      "xnu_vchroot_ancestor_resolution",
+      "xnu_shared_path_operations",
+      "xnu_getattrlist_basic_metadata",
+      "xnu_metadata_mutations"
+    ],
+    "metadata": [
+      "guest_metadata_declarations",
+      "guest_metadata_payloads",
+      "direct_uninstall",
+      "package_metadata",
+      "package_metadata_triggers",
+      "image_generation_publisher"
+    ],
+    "packages": [
+      "upstream_sudo_package_lifecycle"
+    ]
+  },
+  "required_component_count": 43,
+  "required_host_count": 171,
+  "required_recipe_count": 35
+}

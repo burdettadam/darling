@@ -84,11 +84,14 @@ enum : DescType {
 	typeEnumerated = 'enum',
 	typeKeyword = 'keyw',
 	typeFSS = 'fss ',
+	typeAlias = 'alis',
+	typeApplSignature = 'sign',
 	typeFSRef = 'fsrf',
 	typeFileURL = 'furl',
 	typeBookmarkData = 'bmrk',
 	typeApplicationBundleID = 'bund',
 	typeKernelProcessID = 'kpid',
+	typeProcessSerialNumber = 'psn ',
 	typeAEList = 'list',
 	typeAERecord = 'reco',
 	typeAppleEvent = 'aevt',
@@ -113,6 +116,11 @@ enum : AEKeyword {
 	keyDirectObject = '----',
 	keyErrorNumber = 'errn',
 	keyErrorString = 'errs',
+	keyProcessSerialNumber = 'psn ',
+	keyPreDispatch = 'phac',
+	keySelectProc = 'selh',
+	keyAERecorderCount = 'recr',
+	keyAEVersion = 'vers',
 };
 
 enum {

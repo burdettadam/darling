@@ -1,0 +1,90 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* make_fixture <name> <out.pef>: writes one fixture of fixture.h (or toolbox-first, of fixture_first.h, mace, of fixture_mace.h, carbonlib, of fixture_carbonlib.h, quesa, of fixture_quesa.h, rave, of fixture_rave.h, bundle, of fixture_bundle.h, port, of fixture_port.h, window, of fixture_window.h, sysres, of fixture_sysres.h, cdef, of fixture_cdef.h, wdef, of fixture_wdef.h, alert, of fixture_alert.h, stdfile, of fixture_stdfile.h, screenmode, of fixture_screenmode.h, mbar, of fixture_mbar.h, or vbl, of fixture_vbl.h) to a file. */
+#include <stdio.h>
+#include <string.h>
+
+#include "fixture.h"
+#include "fixture_first.h"
+#include "fixture_alert.h"
+#include "fixture_bundle.h"
+#include "fixture_cdef.h"
+#include "fixture_wdef.h"
+#include "fixture_fcb.h"
+#include "fixture_auxwin.h"
+#include "fixture_drvq.h"
+#include "fixture_vbl.h"
+#include "fixture_mace.h"
+#include "fixture_mbar.h"
+#include "fixture_carbonlib.h"
+#include "fixture_quesa.h"
+#include "fixture_rave.h"
+#include "fixture_port.h"
+#include "fixture_screenmode.h"
+#include "fixture_stdfile.h"
+#include "fixture_sysres.h"
+#include "fixture_window.h"
+
+int main(int argc, char **argv)
+{
+	uint8_t b[FX_MAX];
+	size_t len;
+	FILE *f;
+
+	if (argc != 3) {
+		fprintf(stderr, "usage: make_fixture <hello|lifecycle|init-fails|missing-lib|missing-sym|weak-lib|setjmp|foreign-range|foreign-key|slots|toolbox-first|mace|carbonlib|quesa|rave|bundle|port|window|sysres|cdef|wdef|fcb|drvq|vbl|auxwin|alert|stdfile|screenmode|mbar> <out.pef>\n");
+		return 2;
+	}
+	if (strcmp(argv[1], "toolbox-first") == 0)
+		len = fx_toolbox_first(b);
+	else if (strcmp(argv[1], "mace") == 0)
+		len = fx_mace(b);
+	else if (strcmp(argv[1], "carbonlib") == 0)
+		len = fx_carbonlib(b);
+	else if (strcmp(argv[1], "quesa") == 0)
+		len = fx_quesa(b);
+	else if (strcmp(argv[1], "rave") == 0)
+		len = fx_rave(b);
+	else if (strcmp(argv[1], "bundle") == 0)
+		len = fx_bundle(b);
+	else if (strcmp(argv[1], "window") == 0)
+		len = fx_window(b);
+	else if (strcmp(argv[1], "sysres") == 0)
+		len = fx_sysres(b);
+	else if (strcmp(argv[1], "alert") == 0)
+		len = fx_alert(b);
+	else if (strcmp(argv[1], "fcb") == 0)
+		len = fx_fcb(b);
+	else if (strcmp(argv[1], "drvq") == 0)
+		len = fx_drvq(b);
+	else if (strcmp(argv[1], "vbl") == 0)
+		len = fx_vbl(b);
+	else if (strcmp(argv[1], "auxwin") == 0)
+		len = fx_auxwin(b);
+	else if (strcmp(argv[1], "cdef") == 0)
+		len = fx_cdef(b);
+	else if (strcmp(argv[1], "wdef") == 0)
+		len = fx_wdef(b);
+	else if (strcmp(argv[1], "stdfile") == 0)
+		len = fx_stdfile(b);
+	else if (strcmp(argv[1], "screenmode") == 0)
+		len = fx_screenmode(b);
+	else if (strcmp(argv[1], "mbar") == 0)
+		len = fx_mbar(b);
+	else if (strcmp(argv[1], "port") == 0) {
+		unsigned bctrl[FXP_STEPS];
+
+		len = fx_port(b, bctrl);
+	}
+	else
+		len = fixture_build(argv[1], b, sizeof b);
+	if (len == 0) {
+		fprintf(stderr, "make_fixture: unknown fixture \"%s\"\n", argv[1]);
+		return 1;
+	}
+	f = fopen(argv[2], "wb");
+	if (f == NULL || fwrite(b, 1, len, f) != len || fclose(f) != 0) {
+		fprintf(stderr, "make_fixture: cannot write %s\n", argv[2]);
+		return 1;
+	}
+	return 0;
+}

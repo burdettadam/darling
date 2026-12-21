@@ -11,19 +11,20 @@
 // (parameters and attributes). Sending and handler dispatch are in AEEvents.c.
 
 #include <AE/AE.h>
+#include <CarbonCore/MacRecordHeap.h>
 #ifndef __LP64__
+#include <CarbonCore/Endian.h>
 #include <CarbonCore/Files.h>
 #endif
 #include <CoreFoundation/CoreFoundation.h>
 #include <float.h>
 #include <math.h>
+#include <pthread.h>
 #include <stdatomic.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
-
-#define AE_STORAGE_MAGIC 0x41454453 // 'AEDS'
 
 // How a descriptor's contents are stored. This is tracked separately from the descriptor type,
 // because a record keeps its structure when it is coerced to another type (e.g. 'obj ').
@@ -39,11 +40,14 @@ typedef struct AEItem {
 	AEDesc desc;
 } AEItem;
 
+// What a descriptor holds beyond its data: the elements of a list, the parameters and attributes of a record or an Apple Event.
+// The data of a plain descriptor needs none of it: dataHandle is a Memory Manager handle that holds the data bytes, as it is
+// in Carbon on the Mac, and a program reads it through the handle (GetHandleSize, *dataHandle) as well as through AEGetDescData.
+// The handle of a list, record or Apple Event holds no bytes (it has size 0); this structure belongs to it (see storageOf).
 typedef struct AEStorage {
-	uint32_t magic;
+	struct AEStorage* next;  // the next structure in the same slot of g_structured
+	Handle handle;
 	AEKind kind;
-	Size size;
-	uint8_t* bytes;          // data for plain descriptors
 	AEItem* items;           // elements (lists) or parameters (records, events)
 	long itemCount;
 	long itemCapacity;
@@ -52,12 +56,66 @@ typedef struct AEStorage {
 	long attributeCapacity;
 } AEStorage;
 
+// The structures of the lists, records and Apple Events that exist, found by their handles (a program's handle is not a record of ours)
+enum { kAEStructuredSlots = 256 };
+static AEStorage* g_structured[kAEStructuredSlots];
+static pthread_mutex_t g_structuredLock = PTHREAD_MUTEX_INITIALIZER;
+
+static size_t structuredSlot(const void* handle)
+{
+	return ((uintptr_t) handle >> 4) % kAEStructuredSlots;
+}
+
 static AEStorage* storageOf(const AEDesc* desc)
 {
 	if (desc == NULL || desc->dataHandle == NULL)
 		return NULL;
-	AEStorage* storage = (AEStorage*) desc->dataHandle;
-	return storage->magic == AE_STORAGE_MAGIC ? storage : NULL;
+	AEStorage* found = NULL;
+	pthread_mutex_lock(&g_structuredLock);
+	for (AEStorage* s = g_structured[structuredSlot(desc->dataHandle)]; s != NULL; s = s->next) {
+		if ((AEDataStorage) s->handle == desc->dataHandle) {
+			found = s;
+			break;
+		}
+	}
+	pthread_mutex_unlock(&g_structuredLock);
+	return found;
+}
+
+static void registerStorage(AEStorage* storage)
+{
+	size_t slot = structuredSlot(storage->handle);
+	pthread_mutex_lock(&g_structuredLock);
+	storage->next = g_structured[slot];
+	g_structured[slot] = storage;
+	pthread_mutex_unlock(&g_structuredLock);
+}
+
+static void unregisterStorage(AEStorage* storage)
+{
+	pthread_mutex_lock(&g_structuredLock);
+	for (AEStorage** link = &g_structured[structuredSlot(storage->handle)]; *link != NULL; link = &(*link)->next) {
+		if (*link == storage) {
+			*link = storage->next;
+			break;
+		}
+	}
+	pthread_mutex_unlock(&g_structuredLock);
+}
+
+// The bytes of a plain descriptor: those of its handle, which a program may have made itself (the old way of filling an AEDesc)
+// or changed the size of since. False for a null descriptor, for a list, record or Apple Event, and for a handle that is not one.
+static Boolean dataOf(const AEDesc* desc, const uint8_t** bytes, Size* size)
+{
+	if (desc == NULL || desc->dataHandle == NULL || storageOf(desc) != NULL)
+		return false;
+	Handle handle = (Handle) desc->dataHandle;
+	long length = _RecordHandleBlockSize((void**) handle);
+	if (length < 0)
+		return false;
+	*bytes = (const uint8_t*) *handle;
+	*size = length;
+	return true;
 }
 
 static AEKind kindForType(DescType type)
@@ -87,25 +145,32 @@ static Boolean isEvent(const AEStorage* storage)
 
 static OSErr newStorage(DescType type, AEKind kind, const void* dataPtr, Size dataSize, AEDesc* result)
 {
-	AEStorage* storage = calloc(1, sizeof(*storage));
-	if (storage == NULL)
+	// dataHandle is what a program holds on to: a Memory Manager handle made in the heap of the records (MacRecordHeap.h), which an
+	// application with 24-bit addressing can address
+	Handle handle = _RecordNewMMHandle(kind == kAEKindData ? (size_t) dataSize : 0);
+	if (handle == NULL || *handle == NULL) {
+		if (handle != NULL)
+			_RecordDisposeMMHandle(handle);
 		return memFullErr;
-	storage->magic = AE_STORAGE_MAGIC;
-	storage->kind = kind;
-	if (dataSize > 0) {
-		storage->bytes = malloc(dataSize);
-		if (storage->bytes == NULL) {
-			free(storage);
+	}
+	if (kind == kAEKindData) {
+		if (dataSize > 0 && dataPtr)
+			memcpy(*handle, dataPtr, dataSize);
+		else if (dataSize > 0)
+			memset(*handle, 0, dataSize);
+	} else {
+		AEStorage* storage = _RecordNewPtr(sizeof(*storage));
+		if (storage == NULL) {
+			_RecordDisposeMMHandle(handle);
 			return memFullErr;
 		}
-		if (dataPtr)
-			memcpy(storage->bytes, dataPtr, dataSize);
-		else
-			memset(storage->bytes, 0, dataSize);
-		storage->size = dataSize;
+		memset(storage, 0, sizeof(*storage));
+		storage->handle = handle;
+		storage->kind = kind;
+		registerStorage(storage);
 	}
 	result->descriptorType = type;
-	result->dataHandle = (AEDataStorage) storage;
+	result->dataHandle = (AEDataStorage) handle;
 	return noErr;
 }
 
@@ -462,9 +527,11 @@ static OSErr coerceDesc(const AEDesc* desc, DescType desiredType, AEDesc* result
 			return errAECoercionFail;
 		return coerceDesc(&storage->items[0].desc, desiredType, result);
 	}
-	if (storage == NULL || storage->kind != kAEKindData)
+	const uint8_t* bytes;
+	Size size;
+	if (!dataOf(desc, &bytes, &size))
 		return errAECoercionFail;
-	return coerceData(desc->descriptorType, storage->bytes, storage->size, desiredType, result);
+	return coerceData(desc->descriptorType, bytes, size, desiredType, result);
 }
 
 // Shared tail of the Get*Ptr functions: coerce, then copy at most maximumSize bytes.
@@ -509,13 +576,18 @@ OSErr AEDisposeDesc(AEDesc* desc)
 {
 	if (desc == NULL)
 		return paramErr;
-	AEStorage* storage = storageOf(desc);
-	if (storage) {
-		free(storage->bytes);
-		freeItems(storage->items, storage->itemCount);
-		freeItems(storage->attributes, storage->attributeCount);
-		storage->magic = 0;
-		free(storage);
+	if (desc->dataHandle != NULL) {
+		AEStorage* storage = storageOf(desc);
+		Handle handle = (Handle) desc->dataHandle;
+		if (storage) {
+			unregisterStorage(storage);
+			freeItems(storage->items, storage->itemCount);
+			freeItems(storage->attributes, storage->attributeCount);
+			_RecordDisposePtr(storage);
+			_RecordDisposeMMHandle(handle);
+		} else if (_RecordHandleBlockSize((void**) handle) >= 0) {
+			_RecordDisposeMMHandle(handle);
+		}
 	}
 	AEInitializeDesc(desc);
 	return noErr;
@@ -529,12 +601,20 @@ OSErr AEDuplicateDesc(const AEDesc* desc, AEDesc* result)
 	AEDesc copy;
 	AEInitializeDesc(&copy);
 	if (source == NULL) {
-		copy.descriptorType = desc->descriptorType;
+		const uint8_t* bytes;
+		Size size;
+		if (dataOf(desc, &bytes, &size)) {
+			OSErr err = newStorage(desc->descriptorType, kAEKindData, bytes, size, &copy);
+			if (err != noErr)
+				return err;
+		} else {
+			copy.descriptorType = desc->descriptorType;
+		}
 		*result = copy;
 		return noErr;
 	}
 
-	OSErr err = newStorage(desc->descriptorType, source->kind, source->bytes, source->size, &copy);
+	OSErr err = newStorage(desc->descriptorType, source->kind, NULL, 0, &copy);
 	if (err != noErr)
 		return err;
 	AEStorage* target = storageOf(&copy);
@@ -552,20 +632,23 @@ OSErr AEDuplicateDesc(const AEDesc* desc, AEDesc* result)
 
 Size AEGetDescDataSize(const AEDesc* desc)
 {
-	AEStorage* storage = storageOf(desc);
-	return (storage && !isList(storage)) ? storage->size : 0;
+	const uint8_t* bytes;
+	Size size;
+	return dataOf(desc, &bytes, &size) ? size : 0;
 }
 
 OSErr AEGetDescData(const AEDesc* desc, void* dataPtr, Size maximumSize)
 {
 	if (desc == NULL || dataPtr == NULL || maximumSize < 0)
 		return paramErr;
-	AEStorage* storage = storageOf(desc);
-	if (storage == NULL)
+	const uint8_t* bytes;
+	Size size;
+	if (!dataOf(desc, &bytes, &size)) {
+		if (isList(storageOf(desc)))
+			return errAEWrongDataType;
 		return desc->descriptorType == typeNull ? noErr : errAENotAEDesc;
-	if (isList(storage))
-		return errAEWrongDataType;
-	memcpy(dataPtr, storage->bytes, storage->size < maximumSize ? storage->size : maximumSize);
+	}
+	memcpy(dataPtr, bytes, size < maximumSize ? size : maximumSize);
 	return noErr;
 }
 
@@ -948,6 +1031,12 @@ OSErr AESizeOfAttribute(const AppleEvent* theAppleEvent, AEKeyword keyword, Desc
 // A flattened descriptor is a private, self-describing byte stream (host byte order), used to carry
 // descriptors between processes. It starts with a magic value, a format version and the total length,
 // followed by the descriptor tree.
+//
+// The writer's byte order shows in the magic value. A stream of the other byte order (an event between a
+// ppc and an x86 process) is read with its numbers swapped, and the data of each descriptor is flipped by
+// its type: the Apple Event Manager flips the data types it defines, and an application's own types with
+// the flippers it installed for the Apple Event Manager domain (CoreEndianInstallFlipper); data of a type
+// without a flipper is left as it is. See "Universal Binary Programming Guidelines", Apple events.
 #define AE_FLAT_MAGIC 0x41454C46 // 'AELF'
 #define AE_FLAT_VERSION 1
 #define AE_FLAT_MAX_DEPTH 64
@@ -1003,17 +1092,18 @@ static OSErr flattenNode(const AEDesc* desc, AEFlatBuffer* buffer, int depth)
 	AEStorage* storage = storageOf(desc);
 	flatPut32(buffer, desc->descriptorType);
 	if (storage == NULL) {
+		const uint8_t* bytes = NULL;
+		Size dataSize = 0;
+		if (!dataOf(desc, &bytes, &dataSize))
+			dataSize = 0;
 		flatPut32(buffer, kAEKindData);
-		uint64_t zero = 0;
-		flatPut(buffer, &zero, sizeof(zero));
+		uint64_t size = (uint64_t) dataSize;
+		flatPut(buffer, &size, sizeof(size));
+		flatPut(buffer, bytes, dataSize);
 		return buffer->failed ? memFullErr : noErr;
 	}
 	flatPut32(buffer, storage->kind);
-	if (storage->kind == kAEKindData) {
-		uint64_t size = (uint64_t) storage->size;
-		flatPut(buffer, &size, sizeof(size));
-		flatPut(buffer, storage->bytes, storage->size);
-	} else {
+	{
 		flatPut32(buffer, (uint32_t) storage->itemCount);
 		flatPut32(buffer, (uint32_t) storage->attributeCount);
 		OSErr err = flattenItems(storage->items, storage->itemCount, buffer, depth);
@@ -1055,6 +1145,7 @@ typedef struct AEFlatReader {
 	const uint8_t* bytes;
 	size_t length;
 	size_t position;
+	Boolean swapped; // written in the other byte order
 } AEFlatReader;
 
 static Boolean flatGet(AEFlatReader* reader, void* out, size_t size)
@@ -1066,6 +1157,72 @@ static Boolean flatGet(AEFlatReader* reader, void* out, size_t size)
 	return true;
 }
 
+static Boolean flatGet32(AEFlatReader* reader, uint32_t* out)
+{
+	if (!flatGet(reader, out, sizeof(*out)))
+		return false;
+	if (reader->swapped)
+		*out = __builtin_bswap32(*out);
+	return true;
+}
+
+static Boolean flatGet64(AEFlatReader* reader, uint64_t* out)
+{
+	if (!flatGet(reader, out, sizeof(*out)))
+		return false;
+	if (reader->swapped)
+		*out = __builtin_bswap64(*out);
+	return true;
+}
+
+static void swapUnits(uint8_t* data, Size size, size_t unit)
+{
+	for (Size i = 0; i + (Size) unit <= size; i += unit) {
+		for (size_t j = 0; j < unit / 2; j++) {
+			uint8_t t = data[i + j];
+			data[i + j] = data[i + unit - 1 - j];
+			data[i + unit - 1 - j] = t;
+		}
+	}
+}
+
+// Flips data of another byte order into this one: the types the Apple Event Manager defines, else with the
+// flipper installed for the type, if any. (Types the headers here do not name are spelled out.)
+static void flipForeignData(DescType type, uint8_t* data, Size size)
+{
+	switch (type) {
+		case typeSInt16:
+		case typeUInt16:
+		case 'QDpt': // typeQDPoint
+		case 'qdrt': // typeQDRectangle
+		case typeUnicodeText:
+			swapUnits(data, size, 2);
+			return;
+		case typeSInt32:
+		case typeUInt32:
+		case typeIEEE32BitFloatingPoint:
+		case typeType:
+		case typeEnumerated:
+		case typeKeyword:
+		case 'prop': // typeProperty
+		case 'abso': // typeAbsoluteOrdinal
+		case 'sign': // typeApplSignature
+		case typeKernelProcessID:
+		case 'psn ': // typeProcessSerialNumber
+			swapUnits(data, size, 4);
+			return;
+		case typeSInt64:
+		case typeUInt64:
+		case typeIEEE64BitFloatingPoint:
+		case typeLongDateTime:
+			swapUnits(data, size, 8);
+			return;
+		default:
+			CoreEndianFlipData(kCoreEndianAppleEventManagerDomain, type, 0, data, (unsigned long) size, false);
+			return;
+	}
+}
+
 static OSErr unflattenNode(AEFlatReader* reader, AEDesc* result, int depth);
 
 static OSErr unflattenItems(AEFlatReader* reader, AEItem** items, long* count, long* capacity, uint32_t number, int depth)
@@ -1073,7 +1230,7 @@ static OSErr unflattenItems(AEFlatReader* reader, AEItem** items, long* count, l
 	for (uint32_t i = 0; i < number; i++) {
 		uint32_t key;
 		AEDesc child;
-		if (!flatGet(reader, &key, sizeof(key)))
+		if (!flatGet32(reader, &key))
 			return errAECorruptData;
 		OSErr err = unflattenNode(reader, &child, depth + 1);
 		if (err != noErr)
@@ -1090,23 +1247,32 @@ static OSErr unflattenNode(AEFlatReader* reader, AEDesc* result, int depth)
 {
 	uint32_t type, kind;
 	AEInitializeDesc(result);
-	if (depth > AE_FLAT_MAX_DEPTH || !flatGet(reader, &type, sizeof(type)) || !flatGet(reader, &kind, sizeof(kind)))
+	if (depth > AE_FLAT_MAX_DEPTH || !flatGet32(reader, &type) || !flatGet32(reader, &kind))
 		return errAECorruptData;
 
 	if (kind == kAEKindData) {
 		uint64_t size;
-		if (!flatGet(reader, &size, sizeof(size)) || size > reader->length - reader->position)
+		if (!flatGet64(reader, &size) || size > reader->length - reader->position)
 			return errAECorruptData;
 		const uint8_t* data = reader->bytes + reader->position;
 		reader->position += (size_t) size;
 		if (type == typeNull && size == 0)
 			return noErr;
-		return newStorage(type, kAEKindData, data, (Size) size, result);
+		if (!reader->swapped || size == 0)
+			return newStorage(type, kAEKindData, data, (Size) size, result);
+		uint8_t* flipped = malloc((size_t) size);
+		if (flipped == NULL)
+			return memFullErr;
+		memcpy(flipped, data, (size_t) size);
+		flipForeignData(type, flipped, (Size) size);
+		OSErr err = newStorage(type, kAEKindData, flipped, (Size) size, result);
+		free(flipped);
+		return err;
 	}
 
 	uint32_t itemCount, attributeCount;
 	if ((kind != kAEKindList && kind != kAEKindRecord && kind != kAEKindEvent) ||
-		!flatGet(reader, &itemCount, sizeof(itemCount)) || !flatGet(reader, &attributeCount, sizeof(attributeCount)))
+		!flatGet32(reader, &itemCount) || !flatGet32(reader, &attributeCount))
 		return errAECorruptData;
 	// Every element takes at least 12 bytes, which bounds the counts by the remaining input.
 	size_t remaining = reader->length - reader->position;
@@ -1132,13 +1298,18 @@ OSStatus AEUnflattenDesc(const void* buffer, AEDesc* result)
 	AEInitializeDesc(result);
 	uint32_t header[3];
 	memcpy(header, buffer, sizeof(header));
+	Boolean swapped = header[0] == __builtin_bswap32(AE_FLAT_MAGIC);
+	if (swapped) {
+		for (int i = 0; i < 3; i++)
+			header[i] = __builtin_bswap32(header[i]);
+	}
 	if (header[0] != AE_FLAT_MAGIC)
 		return errAECorruptData;
 	if (header[1] != AE_FLAT_VERSION)
 		return errAENewerVersion;
 	if (header[2] < sizeof(header))
 		return errAECorruptData;
-	AEFlatReader reader = { buffer, header[2], sizeof(header) };
+	AEFlatReader reader = { buffer, header[2], sizeof(header), swapped };
 	return unflattenNode(&reader, result, 0);
 }
 
@@ -1186,25 +1357,6 @@ OSErr CreateObjSpecifier(DescType desiredClass, AEDesc* theContainer, DescType k
 		AEDisposeDesc(keyData);
 	}
 	return err;
-}
-
-// --- Special handlers ---
-
-OSErr AEInstallSpecialHandler(AEKeyword functionClass, AEEventHandlerUPP handler, Boolean isSysHandler)
-{
-	return noErr;
-}
-
-OSErr AERemoveSpecialHandler(AEKeyword functionClass, AEEventHandlerUPP handler, Boolean isSysHandler)
-{
-	return noErr;
-}
-
-OSErr AEGetSpecialHandler(AEKeyword functionClass, AEEventHandlerUPP* handler, Boolean isSysHandler)
-{
-	if (handler)
-		*handler = NULL;
-	return errAEHandlerNotFound;
 }
 
 // --- Debugging ---

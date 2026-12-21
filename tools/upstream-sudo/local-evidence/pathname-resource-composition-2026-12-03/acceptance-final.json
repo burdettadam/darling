@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/tests/acceptance.py"
+  ],
+  "returncode": 0,
+  "seconds": 3.447,
+  "source_stable": true,
+  "sources": {
+    "tools/upstream-sudo/acceptance.py": "f85fefbf88a10b0ea35a05f36807bc6b4b89f866487540da3e4db2aae8169efb",
+    "tools/upstream-sudo/tests/acceptance.py": "5406d071aae4335b19a42dffe23e36997a843b8de4d3cc037162a108cb560ea5",
+    "tools/upstream-sudo/run-local-checks.py": "0e8bb745720c5f7d7e7de027026fa12d4b5dfdc7692561aff648897c21638739"
+  },
+  "log_sha256": "52d1b368de8223f76fde1e6a1e677a02cbb52e7d3b948350693accb2c6e115c0"
+}

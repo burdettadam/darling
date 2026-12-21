@@ -1,0 +1,14 @@
+     Locking 1 package to highest Rust 1.100.1 compatible version
+   Compiling leaf v0.0.0 (/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/cargo-regression/leaf)
+   Compiling static-link-regression v0.0.0 (/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/cargo-regression)
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "-m64" "/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/cargo-regression/target/x86_64-unknown-linux-gnu/debug/build/static-link-regression/0103ecc8b5afcfa1/out/rustcMgBfBt/symbols.o" "<8 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/cargo-regression/target/x86_64-unknown-linux-gnu/debug/build/leaf/b1c74fcbbc88adcb/out/libleaf-b1c74fcbbc88adcb.rlib" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*}.rlib" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-lgcc_eh" "-lgcc" "-lc" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-L" "/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/cargo-regression/target/x86_64-unknown-linux-gnu/debug/build/static-link-regression/0103ecc8b5afcfa1/out/rustcMgBfBt/raw-dylibs" "-Wl,-Bdynamic" "-B<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld" "-fuse-ld=lld" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/root/usr/lib/x86_64-linux-gnu" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/cargo-regression/target/x86_64-unknown-linux-gnu/debug/build/static-link-regression/0103ecc8b5afcfa1/out/static_link_regression" "-Wl,--gc-sections" "-static-pie" "-Wl,-z,relro,-z,now" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: rust-lld: error: undefined symbol: jent_version
+          >>> referenced by lib.rs:2 (leaf/src/lib.rs:2)
+          >>>               leaf-b1c74fcbbc88adcb.1ytkncfvd95w9scjq3yvxrm2e.114brxu.rcgu.o:(leaf::version) in archive /workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/cargo-regression/target/x86_64-unknown-linux-gnu/debug/build/leaf/b1c74fcbbc88adcb/out/libleaf-b1c74fcbbc88adcb.rlib
+          collect2: error: ld returned 1 exit status
+          
+
+error: could not compile `static-link-regression` (bin "static-link-regression") due to 1 previous error

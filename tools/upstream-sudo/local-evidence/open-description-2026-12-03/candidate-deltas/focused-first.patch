@@ -1,0 +1,1505 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -151,6 +151,7 @@
+ 	src/filesystem-path-context.cpp
+ 	src/filesystem-path-resolver.cpp
+ 	src/filesystem-process-state.cpp
++	src/filesystem-open-description.cpp
+ 	src/protected-installation.cpp
+ 	src/readable-object.cpp
+ 	src/run-mode.cpp
+diff --git a/internal-include/darlingserver/filesystem-authority.hpp b/internal-include/darlingserver/filesystem-authority.hpp
+--- a/internal-include/darlingserver/filesystem-authority.hpp
++++ b/internal-include/darlingserver/filesystem-authority.hpp
+@@ -39,6 +39,22 @@
+ 	IndeterminateAfterRename, Confirmed };
+ enum class DataAccess { Read, Write, ReadWrite };
+ enum class CredentialBasis { Effective, Real };
++enum class WritePlacement { Offset, Append };
++enum class WritePublication { NotAttempted, Confirmed, Unconfirmed };
++
++// Internal progress evidence, including errors after a real native write.
++// transferred counts bytes reported by pwrite, not a rollback guarantee when
++// it reports an error. Unconfirmed publication may already have renamed the
++// record snapshot. A missing authorityState means Process admission refused
++// before reaching an authority. This is not a public syscall return type.
++struct CountedWriteOutcome {
++	int error = 0;
++	size_t requested = 0, transferred = 0;
++	uint64_t startOffset = 0;
++	bool offsetSelected = false, nativeAttempted = false;
++	WritePublication publication = WritePublication::NotAttempted;
++	std::optional<ComponentState> authorityState;
++};
+ 
+ // Copying this internal reference retains the same admitted component record.
+ // No descriptor is exposed: all data writes stay inside revision accounting.
+@@ -132,6 +148,11 @@
+ 	int read(const RecordedReference& object, uint64_t offset, size_t size, std::vector<uint8_t>& output);
+ 	int write(const RecordedReference& object, const OperationCredentials& credentials,
+ 		uint64_t offset, const std::vector<uint8_t>& bytes);
++	// One counted native transfer, retaining positive short-write progress.
++	// Append selects EOF and writes inside the same volume lock. The legacy
++	// all-or-error write above deliberately keeps its existing contract.
++	CountedWriteOutcome writeCounted(const RecordedReference& object, const OperationCredentials& credentials,
++		uint64_t offset, WritePlacement placement, const std::vector<uint8_t>& bytes);
+ 	int truncate(const RecordedReference& object, const OperationCredentials& credentials, uint64_t size);
+ 	int create(const RecordedReference& directory, const std::string& name,
+ 		const OperationCredentials& credentials, Records::Kind kind, uint16_t mode,
+diff --git a/internal-include/darlingserver/filesystem-process-state.hpp b/internal-include/darlingserver/filesystem-process-state.hpp
+--- a/internal-include/darlingserver/filesystem-process-state.hpp
++++ b/internal-include/darlingserver/filesystem-process-state.hpp
+@@ -2,6 +2,7 @@
+ #define _DARLINGSERVER_FILESYSTEM_PROCESS_STATE_HPP_
+ 
+ #include <darlingserver/filesystem-path-resolver.hpp>
++#include <darlingserver/filesystem-open-description.hpp>
+ #include <array>
+ 
+ namespace DarlingServer { class Process; class Thread; }
+@@ -21,6 +22,7 @@
+ 		uint64_t serial = 0;
+ 		bool reserved = false, closeOnExec = false;
+ 		RecordedReference object;
++		std::shared_ptr<RegularOpenDescription> description;
+ 	};
+ 	struct ThreadDirectory {
+ 		uint64_t identity = 0;
+@@ -48,6 +50,7 @@
+ 	std::shared_ptr<Thread> thread;
+ 	PathContext context;
+ 	RecordedReference object;
++	std::shared_ptr<RegularOpenDescription> description;
+ 	OperationCredentials credentials{};
+ 	uint64_t threadIdentity = 0, execSequence = 0;
+ };
+diff --git a/internal-include/darlingserver/process.hpp b/internal-include/darlingserver/process.hpp
+--- a/internal-include/darlingserver/process.hpp
++++ b/internal-include/darlingserver/process.hpp
+@@ -206,7 +206,8 @@
+ 		int _filesystemPublicationStatusLocked(const Filesystem::ProcessOperation& operation) const;
+ 		int _reserveDevelopmentHandle(const Filesystem::ProcessOperation& operation, size_t& slot, uint64_t& serial);
+ 		int _completeDevelopmentHandle(const Filesystem::ProcessOperation& operation, size_t slot, uint64_t serial,
+-			Filesystem::RecordedReference object, bool closeOnExec, int status, Filesystem::DevelopmentHandle& output);
++			Filesystem::RecordedReference object, std::shared_ptr<Filesystem::RegularOpenDescription> description,
++			bool closeOnExec, int status, Filesystem::DevelopmentHandle& output);
+ 
+ 		// code signing state; see `dserver_cs_state_t`
+ 		dserver_cs_state_t _csState;
+@@ -415,7 +416,7 @@
+ 		// Internal development filesystem operations. They require an explicit
+ 		// attachment and an exact registered Thread, sample current task IDs,
+ 		// and never accept externally supplied credentials or native FDs.
+-		// Offsets are explicit: this is not the guest open-file-description ABI.
++		// These opaque handles and internal flags are not a guest descriptor ABI.
+ 		int attachDevelopmentFilesystem(Filesystem::PathContext context, uint16_t mask,
+ 			size_t handleLimit = 256, size_t threadDirectoryLimit = 64);
+ 		int detachDevelopmentFilesystem();
+@@ -435,10 +436,26 @@
+ 			uint64_t offset, size_t size, std::vector<uint8_t>& output);
+ 		int developmentFilesystemWrite(const std::shared_ptr<Thread>& thread, const Filesystem::DevelopmentHandle& handle,
+ 			uint64_t offset, const std::vector<uint8_t>& bytes);
++		int developmentFilesystemReadSequential(const std::shared_ptr<Thread>& thread, const Filesystem::DevelopmentHandle& handle,
++			size_t size, std::vector<uint8_t>& output);
++		Filesystem::CountedWriteOutcome developmentFilesystemWriteSequential(const std::shared_ptr<Thread>& thread,
++			const Filesystem::DevelopmentHandle& handle, const std::vector<uint8_t>& bytes);
++		Filesystem::CountedWriteOutcome developmentFilesystemWriteCounted(const std::shared_ptr<Thread>& thread,
++			const Filesystem::DevelopmentHandle& handle, uint64_t offset, const std::vector<uint8_t>& bytes);
++		int developmentFilesystemSeek(const std::shared_ptr<Thread>& thread, const Filesystem::DevelopmentHandle& handle,
++			int64_t offset, Filesystem::SeekOrigin origin, uint64_t& output);
++		int developmentFilesystemDescriptionStatus(const std::shared_ptr<Thread>& thread, const Filesystem::DevelopmentHandle& handle,
++			Filesystem::OpenDescriptionStatus& output);
++		int developmentFilesystemSetStatusFlags(const std::shared_ptr<Thread>& thread, const Filesystem::DevelopmentHandle& handle,
++			Filesystem::DescriptionFlags flags);
++		int developmentFilesystemGetCloseOnExec(const std::shared_ptr<Thread>& thread, const Filesystem::DevelopmentHandle& handle,
++			bool& output);
++		int developmentFilesystemSetCloseOnExec(const std::shared_ptr<Thread>& thread, const Filesystem::DevelopmentHandle& handle,
++			bool closeOnExec);
+ 		int developmentFilesystemStatus(const std::shared_ptr<Thread>& thread, const Filesystem::DevelopmentHandle& handle,
+ 			Filesystem::RecordedStatus& output);
+ 		// Like the descriptor flag rule of dup, the new entry starts without
+-		// CLOEXEC. The retained grant is shared; no sequential offset is offered.
++		// CLOEXEC. Regular data entries share their description, cursor and flags.
+ 		int developmentFilesystemDuplicate(const std::shared_ptr<Thread>& thread,
+ 			const Filesystem::DevelopmentHandle& handle, Filesystem::DevelopmentHandle& output);
+ 		int developmentFilesystemClose(const std::shared_ptr<Thread>& thread, const Filesystem::DevelopmentHandle& handle);
+diff --git a/src/filesystem-authority.cpp b/src/filesystem-authority.cpp
+--- a/src/filesystem-authority.cpp
++++ b/src/filesystem-authority.cpp
+@@ -170,17 +170,21 @@
+ 	// Retains that input's read-only pins and exact content binding through close.
+ 	std::function<int()> revalidateImage;
+ 
+-	template<class Function> int perform(Function function) {
++	template<class Function> int perform(Function function, ComponentState* completedState = nullptr) {
+ 		std::lock_guard<std::mutex> lock(mutex);
+-		if (phase != ComponentState::ActiveDevelopment) return phase == ComponentState::Poisoned ? -EUCLEAN : -EBADF;
++		auto completed = [&](int error) {
++			if (completedState) *completedState = phase.load();
++			return error;
++		};
++		if (phase != ComponentState::ActiveDevelopment) return completed(phase == ComponentState::Poisoned ? -EUCLEAN : -EBADF);
+ 		mutating = false;
+ 		try {
+ 			int error = function();
+ 			if (error && mutating) phase = ComponentState::Poisoned;
+-			mutating = false; return error;
++			mutating = false; return completed(error);
+ 		} catch (const std::bad_alloc&) {
+ 			if (mutating) phase = ComponentState::Poisoned;
+-			mutating = false; return -ENOMEM;
++			mutating = false; return completed(-ENOMEM);
+ 		}
+ 	}
+ 	int poison(int error = -ESTALE) { phase = ComponentState::Poisoned; return error; }
+@@ -635,6 +639,56 @@
+ 		return _state->commit(next);
+ 	});
+ }
++CountedWriteOutcome FilesystemAuthority::writeCounted(const RecordedReference& object,
++	const OperationCredentials& credentials, uint64_t offset, WritePlacement placement, const std::vector<uint8_t>& bytes) {
++	CountedWriteOutcome outcome;
++	outcome.requested = bytes.size();
++	ComponentState completedState = ComponentState::Closed;
++	if (!_state) {
++		outcome.error = -EBADF;
++	} else outcome.error = _state->perform([&] {
++		if (!validCredentials(credentials) || (placement != WritePlacement::Offset && placement != WritePlacement::Append))
++			return -EINVAL;
++		if (bytes.size() > maxTransfer) return -EFBIG;
++		std::shared_ptr<Node> node; int error = _state->reference(object, node); if (error) return error;
++		const auto& held = *object._reference;
++		if (node->kind != Kind::Regular || held.data.fd() < 0 || !writable(held.access)) return -EBADF;
++		if (_state->configuration.readOnly) return -EROFS;
++		if (placement == WritePlacement::Append) {
++			struct stat native{};
++			if (fstat(held.data.fd(), &native) < 0) return -errno;
++			if (native.st_size < 0) return -EOVERFLOW;
++			offset = static_cast<uint64_t>(native.st_size);
++		}
++		if (!validRange(offset, bytes.size())) return -EFBIG;
++		outcome.startOffset = offset;
++		outcome.offsetSelected = true;
++		if (bytes.empty()) return 0;
++		// Prepare record ownership and all revision checks before native data.
++		Snapshot next; error = _state->begin(next); if (error) return error;
++		auto& metadata = record(next, node->key)->metadata;
++		if (metadata.contentRevision == std::numeric_limits<uint64_t>::max()) return -EOVERFLOW;
++		++metadata.contentRevision;
++		if (credentials.effectiveUid) metadata.mode &= ~06000;
++		error = _state->nativeBegin(); if (error) return error;
++		outcome.nativeAttempted = true;
++		ssize_t count;
++		do { count = pwrite(held.data.fd(), bytes.data(), bytes.size(), static_cast<off_t>(offset)); }
++		while (count < 0 && errno == EINTR);
++		if (count <= 0) return count < 0 ? -errno : -EIO;
++		// A positive short result is this operation's actual transfer. Never
++		// silently finish its remainder or discard it after a later failure.
++		outcome.transferred = static_cast<size_t>(count);
++		error = _state->sync(held.data.fd()); if (error) return error;
++		outcome.publication = WritePublication::Unconfirmed;
++		error = _state->commit(next); if (error) return error;
++		outcome.publication = WritePublication::Confirmed;
++		return 0;
++	}, &completedState);
++	outcome.authorityState = completedState;
++	return outcome;
++}
++
+ int FilesystemAuthority::truncate(const RecordedReference& object, const OperationCredentials& credentials, uint64_t size) {
+ 	if (!_state) return -EBADF;
+ 	return _state->perform([&] {
+diff --git a/src/process-filesystem.cpp b/src/process-filesystem.cpp
+--- a/src/process-filesystem.cpp
++++ b/src/process-filesystem.cpp
+@@ -119,7 +119,11 @@
+ 					if (handle->process != eternalID() || handle->attachment != selected.session->attachment || handle->serial == 0)
+ 						return -EBADF;
+ 					for (const auto& entry : selected.session->handles) {
+-						if (entry.serial == handle->serial && !entry.reserved) { selected.object = entry.object; break; }
++						if (entry.serial == handle->serial && !entry.reserved) {
++							selected.object = entry.object;
++							selected.description = entry.description;
++							break;
++						}
+ 					}
+ 					if (!selected.object) return -EBADF;
+ 				}
+@@ -165,7 +169,8 @@
+ }
+ 
+ int DarlingServer::Process::_completeDevelopmentHandle(const ProcessOperation& operation, size_t slot, uint64_t serial,
+-	RecordedReference object, bool closeOnExec, int status, DevelopmentHandle& output) {
++	RecordedReference object, std::shared_ptr<RegularOpenDescription> description, bool closeOnExec, int status,
++	DevelopmentHandle& output) {
+ 	std::unique_lock lock(_rwlock, std::defer_lock);
+ 	std::shared_lock threadLock(operation.thread->_rwlock, std::defer_lock);
+ 	std::lock(lock, threadLock);
+@@ -178,6 +183,7 @@
+ 		return status;
+ 	}
+ 	entry.object = std::move(object); // Reserved entries own no prior reference.
++	entry.description = std::move(description);
+ 	entry.closeOnExec = closeOnExec;
+ 	entry.reserved = false;
+ 	output = {eternalID(), operation.session->attachment, serial};
+@@ -262,12 +268,14 @@
+ 	size_t slot; uint64_t serial;
+ 	if (int error = _reserveDevelopmentHandle(operation, slot, serial); error) return error;
+ 	RecordedReference opened;
+-	int status;
++	std::shared_ptr<RegularOpenDescription> description;
++	int status = RegularOpenDescription::prepare(operation.session->authority, access, description);
+ 	try {
+-		status = PathResolver(operation.context).open(path, operation.credentials, access, PathFinalSymlink::Follow,
++		if (!status) status = PathResolver(operation.context).open(path, operation.credentials, access, PathFinalSymlink::Follow,
+ 			opened, relativeDirectory ? &operation.object : nullptr);
+ 	} catch (const std::bad_alloc&) { status = -ENOMEM; }
+-	return _completeDevelopmentHandle(operation, slot, serial, std::move(opened), closeOnExec, status, output);
++	if (!status) description->bind(opened);
++	return _completeDevelopmentHandle(operation, slot, serial, std::move(opened), std::move(description), closeOnExec, status, output);
+ }
+ 
+ int DarlingServer::Process::developmentFilesystemOpenDirectory(const std::shared_ptr<Thread>& thread, const std::string& path,
+@@ -284,7 +292,7 @@
+ 			relativeDirectory ? &operation.object : nullptr);
+ 		if (!status) status = operation.session->authority.searchRetainedDirectory(selected.object, operation.credentials, CredentialBasis::Effective);
+ 	} catch (const std::bad_alloc&) { status = -ENOMEM; }
+-	return _completeDevelopmentHandle(operation, slot, serial, std::move(selected.object), closeOnExec, status, output);
++	return _completeDevelopmentHandle(operation, slot, serial, std::move(selected.object), {}, closeOnExec, status, output);
+ }
+ 
+ int DarlingServer::Process::developmentFilesystemCreate(const std::shared_ptr<Thread>& thread, const std::string& path,
+@@ -295,12 +303,14 @@
+ 	size_t slot; uint64_t serial;
+ 	if (int error = _reserveDevelopmentHandle(operation, slot, serial); error) return error;
+ 	RecordedReference opened;
+-	int status;
++	std::shared_ptr<RegularOpenDescription> description;
++	int status = RegularOpenDescription::prepare(operation.session->authority, access, description);
+ 	try {
+-		status = PathResolver(operation.context).create(path, operation.credentials, Records::Kind::Regular, mode, "",
++		if (!status) status = PathResolver(operation.context).create(path, operation.credentials, Records::Kind::Regular, mode, "",
+ 			access, opened, relativeDirectory ? &operation.object : nullptr);
+ 	} catch (const std::bad_alloc&) { status = -ENOMEM; }
+-	return _completeDevelopmentHandle(operation, slot, serial, std::move(opened), closeOnExec, status, output);
++	if (!status) description->bind(opened);
++	return _completeDevelopmentHandle(operation, slot, serial, std::move(opened), std::move(description), closeOnExec, status, output);
+ }
+ 
+ int DarlingServer::Process::developmentFilesystemRead(const std::shared_ptr<Thread>& thread, const DevelopmentHandle& handle,
+@@ -327,19 +337,104 @@
+ 	catch (const std::bad_alloc&) { return -ENOMEM; }
+ }
+ 
++int DarlingServer::Process::developmentFilesystemReadSequential(const std::shared_ptr<Thread>& thread,
++	const DevelopmentHandle& handle, size_t size, std::vector<uint8_t>& output) {
++	ProcessOperation operation;
++	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) return error;
++	if (!operation.description) return -EBADF;
++	return operation.description->read(size, output);
++}
++
++CountedWriteOutcome DarlingServer::Process::developmentFilesystemWriteSequential(const std::shared_ptr<Thread>& thread,
++	const DevelopmentHandle& handle, const std::vector<uint8_t>& bytes) {
++	ProcessOperation operation;
++	CountedWriteOutcome refused;
++	refused.requested = bytes.size();
++	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) { refused.error = error; return refused; }
++	if (!operation.description) { refused.error = -EBADF; return refused; }
++	return operation.description->write(operation.credentials, bytes);
++}
++
++CountedWriteOutcome DarlingServer::Process::developmentFilesystemWriteCounted(const std::shared_ptr<Thread>& thread,
++	const DevelopmentHandle& handle, uint64_t offset, const std::vector<uint8_t>& bytes) {
++	ProcessOperation operation;
++	CountedWriteOutcome refused;
++	refused.requested = bytes.size();
++	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) { refused.error = error; return refused; }
++	if (!operation.description) { refused.error = -EBADF; return refused; }
++	return operation.description->writeAt(operation.credentials, offset, bytes);
++}
++
++int DarlingServer::Process::developmentFilesystemSeek(const std::shared_ptr<Thread>& thread, const DevelopmentHandle& handle,
++	int64_t offset, SeekOrigin origin, uint64_t& output) {
++	ProcessOperation operation;
++	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) return error;
++	if (!operation.description) return -EBADF;
++	return operation.description->seek(offset, origin, output);
++}
++
++int DarlingServer::Process::developmentFilesystemDescriptionStatus(const std::shared_ptr<Thread>& thread,
++	const DevelopmentHandle& handle, OpenDescriptionStatus& output) {
++	ProcessOperation operation;
++	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) return error;
++	if (!operation.description) return -EBADF;
++	return operation.description->status(output);
++}
++
++int DarlingServer::Process::developmentFilesystemSetStatusFlags(const std::shared_ptr<Thread>& thread,
++	const DevelopmentHandle& handle, DescriptionFlags flags) {
++	ProcessOperation operation;
++	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) return error;
++	if (!operation.description) return -EBADF;
++	return operation.description->setFlags(flags);
++}
++
++int DarlingServer::Process::developmentFilesystemGetCloseOnExec(const std::shared_ptr<Thread>& thread,
++	const DevelopmentHandle& handle, bool& output) {
++	ProcessOperation operation;
++	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) return error;
++	std::shared_lock lock(_rwlock, std::defer_lock);
++	std::shared_lock threadLock(thread->_rwlock, std::defer_lock);
++	std::lock(lock, threadLock);
++	if (int error = _filesystemPublicationStatusLocked(operation); error) return error;
++	for (const auto& entry : operation.session->handles) {
++		if (entry.serial != handle.serial || entry.reserved) continue;
++		output = entry.closeOnExec;
++		return 0;
++	}
++	return -EBADF;
++}
++
++int DarlingServer::Process::developmentFilesystemSetCloseOnExec(const std::shared_ptr<Thread>& thread,
++	const DevelopmentHandle& handle, bool closeOnExec) {
++	ProcessOperation operation;
++	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) return error;
++	std::unique_lock lock(_rwlock, std::defer_lock);
++	std::shared_lock threadLock(thread->_rwlock, std::defer_lock);
++	std::lock(lock, threadLock);
++	if (int error = _filesystemPublicationStatusLocked(operation); error) return error;
++	for (auto& entry : operation.session->handles) {
++		if (entry.serial != handle.serial || entry.reserved) continue;
++		entry.closeOnExec = closeOnExec;
++		return 0;
++	}
++	return -EBADF;
++}
++
+ int DarlingServer::Process::developmentFilesystemDuplicate(const std::shared_ptr<Thread>& thread,
+ 	const DevelopmentHandle& handle, DevelopmentHandle& output) {
+ 	ProcessOperation operation;
+ 	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) return error;
+ 	size_t slot; uint64_t serial;
+ 	if (int error = _reserveDevelopmentHandle(operation, slot, serial); error) return error;
+-	return _completeDevelopmentHandle(operation, slot, serial, operation.object, false, 0, output);
++	return _completeDevelopmentHandle(operation, slot, serial, operation.object, operation.description, false, 0, output);
+ }
+ 
+ int DarlingServer::Process::developmentFilesystemClose(const std::shared_ptr<Thread>& thread, const DevelopmentHandle& handle) {
+ 	ProcessOperation operation;
+ 	if (int error = _selectDevelopmentFilesystem(thread, &handle, operation); error) return error;
+ 	RecordedReference retired;
++	std::shared_ptr<RegularOpenDescription> retiredDescription;
+ 	{
+ 		std::unique_lock lock(_rwlock, std::defer_lock);
+ 		std::shared_lock threadLock(thread->_rwlock, std::defer_lock);
+@@ -348,6 +443,7 @@
+ 		for (auto& entry : operation.session->handles) {
+ 			if (entry.serial != handle.serial || entry.reserved) continue;
+ 			std::swap(retired, entry.object);
++			retiredDescription.swap(entry.description);
+ 			entry.serial = 0; entry.closeOnExec = false;
+ 			return 0;
+ 		}
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -577,6 +577,7 @@
+ )
+ add_executable(dserver_process_filesystem_test ${host}/process_filesystem_test.cpp
+ 	${root}/src/process-filesystem.cpp ${root}/src/filesystem-process-state.cpp
++	${root}/src/filesystem-open-description.cpp
+ 	${root}/src/filesystem-path-resolver.cpp ${root}/src/filesystem-path-context.cpp
+ 	${root}/src/filesystem-authority.cpp ${root}/src/filesystem-records.cpp ${root}/src/utility.cpp
+ 	${root}/src/image-generation.cpp ${root}/src/guest-metadata.cpp ${root}/src/startup-directories.cpp
+@@ -614,6 +615,44 @@
+ 		--publisher-root ${DSERVER_IMAGE_PUBLISHER_ROOT} $<TARGET_FILE:dserver_process_filesystem_test>)
+ set_tests_properties(darlingserver_process_filesystem PROPERTIES TIMEOUT 75 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+ 
++# Regular-file descriptions, truthful counted progress and shared offsets.
++add_executable(dserver_open_file_description_test ${host}/open_file_description_test.cpp
++	${root}/src/process-filesystem.cpp ${root}/src/filesystem-process-state.cpp
++	${root}/src/filesystem-open-description.cpp
++	${root}/src/filesystem-path-resolver.cpp ${root}/src/filesystem-path-context.cpp
++	${root}/src/filesystem-authority.cpp ${root}/src/filesystem-records.cpp ${root}/src/utility.cpp
++	${root}/src/image-generation.cpp ${root}/src/guest-metadata.cpp ${root}/src/startup-directories.cpp
++	${root}/src/protected-installation.cpp ${root}/src/filesystem-object.cpp ${root}/src/readable-object.cpp
++	${root}/duct-tape/src/task-credentials.c ${gen}/process_filesystem_declarations.inc)
++target_include_directories(dserver_open_file_description_test BEFORE PRIVATE
++	${host}/process-filesystem-stubs ${host}/credentials-stubs
++	${root}/duct-tape/include ${root}/include ${root}/internal-include)
++target_include_directories(dserver_open_file_description_test SYSTEM PRIVATE ${gen}/rpc/include)
++if (TARGET generate_dserver_rpc_wrappers)
++	# The enclosing server build also exposes this generated RPC header directory.
++	target_include_directories(dserver_open_file_description_test SYSTEM PRIVATE ${darlingserver_BINARY_DIR}/include)
++endif()
++target_compile_options(dserver_open_file_description_test PRIVATE -pthread -Wall -Wextra -Werror -Wno-attributes
++	-Wno-missing-field-initializers $<$<COMPILE_LANGUAGE:CXX>:-std=c++17> $<$<COMPILE_LANGUAGE:C>:-std=gnu11>)
++target_compile_definitions(dserver_open_file_description_test PRIVATE
++	PROCESS_FILESYSTEM_DECLARATIONS="${gen}/process_filesystem_declarations.inc")
++target_link_options(dserver_open_file_description_test PRIVATE -pthread
++	-Wl,--wrap=dtape_task_try_lock_credentials,--wrap=dtape_task_unlock_credentials,--wrap=dtape_task_wait_for_credentials
++	-Wl,--wrap=name_to_handle_at,--wrap=close,--wrap=pread,--wrap=pwrite)
++if (NOT "${dserver_sanitizers}" STREQUAL "")
++	target_compile_options(dserver_open_file_description_test PRIVATE -fsanitize=${dserver_sanitizers} -fno-omit-frame-pointer)
++	target_link_options(dserver_open_file_description_test PRIVATE -fsanitize=${dserver_sanitizers})
++endif()
++if (NOT OPENSSL_INCLUDE_DIR STREQUAL "/usr/include")
++	target_include_directories(dserver_open_file_description_test PRIVATE ${OPENSSL_INCLUDE_DIR})
++endif()
++target_link_libraries(dserver_open_file_description_test PRIVATE ${OPENSSL_CRYPTO_LIBRARY})
++add_dependencies(dserver_open_file_description_test dserver_test_rpc)
++add_test(NAME darlingserver_open_file_description
++	COMMAND python3 -I -B ${root}/tests/process-filesystem-generation.py
++		--publisher-root ${DSERVER_IMAGE_PUBLISHER_ROOT} $<TARGET_FILE:dserver_open_file_description_test>)
++set_tests_properties(darlingserver_open_file_description PROPERTIES TIMEOUT 75 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
++
+ # Managed exec attempt accounting; native pipes with controlled monitor dispatch.
+ add_test(NAME darlingserver_exec_attempts
+ 	COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/run-exec-attempts.sh" "${CMAKE_CXX_COMPILER}")
+diff --git a/tests/host/process_filesystem_test.cpp b/tests/host/process_filesystem_test.cpp
+--- a/tests/host/process_filesystem_test.cpp
++++ b/tests/host/process_filesystem_test.cpp
+@@ -352,7 +352,7 @@
+ 	result = process.developmentFilesystemCreate(replacement, newName, 0600, DataAccess::ReadWrite, false, handle);
+ 	const bool failedOpen = allocationFailureObserved; failNextAllocation = false;
+ 	check(result == -ENOMEM && failedOpen && same(handle, prior),
+-		"actual resolver allocation failure retires a reserved slot without table publication");
++		"actual open preparation allocation failure retires a reserved slot without table publication");
+ 	check(authority.state() == ComponentState::ActiveDevelopment &&
+ 		faccessat(fixture.root.fd(), newName.c_str(), F_OK, AT_SYMLINK_NOFOLLOW) == -1 && errno == ENOENT,
+ 		"pre-native allocation refusal leaves the authority active and creates no name");
+diff --git a/tests/process-filesystem.md b/tests/process-filesystem.md
+--- a/tests/process-filesystem.md
++++ b/tests/process-filesystem.md
+@@ -74,9 +74,11 @@
+ Copies of the retained data grant support an in-flight operation and duplicate
+ entries. Closing one entry makes new lookups of that handle fail while a prior
+ selection and another duplicate remain usable. Duplicate starts with its own
+-clear close-on-exec flag. These are internal descriptor-ownership rules, not a
+-complete POSIX `dup` implementation: there is no sequential offset, append
+-state, descriptor-number allocation or `dup2` operation here.
++clear close-on-exec flag. The subsequent [regular-file description unit](open-file-description.md)
++adds a shared cursor, append status, checked seeks and counted transfers to
++regular entries, with independent per-entry flags. These remain internal
++descriptor-ownership rules: guest descriptor-number allocation, `dup2` and
++actual exec flag consumption are not implemented.
+ 
+ Reference, context, task and native descriptor retirement takes place after the
+ native locks have been released. Detach refuses while handles or selected
+@@ -151,7 +153,7 @@
+ 
+ - [chdir/fchdir](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/chdir.2.html): relative path origin, directory search permission and unchanged cwd on refusal.
+ - [umask](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/umask.2.html): process mask, low nine permission bits and prior-mask result.
+-- [dup](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/dup.2.html): retained open description and independent descriptor flag; the shared sequential-offset part remains unimplemented here.
++- [dup](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/dup.2.html): retained open description and independent descriptor flag; shared sequential offsets are covered by the subsequent regular-file description unit.
+ 
+ No private or proprietary Apple source, disassembly, decompilation or restricted
+ crypto implementation informed this change. No undocumented per-thread
+diff --git a/tests/run-process-filesystem.sh b/tests/run-process-filesystem.sh
+--- a/tests/run-process-filesystem.sh
++++ b/tests/run-process-filesystem.sh
+@@ -19,6 +19,7 @@
+ "${CXX:-c++}" "$@" -std=c++17 -Wno-missing-field-initializers \
+     -DPROCESS_FILESYSTEM_DECLARATIONS=\""$work/declarations.inc"\" \
+     "$here/host/process_filesystem_test.cpp" "$root/src/process-filesystem.cpp" "$root/src/filesystem-process-state.cpp" \
++    "$root/src/filesystem-open-description.cpp" \
+     "$root/src/filesystem-path-resolver.cpp" "$root/src/filesystem-path-context.cpp" \
+     "$root/src/filesystem-authority.cpp" "$root/src/filesystem-records.cpp" "$root/src/utility.cpp" "$work/task.o" \
+     "$root/src/image-generation.cpp" "$root/src/guest-metadata.cpp" "$root/src/startup-directories.cpp" \
+diff --git a/internal-include/darlingserver/filesystem-open-description.hpp b/internal-include/darlingserver/filesystem-open-description.hpp
+new file mode 100644
+--- /dev/null
++++ b/internal-include/darlingserver/filesystem-open-description.hpp
+@@ -0,0 +1,47 @@
++#ifndef _DARLINGSERVER_FILESYSTEM_OPEN_DESCRIPTION_HPP_
++#define _DARLINGSERVER_FILESYSTEM_OPEN_DESCRIPTION_HPP_
++
++#include <darlingserver/filesystem-authority.hpp>
++#include <mutex>
++
++namespace DarlingServer { class Process; }
++namespace DarlingServer::Filesystem {
++
++// Private development values, not Darwin or native fcntl flag encodings.
++enum class DescriptionFlags : uint32_t { None = 0, Append = 1 };
++enum class SeekOrigin { Begin, Current, End };
++struct OpenDescriptionStatus {
++	uint64_t offset = 0;
++	DataAccess access = DataAccess::Read;
++	DescriptionFlags flags = DescriptionFlags::None;
++};
++
++// One regular-file open description. Independent opens create independent
++// instances; duplicate entries share this instance. Directory anchors retain
++// RecordedReference directly and never pretend to be regular data grants.
++class RegularOpenDescription {
++	friend class DarlingServer::Process;
++	FilesystemAuthority _authority;
++	RecordedReference _object;
++	const DataAccess _access;
++	mutable std::mutex _mutex;
++	uint64_t _offset = 0;
++	DescriptionFlags _flags = DescriptionFlags::None;
++	RegularOpenDescription(FilesystemAuthority authority, DataAccess access);
++	static int prepare(FilesystemAuthority authority, DataAccess access, std::shared_ptr<RegularOpenDescription>& output);
++	// Called once before publication, with storage already prepared before a
++	// possible create. No allocation or native operation occurs while binding.
++	void bind(const RecordedReference& object) noexcept;
++public:
++	int read(size_t size, std::vector<uint8_t>& output);
++	CountedWriteOutcome write(const OperationCredentials& credentials, const std::vector<uint8_t>& bytes);
++	CountedWriteOutcome writeAt(const OperationCredentials& credentials, uint64_t offset, const std::vector<uint8_t>& bytes);
++	int seek(int64_t offset, SeekOrigin origin, uint64_t& output);
++	// In-memory description state remains inspectable after authority poison;
++	// it neither reads file data nor reactivates the authority. Seek and data
++	// operations still require the authority. closeOnExec belongs to an entry.
++	int status(OpenDescriptionStatus& output) const;
++	int setFlags(DescriptionFlags flags);
++};
++}
++#endif
+diff --git a/src/filesystem-open-description.cpp b/src/filesystem-open-description.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/filesystem-open-description.cpp
+@@ -0,0 +1,84 @@
++#include <darlingserver/filesystem-open-description.hpp>
++#include <cerrno>
++#include <limits>
++#include <new>
++
++using namespace DarlingServer::Filesystem;
++
++RegularOpenDescription::RegularOpenDescription(FilesystemAuthority authority, DataAccess access):
++	_authority(std::move(authority)), _access(access) {}
++
++int RegularOpenDescription::prepare(FilesystemAuthority authority, DataAccess access,
++	std::shared_ptr<RegularOpenDescription>& output) {
++	if (access != DataAccess::Read && access != DataAccess::Write && access != DataAccess::ReadWrite) return -EINVAL;
++	try {
++		std::shared_ptr<RegularOpenDescription> candidate(new RegularOpenDescription(std::move(authority), access));
++		output = std::move(candidate);
++		return 0;
++	} catch (const std::bad_alloc&) { return -ENOMEM; }
++}
++
++void RegularOpenDescription::bind(const RecordedReference& object) noexcept { _object = object; }
++
++int RegularOpenDescription::read(size_t size, std::vector<uint8_t>& output) {
++	std::lock_guard lock(_mutex);
++	int error = _authority.read(_object, _offset, size, output);
++	if (!error) _offset += output.size(); // Authority checked the full requested range.
++	return error;
++}
++
++CountedWriteOutcome RegularOpenDescription::write(const OperationCredentials& credentials, const std::vector<uint8_t>& bytes) {
++	std::lock_guard lock(_mutex);
++	auto outcome = _authority.writeCounted(_object, credentials, _offset,
++		_flags == DescriptionFlags::Append ? WritePlacement::Append : WritePlacement::Offset, bytes);
++	// Native progress remains progress if sync or record publication fails.
++	// No reported bytes (including a zero-length append) preserves the cursor.
++	if (outcome.transferred) _offset = outcome.startOffset + outcome.transferred;
++	return outcome;
++}
++
++CountedWriteOutcome RegularOpenDescription::writeAt(const OperationCredentials& credentials, uint64_t offset,
++	const std::vector<uint8_t>& bytes) {
++	// The published grant/authority are immutable. Positional I/O ignores both
++	// the shared cursor and virtual append flag; native O_APPEND is never set.
++	return _authority.writeCounted(_object, credentials, offset, WritePlacement::Offset, bytes);
++}
++
++int RegularOpenDescription::seek(int64_t offset, SeekOrigin origin, uint64_t& output) {
++	if (origin != SeekOrigin::Begin && origin != SeekOrigin::Current && origin != SeekOrigin::End) return -EINVAL;
++	std::lock_guard lock(_mutex);
++	RecordedStatus status;
++	int error = _authority.status(_object, status); if (error) return error;
++	uint64_t base = origin == SeekOrigin::Begin ? 0 : origin == SeekOrigin::Current ? _offset : status.nativeSize;
++	constexpr uint64_t maximum = static_cast<uint64_t>(std::numeric_limits<off_t>::max());
++	uint64_t next;
++	if (offset < 0) {
++		// Avoid negating INT64_MIN in signed arithmetic.
++		uint64_t magnitude = static_cast<uint64_t>(-(offset + 1)) + 1;
++		if (magnitude > base) return -EINVAL;
++		next = base - magnitude;
++	} else {
++		uint64_t distance = static_cast<uint64_t>(offset);
++		if (distance > maximum || base > maximum - distance) return -EOVERFLOW;
++		next = base + distance;
++	}
++	if (next > maximum) return -EOVERFLOW;
++	_offset = next;
++	output = next;
++	return 0;
++}
++
++int RegularOpenDescription::status(OpenDescriptionStatus& output) const {
++	std::lock_guard lock(_mutex);
++	if (!_object) return -EBADF;
++	output = {_offset, _access, _flags};
++	return 0;
++}
++
++int RegularOpenDescription::setFlags(DescriptionFlags flags) {
++	if (flags != DescriptionFlags::None && flags != DescriptionFlags::Append) return -EINVAL;
++	std::lock_guard lock(_mutex);
++	if (!_object) return -EBADF;
++	_flags = flags;
++	return 0;
++}
+diff --git a/tests/host/open_file_description_test.cpp b/tests/host/open_file_description_test.cpp
+new file mode 100644
+--- /dev/null
++++ b/tests/host/open_file_description_test.cpp
+@@ -0,0 +1,619 @@
++#include <darlingserver/process.hpp>
++#include <darlingserver/image-generation.hpp>
++#include "filesystem_path_support.hpp"
++#include <condition_variable>
++#include <chrono>
++#include <limits>
++#include <csignal>
++#include <dirent.h>
++#include <thread>
++
++using namespace DarlingServer;
++using namespace ComponentTest;
++thread_local unsigned processLockDepth, threadLockDepth, credentialLockDepth;
++std::atomic<unsigned> lockedAllocations{0}, lockedNativeCalls{0}, lockedReleases{0}, lockedWaits{0};
++static thread_local int failAllocationCountdown = -1;
++static thread_local bool allocationFailureObserved;
++__attribute__((noinline)) void* operator new(std::size_t size) {
++	if (credentialLockDepth) ++lockedAllocations;
++	if (failAllocationCountdown >= 0 && failAllocationCountdown-- == 0) { allocationFailureObserved = true; throw std::bad_alloc(); }
++	if (void* pointer = std::malloc(size ? size : 1)) return pointer;
++	throw std::bad_alloc();
++}
++__attribute__((noinline)) void operator delete(void* pointer) noexcept { std::free(pointer); }
++__attribute__((noinline)) void operator delete(void* pointer, std::size_t) noexcept { std::free(pointer); }
++const security_token_t KERNEL_SECURITY_TOKEN = {{0, 1}};
++const audit_token_t KERNEL_AUDIT_TOKEN = {{0}};
++
++static std::mutex taskMutex;
++static std::condition_variable taskChanged;
++static dtape_task_t* selectedTask;
++void dtape_task_retain(dtape_task_t* task) {
++	__atomic_add_fetch(&task->references, 1, __ATOMIC_RELAXED);
++	{ std::lock_guard lock(taskMutex); selectedTask = task; }
++	taskChanged.notify_all();
++}
++void dtape_task_release(dtape_task_t* task) {
++	if (processLockDepth || threadLockDepth || credentialLockDepth) ++lockedReleases;
++	__atomic_sub_fetch(&task->references, 1, __ATOMIC_RELAXED);
++}
++extern "C" void dtape_sq_task_tokens_changed(dtape_task_t* task) { ++task->notifications; }
++extern "C" bool __real_dtape_task_try_lock_credentials(dtape_task_t*);
++extern "C" bool __wrap_dtape_task_try_lock_credentials(dtape_task_t* task) {
++	bool result = __real_dtape_task_try_lock_credentials(task);
++	if (result) ++credentialLockDepth;
++	return result;
++}
++extern "C" void __real_dtape_task_unlock_credentials(dtape_task_t*);
++extern "C" void __wrap_dtape_task_unlock_credentials(dtape_task_t* task) {
++	--credentialLockDepth;
++	__real_dtape_task_unlock_credentials(task);
++}
++extern "C" void __real_dtape_task_wait_for_credentials(dtape_task_t*);
++extern "C" void __wrap_dtape_task_wait_for_credentials(dtape_task_t* task) {
++	if (processLockDepth || threadLockDepth || credentialLockDepth) ++lockedWaits;
++	__real_dtape_task_wait_for_credentials(task);
++}
++
++struct NativeGate {
++	std::mutex mutex;
++	std::condition_variable changed;
++	bool entered = false, released = false;
++	void enter() {
++		std::unique_lock lock(mutex); entered = true; changed.notify_one();
++		changed.wait(lock, [&] { return released; });
++	}
++	void wait() { std::unique_lock lock(mutex); changed.wait(lock, [&] { return entered; }); }
++	void release() { std::lock_guard lock(mutex); released = true; changed.notify_one(); }
++};
++static std::atomic<NativeGate*> nativeGate{nullptr};
++extern "C" int __real_name_to_handle_at(int, const char*, struct file_handle*, int*, int);
++extern "C" int __wrap_name_to_handle_at(int directory, const char* path, struct file_handle* handle, int* mount, int flags) {
++	if (processLockDepth || threadLockDepth || credentialLockDepth) ++lockedNativeCalls;
++	if (auto gate = nativeGate.exchange(nullptr)) gate->enter();
++	return __real_name_to_handle_at(directory, path, handle, mount, flags);
++}
++extern "C" int __real_close(int);
++extern "C" int __wrap_close(int descriptor) {
++	if (processLockDepth || threadLockDepth || credentialLockDepth) ++lockedReleases;
++	return __real_close(descriptor);
++}
++
++
++// Link-time test controls. Positive shortened transfers always forward a real
++// native syscall; injected errno/zero results are separately identified below.
++static std::atomic<NativeGate*> writeGate{nullptr}, readGate{nullptr};
++static std::atomic<unsigned> nativeAppendFlags{0};
++static thread_local ssize_t writeCap = -1, readCap = -1;
++static thread_local int writeError, writeInterruptions;
++static thread_local bool zeroWrite, allocateAfterWrite;
++static thread_local unsigned writeCalls, forwardedWrites;
++extern "C" ssize_t __real_pwrite(int, const void*, size_t, off_t);
++extern "C" ssize_t __wrap_pwrite(int descriptor, const void* data, size_t size, off_t offset) {
++	if (processLockDepth || threadLockDepth || credentialLockDepth) ++lockedNativeCalls;
++	++writeCalls;
++	if (fcntl(descriptor, F_GETFL) & O_APPEND) ++nativeAppendFlags;
++	if (auto gate = writeGate.exchange(nullptr)) gate->enter();
++	if (writeInterruptions > 0) { --writeInterruptions; errno = EINTR; return -1; }
++	if (writeError) { errno = writeError; return -1; }
++	if (zeroWrite) return 0;
++	if (writeCap >= 0) size = std::min(size, static_cast<size_t>(writeCap));
++	++forwardedWrites;
++	ssize_t result = __real_pwrite(descriptor, data, size, offset);
++	if (result > 0 && allocateAfterWrite) { allocateAfterWrite = false; failAllocationCountdown = 0; }
++	return result;
++}
++extern "C" ssize_t __real_pread(int, void*, size_t, off_t);
++extern "C" ssize_t __wrap_pread(int descriptor, void* data, size_t size, off_t offset) {
++	if (processLockDepth || threadLockDepth || credentialLockDepth) ++lockedNativeCalls;
++	if (auto gate = readGate.exchange(nullptr)) gate->enter();
++	if (readCap >= 0) size = std::min(size, static_cast<size_t>(readCap));
++	return __real_pread(descriptor, data, size, offset);
++}
++
++namespace {
++struct Task {
++	dtape_task_t value{};
++	Task(uint32_t uid = 101, uint32_t gid = 201) {
++		pthread_mutexattr_t attributes;
++		require(pthread_mutexattr_init(&attributes) == 0 &&
++			pthread_mutexattr_settype(&attributes, PTHREAD_MUTEX_ERRORCHECK) == 0 &&
++			pthread_mutex_init(&value.xnu_task.lock, &attributes) == 0, "real task credential lock");
++		pthread_mutexattr_destroy(&attributes);
++		value.references = 1;
++		dtape_task_initialize_credentials(&value, nullptr);
++		value.credentials = {uid + 1, uid, uid + 2, gid + 1, gid, gid + 2};
++	}
++	~Task() { pthread_mutex_destroy(&value.xnu_task.lock); }
++};
++PathContext context(FilesystemAuthority authority) {
++	PathContext output; okay(PathContext::create(authority, output), "retained context"); return output;
++}
++bool same(const DevelopmentHandle& a, const DevelopmentHandle& b) {
++	return a.process == b.process && a.attachment == b.attachment && a.serial == b.serial;
++}
++size_t descriptors() {
++	DIR* directory = opendir("/proc/self/fd"); require(directory != nullptr, "descriptor inventory");
++	size_t result = 0;
++	while (auto entry = readdir(directory)) if (entry->d_name[0] != '.') ++result;
++	closedir(directory); return result;
++}
++std::string readHandle(Process& process, const std::shared_ptr<Thread>& thread, const DevelopmentHandle& handle) {
++	std::vector<uint8_t> output;
++	okay(process.developmentFilesystemRead(thread, handle, 0, 100, output), "read managed handle");
++	return {output.begin(), output.end()};
++}
++void closeHandle(Process& process, const std::shared_ptr<Thread>& thread, const DevelopmentHandle& handle) {
++	okay(process.developmentFilesystemClose(thread, handle), "close managed handle");
++}
++
++
++OpenDescriptionStatus description(Process& process, const std::shared_ptr<Thread>& thread, const DevelopmentHandle& handle) {
++	OpenDescriptionStatus result;
++	okay(process.developmentFilesystemDescriptionStatus(thread, handle, result), "description status");
++	return result;
++}
++uint64_t seek(Process& process, const std::shared_ptr<Thread>& thread, const DevelopmentHandle& handle,
++	int64_t offset, SeekOrigin origin = SeekOrigin::Begin) {
++	uint64_t result = UINT64_MAX;
++	okay(process.developmentFilesystemSeek(thread, handle, offset, origin, result), "description seek");
++	return result;
++}
++bool confirmed(const CountedWriteOutcome& result, size_t count, uint64_t start) {
++	return result.error == 0 && result.transferred == count && result.startOffset == start && result.offsetSelected &&
++		result.nativeAttempted && result.publication == WritePublication::Confirmed && result.authorityState == ComponentState::ActiveDevelopment;
++}
++template<class Left, class Right> void together(Left left, Right right) {
++	std::mutex mutex; std::condition_variable changed; unsigned ready = 0; bool start = false;
++	auto run = [&](auto function) {
++		{ std::unique_lock lock(mutex); ++ready; changed.notify_all(); changed.wait(lock, [&] { return start; }); }
++		function();
++	};
++	std::thread a([&] { run(left); }), b([&] { run(right); });
++	{ std::unique_lock lock(mutex); changed.wait(lock, [&] { return ready == 2; }); start = true; changed.notify_all(); }
++	a.join(); b.join();
++}
++
++void descriptionSemantics(const std::string& base, ComponentVolume config) {
++	Fixture fixture(base, "description-semantics"); fixture.file("file", "abcdefgh"); fixture.alias("file", "alias");
++	FilesystemAuthority authority; okay(fixture.admit(authority, {}, config), "description authority");
++	Task task; Process process(&task.value); auto thread = process.addThread();
++	okay(process.attachDevelopmentFilesystem(context(authority), 0022), "description attachment");
++	DevelopmentHandle first, duplicate, independent, directory;
++	okay(process.developmentFilesystemOpen(thread, "file", DataAccess::ReadWrite, true, first), "first regular description");
++	okay(process.developmentFilesystemDuplicate(thread, first, duplicate), "duplicate regular description");
++	okay(process.developmentFilesystemOpen(thread, "alias", DataAccess::ReadWrite, false, independent), "independent alias description");
++	check(description(process, thread, first).offset == 0 && description(process, thread, first).access == DataAccess::ReadWrite,
++		"new regular open starts at zero with its admitted immutable access");
++	std::vector<uint8_t> output;
++	okay(process.developmentFilesystemReadSequential(thread, first, 2, output), "first sequential read"); bool firstBytes = output == bytes("ab");
++	okay(process.developmentFilesystemReadSequential(thread, duplicate, 2, output), "duplicate sequential read");
++	check(firstBytes && output == bytes("cd") && description(process, thread, first).offset == 4,
++		"duplicate sequential reads consume one shared cursor");
++	okay(process.developmentFilesystemReadSequential(thread, independent, 1, output), "independent sequential read");
++	check(output == bytes("a") && description(process, thread, independent).offset == 1,
++		"a separate hardlink open owns an independent description cursor");
++	okay(process.developmentFilesystemRead(thread, first, 6, 2, output), "legacy positional read");
++	check(output == bytes("gh") && description(process, thread, duplicate).offset == 4,
++		"positional read leaves the shared cursor unchanged");
++	auto written = process.developmentFilesystemWriteCounted(thread, first, 1, bytes("XY"));
++	check(confirmed(written, 2, 1) && written.requested == 2 && description(process, thread, duplicate).offset == 4 &&
++		readHandle(process, thread, first) == "aXYdefgh", "counted positional write reports real bytes without moving the cursor");
++	written = process.developmentFilesystemWriteSequential(thread, duplicate, bytes("++"));
++	check(confirmed(written, 2, 4) && description(process, thread, first).offset == 6 && nativeRead(fixture.root.fd(), "file") == "aXYd++gh",
++		"sequential write advances every duplicate by its actual transfer");
++	check(seek(process, thread, first, -2, SeekOrigin::End) == 6 && seek(process, thread, duplicate, -3, SeekOrigin::Current) == 3 &&
++		seek(process, thread, first, 1) == 1 && description(process, thread, duplicate).offset == 1,
++		"begin current and end seeks update the shared cursor with signed deltas");
++	okay(process.developmentFilesystemSetStatusFlags(thread, first, DescriptionFlags::Append), "set shared append");
++	check(description(process, thread, duplicate).flags == DescriptionFlags::Append && description(process, thread, independent).flags == DescriptionFlags::None,
++		"append status is shared by duplicates but separate across independent opens");
++	check(process.developmentFilesystemSetStatusFlags(thread, duplicate, static_cast<DescriptionFlags>(2)) == -EINVAL &&
++		description(process, thread, first).flags == DescriptionFlags::Append && description(process, thread, first).access == DataAccess::ReadWrite,
++		"unsupported status bits refuse without changing flags or immutable access");
++	bool firstFlag = false, duplicateFlag = true;
++	okay(process.developmentFilesystemGetCloseOnExec(thread, first, firstFlag), "first entry flag");
++	okay(process.developmentFilesystemGetCloseOnExec(thread, duplicate, duplicateFlag), "duplicate entry flag");
++	check(firstFlag && !duplicateFlag, "duplicate starts with its own clear close-on-exec flag");
++	okay(process.developmentFilesystemSetCloseOnExec(thread, duplicate, true), "set duplicate entry flag");
++	okay(process.developmentFilesystemSetCloseOnExec(thread, first, false), "clear first entry flag");
++	okay(process.developmentFilesystemGetCloseOnExec(thread, first, firstFlag), "changed first flag");
++	okay(process.developmentFilesystemGetCloseOnExec(thread, duplicate, duplicateFlag), "changed duplicate flag");
++	check(!firstFlag && duplicateFlag, "entry flag changes do not change a sibling descriptor flag");
++	seek(process, thread, first, 0);
++	written = process.developmentFilesystemWriteSequential(thread, first, bytes("Z"));
++	check(confirmed(written, 1, 8) && description(process, thread, duplicate).offset == 9 && description(process, thread, independent).offset == 1,
++		"append selects actual EOF and advances only its shared description");
++	seek(process, thread, first, 3);
++	written = process.developmentFilesystemWriteSequential(thread, first, {});
++	check(written.error == 0 && written.transferred == 0 && !written.nativeAttempted && written.publication == WritePublication::NotAttempted &&
++		description(process, thread, first).offset == 3 && nativeStat(fixture.root.fd(), "file").st_size == 9,
++		"zero-length append performs no write and preserves the previous cursor");
++	written = process.developmentFilesystemWriteCounted(thread, first, 0, bytes("Q"));
++	okay(process.developmentFilesystemWrite(thread, duplicate, 2, bytes("R")), "legacy positional write under append");
++	check(confirmed(written, 1, 0) && nativeRead(fixture.root.fd(), "file") == "QXRd++ghZ" && description(process, thread, first).offset == 3,
++		"counted and legacy positional writes ignore virtual append without setting native O_APPEND");
++	seek(process, thread, first, 0, SeekOrigin::End);
++	okay(process.developmentFilesystemReadSequential(thread, duplicate, 9, output), "read EOF");
++	check(output.empty() && description(process, thread, first).offset == 9, "EOF returns zero bytes without moving the cursor");
++	okay(process.developmentFilesystemReadSequential(thread, first, 0, output), "zero-size read");
++	check(output.empty() && description(process, thread, first).offset == 9, "zero-size sequential read preserves the cursor");
++	okay(process.developmentFilesystemOpenDirectory(thread, "/", true, directory), "directory anchor");
++	output = bytes("sentinel"); uint64_t position = 777; OpenDescriptionStatus prior{777, DataAccess::Write, DescriptionFlags::Append};
++	check(process.developmentFilesystemReadSequential(thread, directory, 1, output) == -EBADF && output == bytes("sentinel") &&
++		process.developmentFilesystemWriteSequential(thread, directory, bytes("x")).error == -EBADF &&
++		process.developmentFilesystemSeek(thread, directory, 0, SeekOrigin::Begin, position) == -EBADF && position == 777 &&
++		process.developmentFilesystemDescriptionStatus(thread, directory, prior) == -EBADF && prior.offset == 777,
++		"directory anchors do not acquire regular-file cursor or data operations");
++	okay(process.developmentFilesystemGetCloseOnExec(thread, directory, firstFlag), "directory entry flag");
++	check(firstFlag, "directory anchors still retain their own entry flag");
++	for (const auto& handle : {first, duplicate, independent, directory}) closeHandle(process, thread, handle);
++	firstFlag = true;
++	check(process.developmentFilesystemGetCloseOnExec(thread, first, firstFlag) == -EBADF && firstFlag &&
++		process.developmentFilesystemSetCloseOnExec(thread, first, false) == -EBADF,
++		"closed handle flag operations refuse without publishing output");
++	okay(process.detachDevelopmentFilesystem(), "description detach"); okay(authority.close(), "description close");
++}
++
++void seekBounds(const std::string& base, ComponentVolume config) {
++	Fixture fixture(base, "description-seek-bounds"); fixture.file("file", "small");
++	FilesystemAuthority authority; okay(fixture.admit(authority, {}, config), "seek authority");
++	Task task; Process process(&task.value); auto thread = process.addThread();
++	okay(process.attachDevelopmentFilesystem(context(authority), 0022), "seek attachment");
++	DevelopmentHandle handle; okay(process.developmentFilesystemOpen(thread, "file", DataAccess::ReadWrite, false, handle), "seek open");
++	constexpr int64_t maximum = std::numeric_limits<int64_t>::max();
++	check(seek(process, thread, handle, maximum) == static_cast<uint64_t>(maximum), "seek accepts the largest represented nonnegative offset");
++	uint64_t output = 777; std::vector<uint8_t> data = bytes("sentinel");
++	auto result = process.developmentFilesystemWriteSequential(thread, handle, bytes("x"));
++	check(result.error == -EFBIG && result.transferred == 0 && !result.nativeAttempted && result.authorityState == ComponentState::ActiveDevelopment &&
++		process.developmentFilesystemReadSequential(thread, handle, 1, data) == -EFBIG && data == bytes("sentinel"),
++		"out-of-range transfer refuses before native I/O while authority stays active");
++	check(process.developmentFilesystemSeek(thread, handle, 1, SeekOrigin::Current, output) == -EOVERFLOW && output == 777 &&
++		process.developmentFilesystemSeek(thread, handle, std::numeric_limits<int64_t>::min(), SeekOrigin::Current, output) == -EINVAL &&
++		process.developmentFilesystemSeek(thread, handle, -1, SeekOrigin::Begin, output) == -EINVAL &&
++		process.developmentFilesystemSeek(thread, handle, 0, static_cast<SeekOrigin>(99), output) == -EINVAL &&
++		description(process, thread, handle).offset == static_cast<uint64_t>(maximum),
++		"overflow negative and unknown-origin seeks preserve cursor and result");
++	okay(process.developmentFilesystemSetStatusFlags(thread, handle, DescriptionFlags::Append), "append at large cursor");
++	result = process.developmentFilesystemWriteSequential(thread, handle, bytes("!"));
++	check(confirmed(result, 1, 5) && description(process, thread, handle).offset == 6,
++		"append ignores a large prior cursor and validates the selected EOF range");
++	okay(process.developmentFilesystemSetStatusFlags(thread, handle, DescriptionFlags::None), "clear append before sparse write");
++	check(seek(process, thread, handle, 10) == 10 && nativeStat(fixture.root.fd(), "file").st_size == 6,
++		"seeking past EOF alone does not enlarge native data");
++	result = process.developmentFilesystemWriteSequential(thread, handle, bytes("?"));
++	const std::string expected = std::string("small!") + std::string(4, '\0') + "?";
++	check(confirmed(result, 1, 10) && nativeRead(fixture.root.fd(), "file") == expected,
++		"write after a distant seek creates the expected zero-filled gap");
++	seek(process, thread, handle, 0);
++	okay(process.developmentFilesystemReadSequential(thread, handle, 20, data), "read sparse result");
++	check(data == bytes(expected) && description(process, thread, handle).offset == 11,
++		"short EOF read advances by returned bytes including the sparse gap");
++	DevelopmentHandle readOnly, writeOnly;
++	okay(process.developmentFilesystemOpen(thread, "file", DataAccess::Read, false, readOnly), "read-only grant");
++	okay(process.developmentFilesystemOpen(thread, "file", DataAccess::Write, false, writeOnly), "write-only grant");
++	data = bytes("sentinel"); result = process.developmentFilesystemWriteSequential(thread, readOnly, bytes("x"));
++	check(result.error == -EBADF && result.transferred == 0 && !result.nativeAttempted &&
++		process.developmentFilesystemReadSequential(thread, writeOnly, 1, data) == -EBADF && data == bytes("sentinel") &&
++		description(process, thread, readOnly).offset == 0 && description(process, thread, writeOnly).offset == 0,
++		"read and write access remain the admitted grant and failed I/O preserves offsets");
++	check(seek(process, thread, writeOnly, 3) == 3, "a write-only regular grant can seek");
++	for (const auto& value : {handle, readOnly, writeOnly}) closeHandle(process, thread, value);
++	okay(process.detachDevelopmentFilesystem(), "seek detach"); okay(authority.close(), "seek close");
++}
++
++void shortTransfers(const std::string& base, ComponentVolume config) {
++	Fixture fixture(base, "description-short-transfers"); fixture.file("file", "ORIGINAL", metadata(Kind::Regular, 101, 201, 06755));
++	FilesystemAuthority authority; okay(fixture.admit(authority, {}, config), "short authority");
++	Task task; Process process(&task.value); auto thread = process.addThread();
++	okay(process.attachDevelopmentFilesystem(context(authority), 0022), "short attachment");
++	DevelopmentHandle handle; okay(process.developmentFilesystemOpen(thread, "file", DataAccess::ReadWrite, false, handle), "short open");
++	writeCalls = forwardedWrites = 0; writeCap = 2;
++	auto result = process.developmentFilesystemWriteSequential(thread, handle, bytes("abcdef"));
++	writeCap = -1;
++	check(confirmed(result, 2, 0) && result.requested == 6 && writeCalls == 1 && forwardedWrites == 1 &&
++		nativeRead(fixture.root.fd(), "file") == "abIGINAL" && description(process, thread, handle).offset == 2,
++		"a real shortened native pwrite returns partial progress without writing its remainder");
++	RecordedStatus recorded; okay(process.developmentFilesystemStatus(thread, handle, recorded), "short revision");
++	check(recorded.metadata.contentRevision == 2 && recorded.metadata.mode == 0755,
++		"a committed partial write increments one revision and applies existing set-ID clearing");
++	writeCap = 1; result = process.developmentFilesystemWriteCounted(thread, handle, 4, bytes("KLM")); writeCap = -1;
++	check(confirmed(result, 1, 4) && result.requested == 3 && nativeRead(fixture.root.fd(), "file") == "abIGKNAL" &&
++		description(process, thread, handle).offset == 2, "a real partial positional write reports progress while preserving the cursor");
++	writeCap = 2; writeCalls = forwardedWrites = 0;
++	int legacy = process.developmentFilesystemWrite(thread, handle, 0, bytes("12345")); writeCap = -1;
++	check(legacy == 0 && writeCalls == 3 && forwardedWrites == 3 && nativeRead(fixture.root.fd(), "file") == "12345NAL" &&
++		description(process, thread, handle).offset == 2, "legacy all-or-error write still completes its buffer and leaves cursor unchanged");
++	std::vector<uint8_t> data; readCap = 2;
++	int readResult = process.developmentFilesystemReadSequential(thread, handle, 6, data); readCap = -1;
++	check(readResult == 0 && data == bytes("34") && description(process, thread, handle).offset == 4,
++		"a real shortened native pread advances by the returned count");
++	seek(process, thread, handle, 0); writeInterruptions = 1; writeCap = 1; writeCalls = forwardedWrites = 0;
++	result = process.developmentFilesystemWriteSequential(thread, handle, bytes("ZQ")); writeCap = -1;
++	check(confirmed(result, 1, 0) && writeCalls == 2 && forwardedWrites == 1 && nativeRead(fixture.root.fd(), "file") == "Z2345NAL" &&
++		description(process, thread, handle).offset == 1, "no-progress EINTR control retries then preserves the first real positive short result");
++	okay(process.developmentFilesystemStatus(thread, handle, recorded), "before empty write revision");
++	const auto before = recorded.metadata.contentRevision; writeCalls = 0;
++	result = process.developmentFilesystemWriteSequential(thread, handle, {});
++	okay(process.developmentFilesystemStatus(thread, handle, recorded), "after empty write revision");
++	check(result.error == 0 && result.transferred == 0 && !result.nativeAttempted && writeCalls == 0 &&
++		recorded.metadata.contentRevision == before && description(process, thread, handle).offset == 1,
++		"empty write performs no native mutation revision or cursor change");
++	const auto input = bytes("bad"); allocationFailureObserved = false; failAllocationCountdown = 0;
++	result = process.developmentFilesystemWriteSequential(thread, handle, input); failAllocationCountdown = -1;
++	check(result.error == -ENOMEM && allocationFailureObserved && !result.nativeAttempted && result.transferred == 0 &&
++		result.authorityState == ComponentState::ActiveDevelopment && description(process, thread, handle).offset == 1 &&
++		nativeRead(fixture.root.fd(), "file") == "Z2345NAL", "record preparation allocation refusal preserves active authority data and cursor");
++	closeHandle(process, thread, handle); okay(process.detachDevelopmentFilesystem(), "short detach"); okay(authority.close(), "short close");
++}
++
++void revisionOverflow(const std::string& base, ComponentVolume config) {
++	Fixture fixture(base, "description-revision-overflow"); auto record = metadata(Kind::Regular); record.contentRevision = UINT64_MAX;
++	fixture.file("file", "unchanged", record);
++	FilesystemAuthority authority; okay(fixture.admit(authority, {}, config), "revision authority");
++	Task task; Process process(&task.value); auto thread = process.addThread();
++	okay(process.attachDevelopmentFilesystem(context(authority), 0022), "revision attachment");
++	DevelopmentHandle handle; okay(process.developmentFilesystemOpen(thread, "file", DataAccess::ReadWrite, false, handle), "revision open");
++	auto result = process.developmentFilesystemWriteSequential(thread, handle, bytes("x"));
++	check(result.error == -EOVERFLOW && !result.nativeAttempted && result.transferred == 0 && result.authorityState == ComponentState::ActiveDevelopment &&
++		nativeRead(fixture.root.fd(), "file") == "unchanged" && description(process, thread, handle).offset == 0,
++		"content revision exhaustion refuses before native progress and does not wrap");
++	result = process.developmentFilesystemWriteSequential(thread, handle, {});
++	check(result.error == 0 && result.transferred == 0 && !result.nativeAttempted,
++		"empty transfer does not consume an exhausted content revision");
++	closeHandle(process, thread, handle); okay(process.detachDevelopmentFilesystem(), "revision detach"); okay(authority.close(), "revision close");
++}
++
++void writeFailures(const std::string& base, ComponentVolume config) {
++	const std::pair<FaultPoint, const char*> points[] = {
++		{FaultPoint::BeforeNativeMutation, "before-native"}, {FaultPoint::NativeSync, "native-sync"},
++		{FaultPoint::AfterNativeMutation, "after-native"}, {FaultPoint::RecordWrite, "record-write"},
++		{FaultPoint::RecordWritten, "record-written"}, {FaultPoint::RecordSync, "record-sync"},
++		{FaultPoint::RecordRename, "record-rename"}, {FaultPoint::RecordRenamed, "record-renamed"}, {FaultPoint::StoreSync, "store-sync"}
++	};
++	for (const auto& point : points) {
++		Fixture fixture(base, std::string("description-fault-") + point.second); fixture.file("file", "original");
++		auto fault = std::make_shared<OneFault>(); FilesystemAuthority authority;
++		okay(fixture.admit(authority, fault, config), "fault authority");
++		Task task; Process process(&task.value); auto thread = process.addThread();
++		okay(process.attachDevelopmentFilesystem(context(authority), 0022), "fault attachment");
++		DevelopmentHandle handle; okay(process.developmentFilesystemOpen(thread, "file", DataAccess::ReadWrite, false, handle), "fault open");
++		seek(process, thread, handle, 2); fault->arm(point.first);
++		auto result = process.developmentFilesystemWriteSequential(thread, handle, bytes("ZZ"));
++		const bool native = point.first != FaultPoint::BeforeNativeMutation;
++		const bool attemptedPublication = native && point.first != FaultPoint::NativeSync;
++		check(result.error == -EIO && result.transferred == (native ? 2u : 0u) && result.nativeAttempted == native &&
++			result.publication == (attemptedPublication ? WritePublication::Unconfirmed : WritePublication::NotAttempted) &&
++			result.authorityState == ComponentState::Poisoned && authority.state() == ComponentState::Poisoned && fault->hits == 1,
++			std::string("counted failure preserves native progress and exact publication acknowledgement: ") + point.second);
++		check(description(process, thread, handle).offset == (native ? 4u : 2u) &&
++			nativeRead(fixture.root.fd(), "file") == (native ? "orZZinal" : "original"),
++			std::string("failure cursor follows reported bytes and never claims native rollback: ") + point.second);
++		std::vector<uint8_t> data = bytes("sentinel"); uint64_t position = 777;
++		auto later = process.developmentFilesystemWriteSequential(thread, handle, bytes("x"));
++		check(later.error == -EUCLEAN && later.transferred == 0 && !later.nativeAttempted && later.authorityState == ComponentState::Poisoned &&
++			process.developmentFilesystemReadSequential(thread, handle, 1, data) == -EUCLEAN && data == bytes("sentinel") &&
++			process.developmentFilesystemSeek(thread, handle, 0, SeekOrigin::Begin, position) == -EUCLEAN && position == 777,
++			std::string("poison withdraws later data and seek without hiding diagnostic cursor: ") + point.second);
++		closeHandle(process, thread, handle); okay(process.detachDevelopmentFilesystem(), "fault detach");
++		check(authority.close() == -EUCLEAN, "failed mutation cannot be acknowledged as clean authority close");
++	}
++	for (bool returnZero : {false, true}) {
++		Fixture fixture(base, returnZero ? "description-zero-native" : "description-native-error"); fixture.file("file", "unchanged");
++		FilesystemAuthority authority; okay(fixture.admit(authority, {}, config), "native refusal authority");
++		Task task; Process process(&task.value); auto thread = process.addThread();
++		okay(process.attachDevelopmentFilesystem(context(authority), 0022), "native refusal attachment");
++		DevelopmentHandle handle; okay(process.developmentFilesystemOpen(thread, "file", DataAccess::ReadWrite, false, handle), "native refusal open");
++		seek(process, thread, handle, 2); zeroWrite = returnZero; writeError = returnZero ? 0 : ENOSPC;
++		auto result = process.developmentFilesystemWriteSequential(thread, handle, bytes("XX")); zeroWrite = false; writeError = 0;
++		check(result.error == (returnZero ? -EIO : -ENOSPC) && result.nativeAttempted && result.transferred == 0 &&
++			result.publication == WritePublication::NotAttempted && result.authorityState == ComponentState::Poisoned &&
++			description(process, thread, handle).offset == 2 && nativeRead(fixture.root.fd(), "file") == "unchanged",
++			returnZero ? "injected zero native result preserves cursor and existing poison policy" :
++			"injected no-progress native errno preserves cursor and existing poison policy");
++		closeHandle(process, thread, handle); okay(process.detachDevelopmentFilesystem(), "native refusal detach");
++	}
++	Fixture fixture(base, "description-allocation-after-native"); fixture.file("file", "original");
++	FilesystemAuthority authority; okay(fixture.admit(authority, {}, config), "post-native allocation authority");
++	Task task; Process process(&task.value); auto thread = process.addThread();
++	okay(process.attachDevelopmentFilesystem(context(authority), 0022), "post-native allocation attachment");
++	DevelopmentHandle handle; okay(process.developmentFilesystemOpen(thread, "file", DataAccess::ReadWrite, false, handle), "post-native allocation open");
++	allocationFailureObserved = false; allocateAfterWrite = true;
++	auto result = process.developmentFilesystemWriteSequential(thread, handle, bytes("ZZZ")); failAllocationCountdown = -1;
++	check(result.error == -ENOMEM && allocationFailureObserved && result.transferred == 3 && result.nativeAttempted &&
++		result.publication == WritePublication::Unconfirmed && result.authorityState == ComponentState::Poisoned &&
++		description(process, thread, handle).offset == 3 && nativeRead(fixture.root.fd(), "file") == "ZZZginal",
++		"actual record allocation failure after native write keeps bytes cursor and unconfirmed publication evidence");
++	closeHandle(process, thread, handle); okay(process.detachDevelopmentFilesystem(), "post-native allocation detach");
++}
++
++void concurrency(const std::string& base, ComponentVolume config) {
++	Fixture fixture(base, "description-concurrency"); std::string all(128, '\0');
++	for (size_t i = 0; i < all.size(); ++i) all[i] = static_cast<char>(i);
++	fixture.file("file", all); fixture.file("append", ""); fixture.alias("append", "append-alias");
++	FilesystemAuthority authority; okay(fixture.admit(authority, {}, config), "concurrency authority");
++	Task task; Process process(&task.value); auto firstThread = process.addThread(), secondThread = process.addThread(2, 12);
++	okay(process.attachDevelopmentFilesystem(context(authority), 0022), "concurrency attachment");
++	DevelopmentHandle first, duplicate;
++	okay(process.developmentFilesystemOpen(firstThread, "file", DataAccess::ReadWrite, false, first), "concurrent reader");
++	okay(process.developmentFilesystemDuplicate(firstThread, first, duplicate), "concurrent duplicate reader");
++	std::vector<uint8_t> left, right; left.reserve(64); right.reserve(64); bool leftOkay = true, rightOkay = true;
++	auto readMany = [&](const std::shared_ptr<Thread>& thread, const DevelopmentHandle& handle, std::vector<uint8_t>& output, bool& success) {
++		for (unsigned i = 0; i < 64; ++i) {
++			std::vector<uint8_t> value;
++			int error = process.developmentFilesystemReadSequential(thread, handle, 1, value);
++			if (error || value.size() != 1) success = false; else output.push_back(value[0]);
++		}
++	};
++	together([&] { readMany(firstThread, first, left, leftOkay); }, [&] { readMany(secondThread, duplicate, right, rightOkay); });
++	left.insert(left.end(), right.begin(), right.end()); std::sort(left.begin(), left.end());
++	check(leftOkay && rightOkay && left == bytes(all) && description(process, firstThread, first).offset == 128 &&
++		description(process, secondThread, duplicate).offset == 128,
++		"concurrent duplicate reads consume every expected byte exactly once through a shared cursor");
++	closeHandle(process, firstThread, first); closeHandle(process, firstThread, duplicate);
++	DevelopmentHandle a, b;
++	okay(process.developmentFilesystemOpen(firstThread, "append", DataAccess::ReadWrite, false, a), "first independent appender");
++	okay(process.developmentFilesystemOpen(secondThread, "append-alias", DataAccess::ReadWrite, false, b), "second independent appender");
++	okay(process.developmentFilesystemSetStatusFlags(firstThread, a, DescriptionFlags::Append), "first append flag");
++	okay(process.developmentFilesystemSetStatusFlags(secondThread, b, DescriptionFlags::Append), "second append flag");
++	std::array<CountedWriteOutcome, 12> outcomesA, outcomesB; const auto bytesA = bytes("AAAAAAAA"), bytesB = bytes("BBBBBBBB");
++	together([&] { for (auto& value : outcomesA) value = process.developmentFilesystemWriteSequential(firstThread, a, bytesA); },
++		[&] { for (auto& value : outcomesB) value = process.developmentFilesystemWriteSequential(secondThread, b, bytesB); });
++	std::vector<uint64_t> offsets; bool outcomesOkay = true;
++	for (const auto* outcomes : {&outcomesA, &outcomesB}) for (const auto& value : *outcomes) {
++		outcomesOkay &= confirmed(value, 8, value.startOffset); offsets.push_back(value.startOffset);
++	}
++	std::sort(offsets.begin(), offsets.end());
++	for (size_t i = 0; i < offsets.size(); ++i) outcomesOkay &= offsets[i] == i * 8;
++	std::string actual = nativeRead(fixture.root.fd(), "append"); unsigned as = 0, bs = 0; bool completeRecords = actual.size() == 192;
++	for (size_t i = 0; i + 8 <= actual.size(); i += 8) {
++		auto value = actual.substr(i, 8); if (value == "AAAAAAAA") ++as; else if (value == "BBBBBBBB") ++bs; else completeRecords = false;
++	}
++	check(outcomesOkay && completeRecords && as == 12 && bs == 12,
++		"independent alias appenders select nonoverlapping EOF ranges and preserve complete records");
++	check(description(process, firstThread, a).offset == outcomesA.back().startOffset + 8 &&
++		description(process, secondThread, b).offset == outcomesB.back().startOffset + 8,
++		"each independent appender remembers its own last resulting offset");
++	RecordedReference root, target; okay(authority.root(root), "truncate root");
++	okay(authority.open(root, "append", credentials(), DataAccess::Write, target), "truncate retained grant");
++	NativeGate gate; writeGate = &gate; CountedWriteOutcome appendOutcome; int truncateResult = 99; std::atomic<bool> truncating{false};
++	std::thread appender([&] { appendOutcome = process.developmentFilesystemWriteSequential(firstThread, a, bytes("END")); });
++	gate.wait();
++	std::thread truncator([&] { truncating = true; truncateResult = authority.truncate(target, credentials(), 1); });
++	while (!truncating.load()) std::this_thread::yield();
++	gate.release(); appender.join(); truncator.join();
++	check(confirmed(appendOutcome, 3, 192) && truncateResult == 0 && nativeStat(fixture.root.fd(), "append").st_size == 1 &&
++		description(process, firstThread, a).offset == 195,
++		"managed truncate waits for an admitted append and does not clamp its completed description cursor");
++	root.reset(); target.reset();
++	closeHandle(process, firstThread, a); closeHandle(process, secondThread, b);
++	okay(process.detachDevelopmentFilesystem(), "concurrency detach"); okay(authority.close(), "concurrency close");
++}
++
++void ownershipAndAdmission(const std::string& base, ComponentVolume config) {
++	Fixture fixture(base, "description-ownership"); fixture.file("file", "abcdef");
++	FilesystemAuthority authority; okay(fixture.admit(authority, {}, config), "ownership authority");
++	Task task; Process process(&task.value); auto thread = process.addThread(), other = process.addThread(2, 12);
++	okay(process.attachDevelopmentFilesystem(context(authority), 0022, 2), "ownership attachment");
++	for (int allocation : {0, 1}) {
++		const std::string name = allocation ? "no-control" : "no-owner"; DevelopmentHandle output{9, 8, 7}, prior = output;
++		allocationFailureObserved = false; failAllocationCountdown = allocation;
++		int result = process.developmentFilesystemCreate(thread, name, 0600, DataAccess::ReadWrite, false, output);
++		failAllocationCountdown = -1; struct stat state{};
++		check(result == -ENOMEM && allocationFailureObserved && same(output, prior) && authority.state() == ComponentState::ActiveDevelopment &&
++			fstatat(fixture.root.fd(), name.c_str(), &state, AT_SYMLINK_NOFOLLOW) < 0 && errno == ENOENT,
++			allocation ? "description control-block allocation is prepared before creation mutation" :
++			"description object allocation is prepared before creation mutation");
++	}
++	DevelopmentHandle created, handle;
++	okay(process.developmentFilesystemCreate(thread, "created", 0600, DataAccess::ReadWrite, false, created), "create with prepared description");
++	check(description(process, thread, created).offset == 0 && confirmed(process.developmentFilesystemWriteSequential(thread, created, bytes("ok")), 2, 0) &&
++		nativeRead(fixture.root.fd(), "created") == "ok", "successful exclusive creation publishes a usable prepared description");
++	okay(process.developmentFilesystemOpen(thread, "file", DataAccess::ReadWrite, false, handle), "fill second handle slot");
++	allocationFailureObserved = false; failAllocationCountdown = 0; DevelopmentHandle untouched{9, 9, 9};
++	int result = process.developmentFilesystemCreate(thread, "no-slot", 0600, DataAccess::ReadWrite, false, untouched); failAllocationCountdown = -1;
++	struct stat state{};
++	check(result == -EMFILE && !allocationFailureObserved && untouched.serial == 9 &&
++		fstatat(fixture.root.fd(), "no-slot", &state, AT_SYMLINK_NOFOLLOW) < 0 && errno == ENOENT,
++		"exhausted Process table refuses before description allocation and native create");
++	closeHandle(process, thread, created);
++	NativeGate gate; readGate = &gate; std::vector<uint8_t> data; int inFlight = 99;
++	std::thread reader([&] { inFlight = process.developmentFilesystemReadSequential(thread, handle, 3, data); });
++	gate.wait(); closeHandle(process, other, handle);
++	std::vector<uint8_t> sentinel = bytes("sentinel");
++	check(process.developmentFilesystemReadSequential(other, handle, 1, sentinel) == -EBADF && sentinel == bytes("sentinel") &&
++		process.detachDevelopmentFilesystem() == -EBUSY, "close invalidates new lookup while an admitted description operation retains its session");
++	gate.release(); reader.join();
++	check(inFlight == 0 && data == bytes("abc"), "an admitted sequential read completes safely after its last table entry closes");
++	okay(process.detachDevelopmentFilesystem(), "in-flight completion detach");
++	okay(process.attachDevelopmentFilesystem(context(authority), 0022, 2), "fresh ownership attachment");
++	auto refused = process.developmentFilesystemWriteSequential(other, handle, bytes("x"));
++	check(refused.error == -EBADF && refused.transferred == 0 && !refused.nativeAttempted && !refused.authorityState,
++		"stale attachment handle refuses before any counted authority operation");
++	okay(process.developmentFilesystemOpen(thread, "file", DataAccess::ReadWrite, false, handle), "new lifetime handle");
++	{ std::unique_lock lock(thread->_rwlock); thread->_dead = true; }
++	uint64_t position = 777; bool flag = true; OpenDescriptionStatus statusValue{777, DataAccess::Write, DescriptionFlags::Append};
++	refused = process.developmentFilesystemWriteSequential(thread, handle, bytes("x"));
++	check(refused.error == -ESRCH && !refused.authorityState && !refused.nativeAttempted &&
++		process.developmentFilesystemReadSequential(thread, handle, 1, sentinel) == -ESRCH &&
++		process.developmentFilesystemSeek(thread, handle, 0, SeekOrigin::Begin, position) == -ESRCH && position == 777 &&
++		process.developmentFilesystemDescriptionStatus(thread, handle, statusValue) == -ESRCH && statusValue.offset == 777 &&
++		process.developmentFilesystemSetStatusFlags(thread, handle, DescriptionFlags::Append) == -ESRCH &&
++		process.developmentFilesystemGetCloseOnExec(thread, handle, flag) == -ESRCH && flag &&
++		process.developmentFilesystemSetCloseOnExec(thread, handle, false) == -ESRCH,
++		"all new Process operations reject a retained dead Thread despite unchanged map ownership");
++	closeHandle(process, other, handle);
++	{ std::unique_lock lock(thread->_rwlock); thread->_dead = false; }
++	NativeGate createGate; nativeGate = &createGate; DevelopmentHandle published{9, 8, 7}, prior = published; int creation = 99;
++	std::thread creator([&] { creation = process.developmentFilesystemCreate(thread, "late", 0600, DataAccess::ReadWrite, false, published); });
++	createGate.wait();
++	{ std::unique_lock lock(thread->_rwlock); thread->_dead = true; }
++	createGate.release(); creator.join();
++	check(creation == -ESRCH && same(published, prior) && nativeStat(fixture.root.fd(), "late").st_size == 0 && authority.state() == ComponentState::ActiveDevelopment,
++		"late Thread death refuses description publication without claiming committed creation was rolled back");
++	okay(process.developmentFilesystemOpen(other, "late", DataAccess::ReadWrite, false, handle), "open committed late create");
++	{ std::unique_lock lock(process._rwlock); process._pendingExecAttempts.emplace(1, 1); }
++	refused = process.developmentFilesystemWriteSequential(other, handle, bytes("x")); position = 777;
++	check(refused.error == -EBUSY && !refused.authorityState && !refused.nativeAttempted &&
++		process.developmentFilesystemSeek(other, handle, 0, SeekOrigin::Begin, position) == -EBUSY && position == 777,
++		"pending exec still refuses development data and seek admission");
++	{ std::unique_lock lock(process._rwlock); process._pendingExecAttempts.clear(); }
++	closeHandle(process, other, handle); okay(process.detachDevelopmentFilesystem(), "ownership detach"); okay(authority.close(), "ownership close");
++}
++
++void typedReadonly(const std::string& base, const std::string& generationPath, const std::string& identifier, NativeHandleProfile profile) {
++	Fixture fixture(base, "description-published-readonly");
++	FD generation(open(generationPath.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW));
++	require(generation.fd() >= 0, "actual readonly publisher directory");
++	PublishedGeneration image; okay(PublishedGeneration::readDevelopmentAt(generation.fd(), identifier, image), "typed readonly input");
++	FilesystemAuthority authority; auto config = volume(true); config.handleProfile = profile;
++	okay(FilesystemAuthority::seedDevelopmentGeneration(image, fixture.stage.fd(), fixture.store.fd(), config.volume, profile, {}, authority), "typed readonly authority");
++	Task task(124, 457); Process process(&task.value); auto thread = process.addThread();
++	okay(process.attachDevelopmentFilesystem(context(authority), 0022), "typed readonly attachment");
++	DevelopmentHandle handle; okay(process.developmentFilesystemOpen(thread, "/bin/tool", DataAccess::Read, false, handle), "typed readonly open");
++	std::vector<uint8_t> data;
++	okay(process.developmentFilesystemReadSequential(thread, handle, 5, data), "typed sequential read");
++	check(data == bytes("fixed") && description(process, thread, handle).offset == 5, "typed readonly generation supplies actual bytes through a regular description");
++	seek(process, thread, handle, -6, SeekOrigin::End);
++	okay(process.developmentFilesystemReadSequential(thread, handle, 20, data), "typed EOF read");
++	check(data == bytes("bytes\n"), "typed readonly description can seek against the actual installed file size");
++	auto result = process.developmentFilesystemWriteSequential(thread, handle, bytes("x"));
++	DevelopmentHandle untouched{9, 9, 9}, prior = untouched;
++	check(result.error == -EBADF && result.transferred == 0 && !result.nativeAttempted &&
++		process.developmentFilesystemOpen(thread, "/bin/tool", DataAccess::Write, false, untouched) == -EROFS &&
++		process.developmentFilesystemCreate(thread, "/bin/new", 0755, DataAccess::Write, false, untouched) == -EROFS && same(untouched, prior),
++		"readonly publication supplies no writable grant or creation path");
++	closeHandle(process, thread, handle); okay(process.detachDevelopmentFilesystem(), "typed readonly detach"); okay(authority.close(), "typed readonly close");
++	check(image.revalidate() == 0 && FilesystemAuthority::productionActivationStatus() == -EOPNOTSUPP,
++		"description operations preserve typed input and keep production activation unavailable");
++}
++}
++
++int main(int argc, char** argv) {
++	alarm(60);
++	if (argc != 4) return 2;
++	const size_t baseline = descriptors();
++	try {
++		pathNativePrerequisite(argv[1]);
++		FilesystemAuthority absent;
++		auto unavailable = absent.writeCounted({}, credentials(), 0, WritePlacement::Offset, bytes("x"));
++		check(unavailable.error == -EBADF && unavailable.requested == 1 && unavailable.transferred == 0 &&
++			!unavailable.nativeAttempted && !unavailable.offsetSelected && unavailable.authorityState == ComponentState::Closed,
++			"unavailable authority reports a complete no-operation counted outcome");
++		for (auto profile : {NativeHandleProfile::Export, NativeHandleProfile::IdentityOnly}) {
++			auto config = volume(); config.handleProfile = profile;
++			descriptionSemantics(argv[1], config); seekBounds(argv[1], config); shortTransfers(argv[1], config);
++			revisionOverflow(argv[1], config); writeFailures(argv[1], config); concurrency(argv[1], config);
++			ownershipAndAdmission(argv[1], config); typedReadonly(argv[1], argv[2], argv[3], profile);
++		}
++	} catch (const std::exception& error) {
++		std::fprintf(stderr, "FAIL: %s\n", error.what()); return 1;
++	}
++	check(lockedAllocations == 0, "no description operation allocates under the task credential lock");
++	check(lockedNativeCalls == 0, "real identity and data operations run outside Process Thread and task locks");
++	check(lockedReleases == 0, "native descriptor and task retirement remains outside native admission locks");
++	check(lockedWaits == 0, "task credential waits retain no native admission lock");
++	check(nativeAppendFlags == 0, "managed append never changes retained native FD O_APPEND state");
++	check(descriptors() == baseline, "all description and fixture descriptors return to the initial native count");
++	return finish("open_file_description");
++}
+diff --git a/tests/open-file-description.md b/tests/open-file-description.md
+new file mode 100644
+--- /dev/null
++++ b/tests/open-file-description.md
+@@ -0,0 +1,190 @@
++# Internal regular-file open descriptions
++
++This unit supplies shared regular-file descriptions for the explicit Process
++development attachment. It adds sequential reads, counted sequential and
++positional writes, checked seeks, shared append state and independent entry
++flags. Ordinary startup remains unattached and
++`FilesystemAuthority::productionActivationStatus()` remains `EOPNOTSUPP`.
++No public RPC, guest descriptor numbering, native FD export, fork inheritance
++or exec completion is introduced.
++
++## Ownership and admission
++
++Each regular open or exclusive creation prepares a `RegularOpenDescription`.
++It retains the exact authority and admitted data grant, an immutable access
++mode, one cursor and one supported status flag: `DescriptionFlags::Append`.
++These flag values are internal values, not native or Darwin flag encodings.
++Unsupported values return `EINVAL` without changing state. Independent opens,
++including opens through hardlink aliases, receive independent descriptions.
++A duplicate shares the original description. Directory handles continue to
++hold retained path anchors; regular data and seek operations reject them.
++
++The Process entry retains its own close-on-exec flag. A duplicate starts with
++that flag clear. Explicit internal get/set operations affect only that entry;
++they neither alter a sibling flag nor perform any exec operation. Handles keep
++their Process identity, attachment epoch and monotonically consumed serial.
++They do not implement lowest-numbered allocation, `dup2`, or `F_DUPFD`.
++
++Description object and shared-owner storage are prepared after reserving a
++table slot and before possible native creation. Binding the returned grant
++and publishing a reserved entry require no further description allocation.
++Allocation failure releases the reserved slot. A later lifetime/publication
++refusal can still follow an already committed namespace creation; it does not
++roll that creation back or imply that no native effect occurred.
++
++All new Process entry points use the existing exact registered Thread,
++Process lifetime, attachment and credential admission. Pending or active exec
++still refuses new development operations. An admitted operation retains its
++description and session outside the native locks, so concurrent close can
++remove the entry while that operation finishes. Detach still refuses while
++operations or entries remain. An operation admitted before checkout is not
++canceled retroactively; a later lifecycle unit must account for such work.
++
++## Counted writes and failure evidence
++
++`FilesystemAuthority::writeCounted` is a distinct internal operation. The
++existing all-or-error `write` method keeps its complete-buffer loop and return
++contract. Existing positional Process reads and all-or-error writes also keep
++their contracts and never change the shared cursor.
++
++A counted write attempts one native `pwrite` transfer, retrying a negative
++`EINTR` result before reported progress. A positive short result completes
++this transfer; the implementation does not silently write the remainder.
++The actual reported bytes receive one content revision and the authority's
++existing set-ID accounting. Native data sync and record publication then use
++the existing component policy. This private retry and result contract is not
++a complete guest syscall or signal-delivery ABI.
++
++`CountedWriteOutcome` reports the requested length, reported transferred
++length, selected start offset, whether that offset was selected and whether
++native writing was attempted, together with a negative error when applicable.
++The authority's completion state is sampled before releasing its mutex.
++If Process admission refused before reaching an authority, that state is
++absent. The publication field has three meanings:
++
++| Publication | Meaning |
++|---|---|
++| `NotAttempted` | The operation did not enter the record commit step. Native bytes can still have changed, for example before a data-sync error. |
++| `Confirmed` | The record commit returned success for the reported native progress. |
++| `Unconfirmed` | The record commit was attempted but did not return success. Its snapshot may already have been renamed; this value does not imply rollback. |
++
++`transferred` is the byte count reported by native `pwrite`. A negative native
++result provides no reported bytes; the result does not promise that every
++possible native failure left backing data unchanged. The existing conservative
++poison policy remains in force once the mutation phase is entered. An allocation
++failure after native progress also preserves that progress and poison state.
++
++## Cursor outcomes
++
++The description mutex covers sequential cursor selection, I/O and cursor
++update. A successful read advances by the returned vector length. A counted
++write advances to its selected start plus its positive reported byte count,
++including when later sync or record publication fails. The authority then
++refuses further data and seek operations if poisoned.
++
++| Outcome | Cursor |
++|---|---|
++| Successful full or positive short sequential transfer | Advances by the reported bytes. |
++| Sequential write reports bytes, then sync/publication fails | Advances by those reported bytes; poisoned authority remains unavailable. |
++| Pre-admission, range, allocation or revision refusal before reported bytes | Preserves the previous cursor. |
++| Native write reports an error or zero bytes | Preserves the previous cursor; the existing poison policy still applies. |
++| Zero-length write, including append | Preserves the previous cursor; no native mutation or revision occurs. |
++| EOF or zero-length read | Preserves the previous cursor. |
++| Positional read, counted write or legacy write | Never changes the cursor, including on partial progress or error. |
++| Failed seek | Preserves both the cursor and the caller's output. |
++
++`developmentFilesystemDescriptionStatus` exposes in-memory cursor, access and
++flag state for a live admitted handle, including after authority poison. This
++diagnostic state does not read file data or restore authority. Status-flag
++changes likewise affect only the in-memory description. Data and seek operations
++continue through the authority and cannot use this diagnostic access to bypass
++poison. Closing entries remains possible.
++
++## Append and seek
++
++Managed append selects native EOF, checks the selected range, performs the
++native write, syncs and commits under one existing authority mutex interval.
++That mutex covers all descriptions and aliases on this authority, including
++other managed writes and truncation. A separate status call followed by a write
++would not provide this property. Concurrent out-of-band native writers remain
++outside the component contract.
++
++Append is virtual description state. The retained native FD never receives
++`O_APPEND`; positional operations continue to use their explicit offsets.
++Append ignores the prior cursor when selecting a positive transfer's start.
++A zero-byte append leaves that prior cursor unchanged. A later truncate does
++not clamp any description cursor.
++
++Seek supports beginning, current cursor and current file size with a signed
++delta. Arithmetic handles `INT64_MIN` without signed negation overflow and
++rejects negative results or values beyond native `off_t`. Invalid origins
++refuse. Seeking beyond EOF does not enlarge the native file; a later write
++creates the ordinary zero-filled gap. The existing 1 MiB development transfer
++bound stays explicit. This unit does not silently split one append into
++separately interleavable operations or claim arbitrary guest transfer sizes.
++
++## Lock order and retirement
++
++The existing deferred Process/Thread lock pair selects the registered lifetime,
++current task credentials, groups and table entry. Task locking remains try-only
++inside that pair; credential waits and group allocation happen after unlocking.
++The selected description is retained without taking its mutex there.
++
++After native admission locks are released, sequential operations take the
++description mutex and then the authority mutex. Positional writes require only
++the authority mutex. Authority operations never acquire a Process, Thread or
++description lock. No task wait or callback into Process occurs while holding
++the description mutex. The existing authority fault controls are per-instance
++test seams and cannot reenter the volume.
++
++Close and failed publication retire description, data-grant and native
++descriptor ownership after the Process/Thread locks are released. The test
++adapter observes real native operations and releases to check this boundary.
++
++## Focused controls
++
++Run `tests/run-open-file-description.sh`, or CTest
++`darlingserver_open_file_description`. The actual production Process,
++description, authority, resolver, records, typed image and task-credential code
++is compiled. The existing small Process/Thread host containers remain explicitly
++labelled registration/lifetime adapters. They do not prove guest lifecycle
++execution. The publisher dependency is identical to the Process driver:
++`DSERVER_IMAGE_PUBLISHER_ROOT` must identify a complete Darling source tree when
++the server checkout is standalone. A missing publisher fails with a diagnostic.
++
++The driver exercises both native handle profiles and actual published readonly
++inputs. Controls cover duplicate/independent offsets, flags, signed seek bounds,
++sparse data, actual shortened `pread` and `pwrite`, the legacy complete-buffer
++loop, revision exhaustion, every existing mutation-publication fault point,
++allocation failure before create and after native write, concurrent duplicate
++reads, independent alias appenders, managed truncate ordering, close during
++I/O, retained Thread death, delayed creation publication and exec refusal.
++Native data and record state are inspected separately from method results.
++
++Link wrappers that shorten a transfer forward an actual smaller native syscall
++and verify its resulting bytes. Injected negative errors and zero returns are
++identified separately. Native-call gates control scheduling without replacing
++the implementation's locks. Allocation failure uses actual `operator new`.
++No wrapper reports a successful native handle capture without invoking the
++native operation. Descriptor counts, task ownership, native lock depth and
++native FD append flags supply additional controls.
++
++## Public contracts and remaining scope
++
++The API contracts used are Apple's archived manuals for
++[dup](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/dup.2.html),
++[read](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/read.2.html),
++[write](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/write.2.html),
++[lseek](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/lseek.2.html),
++[fcntl](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html)
++and [open](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/open.2.html).
++The historical POSIX append interval and capacity-limited write contract is
++also available in the official [FIPS 151-2 publication](https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub151-2.pdf).
++Only public contracts and this project's source were used; no external Apple
++implementation or restricted material was inspected.
++
++This bounded regular-file layer does not implement pipes, devices, sockets,
++directory stream positioning, asynchronous I/O, native descriptor import/export,
++fileports, mmap, generic fcntl, guest descriptor allocation, trusted production
++generation admission or actual fork/exec activation. Per-thread cwd inheritance
++still has no inferred rule. Held StackPool and libkqueue work is untouched.
+diff --git a/tests/run-open-file-description.sh b/tests/run-open-file-description.sh
+new file mode 100755
+--- /dev/null
++++ b/tests/run-open-file-description.sh
+@@ -0,0 +1,29 @@
++#!/bin/sh
++# Actual regular-file descriptions, Process operations and native filesystem controls.
++set -eu
++here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++root=$(CDPATH= cd -- "${1:-$here/..}" && pwd)
++work=$(mktemp -d "${TMPDIR:-/tmp}/darling-open-description.XXXXXX")
++trap 'rm -rf "$work"' EXIT HUP INT TERM
++mkdir -p "$work/include/darlingserver" "$work/fixture"
++python3 "$root/scripts/generate-rpc-wrappers.py" "$work/include/darlingserver/rpc.h" \
++    "$work/rpc.internal.h" "$work/rpc.c" darlingserver/rpc.h
++python3 "$here/host/process-filesystem-declarations.py" "$root/internal-include/darlingserver/process.hpp" > "$work/declarations.inc"
++set -- -g -O1 -Wall -Wextra -Werror -Wno-attributes -pthread \
++    -isystem "$work/include" -I"$here/host/process-filesystem-stubs" -I"$root/tests/host/credentials-stubs" \
++    -I"$root/duct-tape/include" -I"$root/include" -I"$root/internal-include"
++if [ "${OPEN_DESCRIPTION_SANITIZE:-0}" = 1 ]; then
++    set -- "$@" -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined
++fi
++"${CC:-cc}" "$@" -std=gnu11 -c "$root/duct-tape/src/task-credentials.c" -o "$work/task.o"
++"${CXX:-c++}" "$@" -std=c++17 -Wno-missing-field-initializers \
++    -DPROCESS_FILESYSTEM_DECLARATIONS=\""$work/declarations.inc"\" \
++    "$here/host/open_file_description_test.cpp" "$root/src/process-filesystem.cpp" "$root/src/filesystem-process-state.cpp" \
++    "$root/src/filesystem-open-description.cpp" \
++    "$root/src/filesystem-path-resolver.cpp" "$root/src/filesystem-path-context.cpp" \
++    "$root/src/filesystem-authority.cpp" "$root/src/filesystem-records.cpp" "$root/src/utility.cpp" "$work/task.o" \
++    "$root/src/image-generation.cpp" "$root/src/guest-metadata.cpp" "$root/src/startup-directories.cpp" \
++    "$root/src/protected-installation.cpp" "$root/src/filesystem-object.cpp" "$root/src/readable-object.cpp" \
++    -Wl,--wrap=dtape_task_try_lock_credentials,--wrap=dtape_task_unlock_credentials,--wrap=dtape_task_wait_for_credentials \
++    -Wl,--wrap=name_to_handle_at,--wrap=close,--wrap=pread,--wrap=pwrite -lcrypto -o "$work/test"
++python3 -I -B "$here/process-filesystem-generation.py" "$work/test"

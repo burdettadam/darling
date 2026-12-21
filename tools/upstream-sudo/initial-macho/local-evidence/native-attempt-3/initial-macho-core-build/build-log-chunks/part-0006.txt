@@ -1,0 +1,633 @@
+/FreeBSD/reallocf.c.o
+[ 28%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/pread.c.o
+[ 28%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/realpath.c.o
+[ 28%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/FreeBSD/regerror.c.o
+[ 28%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/preadv.c.o
+[ 28%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/pwrite.c.o
+[ 28%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetwc.c.o
+[ 28%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/remque.c.o
+[ 28%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/regcomp.c.o
+[ 28%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/pwritev.c.o
+[ 28%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/setenv.c.o
+[ 28%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/mach/mach_eventlink.c.o
+[ 28%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strhash.c.o
+[ 28%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/read.c.o
+[ 28%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetwln.c.o
+[ 28%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/regexec.c.o
+[ 28%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/readlink.c.o
+[ 28%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoimax.c.o
+[ 28%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/readlinkat.c.o
+[ 28%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetws.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/readv.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/rename.c.o
+[ 29%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-ast.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtol.c.o
+[ 29%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fileno.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/renameat.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/renameatx_np.c.o
+[ 29%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/findfp.c.o
+[ 29%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-compile.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoll.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/setegid.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/seteuid.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/setgid.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtonum.c.o
+[ 29%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/flags.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/setgroups.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoq.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/setpgid.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/setreuid.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/setregid.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoul.c.o
+[ 29%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fmemopen.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/setsid.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/settid.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/setuid.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoull.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/symlink.c.o
+[ 29%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fopen.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/symlinkat.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoumax.c.o
+[ 29%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fprintf.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/sync.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/truncate.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtouq.c.o
+[ 29%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fpurge.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/umask.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/unlink.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/system.c.o
+[ 29%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-match-backtrack.c.o
+[ 29%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fputc.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/tdelete.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/unlinkat.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/write.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/tfind.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/writev.c.o
+[ 29%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/tsearch.c.o
+[ 29%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fputs.c.o
+[ 29%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/wrapped/sem_close.c.o
+[ 30%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/twalk.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/wrapped/sem_open.c.o
+[ 30%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/OpenBSD/ecvt.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/wrapped/sem_post.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fputwc.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/wrapped/sem_trywait.c.o
+[ 30%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/OpenBSD/gcvt.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/wrapped/sem_unlink.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/wrapped/sem_wait.c.o
+[ 30%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/NetBSD/strfmon.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/wrapped/shm_open.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fputws.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/wrapped/shm_unlink.c.o
+[ 30%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-match-parallel.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/fgetattrlist.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fread.c.o
+[ 30%] Built target libc-stdlib
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/freopen.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fscanf.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/fgetxattr.c.o
+[ 30%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-mem.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fseek.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/flistxattr.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/fremovexattr.c.o
+[ 30%] Building C object src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/fsetattrlist.c.o
+[ 30%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-parse.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fsetpos.c.o
+[ 30%] Building C object src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_entry.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/fsetxattr.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/ftell.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/getattrlist.c.o
+[ 30%] Building C object src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_file.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/funopen.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/getattrlistat.c.o
+[ 30%] Building C object src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_flag.c.o
+[ 30%] Building C object src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_perm.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fvwrite.c.o
+[ 30%] Building C object src/external/libc/posix1e/CMakeFiles/libc-posix1e.dir/acl_translate.c.o
+[ 30%] Building C object src/external/libc/regex/CMakeFiles/libc-regex.dir/TRE/lib/tre-stack.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwalk.c.o
+[ 30%] Built target libc-posix1e
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwide.c.o
+[ 30%] Built target libc-regex
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/getattrlistbulk.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/getxattr.c.o
+[ 30%] Building C object src/external/libc/nls/CMakeFiles/libc-nls.dir/FreeBSD/msgcat.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/addr2ascii.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwprintf.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/listxattr.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/ascii2addr.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_addr.c.o
+[ 30%] Built target libc-nls
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwrite.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net_cancelable.dir/FreeBSD/send.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/removexattr.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net_cancelable.dir/FreeBSD/recv.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fwscanf.c.o
+[ 30%] Built target libc-net_cancelable
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_lnaof.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_makeaddr.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/setattrlist.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/setattrlistat.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_neta.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getc.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getchar.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_net_ntop.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/xattr/setxattr.c.o
+[ 30%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/frune.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/mach/mach_syscall_table.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getdelim.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_netof.c.o
+[ 30%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/mach/mach_syscall.S.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_net_pton.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/mach/impl/mach_time.c.o
+[ 30%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/isctype.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getline.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/mach/impl/mach_traps.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/gets.c.o
+[ 30%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/iswctype.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_network.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getw.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getwc.c.o
+[ 30%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/mach/impl/mach_sq.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/inet_ntoa.c.o
+[ 30%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/linkaddr.c.o
+[ 30%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/getwchar.c.o
+[ 30%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/lconv.c.o
+[ 30%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/mbrune.c.o
+[ 31%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/nsap_addr.c.o
+[ 31%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/runedepreciated.c.o
+[ 31%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/makebuf.c.o
+[ 31%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/__/__/__/__/__/darlingserver/sq/mach-sq.c.o
+[ 31%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/recv.c.o
+[ 31%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/setinvalidrune.c.o
+[ 31%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/mktemp.c.o
+[ 31%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/send.c.o
+[ 31%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/sockatmark.c.o
+[ 31%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/xlocale.c.o
+[ 31%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/FreeBSD/sourcefilter.c.o
+[ 31%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/machdep/machdep_syscall_table.c.o
+[ 31%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/open_memstream.c.o
+[ 31%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/machdep/machdep_syscall.S.o
+[ 31%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/inet_ntop.c.o
+[ 31%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/machdep/impl/tls.c.o
+[ 32%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/__/__/__/__/__/darlingserver/src/rpc.c.o
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/ascii.c.o
+[ 32%] Building C object src/external/libc/net/CMakeFiles/libc-net.dir/inet_pton.c.o
+[ 32%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/open_wmemstream.c.o
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/big5.c.o
+[ 32%] Built target libc-net
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/btowc.c.o
+[ 32%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/perror.c.o
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/collate.c.o
+[ 32%] Building C object src/external/libc/darwin/CMakeFiles/libc-darwin.dir/atexit_receipt.c.o
+[ 32%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/printf.c.o
+[ 32%] Building C object src/external/libc/darwin/CMakeFiles/libc-darwin.dir/compatibility_hacks.c.o
+[ 32%] Building C object src/external/libc/darwin/CMakeFiles/libc-darwin.dir/forceLibcToBuild.c.o
+[ 32%] Building C object src/external/libc/darwin/CMakeFiles/libc-darwin.dir/kvm.c.o
+[ 32%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/printf-pos.c.o
+[ 32%] Building C object src/external/libc/darwin/CMakeFiles/libc-darwin.dir/subsystem.c.o
+[ 32%] Built target libc-darwin
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/collcmp.c.o
+[ 32%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/src/dyldAPIsInLibSystem.cpp.o
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/euc.c.o
+[ 32%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putc.c.o
+[ 32%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putchar.c.o
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/fix_grouping.c.o
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/gb18030.c.o
+[ 32%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/puts.c.o
+[ 32%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putw.c.o
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/gb2312.c.o
+[ 32%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putwc.c.o
+[ 32%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/gbk.c.o
+[ 33%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/putwchar.c.o
+[ 33%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/ldpart.c.o
+[ 33%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/refill.c.o
+[ 33%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/lmessages.c.o
+[ 33%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/remove.c.o
+[ 33%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/rewind.c.o
+[ 33%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/lmonetary.c.o
+[ 33%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/rget.c.o
+[ 33%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/lnumeric.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/localeconv.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/scanf.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mblen.c.o
+In file included from /home/runner/work/darling/darling/src/external/dyld/src/dyldAPIsInLibSystem.cpp:58:
+In file included from /home/runner/work/darling/darling/src/external/dyld/src/ImageLoader.h:54:
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/setbuf.c.o
+/home/runner/work/darling/darling/src/external/dyld/src/dyldAPIsInLibSystem.cpp:2078:11: warning: 'mach_task_is_self' is only available on macOS 11.3 or newer [-Wunguarded-availability-new]
+ 2078 |     if ( !mach_task_is_self(task) ) {
+      |           ^~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach_init.h:79:18: note: 'mach_task_is_self' has been marked as being introduced in macOS 11.3 here, but the deployment target is macOS 11.0.0
+   79 | extern boolean_t mach_task_is_self(task_name_t task);
+      |                  ^
+/home/runner/work/darling/darling/src/external/dyld/src/dyldAPIsInLibSystem.cpp:2078:11: note: enclose 'mach_task_is_self' in a __builtin_available check to silence this warning
+ 2078 |     if ( !mach_task_is_self(task) ) {
+      |           ^~~~~~~~~~~~~~~~~
+ 2079 |         if ( kr != nullptr )
+ 2080 |             *kr = KERN_NOT_SUPPORTED;
+ 2081 |         return nullptr;
+ 2082 |     }
+      |      
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbrlen.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/setbuffer.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/setvbuf.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbrtowc.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbsinit.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/snprintf.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbsnrtowcs.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/sprintf.c.o
+2 warnings generated.
+[ 34%] Building ASM object src/external/dyld/CMakeFiles/system_dyld_obj.dir/src/dyld_stub_binder.S.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbsrtowcs.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/sscanf.c.o
+[ 34%] Building C object src/external/dyld/CMakeFiles/system_dyld_obj.dir/src/dyldLibSystemGlue.c.o
+[ 34%] Building ASM object src/external/dyld/CMakeFiles/system_dyld_obj.dir/src/threadLocalHelpers.S.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbstowcs.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/stdio.c.o
+[ 34%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/src/dyldLock.cpp.o
+[ 34%] Building C object src/external/dyld/CMakeFiles/system_dyld_obj.dir/src/threadLocalVariables.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mbtowc.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/swprintf.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/mskanji.c.o
+[ 34%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/src/dyld_process_info.cpp.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/swscanf.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/nextwctype.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/tempnam.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/tmpfile.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/nl_langinfo.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/tmpnam.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/ungetc.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/nomacros.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/none.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/ungetwc.c.o
+[ 34%] Built target emulation
+[ 34%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/src/dyld_process_info_notify.cpp.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/rune.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vasprintf.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vdprintf.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/runetype.c.o
+[ 34%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vfprintf.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/setlocale.c.o
+[ 34%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/x86_64/floatdidf.c.o
+[ 34%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/setrunelocale.c.o
+[ 34%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/x86_64/floatdisf.c.o
+[ 34%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/x86_64/floatdixf.c.o
+[ 34%] Building ASM object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/x86_64/floatundidf.S.o
+[ 35%] Building ASM object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/x86_64/floatundisf.S.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/table.c.o
+[ 35%] Building ASM object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/x86_64/floatundixf.S.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/absvdi2.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/tolower.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/absvsi2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/absvti2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/adddf3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/addsf3.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/toupper.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/addtf3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/addvdi3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/addvsi3.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/utf2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/addvti3.c.o
+[ 35%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vfscanf.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/apple_versioning.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ashldi3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ashlti3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ashrdi3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ashrti3.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/utf8.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/atomic.c.o
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:457:45: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  457 |     const struct mach_header* loadAddresses[newImages.count()];
+      |                                             ^~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:457:45: note: function parameter 'newImages' with unknown value cannot be used in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:453:62: note: declared here
+  453 | void AllImages::notifyMonitorLoads(const Array<LoadedImage>& newImages)
+      |                                                              ^
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:458:27: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  458 |     const char* loadPaths[newImages.count()];
+      |                           ^~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:458:27: note: function parameter 'newImages' with unknown value cannot be used in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:453:62: note: declared here
+  453 | void AllImages::notifyMonitorLoads(const Array<LoadedImage>& newImages)
+      |                                                              ^
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:471:45: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  471 |     const struct mach_header* loadAddresses[unloadingImages.count()];
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:471:45: note: function parameter 'unloadingImages' with unknown value cannot be used in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:467:64: note: declared here
+  467 | void AllImages::notifyMonitorUnloads(const Array<LoadedImage>& unloadingImages)
+      |                                                                ^
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:472:27: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  472 |     const char* loadPaths[unloadingImages.count()];
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:472:27: note: function parameter 'unloadingImages' with unknown value cannot be used in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/src/dyld_process_info_notify.cpp:467:64: note: declared here
+  467 | void AllImages::notifyMonitorUnloads(const Array<LoadedImage>& unloadingImages)
+      |                                                                ^
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/clear_cache.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/clzdi2.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcrtomb.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/clzsi2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/clzti2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/cmpdi2.c.o
+4 warnings generated.
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcsftime.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/cmpti2.c.o
+[ 35%] Building ASM object src/external/dyld/CMakeFiles/system_dyld_obj.dir/src/start_glue.S.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/comparedf2.c.o
+[ 35%] Building C object src/external/dyld/CMakeFiles/system_dyld_obj.dir/darling/src/macho_utils.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/comparesf2.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcsnrtombs.c.o
+[ 35%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/AllImages.cpp.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ctzdi2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ctzsi2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ctzti2.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcsrtombs.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divdc3.c.o
+[ 35%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vfwprintf.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divdf3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divdi3.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstod.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divmoddi4.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divmodsi4.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divsc3.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstof.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divsf3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divsi3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divti3.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoimax.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divtf3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/divxc3.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/enable_execute_stack.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstol.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/eprintf.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/extendsfdf2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/extendhfsf2.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstold.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ffsdi2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ffsti2.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixdfdi.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixdfsi.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoll.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixdfti.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixsfdi.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixsfsi.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstombs.c.o
+[ 35%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vfwscanf.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixsfti.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixunsdfdi.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixunsdfsi.c.o
+[ 35%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoul.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixunsdfti.c.o
+[ 35%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixunssfdi.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixunssfsi.c.o
+[ 36%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoull.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixunssfti.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixunsxfdi.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixunsxfsi.c.o
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:47:
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+[ 36%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcstoumax.c.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:107:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  107 |     STACK_ALLOC_ARRAY(dyld_image_info, oldDyldInfo, initialImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:107:53: note: function parameter 'initialImages' with unknown value cannot be used in a constant expression
+  107 |     STACK_ALLOC_ARRAY(dyld_image_info, oldDyldInfo, initialImages.count());
+      |                                                     ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:84:48: note: declared here
+   84 |                      const Array<LoadedImage>& initialImages)
+      |                                                ^
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixunsxfti.c.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:317:37: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  317 |         dyld_image_info oldDyldInfo[count];
+      |                                     ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:317:37: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:309:14: note: declared here
+  309 |     uint32_t count = (uint32_t)newImages.count();
+      |              ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:407:36: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  407 |             const mach_header* mhs[count];
+      |                                    ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:407:36: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:381:14: note: declared here
+  381 |     uint32_t count = (uint32_t)newImages.count();
+      |              ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:408:38: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  408 |             const char*        paths[count];
+      |                                      ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:408:38: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:381:14: note: declared here
+  381 |     uint32_t count = (uint32_t)newImages.count();
+      |              ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:421:41: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  421 |         const char*         pathsBuffer[count];
+      |                                         ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:421:41: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:381:14: note: declared here
+  381 |     uint32_t count = (uint32_t)newImages.count();
+      |              ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:422:38: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  422 |         const mach_header*  mhBuffer[count];
+      |                                      ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:422:38: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:381:14: note: declared here
+  381 |     uint32_t count = (uint32_t)newImages.count();
+      |              ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:512:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  512 |     STACK_ALLOC_ARRAY(dyld_image_info, oldDyldInfo, unloadImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:512:53: note: function parameter 'unloadImages' with unknown value cannot be used in a constant expression
+  512 |     STACK_ALLOC_ARRAY(dyld_image_info, oldDyldInfo, unloadImages.count());
+      |                                                     ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:451:56: note: declared here
+  451 | void AllImages::removeImages(const Array<LoadedImage>& unloadImages)
+      |                                                        ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:964:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  964 |         STACK_ALLOC_ARRAY(closure::ImageNum, visited, count());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:964:55: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  964 |         STACK_ALLOC_ARRAY(closure::ImageNum, visited, count());
+      |                                                       ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1200:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1200 |     STACK_ALLOC_OVERFLOW_SAFE_ARRAY(__cxa_range_t, ranges, _deadCount);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:309:39: note: expanded from macro 'STACK_ALLOC_OVERFLOW_SAFE_ARRAY'
+  309 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1200:60: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 1200 |     STACK_ALLOC_OVERFLOW_SAFE_ARRAY(__cxa_range_t, ranges, _deadCount);
+      |                                                            ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1275:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1275 |         STACK_ALLOC_ARRAY(Reaper::ImageAndUse, unloadables, _loadedImages.count());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1275:61: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 1275 |         STACK_ALLOC_ARRAY(Reaper::ImageAndUse, unloadables, _loadedImages.count());
+      |                                                             ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1302:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1302 |         STACK_ALLOC_ARRAY(LoadedImage, unloadImages, _loadedImages.count());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1302:54: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 1302 |         STACK_ALLOC_ARRAY(LoadedImage, unloadImages, _loadedImages.count());
+      |                                                      ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1375:28: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1375 |     const mach_header* mhs[count];
+      |                            ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1375:28: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1374:14: note: declared here
+ 1374 |     unsigned count = (unsigned)_loadedImages.count();
+      |              ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1376:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1376 |     const char*        paths[count];
+      |                              ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1376:30: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1374:14: note: declared here
+ 1374 |     unsigned count = (unsigned)_loadedImages.count();
+      |              ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1470:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1470 |     STACK_ALLOC_ARRAY(const mach_header*, mhs,   maxCount);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1470:5: note: read of non-const variable 'maxCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:59: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                                           ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1469:14: note: declared here
+ 1469 |     uint32_t maxCount = count();
+      |              ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1471:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1471 |     STACK_ALLOC_ARRAY(const char*,        paths, maxCount);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1471:5: note: read of non-const variable 'maxCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:59: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                                           ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1469:14: note: declared here
+ 1469 |     uint32_t maxCount = count();
+      |              ^
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixxfdi.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/fixxfti.c.o
+[ 36%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wctob.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floatsidf.c.o
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:39:
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.h:35:
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/Closure.h:36:
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:268:18: warning: first argument in call to 'memcpy' is a pointer to non-trivially copyable type 'std::pair<unsigned long, unsigned long>' [-Wnontrivial-memcall]
+  268 |         ::memcpy(newArray, oldArray, sizeof(T)*this->_usedCount);
+      |                  ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:251:96: note: in instantiation of member function 'dyld3::GrowableArray<std::pair<unsigned long, unsigned long>, 4, 4>::growTo' requested here
+  251 |     void            verifySpace(uintptr_t n)     { if (this->_usedCount+n > this->_allocCount) growTo(this->_usedCount + n); }
+      |                                                                                                ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:236:52: note: in instantiation of member function 'dyld3::GrowableArray<std::pair<unsigned long, unsigned long>, 4, 4>::verifySpace' requested here
+  236 |     void            push_back(const T& t)        { verifySpace(1); _elements[_usedCount++] = t; }
+      |                                                    ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/AllImages.cpp:1451:39: note: in instantiation of member function 'dyld3::GrowableArray<std::pair<unsigned long, unsigned long>, 4, 4>::push_back' requested here
+ 1451 |             _objcClassHashTableImages.push_back({ nameBaseAddress, dataBaseAddress });
+      |                                       ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:268:18: note: explicitly cast the pointer to silence this warning
+  268 |         ::memcpy(newArray, oldArray, sizeof(T)*this->_usedCount);
+      |                  ^
+      |                  (void*)
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floatsisf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floattidf.c.o
+[ 36%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wctomb.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floattisf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floattixf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floatunsidf.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vprintf.c.o
+[ 36%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wctrans.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floatunsisf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floatuntidf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floatuntisf.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vscanf.c.o
+[ 36%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wctype.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/floatuntixf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/int_util.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/lshrdi3.c.o
+[ 36%] Building C object src/external/libc/locale/CMakeFiles/libc-locale.dir/FreeBSD/wcwidth.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vsnprintf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/lshrti3.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/moddi3.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/modsi3.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/modti3.c.o
+[ 36%] Built target libc-locale
+[ 36%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/APIs.cpp.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/muldc3.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vsprintf.c.o
+17 warnings generated.
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/muldf3.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vsscanf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/muldi3.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/mulodi4.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vswprintf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/mulosi4.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/common/guarded/table.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/muloti4.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/common/base.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/mulsc3.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/common/simple.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vswscanf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/mulsf3.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/multi3.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/multf3.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/mulvdi3.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vwprintf.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/common/user_memory.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/mulvsi3.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/mulvti3.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/fcntl/open.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/vwscanf.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/network/cmsg.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/mulxc3.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negdf2.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negdi2.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/wbuf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negsf2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/network/duct.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negti2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/network/getsockopt.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negvdi2.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negvsi2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/network/recvmsg.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/wprintf.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/process/wait4.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negvti2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/signal/duct_signals.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/paritydi2.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/paritysi2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/signal/sigaction.c.o
+[ 36%] Bui

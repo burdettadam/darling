@@ -1,0 +1,955 @@
+[  0%] Built target stuff
+[  0%] Built target adhoc-sign
+[  0%] Built target migcom
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target x86_64-apple-darwin20-ar
+[  0%] Built target ranlib
+[  0%] Built target migexe
+[  0%] Built target rtsig
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target libsyscall_generate_mig_internal_headers
+[  0%] Built target libsyscall_generate_mig_headers
+[  0%] Built target libc-stdio_legacy
+[  0%] Built target libc-x86_64
+[  0%] Built target libc-compat_legacy
+[  0%] Built target libc-stdlib_legacy
+[  0%] Built target libc-stdtime_legacy
+[  0%] Built target libc-gen_legacy
+[  0%] Built target libc-string_legacy
+[  0%] Built target libc-gdtoa_legacy
+[  0%] Built target libc-regex_legacy
+[  0%] Built target libc-net_legacy
+[  0%] Built target libc-locale_legacy
+[  0%] Built target libc-i386
+[  0%] Built target lipo
+[  0%] Built target rtsig_h
+[  0%] Built target libsimple_darling
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/filter.c.o
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/bitarray.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/filter.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/bitarray.c:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/kevent.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/bitarray.c:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/kevent.c:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/kevent.c:457:9: warning: label followed by a declaration is a C23 extension [-Wc23-extensions]
+  457 |         const struct timespec* wait_ts = ts;
+      |         ^
+2 warnings generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/knote.c.o
+2 warnings generated.
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/frozen_malloc.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/knote.c:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/frozen_malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/frozen_malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+2 warnings generated.
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/legacy_malloc.c.o
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/kqueue.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/kqueue.c:25:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/legacy_malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/legacy_malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+2 warnings generated.
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_large.c.o
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/map.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/map.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/memorystatus.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:49:62: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   49 |                 _simple_sprintf(b, "Large allocator active blocks - total %y:\n",
+      |                                                                           ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:54:48: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   54 |                                 _simple_sprintf(b, "   Slot %5d: %p, size %y", index,
+      |                                                                           ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:55:31: warning: data argument not used by format string [-Wformat-extra-args]
+   54 |                                 _simple_sprintf(b, "   Slot %5d: %p, size %y", index,
+      |                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                                 (void *)range->address, range->size);
+      |                                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:64:28: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   64 |                                         "\tMax cached size:\t%y\n",
+      |                                                              ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:66:6: warning: data argument not used by format string [-Wformat-extra-args]
+   63 |                         _simple_sprintf(b, "\nLarge allocator death row cache, %d entries\n"
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   64 |                                         "\tMax cached size:\t%y\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   65 |                                         mapped_szone->large_cache_depth,
+   66 |                                         (uint64_t)mapped_szone->large_cache_entry_limit);
+      |                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:67:44: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   67 |                         _simple_sprintf(b, "\tCurrent size:\t\t%y\n\tReserve size:\t\t%y\n"
+      |                                                                ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:67:67: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   67 |                         _simple_sprintf(b, "\tCurrent size:\t\t%y\n\tReserve size:\t\t%y\n"
+      |                                                                                       ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:68:28: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   68 |                                         "\tReserve limit:\t\t%y\n",
+      |                                                              ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:70:6: warning: data argument not used by format string [-Wformat-extra-args]
+   67 |                         _simple_sprintf(b, "\tCurrent size:\t\t%y\n\tReserve size:\t\t%y\n"
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   68 |                                         "\tReserve limit:\t\t%y\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                         mapped_szone->large_entry_cache_bytes,
+   70 |                                         mapped_szone->large_entry_cache_reserve_bytes,
+      |                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:74:48: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   74 |                                 _simple_sprintf(b, "   Slot %5d: %p, size %y", index,
+      |                                                                           ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_large.c:75:31: warning: data argument not used by format string [-Wformat-extra-args]
+   74 |                                 _simple_sprintf(b, "   Slot %5d: %p, size %y", index,
+      |                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   75 |                                                 (void *)range->address, range->size);
+      |                                                                         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/memorystatus.c:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/fs.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/fs.c:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+13 warnings generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/machport.c.o
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_malloc.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/machport.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/private.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../posix/platform.h:42:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: note: previous definition is here
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/machport.c:673:2: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  673 |         return (0);
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/machport.c:671:5: note: previous statement is here
+  671 |     if (mp_has_work(kn))
+      |     ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_malloc.c:38:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_malloc.c:38:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+2 warnings generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/platform.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/platform.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../common/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../common/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/proc.c.o
+2 warnings generated.
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/proc.c:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/private.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../posix/platform.h:42:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: note: previous definition is here
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_small.c.o
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/read.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/read.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/private.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../posix/platform.h:42:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: note: previous definition is here
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2330:29: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2330 |                                         _simple_sprintf(b, "%s%y[%d]; ", (slot == free_slots - 1) ?
+      |                                                               ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2332:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2330 |                                         _simple_sprintf(b, "%s%y[%d]; ", (slot == free_slots - 1) ?
+      |                                                            ~~~~~~~~~~~~
+ 2331 |                                                         ">=" : "", (slot + 1) * SMALL_QUANTUM,
+ 2332 |                                                         small_free_list_count(task, reader, printer,
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2408:48: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2408 |                 _simple_sprintf(b, "Small region %p [%p-%p, %y] \t", region, (void *)start,
+      |                                                             ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2409:36: warning: data argument not used by format string [-Wformat-extra-args]
+ 2408 |                 _simple_sprintf(b, "Small region %p [%p-%p, %y] \t", region, (void *)start,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2409 |                                 SMALL_REGION_HEAP_END(region), (int)SMALL_REGION_SIZE);
+      |                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2415:63: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2415 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                                                           ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2417:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 2415 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2416 |                                 in_use, BYTES_USED_FOR_SMALL_REGION(mapped_region),
+ 2417 |                                 (int)(100.0F * BYTES_USED_FOR_SMALL_REGION(mapped_region))/SMALL_REGION_SIZE);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2419:36: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2419 |                         _simple_sprintf(b, "Untouched=%ly ", bytes_at_end + bytes_at_start);
+      |                                                       ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2422:44: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2422 |                         _simple_sprintf(b, "Advised MADV_FREE=%ly", pgTot);
+      |                                                               ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2424:59: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2424 |                         _simple_sprintf(b, "Fragments subject to reclamation=%ly", pgTot);
+      |                                                                              ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2435:27: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2435 |                                         _simple_sprintf(b, "%y[%d] ", SMALL_BYTES_FOR_MSIZE(ci),
+      |                                                             ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_small.c:2436:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2435 |                                         _simple_sprintf(b, "%y[%d] ", SMALL_BYTES_FOR_MSIZE(ci),
+      |                                                            ~~~~~~~~~
+ 2436 |                                                         counts[ci]);
+      |                                                         ^
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/signal.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/signal.c:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/timer.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/timer.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/user.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/user.c:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/vnode.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/vnode.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+13 warnings generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/write.c.o
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_tiny.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/write.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/private.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/../posix/platform.h:42:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: note: previous definition is here
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/write.c:129:2: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  129 |         kn->kn_epollfd = filter_epfd(filt);
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/write.c:127:5: note: previous statement is here
+  127 |     if (kn->kev.flags & EV_CLEAR)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/write.c:148:2: warning: misleading indentation; statement is not part of the previous 'else' [-Wmisleading-indentation]
+  148 |         if (epoll_ctl(kn->kn_epollfd, EPOLL_CTL_ADD, kn->kdata.kn_dupfd, &ev) < 0) {
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/write.c:143:5: note: previous statement is here
+  143 |     else
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/write.c:167:2: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  167 |         kn->kn_epollfd = filter_epfd(filt);
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/linux/write.c:165:5: note: previous statement is here
+  165 |     if (kn->kev.flags & EV_CLEAR)
+      |     ^
+4 warnings generated.
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/posix/platform.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/posix/platform.c:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/posix/../common/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/posix/../common/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/posix/../common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2591:29: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2591 |                                         _simple_sprintf(b, "%s%y[%d]; ",
+      |                                                               ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2594:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2591 |                                         _simple_sprintf(b, "%s%y[%d]; ",
+      |                                                            ~~~~~~~~~~~~
+ 2592 |                                                         (slot == NUM_TINY_SLOTS) ? ">=" : "",
+ 2593 |                                                         (slot + 1) * TINY_QUANTUM,
+ 2594 |                                                         free_list_count(task, reader, printer, mapped_rack,
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2678:44: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2678 |                 _simple_sprintf(b, "Tiny region [%p-%p, %y] \t", (void *)start, TINY_REGION_HEAP_END(region), (int)TINY_REGION_SIZE);
+      |                                                         ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2678:97: warning: data argument not used by format string [-Wformat-extra-args]
+ 2678 |                 _simple_sprintf(b, "Tiny region [%p-%p, %y] \t", (void *)start, TINY_REGION_HEAP_END(region), (int)TINY_REGION_SIZE);
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2684:63: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2684 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                                                           ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2686:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 2684 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2685 |                                 in_use, BYTES_USED_FOR_TINY_REGION(mapped_region),
+ 2686 |                                 (int)(100.0F * BYTES_USED_FOR_TINY_REGION(mapped_region))/TINY_REGION_SIZE);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2688:36: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2688 |                         _simple_sprintf(b, "Untouched=%ly ", bytes_at_end + bytes_at_start);
+      |                                                       ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2691:44: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2691 |                         _simple_sprintf(b, "Advised MADV_FREE=%ly", pgTot);
+      |                                                               ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2693:59: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2693 |                         _simple_sprintf(b, "Fragments subject to reclamation=%ly", pgTot);
+      |                                                                              ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2704:27: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2704 |                                         _simple_sprintf(b, "%y[%d] ", TINY_BYTES_FOR_MSIZE(ci), counts[ci]);
+      |                                                             ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_tiny.c:2704:62: warning: data argument not used by format string [-Wformat-extra-args]
+ 2704 |                                         _simple_sprintf(b, "%y[%d] ", TINY_BYTES_FOR_MSIZE(ci), counts[ci]);
+      |                                                            ~~~~~~~~~                            ^
+1 warning generated.
+[  0%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/darling/listenregistry.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/darling/listenregistry.c:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/darling/listenregistry.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/darling/../common/private.h:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/darling/../common/../linux/platform.h:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libkqueue/src/darling/../common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[  0%] Built target kqueue
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/common/base.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/common/simple.c.o
+13 warnings generated.
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/malloc.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/network/cmsg.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc.c:1216:82: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 1216 |                         malloc_report(ASL_LEVEL_INFO, "Large expanded cache threshold defaulted to %lly\n", magazine_large_expanded_cache_threshold);
+      |                                                                                                    ~~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc.c:1221:76: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 1221 |                         malloc_report(ASL_LEVEL_INFO, "Large expanded cache threshold set to %lly\n", magazine_large_expanded_cache_threshold);
+      |                                                                                              ~~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc.c:1274:79: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 1274 |                         malloc_report(ASL_LEVEL_INFO, "Medium activation threshold defaulted to %lly\n", magazine_medium_active_threshold);
+      |                                                                                                 ~~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc.c:1279:73: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 1279 |                         malloc_report(ASL_LEVEL_INFO, "Medium activation threshold set to %lly\n", magazine_medium_active_threshold);
+      |                                                                                           ~~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc.c:2024:9: warning: 'malloc_type_zone_malloc_with_options' is only available on macOS 26.0 or newer [-Wunguarded-availability-new]
+ 2024 |         return malloc_type_zone_malloc_with_options(zone, alignment, size, type_id, opts);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc.c:2004:1: note: 'malloc_type_zone_malloc_with_options' has been marked as being introduced in macOS 26.0 here, but the deployment target is macOS 11.0.0
+ 2004 | malloc_type_zone_malloc_with_options(malloc_zone_t *zone, size_t alignment, size_t size,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc.c:2024:9: note: enclose 'malloc_type_zone_malloc_with_options' in a __builtin_available check to silence this warning
+ 2024 |         return malloc_type_zone_malloc_with_options(zone, alignment, size, type_id, opts);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                       
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/signal/sigaction.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/errno.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/conversion/errno.c:59:22: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+   59 |         [LINUX_ENETRESET] = ENETRESET,
+      |                             ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/errno.h:169:25: note: expanded from macro 'ENETRESET'
+  169 | #define ENETRESET       52              /* Network dropped connection on reset */
+      |                         ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/conversion/errno.c:52:20: note: previous initialization is here
+   52 |         [LINUX_ENOTSUP] = ENOTSUP,
+      |                           ^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/errno.h:146:25: note: expanded from macro 'ENOTSUP'
+  146 | #define ENOTSUP         45              /* Operation not supported */
+      |                         ^~
+1 warning generated.
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/clock_gettime.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/clock_nanosleep.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/epoll_create.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/epoll_create1.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/epoll_ctl.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/epoll_wait.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/eventfd.c.o
+7 warnings generated.
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/nano_malloc.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/eventfd_read.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/darling-nanosleep.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/nano_malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/eventfd_write.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/nano_malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/nano_malloc.c:1565:6: warning: data argument not used by format string [-Wformat-extra-args]
+ 1564 |                                         "Free list walk in count_free exceeded object count.\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1565 |                                         (void *)&(pMeta->slot_LIFO), NULL);
+      |                                         ^
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/fanotify.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/file_handle.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-iosurface.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-libelfloader.c.o
+3 warnings generated.
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/pguard_malloc.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-libkqueue.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-platform-identity.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/pguard_malloc.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/pguard_malloc.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-sandbox.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/pguard_malloc.c:141:21: warning: cast to smaller integer type 'uint32_t' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+  141 |         uint32_t counter = (uint32_t)_os_tsd_get_direct(__TSD_MALLOC_PGUARD_SAMPLE_COUNTER);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/pguard_malloc.c:1240:37: warning: data argument not used by format string [-Wformat-extra-args]
+ 1240 |         malloc_report(ASL_LEVEL_ERR, "\n", label);
+      |                                      ~~~~  ^
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-sysconfig.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/host-pid.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-xtrace.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/futex.c.o
+4 warnings generated.
+[  0%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/purgeable_malloc.c.o
+[  0%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/inotify_add_watch.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/inotify_init.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/purgeable_malloc.c:25:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/purgeable_malloc.c:25:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/inotify_init1.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/inotify_rm_watch.c.o
+2 warnings generated.
+[  9%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_medium.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/mremap.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/nanosleep.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/nanosleep.c:8:30: warning: declaration of 'struct timespec' will not be visible outside of this function [-Wvisibility]
+    8 | int __linux_nanosleep(struct timespec* ts, struct timespec* rem)
+      |                              ^
+1 warning generated.
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/sched_yield.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/signalfd.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2649:29: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2649 |                                         _simple_sprintf(b, "%s%y[%lld]; ", (slot == free_slots - 1) ?
+      |                                                               ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2651:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2649 |                                         _simple_sprintf(b, "%s%y[%lld]; ", (slot == free_slots - 1) ?
+      |                                                            ~~~~~~~~~~~~~~
+ 2650 |                                                         ">=" : "", (slot + 1) * MEDIUM_QUANTUM,
+ 2651 |                                                         medium_free_list_count(task, reader, printer,
+      |                                                         ^
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/sysinfo.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2740:49: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2740 |                 _simple_sprintf(b, "Medium region %p [%p-%p, %y] \t", region,
+      |                                                              ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2742:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 2740 |                 _simple_sprintf(b, "Medium region %p [%p-%p, %y] \t", region,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2741 |                                 (void *)start, MEDIUM_REGION_HEAP_END(region),
+ 2742 |                                 (int)MEDIUM_REGION_SIZE);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2748:63: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2748 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                                                           ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2750:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 2748 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2749 |                                 in_use, BYTES_USED_FOR_MEDIUM_REGION(region),
+ 2750 |                                 (int)(100.0F * BYTES_USED_FOR_MEDIUM_REGION(mapped_region))/MEDIUM_REGION_SIZE);
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2752:36: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2752 |                         _simple_sprintf(b, "Untouched=%ly ", bytes_at_end + bytes_at_start);
+      |                                                       ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2754:33: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2754 |                 _simple_sprintf(b, "Advised=%ly ", advTot);
+      |                                             ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2760:31: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2760 |                 _simple_sprintf(b, "Dirty=%ly ", MEDIUM_REGION_PAYLOAD_BYTES - 
+      |                                           ~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2767:27: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2767 |                                         _simple_sprintf(b, "%y[%d] ", MEDIUM_BYTES_FOR_MSIZE(ci),
+      |                                                             ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2768:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2767 |                                         _simple_sprintf(b, "%y[%d] ", MEDIUM_BYTES_FOR_MSIZE(ci),
+      |                                                            ~~~~~~~~~
+ 2768 |                                                         counts[ci]);
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2809:32: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2809 |                         "Medium region %p  [%p-%p, %y, %y]\n", (void *)region,
+      |                                                    ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2809:36: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2809 |                         "Medium region %p  [%p-%p, %y, %y]\n", (void *)region,
+      |                                                        ~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_medium.c:2811:36: warning: data argument not used by format string [-Wformat-extra-args]
+ 2809 |                         "Medium region %p  [%p-%p, %y, %y]\n", (void *)region,
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2810 |                         MEDIUM_REGION_HEAP_BASE(region),
+ 2811 |                         MEDIUM_REGION_HEAP_END(region), (int)MEDIUM_REGION_SIZE,
+      |                                                         ^
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/syslog.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/timerfd_create.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/timerfd_gettime.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/timerfd_settime.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/uname.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/misc/ioctl.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/resources/dserver-rpc-defs.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/signal/sigexc.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/elfcalls_wrapper.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/vchroot_userspace.c.o
+16 warnings generated.
+[  9%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_rack.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_rack.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/magazine_rack.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+2 warnings generated.
+[  9%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/malloc_common.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc_common.c:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc_common.c:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+2 warnings generated.
+[  9%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/malloc_printf.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/other/mach/lkm.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc_printf.c:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/malloc_printf.c:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/restartable.c.o
+2 warnings generated.
+[  9%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/msl_lite_support.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/msl_lite_support.c:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/msl_lite_support.c:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+2 warnings generated.
+[  9%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/nano_malloc_common.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/nano_malloc_common.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/objc_bp_assist.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/nano_malloc_common.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/other/signal/mach_excUser.c.o
+2 warnings generated.
+[  9%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/nanov2_malloc.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/bsd_syscall_table.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/nanov2_malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/nanov2_malloc.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/bpf/bpf_device.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/stat/guest_mount.c.o
+2 warnings generated.
+[  9%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/vm.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/ioctl/termios.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/vm.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/vm.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libmalloc/src/internal.h:110:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+2 warnings generated.
+[  9%] Built target system_malloc_obj
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/ioctl/filio.c.o
+[  9%] Built target libsyscall_64
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/common_at.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/fdpath.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/fstore_passthrough.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/nofile_limit.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/ownership.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/file_metadata.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/host_platform.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/platform_identity.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_hw.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/os/alloc_once.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/os/log_data.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/custom/errno.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_port.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_kern.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_reply_port.c.o
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_machdep.c.o
+[ 45%] Built target libsyscall
+[ 45%] Built target libsyscall_pre1050
+[ 45%] Built target libsyscall_dynamic
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_net.c.o
+[ 45%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_atfork.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_atfork.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_atfork.c:63:21: warning: incompatible integer to pointer conversion assigning to 'struct pthread_atfork_entry *' from 'mach_vm_address_t' (aka 'unsigned long long') [-Wint-conversion]
+   63 |                                 globals->atfork = storage;
+      |                                                 ^ ~~~~~~~
+2 warnings generated.
+[ 45%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:52:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:563:20: warning: incompatible pointer to integer conversion initializing 'mach_vm_address_t' (aka 'unsigned long long') with an expression of type 'void *' [-Wint-conversion]
+  563 |         mach_vm_address_t allocaddr = NULL;
+      |                           ^           ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:603:12: warning: incompatible pointer to integer conversion assigning to 'mach_vm_address_t' (aka 'unsigned long long') from 'void *' [-Wint-conversion]
+  603 |         allocaddr = mmap(NULL, allocsize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+      |                   ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:604:16: warning: comparison between pointer and integer ('mach_vm_address_t' (aka 'unsigned long long') and 'void *') [-Wpointer-integer-compare]
+  604 |         if (allocaddr == (void*)-1) {
+      |             ~~~~~~~~~ ^  ~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:653:16: warning: incompatible integer to pointer conversion passing 'mach_vm_address_t' (aka 'unsigned long long') to parameter of type 'void *' [-Wint-conversion]
+  653 |                 if (mprotect(allocaddr, guardsize, PROT_NONE) == -1) {
+      |                              ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/mman.h:263:24: note: passing argument to parameter here
+  263 | int     mprotect(void *, size_t, int) __DARWIN_ALIAS(mprotect);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:672:52: warning: incompatible integer to pointer conversion passing 'mach_vm_address_t' (aka 'unsigned long long') to parameter of type 'void *' [-Wint-conversion]
+  672 |         _pthread_struct_init(t, attrs, *stack, stacksize, allocaddr, allocsize);
+      |                                                           ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:205:40: note: passing argument to parameter 'freeaddr' here
+  205 |                 void *stack, size_t stacksize, void *freeaddr, size_t freesize);
+      |                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:687:46: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'mach_vm_address_t' (aka 'unsigned long long') [-Wint-conversion]
+  687 |                 ret = mach_vm_deallocate(mach_task_self(), t->freeaddr, t->freesize);
+      |                                                            ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach_vm.h:117:20: note: passing argument to parameter 'address' here
+  117 |         mach_vm_address_t address,
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:776:12: warning: incompatible pointer to integer conversion assigning to 'uintptr_t' (aka 'unsigned long') from 'void *' [-Wint-conversion]
+  776 |                 freeaddr = t->stackaddr - pthread_get_stacksize_np(t);
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_proc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:1890:13: warning: incompatible integer to pointer conversion assigning to 'void *' from 'unsigned long' [-Wint-conversion]
+ 1890 |         *stackaddr = _pthread_strtoul(s, &s, 16);
+      |                    ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:1896:13: warning: incompatible integer to pointer conversion assigning to 'void *' from 'unsigned long' [-Wint-conversion]
+ 1896 |         *allocaddr = _pthread_strtoul(s + 1, &s, 16);
+      |                    ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:2164:68: warning: incompatible integer to pointer conversion passing 'pthread_priority_t' (aka 'unsigned long') to parameter of type 'void *' [-Wint-conversion]
+ 2164 |                 _pthread_setspecific_direct(_PTHREAD_TSD_SLOT_PTHREAD_QOS_CLASS, pp);
+      |                                                                                  ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:2238:17: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'int32_t *' (aka 'int *') [-Wint-conversion]
+ 2238 |                         (void*)data, (uintptr_t)sizeof(*data), data->dispatch_queue_offset);
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/imports_internal.h:66:272: note: passing argument to parameter here
+   66 | extern int      __bsdthread_register(void (*)(pthread_t, mach_port_t, void *(*)(void *), void *, size_t, unsigned int), void (*)(pthread_t, mach_port_t, void *, void *, int), int,void (*)(pthread_t, mach_port_t, void *(*)(void *), void *, size_t, unsigned int), int32_t *,__uint64_t);
+      |                                                                                                                                                                                                                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:2302:5: warning: incompatible integer to pointer conversion passing 'pthread_priority_compact_t' (aka 'unsigned int') to parameter of type 'void *' [-Wint-conversion]
+ 2302 |                                 _pthread_priority_make_from_thread_qos(THREAD_QOS_USER_INITIATED, 0, 0));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:2557:15: warning: incompatible integer to pointer conversion initializing 'pthread_workqueue_function2_t' (aka 'void (*)(unsigned long)') with an expression of type 'uint64_t' (aka 'unsigned long long') [-Wint-conversion]
+ 2557 |                 .workq_cb = (uint64_t)(pthread_workqueue_function2_t)worker_func,
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_security.c.o
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c.o
+14 warnings generated.
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:65:6: warning: call to undeclared function 'strcmp'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   65 |         if (strcmp(end, "kB") != 0)
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:191:5: warning: call to undeclared function 'memcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  191 |     memcpy(old, &usage, sizeof(usage));
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:251:2: warning: call to undeclared function 'memcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  251 |         memcpy(old, &result, sizeof(result));
+      |         ^
+[ 45%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_cond.c.o
+3 warnings generated.
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/network/duct.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_cond.c:52:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/network/sockopt_extra.c.o
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/audit/audit_addr.c.o
+1 warning generated.
+[ 45%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_cwd.c.o
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_create.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_cwd.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:

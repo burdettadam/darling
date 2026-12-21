@@ -1,0 +1,5352 @@
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/shlock/shlock.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/sleep.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/sleep/sleep.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/su.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/su/su.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/systime.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/systime/systime.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/tee.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/tee/tee.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/test.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/test/test.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/time.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/time/time.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/true.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/true/true.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/uname.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/uname/uname.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/users.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/users/users.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/uptime.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/w/uptime.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/w.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/w/w.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/what.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/what/what.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/whereis.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/whereis/whereis.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/which.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/which/which.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/who.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/who/who.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/xargs.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/xargs/xargs.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/yes.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/yes/yes.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/[.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/test/[.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/chroot.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/chroot/chroot.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 175,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/locate.bigram.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/locate/bigram/locate.bigram.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 175,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/locate.code.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/locate/code/locate.code.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 175,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/locate.updatedb.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/locate/locate/locate.updatedb.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 175,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/path_helper.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/path_helper/path_helper.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 175,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/renice.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds/renice/renice.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 175,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/chmod",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/chmod",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "chmod::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/cksum",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/cksum",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "cksum::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/cp",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/cp",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "cp::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/dd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/dd",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "dd::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/df",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/df",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "df::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/du",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/du",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "du::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/ln",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/ln",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ln::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/ls",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/ls",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ls::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/mkdir",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/mkdir",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mkdir::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/mknod",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/mknod",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mknod::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/mv",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/mv",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mv::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/pax",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/pax",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "pax::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/rm",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/rm",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "rm::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/rmdir",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/rmdir",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "rmdir::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/stat",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/stat",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "stat::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gzip",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/gzip",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gzip::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/pathchk",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/pathchk",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "pathchk::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/compress",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/compress",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "compress::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/chflags",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/chflags",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "chflags::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ipcrm",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/ipcrm",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ipcrm::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/mkfifo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/mkfifo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mkfifo::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/touch",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/touch",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "touch::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/bin/install",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/install-bin",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 70,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/bin/zcat",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/compress/zcat.sh",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 71,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/bin/zdiff",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/zdiff",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 75,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/bin/zmore",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/zmore",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 75,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/bin/znew",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/znew",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 75,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/bin/zforce",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/zforce",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 75,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/bin/gzexe",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/gzexe",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 75,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/bin/shar",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/shar/shar.sh",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gzip",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/gzip",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gzip::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 84,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/chown",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/chown",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "chown::@a6681abb4fb417e1c5d6",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 86,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/mkdir.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mkdir/mkdir.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/mv.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mv/mv.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/dd.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/dd/dd.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/touch.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/touch/touch.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/chmod.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/chmod/chmod.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/df.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/df/df.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/link.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/ln/link.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/ln.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/ln/ln.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/uncompress.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/compress/uncompress.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/compress.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/compress/compress.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/zforce.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/zforce.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/zdiff.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/zdiff.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/zmore.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/zmore.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/gzexe.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/gzexe.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/znew.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/znew.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/gzip.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/gzip/gzip.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/cp.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/cp/cp.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/ls.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/ls/ls.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/unlink.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rm/unlink.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/rm.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rm/rm.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/stat.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/stat/stat.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/readlink.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/stat/readlink.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/chflags.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/chflags/chflags.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/chgrp.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/chown/chgrp.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/rmdir.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/rmdir/rmdir.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/shar.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/shar/shar.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/pathchk.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/pathchk/pathchk.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/pax.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/pax/pax.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/ipcs.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/ipcs/ipcs.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/mkfifo.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mkfifo/mkfifo.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/du.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/du/du.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/ipcrm.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/ipcrm/ipcrm.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/install.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/install/install.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/cksum.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/cksum/cksum.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/sum.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/cksum/sum.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 100,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man7/symlink.7",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/ln/symlink.7",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 141,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/mtree.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mtree/mtree.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 143,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/mknod.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/mknod/mknod.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 143,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/chown.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds/chown/chown.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 143,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/cat",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/cat",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "cat::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 77,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/ed",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/ed",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ed::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 77,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/banner",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/banner",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "banner::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/col",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/col",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "col::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/colrm",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/colrm",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "colrm::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/column",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/column",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "column::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/comm",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/comm",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "comm::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/cut",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/cut",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "cut::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/csplit",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/csplit",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "csplit::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/expand",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/expand",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "expand::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/fold",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/fold",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "fold::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/fmt",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/fmt",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "fmt::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/head",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/head",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "head::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/join",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/join",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "join::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/lam",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/lam",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "lam::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/look",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/look",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "look::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/md5",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/md5",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "md5::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/nl",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/nl",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "nl::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/paste",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/paste",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "paste::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/pr",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/pr",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "pr::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/rev",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/rev",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "rev::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/rs",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/rs",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "rs::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/sed",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/sed",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "sed::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/sort",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/sort",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "sort::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/split",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/split",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "split::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/tail",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/tail",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "tail::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/tr",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/tr",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "tr::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ul",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/ul",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ul::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/unexpand",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/unexpand",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "unexpand::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/uniq",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/uniq",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "uniq::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/unvis",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/unvis",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "unvis::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/vis",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/vis",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "vis::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/wc",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/text_cmds/wc",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "wc::@87d37b759c0a68dde879",
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/cat.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/cat/cat.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/col.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/col/col.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/colrm.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/colrm/colrm.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/column.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/column/column.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/comm.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/comm/comm.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/csplit.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/csplit/csplit.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/cut.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/cut/cut.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/ed.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/ed.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/red.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ed/red.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/expand.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/expand/expand.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/fmt.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/fmt/fmt.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/fold.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/fold/fold.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/head.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/head/head.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/join.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/join/join.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/lam.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/lam/lam.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/look.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/look/look.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/md5.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/md5/md5.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/nl.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/nl/nl.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/paste.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/paste/paste.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/pr.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/pr/pr.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/rev.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/rev/rev.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/rs.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/rs/rs.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/sed.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/sed/sed.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/sort.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/sort/gen/sort.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/split.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/split/split.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/tail.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tail/tail.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/tr.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/tr/tr.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/ul.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/ul/ul.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/uniq.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/uniq/uniq.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/unvis.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/unvis/unvis.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/vis.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/vis/vis.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/wc.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/wc/wc.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 121,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man6/banner.6",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/text_cmds/banner/banner.6",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt",
+          "line": 123,
+          "command": "install"
+        },
+        {
+          "file": "src/external/text_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/cap_mkdb",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/cap_mkdb",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "cap_mkdb::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/finger",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/finger",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "finger::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gencat",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/gencat",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gencat::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/last",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/last",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "last::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/locale",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/locale",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "locale::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/lsvfs",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/lsvfs",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "lsvfs::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/mklocale",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/mklocale",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mklocale::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/tabs",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/tabs",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "tabs::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/tty",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/tty",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "tty::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/whois",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/whois",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "whois::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 199,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/ps",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/ps",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ps::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 215,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/bin/stty",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/adv_cmds/stty",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "stty::@c8ec12be58958d53f831",
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 215,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/cap_mkdb.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/cap_mkdb/cap_mkdb.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/colldef.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/colldef/colldef.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/finger.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/finger/finger.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/gencat.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/gencat/gencat.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/last.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/last/last.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/locale.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/locale/locale.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/localedef.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/localedef/localedef.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/lsvfs.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/lsvfs/lsvfs.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/mklocale.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/mklocale/mklocale.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/pkill.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/pkill/pkill.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/ps.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/ps/ps.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/stty.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/stty/stty.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/tabs.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/tabs/tabs.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/tty.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/tty/tty.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/whois.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/whois/whois.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 240,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man5/finger.conf.5",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/adv_cmds/finger/finger.conf.5",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt",
+          "line": 241,
+          "command": "install"
+        },
+        {
+          "file": "src/external/adv_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/arp",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/arp.tproj/arp",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "arp::@f44f42982305bd74c01b",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/arp.tproj/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/arp.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/arp.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/arp.tproj/arp.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/arp.tproj/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/arp.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/dnctl",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/dnctl/dnctl",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "dnctl::@177fc671847543db24a9",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/dnctl/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/dnctl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/dnctl.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/dnctl/dnctl.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/dnctl/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/dnctl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/sbin/ifconfig",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/ifconfig.tproj/ifconfig",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ifconfig::@31d1b9c5ade3a43e749d",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/ifconfig.tproj/CMakeLists.txt",
+          "line": 27,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/ifconfig.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/ifconfig.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/ifconfig.tproj/ifconfig.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/ifconfig.tproj/CMakeLists.txt",
+          "line": 29,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/ifconfig.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/kdumpd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/kdumpd.tproj/kdumpd",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "kdumpd::@44a82a222ddda034035c",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/kdumpd.tproj/CMakeLists.txt",
+          "line": 8,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/kdumpd.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/kdumpd.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/kdumpd.tproj/kdumpd.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/kdumpd.tproj/CMakeLists.txt",
+          "line": 10,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/kdumpd.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/ndp",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/ndp.tproj/ndp",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ndp::@ef828584da0d9b877f83",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/ndp.tproj/CMakeLists.txt",
+          "line": 17,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/ndp.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/ndp.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/ndp.tproj/ndp.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/ndp.tproj/CMakeLists.txt",
+          "line": 19,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/ndp.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/netstat",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/netstat.tproj/netstat",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "netstat::@1c20ad3a069ec1d335fe",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/netstat.tproj/CMakeLists.txt",
+          "line": 26,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/netstat.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/netstat.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/netstat.tproj/netstat.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/netstat.tproj/CMakeLists.txt",
+          "line": 28,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/netstat.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/sbin/netstat",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/netstat.tproj/netstat",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "netstat::@1c20ad3a069ec1d335fe",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/ping.tproj/CMakeLists.txt",
+          "line": 8,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/ping.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/ping.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/ping.tproj/ping.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/ping.tproj/CMakeLists.txt",
+          "line": 10,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/ping.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/rarpd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/rarpd.tproj/rarpd",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "rarpd::@71f788986fd75c71deca",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/rarpd.tproj/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/rarpd.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/rarpd.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rarpd.tproj/rarpd.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/rarpd.tproj/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/rarpd.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/sbin/route",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/route.tproj/route",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "route::@85b87be0f3e0d00bb515",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/route.tproj/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/route.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/route.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/route.tproj/route.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/route.tproj/CMakeLists.txt",
+          "line": 14,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/route.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/rtadvd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/rtadvd.tproj/rtadvd",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "rtadvd::@fa70dd7caf546727af20",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt",
+          "line": 23,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/rtadvd.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt",
+          "line": 25,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man5/rtadvd.conf.5",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.conf.5",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt",
+          "line": 27,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/private/etc/rtadvd.conf",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtadvd.tproj/rtadvd.conf",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt",
+          "line": 29,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/sbin/rtsol",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/rtsol.tproj/rtsol",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "rtsol::@de087c133b4c4d0a2428",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/rtsol.tproj/CMakeLists.txt",
+          "line": 17,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/rtsol.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/rtsol.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/rtsol.tproj/rtsol.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/rtsol.tproj/CMakeLists.txt",
+          "line": 19,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/rtsol.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/traceroute",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/network_cmds/traceroute.tproj/traceroute",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "traceroute::@063386f46c117ecd0ae7",
+      "origin": [
+        {
+          "file": "src/external/network_cmds/traceroute.tproj/CMakeLists.txt",
+          "line": 15,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/traceroute.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/traceroute.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/network_cmds/traceroute.tproj/traceroute.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/network_cmds/traceroute.tproj/CMakeLists.txt",
+          "line": 17,
+          "command": "install"
+        },
+        {
+          "file": "src/external/network_cmds/traceroute.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/ac",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/ac.tproj/ac",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ac::@4cb1f69d583678ce9477",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/ac.tproj/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/ac.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/ac.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/ac.tproj/ac.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/ac.tproj/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/ac.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/accton",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/accton.tproj/accton",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "accton::@368496f86e1e7e9f1748",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/accton.tproj/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/accton.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/accton.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/accton.tproj/accton.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/accton.tproj/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/accton.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/arch",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/arch.tproj/arch",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "arch::@5e46f15c7f6f56250331",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/arch.tproj/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/arch.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/arch.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/arch.tproj/arch.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/arch.tproj/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/arch.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/machine.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/arch.tproj/machine.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/arch.tproj/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/arch.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/at",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/at.tproj/at",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "at::@533ccc14e8ad350bad65",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/at.tproj/CMakeLists.txt",
+          "line": 18,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/at.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/at.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/at.tproj/at.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/at.tproj/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/at.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/atrun",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/atrun.tproj/atrun",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "atrun::@09a4017f327243751d93",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/atrun.tproj/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/atrun.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/atrun.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/atrun.tproj/atrun.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/atrun.tproj/CMakeLists.txt",
+          "line": 18,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/atrun.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.atrun.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/atrun.tproj/com.apple.atrun.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/atrun.tproj/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/atrun.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/chpass",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/chpass.tproj/chpass",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "chpass::@640fef5e98044451087e",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/chpass.tproj/CMakeLists.txt",
+          "line": 29,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/chpass.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/chpass.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/chpass.tproj/chpass.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/chpass.tproj/CMakeLists.txt",
+          "line": 34,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/chpass.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/cpuctl",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/cpuctl.tproj/cpuctl",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "cpuctl::@bd2a0a54652fa81191a6",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/cpuctl.tproj/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/cpuctl.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/cpuctl.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/cpuctl.tproj/cpuctl.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/cpuctl.tproj/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/cpuctl.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/sbin/dmesg",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/dmesg.tproj/dmesg",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "dmesg::@1dcbcc8f348726865c33",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/dmesg.tproj/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/dmesg.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/dmesg.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/dmesg.tproj/dmesg.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/dmesg.tproj/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/dmesg.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/sbin/dynamic_pager",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/dynamic_pager.tproj/dynamic_pager",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "dynamic_pager::@aee1bb0f6deb5e6f222d",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/dynamic_pager.tproj/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/dynamic_pager.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/dynamic_pager.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/dynamic_pager.tproj/dynamic_pager.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/dynamic_pager.tproj/CMakeLists.txt",
+          "line": 18,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/dynamic_pager.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gcore",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/gcore.tproj/gcore",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gcore::@c30a4dc879bcd4569493",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/gcore.tproj/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/gcore.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/gcore.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/gcore.tproj/gcore.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/gcore.tproj/CMakeLists.txt",
+          "line": 23,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/gcore.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/getconf",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/getconf.tproj/getconf",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "getconf::@58106e16e87c121a81aa",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/getconf.tproj/CMakeLists.txt",
+          "line": 22,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/getconf.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/getconf.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/getconf.tproj/getconf.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/getconf.tproj/CMakeLists.txt",
+          "line": 24,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/getconf.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/getty",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/getty.tproj/getty",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "getty::@572151b7ccf011678ce9",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt",
+          "line": 10,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/getty.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/getty.tproj/getty.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man5/gettytab.5",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/getty.tproj/gettytab.5",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt",
+          "line": 14,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man5/ttys.5",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/getty.tproj/ttys.5",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt",
+          "line": 14,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/hostinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/hostinfo.tproj/hostinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "hostinfo::@9c57203165e264229fce",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/hostinfo.tproj/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/hostinfo.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/hostinfo.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/hostinfo.tproj/hostinfo.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/hostinfo.tproj/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/hostinfo.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/iosim",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/iosim.tproj/iosim",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "iosim::@48faa8bb2e398881baf8",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/iosim.tproj/CMakeLists.txt",
+          "line": 17,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/iosim.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/iosim.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/iosim.tproj/iosim.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/iosim.tproj/CMakeLists.txt",
+          "line": 19,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/iosim.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/iostat",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/iostat.tproj/iostat",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "iostat::@cd166dcb283ba47407b1",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/iostat.tproj/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/iostat.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/iostat.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/iostat.tproj/iostat.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/iostat.tproj/CMakeLists.txt",
+          "line": 14,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/iostat.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/kpgo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/kpgo.tproj/kpgo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "kpgo::@98dbab6a5de1dc969548",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/kpgo.tproj/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/kpgo.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/latency",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/latency.tproj/latency",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "latency::@e83ab9e7f047cefd725b",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/latency.tproj/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/latency.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/latency.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/latency.tproj/latency.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/latency.tproj/CMakeLists.txt",
+          "line": 14,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/latency.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/login",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/login.tproj/login",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "login-exe::@0fdbeb4ebe86bb634760",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/login.tproj/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/login.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/login.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/login.tproj/login.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/login.tproj/CMakeLists.txt",
+          "line": 22,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/login.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/lsmp",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/lsmp.tproj/lsmp",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "lsmp::@5d307153865cc2c1a6a4",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/lsmp.tproj/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/lsmp.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/lsmp.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/lsmp.tproj/lsmp.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/lsmp.tproj/CMakeLists.txt",
+          "line": 15,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/lsmp.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ltop",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/ltop.tproj/ltop",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ltop::@36cfc8126759eeb5a87f",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/ltop.tproj/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/ltop.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/ltop.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/ltop.tproj/ltop.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/ltop.tproj/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/ltop.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/mean",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/mean.tproj/mean",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mean::@9250e8b80139d4db7dee",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/mean.tproj/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/mean.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/memory_pressure",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/memory_pressure.tproj/memory_pressure",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "memory_pressure::@9ab64c5afc9eeae7f108",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/memory_pressure.tproj/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/memory_pressure.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/memory_pressure.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/memory_pressure.tproj/memory_pressure.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/memory_pressure.tproj/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/memory_pressure.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/mkfile",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/mkfile.tproj/mkfile",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mkfile::@946c08ed2189ee08dd6f",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/mkfile.tproj/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/mkfile.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man8/mkfile.8",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/mkfile.tproj/mkfile.8",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/mkfile.tproj/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/mkfile.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/mslutil",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/mslutil/mslutil",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mslutil::@a8dee14ec345c3b37e13",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/mslutil/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/mslutil/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/mslutil.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/mslutil/mslutil.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/mslutil/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/mslutil/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/newgrp",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/system_cmds/newgrp.tproj/newgrp",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "newgrp::@e691ac9ae5faedcb19e5",
+      "origin": [
+        {
+          "file": "src/external/system_cmds/newgrp.tproj/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/system_cmds/newgrp.tproj/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/newgrp.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/newgrp.tproj/newgrp.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/system_cmds/newgrp.tproj/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {

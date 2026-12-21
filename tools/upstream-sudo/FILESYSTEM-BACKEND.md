@@ -3,16 +3,59 @@
 ## Decision
 
 Retain the invoking user's native credentials and implement guest file authority
-at a broker that obtains process credentials from darlingserver. A mount-wide UID
-mapping alone is insufficient. Do not activate a new public ownership report
-until queries, mutations and access decisions share this authority.
+through the existing shared libsystem_kernel and vchroot operation paths, using
+a common metadata/object interface and credentials obtained from darlingserver.
+This requirement does not select a new daemon or duplicate the server's process
+authority. A mount-wide UID mapping alone is insufficient. Do not activate a new
+public ownership report until queries, mutations and access decisions share this
+authority. See the current [working architecture](ARCHITECTURE.md).
 
-Reuse the existing overlay machinery for storage where possible. Stock
-fuse-overlayfs is a candidate for storage and copy-up, but it is not a complete
-guest authorization backend. No production backend or persistent metadata format
-is selected or enabled by this branch. The new
-[file object lifecycle contract](file-identity/README.md) is the first reusable
-test for evaluating that choice.
+Continue the next experiment on the existing storage path whose sixth-candidate
+selection was `overlayfs`. Ordinary persistence passed across an orderly restart;
+copy-up stopped at the trusted lower object's initial guest-owner assertion,
+before mutation. Keep that assertion and passing persistence regression intact.
+The selection receipt alone does not identify the mounted implementation or
+establish copy-up behavior. See [the actual results](SIXTH-CANDIDATE-RESULTS.md).
+
+Stock fuse-overlayfs remains an alternative for a demonstrated storage/copy-up
+requirement, not a complete guest authorization backend. No production backend
+or persistent metadata format is selected or enabled by this branch. The
+[file object lifecycle contract](file-identity/README.md) and
+[persistence/copy-up contract](ownership-persistence/README.md) are reusable tests
+for evaluating that choice.
+
+## Measured native backing-access capability
+
+The [separate fixed experiment](NATIVE-BACKING-ACCESS-RESULTS-2026-12-02.md)
+at root `d6183d1d1288fbda947c9d11813c08fcc0e58a84` completed both native lanes
+on ext4, kernel `7.0.0-1020-azure`, with an independently observed ordinary
+UID/GID `1001:1001`. The baseline used an unmapped read-only lower clone. The
+second lane added a one-entry map on that lower clone only; upper/work ownership
+remained ordinary and the merged overlay was not mapped.
+
+| Measured property | Unmapped baseline | Mapped lower |
+|---|---|---|
+| Root-owned `0400` file and `0700` directory search | Denied | Read/search succeeded |
+| Root-owned `0600` file through OverlayFS | Write denied | Copy-up/write/readback succeeded; stopped upper was `1001:1001`, mode `0600` |
+| Existing ordinary upper and public controls | Readable | Readable |
+| Mode `0000`, another unmapped owner, original lower and restrictive native host control | Denied | Denied |
+| Direct write through lower clone | Denied | `EROFS` |
+| Original lower and native host inventories | Unchanged | Unchanged |
+
+All 13 baseline and 11 mapped-lane controls passed; the mapped lane observed
+all eight feature booleans. Both lifetimes and cleanup completed. This result
+demonstrates only the tested owner-permission arrangement. It supplies neither
+general native DAC override nor authorization distinguishing guest processes
+that share a native identity. The host controls use separate native fixtures,
+not actual guest `/Volumes/SystemRoot` routing.
+
+No production mount option, guest owner projection, persistent format or
+backend choice changed. This experiment did not test or establish a repair of
+the separately measured hard-link divergence, or establish trusted origin,
+generations, symlink metadata or migration. Installation-supplied guest metadata
+remains the accepted source;
+all twelve guest/authority/installation qualification fields in the native
+report remain false.
 
 ## What the source establishes
 
@@ -41,9 +84,10 @@ be an older implementation. An eventual mounted-backend test must record the
 actual executable version/hash and its source pin. A passing source inspection
 is not a claim about that installed package.
 
-## Required broker interface
+## Required shared operation and metadata interface
 
-These are design requirements, not implemented RPCs:
+These are design requirements, not new implemented RPCs or a requirement for a
+separate service:
 
 1. Resolve an operation against pinned directory/file descriptors and a known
    mount domain. Classify guest-managed versus native-host objects from that
@@ -76,8 +120,10 @@ internal-xattr visibility/tampering cases. Keep guest creation and trusted image
 installation separate: an existing user file with a system-looking pathname must
 not be relabeled as guest root.
 
-No FUSE mount was run in this executor: `/dev/fuse` is unavailable. The same
-cost-limited public runner used for fork CI can host a separate disposable
-backend experiment. It must use a private mount namespace and leave failures as
-failures. Until that evidence and a credential bridge exist, switching stat to
-native ownership or forcing all ownership to root remains rejected.
+No FUSE mount was run in this local executor: `/dev/fuse` is unavailable. The
+cost-limited public runner has now exercised ordinary persistence on the
+existing selected overlay path; its precise limits are recorded above. Continue
+there before introducing another backend. Any further disposable experiment
+must preserve the native boundary and leave failures as failures. Until the
+shared authority and object contracts pass, switching stat to native ownership
+or forcing all ownership to root remains rejected.

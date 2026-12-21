@@ -1,0 +1,15 @@
+{
+  "status": "failed",
+  "test": "test_clt_shared_parents_and_xcrun_preserve_components_bytes_and_output_name",
+  "case": "component core",
+  "observed": "generation.manifest installed unexpectedly",
+  "initial_run": {
+    "methods": 5,
+    "failures": 1,
+    "errors": 0,
+    "seconds": 4.521
+  },
+  "fixture_source": "initial-failure-source",
+  "generated_build": "initial-failure-build",
+  "artifact_copy_note": "Interrupted an installed-tree copy that followed fixture symlinks; incomplete copied tree deleted. No source or existing evidence was changed."
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "production-full-translation-unit-syntax-final-source-check",
+  "original_receipt": "receipt.json",
+  "before": {
+    "src/darlingserver.cpp": "52d9cd2a682a6e98abb34d56e80dd99c6e1ee3f190a0542e921e6530654671fa",
+    "src/server.cpp": "b7b3145a471111c3cdf27c3af25a80464169da80d4cb986fa020453370842f42",
+    "internal-include/darlingserver/server.hpp": "abab577607b88c858a0cddb977e3bd2f69dd589718760c0f0bfbd729329cb4b6",
+    "internal-include/darlingserver/startup-composefs-generation.hpp": "afec0a249b431a3714fbb9a675ffc85f6762bc66c43c089315a82db24cf75f32",
+    "src/startup-composefs-generation.cpp": "3561d3ef43dae59060b3e20738570d113059f49476579c4b7c7ad2d6b35ee597",
+    "scripts/generate-rpc-wrappers.py": "9d040e27a881a478caf95c047f351fa2b5b7c95533b2ec76b0c61466803b18da"
+  },
+  "after": {
+    "src/darlingserver.cpp": "52d9cd2a682a6e98abb34d56e80dd99c6e1ee3f190a0542e921e6530654671fa",
+    "src/server.cpp": "b7b3145a471111c3cdf27c3af25a80464169da80d4cb986fa020453370842f42",
+    "internal-include/darlingserver/server.hpp": "abab577607b88c858a0cddb977e3bd2f69dd589718760c0f0bfbd729329cb4b6",
+    "internal-include/darlingserver/startup-composefs-generation.hpp": "afec0a249b431a3714fbb9a675ffc85f6762bc66c43c089315a82db24cf75f32",
+    "src/startup-composefs-generation.cpp": "3561d3ef43dae59060b3e20738570d113059f49476579c4b7c7ad2d6b35ee597",
+    "scripts/generate-rpc-wrappers.py": "9d040e27a881a478caf95c047f351fa2b5b7c95533b2ec76b0c61466803b18da"
+  },
+  "source_stable": true,
+  "changed_since_original_receipt": [
+    "src/startup-composefs-generation.cpp"
+  ],
+  "original_tu_and_header_hashes_unchanged": true,
+  "new_translation_unit": {
+    "command": [
+      "/usr/bin/g++",
+      "-DDARLING",
+      "-DDARLING_GUEST_METADATA_PATH=\"/usr/local/share/darling/guest-metadata\"",
+      "-std=c++17",
+      "-fsyntax-only",
+      "-Wno-attributes",
+      "-pthread",
+      "-DDSERVER_SINGLE_THREADED=1",
+      "-DDSERVER_ASAN=0",
+      "-DDSERVER_UBSAN=0",
+      "-DDSERVER_EXTENDED_DEBUG=0",
+      "-I",
+      "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/include",
+      "-I",
+      "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/internal-include",
+      "-I",
+      "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/duct-tape/include",
+      "-I",
+      "/workspace/scratch/4008a53b65c5/darling/src/libsimple/include",
+      "-I",
+      "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/include",
+      "-I",
+      "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/internal-include",
+      "-I",
+      "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu",
+      "-idirafter",
+      "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/duct-tape/xnu/osfmk",
+      "-idirafter",
+      "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/duct-tape/xnu/bsd",
+      "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/startup-composefs-generation.cpp"
+    ],
+    "cwd": "/workspace/scratch/4008a53b65c5/darling",
+    "exit_code": 0,
+    "elapsed_seconds": 0.505,
+    "log": "syntax-startup-composefs-generation.cpp.log"
+  },
+  "scope": "Same direct GCC14 real-header flags as original receipt; original two production TUs and their changed owner header still exact. Only helper cpp changed, adding explicit <new>; checked that full TU additionally. No normal link/build or guest qualification."
+}

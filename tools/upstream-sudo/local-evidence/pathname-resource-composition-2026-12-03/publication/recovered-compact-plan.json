@@ -1,0 +1,15 @@
+{
+  "local_commit": "2effebe9cffea0ccbe00191fbfe8bd3e90f050b8",
+  "parent": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "base_tree": "e1e256b3775ff7188119e16e2c82093a1ad9ea9e",
+  "expected_tree": "31ff5ef196da041d4e3a6b05ad8ddc7554cf8181",
+  "files": 1478,
+  "chunks": 155,
+  "message": "sudo: compose open descriptions, image capacity and runtime metadata\n\nPin the reviewed server description/shared-pin unit and align declaration,\npublisher and record bounds for a finite 16,384-entry namespace. Author the\ncommitted terminfo family and actual generated MIG outputs without deriving\nguest ownership or modes from native state. Preserve component selection and\nsource/target identity guards.\n\nRegister the new drivers in the focused runner and acceptance ledger. The\ncomposed ordinary cohort passes 56/56 with 3,977 stable scoped inputs; acceptance\npasses 76/76; actual Clang CMake targets and seven production translation units\npass. Preserve exact predecessor, close-lifetime, source-instability and\nLeakSanitizer runtime observations rather than relabeling them.\n\nRecord the separately completed full normal CLI build/private DESTDIR stage\nat parent c91f648/server e71d4d8, including preceding failures, corrected target\ndefinitions, source identities and installed namespace census. The newly\nauthored 3,451-path coverage remains a projection until the next exact-source\nnormal stage. No guest or complete-image qualification is claimed.\n\nProvenance: public producer definitions/API contracts and actual host tests.\nNo restricted source, native owner inference or Apple binary inspection.\nAI-assisted implementation, review, validation and evidence curation.",
+  "payload_bytes": 61012818,
+  "unique_new_blobs": 1104,
+  "reference_entries": 374,
+  "content_bytes_without_reuse": 67777166,
+  "content_bytes_transmitted": 57336750,
+  "local_tree_replay_verified": true
+}

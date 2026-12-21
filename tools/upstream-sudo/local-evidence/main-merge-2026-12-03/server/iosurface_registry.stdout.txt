@@ -1,0 +1,66 @@
+PASS memory objects made
+PASS a new surface gets an ID
+PASS another surface gets another ID
+PASS the same memory object is the same surface
+PASS a duplicate descriptor is the same surface, the hint is ignored
+PASS two surfaces
+PASS two memory users published
+PASS state: two holders, not global, no buffer
+PASS state: global
+PASS no descriptor
+PASS unknown flag
+PASS misaligned counter
+PASS counter past the first page
+PASS pipe
+PASS not a memory object
+PASS a surface that is not global is not found by others
+PASS a holder finds it
+PASS the lookup returns the memory object
+PASS a global surface is found by anyone
+PASS an unknown ID is not found
+PASS no buffer yet
+PASS only a holder publishes
+PASS a buffer without a render node is refused
+PASS an unterminated render node is refused
+PASS the producer publishes a buffer
+PASS and gets its description back
+PASS the producer imported it: one memory user left
+PASS a racing publisher succeeds
+PASS and gets the first buffer's description
+PASS and the first buffer
+PASS both imported: no memory users
+PASS state: buffer, no memory users
+PASS a process that does not hold it gets no buffer
+PASS a holder copies the buffer
+PASS a process that uses the memory counts again
+PASS unknown usage bits
+PASS only holders set usage
+PASS one of two holds released
+PASS the consumer's last hold released
+PASS the counter follows
+PASS nothing left to release
+PASS the consumer holds the global surface
+PASS the producer's surface is gone with it
+PASS the shared one stays for the consumer
+PASS one surface left
+PASS the ID hint is taken for a new entry
+PASS an ID hint in use is not
+PASS all surfaces gone
+PASS a process holds as many surfaces as the limit allows
+PASS one more is refused
+PASS the refusal made no surface and kept no descriptor
+PASS a surface it holds is held again at the limit
+PASS the limit is the process's own
+PASS a surface that another process made counts too
+PASS a surface held twice and released once is still held
+PASS releasing its last hold makes room
+PASS and only that much room
+PASS a process that is gone starts again with none
+PASS all surfaces gone
+PASS each memory object is its own surface, found again by the other process
+PASS the consumer still holds them all
+PASS none left
+PASS a forgotten memory object makes a new surface
+PASS a dropped surface's memory object is not found under an ID that another one has since taken
+PASS no descriptor leaked
+ALL PASS

@@ -1,0 +1,36 @@
+[ 13%] Built target info-dns
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/auth_none.c.o
+[ 13%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/innetgr.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/auth_unix.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/authunix_prot.c.o
+[ 13%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/setdomainname.c.o
+[ 13%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_domainname.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/bindresvport.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Libinfo/nis.subproj/xdr_domainname.c:70:10: fatal error: 'rpcsvc/yp.h' file not found
+   70 | #include <rpcsvc/yp.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+gmake[2]: *** [src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/build.make:121: src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_domainname.c.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:22727: src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_generic.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_perror.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_raw.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_simple.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_tcp.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_udp.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/get_myaddress.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/getrpcent.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/getrpcport.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_clnt.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_getmaps.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_getport.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_prot.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_prot2.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_rmt.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_wakeup.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_callmsg.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_commondata.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_dtablesize.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_prot.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc.c.o

@@ -1,0 +1,5 @@
+[ 14%] Built target dserver_test_rpc
+[ 28%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/host/process_filesystem_test.cpp.o
+[ 28%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-filesystem.cpp.o
+[ 28%] Linking CXX executable dserver_process_filesystem_test
+[100%] Built target dserver_process_filesystem_test

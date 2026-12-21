@@ -1,0 +1,160 @@
+PASS: native path prerequisite: .
+PASS: native path prerequisite: regular
+PASS: native path prerequisite: link
+PASS: contract control: initial legacy open reads the actual object
+PASS: contract control: published legacy ancestor refusal remains unchanged
+RETAINED_CONTRACT: open=0 access=0
+PASS: new retained contract: untraversed ancestor cannot veto relative data open
+PASS: new retained contract: untraversed ancestor cannot veto relative real-ID access
+PASS: new context retains the managed root as cwd
+PASS: cwd update preserves the selected root
+PASS: copied context update leaves earlier context unchanged
+PASS: regular cwd refuses without replacing output
+PASS: invalid authority cannot replace a context
+PASS: cwd update validates current credentials
+PASS: cwd update requires effective search permission
+PASS: relative data open uses retained cwd
+PASS: explicit dirfd replaces cwd for a relative path
+PASS: absolute pathname ignores an invalid dirfd
+PASS: absolute pathname ignores a regular dirfd
+PASS: relative pathname rejects an invalid dirfd
+PASS: dotdot cannot normalize away a regular dirfd
+PASS: context rejects a reference from another authority
+PASS: relative resolver rejects a foreign dirfd
+PASS: absolute resolver does not inspect an unused foreign dirfd
+PASS: current-parent helper rejects a foreign reference
+PASS: rename does not retarget a retained cwd
+PASS: cwd dotdot uses its current recorded and native parent after rename
+PASS: dirfd dotdot uses the changed parent after rename
+PASS: removed old lexical cwd name is not reused
+PASS: repeated root dotdot stays at the managed root
+PASS: retained cwd open does not recheck an untraversed ancestor
+PASS: retained dirfd open does not recheck an untraversed ancestor
+PASS: relative real-ID access ignores an untraversed ancestor
+PASS: legacy component open retains its explicitly conservative ancestor policy
+PASS: legacy component access retains its conservative ancestor policy
+PASS: absolute traversal still searches every existing prefix directory
+PASS: dotdot followed by a name searches the newly selected parent
+PASS: selecting final dotdot does not search inside its target directory
+PASS: retained cwd has no cached search grant
+PASS: dot still requires current directory search
+PASS: dotdot still requires source directory search
+PASS: removed retained dot still selects the same zero-link directory
+PASS: removed retained directory does not invent child names
+PASS: removed directory parent is explicitly unsupported rather than silently root
+PASS: unsupported orphan traversal does not poison the authority
+PASS: slash-only resolution does not add a root search requirement
+PASS: explicit root dot searches root
+PASS: root clamping does not bypass explicit dotdot search
+PASS: slash-only resolution still validates credentials
+PASS: context and selection ownership prevents premature orderly close
+PASS: released contexts permit verified orderly close
+filesystem_path_context: 50/50 controls passed
+PASS: native path prerequisite: .
+PASS: native path prerequisite: regular
+PASS: native path prerequisite: link
+PASS: language-only empty symlink target returns ENOENT without output change
+PASS: language-only embedded NUL target cannot produce a different interpreted name
+PASS: language-only invalid suffix offset refuses
+PASS: language substitution preserves root and slash semantics
+PASS: language substitution permits exactly the component path budget
+PASS: language substitution checks target plus remaining suffix before publication
+PASS: dot and dotdot are evaluated in traversal order
+PASS: slash runs retain the single managed-root interpretation
+PASS: relative and absolute final links open actual selected data
+PASS: relative symlink is based at its containing directory
+PASS: absolute symlink resets to retained managed root
+PASS: slash-only symlink targets preserve following components
+PASS: final no-follow still follows a prefix symlink
+PASS: dotdot cannot erase a nondirectory prefix
+PASS: dotdot cannot erase a missing prefix
+PASS: dotdot cannot erase a denied existing ancestor
+PASS: exact-byte name policy does not infer case folding
+PASS: host-export spelling is an ordinary recorded name
+PASS: absolute links cannot select native host paths
+PASS: no compatibility prefix bypass is added
+PASS: trailing slash follows directory symlink for final policy 0
+PASS: trailing slash accepts a direct directory for final policy 0
+PASS: trailing slash refuses a regular file for final policy 0
+PASS: trailing slash refuses link-to-file for final policy 0
+PASS: trailing slash refuses dangling link for final policy 0
+PASS: trailing slash follows directory symlink for final policy 1
+PASS: trailing slash accepts a direct directory for final policy 1
+PASS: trailing slash refuses a regular file for final policy 1
+PASS: trailing slash refuses link-to-file for final policy 1
+PASS: trailing slash refuses dangling link for final policy 1
+PASS: trailing slash follows directory symlink for final policy 2
+PASS: trailing slash accepts a direct directory for final policy 2
+PASS: trailing slash refuses a regular file for final policy 2
+PASS: trailing slash refuses link-to-file for final policy 2
+PASS: trailing slash refuses dangling link for final policy 2
+PASS: retain policy selects the final symlink itself
+PASS: reject policy reports ELOOP for a final symlink
+PASS: literal-link selection does not fabricate regular data access
+PASS: readlink returns literal selected target contents
+PASS: readlink trailing slash selects a directory and preserves output on refusal
+PASS: readlink of regular data refuses
+PASS: self and multi-object link loops terminate with ELOOP
+PASS: exactly forty symlink follows can select actual data
+PASS: forty-one symlink follows refuse
+PASS: expanded components obey the name bound
+PASS: native symlink target plus pending suffix obeys the expansion budget
+PASS: exactly 4096 input bytes are admitted by the development bound
+PASS: 4097 input bytes refuse before traversal
+PASS: 255-byte native component selects data
+PASS: 256-byte component refuses without truncation
+PASS: empty pathname refuses without replacing selected output
+PASS: embedded pathname NUL is rejected by the internal string interface
+PASS: unknown final-link policy refuses
+PASS: unknown missing-leaf policy refuses
+PASS: unknown credential basis refuses
+PASS: selected data open validates its access mode
+PASS: authority retained search also rejects an invalid basis
+PASS: named lookup cannot bypass the dedicated parent traversal helper
+PASS: path component does not activate production authority
+PASS: access uses real credentials through symlink prefixes and final object
+PASS: data open uses effective credentials through the same link
+PASS: effective-only path opens actual data
+PASS: real-ID access cannot borrow an effective search grant
+PASS: supplementary group grants apply at prefix and final selection
+PASS: group permission is rechecked for each credential snapshot
+PASS: owner class does not fall through to permissive other bits
+PASS: other class works for a different user
+PASS: unknown access mask refuses
+PASS: credential input validation covers field 0
+PASS: credential input validation covers field 1
+PASS: credential input validation covers field 2
+PASS: credential input validation covers field 3
+PASS: credential input validation covers field 4
+PASS: credential input validation covers field 5
+PASS: openSelected refuses a changed leaf and leaves the output reference alone
+PASS: resolution retains the original identity after managed replacement
+PASS: old admitted data and new named data remain distinct native objects
+PASS: retained data writes cannot retarget the replacement name
+PASS: ordinary managed replacement refusal does not poison authority
+PASS: openSelected rechecks final permissions instead of using selection as a grant
+PASS: retained access rechecks final permissions
+PASS: resolved data writes and truncate use actual native data and revision accounting
+PASS: missing-final selection returns a retained parent and exact leaf
+PASS: general missing-leaf selection composes with actual authority creation and data operations
+PASS: missing-final allowance never skips a missing ancestor
+PASS: missing-final allowance does not erase an explicit trailing dot
+PASS: follow policy selects a missing link target rather than the link name
+PASS: retain policy preserves an existing dangling final link
+PASS: ordinary missing-final allowance cannot create a nondirectory through trailing slash
+PASS: directory-creation selection preserves trailing slash requirement
+PASS: directory selection composes with an actual native directory create
+PASS: missing-final selection does not grant parent write permission
+PASS: refused creation leaves the native namespace unchanged
+PASS: retained access rejects a foreign object
+PASS: selected open rejects an expected object from another authority
+PASS: readonly volume still permits resolved data reads
+PASS: resolved access preserves readonly refusal
+PASS: resolved writable open preserves readonly refusal
+PASS: readonly missing selection is not mutation authorization
+PASS: recorded mutation fault remains a real authority refusal
+PASS: slash-only resolution cannot use poisoned authority
+PASS: named resolution cannot use poisoned authority
+PASS: retained directory helper preserves withdrawal
+PASS: path consumers preserve poisoned read refusal
+filesystem_path_resolver: 107/107 controls passed

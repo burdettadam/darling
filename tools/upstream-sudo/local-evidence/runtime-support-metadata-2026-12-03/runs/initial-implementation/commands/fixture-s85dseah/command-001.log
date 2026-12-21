@@ -1,0 +1,15 @@
+[ 10%] Building C object CMakeFiles/Versioned.dir/fixture.c.o
+[ 20%] Building C object CMakeFiles/Versioned_A.dir/fixture.c.o
+[ 30%] Linking C shared library Versioned
+[ 40%] Linking C shared library Versioned
+[ 40%] Built target Versioned_A
+[ 40%] Built target Versioned
+[ 50%] Building C object CMakeFiles/Mobile.dir/fixture.c.o
+[ 60%] Building C object CMakeFiles/Custom.dir/fixture.c.o
+[ 70%] Linking C shared library Mobile
+[ 70%] Built target Mobile
+[ 80%] Building C object CMakeFiles/Excluded.dir/fixture.c.o
+[ 90%] Linking C shared library Custom
+[100%] Linking C shared library Excluded
+[100%] Built target Custom
+[100%] Built target Excluded

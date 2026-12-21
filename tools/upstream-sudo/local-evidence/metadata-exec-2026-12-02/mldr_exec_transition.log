@@ -1,0 +1,125 @@
+mldr: managed exec is missing its process lifetime pipe
+Failed to complete exec transition with darlingserver
+Failed to tell darlingserver about our dyld info
+Failed to tell darlingserver about our executable path
+Failed to tell darlingserver about our executable UUID
+Failed to checkin with darlingserver
+Failed to checkin with darlingserver
+Failed to checkin with darlingserver
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+PASS: initial registration sends its lifetime reader before version negotiation
+PASS: initial check-in failure stops before version negotiation
+PASS: initial registration rejects an unmatched server version
+PASS: managed check-in negotiates before sending the exact operation tuple
+PASS: managed version mismatch sends no new call and has no legacy fallback
+PASS: known-RPC transport failure is preserved without a new call
+PASS: managed begin rejection preserves the error and never falls back
+PASS: initial launch keeps legacy registration and never completes an exec attempt
+PASS: managed completion follows loading, real stack construction and per-image metadata
+PASS: carrier is absent from native and original environments and the actual guest stack
+PASS: managed pidfd lifetime requires no inherited pipe or replacement pipe
+PASS: separate native environ preserves ordinary strings while removing a final carrier
+PASS: middle carrier removal preserves subsequent native environment addresses
+PASS: legacy-kernel initial launch delivers its created lifetime reader first
+PASS: managed legacy-kernel launch rejects a missing writer without inventing a lifetime
+PASS: managed legacy-kernel launch preserves its inherited writer through placement
+PASS: completion rejection terminates the replacement before guest code
+PASS: load, stack or image-metadata failure cannot complete or enter guest code
+PASS: load, stack or image-metadata failure cannot complete or enter guest code
+PASS: load, stack or image-metadata failure cannot complete or enter guest code
+PASS: load, stack or image-metadata failure cannot complete or enter guest code
+PASS: load, stack or image-metadata failure cannot complete or enter guest code
+PASS: load, stack or image-metadata failure cannot complete or enter guest code
+PASS: managed check-in rejection cannot enter loading completion or guest code
+PASS: unmatched protocol cannot send new exec calls or run the managed image
+PASS: version-query failure has no managed fallback
+PASS: malformed carrier is rejected before loader registration or mapping
+PASS: malformed carrier is rejected before loader registration or mapping
+PASS: malformed carrier is rejected before loader registration or mapping
+PASS: malformed carrier is rejected before loader registration or mapping
+PASS: malformed carrier is rejected before loader registration or mapping
+PASS: malformed carrier is rejected before loader registration or mapping
+PASS: malformed carrier is rejected before loader registration or mapping
+PASS: malformed carrier is rejected before loader registration or mapping
+PASS: duplicate original carriers cannot be hidden by getenv
+PASS: maximum uint64 identities reach begin and completion unchanged
+PASS: similar ordinary variable names are preserved without selecting managed exec
+PASS: layout retry retains the exact carrier before registration and after returning failure
+PASS: architecture re-exec carries the exact operation before registration
+PASS: malformed image descriptor is rejected before loading or registration
+PASS: malformed image descriptor is rejected before loading or registration
+PASS: malformed image descriptor is rejected before loading or registration
+PASS: malformed image descriptor is rejected before loading or registration
+PASS: malformed image descriptor is rejected before loading or registration
+PASS: malformed image descriptor is rejected before loading or registration
+PASS: malformed image descriptor is rejected before loading or registration
+PASS: malformed image descriptor is rejected before loading or registration
+PASS: malformed image descriptor is rejected before loading or registration
+PASS: an image descriptor without an exec tuple cannot select initial launch
+PASS: duplicate image descriptor fields are rejected using the original environment
+PASS: canonical image descriptor bounds reach check-in and are removed from all environments
+PASS: canonical image descriptor bounds reach check-in and are removed from all environments
+PASS: separate environment arrays remove both middle private fields without moving surviving strings
+PASS: a similarly named image variable does not select a descriptor handoff
+PASS: returning layout retry preserves the exact tuple and image descriptor fields
+PASS: architecture re-exec preserves the image descriptor before registration
+PASS: native thread teardown supplies null exec outputs and preserves its exit route
+PASS: native thread teardown supplies null exec outputs and preserves its exit route
+PASS: native thread teardown supplies null exec outputs and preserves its exit route
+PASS: native thread teardown supplies null exec outputs and preserves its exit route
+PASS: actual native loader retry preserves the tuple and unlinked readable source and stops at its budget
+loader exec checks=61 failures=0
+mldr: invalid inherited executable descriptor
+mldr: invalid inherited executable descriptor
+mldr: invalid inherited executable descriptor
+mldr: invalid inherited executable descriptor
+mldr: invalid inherited executable descriptor
+Cannot read the file header of /tmp/darling-loader-exec-g66hbmls/source-15.
+PASS: actual loader consumes the original source after normalizing its classification offset
+PASS: bound thin-image loading never opens the diagnostic pathname
+PASS: successful outer load closes its original source exactly once
+PASS: source ownership slot is retired without changing the managed route
+PASS: closed source number can be reused by an independent live descriptor
+PASS: rename-style pathname replacement and last unlink cannot replace the held main image
+PASS: unlinked original ownership is released once after loading
+PASS: actual fat selector uses the retained whole file and passes its selected slice offset
+PASS: fat-file loading releases the original whole-file reference once
+PASS: thin 32-bit selection requests architecture retry without reopening the source
+PASS: architecture retry retains the inherited source for the replacement loader
+PASS: initial and descriptor-free script routes retain their pathname open
+PASS: path-route ownership does not consume an unrelated caller descriptor
+PASS: recursive dyld loading opens its separate path while retaining the original main source
+PASS: dyld completion does not close the main source before the outer load finishes
+PASS: actual code-signing gate receives the retained original image source
+PASS: ordinary pinned-source mapping still observes permitted content mutation
+PASS: snapshot selection neither relabels nor leaks the separately owned original source
+PASS: actual code-signing gate receives the retained original image source
+PASS: enforce preserves a distinct sealed mapping snapshot after a permitted source write
+PASS: snapshot selection neither relabels nor leaks the separately owned original source
+PASS: invalid, writable, path-only or nonregular source fails without pathname fallback
+PASS: invalid, writable, path-only or nonregular source fails without pathname fallback
+PASS: invalid, writable, path-only or nonregular source fails without pathname fallback
+PASS: invalid, writable, path-only or nonregular source fails without pathname fallback
+PASS: invalid, writable, path-only or nonregular source fails without pathname fallback
+PASS: source read failure cannot recover by opening the diagnostic path
+PASS: descriptor zero is consumed as an owned source and closed exactly once
+loader image checks=28 failures=0

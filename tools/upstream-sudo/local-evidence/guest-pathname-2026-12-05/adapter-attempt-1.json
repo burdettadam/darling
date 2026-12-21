@@ -1,0 +1,10 @@
+{
+  "command": [
+    "sh",
+    "darling/tests/readonly-descriptor/run-host.sh",
+    "/workspace/scratch/d4481a4cc653/darling/src/external/darlingserver"
+  ],
+  "baseline_commit": "2c536a0321dc5a6cbb997212bccdaee1666d585c",
+  "returncode": 1,
+  "seconds": 0.533
+}

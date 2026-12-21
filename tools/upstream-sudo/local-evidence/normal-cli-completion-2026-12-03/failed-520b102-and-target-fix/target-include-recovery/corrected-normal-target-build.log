@@ -1,0 +1,18 @@
+Built target dserver_test_rpc
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/host/process_filesystem_test.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/process-filesystem.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-process-state.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-path-resolver.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-path-context.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-authority.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-records.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/utility.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/image-generation.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/guest-metadata.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/startup-directories.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/protected-installation.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-object.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/readable-object.cpp.o
+Building C object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/duct-tape/src/task-credentials.c.o
+Linking CXX executable dserver_process_filesystem_test
+Built target dserver_process_filesystem_test

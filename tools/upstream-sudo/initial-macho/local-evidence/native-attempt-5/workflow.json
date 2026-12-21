@@ -1,0 +1,89 @@
+{
+  "repository": "burdettadam/darling",
+  "workflow": "Initial Mach-O bootstrap on Linux 7.3",
+  "run_id": 47501638776,
+  "run_attempt": 1,
+  "head_branch": "test/sudo-initial-macho-linux73",
+  "head_sha": "1b4c9af3c257840072ab0eaf3c92b25ddd612860",
+  "head_tree": "31312c7c3c8842647bf6535619a4ae165465a462",
+  "server_commit": "64388d5dbba57438e75cb25397245da0fefca998",
+  "server_tree": "9dcfea33f3ba6ffb23d117b5c13c745811549432",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "push",
+  "created_at": "2026-12-05T08:56:31Z",
+  "updated_at": "2026-12-05T09:17:01Z",
+  "html_url": "https://github.com/burdettadam/darling/actions/runs/47501638776",
+  "jobs": [
+    {
+      "id": 145616771581,
+      "name": "linux73_initial_macho",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47501638776,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Prepare production core dependencies and fixed VM tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Materialize exact recursive core source and LFS inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check initial image contracts and selected native controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build source-bound mldr dyld libSystem and owned policy caller",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run selected native startup and initial Mach-O execution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Preserve source build and initial execution evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ]
+}

@@ -85,6 +85,8 @@ static void testLoginName(void)
 	CHECK(launcherPickLoginName(NULL, "", true, "", true, "") == NULL);
 }
 
+static int openProc(pid_t pid);
+
 static void testDescendants(void)
 {
 	// parent -> child -> grandchild, and an unrelated process (this one's other child)
@@ -134,9 +136,17 @@ static void testDescendants(void)
 	CHECK(launcherCollectDescendants("/proc", other, pids, 16) == 0);
 	CHECK(launcherCollectDescendants("/nonexistent-proc", 1, pids, 16) == -1);
 
+	int snapshot[] = {openProc(child), openProc(grandchild), openProc(other)};
+	CHECK(snapshot[0] >= 0 && snapshot[1] >= 0 && snapshot[2] >= 0);
 	kill(grandchild, SIGKILL);
 	kill(child, SIGKILL);
+	CHECK(launcherWaitForDescendants(snapshot, 2, 1000));
+	CHECK(!launcherWaitForDescendants(snapshot, 3, 0));
 	kill(other, SIGKILL);
+	CHECK(launcherWaitForDescendants(snapshot, 3, 1000));
+	for (int i = 0; i < 3; i++)
+		if (snapshot[i] >= 0)
+			close(snapshot[i]);
 	waitpid(child, NULL, 0);
 	waitpid(other, NULL, 0);
 }
@@ -222,6 +232,20 @@ static void testNextFsMode(void)
 	CHECK(launcherNextFsMode("copy", false) == NULL);
 }
 
+// The setting rule `darling status` reports the reason with, and that the mode selection uses.
+static void testSettingEnabled(void)
+{
+	CHECK(launcherSettingEnabled("1"));
+	CHECK(launcherSettingEnabled("true"));
+	CHECK(launcherSettingEnabled("True"));
+	CHECK(!launcherSettingEnabled("0"));
+	CHECK(!launcherSettingEnabled(""));
+	CHECK(!launcherSettingEnabled(NULL));
+	CHECK(launcherSelectMode(false, "1", "1", false) == LAUNCHER_MODE_NONROOT);
+	CHECK(launcherSelectMode(false, "0", "1", false) == LAUNCHER_MODE_ROOTLESS);
+	CHECK(launcherSelectMode(false, "nonsense", "nonsense", true) == LAUNCHER_MODE_NONROOT);
+}
+
 int main(void)
 {
 	testPrivilege();
@@ -231,6 +255,7 @@ int main(void)
 	testNextFsMode();
 	testDescendants();
 	testServerMode();
+	testSettingEnabled();
 	if (g_failures == 0)
 		printf("all passed\n");
 	return g_failures != 0;

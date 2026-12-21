@@ -1,0 +1,204 @@
+{
+  "composed_drivers": 14,
+  "composed_report": "report.json",
+  "composed_source_objects": 850,
+  "composed_source_stable": true,
+  "files": {
+    "darlingserver_call_fork_checkin.log": {
+      "bytes": 921,
+      "sha256": "4862969e5910aadaaf5608da4c12b55889786d70a04cbb8af2789bffd3ea7559"
+    },
+    "darlingserver_exec_attempts.log": {
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    "darlingserver_exec_protocol_transport.log": {
+      "bytes": 11955,
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea"
+    },
+    "darlingserver_filesystem_object.log": {
+      "bytes": 2273,
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f"
+    },
+    "darlingserver_guest_metadata.log": {
+      "bytes": 11373,
+      "sha256": "c6bc75d17eb2df557331a932b5b30afe3151eeb366c9cb5f8af453d00656067f"
+    },
+    "darlingserver_process_fork_architecture.log": {
+      "bytes": 1893,
+      "sha256": "726de2d770c465906eab90957f1f1f05cb7dbd3752e2e828951beb3dd5525cc0"
+    },
+    "darlingserver_registry.log": {
+      "bytes": 4607,
+      "sha256": "5ac5406364d7fca9897ac9a508df029145b16413257b2e82259087ce9807adac"
+    },
+    "darlingserver_startup_directories.log": {
+      "bytes": 4766,
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad"
+    },
+    "guest-metadata-membership-asan.json": {
+      "bytes": 2115,
+      "sha256": "2010c03f1f16cca4446a17ef25b2370f4e5c73a11e87d7733868ea1eda2653c3"
+    },
+    "guest-metadata-membership-asan.log": {
+      "bytes": 11373,
+      "sha256": "c6bc75d17eb2df557331a932b5b30afe3151eeb366c9cb5f8af453d00656067f"
+    },
+    "guest-metadata-membership.json": {
+      "bytes": 2028,
+      "sha256": "47d87f1c605d513a616fbf021cb3c6518c9ef02339f5ded31ed7888ecc9a36bc"
+    },
+    "guest-metadata-membership.log": {
+      "bytes": 11373,
+      "sha256": "c6bc75d17eb2df557331a932b5b30afe3151eeb366c9cb5f8af453d00656067f"
+    },
+    "held-operations-acceptance.log": {
+      "bytes": 604,
+      "sha256": "b19d5b64f7dcf4a0b032521a4e8cde10eb7f11660059a6a3ea8c2a2be582cdea"
+    },
+    "metadata-mutations-asan.log": {
+      "bytes": 43,
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938"
+    },
+    "metadata-mutations-baseline.log": {
+      "bytes": 1653,
+      "sha256": "3e0ea58985d3e6a091761a6e5d0d37ee10bf3fef741eac7e501bb5a25e24da9a"
+    },
+    "metadata-mutations-ctest.log": {
+      "bytes": 929,
+      "sha256": "ec0dc27406f3153bee2f1f04c454e1332dfbc42cd0b8dc720f6d8678009ed694"
+    },
+    "metadata-mutations-shared-path.log": {
+      "bytes": 85,
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    "mldr_exec_transition.log": {
+      "bytes": 8838,
+      "sha256": "1fa9a511eaec38caa4694f7b072827504126d2170e9f19d41a096c3dc87834b8"
+    },
+    "mldr_xnu_exec_transition.log": {
+      "bytes": 11810,
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    "process-fd-baseline-call_fork_checkin.log": {
+      "bytes": 925,
+      "sha256": "d5f085f653705b8514db6b5ca45dd5e6b1fb59a44ec2556a2928f5c896dc6fd1"
+    },
+    "process-fd-baseline-process_fork_architecture.log": {
+      "bytes": 1897,
+      "sha256": "22f59a20854c4918c698bdb614feaf2a6d0df7db4c1946be2779617c76ee64da"
+    },
+    "process-fd-baseline.json": {
+      "bytes": 1643,
+      "sha256": "42d40375ba3bf8158afc80e5ec6e75a962d10abf97f564f29f456fe1dc2df0d6"
+    },
+    "process-fd-call_body_validation.log": {
+      "bytes": 7135,
+      "sha256": "d6006182f9d306ddbbf4c0ff79bfee1d77e52e0cf22a232b88da21ae8c85c3b0"
+    },
+    "process-fd-call_fork_checkin.log": {
+      "bytes": 921,
+      "sha256": "4862969e5910aadaaf5608da4c12b55889786d70a04cbb8af2789bffd3ea7559"
+    },
+    "process-fd-call_peer_uid.log": {
+      "bytes": 370,
+      "sha256": "503c5e9640538dc362baa4fbcdc814519687e87bd30102473a08a76fd0d97b21"
+    },
+    "process-fd-call_pid_order.log": {
+      "bytes": 403,
+      "sha256": "865b5db1f4267eeae2375c45ac23f616145b4dc5befb0a129d8cbb7fc0bebe68"
+    },
+    "process-fd-call_push_reply_pipe.log": {
+      "bytes": 582,
+      "sha256": "415348390974122c6df942ca37c4b86533950e68a08bd3dc79f1c2f18b23440b"
+    },
+    "process-fd-call_refused_pending.log": {
+      "bytes": 340,
+      "sha256": "01b8635b54f1f2c5400fedd605bf0e8fd632c8bdd3f18a5cd8c948ca8581a468"
+    },
+    "process-fd-call_sigprocess_legacy.log": {
+      "bytes": 211,
+      "sha256": "c34aea471883da25d8a880eeb151460e7890b9b0fbbcc736e5bea618361948fd"
+    },
+    "process-fd-call_thread_owner.log": {
+      "bytes": 481,
+      "sha256": "4260ecd47ba45e871ff57f9d269af5b476252df5dd7efc6400eaa44d6e57380b"
+    },
+    "process-fd-current.json": {
+      "bytes": 7938,
+      "sha256": "f033a10052412efdfa2a1f4896b5a5a30f53ad5187165cb07d0d7e17798ee09f"
+    },
+    "process-fd-process_fork_architecture.log": {
+      "bytes": 1893,
+      "sha256": "726de2d770c465906eab90957f1f1f05cb7dbd3752e2e828951beb3dd5525cc0"
+    },
+    "registry-baseline-source.json": {
+      "bytes": 118,
+      "sha256": "003850ad0b10642143762f3805d9d5fbd9915ac935699e3882d8c4991bd88b92"
+    },
+    "registry-baseline.json": {
+      "bytes": 786,
+      "sha256": "cbfc6c2531f5baedccb4cf5b6704cf0e73923c159d3201536736b3fb02225ecd"
+    },
+    "registry-baseline.log": {
+      "bytes": 4712,
+      "sha256": "9b9bf0d0a0296a94437463df16cc8c686b065fa929c5ab83adab5671a76423a0"
+    },
+    "registry-cmake.json": {
+      "bytes": 2174,
+      "sha256": "2ab2bcd13b7f4634ecdc1216cf56fb58161922e474c83950405dd8b873ddbbe5"
+    },
+    "registry-cmake.log": {
+      "bytes": 1184,
+      "sha256": "0aae4e3ad95fe68feb024069bce2d2d7d4aa3fd28e538d2592437ca4d73e6080"
+    },
+    "registry-ctest.log": {
+      "bytes": 5389,
+      "sha256": "4b48cef74b3a1c0ad5d41df683b4afdf25153d2c12f5d09f6552d890fed006c9"
+    },
+    "registry-current-asan.json": {
+      "bytes": 1806,
+      "sha256": "925c3d39bd7db87fecce000dc740975ef0cce1a222bfc78eb8ad7b0aef5a54a8"
+    },
+    "registry-current-asan.log": {
+      "bytes": 4607,
+      "sha256": "5ac5406364d7fca9897ac9a508df029145b16413257b2e82259087ce9807adac"
+    },
+    "report.json": {
+      "bytes": 11241,
+      "sha256": "1484178738dcede336318676f75bb6bc18330ad90fd1c19582e849797bc8d1f5"
+    },
+    "sources-after.json": {
+      "bytes": 183085,
+      "sha256": "bbcf01d10c0411161f6bdb407be3a109dc9f3b159c663d3ccc882a175c8c8448"
+    },
+    "sources-before.json": {
+      "bytes": 183085,
+      "sha256": "bbcf01d10c0411161f6bdb407be3a109dc9f3b159c663d3ccc882a175c8c8448"
+    },
+    "xnu_getattrlist_basic_metadata.log": {
+      "bytes": 188,
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f"
+    },
+    "xnu_metadata_mutations.log": {
+      "bytes": 43,
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938"
+    },
+    "xnu_shared_path_operations.log": {
+      "bytes": 85,
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    "xnu_vchroot_object_metadata.log": {
+      "bytes": 26383,
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    }
+  },
+  "format": 1,
+  "guest_qualification": false,
+  "notes": [
+    "The Registry sanitizer receipt predates unrelated shared driver/CMake edits for FD ownership; its Registry implementation/fixture remain unchanged. The composed run and CTest registration use the final files.",
+    "Historical failed regression comparisons do not count toward current passing gates.",
+    "Sanitizer logs and CTest records are supplemental to the composed before/after source manifests."
+  ],
+  "scope": "Composed ordinary local controls and separately retained component evidence; no guest execution"
+}

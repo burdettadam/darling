@@ -1,0 +1,36 @@
+[
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.py",
+    "before": {
+      "path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.py",
+      "mode": "0o644",
+      "symlink": false,
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    "after": {
+      "path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.py",
+      "mode": "0o644",
+      "symlink": false,
+      "bytes": 15161,
+      "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d"
+    }
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+    "before": {
+      "path": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+      "mode": "0o644",
+      "symlink": false,
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    "after": {
+      "path": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+      "mode": "0o644",
+      "symlink": false,
+      "bytes": 49228,
+      "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9"
+    }
+  }
+]

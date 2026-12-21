@@ -1,0 +1,59 @@
+{
+  "source_evidence_directory": "/workspace/scratch/79e0bb195ad2/normal-cli-e65a6e6",
+  "source_summary_file": "final-integration-summary.json",
+  "source_summary_sha256": "8c859ff96e56395b30d80427fcf9e3c2b7e209e5516f41fde6613ca83387e0ca",
+  "all_full_evidence_digests_verified": 25,
+  "copied_files": {
+    "final-results.json": {
+      "source_file": "final-integration-summary.json",
+      "bytes": 15222,
+      "sha256": "8c859ff96e56395b30d80427fcf9e3c2b7e209e5516f41fde6613ca83387e0ca"
+    },
+    "affected-ctest.json": {
+      "source_file": "affected-ctest.json",
+      "bytes": 4946,
+      "sha256": "2884fdf2e6db72b1fce2122b2e6649c8f7c2b20385138a80735bb2038d9e2bf3"
+    },
+    "affected-ctest.log": {
+      "source_file": "affected-ctest.log",
+      "bytes": 1321,
+      "sha256": "858e4a32de029dcef1e20ff423e066168733872f67a373e01a61a33a6117b77a"
+    },
+    "configure-receipt.json": {
+      "source_file": "configure-1.json",
+      "bytes": 2503,
+      "sha256": "838d35d0216f44a3106e8c3becfcdb5d92a11510c6f15929429bdab20974880f"
+    },
+    "build-receipt.json": {
+      "source_file": "full-normal-cli-e65a6e6-attempt-1.json",
+      "bytes": 3352,
+      "sha256": "42a4758fe0cbc970beeebcca823acb1b113441d881ecb830787c944848865bc1"
+    },
+    "install-receipt.json": {
+      "source_file": "stage-normal-cli-e65a6e6-attempt-1.json",
+      "bytes": 2198,
+      "sha256": "7da5c9149b7ab0ab4048a258e3d09035ddb5033c15057a8d722e02a4e9858302"
+    },
+    "stage-delta-from-a7eac2a.json": {
+      "source_file": "stage-delta-from-a7eac2a.json",
+      "bytes": 1287,
+      "sha256": "340b22e8ee63e1306774661f63867c4f5ee26222576374c4971296b24d6469e3"
+    },
+    "authored-delta-from-a7eac2a.json": {
+      "source_file": "authored-delta-from-a7eac2a.json",
+      "bytes": 8698,
+      "sha256": "e5bc8621fc34eeac127585be534d29b45a3e5133d4aaedfa21407999d23b83fd"
+    },
+    "preservation-and-pins.json": {
+      "source_file": "post-stage-preservation-and-pins.json",
+      "bytes": 1946,
+      "sha256": "2d2c8d9be54b2a94503040233651248c13919abec3e16c0b6b4ebe645782a744"
+    },
+    "pcre-worktree-reclamation.json": {
+      "source_file": "pcre-worktree-reclamation.json",
+      "bytes": 814,
+      "sha256": "2777c4e529f086213842772c6af282bb33231fe6bbe502bb0e4efeca55e942c2"
+    }
+  },
+  "large_local_evidence": "Resolve final-results.json full_evidence filenames against source_evidence_directory. Large successful logs, inventories and file-api snapshot remain there; complete previous failures are in their separate committed checkpoints."
+}

@@ -27,6 +27,10 @@ NSString *const AVAssetExportPresetLowQuality = @"AVAssetExportPresetLowQuality"
 // name, as for the three presets above (black-box observation).
 // Test: tests/src/avfoundation_constants.m
 NSString *const AVAssetExportPresetAppleM4A = @"AVAssetExportPresetAppleM4A";
+// The documentation gives no string value for this preset; macOS 26.7.3 and 10.14.4 report the symbol name, as for
+// AVAssetExportPresetAppleM4A and the three quality presets above (black-box observation).
+// Test: tests/src/avfoundation_constants.m
+NSString *const AVAssetExportPresetAppleM4V720pHD = @"AVAssetExportPresetAppleM4V720pHD";
 NSString *const AVCaptureDeviceWasConnectedNotification = @"AVCaptureDeviceWasConnectedNotification";
 NSString *const AVCaptureDeviceWasDisconnectedNotification = @"AVCaptureDeviceWasDisconnectedNotification";
 NSString *const AVCaptureSessionDidStartRunningNotification = @"AVCaptureSessionDidStartRunningNotification";
@@ -60,6 +64,9 @@ NSString *const AVPlayerItemTimeJumpedNotification = @"AVPlayerItemTimeJumpedNot
 NSNotificationName const AVSampleBufferAudioRendererWasFlushedAutomaticallyNotification = @"AVSampleBufferAudioRendererWasFlushedAutomaticallyNotification";
 NSString *const AVSampleRateKey = @"AVSampleRateKey";
 NSString *const AVURLAssetPreferPreciseDurationAndTimingKey = @"AVURLAssetPreferPreciseDurationAndTimingKey";
+// The header gives no string value; the symbol name is used, as for the keys above.
+// Test: tests/src/avf_gaps.m
+NSString *const AVURLAssetShouldParseExternalSphericalTagsKey = @"AVURLAssetShouldParseExternalSphericalTagsKey";
 NSString *const AVVideoAverageBitRateKey = @"AverageBitRate";
 NSString *const AVVideoCodecAppleProRes422 = @"apcn";
 NSString *const AVVideoCodecAppleProRes4444 = @"ap4h";
@@ -74,14 +81,19 @@ NSString *const AVVideoCodecTypeAppleProRes422Proxy = @"apco";
 NSString *const AVVideoTransferFunction_IEC_sRGB = @"IEC_sRGB";
 NSString *const AVVideoTransferFunction_Linear = @"Linear";
 NSString *const AVAssetImageGeneratorDynamicRangePolicyMatchSource = @"MatchSource";
+// GUESS (not in the public headers, not observed): the string values, taken from the symbol names.
+AVAssetImageGeneratorApertureMode const AVAssetImageGeneratorApertureModeCleanAperture = @"AVAssetImageGeneratorApertureModeCleanAperture";
+AVAssetImageGeneratorApertureMode const AVAssetImageGeneratorApertureModeProductionAperture = @"AVAssetImageGeneratorApertureModeProductionAperture";
+AVAssetImageGeneratorApertureMode const AVAssetImageGeneratorApertureModeEncodedPixels = @"AVAssetImageGeneratorApertureModeEncodedPixels";
 NSString *const AVVideoCompressionPropertiesKey = @"AVVideoCompressionPropertiesKey";
 NSString *const AVVideoHeightKey = @"AVVideoHeightKey";
 NSString *const AVVideoMaxKeyFrameIntervalKey = @"MaxKeyFrameInterval";
+// Matches the encoder setting reported by macOS 26.7.3.
+NSString *const AVVideoExpectedSourceFrameRateKey = @"ExpectedFrameRate";
 NSString *const AVVideoWidthKey = @"AVVideoWidthKey";
 
-// Video output settings keys and values written by AVAssetWriterInput clients. The strings are the names the
-// public SDK headers document for the keys; they have not been compared with a Mac yet
-// (gp-tools/mac-probe-constants-request.md in the gopro-run notes lists the probe).
+// Video output settings keys and values written by AVAssetWriterInput clients.
+// Values observed on macOS 26.1 (Build 25B78) via black-box inspection.
 // Test: tests/src/avfoundation_video_settings.m
 NSString *const AVVideoCodecTypeH264 = @"avc1";
 NSString *const AVVideoCodecTypeHEVC = @"hvc1";
@@ -90,7 +102,7 @@ NSString *const AVVideoCodecTypeAppleProRes4444 = @"ap4h";
 NSString *const AVVideoProfileLevelKey = @"ProfileLevel";
 NSString *const AVVideoProfileLevelH264HighAutoLevel = @"H264_High_AutoLevel";
 NSString *const AVVideoAllowFrameReorderingKey = @"AllowFrameReordering";
-NSString *const AVVideoColorPropertiesKey = @"ColorProperties";
+NSString *const AVVideoColorPropertiesKey = @"AVVideoColorPropertiesKey";
 NSString *const AVVideoColorPrimariesKey = @"ColorPrimaries";
 NSString *const AVVideoColorPrimaries_ITU_R_709_2 = @"ITU_R_709_2";
 NSString *const AVVideoColorPrimaries_EBU_3213 = @"EBU_3213";
@@ -107,14 +119,14 @@ NSString *const AVVideoYCbCrMatrix_ITU_R_709_2 = @"ITU_R_709_2";
 NSString *const AVVideoYCbCrMatrix_ITU_R_601_4 = @"ITU_R_601_4";
 NSString *const AVVideoYCbCrMatrix_SMPTE_240M_1995 = @"SMPTE_240M_1995";
 NSString *const AVVideoYCbCrMatrix_ITU_R_2020 = @"ITU_R_2020";
-NSString *const AVVideoPixelAspectRatioKey = @"PixelAspectRatio";
-NSString *const AVVideoPixelAspectRatioHorizontalSpacingKey = @"HorizontalSpacing";
-NSString *const AVVideoPixelAspectRatioVerticalSpacingKey = @"VerticalSpacing";
-NSString *const AVVideoCleanApertureKey = @"CleanAperture";
-NSString *const AVVideoCleanApertureWidthKey = @"Width";
-NSString *const AVVideoCleanApertureHeightKey = @"Height";
-NSString *const AVVideoCleanApertureHorizontalOffsetKey = @"HorizontalOffset";
-NSString *const AVVideoCleanApertureVerticalOffsetKey = @"VerticalOffset";
+NSString *const AVVideoPixelAspectRatioKey = @"AVVideoPixelAspectRatioKey";
+NSString *const AVVideoPixelAspectRatioHorizontalSpacingKey = @"AVVideoPixelAspectRatioHorizontalSpacingKey";
+NSString *const AVVideoPixelAspectRatioVerticalSpacingKey = @"AVVideoPixelAspectRatioVerticalSpacingKey";
+NSString *const AVVideoCleanApertureKey = @"AVVideoCleanApertureKey";
+NSString *const AVVideoCleanApertureWidthKey = @"AVVideoCleanApertureWidthKey";
+NSString *const AVVideoCleanApertureHeightKey = @"AVVideoCleanApertureHeightKey";
+NSString *const AVVideoCleanApertureHorizontalOffsetKey = @"AVVideoCleanApertureHorizontalOffsetKey";
+NSString *const AVVideoCleanApertureVerticalOffsetKey = @"AVVideoCleanApertureVerticalOffsetKey";
 NSString *const AVAssetExportPresetPassthrough = @"AVAssetExportPresetPassthrough";
 
 NSString *const AVVideoScalingModeKey = @"AVVideoScalingModeKey";
@@ -137,7 +149,30 @@ const NSErrorDomain AVFoundationErrorDomain = @"AVFoundationErrorDomain";
 
 const AVFileType AVFileTypeMPEG4 = @"public.mpeg-4";
 const AVFileType AVFileTypeQuickTimeMovie = @"com.apple.quicktime-movie";
+const AVFileType AVFileTypeQuickTimeAudio = @"com.apple.quicktime-audio";
+const AVFileType AVFileTypeAppleM4V = @"com.apple.m4v-video";
 const AVFileType AVFileTypeAppleM4A = @"com.apple.m4a-audio";
+const AVFileType AVFileType3GPP = @"public.3gpp";
+const AVFileType AVFileType3GPP2 = @"public.3gpp2";
+const AVFileType AVFileTypeCoreAudioFormat = @"com.apple.coreaudio-format";
+const AVFileType AVFileTypeWAVE = @"com.microsoft.waveform-audio";
+const AVFileType AVFileTypeAIFF = @"public.aiff-audio";
+const AVFileType AVFileTypeAIFC = @"public.aifc-audio";
+const AVFileType AVFileTypeAMR = @"org.3gpp.adaptive-multi-rate-audio";
+const AVFileType AVFileTypeMPEGLayer3 = @"public.mp3";
+const AVFileType AVFileTypeSunAU = @"public.au-audio";
+const AVFileType AVFileTypeAC3 = @"public.ac3-audio";
+const AVFileType AVFileTypeEnhancedAC3 = @"public.enhanced-ac3-audio";
+const AVFileType AVFileTypeJPEG = @"public.jpeg";
+const AVFileType AVFileTypeDNG = @"com.adobe.raw-image";
+const AVFileType AVFileTypeHEIC = @"public.heic";
+const AVFileType AVFileTypeAVCI = @"public.avci";
+const AVFileType AVFileTypeHEIF = @"public.heif";
+const AVFileType AVFileTypeTIFF = @"public.tiff";
+const AVFileType AVFileTypeAppleiTT = @"com.apple.itunes-timed-text";
+const AVFileType AVFileTypeSCC = @"com.scenarist.closed-caption";
+const AVFileType AVFileTypeAHAP = @"public.haptics-content";
+const AVFileType AVFileTypeDICOM = @"org.nema.dicom";
 
 const AVAudioTimePitchAlgorithm AVAudioTimePitchAlgorithmTimeDomain = @"TimeDomain";
 const AVAudioTimePitchAlgorithm AVAudioTimePitchAlgorithmSpectral = @"Spectral";
@@ -169,6 +204,22 @@ const AVMetadataKey AVMetadataCommonKeyDescription = @"description";
 const AVMetadataKey AVMetadataCommonKeyTitle = @"title";
 
 const AVMetadataKey AVMetadataID3MetadataKeyUserURL = @"WXXX";
+
+// QuickTime four-character identifiers reported by macOS 26.7.3.
+const AVMetadataKeySpace AVMetadataKeySpaceQuickTimeUserData = @"udta";
+
+// Values observed through the public symbols on macOS 26.7.3 (black-box observation). The QuickTime metadata key
+// space is the format's four-character code; the content identifier key is the documented reverse-DNS key name.
+// AVAppleMakerNote_AssetIdentifier is private: it is the string "17" there. Test: tests/first-launch-closure-private-names.m
+const AVMetadataKeySpace AVMetadataKeySpaceQuickTimeMetadata = @"mdta";
+const AVMetadataKey AVMetadataQuickTimeMetadataKeyContentIdentifier = @"com.apple.quicktime.content.identifier";
+NSString *const AVAppleMakerNote_AssetIdentifier = @"17";
+
+// Public documentation names the ISO user data format by its registry "org.mp4ra"; the key space value
+// "uiso" is the prefix of the item identifiers (uncertain: not probed on macOS). Test: tests/src/avfoundation_asset_metadata.m
+const AVMetadataKeySpace AVMetadataKeySpaceISOUserData = @"uiso";
+const AVMetadataFormat AVMetadataFormatISOUserData = @"org.mp4ra";
+const AVMetadataKey AVMetadataQuickTimeUserDataKeyTaggedCharacteristic = @"tagc";
 
 const AVCaptureSessionPreset AVCaptureSessionPresetPhoto = @"AVCaptureSessionPresetPhoto";
 

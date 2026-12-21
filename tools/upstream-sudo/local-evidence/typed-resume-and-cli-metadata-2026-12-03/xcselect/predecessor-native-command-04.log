@@ -1,0 +1,31 @@
+-- Install configuration: ""
+-- Install component: "core"
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/private
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/private/etc
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/private/var
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/private/tmp
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/private/var/tmp
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/Library
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/System
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/System/Library
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/System/Library/LaunchDaemons
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/System/Volumes
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/bin
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/private/var/db
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/private/var/db/timezone
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/sbin
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/usr/bin
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/usr/libexec
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/usr/libexec/darling
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/usr/sbin
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/usr/share
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/Volumes
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/Volumes/SystemRoot
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/proc
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/var/root
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/var/run
+-- Up-to-date: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/usr
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/usr/local
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/usr/local/share
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/libexec/darling/Library/Preferences
+-- Installing: /tmp/darling-guest-metadata-98o6c_mp/stage with spaces-3/tmp/darling-guest-metadata-98o6c_mp/project-1/prefix with spaces/share/darling/guest-metadata/core.json

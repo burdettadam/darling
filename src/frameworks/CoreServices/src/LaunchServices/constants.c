@@ -14,6 +14,29 @@ const CFStringRef _kLSPersistenceSuppressRelaunchAtLoginKey = CFSTR("LSPersisten
 
 const CFStringRef _kLSOpenOptionBackgroundLaunchKey = CFSTR("_kLSOpenOptionBackgroundLaunchKey");
 
+// Keys of the options dictionary of the private open calls, and the key of the audit token of the caller. Other
+// frameworks bind them as data imports; the importing framework does not load while one is undefined.
+// QUIRK: the names and the CFStringRef type of _kLSAuditTokenKey, _kLSOpenOptionActivateKey and
+// _kLSOpenOptionPreferRunningInstanceKey come from open source (WebKit Source/WebCore/PAL/pal/spi/cocoa/LaunchServicesSPI.h,
+// lines 153, 155 and 159, which declares them without a value). The other nine have no open-source declaration; their only
+// evidence is the export name that dyld's collect-missing mode logged (inference tier, owner decision 2026-12-05).
+// Every string is the constant's own name, not a claim about Apple's value, and no behaviour is claimed.
+// Test: tests/launchservices-open-option-constants.c
+const CFStringRef _kLSAuditTokenKey = CFSTR("_kLSAuditTokenKey");
+const CFStringRef _kLSOpenOptionActivateKey = CFSTR("_kLSOpenOptionActivateKey");
+const CFStringRef _kLSOpenOptionPreferRunningInstanceKey = CFSTR("_kLSOpenOptionPreferRunningInstanceKey");
+const CFStringRef _kLSOpenOptionArchitectureKey = CFSTR("_kLSOpenOptionArchitectureKey");
+// CFString type and payload verified through the exported symbol on macOS 26.7.3.
+const CFStringRef _kLSOpenOptionArchitectureSubtypeKey = CFSTR("_kLSOpenOptionArchitectureSubtypeKey");
+const CFStringRef _kLSOpenOptionArgumentsKey = CFSTR("_kLSOpenOptionArgumentsKey");
+const CFStringRef _kLSOpenOptionEnvironmentVariablesKey = CFSTR("_kLSOpenOptionEnvironmentVariablesKey");
+const CFStringRef _kLSOpenOptionIncludeCurrentEnvironmentValuesKey = CFSTR("_kLSOpenOptionIncludeCurrentEnvironmentValuesKey");
+const CFStringRef _kLSOpenOptionLaunchStdErrPathKey = CFSTR("_kLSOpenOptionLaunchStdErrPathKey");
+const CFStringRef _kLSOpenOptionLaunchStdInPathKey = CFSTR("_kLSOpenOptionLaunchStdInPathKey");
+const CFStringRef _kLSOpenOptionLaunchStdOutPathKey = CFSTR("_kLSOpenOptionLaunchStdOutPathKey");
+const CFStringRef _kLSOpenOptionStopProcessKey = CFSTR("_kLSOpenOptionStopProcessKey");
+const CFStringRef _kLSOpenOptionWaitForApplicationToCheckInKey = CFSTR("_kLSOpenOptionWaitForApplicationToCheckInKey");
+
 const CFStringRef _kLSPIDKey = CFSTR("LSPID");
 const CFStringRef _kLSExecutablePathKey = CFSTR("LSExecutablePath");
 const CFStringRef _kLSCheckInTimeKey = CFSTR("LSCheckInTime");
@@ -60,6 +83,10 @@ const CFStringRef kLSQuarantineTimeStampKey = CFSTR("LSQuarantineTimeStamp");
 const CFStringRef kLSQuarantineTypeKey = CFSTR("LSQuarantineType");
 const CFStringRef kLSQuarantineTypeOtherDownload = CFSTR("LSQuarantineTypeOtherDownload");
 const CFStringRef kLSQuarantineTypeWebDownload = CFSTR("LSQuarantineTypeWebDownload");
+const CFStringRef kLSQuarantineTypeEmailAttachment = CFSTR("LSQuarantineTypeEmailAttachment");
+const CFStringRef kLSQuarantineTypeInstantMessageAttachment = CFSTR("LSQuarantineTypeInstantMessageAttachment");
+const CFStringRef kLSQuarantineTypeCalendarEventAttachment = CFSTR("LSQuarantineTypeCalendarEventAttachment");
+const CFStringRef kLSQuarantineTypeOtherAttachment = CFSTR("LSQuarantineTypeOtherAttachment");
 
 const CFStringRef kUTExportedTypeDeclarationsKey = CFSTR("UTExportedTypeDeclarations");
 const CFStringRef kUTImportedTypeDeclarationsKey = CFSTR("UTImportedTypeDeclarations");
@@ -96,6 +123,29 @@ const CFStringRef kUTTypeURL = CFSTR("public.url");
 const CFStringRef kUTTypeFileURL = CFSTR("public.file-url");
 const CFStringRef kUTTypeText = CFSTR("public.text");
 const CFStringRef kUTTypePlainText = CFSTR("public.plain-text");
+const CFStringRef kUTTypeTraditionalMacPlainText = CFSTR("com.apple.traditional-mac-plain-text");
+
+// The identifiers of the app categories of games (declared in the Info.plist of CoreServices); the parent is public.app-category.games
+const CFStringRef kUTTypeAppCategoryGames = CFSTR("public.app-category.games");
+const CFStringRef kUTTypeAppCategoryActionGames = CFSTR("public.app-category.action-games");
+const CFStringRef kUTTypeAppCategoryAdventureGames = CFSTR("public.app-category.adventure-games");
+const CFStringRef kUTTypeAppCategoryArcadeGames = CFSTR("public.app-category.arcade-games");
+const CFStringRef kUTTypeAppCategoryBoardGames = CFSTR("public.app-category.board-games");
+const CFStringRef kUTTypeAppCategoryCardGames = CFSTR("public.app-category.card-games");
+const CFStringRef kUTTypeAppCategoryCasinoGames = CFSTR("public.app-category.casino-games");
+const CFStringRef kUTTypeAppCategoryDiceGames = CFSTR("public.app-category.dice-games");
+const CFStringRef kUTTypeAppCategoryEducationalGames = CFSTR("public.app-category.educational-games");
+const CFStringRef kUTTypeAppCategoryFamilyGames = CFSTR("public.app-category.family-games");
+const CFStringRef kUTTypeAppCategoryKidsGames = CFSTR("public.app-category.kids-games");
+const CFStringRef kUTTypeAppCategoryMusicGames = CFSTR("public.app-category.music-games");
+const CFStringRef kUTTypeAppCategoryPuzzleGames = CFSTR("public.app-category.puzzle-games");
+const CFStringRef kUTTypeAppCategoryRacingGames = CFSTR("public.app-category.racing-games");
+const CFStringRef kUTTypeAppCategoryRolePlayingGames = CFSTR("public.app-category.role-playing-games");
+const CFStringRef kUTTypeAppCategorySimulationGames = CFSTR("public.app-category.simulation-games");
+const CFStringRef kUTTypeAppCategorySportsGames = CFSTR("public.app-category.sports-games");
+const CFStringRef kUTTypeAppCategoryStrategyGames = CFSTR("public.app-category.strategy-games");
+const CFStringRef kUTTypeAppCategoryTriviaGames = CFSTR("public.app-category.trivia-games");
+const CFStringRef kUTTypeAppCategoryWordGames = CFSTR("public.app-category.word-games");
 const CFStringRef kUTTypeUTF8PlainText = CFSTR("public.utf8-plain-text");
 const CFStringRef kUTTypeUTF16ExternalPlainText = CFSTR("public.utf16-external-plain-text");
 const CFStringRef kUTTypeUTF16PlainText = CFSTR("public.utf16-plain-text");
@@ -205,3 +255,10 @@ const CFStringRef kUTTypeX509Certificate = CFSTR("public.x509-certificate");
 const CFStringRef kUTTypeElectronicPublication = CFSTR("org.idpf.epub-container");
 const CFStringRef kUTTypeLog = CFSTR("public.log");
 const CFStringRef kUTTypeDevice = CFSTR("public.device");
+
+// Key of a private LaunchServices dictionary. The string was read from the exported constant on macOS 26.7.3
+// (black-box observation).
+const CFStringRef _kLSExecutableFilenameLowerCaseKey = CFSTR("LSExecutableFilenameLowerCaseKey");
+const CFStringRef _kLSLaunchBeforeTranslocationLaunchBundlePathKey = CFSTR("LSLaunchBeforeTranslocationLaunchBundlePathKey");
+const CFStringRef _kLSOpenOptionAddToRecentsKey = CFSTR("_kLSOpenOptionAddToRecentsKey");
+const CFStringRef _kLSOpenOptionHideKey = CFSTR("_kLSOpenOptionHideKey");

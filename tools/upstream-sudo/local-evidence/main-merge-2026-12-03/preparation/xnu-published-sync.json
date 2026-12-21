@@ -1,0 +1,116 @@
+{
+  "before": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+  "published": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+  "expected_tree": "1c30adf84330cf4dbd77559471f52abcb43aa319",
+  "expected_parents": [
+    "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+    "ebcb58c17d188c896d9181e669fa0c4a1f13bea7"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/xnu-before",
+        "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+        "0000000000000000000000000000000000000000"
+      ],
+      "log": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/xnu-root-backup.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.004,
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "origin",
+        "70339e50e7926448f75f7591e5b5723b8c06b8e5:refs/normal-main-merge/2026-12-04/xnu-published"
+      ],
+      "log": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/xnu-root-fetch.log",
+      "log_sha256": "db5899470d8a635a62508837d696f97f62274cc6392cd5c3456f76fba5e1a39b",
+      "seconds": 4.529,
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+        "merge",
+        "--ff-only",
+        "70339e50e7926448f75f7591e5b5723b8c06b8e5"
+      ],
+      "log": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/xnu-root-fast-forward.log",
+      "log_sha256": "f20f905d7ac34e1c35f9587a3dc8a2a4b2ba8b659e5d8e56164f38aa6d0a57eb",
+      "seconds": 0.065,
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/xnu-before",
+        "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+        "0000000000000000000000000000000000000000"
+      ],
+      "log": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/xnu-normal-backup.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.004,
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+        "70339e50e7926448f75f7591e5b5723b8c06b8e5:refs/normal-main-merge/2026-12-04/xnu-published"
+      ],
+      "log": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/xnu-normal-fetch.log",
+      "log_sha256": "3b10c1138e88334cb6676903c4d9991c2a7c16d9feb4308be9401a0a0cad1261",
+      "seconds": 0.365,
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu",
+        "merge",
+        "--ff-only",
+        "70339e50e7926448f75f7591e5b5723b8c06b8e5"
+      ],
+      "log": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/xnu-normal-fast-forward.log",
+      "log_sha256": "f20f905d7ac34e1c35f9587a3dc8a2a4b2ba8b659e5d8e56164f38aa6d0a57eb",
+      "seconds": 0.064,
+      "exit_code": 0
+    }
+  ],
+  "worktrees": [
+    {
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+      "head": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+      "clean": true
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu",
+      "head": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+      "clean": true
+    }
+  ],
+  "normal_root_unchanged": "5658f64c8a107b379f1a7426ffc3e418883270e2",
+  "free_bytes_after": 5014548480,
+  "state": "complete"
+}

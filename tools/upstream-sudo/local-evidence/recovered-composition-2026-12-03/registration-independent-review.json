@@ -1,0 +1,107 @@
+{
+  "baseline_root_commit": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+  "blockers": [],
+  "files": [
+    {
+      "bytes": 56869,
+      "path": "tools/upstream-sudo/acceptance.py",
+      "role": "root-registration",
+      "sha256": "ed3e613ee7f38657ed36f06b35da25efd4c795f692d811c99f1591baf48767ef"
+    },
+    {
+      "bytes": 65695,
+      "path": "tools/upstream-sudo/tests/acceptance.py",
+      "role": "root-registration",
+      "sha256": "01c0bd09c13e27b4dff5de4eb8e84b7b07f0cf7549529cc092492bfbeec07a15"
+    },
+    {
+      "bytes": 23995,
+      "path": "tools/upstream-sudo/run-local-checks.py",
+      "role": "root-registration",
+      "sha256": "09e657f7c5a855cf1ed83796d8effa149d42cb352a8bc67feb96bc88d0070928"
+    },
+    {
+      "bytes": 21761,
+      "path": "src/external/darlingserver/tests/run-host.sh",
+      "role": "server-registration-pairing",
+      "sha256": "d9bc72e6cdf71fe8d3ce8e6842f21f8a095bb80e22d96edcb585aa713f97cc5c"
+    },
+    {
+      "bytes": 932,
+      "path": "src/external/darlingserver/tests/run-filesystem-identity-profile.sh",
+      "role": "server-registration-pairing",
+      "sha256": "1f7b91903ec59b41e60cb585d24aefed72740936e88475ea54a0bb732a4db454"
+    },
+    {
+      "bytes": 35260,
+      "path": "src/external/darlingserver/tests/CMakeLists.txt",
+      "role": "server-registration-pairing",
+      "sha256": "2655dd2e9875758b8a73b44a00caa1207423adf010f56e1fdd1aec0da4fe8e59"
+    }
+  ],
+  "format": 1,
+  "held_units_inspected": false,
+  "kind": "independent-identity-profile-root-registration-review",
+  "local_drivers": {
+    "case_environment_overrides_inherited_environment": true,
+    "count": 46,
+    "enumeration_only_no_drivers_executed": true,
+    "existing_per_driver_sanitizer_selection_unchanged": true,
+    "explicit_sanitizer_variable": "FILESYSTEM_IDENTITY_PROFILE_SANITIZE",
+    "impersonation_admission_remains_explicit_undefined": true,
+    "new_driver": "src/external/darlingserver/tests/run-filesystem-identity-profile.sh",
+    "previous_45_case_descriptions_unchanged_in_both_sanitizer_modes": true,
+    "profile": "filesystem",
+    "sanitized_driver_flags": [
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=undefined"
+    ],
+    "unique": true,
+    "with_sanitize": "1",
+    "without_sanitize": "0"
+  },
+  "new_tests_executed": false,
+  "registration": {
+    "acceptance_control_updated_to_48_and_explicit_new_name": true,
+    "baseline_host_names": 128,
+    "baseline_names_and_order_preserved": true,
+    "component_names": 48,
+    "existing_missing_name_and_duplicate_gates_unchanged": true,
+    "previous_47_component_names_and_order_preserved": true,
+    "recipe_names_and_order_preserved": true,
+    "required_host_names": 176,
+    "required_names_unique_and_baseline_component_sets_disjoint": true,
+    "sole_new_component": "darlingserver_filesystem_identity_profile",
+    "sudo_recipe_names": 35
+  },
+  "repository_edits": false,
+  "reviewed_at_utc": "2026-12-03T15:38:50.628086+00:00",
+  "reviewer": "/root/fid_candidate_review",
+  "scope_limits": [
+    "Read-only root registration review; server implementation unit is reviewed independently by the assigned server reviewer.",
+    "Driver enumeration and source inspection establish registration consistency, not test execution or passing outcomes.",
+    "This receipt does not replace the recorded assembled cohort or final publication review.",
+    "No native, guest, package lifecycle or runtime qualification is promoted."
+  ],
+  "server_pairing": {
+    "ctest_fail_regular_expression": "FAIL|BLOCKED",
+    "ctest_name": "darlingserver_filesystem_identity_profile",
+    "ctest_target": "dserver_filesystem_identity_profile_test",
+    "ctest_timeout_seconds": 60,
+    "ctest_uses_private_temporary_directory": true,
+    "dispatcher_case": "filesystem_identity_profile",
+    "dispatcher_script": "tests/run-filesystem-identity-profile.sh",
+    "same_name_to_handle_at_link_wrapper": true,
+    "same_six_compiled_source_paths": [
+      "tests/host/filesystem_identity_profile_test.cpp",
+      "src/filesystem-path-resolver.cpp",
+      "src/filesystem-path-context.cpp",
+      "src/filesystem-authority.cpp",
+      "src/filesystem-records.cpp",
+      "src/utility.cpp"
+    ]
+  },
+  "server_parent_commit": "d1862bba016dc796f13343f98f78fb45390ae612",
+  "verdict": "approved-registration-integration"
+}

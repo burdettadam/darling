@@ -1,0 +1,26 @@
+FAIL [stuck]: exit status 0; 0 shutdown attempts, want 5
+No Darling installation to shut down
+PASS [unrelated]: exit 0, 0 shutdown attempts
+FAIL [stops]: 0 shutdown attempts, want 1; no shutdown call for alice
+No Darling installation to shut down
+FAIL [many]: 0 shutdown attempts, want 7; no shutdown call for user0; no shutdown call for user1; no shutdown call for user2; no shutdown call for user3; no shutdown call for user4; no shutdown call for user5; no shutdown call for user6
+No Darling installation to shut down
+FAIL [flap]: exit status 0; 0 shutdown attempts, want 5
+No Darling installation to shut down
+FAIL [mixed]: exit status 0; 0 shutdown attempts, want 6; no shutdown call for bob
+No Darling installation to shut down
+FAIL [prefix]: 0 shutdown attempts, want 1; no shutdown call for alice
+No Darling installation to shut down
+FAIL [badprefix]: exit status 0; 0 shutdown attempts, want 5
+No Darling installation to shut down
+PASS [uninstall]: exit 1, nothing removed after a failed shutdown
+FAIL [nonroot]: darling calls [], want ['/srv/dp|shutdown']
+Seeing if Darling is currently running
+No instances running now
+FAIL [rootless]: darling calls [], want ['|shutdown']
+Seeing if Darling is currently running
+No instances running now
+PASS [otheruser]: exit 0, 0 darling calls, 0 sudo calls
+PASS [escalate]: exit 0, 0 darling calls, 1 sudo calls
+PASS [uninstall-rootless]: exit 0, nothing escalated, 5 removals
+FAIL: shutdown-user.sh regression

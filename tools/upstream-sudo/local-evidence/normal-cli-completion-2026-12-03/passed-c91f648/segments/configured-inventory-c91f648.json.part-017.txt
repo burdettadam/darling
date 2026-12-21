@@ -1,0 +1,5668 @@
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 478,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/external/openssh/sshd"
+      ],
+      "targetId": "sshd::@eae16b99569d167f9ac5",
+      "targetIndex": 944,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 480,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sshd::@eae16b99569d167f9ac5",
+        "index": 944
+      },
+      "destination": "libexec/darling/usr/sbin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 480,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        {
+          "from": "src/external/openssh/com.openssh.sshd.plist",
+          "to": "ssh.plist"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 481,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/private/etc/pam.d",
+      "paths": [
+        "src/external/openssh/pam.d/sshd"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 482,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli",
+      "destination": "libexec/darling/private/etc/ssh",
+      "paths": [
+        "src/external/openssh/openssh/ssh_config",
+        "src/external/openssh/openssh/sshd_config",
+        "src/external/openssh/openssh/moduli"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 483,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/openssh/scp"
+      ],
+      "targetId": "scp::@eae16b99569d167f9ac5",
+      "targetIndex": 869,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 492,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "scp::@eae16b99569d167f9ac5",
+        "index": 869
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 492,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/openssh/ssh-add"
+      ],
+      "targetId": "ssh-add::@eae16b99569d167f9ac5",
+      "targetIndex": 938,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 494,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssh-add::@eae16b99569d167f9ac5",
+        "index": 938
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 494,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/openssh/ssh-agent"
+      ],
+      "targetId": "ssh-agent::@eae16b99569d167f9ac5",
+      "targetIndex": 939,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 496,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssh-agent::@eae16b99569d167f9ac5",
+        "index": 939
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 496,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 11,
+      "component": "cli",
+      "destination": "libexec/darling/System/Library/LaunchAgents",
+      "paths": [
+        "src/external/openssh/com.openssh.ssh-agent.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 497,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/openssh/ssh-keygen"
+      ],
+      "targetId": "ssh-keygen::@eae16b99569d167f9ac5",
+      "targetIndex": 940,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 499,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssh-keygen::@eae16b99569d167f9ac5",
+        "index": 940
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 499,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/external/openssh/ssh-keysign"
+      ],
+      "targetId": "ssh-keysign::@eae16b99569d167f9ac5",
+      "targetIndex": 942,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 501,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssh-keysign::@eae16b99569d167f9ac5",
+        "index": 942
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 501,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "cli",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/external/openssh/ssh-pkcs11-helper"
+      ],
+      "targetId": "ssh-pkcs11-helper::@eae16b99569d167f9ac5",
+      "targetIndex": 943,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 507,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssh-pkcs11-helper::@eae16b99569d167f9ac5",
+        "index": 943
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 507,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 15,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/openssh/ssh-keyscan"
+      ],
+      "targetId": "ssh-keyscan::@eae16b99569d167f9ac5",
+      "targetIndex": 941,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 513,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 15,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssh-keyscan::@eae16b99569d167f9ac5",
+        "index": 941
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 513,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 16,
+      "component": "cli",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/external/openssh/sftp-server"
+      ],
+      "targetId": "sftp-server::@eae16b99569d167f9ac5",
+      "targetIndex": 919,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 515,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 16,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sftp-server::@eae16b99569d167f9ac5",
+        "index": 919
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 515,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 17,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/openssh/sftp"
+      ],
+      "targetId": "sftp::@eae16b99569d167f9ac5",
+      "targetIndex": 918,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 521,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 17,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sftp::@eae16b99569d167f9ac5",
+        "index": 918
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 521,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 18,
+      "component": "cli",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/external/openssh/sshd-keygen-wrapper"
+      ],
+      "targetId": "sshd-keygen-wrapper::@eae16b99569d167f9ac5",
+      "targetIndex": 945,
+      "type": "target",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 523,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 18,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sshd-keygen-wrapper::@eae16b99569d167f9ac5",
+        "index": 945
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 523,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 19,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/openssh/openssh/contrib/ssh-copy-id"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "origin": [
+        {
+          "file": "src/external/openssh/CMakeLists.txt",
+          "line": 529,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/top/top"
+      ],
+      "targetId": "top::@e981143cfa60fb05c68d",
+      "targetIndex": 1079,
+      "type": "target",
+      "source_directory": "src/external/top",
+      "build_directory": "src/external/top",
+      "origin": [
+        {
+          "file": "src/external/top/CMakeLists.txt",
+          "line": 65,
+          "command": "install"
+        },
+        {
+          "file": "src/external/top/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "top::@e981143cfa60fb05c68d",
+        "index": 1079
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/top",
+      "build_directory": "src/external/top",
+      "origin": [
+        {
+          "file": "src/external/top/CMakeLists.txt",
+          "line": 65,
+          "command": "install"
+        },
+        {
+          "file": "src/external/top/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/top/top.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/top",
+      "build_directory": "src/external/top",
+      "origin": [
+        {
+          "file": "src/external/top/CMakeLists.txt",
+          "line": 67,
+          "command": "install"
+        },
+        {
+          "file": "src/external/top/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/external/lsof/lsof"
+      ],
+      "targetId": "lsof::@02d2956cfe28f81f5e04",
+      "targetIndex": 661,
+      "type": "target",
+      "source_directory": "src/external/lsof",
+      "build_directory": "src/external/lsof",
+      "origin": [
+        {
+          "file": "src/external/lsof/CMakeLists.txt",
+          "line": 84,
+          "command": "install"
+        },
+        {
+          "file": "src/external/lsof/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "lsof::@02d2956cfe28f81f5e04",
+        "index": 661
+      },
+      "destination": "libexec/darling/usr/sbin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/lsof",
+      "build_directory": "src/external/lsof",
+      "origin": [
+        {
+          "file": "src/external/lsof/CMakeLists.txt",
+          "line": 84,
+          "command": "install"
+        },
+        {
+          "file": "src/external/lsof/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man8",
+      "paths": [
+        "src/external/lsof/lsof/lsof.8"
+      ],
+      "type": "file",
+      "source_directory": "src/external/lsof",
+      "build_directory": "src/external/lsof",
+      "origin": [
+        {
+          "file": "src/external/lsof/CMakeLists.txt",
+          "line": 85,
+          "command": "install"
+        },
+        {
+          "file": "src/external/lsof/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/screen/screen/screen"
+      ],
+      "targetId": "screen::@12c0f48f510cb776b9f0",
+      "targetIndex": 870,
+      "type": "target",
+      "source_directory": "src/external/screen/screen",
+      "build_directory": "src/external/screen/screen",
+      "origin": [
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt",
+          "line": 45,
+          "command": "install"
+        },
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "screen::@12c0f48f510cb776b9f0",
+        "index": 870
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/screen/screen",
+      "build_directory": "src/external/screen/screen",
+      "origin": [
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt",
+          "line": 45,
+          "command": "install"
+        },
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/private/etc",
+      "paths": [
+        "src/external/screen/screen/etc/screenrc"
+      ],
+      "type": "file",
+      "source_directory": "src/external/screen/screen",
+      "build_directory": "src/external/screen/screen",
+      "origin": [
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/screen/screen/doc/screen.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/screen/screen",
+      "build_directory": "src/external/screen/screen",
+      "origin": [
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt",
+          "line": 48,
+          "command": "install"
+        },
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share",
+      "paths": [
+        "src/external/screen/screen/utf8encodings"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/screen/screen",
+      "build_directory": "src/external/screen/screen",
+      "origin": [
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt",
+          "line": 49,
+          "command": "install"
+        },
+        {
+          "file": "src/external/screen/screen/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/unxip/xip_extract_cpio"
+      ],
+      "targetId": "xip_extract_cpio::@4b7d5e7306dfed09d29e",
+      "targetIndex": 1152,
+      "type": "target",
+      "source_directory": "src/unxip",
+      "build_directory": "src/unxip",
+      "origin": [
+        {
+          "file": "src/unxip/CMakeLists.txt",
+          "line": 8,
+          "command": "install"
+        },
+        {
+          "file": "src/unxip/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xip_extract_cpio::@4b7d5e7306dfed09d29e",
+        "index": 1152
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/unxip",
+      "build_directory": "src/unxip",
+      "origin": [
+        {
+          "file": "src/unxip/CMakeLists.txt",
+          "line": 8,
+          "command": "install"
+        },
+        {
+          "file": "src/unxip/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/unxip/unxip"
+      ],
+      "type": "file",
+      "source_directory": "src/unxip",
+      "build_directory": "src/unxip",
+      "origin": [
+        {
+          "file": "src/unxip/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/unxip/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/rsync/rsync"
+      ],
+      "targetId": "rsync::@bd9089fd0520e272f1b2",
+      "targetIndex": 851,
+      "type": "target",
+      "source_directory": "src/external/rsync",
+      "build_directory": "src/external/rsync",
+      "origin": [
+        {
+          "file": "src/external/rsync/CMakeLists.txt",
+          "line": 60,
+          "command": "install"
+        },
+        {
+          "file": "src/external/rsync/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "rsync::@bd9089fd0520e272f1b2",
+        "index": 851
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/rsync",
+      "build_directory": "src/external/rsync",
+      "origin": [
+        {
+          "file": "src/external/rsync/CMakeLists.txt",
+          "line": 60,
+          "command": "install"
+        },
+        {
+          "file": "src/external/rsync/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/rsync/rsync/rsync.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/rsync",
+      "build_directory": "src/external/rsync",
+      "origin": [
+        {
+          "file": "src/external/rsync/CMakeLists.txt",
+          "line": 61,
+          "command": "install"
+        },
+        {
+          "file": "src/external/rsync/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/DSTools/dirt/dirt.1",
+        "src/external/DSTools/dscacheutil/dscacheutil.1",
+        "src/external/DSTools/dscacheutil/lookupd.1",
+        "src/external/DSTools/dscl/dscl.1",
+        "src/external/DSTools/dsconfigldap/dsconfigldap.1",
+        "src/external/DSTools/dsmbrutil/dsmemberutil.1",
+        "src/external/DSTools/dsmbrutil/memberd.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/DSTools",
+      "build_directory": "src/external/DSTools",
+      "origin": [
+        {
+          "file": "src/external/DSTools/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/external/DSTools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man8",
+      "paths": [
+        "src/external/DSTools/dsenableroot/dsenableroot.8",
+        "src/external/DSTools/dserr/dserr.8",
+        "src/external/DSTools/pwpolicy/pwpolicy.8",
+        "src/external/DSTools/ugtools/dseditgroup.8"
+      ],
+      "type": "file",
+      "source_directory": "src/external/DSTools",
+      "build_directory": "src/external/DSTools",
+      "origin": [
+        {
+          "file": "src/external/DSTools/CMakeLists.txt",
+          "line": 24,
+          "command": "install"
+        },
+        {
+          "file": "src/external/DSTools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/libsysmon",
+      "build_directory": "src/libsysmon",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libsysmon/CMakeLists.txt",
+          "line": 16,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libsysmon/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libsysmon/libsysmon.dylib"
+      ],
+      "targetId": "sysmon::@f79ec4147468120a1bbc",
+      "targetIndex": 981,
+      "type": "target",
+      "source_directory": "src/libsysmon",
+      "build_directory": "src/libsysmon",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libsysmon/CMakeLists.txt",
+          "line": 16,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libsysmon/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/PlistBuddy/PlistBuddy"
+      ],
+      "targetId": "PlistBuddy::@f9c625c41607b52b54f9",
+      "targetIndex": 71,
+      "type": "target",
+      "source_directory": "src/PlistBuddy",
+      "build_directory": "src/PlistBuddy",
+      "origin": [
+        {
+          "file": "src/PlistBuddy/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/PlistBuddy/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "PlistBuddy::@f9c625c41607b52b54f9",
+        "index": 71
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/PlistBuddy",
+      "build_directory": "src/PlistBuddy",
+      "origin": [
+        {
+          "file": "src/PlistBuddy/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/PlistBuddy/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man8",
+      "paths": [
+        "src/PlistBuddy/PlistBuddy.8"
+      ],
+      "type": "file",
+      "source_directory": "src/PlistBuddy",
+      "build_directory": "src/PlistBuddy",
+      "origin": [
+        {
+          "file": "src/PlistBuddy/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/PlistBuddy/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/libquit",
+      "build_directory": "src/libquit",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libquit/CMakeLists.txt",
+          "line": 14,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libquit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libquit/libquit.dylib"
+      ],
+      "targetId": "quit::@59800b8926f1df64b94e",
+      "targetIndex": 830,
+      "type": "target",
+      "source_directory": "src/libquit",
+      "build_directory": "src/libquit",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libquit/CMakeLists.txt",
+          "line": 14,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libquit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/libScreenReader",
+      "build_directory": "src/libScreenReader",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libScreenReader/CMakeLists.txt",
+          "line": 12,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libScreenReader/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libScreenReader/libScreenReader.dylib"
+      ],
+      "targetId": "ScreenReader::@bb66c68927676dc3b99b",
+      "targetIndex": 77,
+      "type": "target",
+      "source_directory": "src/libScreenReader",
+      "build_directory": "src/libScreenReader",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libScreenReader/CMakeLists.txt",
+          "line": 12,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libScreenReader/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/Library/Developer/DarlingCLT/usr/bin",
+      "paths": [
+        "src/clt/xcrun"
+      ],
+      "targetId": "xcrun_clt::@b9d4870f83f71b4ed783",
+      "targetIndex": 1147,
+      "type": "target",
+      "source_directory": "src/clt",
+      "build_directory": "src/clt",
+      "origin": [
+        {
+          "file": "src/clt/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/clt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xcrun_clt::@b9d4870f83f71b4ed783",
+        "index": 1147
+      },
+      "destination": "libexec/darling/Library/Developer/DarlingCLT/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/clt",
+      "build_directory": "src/clt",
+      "origin": [
+        {
+          "file": "src/clt/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/clt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/diskutil/diskutil"
+      ],
+      "type": "file",
+      "source_directory": "src/diskutil",
+      "build_directory": "src/diskutil",
+      "origin": [
+        {
+          "file": "src/diskutil/CMakeLists.txt",
+          "line": 3,
+          "command": "install"
+        },
+        {
+          "file": "src/diskutil/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/ditto/ditto"
+      ],
+      "targetId": "ditto::@b79f91be2a44d8557fcc",
+      "targetIndex": 291,
+      "type": "target",
+      "source_directory": "src/ditto",
+      "build_directory": "src/ditto",
+      "origin": [
+        {
+          "file": "src/ditto/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/ditto/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ditto::@b79f91be2a44d8557fcc",
+        "index": 291
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/ditto",
+      "build_directory": "src/ditto",
+      "origin": [
+        {
+          "file": "src/ditto/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/ditto/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libressl-2.2.9/libcrypto.35.dylib"
+      ],
+      "targetId": "crypto35::@5ba9f7f3250ecf7bd03c",
+      "targetIndex": 220,
+      "type": "target",
+      "source_directory": "src/external/libressl-2.2.9",
+      "build_directory": "src/external/libressl-2.2.9",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt",
+          "line": 741,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "crypto35::@5ba9f7f3250ecf7bd03c",
+        "index": 220
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libressl-2.2.9",
+      "build_directory": "src/external/libressl-2.2.9",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt",
+          "line": 741,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libressl-2.2.9/libssl.35.dylib"
+      ],
+      "targetId": "ssl35::@5ba9f7f3250ecf7bd03c",
+      "targetIndex": 947,
+      "type": "target",
+      "source_directory": "src/external/libressl-2.2.9",
+      "build_directory": "src/external/libressl-2.2.9",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt",
+          "line": 741,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssl35::@5ba9f7f3250ecf7bd03c",
+        "index": 947
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libressl-2.2.9",
+      "build_directory": "src/external/libressl-2.2.9",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt",
+          "line": 741,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libressl-2.2.9/libtls.6.dylib"
+      ],
+      "targetId": "tls6::@5ba9f7f3250ecf7bd03c",
+      "targetIndex": 1076,
+      "type": "target",
+      "source_directory": "src/external/libressl-2.2.9",
+      "build_directory": "src/external/libressl-2.2.9",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt",
+          "line": 741,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "tls6::@5ba9f7f3250ecf7bd03c",
+        "index": 1076
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libressl-2.2.9",
+      "build_directory": "src/external/libressl-2.2.9",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt",
+          "line": 741,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.2.9/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libressl-2.5.5/libcrypto.41.dylib"
+      ],
+      "targetId": "crypto41::@b6dc3f046421ae88a307",
+      "targetIndex": 221,
+      "type": "target",
+      "source_directory": "src/external/libressl-2.5.5",
+      "build_directory": "src/external/libressl-2.5.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt",
+          "line": 790,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "crypto41::@b6dc3f046421ae88a307",
+        "index": 221
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libressl-2.5.5",
+      "build_directory": "src/external/libressl-2.5.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt",
+          "line": 790,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libressl-2.5.5/libssl.43.dylib"
+      ],
+      "targetId": "ssl43::@b6dc3f046421ae88a307",
+      "targetIndex": 948,
+      "type": "target",
+      "source_directory": "src/external/libressl-2.5.5",
+      "build_directory": "src/external/libressl-2.5.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt",
+          "line": 790,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssl43::@b6dc3f046421ae88a307",
+        "index": 948
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libressl-2.5.5",
+      "build_directory": "src/external/libressl-2.5.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt",
+          "line": 790,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libressl-2.5.5/libtls.15.dylib"
+      ],
+      "targetId": "tls15::@b6dc3f046421ae88a307",
+      "targetIndex": 1072,
+      "type": "target",
+      "source_directory": "src/external/libressl-2.5.5",
+      "build_directory": "src/external/libressl-2.5.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt",
+          "line": 790,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "tls15::@b6dc3f046421ae88a307",
+        "index": 1072
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libressl-2.5.5",
+      "build_directory": "src/external/libressl-2.5.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt",
+          "line": 790,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.5.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libressl-2.6.5/libcrypto.42.dylib"
+      ],
+      "targetId": "crypto42::@44a47eb75acb1eae9168",
+      "targetIndex": 222,
+      "type": "target",
+      "source_directory": "src/external/libressl-2.6.5",
+      "build_directory": "src/external/libressl-2.6.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt",
+          "line": 837,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "crypto42::@44a47eb75acb1eae9168",
+        "index": 222
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libressl-2.6.5",
+      "build_directory": "src/external/libressl-2.6.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt",
+          "line": 837,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libressl-2.6.5/libssl.44.dylib"
+      ],
+      "targetId": "ssl44::@44a47eb75acb1eae9168",
+      "targetIndex": 949,
+      "type": "target",
+      "source_directory": "src/external/libressl-2.6.5",
+      "build_directory": "src/external/libressl-2.6.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt",
+          "line": 837,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssl44::@44a47eb75acb1eae9168",
+        "index": 949
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libressl-2.6.5",
+      "build_directory": "src/external/libressl-2.6.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt",
+          "line": 837,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libressl-2.6.5/libtls.16.dylib"
+      ],
+      "targetId": "tls16::@44a47eb75acb1eae9168",
+      "targetIndex": 1073,
+      "type": "target",
+      "source_directory": "src/external/libressl-2.6.5",
+      "build_directory": "src/external/libressl-2.6.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt",
+          "line": 837,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "tls16::@44a47eb75acb1eae9168",
+        "index": 1073
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libressl-2.6.5",
+      "build_directory": "src/external/libressl-2.6.5",
+      "origin": [
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt",
+          "line": 837,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libressl-2.6.5/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libxml2/libxml2.2.dylib"
+      ],
+      "targetId": "xml2::@2ce920940567b4715d89",
+      "targetIndex": 1153,
+      "type": "target",
+      "source_directory": "src/external/libxml2",
+      "build_directory": "src/external/libxml2",
+      "origin": [
+        {
+          "file": "src/external/libxml2/CMakeLists.txt",
+          "line": 85,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxml2/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "xml2::@2ce920940567b4715d89",
+        "index": 1153
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libxml2",
+      "build_directory": "src/external/libxml2",
+      "origin": [
+        {
+          "file": "src/external/libxml2/CMakeLists.txt",
+          "line": 85,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxml2/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/libxml2",
+      "build_directory": "src/external/libxml2",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxml2/CMakeLists.txt",
+          "line": 86,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/libxml2/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/libxml2/libxml2/xml2-config.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/libxml2",
+      "build_directory": "src/external/libxml2",
+      "origin": [
+        {
+          "file": "src/external/libxml2/CMakeLists.txt",
+          "line": 88,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxml2/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/share/man/man3",
+      "paths": [
+        "src/external/libxml2/libxml2/libxml.3"
+      ],
+      "type": "file",
+      "source_directory": "src/external/libxml2",
+      "build_directory": "src/external/libxml2",
+      "origin": [
+        {
+          "file": "src/external/libxml2/CMakeLists.txt",
+          "line": 89,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxml2/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A",
+      "paths": [
+        "src/external/cocotron/CoreAutoLayout/CoreAutoLayout"
+      ],
+      "targetId": "CoreAutoLayout::@2eaab4dd51fab5a6ab0b",
+      "targetIndex": 17,
+      "type": "target",
+      "source_directory": "src/external/cocotron/CoreAutoLayout",
+      "build_directory": "src/external/cocotron/CoreAutoLayout",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cocotron/CoreAutoLayout/CMakeLists.txt",
+          "line": 37,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cocotron/CoreAutoLayout/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CoreAutoLayout::@2eaab4dd51fab5a6ab0b",
+        "index": 17
+      },
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/cocotron/CoreAutoLayout",
+      "build_directory": "src/external/cocotron/CoreAutoLayout",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cocotron/CoreAutoLayout/CMakeLists.txt",
+          "line": 37,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cocotron/CoreAutoLayout/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/cocotron/CoreAutoLayout",
+      "build_directory": "src/external/cocotron/CoreAutoLayout",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/cocotron/CoreAutoLayout/CMakeLists.txt",
+          "line": 37,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cocotron/CoreAutoLayout/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/cocotron/CoreAutoLayout",
+      "build_directory": "src/external/cocotron/CoreAutoLayout",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/cocotron/CoreAutoLayout/CMakeLists.txt",
+          "line": 37,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cocotron/CoreAutoLayout/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/Foundation.framework/Versions/C",
+      "paths": [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/foundation/Foundation"
+      ],
+      "type": "file",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 343,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 310,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 350,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 310,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/Foundation.framework/Versions/C/Resources",
+      "paths": [
+        "src/external/foundation/Info.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 310,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 365,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 310,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 366,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 310,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/foundation/defaults"
+      ],
+      "targetId": "defaults::@8fffba6c8733e68a6738",
+      "targetIndex": 279,
+      "type": "target",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 395,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "defaults::@8fffba6c8733e68a6738",
+        "index": 279
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 395,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 11,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/foundation/tools/defaults.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 396,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/foundation/plutil"
+      ],
+      "targetId": "plutil::@8fffba6c8733e68a6738",
+      "targetIndex": 811,
+      "type": "target",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 400,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "plutil::@8fffba6c8733e68a6738",
+        "index": 811
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "origin": [
+        {
+          "file": "src/external/foundation/CMakeLists.txt",
+          "line": 400,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/external/foundation/services/filecoordinationd/filecoordinationd"
+      ],
+      "targetId": "filecoordinationd::@8bc013b673db68e7d25a",
+      "targetIndex": 389,
+      "type": "target",
+      "source_directory": "src/external/foundation/services/filecoordinationd",
+      "build_directory": "src/external/foundation/services/filecoordinationd",
+      "origin": [
+        {
+          "file": "src/external/foundation/services/filecoordinationd/CMakeLists.txt",
+          "line": 19,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/services/filecoordinationd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "filecoordinationd::@8bc013b673db68e7d25a",
+        "index": 389
+      },
+      "destination": "libexec/darling/usr/sbin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/foundation/services/filecoordinationd",
+      "build_directory": "src/external/foundation/services/filecoordinationd",
+      "origin": [
+        {
+          "file": "src/external/foundation/services/filecoordinationd/CMakeLists.txt",
+          "line": 19,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/services/filecoordinationd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        "src/external/foundation/services/filecoordinationd/com.apple.FileCoordination.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/external/foundation/services/filecoordinationd",
+      "build_directory": "src/external/foundation/services/filecoordinationd",
+      "origin": [
+        {
+          "file": "src/external/foundation/services/filecoordinationd/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/external/foundation/services/filecoordinationd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CFNetwork.framework/Versions/A",
+      "paths": [
+        "src/external/cfnetwork/src/CFNetwork"
+      ],
+      "targetId": "CFNetwork::@a74baa1cc87f149359b9",
+      "targetIndex": 8,
+      "type": "target",
+      "source_directory": "src/external/cfnetwork/src",
+      "build_directory": "src/external/cfnetwork/src",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt",
+          "line": 127,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CFNetwork::@a74baa1cc87f149359b9",
+        "index": 8
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CFNetwork.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/cfnetwork/src",
+      "build_directory": "src/external/cfnetwork/src",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt",
+          "line": 127,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/cfnetwork/src",
+      "build_directory": "src/external/cfnetwork/src",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 227,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt",
+          "line": 127,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CFNetwork.framework/Versions/A/Resources",
+      "paths": [
+        "src/external/cfnetwork/src/Resources/public_suffix_list.dat"
+      ],
+      "type": "file",
+      "source_directory": "src/external/cfnetwork/src",
+      "build_directory": "src/external/cfnetwork/src",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 234,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt",
+          "line": 127,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/cfnetwork/src",
+      "build_directory": "src/external/cfnetwork/src",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt",
+          "line": 127,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/cfnetwork/src",
+      "build_directory": "src/external/cfnetwork/src",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt",
+          "line": 127,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/cfnetwork/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/sqlite",
+      "build_directory": "src/external/sqlite",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/sqlite/CMakeLists.txt",
+          "line": 31,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/sqlite/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/sqlite/libsqlite3.0.dylib"
+      ],
+      "targetId": "sqlite3::@2aedb5e2701d68d4d51a",
+      "targetIndex": 936,
+      "type": "target",
+      "source_directory": "src/external/sqlite",
+      "build_directory": "src/external/sqlite",
+      "origin": [
+        {
+          "file": "src/external/sqlite/CMakeLists.txt",
+          "line": 32,
+          "command": "install"
+        },
+        {
+          "file": "src/external/sqlite/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "sqlite3::@2aedb5e2701d68d4d51a",
+        "index": 936
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/sqlite",
+      "build_directory": "src/external/sqlite",
+      "origin": [
+        {
+          "file": "src/external/sqlite/CMakeLists.txt",
+          "line": 32,
+          "command": "install"
+        },
+        {
+          "file": "src/external/sqlite/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/sqlite/sqlite3"
+      ],
+      "targetId": "sqlite::@2aedb5e2701d68d4d51a",
+      "targetIndex": 935,
+      "type": "target",
+      "source_directory": "src/external/sqlite",
+      "build_directory": "src/external/sqlite",
+      "origin": [
+        {
+          "file": "src/external/sqlite/CMakeLists.txt",
+          "line": 41,
+          "command": "install"
+        },
+        {
+          "file": "src/external/sqlite/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "sqlite::@2aedb5e2701d68d4d51a",
+        "index": 935
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/sqlite",
+      "build_directory": "src/external/sqlite",
+      "origin": [
+        {
+          "file": "src/external/sqlite/CMakeLists.txt",
+          "line": 41,
+          "command": "install"
+        },
+        {
+          "file": "src/external/sqlite/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/openpam/libpam.1.dylib"
+      ],
+      "targetId": "pam.1::@ed5ebc8bff8dba5484c9",
+      "targetIndex": 768,
+      "type": "target",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 101,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam.1::@ed5ebc8bff8dba5484c9",
+        "index": 768
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 101,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/openpam/libpam.2.dylib"
+      ],
+      "targetId": "pam.2::@ed5ebc8bff8dba5484c9",
+      "targetIndex": 769,
+      "type": "target",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 101,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam.2::@ed5ebc8bff8dba5484c9",
+        "index": 769
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 101,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 102,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/pam_deny.so.2"
+      ],
+      "targetId": "pam_deny::@ed5ebc8bff8dba5484c9",
+      "targetIndex": 771,
+      "type": "target",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 103,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_deny::@ed5ebc8bff8dba5484c9",
+        "index": 771
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 103,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/pam_permit.so.2"
+      ],
+      "targetId": "pam_permit::@ed5ebc8bff8dba5484c9",
+      "targetIndex": 781,
+      "type": "target",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 103,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_permit::@ed5ebc8bff8dba5484c9",
+        "index": 781
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 103,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/private/etc",
+      "paths": [
+        "src/external/openpam/pam.d"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "origin": [
+        {
+          "file": "src/external/openpam/CMakeLists.txt",
+          "line": 106,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_akm.so.2"
+      ],
+      "targetId": "pam_akm::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 770,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_akm::@7d95c9d8a32dca95eeb1",
+        "index": 770
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_env.so.2"
+      ],
+      "targetId": "pam_env::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 772,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_env::@7d95c9d8a32dca95eeb1",
+        "index": 772
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_group.so.2"
+      ],
+      "targetId": "pam_group::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 773,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_group::@7d95c9d8a32dca95eeb1",
+        "index": 773
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_krb5.so.2"
+      ],
+      "targetId": "pam_krb5::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 774,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_krb5::@7d95c9d8a32dca95eeb1",
+        "index": 774
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_launchd.so.2"
+      ],
+      "targetId": "pam_launchd::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 775,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_launchd::@7d95c9d8a32dca95eeb1",
+        "index": 775
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_localauthentication.so.2"
+      ],
+      "targetId": "pam_localauthentication::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 776,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_localauthentication::@7d95c9d8a32dca95eeb1",
+        "index": 776
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_mount.so.2"
+      ],
+      "targetId": "pam_mount::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 777,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_mount::@7d95c9d8a32dca95eeb1",
+        "index": 777
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_nologin.so.2"
+      ],
+      "targetId": "pam_nologin::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 778,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_nologin::@7d95c9d8a32dca95eeb1",
+        "index": 778
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_ntlm.so.2"
+      ],
+      "targetId": "pam_ntlm::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 779,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_ntlm::@7d95c9d8a32dca95eeb1",
+        "index": 779
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_opendirectory.so.2"
+      ],
+      "targetId": "pam_opendirectory::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 780,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_opendirectory::@7d95c9d8a32dca95eeb1",
+        "index": 780
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_rootok.so.2"
+      ],
+      "targetId": "pam_rootok::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 782,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_rootok::@7d95c9d8a32dca95eeb1",
+        "index": 782
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_sacl.so.2"
+      ],
+      "targetId": "pam_sacl::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 783,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_sacl::@7d95c9d8a32dca95eeb1",
+        "index": 783
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_self.so.2"
+      ],
+      "targetId": "pam_self::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 784,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_self::@7d95c9d8a32dca95eeb1",
+        "index": 784
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_smartcard.so.2"
+      ],
+      "targetId": "pam_smartcard::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 785,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_smartcard::@7d95c9d8a32dca95eeb1",
+        "index": 785
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_tid.so.2"
+      ],
+      "targetId": "pam_tid::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 786,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_tid::@7d95c9d8a32dca95eeb1",
+        "index": 786
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/pam",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/pam_uwtmp.so.2"
+      ],
+      "targetId": "pam_uwtmp::@7d95c9d8a32dca95eeb1",
+      "targetIndex": 787,
+      "type": "target",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "pam_uwtmp::@7d95c9d8a32dca95eeb1",
+        "index": 787
+      },
+      "destination": "libexec/darling/usr/lib/pam",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/private/etc/pam.d",
+      "paths": [
+        "src/external/openpam/darling/submodules/pam_modules/modules/pam_aks/authorization_aks",
+        "src/external/openpam/darling/submodules/pam_modules/modules/pam_aks/screensaver_aks",
+        "src/external/openpam/darling/submodules/pam_modules/modules/pam_localauthentication/authorization_la",
+        "src/external/openpam/darling/submodules/pam_modules/modules/pam_localauthentication/authorization_lacont",
+        "src/external/openpam/darling/submodules/pam_modules/modules/pam_localauthentication/screensaver_la",
+        "src/external/openpam/darling/submodules/pam_modules/modules/pam_smartcard/authorization_ctk",
+        "src/external/openpam/darling/submodules/pam_modules/modules/pam_smartcard/screensaver_ctk"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "origin": [
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+          "line": 187,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/energytrace/libenergytrace.dylib"
+      ],
+      "targetId": "energytrace::@a96f4334122731b9207c",
+      "targetIndex": 378,
+      "type": "target",
+      "source_directory": "src/external/energytrace",
+      "build_directory": "src/external/energytrace",
+      "origin": [
+        {
+          "file": "src/external/energytrace/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/external/energytrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "energytrace::@a96f4334122731b9207c",
+        "index": 378
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/energytrace",
+      "build_directory": "src/external/energytrace",
+      "origin": [
+        {
+          "file": "src/external/energytrace/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/external/energytrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/system",
+      "paths": [
+        "src/external/xnu/libkern/kxld/libkxld.dylib"
+      ],
+      "targetId": "libkxld::@e4b8ad930cfdfa344520",
+      "targetIndex": 616,
+      "type": "target",
+      "source_directory": "src/external/xnu/libkern/kxld",
+      "build_directory": "src/external/xnu/libkern/kxld",
+      "origin": [
+        {
+          "file": "src/external/xnu/libkern/kxld/CMakeLists.txt",
+          "line": 32,
+          "command": "install"
+        },
+        {
+          "file": "src/external/xnu/libkern/kxld/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "libkxld::@e4b8ad930cfdfa344520",
+        "index": 616
+      },
+      "destination": "libexec/darling/usr/lib/system",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/xnu/libkern/kxld",
+      "build_directory": "src/external/xnu/libkern/kxld",
+      "origin": [
+        {
+          "file": "src/external/xnu/libkern/kxld/CMakeLists.txt",
+          "line": 32,
+          "command": "install"
+        },
+        {
+          "file": "src/external/xnu/libkern/kxld/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "paths": [
+        "src/external/IOKitUser/libiokitmig_xtrace_mig.dylib"
+      ],
+      "targetId": "iokitmig_xtrace_mig::@8a1aaa866c7974acbdca",
+      "targetIndex": 501,
+      "type": "target",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 49,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "iokitmig_xtrace_mig::@8a1aaa866c7974acbdca",
+        "index": 501
+      },
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 49,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "paths": [
+        "src/external/IOKitUser/libkextmanager_mig_xtrace_mig.dylib"
+      ],
+      "targetId": "kextmanager_mig_xtrace_mig::@8a1aaa866c7974acbdca",
+      "targetIndex": 514,
+      "type": "target",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 73,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "kextmanager_mig_xtrace_mig::@8a1aaa866c7974acbdca",
+        "index": 514
+      },
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 73,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "paths": [
+        "src/external/IOKitUser/libpowermanagement_xtrace_mig.dylib"
+      ],
+      "targetId": "powermanagement_xtrace_mig::@8a1aaa866c7974acbdca",
+      "targetIndex": 815,
+      "type": "target",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 74,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "powermanagement_xtrace_mig::@8a1aaa866c7974acbdca",
+        "index": 815
+      },
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 74,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/IOKit.framework/Versions/A",
+      "paths": [
+        "src/external/IOKitUser/IOKit"
+      ],
+      "targetId": "IOKit::@8a1aaa866c7974acbdca",
+      "targetIndex": 49,
+      "type": "target",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 197,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "IOKit::@8a1aaa866c7974acbdca",
+        "index": 49
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/IOKit.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 197,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 197,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 197,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Extensions/IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin/Contents/MacOS",
+      "paths": [
+        "src/external/IOKitUser/IOHIDLib"
+      ],
+      "targetId": "IOHIDLib::@8a1aaa866c7974acbdca",
+      "targetIndex": 48,
+      "type": "target",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 260,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "IOHIDLib::@8a1aaa866c7974acbdca",
+        "index": 48
+      },
+      "destination": "libexec/darling/System/Library/Extensions/IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin/Contents/MacOS",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 260,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Extensions/IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin/Contents",
+      "paths": [
+        "src/external/IOKitUser/darling/IOHIDLib/Info.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "origin": [
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt",
+          "line": 261,
+          "command": "install"
+        },
+        {
+          "file": "src/external/IOKitUser/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/xar/libxar.1.dylib"
+      ],
+      "targetId": "xar::@fb9b55069ad5e035b32f",
+      "targetIndex": 1140,
+      "type": "target",
+      "source_directory": "src/external/xar",
+      "build_directory": "src/external/xar",
+      "origin": [
+        {
+          "file": "src/external/xar/CMakeLists.txt",
+          "line": 52,
+          "command": "install"
+        },
+        {
+          "file": "src/external/xar/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "xar::@fb9b55069ad5e035b32f",
+        "index": 1140
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/xar",
+      "build_directory": "src/external/xar",
+      "origin": [
+        {
+          "file": "src/external/xar/CMakeLists.txt",
+          "line": 52,
+          "command": "install"
+        },
+        {
+          "file": "src/external/xar/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/xar/xar"
+      ],
+      "targetId": "xarexe::@fb9b55069ad5e035b32f",
+      "targetIndex": 1141,
+      "type": "target",
+      "source_directory": "src/external/xar",
+      "build_directory": "src/external/xar",
+      "origin": [
+        {
+          "file": "src/external/xar/CMakeLists.txt",
+          "line": 53,
+          "command": "install"
+        },
+        {
+          "file": "src/external/xar/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "xarexe::@fb9b55069ad5e035b32f",
+        "index": 1141
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/xar",
+      "build_directory": "src/external/xar",
+      "origin": [
+        {
+          "file": "src/external/xar/CMakeLists.txt",
+          "line": 53,
+          "command": "install"
+        },
+        {
+          "file": "src/external/xar/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/xar/xar/src/xar.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/xar",
+      "build_directory": "src/external/xar",
+      "origin": [
+        {
+          "file": "src/external/xar/CMakeLists.txt",
+          "line": 54,
+          "command": "install"
+        },
+        {
+          "file": "src/external/xar/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/xar",
+      "build_directory": "src/external/xar",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/xar/CMakeLists.txt",
+          "line": 55,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/xar/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libpmenergy",
+      "build_directory": "src/libpmenergy",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libpmenergy/CMakeLists.txt",
+          "line": 21,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libpmenergy/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libpmenergy/libpmenergy.dylib"
+      ],
+      "targetId": "pmenergy::@eb93e94ea41bacee7e32",
+      "targetIndex": 812,
+      "type": "target",
+      "source_directory": "src/libpmenergy",
+      "build_directory": "src/libpmenergy",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libpmenergy/CMakeLists.txt",
+          "line": 21,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libpmenergy/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libpmenergy",
+      "build_directory": "src/libpmenergy",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libpmenergy/CMakeLists.txt",
+          "line": 23,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libpmenergy/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libpmenergy/libpmsample.dylib"
+      ],
+      "targetId": "pmsample::@eb93e94ea41bacee7e32",
+      "targetIndex": 813,
+      "type": "target",
+      "source_directory": "src/libpmenergy",
+      "build_directory": "src/libpmenergy",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libpmenergy/CMakeLists.txt",
+          "line": 23,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libpmenergy/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/share/man/man7",
+      "paths": [
+        "src/external/DirectoryService/Server/DirectoryServiceAttributes.7"
+      ],
+      "type": "file",
+      "source_directory": "src/external/DirectoryService",
+      "build_directory": "src/external/DirectoryService",
+      "origin": [
+        {
+          "file": "src/external/DirectoryService/CMakeLists.txt",
+          "line": 23,
+          "command": "install"
+        },
+        {
+          "file": "src/external/DirectoryService/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/share/man/man8",
+      "paths": [
+        "src/external/DirectoryService/Server/DirectoryService.8",
+        "src/external/DirectoryService/Server/dspluginhelperd.8"
+      ],
+      "type": "file",
+      "source_directory": "src/external/DirectoryService",
+      "build_directory": "src/external/DirectoryService",
+      "origin": [
+        {
+          "file": "src/external/DirectoryService/CMakeLists.txt",
+          "line": 25,
+          "command": "install"
+        },
+        {
+          "file": "src/external/DirectoryService/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libcompression",
+      "build_directory": "src/libcompression",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libcompression/CMakeLists.txt",
+          "line": 40,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libcompression/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libcompression/libcompression.dylib"
+      ],
+      "targetId": "compression::@79263cbdca5e5fd3eb26",
+      "targetIndex": 197,
+      "type": "target",
+      "source_directory": "src/libcompression",
+      "build_directory": "src/libcompression",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libcompression/CMakeLists.txt",
+          "line": 40,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libcompression/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "paths": [
+        "src/external/Heimdal/libheim_ipc_xtrace_mig.dylib"
+      ],
+      "targetId": "heim_ipc_xtrace_mig::@3c1b2875063b495d1727",
+      "targetIndex": 457,
+      "type": "target",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 50,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "heim_ipc_xtrace_mig::@3c1b2875063b495d1727",
+        "index": 457
+      },
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 50,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "paths": [
+        "src/external/Heimdal/libheim_ipc_async_xtrace_mig.dylib"
+      ],
+      "targetId": "heim_ipc_async_xtrace_mig::@3c1b2875063b495d1727",
+      "targetIndex": 456,
+      "type": "target",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 51,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "heim_ipc_async_xtrace_mig::@3c1b2875063b495d1727",
+        "index": 456
+      },
+      "destination": "libexec/darling/usr/lib/darling/xtrace-mig",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 51,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/Heimdal.framework/Versions/A",
+      "paths": [
+        "src/external/Heimdal/Heimdal"
+      ],
+      "targetId": "Heimdal::@3c1b2875063b495d1727",
+      "targetIndex": 46,
+      "type": "target",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 394,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "Heimdal::@3c1b2875063b495d1727",
+        "index": 46
+      },
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/Heimdal.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 394,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 394,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 394,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 11,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/Heimdal/libheimdal-asn1.dylib"
+      ],
+      "targetId": "heimdal-asn1::@3c1b2875063b495d1727",
+      "targetIndex": 463,
+      "type": "target",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 446,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 11,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "heimdal-asn1::@3c1b2875063b495d1727",
+        "index": 463
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 446,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        "src/external/Heimdal/darling/org.darlinghq.kcm-hostsocket.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 450,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A",
+      "paths": [
+        "src/external/Heimdal/CommonAuth"
+      ],
+      "targetId": "CommonAuth::@3c1b2875063b495d1727",
+      "targetIndex": 15,
+      "type": "target",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 461,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CommonAuth::@3c1b2875063b495d1727",
+        "index": 15
+      },
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 461,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 16,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 461,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 18,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt",
+          "line": 461,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/GSS.framework/Versions/A",
+      "paths": [
+        "src/external/Heimdal/lib/gssapi/GSS"
+      ],
+      "targetId": "GSS::@b4fbcf6bc056facbc4a7",
+      "targetIndex": 44,
+      "type": "target",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/lib/gssapi/CMakeLists.txt",
+          "line": 270,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/lib/gssapi/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "GSS::@b4fbcf6bc056facbc4a7",
+        "index": 44
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/GSS.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/Heimdal/lib/gssapi/CMakeLists.txt",
+          "line": 270,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/lib/gssapi/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/Heimdal/lib/gssapi/CMakeLists.txt",
+          "line": 270,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/lib/gssapi/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/Heimdal/lib/gssapi/CMakeLists.txt",
+          "line": 270,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/Heimdal/lib/gssapi/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libDiagnosticMessagesClient",
+      "build_directory": "src/libDiagnosticMessagesClient",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libDiagnosticMessagesClient/CMakeLists.txt",
+          "line": 10,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libDiagnosticMessagesClient/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libDiagnosticMessagesClient/libDiagnosticMessagesClient.dylib"
+      ],
+      "targetId": "DiagnosticMessagesClient::@5b1e7b8e6d47e2d7aa81",
+      "targetIndex": 33,
+      "type": "target",
+      "source_directory": "src/libDiagnosticMessagesClient",
+      "build_directory": "src/libDiagnosticMessagesClient",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libDiagnosticMessagesClient/CMakeLists.txt",
+          "line": 10,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libDiagnosticMessagesClient/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libsandbox",
+      "build_directory": "src/libsandbox",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libsandbox/CMakeLists.txt",
+          "line": 13,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libsandbox/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libsandbox/libsandbox.1.dylib"
+      ],
+      "targetId": "sandbox_not_system::@fdbc488e8a14d957de5b",
+      "targetIndex": 858,
+      "type": "target",
+      "source_directory": "src/libsandbox",
+      "build_directory": "src/libsandbox",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libsandbox/CMakeLists.txt",
+          "line": 13,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libsandbox/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libsandbox",
+      "build_directory": "src/libsandbox",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/libsandbox/CMakeLists.txt",
+          "line": 15,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/libsandbox/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libIOReport",
+      "build_directory": "src/libIOReport",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libIOReport/CMakeLists.txt",
+          "line": 16,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libIOReport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libIOReport/libIOReport.dylib"
+      ],
+      "targetId": "IOReport::@e4c10bbcce1213807f80",
+      "targetIndex": 50,
+      "type": "target",
+      "source_directory": "src/libIOReport",
+      "build_directory": "src/libIOReport",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libIOReport/CMakeLists.txt",
+          "line": 16,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libIOReport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libLaunchServicesSupport",
+      "build_directory": "src/libLaunchServicesSupport",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libLaunchServicesSupport/CMakeLists.txt",
+          "line": 16,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libLaunchServicesSupport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libLaunchServicesSupport/libLaunchServicesSupport.dylib"
+      ],
+      "targetId": "LaunchServicesSupport::@0ee89eb1cf4adbf77dd9",
+      "targetIndex": 56,
+      "type": "target",
+      "source_directory": "src/libLaunchServicesSupport",
+      "build_directory": "src/libLaunchServicesSupport",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libLaunchServicesSupport/CMakeLists.txt",
+          "line": 16,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libLaunchServicesSupport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libsystemstats",
+      "build_directory": "src/libsystemstats",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libsystemstats/CMakeLists.txt",
+          "line": 16,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libsystemstats/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libsystemstats/libsystemstats.dylib"
+      ],
+      "targetId": "systemstats::@b7b6b24404a699cebfed",
+      "targetIndex": 1043,
+      "type": "target",
+      "source_directory": "src/libsystemstats",
+      "build_directory": "src/libsystemstats",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libsystemstats/CMakeLists.txt",
+          "line": 16,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libsystemstats/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/runningboardd/runningboardd"
+      ],
+      "targetId": "runningboardd::@096487348dec1fd68d23",
+      "targetIndex": 856,
+      "type": "target",
+      "source_directory": "src/runningboardd",
+      "build_directory": "src/runningboardd",
+      "origin": [
+        {
+          "file": "src/runningboardd/CMakeLists.txt",
+          "line": 6,
+          "command": "install"
+        },
+        {
+          "file": "src/runningboardd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "runningboardd::@096487348dec1fd68d23",
+        "index": 856
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/runningboardd",
+      "build_directory": "src/runningboardd",
+      "origin": [
+        {
+          "file": "src/runningboardd/CMakeLists.txt",
+          "line": 6,
+          "command": "install"
+        },
+        {
+          "file": "src/runningboardd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        "src/runningboardd/com.apple.runningboard.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/runningboardd",
+      "build_directory": "src/runningboardd",
+      "origin": [
+        {
+          "file": "src/runningboardd/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/runningboardd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/FMDB.framework/Versions/A",
+      "paths": [
+        "src/external/fmdb/FMDB"
+      ],
+      "targetId": "FMDB::@34ddd7d572a4e0ca7094",
+      "targetIndex": 39,
+      "type": "target",
+      "source_directory": "src/external/fmdb",
+      "build_directory": "src/external/fmdb",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/fmdb/CMakeLists.txt",
+          "line": 11,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/fmdb/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "FMDB::@34ddd7d572a4e0ca7094",
+        "index": 39
+      },
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/FMDB.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/fmdb",
+      "build_directory": "src/external/fmdb",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/fmdb/CMakeLists.txt",
+          "line": 11,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/fmdb/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/fmdb",
+      "build_directory": "src/external/fmdb",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/fmdb/CMakeLists.txt",
+          "line": 11,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/fmdb/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/fmdb",
+      "build_directory": "src/external/fmdb",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/fmdb/CMakeLists.txt",
+          "line": 11,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/fmdb/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libnetwork/libnetwork.dylib"
+      ],
+      "targetId": "libnetwork::@39566882c8412f122955",
+      "targetIndex": 619,
+      "type": "target",
+      "source_directory": "src/external/libnetwork",
+      "build_directory": "src/external/libnetwork",
+      "origin": [
+        {
+          "file": "src/external/libnetwork/CMakeLists.txt",
+          "line": 139,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libnetwork/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "libnetwork::@39566882c8412f122955",
+        "index": 619
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libnetwork",
+      "build_directory": "src/external/libnetwork",
+      "origin": [
+        {
+          "file": "src/external/libnetwork/CMakeLists.txt",
+          "line": 139,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libnetwork/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/libMobileGestalt",
+      "build_directory": "src/libMobileGestalt",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/libMobileGestalt/CMakeLists.txt",
+          "line": 12,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libMobileGestalt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/libMobileGestalt/libMobileGestalt.dylib"
+      ],
+      "targetId": "MobileGestalt::@e03248a0a86ebb060679",
+      "targetIndex": 61,
+      "type": "target",
+      "source_directory": "src/libMobileGestalt",
+      "build_directory": "src/libMobileGestalt",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/libMobileGestalt/CMakeLists.txt",
+          "line": 12,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/libMobileGestalt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries",
+      "paths": [
+        "src/external/MITKerberosShim/libHeimdalProxy.dylib"
+      ],
+      "targetId": "HeimdalProxy::@14cdbd3d7ee0d48d3ceb",
+      "targetIndex": 47,
+      "type": "target",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 28,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "HeimdalProxy::@14cdbd3d7ee0d48d3ceb",
+        "index": 47
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 28,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/Kerberos.framework/Versions/A",
+      "paths": [
+        "src/external/MITKerberosShim/Kerberos"
+      ],
+      "targetId": "Kerberos::@14cdbd3d7ee0d48d3ceb",
+      "targetIndex": 53,
+      "type": "target",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 35,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "Kerberos::@14cdbd3d7ee0d48d3ceb",
+        "index": 53
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/Kerberos.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 35,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 35,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 35,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 86,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 11,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 86,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 86,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 15,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 86,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 17,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 86,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 19,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 86,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 21,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 86,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 23,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "origin": [

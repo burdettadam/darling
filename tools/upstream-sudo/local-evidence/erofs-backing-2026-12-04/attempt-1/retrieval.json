@@ -1,0 +1,55 @@
+{
+  "controller_status": "failed",
+  "files": {
+    "build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "job.log": {
+      "bytes": 70635,
+      "sha256": "893b73834f0bf1855204819e5ce0ce70ad9604234358078ed3509411c5c90084"
+    },
+    "native.json": {
+      "bytes": 28101,
+      "sha256": "7a129183d80d8b25ba67a5e91d6d86624291204106c690d90194653ceb21860e"
+    },
+    "native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "report.json": {
+      "bytes": 3566,
+      "sha256": "31f82368cd97abc494b1d4881dcb3a65dca4ce4774f3d1e7d39d757304a98cca"
+    },
+    "sources-after.json": {
+      "bytes": 1283,
+      "sha256": "ace28b45d54307122c88779857a2e72e54f6d15796679edfd8931d177d9c329a"
+    },
+    "sources-before.json": {
+      "bytes": 1283,
+      "sha256": "ace28b45d54307122c88779857a2e72e54f6d15796679edfd8931d177d9c329a"
+    },
+    "tools-after.json": {
+      "bytes": 1699,
+      "sha256": "b8b6314dc7133a03e60c80adf4580f892a6718146739e27cd77396b5ffe941dc"
+    },
+    "tools-before.json": {
+      "bytes": 1699,
+      "sha256": "b8b6314dc7133a03e60c80adf4580f892a6718146739e27cd77396b5ffe941dc"
+    }
+  },
+  "job_id": 144938744134,
+  "native_status": "blocked",
+  "native_stderr_hash_matches_controller": true,
+  "native_stdout_hash_matches_controller": false,
+  "native_stdout_retrieval_note": "One literal OCI authentication example in mkfs.erofs --help was redacted to *** by the log transport. The retrieved JSON is preserved without reconstructing the masked text; its whole-output hash cannot be verified against the original controller hash. Neither the fixture nor its tools used OCI or authentication. Source bindings and structured control observations remain available.",
+  "run_id": 47302942957,
+  "source_and_tool_inventories_equal": true,
+  "source_commit": "7f023225c3f5a2f0c0a66202259ca3bb1eb162e6",
+  "url": "https://github.com/burdettadam/darling/actions/runs/47302942957",
+  "workflow_conclusion": "failure"
+}

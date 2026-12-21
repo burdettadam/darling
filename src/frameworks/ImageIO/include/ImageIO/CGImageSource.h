@@ -10,13 +10,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #import <CoreFoundation/CFDictionary.h>
 #import <CoreFoundation/CFURL.h>
 
-// DARLING: SDK consumers get the struct tag macOS's SDK has, which code that
-// forward-declares the type relies on; Darling's own build keeps its own.
-#ifdef DARLING
-typedef struct CF_BRIDGED_TYPE(id) O2ImageSource *CGImageSourceRef;
-#else
 typedef struct CF_BRIDGED_TYPE(id) CGImageSource *CGImageSourceRef;
-#endif
 
 #import <CoreGraphics/CGImage.h>
 #import <CoreGraphics/CGDataProvider.h>
@@ -49,6 +43,7 @@ IMAGEIO_EXTERN CGImageSourceRef CGImageSourceCreateWithDataProvider(CGDataProvid
 
 IMAGEIO_EXTERN const CFStringRef kCGImageAuxiliaryDataTypeDepth;
 IMAGEIO_EXTERN const CFStringRef kCGImageAuxiliaryDataTypeDisparity;
+IMAGEIO_EXTERN const CFStringRef kCGImageAuxiliaryDataTypeAlpha;
 IMAGEIO_EXTERN const CFStringRef kCGImageAuxiliaryDataTypeHDRGainMap;
 IMAGEIO_EXTERN const CFStringRef kCGImageAuxiliaryDataTypeISOGainMap;
 IMAGEIO_EXTERN const CFStringRef kCGImageAuxiliaryDataInfoData;

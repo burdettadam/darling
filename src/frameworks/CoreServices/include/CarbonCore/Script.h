@@ -20,6 +20,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #ifndef _CS_SCRIPT_H
 #define _CS_SCRIPT_H
 #include <CoreServices/MacTypes.h>
+#include <CarbonCore/TextCommon.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -108,6 +109,38 @@ enum {
 };
 
 long GetScriptManagerVariable(short selector);
+
+// Script codes, and the kinds of byte CharacterByteType tells apart.
+enum {
+	smSystemScript = -1,
+	smRoman = 0,
+	smJapanese = 1,
+	smTradChinese = 2,
+	smKorean = 3,
+	smSimpChinese = 25
+};
+
+enum {
+	smSingleByte = 0,
+	smFirstByte = -1,
+	smLastByte = 1,
+	smMiddleByte = 2
+};
+
+#if !__LP64__
+short CharacterByteType(Ptr textBuf, short textOffset, ScriptCode script);
+short GetSysDirection(void);
+#endif
+// In the 64-bit CarbonCore as well, although the header of Apple hides them there
+short FontToScript(short fontNumber);
+long GetScriptVariable(short script, short selector);
+// The variables cannot be changed: paramErr
+OSErr SetScriptVariable(short script, short selector, long param);
+OSErr SetScriptManagerVariable(short selector, long param);
+// Script codes and text encodings (the base encodings up to 32 are the Mac scripts); paramErr for another encoding
+OSStatus GetScriptInfoFromTextEncoding(TextEncoding iEncoding, ScriptCode* oTextScriptID, LangCode* oTextLanguageID);
+OSStatus GetTextEncodingFromScriptInfo(ScriptCode iTextScriptID, LangCode iTextLanguageID, RegionCode iTextRegionID, TextEncoding* oEncoding);
+OSStatus RevertTextEncodingToScriptInfo(TextEncoding iEncoding, ScriptCode* oTextScriptID, LangCode* oTextLanguageID, Str255 oTextFontname);
 
 #ifdef __cplusplus
 }

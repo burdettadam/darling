@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="5"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="8"
+	timestamp="2026-12-03T19:00:37"
+	>
+	<testcase name="guest_command_manual_metadata" classname="guest_command_manual_metadata" time="8.81419" status="run">
+		<properties/>
+		<system-out>.....
+----------------------------------------------------------------------
+Ran 5 tests in 8.676s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="guest_hostcerts_metadata" classname="guest_hostcerts_metadata" time="3.726" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 3.612s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="darlingserver_protected_generation" classname="darlingserver_protected_generation" time="0.16441" status="run">
+		<properties/>
+		<system-out>PASS: empty protected capsule has no selected input
+PASS: empty capsule refuses observation and preserves read output
+PASS: noncanonical selected identifier cannot begin capture
+PASS: an unspecified selected manifest digest cannot begin capture
+PASS: real ordinary identity refuses before accessing even an invalid selected directory
+PASS: actual complete development publication cannot create a protected capsule
+PASS: empty production handoff preserves the inactive startup state
+PASS: empty production handoff exposes no capsule and does not change dumpability
+PASS: protected input plumbing leaves production filesystem activation unavailable
+PASS: ordinary native bootstrap refuses before observing any selected source or proc path
+PASS: ordinary bootstrap preflight leaves IDs, dumpability, signals and protected ownership unchanged
+PASS: bootstrap rejects noncanonical native paths without opening them
+PASS: bootstrap rejects root final IDs and invalid supplementary-group plans
+PASS: actual ordinary identities, zer...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="darlingserver_startup_protected_generation" classname="darlingserver_startup_protected_generation" time="0.506696" status="run">
+		<properties/>
+		<system-out>SCOPE: actual startup helper; model capsule; native ordinary IDs/dumpability/fork/FD lifetime
+PASS: empty handoff preserves ordinary state and exposes no capsule
+PASS: dumpable model input is refused without repairing its earlier exposure
+PASS: model confinement observation failure preserves both owners and source descriptor
+PASS: actual native UID must match the intended final UID
+PASS: actual native GID must match the intended final GID
+PASS: root and invalid intended IDs cannot receive a populated handoff
+PASS: reader confinement refusal is propagated without transferring ownership
+PASS: successful model handoff moves the sole owner under existing non-dumpability
+PASS: confined owner exposes its exact model capsule
+PASS: occupied output rejects replacement before any dumpability change
+PASS: a second empty owner cannot make a retained capsule dumpable
+PASS: changed reader confinement clears caller output and retains ownership
+PASS: pre-worker Server transfer rejects changed confinement without consuming in...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="darlingserver_native_generation_transition" classname="darlingserver_native_generation_transition" time="0.697397" status="run">
+		<properties/>
+		<system-out>PASS: modeled success captures only after confinement despite native reset policy 0
+PASS: modeled success captures only after confinement despite native reset policy 1
+PASS: modeled success captures only after confinement despite native reset policy 2
+PASS: failure kind 1 at 0 (preflight) preserves preflight or retires terminally
+PASS: failure kind 1 at 1 (block signals) preserves preflight or retires terminally
+PASS: failure kind 1 at 2 (supplementary groups) preserves preflight or retires terminally
+PASS: failure kind 1 at 3 (group IDs) preserves preflight or retires terminally
+PASS: failure kind 1 at 4 (effective user) preserves preflight or retires terminally
+PASS: failure kind 1 at 5 (restrict capabilities) preserves preflight or retires terminally
+PASS: failure kind 1 at 6 (confine empty) preserves preflight or retires terminally
+PASS: failure kind 1 at 7 (verify prepared) preserves preflight or retires terminally
+PASS: failure kind 1 at 8 (capture) preserves preflight or retires terminally
+PASS: failur...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>

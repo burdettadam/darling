@@ -1,0 +1,60 @@
+# Fixed native observations on a separate experimental branch; no guest gate.
+name: Native ownership backend observations
+
+on:
+  push:
+    branches: [test/sudo-ownership-backend]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-ownership-backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  observe:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-ownership-backend'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Validate fixed native observation controls
+        run: |
+          set -euo pipefail
+          timeout -s KILL 60 python3 -B tools/upstream-sudo/ownership-backend/tests.py </dev/null
+
+      - name: Measure the existing overlay recipe with an ordinary native writer
+        id: measure
+        run: |
+          set -euo pipefail
+          timeout -s KILL 180 python3 -B tools/upstream-sudo/ownership-backend/run.py \
+            --work "$RUNNER_TEMP/ownership-backend-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+
+      - name: Preserve observations and their qualification boundary
+        if: always()
+        env:
+          OBSERVATION_OUTCOME: ${{ steps.measure.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            printf '# Native overlay observations\n\n'
+            printf 'Source: `%s`\n\n' "$GITHUB_SHA"
+            printf 'Run: `%s:%s`\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'Measurement step outcome: **%s**.\n\n' "$OBSERVATION_OUTCOME"
+            printf 'This fixed-data experiment records native copy-up, aliases, rename and remount behavior. '
+            printf 'Guest execution, ownership authority, replacement and package lifecycle remain separately unqualified.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          observation_work="$RUNNER_TEMP/ownership-backend-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for name in report.json native.log build.log loader.log tool-inventory.json; do
+            if [[ -f "$observation_work/$name" ]]; then
+              printf '::group::ownership-backend/%s\n' "$name"
+              cat "$observation_work/$name"
+              printf '::endgroup::\n'
+            fi
+          done

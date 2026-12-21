@@ -1,0 +1,1 @@
+fatal: update_ref failed for ref 'refs/normal-main-merge/2026-12-04/root-pre-fixture': cannot lock ref 'refs/normal-main-merge/2026-12-04/root-pre-fixture': reference already exists

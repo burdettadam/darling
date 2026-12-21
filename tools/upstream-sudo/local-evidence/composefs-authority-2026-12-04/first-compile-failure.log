@@ -1,0 +1,7 @@
+/workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/host/composefs_authority_test.cpp: In function ‘bool {anonymous}::generationIsolation(DarlingServer::Filesystem::FilesystemAuthority&, DarlingServer::Filesystem::FilesystemAuthority&, size_t)’:
+/workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/host/composefs_authority_test.cpp:119:46: error: ‘Active’ is not a member of ‘DarlingServer::Filesystem::ComponentState’
+  119 |         require(a.state() == ComponentState::Active && b.state() == ComponentState::Active,
+      |                                              ^~~~~~
+/workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/host/composefs_authority_test.cpp:119:85: error: ‘Active’ is not a member of ‘DarlingServer::Filesystem::ComponentState’
+  119 |         require(a.state() == ComponentState::Active && b.state() == ComponentState::Active,
+      |                                                                                     ^~~~~~

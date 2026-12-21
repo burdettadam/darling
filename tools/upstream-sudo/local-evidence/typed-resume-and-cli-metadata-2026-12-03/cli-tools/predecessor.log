@@ -1,0 +1,52 @@
+test_cli_tool_install_rules_preserve_components_bytes_and_executable_policy (__main__.GuestMetadataDeclarations.test_cli_tool_install_rules_preserve_components_bytes_and_executable_policy) ... FAIL
+test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries (__main__.GuestMetadataDeclarations.test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries) ... 
+  test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries (__main__.GuestMetadataDeclarations.test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries) (cli=True, x86_64=False) ... FAIL
+test_cli_tool_complete_fixture_rejects_unknown_and_changed_scripts (__main__.GuestMetadataDeclarations.test_cli_tool_complete_fixture_rejects_unknown_and_changed_scripts) ... FAIL
+
+======================================================================
+FAIL: test_cli_tool_install_rules_preserve_components_bytes_and_executable_policy (__main__.GuestMetadataDeclarations.test_cli_tool_install_rules_preserve_components_bytes_and_executable_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/cli-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 1011, in test_cli_tool_install_rules_preserve_components_bytes_and_executable_policy
+    self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, {'core', 'cli'})
+AssertionError: Items in the second set but not the first:
+'cli'
+
+======================================================================
+FAIL: test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries (__main__.GuestMetadataDeclarations.test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries) (cli=True, x86_64=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/cli-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 1051, in test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries
+    self.assertEqual({path.stem for path in metadata.glob('*.json')}, {'core', 'cli'} if cli else {'core'})
+AssertionError: Items in the second set but not the first:
+'cli'
+
+======================================================================
+FAIL: test_cli_tool_complete_fixture_rejects_unknown_and_changed_scripts (__main__.GuestMetadataDeclarations.test_cli_tool_complete_fixture_rejects_unknown_and_changed_scripts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/cli-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 1075, in test_cli_tool_complete_fixture_rejects_unknown_and_changed_scripts
+    project = self.configure(self.complete_cli_tool_fixture(('core', 'cli')), finalize=False, minimum='3.14')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/77906fa79d60/cli-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 95, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at /workspace/scratch/77906fa79d60/cli-tool-metadata-evidence/predecessor-control-source/cmake/darling_complete_image.cmake:131 (message):
+  Complete image declarations: selected component has no generated regular
+  catalog: cli
+Call Stack (most recent call first):
+  CMakeLists.txt:160 (darling_generate_guest_image_declarations)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.457s
+
+FAILED (failures=3)

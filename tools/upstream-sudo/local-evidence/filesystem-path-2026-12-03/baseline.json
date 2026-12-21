@@ -1,0 +1,15 @@
+{
+  "server_commit": "46ca29cc770a4b3866ac5b885e122ad2891343f2",
+  "files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 5107,
+      "sha256": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 42153,
+      "sha256": "bd27b04d46ab506548c0a9dc95135617e23721cea76e9680b94e79daf12041a5"
+    }
+  ]
+}

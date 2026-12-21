@@ -1,0 +1,16 @@
+-- The C compiler identification is Clang 19.1.7
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: /usr/bin/python3.13 (found version "3.13.5") found components: Interpreter
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_terminfo_metadata.cmake:40 (message):
+  Terminfo source inventory: Terminfo source inventory: unlisted source path:
+  unlisted
+
+Call Stack (most recent call first):
+  CMakeLists.txt:46 (darling_declare_guest_terminfo_metadata)
+
+
+-- Configuring incomplete, errors occurred!

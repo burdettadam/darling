@@ -1,0 +1,14 @@
+{
+  "prepared.json": {
+    "bytes": 1536,
+    "sha256": "25e3d2e4e7e665ddb8d47b8ba22f6c9769fed6d6a98b46540dec479e4137b387"
+  },
+  "publication.json": {
+    "bytes": 526,
+    "sha256": "2bc7c30939bdddd33f083d7f03bad49e4d0927e93e030b4e7b443185ff4ca7aa"
+  },
+  "remote-commit.json": {
+    "bytes": 2537,
+    "sha256": "06eba990e923770d8875ef32a0a42ae1d364ce81b43965a1a0654a5951c83e8c"
+  }
+}

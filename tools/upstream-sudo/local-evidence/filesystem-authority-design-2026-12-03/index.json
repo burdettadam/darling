@@ -1,0 +1,10 @@
+{
+  "backend_executed": false,
+  "format": 1,
+  "kind": "read-only-filesystem-authority-assessment",
+  "limits": "Development candidate design. Exact indexed backend discriminator and complete admission/backing capability remain unmeasured.",
+  "report_sha256": "b477d3b6a71d55c79ccdbd2f6fb6354a3121da834354391c1a7f803b14b21f77",
+  "report_source": "/workspace/scratch/4f20db6481f9/filesystem-authority-assessment-2026-12-03.md",
+  "runtime_qualified": false,
+  "sources_sha256": "db7d6e41169ed4507b240e42099ed35c07464954283c34aeab87dfd076986f4e"
+}

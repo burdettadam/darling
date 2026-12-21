@@ -1,0 +1,8 @@
+{
+  "returncode": 1,
+  "seconds": 54.47543713699997,
+  "inputs": 2704,
+  "source_unchanged": true,
+  "log_sha256": "eb84ea0027eb9233d57f163196816e9f8a7e4f186293053d1a59fd6a2b36479b",
+  "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/request.json"
+}

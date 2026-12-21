@@ -1,9 +1,9 @@
-# This workflow replaces stock CI only on the fork's integration branch.
+# Fork-only qualification; includes the recovered milestone 1 lifecycle work.
 name: Sudo replacement integration
 
 on:
   push:
-    branches: [integration/sudo-replacement]
+    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,10 @@ concurrency:
 
 jobs:
   integration:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      (github.ref != 'refs/heads/work/sudo-xar-integration' ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]')))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 120
@@ -24,12 +27,42 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Validate native fork controller before the source build
+        id: boundary_controls
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          # Actual native fork/socket/ptrace controls; no Darling guest, mock
+          # replacement, global ptrace-policy change, or skipped prerequisite.
+          timeout -s KILL 60 python3 -B tools/upstream-sudo/credential-boundaries/tests.py </dev/null
+
+      - name: Validate lifecycle result controls before the source build
+        id: lifecycle_controls
+        run: |
+          set -euo pipefail
+          timeout -s KILL 60 python3 -B tools/upstream-sudo/lifecycle/tests.py </dev/null
+
+      - name: Validate native package isolation before the source build
+        id: package_isolation_controls
+        run: |
+          set -euo pipefail
+          timeout -s KILL 60 python3 -B tools/upstream-sudo/package-isolation/tests.py </dev/null
+          # Fixed read-only dpkg query in a separate root and PID namespace.
+          # No package install, maintainer script, guest or lifecycle gate runs.
+          timeout -s KILL 180 python3 -B tools/upstream-sudo/package-isolation/run.py \
+            --work "$RUNNER_TEMP/package-isolation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+
       - name: Prepare the disposable source-build runner
         run: |
           set -euo pipefail
-          # Unused preinstalled SDKs on this disposable hosted VM consume the
-          # disk space needed for a complete source checkout and CLI build.
-          sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          # Avoid walking both SDK trees on roomy hosted images. Reserve
+          # more space for the full CLI and packaging than the core VM job.
+          free_kib=$(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}')
+          [[ "$free_kib" =~ ^[0-9]+$ ]]
+          echo "Free before setup: $free_kib KiB"
+          if (( free_kib < 80 * 1024 * 1024 )); then
+            sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
           sudo -n apt-get update
           sudo -n apt-get install -y --no-install-recommends \
             clang llvm cmake make ninja-build libssl-dev unzip file git-lfs \
@@ -44,12 +77,34 @@ jobs:
 
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
-        run: bash tools/upstream-sudo/build-integration.sh
+        run: |
+          # The phase wrapper verifies the live runtime after the child exits;
+          # exports inside build-integration.sh cannot update its parent.
+          export DARLING_PREFIX=/usr
+          export SUDO_SRC="$SUDO_DARLING_EXPERIMENT/sudo-source"
+          export INPUT_MANIFEST="$SUDO_DARLING_EXPERIMENT/runtime-inputs.json"
+          python3 tools/upstream-sudo/run-phase.py --phase build \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/build-integration.sh
+
+      - name: Build the normal-path stage and inspect delivery prerequisites
+        id: system
+        if: always() && steps.build.outputs.sudo_ready == 'true'
+        run: |
+          python3 tools/upstream-sudo/run-phase.py --phase system \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/build-system-layout.sh
 
       - name: Run IPC, file, group, set-ID and access contracts in a fresh prefix
         id: privileges
         if: always() && steps.build.outputs.runtime_ready == 'true'
-        run: bash tools/upstream-sudo/run-privilege-contracts.sh
+        run: |
+          python3 tools/upstream-sudo/run-phase.py --phase primitives \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/run-privilege-contracts.sh
 
       - name: Record upstream sudo and bootstrap diagnostics in a second fresh prefix
         id: sudo
@@ -61,26 +116,90 @@ jobs:
           printf '%s\n' "$status" > "$SUDO_DARLING_EXPERIMENT/results/upstream-sudo.status"
           exit "$status"
 
+      - name: Run ordinary accounts, direct policy, real PAM and command contracts
+        id: direct
+        if: always() && steps.build.outputs.sudo_ready == 'true' && steps.sudo.outputs.runtime_stopped == 'true'
+        run: |
+          python3 tools/upstream-sudo/run-phase.py --phase direct \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/run-direct-contracts.sh
+
+      - name: Reject unsafe active policy after a passing direct positive profile
+        id: active
+        if: always() && steps.direct.outputs.policy_passed == 'true' && steps.direct.outputs.runtime_stopped == 'true'
+        run: |
+          python3 tools/upstream-sudo/run-phase.py --phase active-policy \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/run-active-policy-contracts.sh
+
+      - name: Qualify normal-path delivery after every prerequisite gate passes
+        id: delivery
+        if: always() && steps.build.outputs.sudo_ready == 'true'
+        run: |
+          # The runner records an explicit blocked result before starting any
+          # guest or changing files if even one earlier sealed gate is missing.
+          python3 tools/upstream-sudo/run-phase.py --phase delivery-runtime \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            python3 tools/upstream-sudo/run-delivery-runtime.py
+
+      - name: Prepare and inspect Debian archives after runtime qualification
+        id: package_artifacts
+        if: always() && steps.build.outputs.sudo_ready == 'true'
+        run: |
+          # Missing earlier gates block before source copying or package builds.
+          # Archive preparation cannot fill the later package lifecycle phase.
+          python3 tools/upstream-sudo/run-phase.py --phase package-artifacts \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            python3 tools/upstream-sudo/run-package-artifacts.py
+
       - name: Report qualification boundaries and retained diagnostics
         if: always()
         env:
+          BOUNDARY_CONTROLS_OUTCOME: ${{ steps.boundary_controls.outcome }}
+          LIFECYCLE_CONTROLS_OUTCOME: ${{ steps.lifecycle_controls.outcome }}
+          PACKAGE_ISOLATION_OUTCOME: ${{ steps.package_isolation_controls.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
           SUDO_OUTCOME: ${{ steps.sudo.outcome }}
+          SYSTEM_OUTCOME: ${{ steps.system.outcome }}
+          DIRECT_OUTCOME: ${{ steps.direct.outcome }}
+          ACTIVE_OUTCOME: ${{ steps.active.outcome }}
+          DELIVERY_OUTCOME: ${{ steps.delivery.outcome }}
+          PACKAGE_ARTIFACTS_OUTCOME: ${{ steps.package_artifacts.outcome }}
         run: |
           set -euo pipefail
           {
-            printf '## Sudo replacement: NOT QUALIFIED\n\n'
+            printf '## Fork integration execution\n\n'
             printf 'All development and execution in this run are on the public fork. No upstream PR is created.\n\n'
             printf 'Source: `%s`. Full source build: `COMPONENTS=cli`, x86_64, no binary baseline packages.\n\n' "$GITHUB_SHA"
             printf '| Gate | Workflow step outcome |\n|---|---|\n'
+            printf '| Native fork controller controls before source preparation | %s |\n' "$BOUNDARY_CONTROLS_OUTCOME"
+            printf '| Lifecycle result controls before source preparation | %s |\n' "$LIFECYCLE_CONTROLS_OUTCOME"
+            printf '| Native package isolation capability; no package transaction | %s |\n' "$PACKAGE_ISOLATION_OUTCOME"
             printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"
+            printf '| Normal-path build and delivery inventory | %s |\n' "$SYSTEM_OUTCOME"
+            printf '| Ordinary accounts, direct policy, real PAM, authenticated sudo and commands | %s |\n' "$DIRECT_OUTCOME"
+            printf '| Unsafe active policy after positive control | %s |\n' "$ACTIVE_OUTCOME"
+            printf '| Normal-path fresh/existing/restarted contracts and exact restoration | %s |\n' "$DELIVERY_OUTCOME"
+            printf '| Debian archive preparation and inspection; no package installation | %s |\n' "$PACKAGE_ARTIFACTS_OUTCOME"
             printf '\nBootstrap execution is diagnostic evidence. It does not qualify normal set-ID execution or authentication. '
             printf 'Replacement remains NOT QUALIFIED until every gate in tools/upstream-sudo/SERIES.md is met. '
             printf 'Nonzero guest results, incomplete execution, shutdown failures and host CTest failures remain failures.\n'
           } >> "$GITHUB_STEP_SUMMARY"
+          isolation_work="$RUNNER_TEMP/package-isolation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for name in report.json native.log tool-inventory.json build.log loader.log; do
+            if [[ -f "$isolation_work/$name" ]]; then
+              printf '::group::package-isolation/%s\n' "$name"
+              cat "$isolation_work/$name"
+              printf '::endgroup::\n'
+            fi
+          done
           work=${SUDO_DARLING_EXPERIMENT:-}
           if [[ -z "$work" ]]; then
             exit 0
@@ -115,3 +234,15 @@ jobs:
           if [[ -f "$work/runtime-inputs.json" ]]; then
             sha256sum "$work/runtime-inputs.json"
           fi
+          for log in "$work"/lifecycle/logs/*.log \
+              "$work"/privilege-contracts/logs/lifecycle{,-build}.log \
+              "$work"/lifecycle/results/observations.json "$work"/lifecycle/results/ctest.xml; do
+            if [[ -f "$log" ]]; then
+              printf '::group::%s\n' "${log#"$work"/}"
+              cat "$log"
+              printf '::endgroup::\n'
+            fi
+          done
+          python3 tools/upstream-sudo/acceptance.py --work "$work" \
+            --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
+            --output "$work/results/acceptance.json" --markdown "$GITHUB_STEP_SUMMARY"

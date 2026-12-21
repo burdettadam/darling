@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Synthetic long-log regressions for the actual CI diagnostic helper/framing."""
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+import tempfile
+import textwrap
+import unittest
+
+ROOT = Path(__file__).resolve().parents[3]
+HELPER = ROOT / 'tools/upstream-sudo/build-diagnostics.py'
+render = runpy.run_path(str(HELPER))['render_build_diagnostics']
+
+
+class BuildDiagnostics(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.path = Path(self.temporary.name) / 'build.log'
+
+    def long_log(self, changed):
+        lines = [('progress %d ' % i + '.' * 120 + '\n').encode() for i in range(10000)]
+        for number, value in changed.items():
+            lines[number - 1] = value
+        self.path.write_bytes(b''.join(lines))
+        return self.path.read_bytes()
+
+    def test_middle_compiler_linker_errors_and_merged_context(self):
+        raw = self.long_log({
+            4500: b'file.cpp:20:4: \x1b[31merror:\x1b[0m missing member\n',
+            4502: b'other.cpp:9:2: fatal error: missing header\n',
+            5500: b'/usr/bin/ld: file.o: undefined reference to `missing_symbol`\n',
+            6000: b'ld: library not found for -lmissing\n',
+            6500: b'input.s:11: Error: invalid instruction\n',
+            9000: b'gmake[2]: *** [build.make:99: object.o] Error 1\n',
+            9002: b'gmake[1]: *** [Makefile2:50: target/all] Error 2\n'})
+        self.assertNotIn(b'missing member', raw[:32768] + raw[-32768:])
+        result = render(self.path)
+        for token in ['missing member', 'missing header', 'missing_symbol', '-lmissing', 'invalid instruction']:
+            self.assertIn(token, result)
+        self.assertEqual(result.count('[lines 4497-4506]'), 1)
+        self.assertIn('[lines 8997-9006]', result)
+        self.assertIn('Build wrapper context (secondary failure summaries):', result)
+        self.assertLessEqual(len(result.encode()), 32768)
+
+    def test_error_flood_and_multibyte_line_respect_byte_limit(self):
+        changes = {i: ('file.cpp:%d:1: error: failure %d\n' % (i, i)).encode() for i in range(1000, 3000, 2)}
+        changes[1001] = ('detail ' + '\u03bb' * 40000 + '\n').encode()
+        self.long_log(changes)
+        result = render(self.path)
+        self.assertIn('failure 1000', result)
+        self.assertIn('Compiler/linker matches: 1000; first 24 selected.', result)
+        self.assertIn('[excerpt truncated at byte limit]', result)
+        self.assertIn('Additional matches beyond these selections are omitted.', result)
+        self.assertLessEqual(len(result.encode('utf-8')), 32768)
+
+    def test_no_error_fallback_preserves_head_tail_and_wrapper(self):
+        self.long_log({1: b'FIRST INPUT\n', 9000: b'gmake[1]: *** [Makefile2:50: target/all] Error 2\n',
+                       10000: b'LAST INPUT\n'})
+        result = render(self.path)
+        self.assertIn('No compiler/linker error marker found; bounded fallback context:', result)
+        self.assertIn('FIRST INPUT', result)
+        self.assertIn('LAST INPUT', result)
+        self.assertIn('middle input omitted', result)
+        self.assertIn('Build wrapper context (secondary failure summaries):', result)
+        self.assertIn('target/all] Error 2', result)
+        self.assertLessEqual(len(result.encode()), 32768)
+
+    def test_actual_workflow_prints_error_windows_with_stop_commands(self):
+        temporary = Path(self.temporary.name)
+        core = temporary / 'initial-macho-core-build'
+        core.mkdir()
+        self.long_log({4500: b'file.cpp:20:4: error: middle compile failure\n',
+                       4501: b'::error::this must remain diagnostic data\n'})
+        self.path.rename(core / 'build.log')
+        workflow = (ROOT / '.github/workflows/managed-exec-validation.yaml').read_text()
+        block = workflow.split('      - name: Preserve bounded diagnostics and qualification limits', 1)[1]
+        block = block.split("python3 -I -B - <<'PY'\n", 1)[1].split('\n          PY', 1)[0]
+        code = textwrap.dedent(block)
+        env = dict(os.environ, RUNNER_TEMP=str(temporary), GITHUB_WORKSPACE=str(ROOT),
+                   GITHUB_RUN_ID='1', GITHUB_RUN_ATTEMPT='1', GITHUB_SHA='0' * 40,
+                   GITHUB_STEP_SUMMARY=str(temporary / 'summary.md'), CORE_OUTCOME='failure')
+        completed = subprocess.run([sys.executable, '-I', '-B', '-c', code], env=env,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+        output = completed.stdout.decode()
+        self.assertIn('middle compile failure', output)
+        group = output.split('::group::initial-macho-core-build/build.log error windows\n', 1)[1].split('::endgroup::', 1)[0]
+        lines = group.splitlines()
+        self.assertTrue(lines[0].startswith('::stop-commands::'))
+        token = lines[0][len('::stop-commands::'):]
+        self.assertRegex(token, r'^[0-9a-f]{32}$')
+        self.assertEqual(lines[-1], '::' + token + '::')
+        body = '\n'.join(lines[1:-1])
+        self.assertIn('middle compile failure', body)
+        self.assertIn('::error::this must remain diagnostic data', body)
+        self.assertLessEqual(len(body.encode()), 32768)
+
+
+if __name__ == '__main__':
+    unittest.main()

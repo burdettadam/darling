@@ -27,6 +27,11 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <CarbonSound/Sound.h>
 #include <AudioToolbox/AudioToolbox.h>
 #include <CoreAudio/CoreAudio.h>
+#include <CoreServices/CoreServices.h>
+#include <CarbonCore/MacRecordHeap.h>
+#include <CarbonCore/MixedModeCallable.h>
+#include <unistd.h>
+#include <time.h>
 
 #include <algorithm>
 #include <atomic>
@@ -38,6 +43,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -51,6 +57,16 @@ namespace
 // processes), vd-upstream/mac-probes/v666-snd1.c and v666-snd2.c.
 // Test: tests/src/sound_manager_channels.c
 const OSErr kNoOutputDeviceErr = -2004;
+
+// QUIRK: a classic program that asks for the null output gets a channel even when the system has no sound device. The Sound
+// Manager of the classic Mac OS always had sound output, so the programs of that time do not expect SndNewChannel to fail
+// with -2004 (the error that macOS gives without a device, see above) and some of them then wait for a sound to finish for
+// ever. With the null output the channel runs as it would with a device that takes samples in real time and plays them to
+// nobody: commands are taken at the pace of the channel's sample rate, so the status, callbacks and completion go on.
+// Only a program that asks for it (the launcher of classic programs does) gets it; the null output is used only while the
+// default output device is missing. The behaviour is the deliberate choice of the project's maintainer (not observed on
+// macOS). Test: tests/src/sound_manager_null_output.c
+std::atomic<bool> g_nullOutputWhenUnavailable{false};
 
 enum class Kind
 {
@@ -68,6 +84,15 @@ struct Item
 	SndCommand command = {};
 };
 
+// A double-buffered sound (SndPlayDoubleBuffer): a copy of the application's header, the buffer that is playing and how far.
+struct DoubleBuffering
+{
+	SndDoubleBufferHeader header;
+	int current = 0;
+	double position = 0; // frames of the current buffer already played, in the source's own rate
+	double step = 1;     // source frames for one output frame
+};
+
 struct Channel
 {
 	SndChannelPtr chan = nullptr;
@@ -78,7 +103,12 @@ struct Channel
 	std::condition_variable changed;
 	std::deque<Item> items;
 	std::deque<SndCommand> due; // callbacks to make
+	std::unique_ptr<DoubleBuffering> doubleBuffering;
+	std::deque<SndDoubleBufferPtr> doubleBackDue; // buffers whose double-back routine is to be called
 	bool paused = false;
+	short amplitude = 255;     // ampCmd: 0 to 255, for the sound in progress and the next one
+	Fixed rate = 0x00010000;   // the rate of the sampled sound of the channel, relative to 22254.5 Hz (getRateCmd, rateCmd)
+	Fixed rateBeforePause = 0; // the rate a rateCmd of 0 stopped the sound at
 	bool disposing = false;
 	float volumeLeft = 1, volumeRight = 1;
 	Float64 outputRate = 44100;
@@ -88,6 +118,10 @@ struct Channel
 	AudioComponentInstance unit = nullptr;
 	Float64 unitRate = 0;
 	std::atomic<bool> started{false};
+	// the null output: a thread that takes the samples at the channel's rate and plays them to nobody (see g_nullOutputWhenUnavailable)
+	bool nullOutput = false;
+	std::thread clockThread;
+	std::atomic<bool> clockRunning{false};
 };
 
 std::mutex g_channelsLock;
@@ -100,6 +134,106 @@ std::shared_ptr<Channel> findChannel(SndChannelPtr chan)
 	return it == g_channels.end() ? nullptr : it->second;
 }
 
+// The buffer flags are written by the application's double-back routine on another thread, and read here. A 68k application places its
+// buffers at any even address, and a read-modify-write of a long that is not aligned to 4 bytes is an alignment fault on PowerPC (lwarx), so
+// such a flags word is handled through its two aligned halves.
+static inline bool flagsAligned(const SndDoubleBuffer* buffer)
+{
+	return ((uintptr_t) &buffer->dbFlags & 3) == 0;
+}
+
+// the halves of the word, most significant first, in the order they have in memory
+static inline UInt16* flagsHigh(SndDoubleBuffer* buffer)
+{
+#ifdef __BIG_ENDIAN__
+	return (UInt16*) &buffer->dbFlags;
+#else
+	return (UInt16*) &buffer->dbFlags + 1;
+#endif
+}
+
+static inline UInt16* flagsLow(SndDoubleBuffer* buffer)
+{
+#ifdef __BIG_ENDIAN__
+	return (UInt16*) &buffer->dbFlags + 1;
+#else
+	return (UInt16*) &buffer->dbFlags;
+#endif
+}
+
+SInt32 loadFlags(SndDoubleBufferPtr buffer)
+{
+	if (flagsAligned(buffer))
+		return __atomic_load_n(&buffer->dbFlags, __ATOMIC_ACQUIRE);
+	UInt32 high = __atomic_load_n(flagsHigh(buffer), __ATOMIC_ACQUIRE);
+	UInt32 low = __atomic_load_n(flagsLow(buffer), __ATOMIC_ACQUIRE);
+	return (SInt32) (high << 16 | low);
+}
+
+// Clears the dbBufferReady bit (in the low half of the word)
+static inline void clearBufferReady(SndDoubleBufferPtr buffer)
+{
+	if (flagsAligned(buffer))
+		__atomic_and_fetch(&buffer->dbFlags, ~(SInt32) dbBufferReady, __ATOMIC_RELEASE);
+	else
+		__atomic_and_fetch(flagsLow(buffer), (UInt16) ~dbBufferReady, __ATOMIC_RELEASE);
+}
+
+// Plays the double-buffered sound into out; returns the frames produced. A buffer is played when the application has marked it ready; when
+// it has been played the flag is cleared and the application's routine is asked (on the callback thread) to fill it again. A buffer that
+// is not ready when its turn comes is waited for, with silence. Called with ch->mutex held.
+UInt32 renderDoubleBuffering(Channel* ch, float* out, UInt32 frames)
+{
+	DoubleBuffering& db = *ch->doubleBuffering;
+	const unsigned channels = db.header.dbhNumChannels, bits = db.header.dbhSampleSize;
+	UInt32 produced = 0;
+
+	while (produced < frames)
+	{
+		SndDoubleBufferPtr buffer = db.header.dbhBufferPtr[db.current];
+		const SInt32 flags = loadFlags(buffer);
+		if (!(flags & dbBufferReady))
+			break;
+
+		const SInt32 total = buffer->dbNumFrames;
+		const size_t at = (size_t) db.position;
+		if (total <= 0 || at >= (size_t) total)
+		{
+			// Played: the buffer is the application's again.
+			clearBufferReady(buffer);
+			if (flags & dbLastBuffer)
+			{
+				ch->doubleBuffering.reset();
+				ch->changed.notify_all();
+				break;
+			}
+			ch->doubleBackDue.push_back(buffer);
+			ch->changed.notify_all();
+			db.position = total > 0 ? db.position - total : 0;
+			db.current ^= 1;
+			continue;
+		}
+
+		const uint8_t* data = (const uint8_t*) buffer->dbSoundData;
+		float value[2];
+		for (unsigned c = 0; c < channels; c++)
+		{
+			if (bits == 16)
+			{
+				const uint8_t* p = data + (at * channels + c) * 2;
+				value[c] = (int16_t) ((p[0] << 8) | p[1]) / 32768.0f;
+			}
+			else
+				value[c] = (data[at * channels + c] - 128) / 128.0f;
+		}
+		out[2 * produced] = value[0] * ch->volumeLeft;
+		out[2 * produced + 1] = (channels == 2 ? value[1] : value[0]) * ch->volumeRight;
+		produced++;
+		db.position += db.step;
+	}
+	return produced;
+}
+
 OSStatus renderCallback(void* refCon, AudioUnitRenderActionFlags* flags, const AudioTimeStamp*, UInt32, UInt32 frames, AudioBufferList* data)
 {
 	Channel* ch = (Channel*) refCon;
@@ -109,6 +243,14 @@ OSStatus renderCallback(void* refCon, AudioUnitRenderActionFlags* flags, const A
 	std::lock_guard<std::mutex> lock(ch->mutex);
 	UInt32 produced = 0;
 	bool consumed = false;
+
+	if (ch->doubleBuffering && !ch->paused)
+	{
+		produced = renderDoubleBuffering(ch, out, frames);
+		if (produced == 0 && flags)
+			*flags |= kAudioUnitRenderAction_OutputIsSilence;
+		return noErr;
+	}
 
 	while (!ch->paused && produced < frames && !ch->items.empty())
 	{
@@ -121,8 +263,8 @@ OSStatus renderCallback(void* refCon, AudioUnitRenderActionFlags* flags, const A
 				const size_t n = std::min<size_t>(frames - produced, total - item.position);
 				for (size_t i = 0; i < n; i++)
 				{
-					out[2 * (produced + i)] = item.frames[2 * (item.position + i)] * ch->volumeLeft;
-					out[2 * (produced + i) + 1] = item.frames[2 * (item.position + i) + 1] * ch->volumeRight;
+					out[2 * (produced + i)] = item.frames[2 * (item.position + i)] * ch->volumeLeft * (ch->amplitude / 255.0f);
+					out[2 * (produced + i) + 1] = item.frames[2 * (item.position + i) + 1] * ch->volumeRight * (ch->amplitude / 255.0f);
 				}
 				produced += n;
 				item.position += n;
@@ -158,9 +300,76 @@ OSStatus renderCallback(void* refCon, AudioUnitRenderActionFlags* flags, const A
 	return noErr;
 }
 
+// Whether the system has a default output device
+bool defaultOutputDeviceExists()
+{
+	AudioObjectPropertyAddress address = { kAudioHardwarePropertyDefaultOutputDevice, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster };
+	AudioObjectID device = kAudioObjectUnknown;
+	UInt32 size = sizeof(device);
+	return AudioObjectGetPropertyData(kAudioObjectSystemObject, &address, 0, nullptr, &size, &device) == noErr && device != kAudioObjectUnknown;
+}
+
+// The thread of the null output: renders the channel into a buffer that nobody hears, one slice at a time, at the rate of real time.
+void nullOutputLoop(Channel* ch, Float64 rate)
+{
+	const UInt32 frames = 512;
+	std::vector<float> samples((size_t) frames * 2);
+	AudioBufferList list = {};
+	list.mNumberBuffers = 1;
+	list.mBuffers[0].mNumberChannels = 2;
+	list.mBuffers[0].mDataByteSize = frames * 2 * sizeof(float);
+	list.mBuffers[0].mData = samples.data();
+
+	const long long sliceNs = (long long) (1e9 * frames / rate);
+	struct timespec next;
+	clock_gettime(CLOCK_MONOTONIC, &next);
+	while (ch->clockRunning)
+	{
+		AudioUnitRenderActionFlags flags = 0;
+		renderCallback(ch, &flags, nullptr, 0, frames, &list);
+		next.tv_nsec += sliceNs;
+		while (next.tv_nsec >= 1000000000L)
+		{
+			next.tv_nsec -= 1000000000L;
+			next.tv_sec++;
+		}
+		struct timespec now;
+		clock_gettime(CLOCK_MONOTONIC, &now);
+		if (now.tv_sec > next.tv_sec || (now.tv_sec == next.tv_sec && now.tv_nsec > next.tv_nsec))
+			next = now; // behind: do not try to catch up
+		else
+		{
+			struct timespec wait = { next.tv_sec - now.tv_sec, next.tv_nsec - now.tv_nsec };
+			if (wait.tv_nsec < 0)
+			{
+				wait.tv_nsec += 1000000000L;
+				wait.tv_sec--;
+			}
+			nanosleep(&wait, nullptr);
+		}
+	}
+}
+
+void stopNullOutput(Channel* ch)
+{
+	if (ch->clockRunning.exchange(false) && ch->clockThread.joinable())
+		ch->clockThread.join();
+}
+
 // Creates the output unit, or changes its sample rate. Called with unitMutex held.
 bool prepareUnit(Channel* ch, Float64 rate)
 {
+	if (g_nullOutputWhenUnavailable && !ch->unit && !defaultOutputDeviceExists())
+	{
+		ch->nullOutput = true;
+		ch->unitRate = rate;
+		return true;
+	}
+	if (ch->nullOutput)
+	{
+		ch->unitRate = rate;
+		return true;
+	}
 	if (ch->unit && ch->unitRate == rate)
 		return true;
 
@@ -218,7 +427,16 @@ bool startOutput(Channel* ch)
 		std::lock_guard<std::mutex> lock(ch->mutex);
 		rate = ch->outputRate;
 	}
-	if (!prepareUnit(ch, rate) || AudioOutputUnitStart(ch->unit) != noErr)
+	if (!prepareUnit(ch, rate))
+		return false;
+	if (ch->nullOutput)
+	{
+		ch->clockRunning = true;
+		ch->clockThread = std::thread(nullOutputLoop, ch, rate);
+		ch->started = true;
+		return true;
+	}
+	if (AudioOutputUnitStart(ch->unit) != noErr)
 		return false;
 
 	ch->started = true;
@@ -234,11 +452,63 @@ void stopOutputIfIdle(Channel* ch)
 
 	{
 		std::lock_guard<std::mutex> lock(ch->mutex);
-		if (!ch->items.empty())
+		if (!ch->items.empty() || ch->doubleBuffering)
 			return;
 	}
-	AudioOutputUnitStop(ch->unit);
+	if (ch->nullOutput)
+		stopNullOutput(ch);
+	else
+		AudioOutputUnitStop(ch->unit);
 	ch->started = false;
+}
+
+OSErr submit(Channel* ch, const SndCommand& cmd, bool noWait, bool immediate);
+
+// QUIRK: the command queue of a channel is the record's own queue array. Inside Macintosh: Sound documents the record (qLength, qHead,
+// qTail, queue: "the sound commands pending for the sound channel", processed first in, first out) and calls the three indexes
+// "used internally", but a program that keeps its sound going from a callback writes into that array itself: it moves qHead back
+// one slot and stores a command there, so that it runs before what was queued. The indexes are read the way an independent
+// implementation of the Sound Manager (the systemless emulator) uses them, which also fits that program: the queue is a ring of
+// qLength commands; qTail is the slot where the next command goes, qHead the next one to run; qHead == qTail is an empty queue.
+// SndDoCommand stores the command at qTail and moves qTail on; Darling takes commands into its play list at once, so qHead
+// follows qTail, and after a callback the commands from qHead up to qTail are taken in order. Evidence: tier 1 for the
+// record and its FIFO (IM:Sound, the Sound Manager chapter, pp. 2-13 and 2-99), tier 4 for the index convention (an independent
+// emulator and the callback of a classic music program that does exactly this), not a black-box observation (the one Mac with
+// this API here has no output device). Test: sound_manager_direct_queue, sound_manager_queue_record
+void normalizeQueueIndexes(SndChannelPtr c)
+{
+	if (c->qLength <= 0 || c->qHead < 0 || c->qHead >= c->qLength || c->qTail < 0 || c->qTail >= c->qLength)
+		c->qHead = c->qTail = 0;
+}
+
+// Stores a command at the tail of the record's queue, as a command that is waiting would be; the queue is empty again at once,
+// as Darling's play list has the command.
+void recordEnqueue(Channel* ch, const SndCommand& cmd)
+{
+	std::lock_guard<std::mutex> lock(ch->mutex);
+	SndChannelPtr c = ch->chan;
+
+	normalizeQueueIndexes(c);
+	if (c->qLength <= 0)
+		return;
+	c->queue[c->qTail] = cmd;
+	c->qTail = (short) ((c->qTail + 1) % c->qLength);
+	c->qHead = c->qTail;
+}
+
+// The commands a callback left in the record's queue (qHead up to qTail) are taken in order.
+void takeDirectCommands(Channel* ch)
+{
+	SndChannelPtr c = ch->chan;
+
+	normalizeQueueIndexes(c);
+	while (c->qLength > 0 && c->qHead != c->qTail)
+	{
+		SndCommand cmd = c->queue[c->qHead];
+
+		c->qHead = (short) ((c->qHead + 1) % c->qLength);
+		submit(ch, cmd, true, false);
+	}
 }
 
 void callbackLoop(std::shared_ptr<Channel> ch)
@@ -246,16 +516,33 @@ void callbackLoop(std::shared_ptr<Channel> ch)
 	std::unique_lock<std::mutex> lock(ch->mutex);
 	for (;;)
 	{
-		ch->changed.wait(lock, [&] { return ch->disposing || !ch->due.empty() || (ch->items.empty() && ch->started); });
+		ch->changed.wait(lock, [&] { return ch->disposing || !ch->due.empty() || !ch->doubleBackDue.empty()
+			|| (ch->items.empty() && !ch->doubleBuffering && ch->started); });
 
+		if (!ch->doubleBackDue.empty())
+		{
+			SndDoubleBufferPtr buffer = ch->doubleBackDue.front();
+			ch->doubleBackDue.pop_front();
+			// The routine is the one of the header that was passed in; a sound that was replaced meanwhile does not call it.
+			SndDoubleBackUPP doubleBack = ch->doubleBuffering ? ch->doubleBuffering->header.dbhDoubleBack : nullptr;
+			lock.unlock();
+			if (doubleBack)
+				InvokeSndDoubleBackUPP(ch->chan, buffer, doubleBack);
+			lock.lock();
+			continue;
+		}
 		if (!ch->due.empty())
 		{
 			SndCommand cmd = ch->due.front();
 			ch->due.pop_front();
 			ch->changed.notify_all();
 			lock.unlock();
-			if (ch->callback)
-				ch->callback(ch->chan, &cmd);
+			// the channel's callBack field is the program's to set, so the routine is read from it
+			if (SndCallBackUPP callback = ch->chan->callBack)
+			{
+				InvokeSndCallBackUPP(ch->chan, &cmd, callback);
+				takeDirectCommands(ch.get());
+			}
 			lock.lock();
 			continue;
 		}
@@ -270,11 +557,30 @@ void callbackLoop(std::shared_ptr<Channel> ch)
 
 // ---- Sound headers ---------------------------------------------------------------------------
 
-// Converts the sound header at `param2` to interleaved stereo samples at the sound's own rate.
-// Standard headers hold unsigned 8-bit mono; extended headers 8-bit unsigned or 16-bit signed
-// big-endian samples in one or two channels. Compressed headers, other sample sizes and sounds
-// found through an offset into a resource are not supported.
-OSErr parseSound(const SndCommand& cmd, Float64* sourceRate, std::vector<float>* stereoOut)
+// The sample formats of a compressed sound header that holds plain samples: unsigned 8-bit ('raw '), signed big-endian ('twos'), signed
+// little-endian ('sowt'); a format of 0 or 'NONE' (kSoundNotCompressed) is what an extended header holds (unsigned 8-bit, signed
+// big-endian 16-bit)
+enum
+{
+	kRawSampleFormat = 'raw ',
+	kTwosSampleFormat = 'twos',
+	kLittleEndianSampleFormat = 'sowt'
+};
+
+// What the sound header at `param2` of a sound command says about its samples (the samples themselves are not read).
+struct SoundDescription
+{
+	uint64_t frames;
+	unsigned channels, bits;
+	const uint8_t* data;
+	OSType coding;	// the sample format of a compressed header: 'raw ', 'twos' or 'sowt'
+	Float64 sourceRate;
+};
+
+// Reads the header fields of the sound header at `param2` and checks them. Standard headers hold unsigned 8-bit mono; extended
+// headers 8-bit unsigned or 16-bit signed big-endian samples in one or two channels. Compressed headers, other sample sizes and
+// sounds found through an offset into a resource are not supported.
+OSErr describeSound(const SndCommand& cmd, SoundDescription* out)
 {
 #if __LP64__
 	// The command's 32-bit parameter cannot hold the address of the header.
@@ -286,6 +592,7 @@ OSErr parseSound(const SndCommand& cmd, Float64* sourceRate, std::vector<float>*
 		return paramErr;
 
 	const SoundHeader* header = (const SoundHeader*) (intptr_t) cmd.param2;
+	OSType coding = 0;
 	uint64_t frames;
 	unsigned channels, bits;
 	const uint8_t* data;
@@ -305,13 +612,57 @@ OSErr parseSound(const SndCommand& cmd, Float64* sourceRate, std::vector<float>*
 		bits = ext->sampleSize;
 		data = ext->samplePtr ? (const uint8_t*) ext->samplePtr : ext->sampleArea;
 	}
+	else if (header->encode == cmpSH)
+	{
+		// A compressed header whose compression ID is notCompressed or fixedCompression and whose format is a plain PCM format holds
+		// plain samples (Inside Macintosh: Sound, "Compressed Sound Header"; GetCompressionInfo describes 16-bit PCM with
+		// fixedCompression and 8-bit with notCompressed): the format says how they are coded. Other compression IDs and formats
+		// need a decoder, which this does not have.
+		const CmpSoundHeader* cmp = (const CmpSoundHeader*) header;
+		if (cmp->compressionID != notCompressed && cmp->compressionID != fixedCompression)
+			return badFormat;
+		frames = cmp->numFrames;
+		channels = cmp->numChannels;
+		bits = cmp->sampleSize;
+		data = cmp->samplePtr ? (const uint8_t*) cmp->samplePtr : cmp->sampleArea;
+		coding = cmp->format;
+		if (cmp->compressionID == fixedCompression && coding == 0)
+			return badFormat;
+		if (coding == kSoundNotCompressed)
+			coding = 0;
+		if (coding != 0 && coding != kRawSampleFormat && coding != kTwosSampleFormat && coding != kLittleEndianSampleFormat)
+			return badFormat;
+	}
 	else
 		return badFormat;
 
 	if ((channels != 1 && channels != 2) || (bits != 8 && bits != 16) || header->sampleRate == 0)
 		return badFormat;
 
-	*sourceRate = header->sampleRate / 65536.0;
+	out->frames = frames;
+	out->channels = channels;
+	out->bits = bits;
+	out->data = data;
+	out->coding = coding;
+	out->sourceRate = header->sampleRate / 65536.0;
+	return noErr;
+#endif
+}
+
+// Converts the samples of the sound header at `param2` to interleaved stereo samples at the sound's own rate.
+OSErr parseSound(const SndCommand& cmd, Float64* sourceRate, std::vector<float>* stereoOut)
+{
+	SoundDescription sound;
+	OSErr err = describeSound(cmd, &sound);
+	if (err != noErr)
+		return err;
+
+	const uint64_t frames = sound.frames;
+	const unsigned channels = sound.channels, bits = sound.bits;
+	const uint8_t* const data = sound.data;
+	const OSType coding = sound.coding;
+
+	*sourceRate = sound.sourceRate;
 	std::vector<float>& samples = *stereoOut;
 	samples.resize((size_t) frames * 2);
 
@@ -323,8 +674,11 @@ OSErr parseSound(const SndCommand& cmd, Float64* sourceRate, std::vector<float>*
 			if (bits == 16)
 			{
 				const uint8_t* p = data + (i * channels + c) * 2;
-				value[c] = (int16_t) ((p[0] << 8) | p[1]) / 32768.0f;
+				const int16_t sample = coding == kLittleEndianSampleFormat ? (int16_t) ((p[1] << 8) | p[0]) : (int16_t) ((p[0] << 8) | p[1]);
+				value[c] = sample / 32768.0f;
 			}
+			else if (coding == kTwosSampleFormat)
+				value[c] = (int8_t) data[i * channels + c] / 128.0f;
 			else
 				value[c] = (data[i * channels + c] - 128) / 128.0f;
 		}
@@ -332,7 +686,6 @@ OSErr parseSound(const SndCommand& cmd, Float64* sourceRate, std::vector<float>*
 		samples[2 * i + 1] = channels == 2 ? value[1] : value[0];
 	}
 	return noErr;
-#endif
 }
 
 std::vector<float> resample(const std::vector<float>& in, Float64 from, Float64 to)
@@ -412,6 +765,10 @@ OSErr enqueue(Channel* ch, Item item, bool noWait, bool atFront)
 	return noErr;
 }
 
+// The commands that change and read the pitch and the amplitude of a sampled sound are documented in Inside Macintosh: Sound ("Sound Command Numbers") but
+// are not in the public header. How macOS answers them is not observed here; the behaviour below is the documented one.
+enum { ampCmd = 43, getAmpCmd = 45, rateCmd = 82, getRateCmd = 85 };
+
 OSErr submit(Channel* ch, const SndCommand& cmd, bool noWait, bool immediate)
 {
 	const unsigned base = cmd.cmd & ~(unsigned) dataOffsetFlag;
@@ -432,6 +789,8 @@ OSErr submit(Channel* ch, const SndCommand& cmd, bool noWait, bool immediate)
 			std::lock_guard<std::mutex> lock(ch->mutex);
 			if (!ch->items.empty() && ch->items.front().kind == Kind::Audio)
 				ch->items.pop_front();
+			ch->doubleBuffering.reset();
+			ch->doubleBackDue.clear();
 			ch->changed.notify_all();
 			return noErr;
 		}
@@ -510,6 +869,14 @@ OSErr submit(Channel* ch, const SndCommand& cmd, bool noWait, bool immediate)
 		}
 
 		case soundCmd:
+		{
+			// Inside Macintosh: Sound, "Sound Command Numbers": soundCmd installs a sampled sound as a voice of the channel, and does
+			// not play it; the sound is played by the note commands (freqCmd, noteCmd), which are not implemented. The samples are
+			// not read: the program may build the header ahead of a note, and its sample memory is not yet (or no longer) its own.
+			SoundDescription sound;
+			return describeSound(cmd, &sound);
+		}
+
 		case bufferCmd:
 		{
 			Float64 sourceRate = 0;
@@ -525,8 +892,81 @@ OSErr submit(Channel* ch, const SndCommand& cmd, bool noWait, bool immediate)
 				if (ch->items.empty() && !ch->started)
 					ch->outputRate = sourceRate;
 				item.frames = resample(samples, sourceRate, ch->outputRate);
+				ch->rate = (Fixed) (sourceRate / 22254.5454 * 65536.0 + 0.5);
 			}
 			return enqueue(ch, std::move(item), noWait, immediate);
+		}
+
+		case getRateCmd:
+		{
+#if __LP64__
+			return unimpErr;
+#else
+			// the current rate of the channel's sampled sound goes to the Fixed that param2 points at (Inside Macintosh: Sound, "Using
+			// Sound Commands to Change the Pitch")
+			if (cmd.param2 == 0)
+				return paramErr;
+			std::lock_guard<std::mutex> lock(ch->mutex);
+			*(Fixed*) (uintptr_t) cmd.param2 = ch->rate;
+			return noErr;
+#endif
+		}
+
+		case rateCmd:
+		{
+			// Sets the pitch of the sampled sound that is playing, to the rate in param2 (a Fixed relative to 22254.5 Hz): the part of the
+			// sound that is left plays faster or slower, and a rate of 0 stops it until a rate is set again. It has no effect when
+			// nothing is playing (the documented way to pause a sound).
+			const Fixed wanted = (Fixed) cmd.param2;
+			std::lock_guard<std::mutex> lock(ch->mutex);
+			if (wanted == 0)
+			{
+				if (!ch->paused && ch->rate != 0)
+				{
+					ch->rateBeforePause = ch->rate;
+					ch->rate = 0;
+					ch->paused = true;
+					ch->changed.notify_all();
+				}
+				return noErr;
+			}
+			const Fixed before = ch->rate != 0 ? ch->rate : ch->rateBeforePause;
+			if (ch->items.empty() || ch->items.front().kind != Kind::Audio || before == 0)
+				return noErr;
+			if (before != wanted)
+			{
+				Item& front = ch->items.front();
+				std::vector<float> rest(front.frames.begin() + (std::ptrdiff_t) std::min(front.frames.size(), 2 * front.position), front.frames.end());
+				front.frames = resample(rest, (Float64) wanted, (Float64) before);
+				front.position = 0;
+			}
+			ch->rate = wanted;
+			ch->rateBeforePause = 0;
+			ch->paused = false;
+			ch->changed.notify_all();
+			return noErr;
+		}
+
+		case ampCmd:
+		{
+			// Inside Macintosh: Sound, "Sound Command Numbers" and "Using Sound Commands to Change the Amplitude": the amplitude, 0 to 255, in param1,
+			// for the sound in progress and, with none playing, for the next one
+			std::lock_guard<std::mutex> lock(ch->mutex);
+			ch->amplitude = (short) std::max<int>(0, std::min<int>(255, cmd.param1));
+			return noErr;
+		}
+
+		case getAmpCmd:
+		{
+#if __LP64__
+			return unimpErr;
+#else
+			if (cmd.param2 == 0)
+				return paramErr;
+			std::lock_guard<std::mutex> lock(ch->mutex);
+			*(short*) (uintptr_t) cmd.param2 = ch->amplitude;
+			return noErr;
+#endif
 		}
 
 		default:
@@ -550,7 +990,46 @@ void DisposeSndCallBackUPP(SndCallBackUPP userUPP)
 
 void InvokeSndCallBackUPP(SndChannelPtr chan, SndCommand* cmd, SndCallBackUPP userUPP)
 {
-	userUPP(chan, cmd);
+	// the callback is a program's UPP: a PowerPC program's is a transition vector (MixedModeCallable.h)
+	_MixedModeCallableProc(userUPP)(chan, cmd);
+}
+
+SndDoubleBackUPP NewSndDoubleBackUPP(SndDoubleBackProcPtr userRoutine)
+{
+	return userRoutine;
+}
+
+void DisposeSndDoubleBackUPP(SndDoubleBackUPP userUPP)
+{
+	// A UPP is the routine itself; there is nothing to release.
+}
+
+void InvokeSndDoubleBackUPP(SndChannelPtr inSP, SndDoubleBufferPtr inDoubleBufferPtr, SndDoubleBackUPP userUPP)
+{
+	_MixedModeCallableProc(userUPP)(inSP, inDoubleBufferPtr);
+}
+
+SoundParamUPP NewSoundParamUPP(SoundParamProcPtr userRoutine) { return userRoutine; }
+SoundConverterFillBufferDataUPP NewSoundConverterFillBufferDataUPP(SoundConverterFillBufferDataProcPtr userRoutine) { return userRoutine; }
+SIInterruptUPP NewSIInterruptUPP(SIInterruptProcPtr userRoutine) { return userRoutine; }
+SICompletionUPP NewSICompletionUPP(SICompletionProcPtr userRoutine) { return userRoutine; }
+
+// A UPP is the routine itself; there is nothing to release.
+void DisposeSoundParamUPP(SoundParamUPP userUPP) {}
+void DisposeSoundConverterFillBufferDataUPP(SoundConverterFillBufferDataUPP userUPP) {}
+void DisposeSIInterruptUPP(SIInterruptUPP userUPP) {}
+void DisposeSICompletionUPP(SICompletionUPP userUPP) {}
+
+// the routines are a program's UPPs: a PowerPC program's is a transition vector (MixedModeCallable.h)
+Boolean InvokeSoundParamUPP(SoundParamBlockPtr* pb, SoundParamUPP userUPP) { return _MixedModeCallableProc(userUPP)(pb); }
+Boolean InvokeSoundConverterFillBufferDataUPP(SoundComponentDataPtr* data, void* refCon, SoundConverterFillBufferDataUPP userUPP) { return _MixedModeCallableProc(userUPP)(data, refCon); }
+void InvokeSIInterruptUPP(SPBPtr inParamPtr, Ptr dataBuffer, short peakAmplitude, long sampleSize, SIInterruptUPP userUPP) { _MixedModeCallableProc(userUPP)(inParamPtr, dataBuffer, peakAmplitude, sampleSize); }
+void InvokeSICompletionUPP(SPBPtr inParamPtr, SICompletionUPP userUPP) { _MixedModeCallableProc(userUPP)(inParamPtr); }
+
+// Asks for the null output (see g_nullOutputWhenUnavailable): the launcher of classic programs calls it before the program runs.
+extern "C" __attribute__((visibility("default"))) void _SndSetNullOutputWhenUnavailable(int enable)
+{
+	g_nullOutputWhenUnavailable = enable != 0;
 }
 
 OSErr SndNewChannel(SndChannelPtr* chan, short synth, long init, SndCallBackUPP userRoutine)
@@ -558,7 +1037,8 @@ OSErr SndNewChannel(SndChannelPtr* chan, short synth, long init, SndCallBackUPP 
 	AudioObjectPropertyAddress address = { kAudioHardwarePropertyDefaultOutputDevice, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster };
 	AudioObjectID device = kAudioObjectUnknown;
 	UInt32 size = sizeof(device);
-	if (AudioObjectGetPropertyData(kAudioObjectSystemObject, &address, 0, nullptr, &size, &device) != noErr || device == kAudioObjectUnknown)
+	if ((AudioObjectGetPropertyData(kAudioObjectSystemObject, &address, 0, nullptr, &size, &device) != noErr || device == kAudioObjectUnknown)
+		&& !g_nullOutputWhenUnavailable)
 		return kNoOutputDeviceErr;
 
 	if (!chan)
@@ -570,19 +1050,22 @@ OSErr SndNewChannel(SndChannelPtr* chan, short synth, long init, SndCallBackUPP 
 	std::shared_ptr<Channel> ch(new Channel);
 	ch->callback = userRoutine;
 	ch->ownsChan = *chan == nullptr;
-	ch->chan = ch->ownsChan ? (SndChannelPtr) calloc(1, sizeof(SndChannel)) : *chan;
+	// a program that can address only the low part of memory gets the channel there (MacRecordHeap.h)
+	ch->chan = ch->ownsChan ? (SndChannelPtr) _RecordNewPtr(sizeof(SndChannel)) : *chan;
 	if (!ch->chan)
 		return notEnoughHardwareErr;
 
 	ch->chan->callBack = userRoutine;
 	ch->chan->qLength = stdQLength;
+	ch->chan->qHead = 0;
+	ch->chan->qTail = 0;
 
 	{
 		std::lock_guard<std::mutex> unitLock(ch->unitMutex);
 		if (!prepareUnit(ch.get(), ch->outputRate))
 		{
 			if (ch->ownsChan)
-				free(ch->chan);
+				_RecordDisposePtr(ch->chan);
 			return kNoOutputDeviceErr;
 		}
 	}
@@ -605,6 +1088,10 @@ OSErr SndDisposeChannel(SndChannelPtr chan, Boolean quietNow)
 	const bool fromCallback = std::this_thread::get_id() == ch->callbackThread.get_id();
 	{
 		std::unique_lock<std::mutex> lock(ch->mutex);
+		// GUESS: a double-buffered sound is stopped by disposing of its channel, never waited for: it only ends with a buffer that the
+		// application marks as the last, and an application that does not would wait for ever.
+		ch->doubleBuffering.reset();
+		ch->doubleBackDue.clear();
 		if (quietNow || fromCallback)
 		{
 			ch->items.clear();
@@ -632,6 +1119,7 @@ OSErr SndDisposeChannel(SndChannelPtr chan, Boolean quietNow)
 
 	{
 		std::lock_guard<std::mutex> unitLock(ch->unitMutex);
+		stopNullOutput(ch.get());
 		if (ch->unit)
 		{
 			AudioOutputUnitStop(ch->unit);
@@ -643,7 +1131,7 @@ OSErr SndDisposeChannel(SndChannelPtr chan, Boolean quietNow)
 	}
 
 	if (ch->ownsChan)
-		free(ch->chan);
+		_RecordDisposePtr(ch->chan);
 	return noErr;
 }
 
@@ -654,6 +1142,7 @@ OSErr SndDoCommand(SndChannelPtr chan, const SndCommand* cmd, Boolean noWait)
 		return badChannel;
 	if (!cmd)
 		return paramErr;
+	recordEnqueue(ch.get(), *cmd);
 	return submit(ch.get(), *cmd, noWait, false);
 }
 
@@ -665,6 +1154,46 @@ OSErr SndDoImmediate(SndChannelPtr chan, const SndCommand* cmd)
 	if (!cmd)
 		return paramErr;
 	return submit(ch.get(), *cmd, true, true);
+}
+
+// Plays the application's two buffers of samples, one after the other, as the sound of the channel: the first buffer first. Both buffers
+// are expected to be filled and marked dbBufferReady by the caller. When a buffer has been played the Sound Manager clears its ready
+// flag and calls the header's double-back routine with the channel and the buffer; the routine fills the buffer again and marks it ready,
+// or marks it dbLastBuffer too when the sound ends with it. GUESS: the sound plays at once, replacing what the channel was playing, and
+// the header is copied, so the application may reuse its own.
+OSErr SndPlayDoubleBuffer(SndChannelPtr chan, SndDoubleBufferHeaderPtr theParams)
+{
+	std::shared_ptr<Channel> ch = findChannel(chan);
+	if (!ch)
+		return badChannel;
+	if (!theParams || !theParams->dbhBufferPtr[0] || !theParams->dbhBufferPtr[1])
+		return paramErr;
+	// Only uncompressed samples of one or two channels, unsigned 8 bits or signed 16 bits
+	if (theParams->dbhCompressionID != 0 || (theParams->dbhNumChannels != 1 && theParams->dbhNumChannels != 2)
+		|| (theParams->dbhSampleSize != 8 && theParams->dbhSampleSize != 16) || theParams->dbhSampleRate == 0)
+		return badFormat;
+
+	std::unique_ptr<DoubleBuffering> db(new DoubleBuffering);
+	db->header = *theParams;
+	const Float64 sourceRate = theParams->dbhSampleRate / 65536.0;
+	{
+		std::lock_guard<std::mutex> lock(ch->mutex);
+		ch->items.clear();
+		ch->doubleBackDue.clear();
+		if (!ch->started)
+			ch->outputRate = sourceRate;
+		db->step = sourceRate / ch->outputRate;
+		ch->doubleBuffering = std::move(db);
+		ch->changed.notify_all();
+	}
+	if (!startOutput(ch.get()))
+	{
+		std::lock_guard<std::mutex> lock(ch->mutex);
+		ch->doubleBuffering.reset();
+		ch->changed.notify_all();
+		return siDeviceBusyErr;
+	}
+	return noErr;
 }
 
 OSErr SndChannelStatus(SndChannelPtr chan, short theLength, SCStatus* theStatus)
@@ -679,7 +1208,7 @@ OSErr SndChannelStatus(SndChannelPtr chan, short theLength, SCStatus* theStatus)
 	memset(&status, 0, sizeof(status));
 	{
 		std::lock_guard<std::mutex> lock(ch->mutex);
-		status.scChannelBusy = !ch->items.empty() || !ch->due.empty();
+		status.scChannelBusy = !ch->items.empty() || !ch->due.empty() || ch->doubleBuffering;
 		status.scChannelPaused = ch->paused;
 	}
 	memcpy(theStatus, &status, std::min<size_t>(theLength, sizeof(status)));
@@ -734,6 +1263,473 @@ void SysBeep(short duration)
 		free(header);
 		beeping = false;
 	}).detach();
+}
+
+#endif
+
+#if !__LP64__
+
+// ---- Sound Manager version, status, volumes, output information and SndPlay
+
+namespace
+{
+
+// QUIRK: the Sound Manager reports version 3.8 (NumVersion: major revision 3, minor and bug fix revision 0x80, stage 0,
+// non-release revision 0; the bytes 00 00 80 03 of a little-endian program), 100 as the CPU load limit, the
+// number of its open channels and a CPU load of 0; the sound beep state is on (1) and the sound beep volume
+// 0x01000100 (full on both sides) until set. Not documented. Evidence: black-box observation on macOS 10.14.4
+// i386 (tier 2), vd-upstream/mac-probes/rl1203-host5/sn1.c.
+// Test: tests/src/sound_manager_info.c
+
+std::mutex g_settingsLock;
+short g_sysBeepState = 1;
+long g_sysBeepVolume = 0x01000100;
+long g_defaultOutputVolume = 0x01000100;
+UInt32 g_hardwareVolume = 0x01000100;
+short g_hardwareMute = 0;
+
+bool haveOutputDevice(AudioObjectID* deviceOut)
+{
+	AudioObjectPropertyAddress address = { kAudioHardwarePropertyDefaultOutputDevice, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster };
+	AudioObjectID device = kAudioObjectUnknown;
+	UInt32 size = sizeof(device);
+	if (AudioObjectGetPropertyData(kAudioObjectSystemObject, &address, 0, nullptr, &size, &device) != noErr || device == kAudioObjectUnknown)
+		return false;
+	if (deviceOut)
+		*deviceOut = device;
+	return true;
+}
+
+Float64 outputSampleRate(AudioObjectID device)
+{
+	Float64 rate = 0;
+	AudioObjectPropertyAddress address = { kAudioDevicePropertyNominalSampleRate, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster };
+	UInt32 size = sizeof(rate);
+	if (AudioObjectGetPropertyData(device, &address, 0, nullptr, &size, &rate) != noErr)
+		rate = 0;
+	if (rate <= 0)
+		return 44100;
+	return rate;
+}
+
+// A handle of rates, sizes or the like as the info of a SoundInfoList
+OSErr infoList(const void* items, size_t itemSize, short count, void* infoPtr)
+{
+	Handle handle = NewHandle(itemSize * count);
+	if (!handle)
+		return MemError() ? MemError() : memFullErr;
+	memcpy(*handle, items, itemSize * count);
+	short* list = (short*) infoPtr; // struct SoundInfoList: short count; Handle infoHandle (2-byte packing)
+	list[0] = count;
+	memcpy(list + 1, &handle, sizeof(handle));
+	return noErr;
+}
+
+} // namespace
+
+NumVersion SndSoundManagerVersion(void)
+{
+	// The fields, not the bytes of one byte order: the ppc slice is big-endian, where the same bytes make another version
+	NumVersion version;
+	// Sound Manager 3.8, a final release: the stage byte is 0x80 (the NumVersion of MacTypes.h: major revision in BCD, minor and bug fix
+	// revisions a nibble each in the second byte)
+	version.majorRev = 3;
+	version.minorAndBugRev = 0x80;
+	version.stage = 0x80;
+	version.nonRelRev = 0;
+	return version;
+}
+
+OSErr SndManagerStatus(short theLength, SMStatusPtr theStatus)
+{
+	if (!theStatus || theLength < 0)
+		return paramErr;
+
+	SMStatus status;
+	{
+		std::lock_guard<std::mutex> lock(g_channelsLock);
+		status.smNumChannels = (short) g_channels.size();
+	}
+	status.smMaxCPULoad = 100;
+	status.smCurCPULoad = 0;
+	memcpy(theStatus, &status, std::min<size_t>(theLength, sizeof(status)));
+	return noErr;
+}
+
+void SndGetSysBeepState(short* sysBeepState)
+{
+	std::lock_guard<std::mutex> lock(g_settingsLock);
+	if (sysBeepState)
+		*sysBeepState = g_sysBeepState;
+}
+
+OSErr SndSetSysBeepState(short sysBeepState)
+{
+	std::lock_guard<std::mutex> lock(g_settingsLock);
+	g_sysBeepState = sysBeepState;
+	return noErr;
+}
+
+// The level of the Sound Driver's GetSoundVol and SetSoundVol, 0 to 7; a program that never sets it finds the loudest (GUESS.tsv C65). A level
+// outside the range is clamped to it. The host's own volume is not changed: it stays what the user set.
+static short g_soundVol = 7;
+
+void GetSoundVol(short* level)
+{
+	if (!level)
+		return;
+	std::lock_guard<std::mutex> lock(g_settingsLock);
+	*level = g_soundVol;
+}
+
+void SetSoundVol(short level)
+{
+	std::lock_guard<std::mutex> lock(g_settingsLock);
+	g_soundVol = level < 0 ? 0 : level > 7 ? 7 : level;
+}
+
+OSErr GetSysBeepVolume(long* level)
+{
+	if (!level)
+		return paramErr;
+	std::lock_guard<std::mutex> lock(g_settingsLock);
+	*level = g_sysBeepVolume;
+	return noErr;
+}
+
+OSErr SetSysBeepVolume(long level)
+{
+	std::lock_guard<std::mutex> lock(g_settingsLock);
+	g_sysBeepVolume = level;
+	return noErr;
+}
+
+// The default output volume is that of the output device: without one, the same error as SndNewChannel
+OSErr GetDefaultOutputVolume(long* level)
+{
+	if (!level)
+		return paramErr;
+	*level = -1;
+	if (!haveOutputDevice(nullptr))
+		return kNoOutputDeviceErr;
+	std::lock_guard<std::mutex> lock(g_settingsLock);
+	*level = g_defaultOutputVolume;
+	return noErr;
+}
+
+OSErr SetDefaultOutputVolume(long level)
+{
+	if (!haveOutputDevice(nullptr))
+		return kNoOutputDeviceErr;
+	std::lock_guard<std::mutex> lock(g_settingsLock);
+	g_defaultOutputVolume = level;
+	return noErr;
+}
+
+// The output device is the default one (NULL) or none: another component is not an instance of one.
+OSErr GetSoundOutputInfo(Component outputDevice, OSType selector, void* infoPtr)
+{
+	AudioObjectID device;
+
+	if (outputDevice || !haveOutputDevice(&device))
+		return kNoOutputDeviceErr;
+	if (!infoPtr)
+		return paramErr;
+
+	switch (selector)
+	{
+		case siSampleRate:
+			*(UnsignedFixed*) infoPtr = (UnsignedFixed) (outputSampleRate(device) * 65536.0);
+			return noErr;
+		case siSampleSize:
+			*(short*) infoPtr = 16;
+			return noErr;
+		case siNumberChannels:
+			*(short*) infoPtr = 2;
+			return noErr;
+		case siHardwareVolume:
+		{
+			std::lock_guard<std::mutex> lock(g_settingsLock);
+			*(UInt32*) infoPtr = g_hardwareVolume;
+			return noErr;
+		}
+		case siHardwareMute:
+		case siHardwareMuteNoPrefs:
+		{
+			std::lock_guard<std::mutex> lock(g_settingsLock);
+			*(short*) infoPtr = g_hardwareMute;
+			return noErr;
+		}
+		case siHardwareBusy:
+		{
+			std::lock_guard<std::mutex> lock(g_channelsLock);
+			*(short*) infoPtr = g_channels.empty() ? 0 : 1;
+			return noErr;
+		}
+		case siOutputDeviceName:
+		{
+			AudioObjectPropertyAddress address = { kAudioObjectPropertyName, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster };
+			CFStringRef name = nullptr;
+			UInt32 size = sizeof(name);
+			unsigned char* name255 = (unsigned char*) infoPtr;
+			name255[0] = 0;
+			if (AudioObjectGetPropertyData(device, &address, 0, nullptr, &size, &name) == noErr && name)
+			{
+				CFIndex length = 0;
+				CFStringGetBytes(name, CFRangeMake(0, CFStringGetLength(name)), kCFStringEncodingMacRoman, '?', false, name255 + 1, 255, &length);
+				name255[0] = (unsigned char) length;
+				CFRelease(name);
+			}
+			return noErr;
+		}
+		case siSampleRateAvailable:
+		{
+			UnsignedFixed rates[2] = { (UnsignedFixed) (44100 << 16), (UnsignedFixed) (48000 << 16) };
+			return infoList(rates, sizeof(rates[0]), 2, infoPtr);
+		}
+		case siSampleSizeAvailable:
+		{
+			short sizes[1] = { 16 };
+			return infoList(sizes, sizeof(sizes[0]), 1, infoPtr);
+		}
+		default:
+			return siUnknownInfoType;
+	}
+}
+
+OSErr SetSoundOutputInfo(Component outputDevice, OSType selector, const void* infoPtr)
+{
+	if (outputDevice || !haveOutputDevice(nullptr))
+		return kNoOutputDeviceErr;
+	if (!infoPtr)
+		return paramErr;
+
+	std::lock_guard<std::mutex> lock(g_settingsLock);
+	switch (selector)
+	{
+		case siHardwareVolume:
+			g_hardwareVolume = *(const UInt32*) infoPtr;
+			return noErr;
+		case siHardwareMute:
+		case siHardwareMuteNoPrefs:
+			g_hardwareMute = *(const short*) infoPtr;
+			return noErr;
+		default:
+			return siUnknownInfoType;
+	}
+}
+
+// The Sound Manager has no information of its own to give or take that applications can name.
+OSErr SoundManagerGetInfo(OSType selector, void* infoPtr)
+{
+	return siUnknownInfoType;
+}
+
+OSErr SoundManagerSetInfo(OSType selector, const void* infoPtr)
+{
+	return siUnknownInfoType;
+}
+
+namespace
+{
+
+// The sound commands of an 'snd ' resource of format 1 or 2; the offsets of the data are relative to the resource.
+struct SndCommandList
+{
+	const SndCommand* commands;
+	short count;
+};
+
+bool findSndCommands(const UInt8* data, size_t size, SndCommandList* out, short* synth)
+{
+	if (size < 4)
+		return false;
+	size_t offset;
+
+	// the resource is in the byte order of the processor, as the resource system leaves it in memory
+	short nativeFormat = *(const short*) data;
+	if (nativeFormat == 1)
+	{
+		short numModifiers = *(const short*) (data + 2);
+		if (numModifiers < 0 || size < 4 + (size_t) numModifiers * 6 + 2)
+			return false;
+		if (synth)
+			*synth = numModifiers > 0 ? *(const short*) (data + 4) : sampledSynth;
+		offset = 4 + (size_t) numModifiers * 6;
+	}
+	else if (nativeFormat == 2)
+	{
+		if (synth)
+			*synth = sampledSynth;
+		offset = 4;
+	}
+	else
+		return false;
+	short numCommands = *(const short*) (data + offset);
+	offset += 2;
+	if (numCommands < 0 || size < offset + (size_t) numCommands * sizeof(SndCommand))
+		return false;
+	out->commands = (const SndCommand*) (data + offset);
+	out->count = numCommands;
+	return true;
+}
+
+} // namespace
+
+OSErr GetSoundHeaderOffset(SndListHandle sndHandle, long* offset)
+{
+	if (!sndHandle || !*sndHandle || !offset)
+		return paramErr;
+
+	SndCommandList list;
+	if (!findSndCommands((const UInt8*) *sndHandle, _RecordGetMMHandleSize((Handle) sndHandle), &list, nullptr))
+		return badFormat;
+	for (short i = 0; i < list.count; i++)
+	{
+		unsigned base = list.commands[i].cmd & ~(unsigned) dataOffsetFlag;
+		if ((list.commands[i].cmd & dataOffsetFlag) && (base == soundCmd || base == bufferCmd))
+		{
+			*offset = list.commands[i].param2;
+			return noErr;
+		}
+	}
+	return resProblem;
+}
+
+OSErr SndPlay(SndChannelPtr chan, SndListHandle sndHandle, Boolean async)
+{
+	if (!sndHandle || !*sndHandle)
+		return resProblem;
+
+	SndCommandList list;
+	short synth = sampledSynth;
+	size_t size = _RecordGetMMHandleSize((Handle) sndHandle);
+	if (!findSndCommands((const UInt8*) *sndHandle, size, &list, &synth))
+		return badFormat;
+
+	// without a channel the Sound Manager opens one for the call, and the call waits for the sound
+	SndChannelPtr own = nullptr;
+	if (!chan)
+	{
+		OSErr error = SndNewChannel(&own, synth, 0, nullptr);
+		if (error != noErr)
+			return error;
+		chan = own;
+		async = false;
+	}
+
+	// the resource is locked while its commands are queued, the sound is copied as it is queued
+	SignedByte state = HGetState((Handle) sndHandle);
+	HLock((Handle) sndHandle);
+	const UInt8* base = (const UInt8*) *sndHandle;
+	OSErr error = noErr;
+	for (short i = 0; i < list.count && error == noErr; i++)
+	{
+		SndCommand command = list.commands[i];
+		if (command.cmd & dataOffsetFlag)
+		{
+			command.cmd &= ~dataOffsetFlag;
+			if (command.param2 < 0 || (size_t) command.param2 >= size)
+			{
+				error = badFormat;
+				break;
+			}
+			command.param2 = (SInt32) (intptr_t) (base + command.param2);
+		}
+		error = SndDoCommand(chan, &command, true);
+	}
+	HSetState((Handle) sndHandle, state);
+
+	if (!async && error == noErr)
+	{
+		// wait until the sound has been played
+		for (;;)
+		{
+			SCStatus status;
+			if (SndChannelStatus(chan, sizeof(status), &status) != noErr || !status.scChannelBusy)
+				break;
+			usleep(5000);
+		}
+	}
+	if (own)
+		SndDisposeChannel(own, error != noErr);
+	return error;
+}
+
+// ---- Channel information and sound preferences ----------------------------------------------
+
+OSErr SndGetInfo(SndChannelPtr chan, OSType selector, void* infoPtr)
+{
+	std::shared_ptr<Channel> ch = findChannel(chan);
+	if (!ch)
+		return badChannel;
+	if (!infoPtr)
+		return paramErr;
+	switch (selector)
+	{
+		case siVolume:
+		{
+			std::lock_guard<std::mutex> lock(ch->mutex);
+			short* v = (short*) infoPtr;
+			v[0] = (short) (ch->volumeLeft * 256.0f + 0.5f);
+			v[1] = (short) (ch->volumeRight * 256.0f + 0.5f);
+			return noErr;
+		}
+	}
+	return siUnknownInfoType;
+}
+
+OSErr SndSetInfo(SndChannelPtr chan, OSType selector, const void* infoPtr)
+{
+	std::shared_ptr<Channel> ch = findChannel(chan);
+	if (!ch)
+		return badChannel;
+	if (!infoPtr)
+		return paramErr;
+	switch (selector)
+	{
+		case siVolume:
+		{
+			std::lock_guard<std::mutex> lock(ch->mutex);
+			const short* v = (const short*) infoPtr;
+			ch->volumeLeft = std::min(1.0f, std::max(0.0f, v[0] / 256.0f));
+			ch->volumeRight = std::min(1.0f, std::max(0.0f, v[1] / 256.0f));
+			return noErr;
+		}
+	}
+	return siUnknownInfoType;
+}
+
+namespace
+{
+std::mutex g_prefsLock;
+std::map<std::pair<OSType, std::string>, std::vector<uint8_t>> g_prefs;
+}
+
+// The preferences live as long as the process.
+OSErr SetSoundPreference(OSType theType, Str255 name, Handle settings)
+{
+	if (!name || name[0] == 0)
+		return paramErr;
+	long size = settings && *settings ? GetHandleSize(settings) : 0;
+	std::lock_guard<std::mutex> lock(g_prefsLock);
+	g_prefs[{ theType, std::string((const char*) name + 1, name[0]) }].assign(size ? (uint8_t*) *settings : nullptr, size ? (uint8_t*) *settings + size : nullptr);
+	return noErr;
+}
+
+OSErr GetSoundPreference(OSType theType, Str255 name, Handle settings)
+{
+	if (!name || name[0] == 0 || !settings)
+		return paramErr;
+	std::lock_guard<std::mutex> lock(g_prefsLock);
+	auto it = g_prefs.find({ theType, std::string((const char*) name + 1, name[0]) });
+	if (it == g_prefs.end())
+		return resNotFound;
+	SetHandleSize(settings, it->second.size());
+	if (MemError() != noErr)
+		return MemError();
+	memcpy(*settings, it->second.data(), it->second.size());
+	return noErr;
 }
 
 #endif

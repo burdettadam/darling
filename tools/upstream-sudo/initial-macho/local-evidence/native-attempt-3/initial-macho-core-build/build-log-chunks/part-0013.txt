@@ -1,0 +1,666 @@
+MakeFiles/libc-gen_dyld.dir/FreeBSD/isatty.c.o
+[ 55%] Built target libc-sys_dyld
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/atexit.c.o
+[ 55%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/termios.c.o
+[ 55%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/getprogname.c.o
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/exit.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cczp_extra.c.o
+[ 55%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/vis.c.o
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/heapsort.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccgcm.c.o
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/abort.c.o
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/merge.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cch2c.c.o
+[ 55%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/err.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccsrp.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccwrap_priv.c.o
+[ 55%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/errlst.c.o
+[ 55%] Built target libc-gen_dyld
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cc_priv.c.o
+[ 55%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sync.mm.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccec25519.c.o
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/qsort.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cccbc.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccccm.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cccfb.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cccfb8.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccchacha20poly1305.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccctr.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccofb.c.o
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/reallocf.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccxts.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccckg.c.o
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/realpath.c.o
+[ 55%] Linking ASM static library liblibc_static64.a
+[ 55%] Built target libc_static64
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/strtoul.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cckem.c.o
+[ 55%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-typeencoding.mm.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccmlkem.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cckyber.c.o
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/strtol.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccmldsa.c.o
+[ 55%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/getenv.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccxwing.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cc_fault_canary.c.o
+[ 55%] Built target libc-stdlib_dyld
+[ 55%] Linking C static library liblibc_static32.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibc_static32.a(empty.c.o) has no symbols
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/common/fips202.c.o
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibc_static32.a(empty.c.o) has no symbols
+warning: /home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: warning for library: liblibc_static32.a the table of contents is empty (no object file members in the library define global symbols)
+[ 55%] Built target libc_static32
+[ 55%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-weak.mm.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber1024/cbd.c.o
+[ 55%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/bsd.c.o
+[ 55%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/ctl.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber1024/indcpa.c.o
+[ 55%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-zalloc.mm.o
+[ 55%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/dirstat_collection.c.o
+In file included from /home/runner/work/darling/darling/src/external/objc4/runtime/objc-weak.mm:26:
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-weak.h:101:16: warning: first argument in call to 'memcpy' is a pointer to non-trivially copyable type 'weak_entry_t' [-Wnontrivial-memcall]
+  101 |         memcpy(this, &other, sizeof(other));
+      |                ^
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-weak.h:101:16: note: explicitly cast the pointer to silence this warning
+  101 |         memcpy(this, &other, sizeof(other));
+      |                ^
+      |                (void*)
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-weak.mm:290:11: warning: first argument in call to 'bzero' is a pointer to non-trivially copyable type 'weak_entry_t' [-Wnontrivial-memcall]
+  290 |     bzero(entry, sizeof(*entry));
+      |           ^
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-weak.mm:290:11: note: explicitly cast the pointer to silence this warning
+  290 |     bzero(entry, sizeof(*entry));
+      |           ^
+      |           (void*)
+[ 55%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/dirstat.c.o
+2 warnings generated.
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber1024/kem.c.o
+[ 55%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/err.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber1024/ntt.c.o
+[ 55%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/exception.c.o
+[ 55%] Building ASM object src/external/csu/CMakeFiles/crt1.10.6.dir/start.S.o
+[ 55%] Building C object src/external/csu/CMakeFiles/crt1.10.6.dir/crt.c.o
+clang: warning: argument unused during compilation: '-keep_private_externs' [-Wunused-command-line-argument]
+[ 55%] Linking C static library libcrt1.10.6.a
+[ 55%] Built target crt1.10.6
+[ 55%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Object.mm.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber1024/poly.c.o
+[ 55%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/init.c.o
+[ 55%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/mach.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber1024/polyvec.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber1024/reduce.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber1024/symmetric-shake.c.o
+[ 55%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/stdio.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber1024/verify.c.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber768/cbd.c.o
+[ 55%] Building CXX object src/external/libunwind/CMakeFiles/unwind_obj.dir/libunwind/src/libunwind.cpp.o
+[ 55%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber768/indcpa.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber768/kem.c.o
+[ 56%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/stdlib.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber768/ntt.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber768/poly.c.o
+[ 56%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/string.c.o
+[ 56%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Protocol.mm.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber768/polyvec.c.o
+[ 56%] Building C object src/external/libc/libdarwin/CMakeFiles/system_darwin_obj.dir/variant.c.o
+[ 56%] Building CXX object src/external/libunwind/CMakeFiles/unwind_obj.dir/libunwind/src/Unwind-EHABI.cpp.o
+[ 56%] Building CXX object src/external/libunwind/CMakeFiles/unwind_obj.dir/libunwind/src/Unwind-seh.cpp.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber768/reduce.c.o
+[ 56%] Building CXX object src/external/libunwind/CMakeFiles/unwind_obj.dir/libunwind/src/Unwind_AppleExtras.cpp.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber768/symmetric-shake.c.o
+[ 56%] Building C object src/external/libunwind/CMakeFiles/unwind_obj.dir/libunwind/src/UnwindLevel1.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/kyber768/verify.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-65/ntt.c.o
+[ 56%] Built target system_darwin_obj
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-65/packing.c.o
+[ 56%] Building C object src/external/libunwind/CMakeFiles/unwind_obj.dir/libunwind/src/UnwindLevel1-gcc-ext.c.o
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-arm.S.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-65/poly.c.o
+[ 56%] Building C object src/external/libunwind/CMakeFiles/unwind_obj.dir/libunwind/src/Unwind-sjlj.c.o
+[ 56%] Building C object src/sandbox/CMakeFiles/system_sandbox_obj.dir/sandbox.c.o
+[ 56%] Building ASM object src/external/libunwind/CMakeFiles/unwind_obj.dir/libunwind/src/UnwindRegistersRestore.S.o
+[ 56%] Building ASM object src/external/libunwind/CMakeFiles/unwind_obj.dir/libunwind/src/UnwindRegistersSave.S.o
+[ 56%] Built target system_sandbox_obj
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-65/polyvec.c.o
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-arm64.S.o
+[ 56%] Built target unwind_obj
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-i386.S.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-65/reduce.c.o
+[ 56%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/mDNSMacOSX/DNSServiceDiscovery.c.o
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-x86_64.S.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-65/rounding.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-65/sign.c.o
+[ 56%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/mDNSShared/dnssd_clientlib.c.o
+[ 56%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/base64.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-65/symmetric-shake.c.o
+/home/runner/work/darling/darling/src/external/libresolv/base64.c:207:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  207 | b64_pton(src, target, targsize)
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/resolv.h:359:22: note: expanded from macro 'b64_pton'
+  359 | #define b64_pton                                        res_9_b64_pton
+      |                                                         ^
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-87/ntt.c.o
+1 warning generated.
+[ 56%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dns_async.c.o
+[ 56%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/mDNSShared/dnssd_clientstub.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-87/packing.c.o
+[ 56%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dns.c.o
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sel-table.S.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-87/poly.c.o
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-arm.S.o
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-arm64.S.o
+[ 56%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/mDNSShared/dnssd_ipc.c.o
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-retain-release-helpers-arm64.S.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-87/polyvec.c.o
+[ 56%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/darling/client/dnssd_compat.c.o
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-i386.S.o
+[ 56%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dns_util.c.o
+[ 56%] Built target system_dnssd_obj
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-87/reduce.c.o
+[ 56%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-x86_64.S.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-87/rounding.c.o
+[ 56%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dst_api.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-87/sign.c.o
+[ 56%] Built target objc_obj
+[ 56%] Building C object src/external/keymgr/CMakeFiles/keymgr_obj.dir/keymgr.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-dsa-87/symmetric-shake.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-1024/cbd.c.o
+[ 56%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls_cache.c.o
+[ 56%] Built target keymgr_obj
+[ 56%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dst_hmac_link.c.o
+[ 56%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/appleSession.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-1024/indcpa.c.o
+[ 56%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/adler32.c.o
+[ 56%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls_ciphersuites.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-1024/kem.c.o
+[ 56%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dst_support.c.o
+[ 56%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-a.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-1024/ntt.c.o
+[ 56%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls_record_crypto.c.o
+[ 56%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_date.c.o
+[ 56%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-b.c.o
+[ 56%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-ccitt-false.c.o
+[ 56%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-1024/poly.c.o
+[ 56%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_name.c.o
+[ 56%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls_record.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-ccitt-true.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-dect-r.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-1024/polyvec.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslRc4Cipher.c.o
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_netint.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-dect-x.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslMemory.c.o
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_parse.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-icode.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslUtils.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-usb.c.o
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_print.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-1024/reduce.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-verifone.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-1024/symmetric-shake.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16-xmodem.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-1024/verify.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/symCipherParams.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslNullCipher.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-768/cbd.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc16.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/symCipher.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-768/indcpa.c.o
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_samedomain.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc32-bzip2.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls_digest.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-768/kem.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/ccGlobals.c.o
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_sign.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls_hmac.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-768/ntt.c.o
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.c:28:
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_ttl.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslAesGcmCipher.c.o
+1 warning generated.
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-768/poly.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/ccDispatch.c.o
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_verify.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslDecode.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc32-castagnoli.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslSession.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc32-mpeg-2.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-768/polyvec.c.o
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_comp.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc32-posix.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslCipherSpecs.c.o
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_data.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc32-xfer.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslDigests.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc32.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-768/reduce.c.o
+[ 57%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_debug.c.o
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslCrypto.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc64-ecma-182.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-768/symmetric-shake.c.o
+/home/runner/work/darling/darling/src/external/libresolv/res_debug.c:328:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  328 | p_fqnname(cp, msg, msglen, name, namelen)
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/resolv.h:371:22: note: expanded from macro 'p_fqnname'
+  371 | #define p_fqnname                               res_9_p_fqnname
+      |                                                 ^
+/home/runner/work/darling/darling/src/external/libresolv/res_debug.c:662:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  662 | precsize_ntoa(prec)
+      | ^
+/home/runner/work/darling/darling/src/external/libresolv/res_debug.c:816:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  816 | loc_aton(ascii, binary)
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/resolv.h:365:22: note: expanded from macro 'loc_aton'
+  365 | #define loc_aton                                        res_9_loc_aton
+      |                                                         ^
+/home/runner/work/darling/darling/src/external/libresolv/res_debug.c:927:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  927 | loc_ntoa(binary, ascii)
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/resolv.h:366:22: note: expanded from macro 'loc_ntoa'
+  366 | #define loc_ntoa                                        res_9_loc_ntoa
+      |                                                         ^
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/ml-kem-768/verify.c.o
+/home/runner/work/darling/darling/src/external/coretls/lib/sslCrypto.c:159:26: warning: incompatible pointer to integer conversion passing 'size_t *' (aka 'unsigned long *') to parameter of type 'size_t' (aka 'unsigned long'); remove & [-Wint-conversion]
+  159 |     ccn_write_uint(n, r, &preMasterSecret->length, preMasterSecret->data);
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccn.h:460:57: note: passing argument to parameter 'out_size' here
+  460 | void ccn_write_uint(cc_size n, const cc_unit *s, size_t out_size, void *out);
+      |                                                         ^
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonKeyDerivationSPI.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/pqc_rng.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/x25519/curve25519-generic.c.o
+1 warning generated.
+[ 57%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslChangeCipher.c.o
+[ 57%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc8-icode.c.o
+[ 57%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/pqc/x25519/curve25519.c.o
+/home/runner/work/darling/darling/src/external/coretls/lib/sslChangeCipher.c:63:2: warning: This is fishy: [-W#warnings]
+   63 | #warning This is fishy:
+      |  ^
+4 warnings generated.
+1 warning generated.
+[ 58%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslCert.c.o
+[ 58%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_findzonecut.c.o
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc8-itu.c.o
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc8-rohc.c.o
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc8-wcdma.c.o
+[ 58%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls_metrics.c.o
+[ 58%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_init.c.o
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/crc8.c.o
+/home/runner/work/darling/darling/src/external/libresolv/res_init.c:1357:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1357 | net_mask(in)            /* XXX - should really use system's version of this */
+      | ^
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/gen_std_crc_table.c.o
+[ 58%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslKeyExchange.c.o
+/home/runner/work/darling/darling/src/external/coretls/lib/sslKeyExchange.c:1783:2: warning: TODO: TLS_PSK Server Key Exchange missing. [-W#warnings]
+ 1783 | #warning TODO: TLS_PSK Server Key Exchange missing.
+      |  ^
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/normal_crc.c.o
+1 warning generated.
+[ 58%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_mkquery.c.o
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/reflect.c.o
+[ 58%] Built target corecrypto_obj
+[ 58%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslAlertMessage.c.o
+/home/runner/work/darling/darling/src/external/libresolv/res_mkquery.c:223:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  223 | res_nopt(statp, n0, buf, buflen, anslen)
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/resolv.h:403:22: note: expanded from macro 'res_nopt'
+  403 | #define res_nopt                                        res_9_nopt
+      |                                                         ^
+1 warning generated.
+1 warning generated.
+[ 58%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_mkupdate.c.o
+[ 58%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_query.c.o
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/reverse_crc.c.o
+[ 58%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslHandshake.c.o
+/home/runner/work/darling/darling/src/external/coretls/lib/sslHandshake.c:246:39: warning: implicit conversion from enumeration type 'SSLHandshakeType' to different enumeration type 'tls_handshake_message_t' [-Wimplicit-enum-enum-cast]
+  246 |         ctx->currentMessage = message.type;
+      |                             ~ ~~~~~~~~^~~~
+/home/runner/work/darling/darling/src/external/coretls/lib/sslHandshake.c:247:72: warning: implicit conversion from enumeration type 'SSLHandshakeType' to different enumeration type 'tls_handshake_message_t' [-Wimplicit-enum-enum-cast]
+  247 |         event_err = ctx->callbacks->message(ctx->callback_ctx, message.type);
+      |                     ~~~                                        ~~~~~~~~^~~~
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/reverse_poly.c.o
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonBigNum.c.o
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonCMAC.c.o
+2 warnings generated.
+[ 58%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslHandshakeFinish.c.o
+[ 58%] Building C object src/libsystem_featureflags/CMakeFiles/system_featureflags.dir/feature.c.o
+[ 58%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_send.c.o
+[ 58%] Linking C shared library libsystem_featureflags.dylib
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonCryptor.c.o
+[ 58%] Built target system_featureflags
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonCryptorChaCha20.c.o
+[ 58%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls1Callouts.c.o
+[ 58%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_sendsigned.c.o
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonCryptor.c:31:
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 58%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/sslHandshakeHello.c.o
+[ 58%] Building C object src/libsystem_eligibility/CMakeFiles/system_eligibility.dir/eligibility.c.o
+[ 58%] Linking C shared library libsystem_eligibility.dylib
+[ 58%] Built target system_eligibility
+[ 58%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls_handshake.c.o
+/home/runner/work/darling/darling/src/external/coretls/lib/tls_handshake.c:339:52: warning: implicit conversion from enumeration type 'tls_handshake_message_t' to different enumeration type 'SSLHandshakeType' [-Wimplicit-enum-enum-cast]
+  339 |     require_noerr((err=SSLAdvanceHandshake(filter->currentMessage, filter)), errOut);
+      |                        ~~~~~~~~~~~~~~~~~~~ ~~~~~~~~^~~~~~~~~~~~~~
+/home/runner/work/darling/darling/basic-headers/AssertMacros.h:1319:69: note: expanded from macro 'require_noerr'
+ 1319 |                 #define require_noerr(errorCode, exceptionLabel)  __Require_noErr(errorCode, exceptionLabel)
+      |                                                                                   ^~~~~~~~~
+/home/runner/work/darling/darling/basic-headers/AssertMacros.h:955:34: note: expanded from macro '__Require_noErr'
+  955 |                           if ( __builtin_expect(0 != (errorCode), 0) )                        \
+      |                                                       ^~~~~~~~~
+1 warning generated.
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonCryptorChaCha20Poly1305.c.o
+[ 58%] Building C object src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_update.c.o
+[ 58%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonDH.c.o
+[ 58%] Built target resolv-darwin_obj
+1 warning generated.
+[ 59%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/ssl3Callouts.c.o
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonDigest.c.o
+[ 59%] Building C object src/libcache/CMakeFiles/libcache_obj.dir/src/cache.c.o
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonDH.c:38:
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 59%] Built target libcache_obj
+[ 59%] Building C object src/external/coretls/CMakeFiles/system_coretls_obj.dir/lib/tls_stream_parser.c.o
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonECCryptor.c.o
+1 warning generated.
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonDigest.c:33:
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 59%] Building C object src/external/libsystem/CMakeFiles/system_obj.dir/init.c.o
+/home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonECCryptor.c:83:23: warning: incompatible pointer types passing 'ccec_pub_ctx_t' (aka 'struct ccec_pub_ctx *') to parameter of type 'ccec_full_ctx_t' (aka 'struct ccec_full_ctx *') [-Wincompatible-pointer-types]
+   83 |     ccec_ctx_init(cp, retval->ecKey.public);
+      |                       ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccec.h:296:56: note: passing argument to parameter 'key' here
+  296 | void ccec_ctx_init(ccec_const_cp_t cp, ccec_full_ctx_t key) {
+      |                                                        ^
+[ 59%] Built target system_coretls_obj
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonCryptorGCM.c.o
+1 warning generated.
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/abort_message.cpp.o
+[ 59%] Building C object src/external/libsystem/CMakeFiles/system_obj.dir/darling/src/dummy.c.o
+[ 59%] Building C object src/launchd/liblaunch/CMakeFiles/job_xtrace_mig.dir/jobXtraceMig.c.o
+1 warning generated.
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonHMAC.c.o
+[ 59%] Building C object src/external/libsystem/CMakeFiles/system_obj.dir/CompatibilityHacks.c.o
+[ 59%] Building ASM object src/external/libsystem/CMakeFiles/system_obj.dir/chkstk_darwin_stub.S.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_aux_runtime.cpp.o
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonKeyDerivation.c.o
+[ 59%] Built target system_obj
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_default_handlers.cpp.o
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonRandom.c.o
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonKeyDerivation.c:31:
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonRandom.c:28:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdrbg.h:25:9: warning: 'CCDRBG_STATUS_OK' macro redefined [-Wmacro-redefined]
+   25 | #define CCDRBG_STATUS_OK 0
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/cc_error.h:148:9: note: previous definition is here
+  148 | #define CCDRBG_STATUS_OK CCERR_OK
+      |         ^
+1 warning generated.
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonRandom.c:30:
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_demangle.cpp.o
+2 warnings generated.
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonRSACryptor.c.o
+/home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonRSACryptor.c:285:165: warning: passing 'const void *' to parameter of type 'uint8_t *' (aka 'unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  285 |             if(ccrsa_encrypt_oaep(ccrsa_ctx_public(publicKey->fk), CCDigestGetDigestInfo(digestType), ccDRBGGetRngState(), cipherTextLen, cipherText, plainTextLen, plainText, tagDataLen, tagData) != 0)
+      |                                                                                                                                                                     ^~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccrsa_priv.h:31:44: note: passing argument to parameter 's' here
+   31 |                    size_t s_size, uint8_t *s,
+      |                                            ^
+[ 59%] Linking C shared library libjob_xtrace_mig.dylib
+[ 59%] Built target job_xtrace_mig
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_exception.cpp.o
+1 warning generated.
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonSymmetricKeywrap.c.o
+[ 59%] Building C object src/launchd/liblaunch/CMakeFiles/helper_xtrace_mig.dir/helperXtraceMig.c.o
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/corecryptoSymmetricBridge.c.o
+[ 59%] Linking C shared library libhelper_xtrace_mig.dylib
+[ 59%] Built target helper_xtrace_mig
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_exception_storage.cpp.o
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonCryptorDES.c.o
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonCryptorDES.c:24:
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 59%] Generating internalUser.c, internal.h, internalServer.c, internalServer.h, internalXtraceMig.c
+1 warning generated.
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/CommonCRC.c.o
+[ 59%] Generating job_forwardUser.c, job_forward.h, job_forwardServer.c, job_forwardServer.h, job_forwardXtraceMig.c
+[ 59%] Building C object src/launchd/src/CMakeFiles/internal_xtrace_mig.dir/internalXtraceMig.c.o
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/libcn/CommonCRC.c:28:
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 59%] Building C object src/launchd/src/CMakeFiles/job_forward_xtrace_mig.dir/job_forwardXtraceMig.c.o
+[ 59%] Linking C shared library libinternal_xtrace_mig.dylib
+1 warning generated.
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/CommonBaseXX.c.o
+[ 59%] Built target internal_xtrace_mig
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_guard.cpp.o
+[ 59%] Linking C shared library libjob_forward_xtrace_mig.dylib
+[ 59%] Built target job_forward_xtrace_mig
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/libcn/CommonBaseXX.c:27:
+In file included from /home/runner/work/darling/darling/src/external/commoncrypto/lib/ccGlobals.h:33:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/libcn/CommonBuffering.c.o
+[ 59%] Generating job_replyUser.c, job_reply.h, job_replyServer.c, job_replyServer.h, job_replyXtraceMig.c
+1 warning generated.
+[ 59%] Building C object src/external/commoncrypto/CMakeFiles/commonCrypto_obj.dir/lib/CommonCollabKeyGen.c.o
+[ 59%] Building C object src/launchd/src/CMakeFiles/job_reply_xtrace_mig.dir/job_replyXtraceMig.c.o
+/home/runner/work/darling/darling/src/external/commoncrypto/lib/CommonCollabKeyGen.c:197:37: warning: incompatible pointer types passing 'ccec_pub_ctx[(((sizeof(struct ccec_ctx_header) + 3 * (ccec_ccn_size(contrib->ctx->cp))) + sizeof(ccec_pub_ctx) - 1) / sizeof(ccec_pub_ctx))]' (aka 'struct ccec_pub_ctx[(((sizeof(struct ccec_ctx_header) + 3 * (ccec_ccn_size(contrib->ctx->cp))) + sizeof(ccec_pub_ctx) - 1) / sizeof(ccec_pub_ctx))]') to parameter of type 'ccec_full_ctx_t' (aka 'struct ccec_full_ctx *') [-Wincompatible-pointer-types]
+  197 |     ccec_ctx_init(contrib->ctx->cp, P);
+      |                                     ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccec.h:296:56: note: passing argument to parameter 'key' here
+  296 | void ccec_ctx_init(ccec_const_cp_t cp, ccec_full_ctx_t key) {
+      |                                                        ^
+1 warning generated.
+[ 59%] Built target commonCrypto_obj
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_handlers.cpp.o
+[ 59%] Linking C shared library libjob_reply_xtrace_mig.dylib
+[ 59%] Built target job_reply_xtrace_mig
+[ 59%] Generating notifyUser.c, notify.h, notifyServer.c, notifyServer.h, notifyXtraceMig.c
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/algorithm.cpp.o
+[ 59%] Building C object src/launchd/src/CMakeFiles/notify_xtrace_mig.dir/notifyXtraceMig.c.o
+[ 59%] Linking C shared library libnotify_xtrace_mig.dylib
+[ 59%] Built target notify_xtrace_mig
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/any.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFApplicationPreferences.c.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFArray.c.o
+[ 59%] Linking C static library libsystem_m_static_x86_64.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_m_static_x86_64.a(containsNothingIntel.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_m_static_x86_64.a(xmm_exp.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_m_static_x86_64.a(xmm_log.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_m_static_x86_64.a(containsNothingIntel.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_m_static_x86_64.a(xmm_exp.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_m_static_x86_64.a(xmm_log.c.o) has no symbols
+[ 59%] Built target system_m_static_x86_64
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_personality.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFAttributedString.c.o
+[ 59%] Linking C static library libmacho_static.a
+[ 59%] Built target macho_static
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/bind.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBag.c.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBase.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_thread_atexit.cpp.o
+[ 59%] Linking C static library libcompiler_rt_static_x86_64.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(addtf3.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(divtf3.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(multf3.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(powitf2.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(subtf3.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(trampoline_setup.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(addtf3.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(divtf3.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(multf3.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(powitf2.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(subtf3.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libcompiler_rt_static_x86_64.a(trampoline_setup.c.o) has no symbols
+[ 59%] Built target compiler_rt_static_x86_64
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBasicHash.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/call_once.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_vector.cpp.o
+[ 59%] Building C object src/duct/src/CMakeFiles/system_duct_static.dir/commpage.c.o
+[ 59%] Building C object src/duct/src/CMakeFiles/system_duct_static.dir/libnotify.c.o
+[ 59%] Building C object src/duct/src/CMakeFiles/system_duct_static.dir/numcpus.c.o
+[ 59%] Building C object src/duct/src/CMakeFiles/system_duct_static.dir/CRGetCrashLogMessage.c.o
+[ 59%] Building C object src/duct/src/CMakeFiles/system_duct_static.dir/acl.c.o
+[ 59%] Building C object src/duct/src/CMakeFiles/system_duct_static.dir/sa_dst_compare.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/charconv.cpp.o
+[ 59%] Building C object src/duct/src/CMakeFiles/system_duct_static.dir/os_log.c.o
+[ 59%] Linking C static library libsystem_duct_static.a
+[ 59%] Built target system_duct_static
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBigNumber.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/chrono.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/cxa_virtual.cpp.o
+[ 59%] Building C object src/external/libclosure/CMakeFiles/system_blocks_static.dir/data.c.o
+[ 59%] Building C object src/external/libclosure/CMakeFiles/system_blocks_static.dir/data.m.o
+[ 59%] Building CXX object src/external/libclosure/CMakeFiles/system_blocks_static.dir/runtime.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBinaryHeap.c.o
+[ 59%] Linking CXX static library libsystem_blocks_static.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_blocks_static.a(data.m.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_blocks_static.a(data.m.o) has no symbols
+[ 59%] Built target system_blocks_static
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/fallback_malloc.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/error_category.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/private_typeinfo.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBinaryPList.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/stdlib_exception.cpp.o
+[ 59%] Building C object src/external/keymgr/CMakeFiles/keymgr_static.dir/keymgr.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/stdlib_new_delete.cpp.o
+[ 59%] Linking C static library libkeymgr_static.a
+[ 59%] Built target keymgr_static
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBitVector.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/stdlib_stdexcept.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_obj.dir/src/stdlib_typeinfo.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/exception.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBuiltinConverters.c.o
+[ 59%] Built target cxxabi_obj
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/expected.cpp.o
+[ 59%] Building CXX object src/external/libunwind/CMakeFiles/unwind_static.dir/libunwind/src/libunwind.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Binary.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/filesystem/filesystem_clock.cpp.o
+[ 59%] Linking C static library libcorecrypto_static.a
+[ 59%] Built target corecrypto_static
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle.c.o
+[ 59%] Building CXX object src/external/libunwind/CMakeFiles/unwind_static.dir/libunwind/src/Unwind-EHABI.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/filesystem/filesystem_error.cpp.o
+[ 59%] Building CXX object src/external/libunwind/CMakeFiles/unwind_static.dir/libunwind/src/Unwind-seh.cpp.o
+[ 59%] Building CXX object src/external/libunwind/CMakeFiles/unwind_static.dir/libunwind/src/Unwind_AppleExtras.cpp.o
+[ 59%] Building C object src/external/libunwind/CMakeFiles/unwind_static.dir/libunwind/src/UnwindLevel1.c.o
+[ 59%] Building C object src/external/libunwind/CMakeFiles/unwind_static.dir/libunwind/src/UnwindLevel1-gcc-ext.c.o
+[ 59%] Building C object src/external/libunwind/CMakeFiles/unwind_static.dir/libunwind/src/Unwind-sjlj.c.o
+[ 59%] Building ASM object src/external/libunwind/CMakeFiles/unwind_static.dir/libunwind/src/UnwindRegistersRestore.S.o
+[ 59%] Building ASM object src/external/libunwind/CMakeFiles/unwind_static.dir/libunwind/src/UnwindRegistersSave.S.o
+[ 59%] Linking CXX static library libunwind_static.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libunwind_static.a(Unwind-EHABI.cpp.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libunwind_static.a(Unwind-seh.cpp.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libunwind_static.a(Unwind-sjlj.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libunwind_static.a(Unwind-EHABI.cpp.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libunwind_static.a(Unwind-seh.cpp.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libunwind_static.a(Unwind-sjlj.c.o) has no symbols
+[ 59%] Built target unwind_static
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/filesystem/path.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Grok.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/functional.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/hash.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_InfoPlist.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/abort_message.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_aux_runtime.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Locale.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_default_handlers.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/legacy_pointer_safety.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/algorithm.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_demangle.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/memory.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Resources.c.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Strings.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/memory_resource.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBurstTrie.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/new_handler.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFCalendar.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/any.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/new_helpers.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/optional.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/bind.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/print.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFConcreteStreams.c.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFData.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/call_once.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFDate.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/charconv.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/random_shuffle.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/chrono.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFDateFormatter.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_exception.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFDictionary.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_exception_storage.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/ryu/d2fixed.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_guard.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFError.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/error_category.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/ryu/d2s.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_handlers.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/ryu/f2s.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_personality.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/exception.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFFileDescriptor.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/expected.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_thread_atexit.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/filesystem/filesystem_clock.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/stdexcept.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_vector.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/cxa_virtual.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/fallback_malloc.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFFileUtilities.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/private_typeinfo.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/string.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/stdlib_exception.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/stdlib_new_delete.cpp.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/stdlib_stdexcept.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFCharacterSet.c.o
+[ 59%] Building CXX object src/external/libcxxabi/CMakeFiles/cxxabi_static_obj.dir/src/stdlib_typeinfo.cpp.o
+[ 59%] Built target cxxabi_static_obj
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/filesystem/filesystem_error.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/system_error.cpp.o
+[ 59%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/clang_rt_osx.dir/os_version_check.c.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/typeinfo.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/valarray.cpp.o
+[ 59%] Linking C static library libclang_rt.osx.a
+[ 59%] Built target clang_rt_osx
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_obj.dir/src/variant.cpp.o
+[ 59%] Building CXX object src/external/libcxx/CMakeFiles/cxx_static.dir/src/filesystem/path.cpp.o
+[ 59%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFICUConverters.c.o
+[ 59%] Building C object src/external/libnotify/CMakeFiles/notify_ipc_xtrace_mig.dir/notify_ipcXtraceMig.c.o
+[ 59%] Building CXX object src/external/libc

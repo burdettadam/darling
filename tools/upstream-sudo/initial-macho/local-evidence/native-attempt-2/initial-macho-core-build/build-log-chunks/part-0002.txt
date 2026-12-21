@@ -1,0 +1,707 @@
+bject src/external/darlingserver/tests/CMakeFiles/dserver_workqueue_prepared_test.dir/host/workqueue_prepared_test.cpp.o
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/branch_shim.cpp.o
+[  4%] Linking CXX executable dserver_workqueue_inline_test
+[  4%] Built target dserver_workqueue_inline_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_message_credentials_test.dir/host/log_stub.cpp.o
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/dtrace_dof.cpp.o
+[  4%] Linking CXX executable dserver_message_credentials_test
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/order.cpp.o
+[  4%] Built target dserver_message_credentials_test
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/dylibs.cpp.o
+[  4%] Linking CXX executable dserver_workqueue_prepared_test
+[  4%] Built target dserver_workqueue_prepared_test
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/stubs/stubs.cpp.o
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:194:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  194 |                         char providerName[providerEnd-providerStart+1];
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:194:22: note: read of non-constexpr variable 'providerEnd' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:192:15: note: declared here
+  192 |                 const char* providerEnd = strchr(providerStart, '$');
+      |                             ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:211:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  211 |                         char providerName[providerEnd-providerStart+1];
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:211:22: note: read of non-constexpr variable 'providerEnd' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:209:15: note: declared here
+  209 |                 const char* providerEnd = strchr(providerStart, '$');
+      |                             ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:245:26: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  245 |                                                 char aProviderName[providerEnd-providerStart+1];
+      |                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:245:26: note: read of non-constexpr variable 'providerEnd' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:243:18: note: declared here
+  243 |                                         const char* providerEnd = strchr(providerStart, '$');
+      |                                                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:254:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  254 |                 const char* typeNames[typeCount];
+      |                                       ^~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:254:25: note: read of non-const variable 'typeCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:253:7: note: declared here
+  253 |                 int typeCount = types.size();
+      |                     ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:265:26: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  265 |                 const char* probeNames[probeCount];
+      |                                        ^~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:265:26: note: initializer of 'probeCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:264:18: note: declared here
+  264 |                 const uint32_t probeCount = probes.size();
+      |                                ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:266:28: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  266 |                 const char* funtionNames[probeCount];
+      |                                          ^~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:266:28: note: initializer of 'probeCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:264:18: note: declared here
+  264 |                 const uint32_t probeCount = probes.size();
+      |                                ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:267:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  267 |                 uint64_t offsetsInDOF[probeCount];
+      |                                       ^~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:267:25: note: initializer of 'probeCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:264:18: note: declared here
+  264 |                 const uint32_t probeCount = probes.size();
+      |                                ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:301:20: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  301 |                         char symbolName[strlen(providerName)+64];
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:301:27: note: read of non-constexpr variable 'providerName' is not allowed in a constant expression
+  301 |                         char symbolName[strlen(providerName)+64];
+      |                                                ^
+/home/runner/work/darling/darling/src/external/cctools-port/cctools/ld64/src/ld/passes/dtrace_dof.cpp:226:15: note: declared here
+  226 |                 const char* providerName = pit->first;
+      |                             ^
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_stack_pool_test.dir/host/stack_pool_test.cpp.o
+8 warnings generated.
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/huge.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_stack_pool_test.dir/__/src/stack-pool.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_registry_test.dir/host/registry_test.cpp.o
+[  4%] Linking CXX executable dserver_stack_pool_test
+[  4%] Built target dserver_stack_pool_test
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_task_credentials_test.dir/host/task_credentials_test.c.o
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_task_credentials_test.dir/__/duct-tape/src/task-credentials.c.o
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/bitcode_bundle.cpp.o
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/passes/objc.cpp.o
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_credential_pairs_test.dir/host/credential_pairs_test.c.o
+[  4%] Linking C executable dserver_task_credentials_test
+[  4%] Built target dserver_task_credentials_test
+[  4%] Building CXX object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/PlatformSupport.cpp.o
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_credential_pairs_test.dir/__/duct-tape/src/task-credentials.c.o
+[  4%] Linking C executable dserver_credential_pairs_test
+[  4%] Built target dserver_credential_pairs_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_reservation_test.dir/host/fork_reservation_test.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_reservation_test.dir/__/src/fork-reservation.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_completion_test.dir/host/fork_completion_test.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_reservation_test.dir/__/src/utility.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_reservation_test.dir/__/src/message.cpp.o
+[  4%] Linking CXX executable dserver_registry_test
+[  4%] Built target dserver_registry_test
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/3rd/md5.c.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_reservation_test.dir/host/log_stub.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_completion_test.dir/__/src/fork-reservation.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_inert_pipe_test.dir/host/inert_pipe_test.cpp.o
+[  4%] Linking CXX executable dserver_fork_reservation_test
+[  4%] Built target dserver_fork_reservation_test
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/3rd/strlcat.c.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_completion_test.dir/__/src/utility.cpp.o
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/3rd/BlocksRuntime/runtime.c.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_snapshot_test.dir/host/fork_snapshot_test.cpp.o
+[  4%] Linking CXX executable dserver_fork_completion_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_inert_pipe_test.dir/__/src/utility.cpp.o
+[  4%] Linking CXX executable dserver_inert_pipe_test
+[  4%] Built target dserver_fork_completion_test
+[  4%] Generating generated/task_construction.inc
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_task_construction_test.dir/host/task_construction_test.c.o
+[  4%] Built target dserver_inert_pipe_test
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/3rd/BlocksRuntime/data.c.o
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_task_construction_test.dir/__/duct-tape/src/task-credentials.c.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_fork_snapshot_test.dir/__/src/process-fork.cpp.o
+[  4%] Linking C executable dserver_task_construction_test
+[  4%] Built target dserver_task_construction_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_logging_test.dir/host/logging_test.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_logging_test.dir/__/src/logging.cpp.o
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/3rd/helper.c.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_system_config_test.dir/host/system_config_test.cpp.o
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_fork_snapshot_test.dir/__/duct-tape/src/task-fork-credentials.c.o
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_fork_snapshot_test.dir/__/duct-tape/src/task-credentials.c.o
+[  4%] Linking CXX executable dserver_fork_snapshot_test
+[  4%] Built target dserver_fork_snapshot_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_system_config_test.dir/__/src/system-config.cpp.o
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/3rd/strlcpy.c.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_platform_identity_test.dir/host/platform_identity_test.cpp.o
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/3rd/qsort_r.c.o
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_system_config_test.dir/__/duct-tape/src/csr.c.o
+[  4%] Linking CXX executable dserver_system_config_test
+[  4%] Built target dserver_system_config_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_platform_identity_test.dir/__/src/platform-identity.cpp.o
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/3rd/eprintf.c.o
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/3rd/mkpath_np.c.o
+[  4%] Building C object src/external/cctools-port/cctools/ld64/src/CMakeFiles/x86_64-apple-darwin20-ld.dir/ld/debugline.c.o
+[  4%] Linking CXX executable dserver_logging_test
+[  4%] Built target dserver_logging_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_iosurface_registry_test.dir/host/iosurface_registry_test.cpp.o
+[  4%] Linking CXX executable x86_64-apple-darwin20-ld
+[  4%] Built target x86_64-apple-darwin20-ld
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_prefix_setup_test.dir/host/prefix_setup_test.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_run_mode_test.dir/host/run_mode_test.cpp.o
+[  4%] Linking CXX executable dserver_platform_identity_test
+[  4%] Built target dserver_platform_identity_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_iosurface_registry_test.dir/__/src/iosurface.cpp.o
+[  4%] Generating generated/process_memory.inc
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_memory_test.dir/host/process_memory_test.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_run_mode_test.dir/__/src/run-mode.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_prefix_setup_test.dir/__/src/prefix-setup.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_memory_test.dir/host/log_stub.cpp.o
+[  4%] Linking CXX executable dserver_run_mode_test
+[  4%] Built target dserver_run_mode_test
+[  4%] Generating generated/rpc/include/darlingserver/rpc.h, generated/rpc/internal-include/darlingserver/rpc.internal.h, generated/rpc/src/rpc.c
+[  4%] Built target dserver_test_rpc
+[  4%] Generating generated/identity_readers.inc
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_identity_readers_test.dir/host/identity_readers_test.cpp.o
+[  4%] Linking CXX executable dserver_iosurface_registry_test
+[  4%] Built target dserver_iosurface_registry_test
+[  4%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_identity_readers_test.dir/__/duct-tape/src/csr.c.o
+[  4%] Generating generated/mach_sq_attach.inc
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_mach_sq_attach_test.dir/host/mach_sq_attach_test.cpp.o
+[  4%] Linking CXX executable dserver_prefix_setup_test
+[  4%] Built target dserver_prefix_setup_test
+[  4%] Linking CXX executable dserver_process_memory_test
+[  4%] Generating generated/call.inc
+[  4%] Built target dserver_test_call_inc
+[  4%] Generating generated/arg_parse.inc
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_arg_parse_test.dir/host/arg_parse_test.cpp.o
+[  4%] Built target dserver_process_memory_test
+[  4%] Generating generated/process_ctor.inc
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_fork_architecture_test.dir/host/process_fork_architecture_test.cpp.o
+[  4%] Linking CXX executable dserver_mach_sq_attach_test
+[  4%] Linking CXX executable dserver_arg_parse_test
+[  4%] Built target dserver_mach_sq_attach_test
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_fork_architecture_test.dir/__/src/utility.cpp.o
+[  4%] Generating generated/process_state.inc
+[  4%] Built target dserver_arg_parse_test
+[  4%] Generating generated/prefix_preinit.inc
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_state_test.dir/host/process_state_test.cpp.o
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_prefix_preinit_test.dir/host/prefix_preinit_test.cpp.o
+[  4%] Linking CXX executable dserver_identity_readers_test
+[  4%] Built target dserver_identity_readers_test
+[  4%] Generating generated/launchd_handshake.inc
+[  4%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_launchd_handshake_test.dir/host/launchd_handshake_test.cpp.o
+[  4%] Linking CXX executable dserver_launchd_handshake_test
+[  4%] Linking CXX executable dserver_process_state_test
+[  4%] Built target dserver_launchd_handshake_test
+[  4%] Built target dserver_process_state_test
+[  5%] Generating generated/guest_core_limit.inc
+[  5%] Generating generated/thread_discovery.inc
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_guest_core_limit_test.dir/host/guest_core_limit_test.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_thread_discovery_test.dir/host/thread_discovery_test.cpp.o
+[  5%] Linking CXX executable dserver_guest_core_limit_test
+[  5%] Built target dserver_guest_core_limit_test
+[  5%] Linking CXX executable dserver_prefix_preinit_test
+[  5%] Generating generated/thread_registration.inc
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_thread_registration_test.dir/host/thread_registration_test.cpp.o
+[  5%] Built target dserver_prefix_preinit_test
+[  5%] Generating generated/ordinary_lifetime.inc
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_ordinary_lifetime_test.dir/host/ordinary_lifetime_test.cpp.o
+[  5%] Linking CXX executable dserver_thread_discovery_test
+[  5%] Built target dserver_thread_discovery_test
+[  5%] Generating generated/ordinary_lifetime_scheduler.inc
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_ordinary_lifetime_scheduler_test.dir/host/ordinary_lifetime_scheduler_test.cpp.o
+[  5%] Linking CXX executable dserver_process_fork_architecture_test
+[  5%] Built target dserver_process_fork_architecture_test
+[  5%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_ordinary_lifetime_scheduler_test.dir/__/__/__/libsimple/src/lock.c.o
+[  5%] Generating generated/impersonation_admission.inc
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_impersonation_admission_test.dir/host/impersonation_admission_test.cpp.o
+[  5%] Linking CXX executable dserver_thread_registration_test
+[  5%] Built target dserver_thread_registration_test
+[  5%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_impersonation_admission_test.dir/__/__/__/libsimple/src/lock.c.o
+[  5%] Generating generated/machport_admission.inc
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_machport_admission_test.dir/host/machport_admission_test.cpp.o
+[  5%] Linking CXX executable dserver_ordinary_lifetime_test
+[  5%] Built target dserver_ordinary_lifetime_test
+[  5%] Generating generated/microthread.inc
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_microthread_migration_test.dir/host/microthread_migration_test.cpp.o
+[  5%] Linking CXX executable dserver_ordinary_lifetime_scheduler_test
+[  5%] Built target dserver_ordinary_lifetime_scheduler_test
+[  5%] Generating generated/kernel_cleanup.inc
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_kernel_cleanup_test.dir/host/kernel_cleanup_test.cpp.o
+[  5%] Linking CXX executable dserver_machport_admission_test
+[  5%] Built target dserver_machport_admission_test
+[  5%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_kernel_cleanup_test.dir/__/__/__/libsimple/src/lock.c.o
+[  5%] Generating generated/kernel_async.inc, generated/kernel_async.inc.sync
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_kernel_async_test.dir/host/kernel_async_test.cpp.o
+[  5%] Linking CXX executable dserver_microthread_migration_test
+[  5%] Built target dserver_microthread_migration_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_kernel_async_test.dir/host/kernel_sync_lifetime_control.cpp.o
+[  5%] Linking CXX executable dserver_kernel_cleanup_test
+[  5%] Built target dserver_kernel_cleanup_test
+[  5%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_kernel_async_test.dir/__/__/__/libsimple/src/lock.c.o
+[  5%] Generating generated/blocking_offload.inc
+[  5%] Linking CXX executable dserver_impersonation_admission_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_blocking_offload_test.dir/host/blocking_offload_test.cpp.o
+[  5%] Generating generated/process_maps.inc
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_maps_test.dir/host/process_maps_test.cpp.o
+[  5%] Built target dserver_impersonation_admission_test
+[  5%] Generating generated/pthread_cancel_defs.inc, generated/pthread_cancel_fns.inc
+[  5%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_pthread_cancel_test.dir/host/pthread_cancel_test.c.o
+[  5%] Linking C executable dserver_pthread_cancel_test
+[  5%] Built target dserver_pthread_cancel_test
+[  5%] Generating generated/exception_codes.inc
+[  5%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_exception_codes_test.dir/host/exception_codes_test.c.o
+[  5%] Linking C executable dserver_exception_codes_test
+[  5%] Built target dserver_exception_codes_test
+[  5%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_rpc_reply_fd_test.dir/host/rpc_reply_fd_test.c.o
+[  5%] Linking CXX executable dserver_process_maps_test
+[  5%] Built target dserver_process_maps_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_object_test.dir/host/filesystem_object_test.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_object_test.dir/__/src/filesystem-object.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_object_test.dir/__/src/utility.cpp.o
+[  5%] Linking CXX executable dserver_filesystem_object_test
+[  5%] Built target dserver_filesystem_object_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_records_test.dir/host/filesystem_records_test.cpp.o
+[  5%] Linking CXX executable dserver_kernel_async_test
+[  5%] Built target dserver_kernel_async_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_records_test.dir/__/src/filesystem-records.cpp.o
+[  5%] Linking CXX executable dserver_blocking_offload_test
+[  5%] Built target dserver_blocking_offload_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_account_test.dir/host/filesystem_account_test.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_records_test.dir/__/src/utility.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_authority_test.dir/host/filesystem_authority_test.cpp.o
+[  5%] Linking CXX executable dserver_filesystem_records_test
+[  5%] Built target dserver_filesystem_records_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_account_test.dir/__/src/filesystem-object.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_authority_test.dir/__/src/filesystem-authority.cpp.o
+[  5%] Linking C executable dserver_rpc_reply_fd_test
+[  5%] Built target dserver_rpc_reply_fd_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_account_test.dir/__/src/filesystem-records.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_authority_test.dir/__/src/filesystem-object.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_bound_test.dir/host/filesystem_path_bound_test.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_context_test.dir/host/filesystem_path_context_test.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_account_test.dir/__/src/utility.cpp.o
+[  5%] Linking CXX executable dserver_filesystem_account_test
+[  5%] Built target dserver_filesystem_account_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_bound_test.dir/__/src/filesystem-authority.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_authority_test.dir/__/src/filesystem-records.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_context_test.dir/__/src/filesystem-path-resolver.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_resolver_test.dir/host/filesystem_path_resolver_test.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_context_test.dir/__/src/filesystem-path-context.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_context_test.dir/__/src/filesystem-authority.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_authority_test.dir/__/src/utility.cpp.o
+[  5%] Linking CXX executable dserver_filesystem_authority_test
+[  5%] Built target dserver_filesystem_authority_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_bound_test.dir/__/src/filesystem-object.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_identity_profile_test.dir/host/filesystem_identity_profile_test.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_resolver_test.dir/__/src/filesystem-path-context.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_bound_test.dir/__/src/filesystem-records.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_resolver_test.dir/__/src/filesystem-authority.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_identity_profile_test.dir/__/src/filesystem-path-resolver.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_bound_test.dir/__/src/utility.cpp.o
+[  5%] Linking CXX executable dserver_filesystem_path_bound_test
+[  5%] Built target dserver_filesystem_path_bound_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_context_test.dir/__/src/filesystem-object.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_resolver_test.dir/__/src/filesystem-object.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_mutations_test.dir/host/filesystem_path_mutation_test.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_identity_profile_test.dir/__/src/filesystem-path-context.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_context_test.dir/__/src/filesystem-records.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_identity_profile_test.dir/__/src/filesystem-authority.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_resolver_test.dir/__/src/filesystem-records.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_context_test.dir/__/src/utility.cpp.o
+[  5%] Linking CXX executable dserver_filesystem_path_context_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_mutations_test.dir/__/src/filesystem-path-resolver.cpp.o
+[  5%] Built target dserver_filesystem_path_context_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_identity_profile_test.dir/__/src/filesystem-object.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_resolver_test.dir/__/src/utility.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_mutations_test.dir/__/src/filesystem-path-context.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/host/image_generation_authority_test.cpp.o
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_mutations_test.dir/__/src/filesystem-authority.cpp.o
+[  5%] Linking CXX executable dserver_filesystem_path_resolver_test
+[  5%] Built target dserver_filesystem_path_resolver_test
+[  5%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/image-generation.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_identity_profile_test.dir/__/src/filesystem-records.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/guest-metadata.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_identity_profile_test.dir/__/src/utility.cpp.o
+[  6%] Linking CXX executable dserver_filesystem_identity_profile_test
+[  6%] Built target dserver_filesystem_identity_profile_test
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_mutations_test.dir/__/src/filesystem-object.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/host/protected_generation_test.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_mutations_test.dir/__/src/filesystem-records.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/startup-directories.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/protected-installation.cpp.o
+[  6%] Generating generated/process_info_snapshot.inc, generated/process_info_call.inc
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_info_test.dir/host/process_info_test.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_filesystem_path_mutations_test.dir/__/src/utility.cpp.o
+[  6%] Linking CXX executable dserver_filesystem_path_mutations_test
+[  6%] Built target dserver_filesystem_path_mutations_test
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/guest-metadata.cpp.o
+[  6%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_process_info_test.dir/__/duct-tape/src/task-credentials.c.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_info_test.dir/__/src/utility.cpp.o
+[  6%] Linking CXX executable dserver_process_info_test
+[  6%] Built target dserver_process_info_test
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/filesystem-object.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/startup-directories.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/readable-object.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/filesystem-authority.cpp.o
+[  6%] Generating generated/process_filesystem_lifecycle.inc
+[  6%] Generating generated/process_filesystem_declarations.inc
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/host/process_filesystem_test.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/filesystem-records.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/host/open_file_description_test.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/protected-installation.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-object.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/filesystem-path-context.cpp.o
+[  6%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/readable-object.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-authority.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/filesystem-path-resolver.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_image_generation_authority_test.dir/__/src/utility.cpp.o
+[  7%] Linking CXX executable dserver_image_generation_authority_test
+[  7%] Built target dserver_image_generation_authority_test
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/process-filesystem.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/host/composefs_authority_test.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/process-filesystem.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/process-readonly-filesystem.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-records.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-process-state.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/filesystem-process-state.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-path-context.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/process-fork.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/startup-filesystem.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-path-resolver.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/fork-reservation.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/process-startup-filesystem.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/fork-reservation.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/utility.cpp.o
+[  7%] Linking CXX executable dserver_protected_generation_test
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/filesystem-open-description.cpp.o
+[  7%] Built target dserver_protected_generation_test
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_readable_object_test.dir/host/readable_object_test.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-open-description.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/startup-composefs-generation.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/filesystem-path-resolver.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_readable_object_test.dir/__/src/readable-object.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_readable_object_test.dir/__/src/filesystem-object.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_readable_object_test.dir/__/src/utility.cpp.o
+[  7%] Linking CXX executable dserver_readable_object_test
+[  7%] Built target dserver_readable_object_test
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/startup-composefs-coordinator.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-path-resolver.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/filesystem-path-context.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/startup-composefs-selection.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/filesystem-authority.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-path-context.cpp.o
+[  7%] Building C object src/adhoc-sign-tests/CMakeFiles/adhoc-sign-check.dir/check.c.o
+[  7%] Linking C executable adhoc-sign-check
+[  7%] Built target adhoc-sign-check
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/filesystem-records.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/process-filesystem.cpp.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-authority.cpp.o
+[  7%] Building C object src/texturecodec-tests/CMakeFiles/dtc_host.dir/__/src/astc_block.c.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-process-state.cpp.o
+[  7%] Building C object src/texturecodec-tests/CMakeFiles/dtc_host.dir/__/src/astc_decode.c.o
+[  7%] Building C object src/texturecodec-tests/CMakeFiles/dtc_host.dir/__/src/astc_endpoint.c.o
+[  7%] Building C object src/texturecodec-tests/CMakeFiles/dtc_host.dir/__/src/astc_file.c.o
+[  7%] Building C object src/texturecodec-tests/CMakeFiles/dtc_host.dir/__/src/astc_ise.c.o
+[  7%] Building C object src/texturecodec-tests/CMakeFiles/dtc_host.dir/__/src/astc_partition.c.o
+[  7%] Linking C static library libdtc_host.a
+[  7%] Built target dtc_host
+[  7%] Building C object src/startup/CMakeFiles/darling.dir/darling.c.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/fork-reservation.cpp.o
+[  7%] Building C object src/startup/CMakeFiles/darling.dir/launcher-env.c.o
+[  7%] Building C object src/startup/CMakeFiles/darling.dir/launcher-hostlink.c.o
+[  7%] Building C object src/startup/CMakeFiles/darling.dir/launcher-ids.c.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/utility.cpp.o
+[  7%] Building C object src/startup/CMakeFiles/darling.dir/launcher-locale.c.o
+[  7%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/image-generation.cpp.o
+[  8%] Building C object src/startup/CMakeFiles/darling.dir/launcher-mode.c.o
+[  8%] Building C object src/startup/CMakeFiles/darling.dir/launcher-openargs.c.o
+[  8%] Building C object src/startup/CMakeFiles/darling.dir/launcher-prefix.c.o
+[  8%] Building C object src/startup/CMakeFiles/darling.dir/launcher-pulse.c.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-open-description.cpp.o
+[  8%] Building C object src/startup/CMakeFiles/darling.dir/launcher-server.c.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-records.cpp.o
+[  8%] Building C object src/startup/CMakeFiles/darling.dir/launcher-tmp.c.o
+[  8%] Building C object src/startup/CMakeFiles/darling.dir/launcher-path.c.o
+[  8%] Building C object src/startup/CMakeFiles/darling.dir/launcher-workdir.c.o
+[  8%] Linking C executable darling
+[  8%] Built target darling
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/guest-metadata.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-path-resolver.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-path-context.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/utility.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/image-generation.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-authority.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-records.cpp.o
+[  8%] Building C object src/startup/CMakeFiles/darling-binfmt.dir/binfmt/darling-binfmt.c.o
+[  8%] Linking C executable darling-binfmt
+[  8%] Built target darling-binfmt
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/guest-metadata.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/startup-directories.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/utility.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/image-generation.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/protected-installation.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/filesystem-object.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/src/readable-object.cpp.o
+[  8%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_open_file_description_test.dir/__/duct-tape/src/task-credentials.c.o
+[  8%] Linking CXX executable dserver_open_file_description_test
+[  8%] Built target dserver_open_file_description_test
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/startup-directories.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/guest-metadata.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/protected-installation.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/filesystem-object.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/src/readable-object.cpp.o
+[  8%] Building C object src/startup/CMakeFiles/darling-binfmt-test.dir/binfmt/darling-binfmt.c.o
+[  8%] Linking C executable darling-binfmt-test
+[  8%] Built target darling-binfmt-test
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/startup-directories.cpp.o
+[  8%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/duct-tape/src/task-credentials.c.o
+[  8%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/__/duct-tape/src/task-fork-credentials.c.o
+[  8%] Linking CXX executable dserver_process_filesystem_test
+[  8%] Built target dserver_process_filesystem_test
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/protected-installation.cpp.o
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-object.cpp.o
+[  8%] Building C object src/startup/CMakeFiles/darling-binfmt-stub.dir/__/__/tests/binfmt-stub.c.o
+[  8%] Linking C executable darling-binfmt-stub
+[  8%] Built target darling-binfmt-stub
+[  8%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/readable-object.cpp.o
+[  8%] Building C object src/startup/CMakeFiles/darpath_host.dir/__/tools/darpath.c.o
+[  8%] Building C object src/startup/CMakeFiles/shellspawn_fds_test.dir/__/__/tests/shellspawn/fds.c.o
+[  8%] Linking C executable darpath
+[  8%] Built target darpath_host
+[  8%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_composefs_authority_test.dir/__/duct-tape/src/task-credentials.c.o
+[  8%] Linking C executable shellspawn_fds_test
+[  8%] Built target shellspawn_fds_test
+[  8%] Building C object src/startup/CMakeFiles/shellspawn_shell_test.dir/__/__/tests/shellspawn/shell.c.o
+[  8%] Building C object src/startup/CMakeFiles/od_passwd_file_test.dir/__/__/tests/opendirectory/passwd-file.c.o
+[  8%] Linking C executable shellspawn_shell_test
+[  8%] Building C object src/startup/CMakeFiles/od_passwd_file_test.dir/__/frameworks/OpenDirectory/CFOpenDirectory/src/od_passwd_file.c.o
+[  8%] Built target shellspawn_shell_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_ids_test.dir/__/__/tests/launcher/ids.c.o
+[  8%] Linking C executable od_passwd_file_test
+[  8%] Built target od_passwd_file_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_ids_test.dir/launcher-ids.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_env_test.dir/__/__/tests/launcher/env.c.o
+[  8%] Linking C executable launcher_ids_test
+[  8%] Built target launcher_ids_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_env_test.dir/launcher-env.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_locale_test.dir/__/__/tests/launcher/locale.c.o
+[  8%] Linking C executable launcher_env_test
+[  8%] Built target launcher_env_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_locale_test.dir/launcher-locale.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_hostlink_test.dir/__/__/tests/launcher/hostlink.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_hostlink_test.dir/launcher-hostlink.c.o
+[  8%] Linking C executable launcher_locale_test
+[  8%] Built target launcher_locale_test
+[  8%] Linking C executable launcher_hostlink_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_pulse_test.dir/__/__/tests/launcher/pulse.c.o
+[  8%] Built target launcher_hostlink_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_pulse_test.dir/launcher-pulse.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_path_test.dir/__/__/tests/launcher/path.c.o
+[  8%] Linking C executable launcher_pulse_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_path_test.dir/launcher-path.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_openargs_test.dir/__/__/tests/launcher/openargs.c.o
+[  8%] Built target launcher_pulse_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_openargs_test.dir/launcher-openargs.c.o
+[  8%] Linking C executable launcher_path_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_tmp_test.dir/__/__/tests/launcher/tmp.c.o
+[  8%] Built target launcher_path_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_tmp_test.dir/launcher-tmp.c.o
+[  8%] Linking C executable launcher_openargs_test
+[  8%] Built target launcher_openargs_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_mode_test.dir/__/__/tests/launcher/mode.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_rootless_ns_test.dir/__/__/tests/launcher/rootless-ns.c.o
+[  8%] Linking C executable launcher_tmp_test
+[  8%] Built target launcher_tmp_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_mode_test.dir/launcher-mode.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_rootless_ns_test.dir/launcher-server.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_prefix_test.dir/__/__/tests/launcher/prefix.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_mode_test.dir/launcher-server.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_prefix_test.dir/launcher-prefix.c.o
+[  8%] Linking C executable launcher_prefix_test
+[  8%] Linking C executable launcher_rootless_ns_test
+[  8%] Built target launcher_prefix_test
+[  8%] Built target launcher_rootless_ns_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_server_test.dir/__/__/tests/launcher/server.c.o
+[  8%] Building C object src/startup/CMakeFiles/launcher_server_test.dir/launcher-server.c.o
+[  8%] Linking C executable launcher_mode_test
+[  8%] Built target launcher_mode_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_prefix_state_test.dir/__/__/tests/launcher/prefix-state.c.o
+[  8%] Linking C executable launcher_prefix_state_test
+[  8%] Building C object src/startup/CMakeFiles/launcher_profile_prefix_test.dir/__/__/tests/launcher/profile-prefix.c.o
+[  8%] Built target launcher_prefix_state_test
+[  8%] Linking C executable launcher_server_test
+[  8%] Building C object src/startup/CMakeFiles/shellspawn_accept_test.dir/__/__/tests/shellspawn/accept-loop.c.o
+[  8%] Built target launcher_server_test
+[  8%] Building C object src/startup/CMakeFiles/shellspawn_accept_test.dir/__/shellspawn/shellspawn.c.o
+[  8%] Linking C executable launcher_profile_prefix_test
+[  8%] Building C object src/startup/CMakeFiles/shellspawn_identity_test.dir/__/__/tests/shellspawn/identity.c.o
+[  8%] Built target launcher_profile_prefix_test
+[  8%] Building C object src/startup/CMakeFiles/shellspawn_identity_test.dir/__/shellspawn/shellspawn.c.o
+[  8%] Building C object src/startup/CMakeFiles/shellspawn_identity_test.dir/__/shellspawn/duct_signals.c.o
+[  8%] Building C object src/startup/CMakeFiles/shellspawn_accept_test.dir/__/shellspawn/duct_signals.c.o
+[  8%] Building C object src/startup/CMakeFiles/prefsd_validate_test.dir/__/__/tests/prefsd/validate.c.o
+[  8%] Linking C executable shellspawn_accept_test
+[  8%] Linking C executable shellspawn_identity_test
+[  8%] Built target shellspawn_accept_test
+[  9%] Building C object src/startup/CMakeFiles/prefsd_validate_test.dir/__/prefsd/prefsd-validate.c.o
+[  9%] Built target shellspawn_identity_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_socket_bitmap_test.dir/__/__/__/tests/mldr/socket_bitmap.c.o
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_native_fork_test.dir/__/__/__/tests/mldr/native_fork.c.o
+[  9%] Linking C executable prefsd_validate_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_socket_bitmap_test.dir/socket_bitmap.c.o
+[  9%] Built target prefsd_validate_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_native_fork_test.dir/elfcalls/native_fork.c.o
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_native_fork_test.dir/socket_bitmap.c.o
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_image_protection_test.dir/__/__/__/tests/mldr/image_protection.c.o
+[  9%] Linking C executable mldr_socket_bitmap_test
+[  9%] Built target mldr_socket_bitmap_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_image_protection_test.dir/image_protection.c.o
+[  9%] Linking C executable mldr_native_fork_test
+[  9%] Built target mldr_native_fork_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_interpreter_path_test.dir/__/__/__/tests/mldr/interpreter_path.c.o
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_fat_slice_test.dir/__/__/__/tests/mldr/fat_slice.c.o
+[  9%] Linking C executable mldr_image_protection_test
+[  9%] Built target mldr_image_protection_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_fat_slice_test.dir/fat_slice.c.o
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_interpreter_path_test.dir/interpreter_path.c.o
+[  9%] Linking C executable mldr_interpreter_path_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_thread_stack_test.dir/__/__/__/tests/mldr/thread_stack.c.o
+[  9%] Linking C executable mldr_fat_slice_test
+[  9%] Built target mldr_interpreter_path_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_thread_stack_test.dir/elfcalls/thread_stack.c.o
+[  9%] Built target mldr_fat_slice_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_apple_vector_test.dir/__/__/__/tests/mldr/apple_vector.c.o
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_commpage_test.dir/__/__/__/tests/mldr/commpage.c.o
+[  9%] Linking C executable mldr_thread_stack_test
+[  9%] Built target mldr_thread_stack_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_commpage_test.dir/commpage.c.o
+[  9%] Linking C executable mldr_apple_vector_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_commpage_test.dir/cpu_caps_x86.c.o
+[  9%] Built target mldr_apple_vector_test
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_tsd_rewrite_test.dir/__/__/__/tests/mldr/tsd_rewrite.c.o
+[  9%] Building C object src/startup/mldr/CMakeFiles/mldr_segment_mapping_test.dir/__/__/__/tests/mldr/segment_mapping.c.o
+[  9%] Linking C executable mldr_commpage_test
+[  9%] Built target mldr_commpage_test
+[ 10%] Building C object src/startup/mldr/CMakeFiles/mldr_segment_mapping_test.dir/exec_policy.c.o
+[ 10%] Building C object src/startup/mldr/CMakeFiles/mldr_cpu_caps_x86_test.dir/__/__/__/tests/mldr/cpu_caps_x86.c.o
+[ 10%] Building C object src/startup/mldr/CMakeFiles/mldr_cpu_caps_x86_test.dir/cpu_caps_x86.c.o
+[ 10%] Linking C executable mldr_segment_mapping_test
+[ 10%] Linking CXX executable dserver_composefs_authority_test
+[ 10%] Built target mldr_segment_mapping_test
+[ 10%] Linking C executable mldr_cpu_caps_x86_test
+[ 10%] Building C object src/startup/mldr/CMakeFiles/mldr_exec_policy_test.dir/__/__/__/tests/mldr/exec_policy.c.o
+[ 10%] Built target mldr_cpu_caps_x86_test
+[ 10%] Building C object src/startup/mldr/CMakeFiles/mldr_exec_policy_test.dir/exec_policy.c.o
+[ 10%] Building C object src/startup/mldr/CMakeFiles/mldr_initial_image_test.dir/__/__/__/tests/mldr/initial_image.c.o
+/home/runner/work/darling/darling/tests/mldr/initial_image.c:5:9: warning: '_GNU_SOURCE' macro redefined [-Wmacro-redefined]
+    5 | #define _GNU_SOURCE
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define _GNU_SOURCE 1
+      |         ^
+[ 10%] Linking C executable mldr_exec_policy_test
+[ 10%] Linking C executable mldr_tsd_rewrite_test
+1 warning generated.
+[ 10%] Building C object src/startup/mldr/CMakeFiles/mldr_initial_image_test.dir/initial_image.c.o
+[ 10%] Built target dserver_composefs_authority_test
+[ 10%] Building ASM object src/external/libc/x86_64/CMakeFiles/libc-x86_64.dir/gen/mcount.S.o
+[ 10%] Built target mldr_exec_policy_test
+[ 10%] Built target mldr_tsd_rewrite_test
+/home/runner/work/darling/darling/src/startup/mldr/initial_image.c:2:9: warning: '_GNU_SOURCE' macro redefined [-Wmacro-redefined]
+    2 | #define _GNU_SOURCE
+      |         ^
+<command line>:4:9: note: previous definition is here
+    4 | #define _GNU_SOURCE 1
+      |         ^
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-stdio_legacy.dir/darling/src/empty.c.o
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-compat_legacy.dir/darling/src/empty.c.o
+1 warning generated.
+[ 10%] Linking C executable mldr_initial_image_test
+[ 10%] Built target libc-stdio_legacy
+[ 10%] Built target libc-compat_legacy
+[ 10%] Built target mldr_initial_image_test
+[ 10%] Built target libc-x86_64
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-stdlib_legacy.dir/darling/src/empty.c.o
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-stdtime_legacy.dir/darling/src/empty.c.o
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-gen_legacy.dir/darling/src/empty.c.o
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-string_legacy.dir/darling/src/empty.c.o
+[ 10%] Built target libc-gen_legacy
+[ 10%] Built target libc-stdlib_legacy
+[ 10%] Built target libc-stdtime_legacy
+[ 10%] Built target libc-string_legacy
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-gdtoa_legacy.dir/darling/src/empty.c.o
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-regex_legacy.dir/darling/src/empty.c.o
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-locale_legacy.dir/darling/src/empty.c.o
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-net_legacy.dir/darling/src/empty.c.o
+[ 10%] Built target libc-gdtoa_legacy
+[ 10%] Built target libc-regex_legacy
+[ 10%] Built target libc-locale_legacy
+[ 10%] Built target libc-net_legacy
+[ 10%] Unpacking ICU data icudt78l
+[ 10%] Building C object src/external/libc/CMakeFiles/libc-i386.dir/darling/src/empty.c.o
+[ 10%] Building ASM object src/external/libc/x86_64/CMakeFiles/libc-hwplat_dyld.dir/gen/mcount.S.o
+[ 10%] Building C object src/external/cctools-port/cctools/ar/CMakeFiles/ranlib.dir/__/misc/libtool.c.o
+[ 10%] Built target libc-i386
+[ 10%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/lipo.dir/lipo.c.o
+[ 10%] Built target libc-hwplat_dyld
+[ 10%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/install_name_tool_host.dir/install_name_tool.c.o
+[ 10%] Linking C executable x86_64-apple-darwin20-install_name_tool
+[ 10%] Built target install_name_tool_host
+[ 10%] Determining available RT signals
+[ 10%] Built target rtsig_h
+[ 10%] Generating ../../../build-mig
+[ 10%] Built target migexe
+[ 10%] Generating generated/uidgid_call.inc
+[ 11%] Built target icu_data
+[ 11%] Generating generated/credential_taint_call.inc
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_peer_uid_test.dir/host/call_peer_uid_test.cpp.o
+[ 11%] Generating generated/groups_call.inc
+[ 11%] Generating generated/guest_uid.inc
+[ 11%] Generating generated/process_credentials.inc
+[ 11%] Generating generated/process_groups.inc
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_credentials_test.dir/host/process_credentials_test.cpp.o
+[ 11%] Linking C executable lipo
+[ 11%] Built target lipo
+[ 11%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_process_credentials_test.dir/__/duct-tape/src/task-credentials.c.o
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_pid_order_test.dir/host/call_pid_order_test.cpp.o
+[ 11%] Linking C executable x86_64-apple-darwin20-ranlib
+[ 11%] Built target ranlib
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_pid_order_test.dir/__/src/utility.cpp.o
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_peer_uid_test.dir/__/src/utility.cpp.o
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_push_reply_pipe_test.dir/host/call_push_reply_pipe_test.cpp.o
+[ 11%] Linking CXX executable dserver_process_credentials_test
+[ 11%] Built target dserver_process_credentials_test
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_push_reply_pipe_test.dir/__/src/utility.cpp.o
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_thread_owner_test.dir/host/call_thread_owner_test.cpp.o
+[ 11%] Linking CXX executable dserver_call_peer_uid_test
+[ 11%] Built target dserver_call_peer_uid_test
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_fork_checkin_test.dir/host/call_fork_checkin_test.cpp.o
+[ 11%] Linking CXX executable dserver_call_pid_order_test
+[ 11%] Built target dserver_call_pid_order_test
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_fork_checkin_test.dir/__/src/utility.cpp.o
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_thread_owner_test.dir/__/src/utility.cpp.o
+[ 11%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_sigprocess_legacy_test.dir/host/call_sigprocess_legacy_test.cpp.o
+[ 12%] Linking CXX executable dserver_call_push_reply_pipe_test
+[ 12%] Built target dserver_call_push_reply_pipe_test
+[ 12%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_sigprocess_legacy_test.dir/__/src/utility.cpp.o
+[ 12%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_refused_pending_test.dir/host/call_refused_pending_test.cpp.o
+[ 12%] Linking CXX executable dserver_call_thread_owner_test
+[ 12%] Built target dserver_call_thread_owner_test
+[ 12%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_refused_pending_test.dir/__/src/utility.cpp.o
+[ 12%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_body_validation_test.dir/host/call_body_validation_test.cpp.o
+[ 12%] Linking CXX executable dserver_call_fork_checkin_test
+[ 12%] Built target dserver_call_fork_checkin_test
+[ 12%] Building C object src/texturecodec-tests/CMakeFiles/test_astc_block.dir/test_astc_block.c.o
+[ 12%] Linking CXX executable dserver_call_sigprocess_legacy_test
+[ 12%] Linking C executable test_astc_block
+[ 12%] Built target dserver_call_sigprocess_legacy_test
+[ 12%] Building C object src/texturecodec-tests/CMakeFiles/test_astc_decode.dir/test_astc_decode.c.o
+[ 12%] Built target test_astc_block
+[ 12%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_call_body_validation_test.dir/__/src/utility.cpp.o
+[ 12%] Building C object src/texturecodec-tests/CMakeFiles/test_astc_endpoint.dir/test_astc_endpoint.c.o
+[ 12%] Linking CXX executable dserver_call_refused_pending_test
+[ 12%] Linking C executable test_astc_endpoint
+[ 12%] Built target dserver_call_refused_pending_test
+[ 12%] Linking C executable test_astc_decode
+[ 12%] Building C object src/texturecodec-tests/CMakeFiles/test_astc_file.dir/test_astc_file.c.o
+[ 12%] Built target test_astc_endpoint
+[ 13%] Building C object src/texturecodec-tests/CMakeFiles/test_astc_image.dir/test_astc_image.c.o
+[ 13%] Built target test_astc_decode
+[ 13%] Building C object src/texturecodec-tests/CMakeFiles/test_astc_ise.dir/test_astc_ise.c.o
+[ 13%] Linking C executable test_astc_image
+[ 13

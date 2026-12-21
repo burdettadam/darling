@@ -1,0 +1,86 @@
+name: ASTC ImageIO guest qualification
+on:
+  push:
+    branches: [work/astc-consolidation]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: astc-guest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guest:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare the disposable CLI runner
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs libpipewire-0.3-dev dbus-daemon libdbus-1-dev
+          if (( $(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}') < 80 * 1024 * 1024 )); then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          git lfs install --local
+      - name: Verify Arm source and decoder parity
+        run: |
+          set -euo pipefail
+          git clone --depth 1 -b 5.7.1 https://github.com/ARM-software/astc-encoder.git "$RUNNER_TEMP/arm"
+          test "$(git -C "$RUNNER_TEMP/arm" rev-parse HEAD)" = 0affb51aaf0e0de3a8b038fa32487d59754a1eed
+          sh src/libtexturecodec/tests/check_arm.sh "$RUNNER_TEMP/arm/Source"
+      - name: Initialize and verify the pinned submodules
+        run: |
+          set -euo pipefail
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --recursive --depth 1 --jobs 4
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          git submodule status --recursive | tee "$RUNNER_TEMP/astc-submodules.txt"
+          if grep -E '^[-+U]' "$RUNNER_TEMP/astc-submodules.txt"; then exit 1; fi
+      - name: Install project build dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/astc-dependencies"
+          cd "$RUNNER_TEMP/astc-dependencies"
+          sudo mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          sudo apt-get install -y --no-install-recommends --no-remove binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
+      - name: Configure and build ImageIO and guest
+        run: |
+          set -euo pipefail
+          cmake -S . -B "$RUNNER_TEMP/astc-build" -G Ninja \
+            -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=stock -DDARLING_ASTCENC_SOURCE_DIR="$RUNNER_TEMP/arm/Source" -DDARLING_ARCHS=x86_64 \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
+            -DSWIFT_TOOLCHAIN=OFF -DENABLE_PIPEWIRE=ON -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+            -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+          cmake --build "$RUNNER_TEMP/astc-build" --parallel 4
+          sudo cmake --install "$RUNNER_TEMP/astc-build"
+      - name: Run guest ImageIO ASTC tests
+        run: |
+          set -euo pipefail
+          build="$RUNNER_TEMP/astc-build"
+          root=/usr/libexec/darling
+          sdk="$GITHUB_WORKSPACE/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+          ld=$(find "$build/src/external/cctools-port/cctools/ld64/src" -maxdepth 1 -name '*-apple-darwin*-ld' -print -quit)
+          test -x "$ld"
+          mkdir -p "$RUNNER_TEMP/astc-linker" "$RUNNER_TEMP/astc-tests"
+          ln -s "$ld" "$RUNNER_TEMP/astc-linker/ld"
+          out="$RUNNER_TEMP/astc-tests/imageio-astc"
+          grep -q 'astc_arm.cpp' "$build/build.ninja"
+          test -f "$root/System/Library/Frameworks/ImageIO.framework/ImageIO"
+          stat -Lc '%s %n' "$root/System/Library/Frameworks/ImageIO.framework/ImageIO"
+          clang -target x86_64-apple-macos10.15 -D__DARWIN_ONLY_UNIX_CONFORMANCE=1 \
+            -isysroot "$sdk" -B "$RUNNER_TEMP/astc-linker" -Wl,-syslibroot,"$root" \
+            -o "$out" tests/src/imageio_astc_source.c -framework ImageIO -framework CoreFoundation -framework CoreGraphics
+          "$build/src/buildtools/adhoc-sign" "$out"
+          timeout 150 darling shell "/Volumes/SystemRoot$out" "/Volumes/SystemRoot$PWD/src/libtexturecodec/tests/vectors" </dev/null | tee "$RUNNER_TEMP/result"
+          grep -F 'PASS: ImageIO ASTC source' "$RUNNER_TEMP/result"
+      - name: Stop the disposable guest
+        if: always()
+        run: |
+          if command -v darling >/dev/null; then timeout -s KILL 30 darling shutdown || true; fi

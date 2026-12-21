@@ -1,0 +1,7 @@
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:159 (message):
+  Guest metadata declarations: unsupported TYPE
+Call Stack (most recent call first):
+  CMakeLists.txt:5 (darling_declare_guest_metadata)
+
+
+-- Configuring incomplete, errors occurred!

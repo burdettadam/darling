@@ -46,6 +46,9 @@ struct HIMenuItemInfo
 };
 
 CFTypeID _HIMenuGetTypeID(void);
+// Pascal text of items in the item's text encoding (the 32-bit calls SetMenuItemText and GetMenuItemText)
+void _HIMenuItemSetPascalText(MenuRef menu, MenuItemIndex index, ConstStr255Param text);
+void _HIMenuItemGetPascalText(MenuRef menu, MenuItemIndex index, Str255 text);
 bool _HIIsMenu(MenuRef menu);
 void _HILockMenus(void);
 void _HIUnlockMenus(void);
@@ -58,6 +61,10 @@ void _HISetMenuID(MenuRef menu, MenuID menuID);
 void _HISetMenuSize(MenuRef menu, SInt16 width, SInt16 height);
 bool _HIMenuContains(MenuRef menu, MenuRef inner);
 MenuID _HIHilitedMenuID(void);
+#if !__LP64__
+// The menu definition function of the application that draws the menu (SetMenuDefinition), NULL for the standard one
+MenuDefUPP _HIMenuDefinition(MenuRef menu);
+#endif
 
 // The menu bar menus, retained; the caller releases every one and frees the array
 ItemCount _HICopyMenuBarMenus(MenuRef** outMenus);
@@ -76,7 +83,19 @@ Handle _HINewMenuListHandle(MenuRef* menus, ItemCount count);
 void _HIMenuBarChanged(void);
 // Brings the menu bar window, if one is shown, up to date (the visibility or the highlight changed)
 void _HIRedrawMenuBar(void);
+// FlashMenuBar of the classic screen's menu bar (MenuTracking.m); false when the classic screen is off
+bool _HIFlashMenuBarOnScreen(MenuID menuID);
 OSStatus _HIHandleMenuBarMouseDown(EventRef event);
+
+// The menu bar drawn as a strip inside the windows that can carry one (see MenuTracking.m). Whether the
+// strips are wanted now: the policy is the one of AppKit (DarlingMenuBarStyle), the menu bar has been drawn and
+// is visible, and has menus.
+bool _HIMenuStripsWanted(void);
+// The windows made or shown, hidden or ended, or the menu bar changed: the windows take or give up their strips and
+// the menu bar window follows.
+void _HIMenuStripsChanged(void);
+// The application became the active one: it owns the menu bar from now on
+void _HIMenuBarActivated(void);
 void _HIMenuChanged(MenuRef menu);
 // The menu is a Window menu: the list of the application's windows is kept at the end of it (or after the
 // list markers of the standard Window menu), made when the menu opens

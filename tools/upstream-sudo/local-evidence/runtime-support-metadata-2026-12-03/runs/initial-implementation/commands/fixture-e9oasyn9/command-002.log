@@ -1,0 +1,13 @@
+-- Install configuration: ""
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/renamed-OUTPUT_NAME/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/project-1/prefix with spaces/libexec/darling/usr
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/renamed-OUTPUT_NAME/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/project-1/prefix with spaces/libexec/darling/usr/lib
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/renamed-OUTPUT_NAME/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/project-1/prefix with spaces/libexec/darling/usr/lib/darling
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/renamed-OUTPUT_NAME/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/project-1/prefix with spaces/libexec/darling/usr/share
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/renamed-OUTPUT_NAME/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-e9oasyn9/project-1/prefix with spaces/libexec/darling/usr/lib/darling/xtrace-mig
+CMake Error at project-1/build/CMakeFiles/guest-mig-metadata/086a25a2e54e057332c9a5becc83e270a3ad0341bd2c8015781bc90f6615d635-0.cmake:2 (message):
+  Guest MIG metadata: final filename differs from explicit NAME for
+  job_xtrace_mig
+Call Stack (most recent call first):
+  project-1/build/cmake_install.cmake:67 (include)
+
+

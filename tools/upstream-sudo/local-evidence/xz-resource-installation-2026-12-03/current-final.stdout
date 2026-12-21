@@ -1,0 +1,11 @@
+test_actual_resources_have_62_explicit_records_and_independent_native_modes (__main__.LzmaArchive.test_actual_resources_have_62_explicit_records_and_independent_native_modes) ... ok
+test_built_snapshot_stays_fixed_and_source_and_selection_changes_rebuild (__main__.LzmaArchive.test_built_snapshot_stays_fixed_and_source_and_selection_changes_rebuild) ... ok
+test_complete_resource_image_refuses_extra_paths_modified_bytes_and_aliases (__main__.LzmaArchive.test_complete_resource_image_refuses_extra_paths_modified_bytes_and_aliases) ... ok
+test_components_and_no_executable_selection_preserve_shared_parent_ownership (__main__.LzmaArchive.test_components_and_no_executable_selection_preserve_shared_parent_ownership) ... ok
+test_literal_link_replacement_reconfigures_even_with_an_old_target (__main__.LzmaArchive.test_literal_link_replacement_reconfigures_even_with_an_old_target) ... ok
+test_special_source_refuses_and_symlinked_selection_root_refuses (__main__.LzmaArchive.test_special_source_refuses_and_symlinked_selection_root_refuses) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.868s
+
+OK

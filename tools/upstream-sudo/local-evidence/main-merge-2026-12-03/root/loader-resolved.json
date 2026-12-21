@@ -1,0 +1,11 @@
+{
+  "name": "loader-resolved",
+  "argv": [
+    "python3",
+    "-B",
+    "tests/mldr/run-exec-transition.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.917,
+  "log_sha256": "4fa94fc395ce1084c1fe7f92607a216cde7880596cab358b617b0764ae6af8af"
+}

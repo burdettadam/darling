@@ -1,0 +1,9 @@
+-- Install configuration: ""
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-3g1722vs/project-1/prefix with spaces/share/darling/guest-metadata/core.json
+CMake Error at project-1/build/CMakeFiles/guest-metadata/install-core.json.cmake:47 (message):
+  Guest metadata declarations: installed core.json does not match its
+  configured bytes
+Call Stack (most recent call first):
+  project-1/build/cmake_install.cmake:41 (include)
+
+

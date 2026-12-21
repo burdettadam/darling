@@ -1,0 +1,32 @@
+{
+  "label": "before",
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+    "GenerationAuthority.test_allocation_failure_after_clean_record_replacement"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "returncode": 1,
+  "seconds": 19.181696640000155,
+  "before": {
+    "tests/image-generation-authority.py": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf",
+    "src/external/darlingserver/src/filesystem-authority.cpp": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd",
+    "src/external/darlingserver/tests/host/image_generation_authority_test.cpp": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246",
+    "src/external/darlingserver/src/image-generation.cpp": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a",
+    "src/external/darlingserver/tests/image-generation-authority.md": "0f469c298c1995f8b57de21767f87b8249a4f1255fb70b48bde036ace0e50098"
+  },
+  "after": {
+    "tests/image-generation-authority.py": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf",
+    "src/external/darlingserver/src/filesystem-authority.cpp": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd",
+    "src/external/darlingserver/tests/host/image_generation_authority_test.cpp": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246",
+    "src/external/darlingserver/src/image-generation.cpp": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a",
+    "src/external/darlingserver/tests/image-generation-authority.md": "0f469c298c1995f8b57de21767f87b8249a4f1255fb70b48bde036ace0e50098"
+  },
+  "source_stable": true,
+  "log_sha256": "a3ccdbb34694dc195225a54e36261f460304244df8ae8cd21fac356db764a94b",
+  "root_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "server_head": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+  "environment": {}
+}

@@ -7,4 +7,5 @@ add_darling_library(DiagnosticMessagesClient SHARED
 target_link_libraries(DiagnosticMessagesClient system)
 make_fat(DiagnosticMessagesClient)
 
-install(TARGETS DiagnosticMessagesClient DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET DiagnosticMessagesClient NAME libDiagnosticMessagesClient.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

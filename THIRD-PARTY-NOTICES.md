@@ -26,8 +26,8 @@ that is part of this repository itself and not under the GNU GPL 3.0 is listed h
 - Licence: GNU LGPL version 3, or Creative Commons Attribution-Share Alike 3.0 United States
   (`src/Finder/COPYING.Adwaita`, `src/DiskImageMounter/COPYING.Adwaita`).
 - Use: the build makes each application's `.icns` from its iconset, installed in the application
-  bundle in the prefix; DiskImageMounter's images are also installed on the host in the hicolor icon
-  theme as `org.darlinghq.Darling.DiskImageMounter.png`.
+  bundle in the prefix. The same images are installed on the host in the hicolor icon theme as
+  `org.darlinghq.Darling.Finder.png` and `org.darlinghq.Darling.DiskImageMounter.png`.
 
 ## Adwaita icon theme, `src/external/cocotron/AppKit/SystemSymbols` and `SystemImages`
 
@@ -99,3 +99,256 @@ darling-swift.
 - Use: installed as `/System/Library/Sounds/<Name>.aiff` in the prefix, where `+[NSSound
   soundNamed:]` finds them, with the licence text and `SOURCES.txt` under
   `usr/share/licenses/darling-system-sounds`.
+
+## Composefs mount-policy patch, `tools/upstream-sudo/composefs-backing/patches`
+
+- Source: composefs-rs 0.10.1, <https://github.com/composefs/composefs-rs>, commit
+  `9e20e108876790b34500e24607a76ff2e5377fc5`. The small patch carries context from
+  `crates/composefs/src/mount.rs` and adds an opt-in original-image-FD requirement.
+- Licence: MIT OR Apache-2.0. This distribution uses the MIT option; the unmodified
+  upstream `LICENSE-MIT` is retained as
+  `tools/upstream-sudo/composefs-backing/patches/LICENSE-MIT.composefs`. The upstream
+  source file and MIT licence contain no separate copyright-holder line; no new
+  upstream ownership claim is added here.
+- Use: the bounded Composefs component build applies the patch to an exact
+  upstream tree and verifies the resulting tree before compilation. The
+  investigation helper always selects strict EROFS source-FD handling; upstream
+  defaults remain compatible. Composefs continues to own import, repositories,
+  mounting and garbage collection. This patch does not activate a production
+  Darling backend and has not been submitted upstream.
+
+## 32-bit PowerPC slice (`DARLING_PPC`), several repositories
+
+Material of the opt-in ppc slice that is not Darling's own work. Everything else in the slice was written for Darling or
+is Darling's own sources built for ppc.
+
+- **GCC runtime libraries**: the ppc `libstdc++.6.dylib` and `libgcc_s.1.1.dylib` shipped by `src/external/libstdcxx` are the
+  libraries of the GCC 16.2.0 powerpc-apple-darwin8 cross toolchain, unmodified except for install names and dependency
+  paths. Licence: GNU GPL version 3 or later with the GCC Runtime Library Exception 3.1 (source:
+  <https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/>; see `GCC-RUNTIME-LICENSE.md` in that repository). They are installed with the
+  slice and not linked into other code.
+- **Apple Public Source License 2.0 releases used as material** (apple-oss-distributions, the Mac OS X 10.5 era), files
+  copied with their licence headers kept:
+  - `Libc-498.1.7`: `ppc/sys/{setjmp,_setjmp,longjmp,_longjmp}.s` and `_setjmp.h`, in `src/external/libplatform/src/setjmp/ppc/`
+    (the includes changed).
+  - `xnu-1228.15.4`: `osfmk/mach/ppc/{boolean,exception,kern_return,ndr_def,processor_info,rpc,thread_state}.h` and
+    `osfmk/ppc/cpu_capabilities.h`, in `src/external/xnu`; the macro vocabulary of `libsyscall/custom/SYS.h` was read
+    and rewritten for Darling's entry points.
+  - `architecture-229`: `ppc/{alignment,ansi,asm_help,basic_regs,byte_order,cframe,fp_regs,limits,macro_help,pseudo_inst,reg_help}.h`,
+    in `src/external/architecture` (and the SDK headers under `Developer/`).
+- Releases that were only read, from which nothing was copied: `Libsystem-111.1.4` (the shape of the 10.5 libSystem),
+  `objc4-371.2` (the ppc register use and `marg_list` layout, for the newly written `objc-msg-ppc.s`), `CF-476.18` (which
+  functions existed on 10.5) and `dyld-96.2`.
+
+## FEX, `src/startup/mldr/emu/fex/darling_fexcore_*` and the `libdarling-fexcore.so` shim
+
+- Copyright (c) 2019 Ryan Houdek <Sonicadvance1@gmail.com>.
+- Source: <https://github.com/FEX-Emu/FEX>, commit 8e95a994a.
+- Adapted into this repository: `darling_fexcore_signals.cpp` and `darling_fexcore_sigframe.cpp` (from
+  `Source/Tools/LinuxEmulation/LinuxSyscalls/SignalDelegator.cpp` and
+  `SignalDelegator/GuestFramesManagement.cpp`: guest signal frame setup and restore, the host context
+  saved around a guest handler, signal deferral), `darling_fexcore_sigstack.cpp` (the per-thread host
+  signal stack that a handler finds its thread from, after `SignalDelegator::RegisterTLSState`) and
+  `darling_fexcore_adapter.cpp` (the call-return stack and GDT setup of a new thread, after
+  `Source/Tools/LinuxEmulation/LinuxSyscalls/ThreadManager.cpp`). The reset of the call-return stack
+  pointer when it faults on a guard page, in `darling_fexcore_signals.cpp` and `emu_signal_checks.h`, is
+  after `SyscallHandler::HandleSegfault` in `Source/Tools/LinuxEmulation/LinuxSyscalls/SyscallsSMCTracking.cpp`.
+- Compiled into the shim from the FEX tree it is built against, unmodified: FEXCore's static libraries,
+  `FEXCore/Source/Utils/AllocatorHooks.cpp`, `Source/Common/HostFeatures.cpp`, `Source/Common/CPUInfo.cpp`,
+  `Source/Common/Linux/LinuxVersion.cpp`, and the headers `Source/Tools/LinuxEmulation/ArchHelpers/MContext.h`
+  and `UContext.h`. FEXCore links FEX's bundled cephes (BSD, `External/cephes/LICENSE`) and Berkeley
+  SoftFloat 3e (BSD 3-clause, notice in its source files).
+- Shipped: a build with `-DWITH_FEXCORE=ON` installs this file, FEX's `LICENSE` and cephes' `LICENSE`
+  under `usr/share/licenses/darling-fexcore` in the Darling prefix, next to the shim's package contents.
+- Licence: MIT:
+
+  > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  > associated documentation files (the "Software"), to deal in the Software without restriction,
+  > including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  > sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  > furnished to do so, subject to the following conditions:
+  >
+  > The above copyright notice and this permission notice shall be included in all copies or
+  > substantial portions of the Software.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+  > NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  > NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+  > OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+  > CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## dlmalloc, `src/startup/mldr/emu/dlmalloc/malloc.c`
+
+- What: Doug Lea's malloc, version 2.8.6, unmodified. mldr compiles it into `emu/emu_lowheap32.c`, which configures it
+  to take its memory from the i386 guest allocator below 4 GiB.
+- Upstream: <https://gee.cs.oswego.edu/pub/misc/malloc.c> (SHA-256 of the imported file:
+  `be7be56b40b4b31417e74e77687f9b96127ea6cae534cf236aee40a4c739508d`).
+- Licence: MIT No Attribution (MIT-0). It was public domain (CC0) before Doug Lea re-licensed it in 2023.
+  Copyright 2023 Doug Lea.
+
+  > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  > documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+  > the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  > permit persons to whom the Software is furnished to do so.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+  > THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  > AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+  > TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  > SOFTWARE.
+
+## Workgroup callback ABI, `src/external/libpthread/private/pthread/workgroup_private.h`
+
+- Source: <https://github.com/apple-oss-distributions/libpthread>, commit
+  `42d026df5b07825070f60134b980a1ec2552dfee`, `private/pthread/workgroup_private.h`.
+- Copyright (c) 2021 Apple Inc. Apple Public Source License 2.0. The original source notice is retained.
+## Swift NaturalLanguage overlay, `src/external/swift` (submodule)
+
+`overlays/NaturalLanguage/NLLanguageRecognizer.swift`, `NLTagger.swift` and `NLTokenizer.swift`
+adapt the corresponding files from [Swift 5.2.2](https://github.com/swiftlang/swift/tree/d66af16429153d81a8f5791a6da9d9b3d4b61bc7/stdlib/public/Darwin/NaturalLanguage),
+commit `d66af16429153d81a8f5791a6da9d9b3d4b61bc7`. Copyright (c) 2014–2018 Apple Inc. and the Swift project authors.
+The original file headers and Apache License 2.0 with Runtime Library Exception are retained in the Swift submodule.
+
+## Swift System, `src/external/swift-system` (submodule)
+
+- Source: <https://github.com/apple/swift-system>, tag `1.4.0`, commit
+  `c8a44d836fe7913603e246acab7c528c2e780168`.
+- Copyright (c) Apple Inc. and the Swift System project authors. Apache License 2.0 with Runtime Library
+  Exception (`LICENSE.txt`).
+- Built as `/usr/lib/swift/libswiftSystem.dylib`. The build adapts the Mach import in a copy of
+  `MachPort.swift`. The source checkout retains its original notices and the build installs
+  `LICENSE.txt` under `share/licenses/darling-swift-system`.
+
+## SwiftUI sources, `src/external/OpenSwiftUI` and its companions (submodules)
+
+Not part of this repository's own files; listed here because `SwiftUI.framework` is built from them
+(`src/external/swift/overlays/OpenSwiftUI/README.md`). Each is a repository of the darlinghq
+organisation: `main` is the upstream history, `master` is upstream plus Darling's changes as commits.
+
+- `OpenSwiftUI`, `OpenAttributeGraph`, `OpenRenderBox`, `OpenObservation`, `OpenCoreGraphics`:
+  <https://github.com/OpenSwiftUIProject>, MIT licence (`LICENSE` in each; copyright Kyle-Ye).
+  OpenSwiftUI's `CREDITS.md` names the further sources it contains (Respring, MIT, and header
+  material from Apple Open Source projects under the APSL).
+- `swift-log`: <https://github.com/apple/swift-log>, Apache License 2.0 (`LICENSE.txt`, `NOTICE.txt`).
+- `swift-runtime-headers`: a subset of the headers of <https://github.com/swiftlang/swift>, tag
+  `swift-6.3.3-RELEASE`, unmodified; Apache License 2.0 with the Runtime Library Exception
+  (`LICENSE.txt`).
+
+## libheif, host dependency of ImageIO
+
+- Upstream: [libheif](https://github.com/strukturag/libheif), copyright Struktur AG and Dirk Farin.
+- Licence: GNU LGPL version 3, as described in [libheif's COPYING](https://github.com/strukturag/libheif/blob/v1.23.7/COPYING).
+- Use: the optional native ImageIO decoder dynamically links to the host distribution's libheif. The codec plugins in that installation determine which formats are available. The host package supplies the library and its notices.
+## Dynarmic (optional ARM64 emulator backend)
+
+- Source: <https://github.com/x86sim/dynarmic>, commit
+  `e3ab5d90af011e68dbe6bcca78b95a80d6e8b35c`, pinned in `src/external/dynarmic`
+  through the unmodified <https://github.com/darlinghq/dynarmic> fork.
+- Dynarmic license: 0BSD. Copyright (C) 2017 merryhime <git@mary.rs>. Individual
+  copyright notices and license terms are in Dynarmic's source tree.
+- The x86-64 build uses Boost headers (Boost Software License 1.0), fmt (MIT),
+  mcl (MIT), robin-map (MIT), Xbyak (BSD-3-Clause), Zydis (MIT), and Zycore
+  (MIT). Darling uses the system fmt package. The Dynarmic repository pins
+  the bundled versions of the other dependencies, and each
+  dependency carries its own license and copyright notices.
+
+## Sudo configuration example (ISC)
+
+The comment-only test file in `tools/upstream-sudo/initial-macho/examples/sudo.conf`
+is the installed example generated from [sudo 1.9.17p2](https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/examples/sudo.conf.in)
+using the system layout. The guest test reads it as data. The following notice
+is from the [upstream license](https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/LICENSE.md).
+
+Sudo is distributed under the following license:
+
+    Copyright (c) 1994-1996, 1998-2025
+        Todd C. Miller <Todd.Miller@sudo.ws>
+
+    Permission to use, copy, modify, and distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+    Sponsored in part by the Defense Advanced Research Projects
+    Agency (DARPA) and Air Force Research Laboratory, Air Force
+    Materiel Command, USAF, under agreement number F39502-99-1-0512.
+
+## unar, lsar and XADMaster, `src/external/unar` (submodule)
+
+- Source: <https://github.com/MacPaw/unar> (XADMaster and UniversalDetector, `darlinghq/darling-unar` is a
+  fork with a CMake build for Darling). Copyright MacPaw Inc. and Dag Agren.
+- Licence: GNU LGPL version 2.1 or later, compatible with the GPL 3. The parts it bundles that carry licences
+  of their own, all of them built: libxad (LGPL 2.1 or later); Brian Gladman's AES code (BSD-style); Alexander
+  Peslyak's MD5 (public domain); Aaron D. Gifford's SHA-2 and HMAC (BSD 3-clause); Igor Pavlov's LZMA decoder
+  (public domain); WavPack (BSD, Conifer Software and David Bryant); the PMArc -pm1- handle (ISC, Simon Howard);
+  the Mozilla character set detector inside UniversalDetector (MPL 1.1, GPL 2 or later, or LGPL 2.1 or later).
+- Not built, for lack of a licence statement: `XADMaster/Crypto/des.c` (replaced by a small adapter on
+  CommonCrypto's DES) and `XADMaster/StuffItXEnglishDictionary.c` (the dictionary of the StuffIt X "English"
+  method, which therefore fails with an error). `src/external/unar/DARLING-NOTES.md` lists all of this.
+- Use: `/usr/bin/unar` and `/usr/bin/lsar` in the prefix, and `XADMaster.framework` as a private framework.
+
+
+## Quesa, `src/external/Quesa` (submodule)
+
+- Source: <https://github.com/jwwalker/Quesa>, the open-source implementation of the QuickDraw 3D API by Dair Grant,
+  James W. Walker and others (`darlinghq/Quesa` is a fork with a `darling` branch that starts at the upstream
+  commit d0b54800, 2019-09-24, the last one with the Mac OS (Carbon) platform layer and an OpenGL 2 renderer).
+  Copyright 1999-2019 Quesa Developers.
+- Licence: BSD 3-clause (`src/external/Quesa/LICENSE`); the copyright notice of every Quesa source file is kept.
+- Use: `src/frameworks/Quesa` builds its core, 3DMF file format code, renderers and Mac OS platform layer as the
+  32-bit PowerPC library `/System/Library/Frameworks/Quesa.framework`, which PowerPC programs that import the
+  QuickDraw 3D library are bound to (`DARLING_PPC` only). The GLU tessellation sources of Mesa, the samples and
+  the other platforms in the Quesa repository are not built.
+
+## libarchive XAR formats, `src/libarchive-xar/{mode,metadata}.patch`
+
+The context lines in these patches come from the [XAR writer](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bbad35be2202641a040fda/libarchive/archive_write_set_format_xar.c)
+(Copyright (c) 2010-2012 Michihiro NAKAJIMA) and the [XAR reader in libarchive
+3.8.11](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bbad35be2202641a040fda/libarchive/archive_read_support_format_xar.c)
+under the BSD 2-Clause license. The recursive checkout retains all source notices in
+`src/external/libarchive-upstream`. The shared CLI and GUI component installs the
+[release license](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bbad35be2202641a040fda/COPYING)
+by Tim Kientzle and contributors. Individual files include BSD 2-Clause
+and BSD 3-Clause licenses.
+
+```
+Copyright (c) 2009 Michihiro NAKAJIMA
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR(S) ``AS IS'' AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE AUTHOR(S) BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+## Installer infrastructure trial BOM reader and patch
+
+The trial reader builds against the existing bomutils submodule format header and
+extracts the path traversal from its lsbom implementation. Patch context and
+retained CLI formatting derive from [bomutils lsbom.cpp](https://github.com/darlinghq/bomutils/blob/c2796cb074aa81e122b16a42164b62945de9a293/src/lsbom.cpp),
+GPL-2.0-or-later, copyright 2013 Fabian Renn; initial work Joseph Coffland and
+Julian Devlin, further improvements Baron Roberts. The candidate uses the
+pinned submodule rather than copying its header. The installer patch retains
+existing Darling installer code; the journal uses the existing SQLite library.

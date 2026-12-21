@@ -1,0 +1,92 @@
+{
+  "files": {
+    "tests/image-generation.py": {
+      "bytes": 31343,
+      "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4"
+    },
+    "tools/install/image-generation.md": {
+      "bytes": 15937,
+      "sha256": "57842042aa63ce0be2dc03ad2ee42f2b3487016e51def972b371d146a8cb4657"
+    },
+    "tools/install/publish-image-generation.py": {
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    }
+  },
+  "fork_publication_performed": false,
+  "format": 1,
+  "guest_execution_qualified": false,
+  "host_controls": {
+    "errors": 0,
+    "failures": 0,
+    "log_sha256": "a48a0898986e0157c68adaa82671d52c16d3b82e387625741e6dc5f12c27aa1d",
+    "receipt_sha256": "707d76938b99e5dd3d6f0b75c516f098700a4c782f6d0a3c96dcc0d7ab804179",
+    "skips": 0,
+    "tests": 38,
+    "wall_seconds": 0.515
+  },
+  "kind": "standalone-image-generation-publisher-source-freeze",
+  "native_abi_header_control_passed": true,
+  "native_public_headers": {
+    "/usr/include/linux/fs.h": {
+      "bytes": 21733,
+      "sha256": "40bbfb639152e1a5b523816411556d35178731f20ee971f585bd82edd43fc53a"
+    },
+    "/usr/include/linux/mount.h": {
+      "bytes": 8314,
+      "sha256": "edeb1d0d23b08e70e8368be5ebc420ead788c011b38d3e7e7cedbb0d8faa22fd"
+    },
+    "/usr/include/linux/stat.h": {
+      "bytes": 7540,
+      "sha256": "ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb"
+    },
+    "/usr/include/x86_64-linux-gnu/asm/unistd.h": {
+      "bytes": 623,
+      "sha256": "a83776c3b064c9d1f04ea0a8228e20eef166508c6c13cd75afbabd3237acc445"
+    },
+    "/usr/include/x86_64-linux-gnu/asm/unistd_64.h": {
+      "bytes": 10140,
+      "sha256": "019a4aeb7b12789500d666d356189874ae8e4edc4d0e2b11b03491bbd7d01821"
+    }
+  },
+  "native_root_publication_executed": false,
+  "no_privileged_or_mount_execution": true,
+  "ordinary_component_publications_executed": true,
+  "ordinary_component_receipts_intrinsically_untrusted": true,
+  "package_lifecycle_qualified": false,
+  "production_install_hooks_changed": false,
+  "provenance": [
+    "Existing project declaration/payload and protected-installation contracts",
+    "Public Linux UAPI headers and statx/statmount/renameat2/fsync/flock interfaces",
+    "No restricted Apple material or external implementation imported"
+  ],
+  "repository": "/workspace/scratch/8c7f57c41726/darling",
+  "review_head": "6518e0099983ef3edb39cb655c3bc3a805f14d5d",
+  "review_regressions": {
+    "corrected_failures": 0,
+    "pre_fix_manifest_sha256": "4a094f51ef1c3621ef7f2aa9e871f4bc3612f3c51f241a585340b86e9bed2ecb",
+    "receipt_sha256": "797b3f6b03e90db486979a58f01d68087435bd0f184d66128e3af2db0c5323ef",
+    "same_controls": 4,
+    "unpublished_pre_fix_failures": 4
+  },
+  "selector_migration_or_gc_added": false,
+  "startup_changed": false,
+  "unchanged_existing_dependencies": {
+    "AGENTS.md": {
+      "bytes": 26580,
+      "sha256": "b0bc5a03452e717da22a05e2d450e0e2d40d3aa5152e5c6b8ca1621a08c2a0d2"
+    },
+    "cmake/darling_guest_metadata.cmake": {
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    "cmake/guest-metadata-payloads.py": {
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    "tools/debian/finalize-guest-metadata.py": {
+      "bytes": 7192,
+      "sha256": "7ec37fdbca9a03e1b0041b89eb60b5e610495d6e96f6a867a68db5534b2f4bb9"
+    }
+  }
+}

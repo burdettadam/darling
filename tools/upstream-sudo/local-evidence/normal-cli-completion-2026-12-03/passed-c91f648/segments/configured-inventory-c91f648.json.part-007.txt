@@ -1,0 +1,6062 @@
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "libtrustd",
+      "id": "libtrustd::@78f5e9de4a27417384c5",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/security/trust/trustd",
+      "build_directory": "src/external/security/trust/trustd",
+      "default_all": true,
+      "compile_entries": 28,
+      "artifacts": [
+        {
+          "path": "src/external/security/trust/trustd/libtrustd.a",
+          "exists": true,
+          "bytes": 814712
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "lipo",
+      "id": "lipo::@2ed526b91a410f1c995d",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools-port/cctools/misc",
+      "build_directory": "src/external/cctools-port/cctools/misc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools-port/cctools/misc/lipo",
+          "exists": true,
+          "bytes": 184232
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "lipo_cctools_misc",
+      "id": "lipo_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools/misc",
+      "build_directory": "src/external/cctools/misc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/misc/lipo",
+          "exists": true,
+          "bytes": 74384
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/Library/Developer/DarlingCLT/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lipo_shim",
+      "id": "lipo_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/lipo",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lkbib",
+      "id": "lkbib::@02bb8296ede8db456db4",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/utils/lkbib",
+      "build_directory": "src/external/groff/groff/src/utils/lkbib",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/utils/lkbib/lkbib",
+          "exists": true,
+          "bytes": 67120
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lldb_shim",
+      "id": "lldb_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/lldb",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "llvm-g++_shim",
+      "id": "llvm-g++_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/llvm-g++",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "llvm-gcc_shim",
+      "id": "llvm-gcc_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/llvm-gcc",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ln",
+      "id": "ln::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/ln",
+          "exists": true,
+          "bytes": 15168
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "locale",
+      "id": "locale::@c8ec12be58958d53f831",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/adv_cmds",
+      "build_directory": "src/external/adv_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/adv_cmds/locale",
+          "exists": true,
+          "bytes": 400976
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lock_set_xtrace_mig",
+      "id": "lock_set_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/liblock_set_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8976
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lockstat",
+      "id": "lockstat::@588c305a06b5b835860d",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/dtrace",
+      "build_directory": "src/external/dtrace",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/dtrace/lockstat",
+          "exists": true,
+          "bytes": 60144
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "logger",
+      "id": "logger::@531911bb85ab9f8f28ca",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/remote_cmds/logger.tproj",
+      "build_directory": "src/external/remote_cmds/logger.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/remote_cmds/logger.tproj/logger",
+          "exists": true,
+          "bytes": 14016
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "logging",
+      "id": "logging::@8172f52ccff120d457e1",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/security/OSX/sec/Security",
+      "build_directory": "src/external/security/OSX/sec/Security",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/sec/Security/liblogging.a",
+          "exists": true,
+          "bytes": 4768
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "login",
+      "id": "login::@218b53b3f2461d573392",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/login",
+      "build_directory": "src/private-frameworks/login",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/login/login",
+          "exists": true,
+          "bytes": 27056
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/login.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/login.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "login-exe",
+      "id": "login-exe::@0fdbeb4ebe86bb634760",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/login.tproj",
+      "build_directory": "src/external/system_cmds/login.tproj",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/login.tproj/login",
+          "exists": true,
+          "bytes": 31776
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "logname",
+      "id": "logname::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/logname",
+          "exists": true,
+          "bytes": 13856
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "look",
+      "id": "look::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/look",
+          "exists": true,
+          "bytes": 18464
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lookbib",
+      "id": "lookbib::@65a4ec23e63b5f3823e0",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/utils/lookbib",
+      "build_directory": "src/external/groff/groff/src/utils/lookbib",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/utils/lookbib/lookbib",
+          "exists": true,
+          "bytes": 67360
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lorder_shim",
+      "id": "lorder_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/lorder",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ls",
+      "id": "ls::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/ls",
+          "exists": true,
+          "bytes": 46128
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lsbom",
+      "id": "lsbom::@26d6a115e9befb49f385",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/bomutils",
+      "build_directory": "src/external/bomutils",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/external/bomutils/lsbom",
+          "exists": true,
+          "bytes": 59712
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lsmp",
+      "id": "lsmp::@5d307153865cc2c1a6a4",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/lsmp.tproj",
+      "build_directory": "src/external/system_cmds/lsmp.tproj",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/lsmp.tproj/lsmp",
+          "exists": true,
+          "bytes": 42480
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lsof",
+      "id": "lsof::@02d2956cfe28f81f5e04",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/lsof",
+      "build_directory": "src/external/lsof",
+      "default_all": true,
+      "compile_entries": 32,
+      "artifacts": [
+        {
+          "path": "src/external/lsof/lsof",
+          "exists": true,
+          "bytes": 126736
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lsvfs",
+      "id": "lsvfs::@c8ec12be58958d53f831",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/adv_cmds",
+      "build_directory": "src/external/adv_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/adv_cmds/lsvfs",
+          "exists": true,
+          "bytes": 14000
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ltop",
+      "id": "ltop::@36cfc8126759eeb5a87f",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/ltop.tproj",
+      "build_directory": "src/external/system_cmds/ltop.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/ltop.tproj/ltop",
+          "exists": true,
+          "bytes": 18800
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "lzfse",
+      "id": "lzfse::@7f605e251d5151c577b5",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/lzfse",
+      "build_directory": "src/external/lzfse",
+      "default_all": true,
+      "compile_entries": 7,
+      "artifacts": [
+        {
+          "path": "src/external/lzfse/liblzfse.a",
+          "exists": true,
+          "bytes": 45688
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "lzfse_cli",
+      "id": "lzfse_cli::@7f605e251d5151c577b5",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/lzfse",
+      "build_directory": "src/external/lzfse",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/lzfse/lzfse",
+          "exists": true,
+          "bytes": 48976
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "lzma",
+      "id": "lzma::@27fb2aa7282c802b200d",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/liblzma",
+      "build_directory": "src/external/liblzma",
+      "default_all": true,
+      "compile_entries": 78,
+      "artifacts": [
+        {
+          "path": "src/external/liblzma/liblzma.5.dylib",
+          "exists": true,
+          "bytes": 163328
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "m4_shim",
+      "id": "m4_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/m4",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mach_eventlink_xtrace_mig",
+      "id": "mach_eventlink_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libmach_eventlink_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8928
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mach_exc_xtrace_mig",
+      "id": "mach_exc_xtrace_mig::@bd458d8cd64a02f59cc6",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/emulation",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/emulation",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/libmach_exc_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 9632
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mach_host_xtrace_mig",
+      "id": "mach_host_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libmach_host_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 18912
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mach_notify_xtrace_mig",
+      "id": "mach_notify_xtrace_mig::@8e81da5574a0b5301c0d",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/security/OSX/libsecurity_utilities",
+      "build_directory": "src/external/security/OSX/libsecurity_utilities",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/libsecurity_utilities/libmach_notify_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8960
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mach_port_xtrace_mig",
+      "id": "mach_port_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libmach_port_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 19312
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mach_vm_xtrace_mig",
+      "id": "mach_vm_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libmach_vm_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 14064
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mach_voucher_xtrace_mig",
+      "id": "mach_voucher_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libmach_voucher_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 9024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "macho",
+      "id": "macho::@7aa4bd847fb87151dca6",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/cctools/libmacho",
+      "build_directory": "src/external/cctools/libmacho",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/libmacho/libmacho.dylib",
+          "exists": true,
+          "bytes": 45296
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/system"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/system"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "macho_firstpass",
+      "id": "macho_firstpass::@7aa4bd847fb87151dca6",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/cctools/libmacho",
+      "build_directory": "src/external/cctools/libmacho",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/libmacho/libmacho_firstpass.dylib",
+          "exists": true,
+          "bytes": 45552
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "macho_obj",
+      "id": "macho_obj::@7aa4bd847fb87151dca6",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/cctools/libmacho",
+      "build_directory": "src/external/cctools/libmacho",
+      "default_all": true,
+      "compile_entries": 13,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/arch.c.o",
+          "exists": true,
+          "bytes": 12160
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/get_end.c.o",
+          "exists": true,
+          "bytes": 1328
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/getsecbyname.c.o",
+          "exists": true,
+          "bytes": 5368
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/getsegbyname.c.o",
+          "exists": true,
+          "bytes": 800
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/hppa_swap.c.o",
+          "exists": true,
+          "bytes": 3456
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/i386_swap.c.o",
+          "exists": true,
+          "bytes": 5032
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/i860_swap.c.o",
+          "exists": true,
+          "bytes": 2264
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/m68k_swap.c.o",
+          "exists": true,
+          "bytes": 1400
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/m88k_swap.c.o",
+          "exists": true,
+          "bytes": 3264
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/ppc_swap.c.o",
+          "exists": true,
+          "bytes": 3480
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/slot_name.c.o",
+          "exists": true,
+          "bytes": 824
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/sparc_swap.c.o",
+          "exists": true,
+          "bytes": 3040
+        },
+        {
+          "path": "src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/swap.c.o",
+          "exists": true,
+          "bytes": 12416
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "macho_static",
+      "id": "macho_static::@7aa4bd847fb87151dca6",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/cctools/libmacho",
+      "build_directory": "src/external/cctools/libmacho",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/libmacho/libmacho_static.a",
+          "exists": true,
+          "bytes": 59216
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "magic",
+      "id": "magic::@fd86a855282ab519ea9a",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/file/file",
+      "build_directory": "src/external/file/file",
+      "default_all": true,
+      "compile_entries": 20,
+      "artifacts": [
+        {
+          "path": "src/external/file/file/libmagic.a",
+          "exists": true,
+          "bytes": 201568
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mail",
+      "id": "mail::@29c0121de0dd937e4290",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/mail_cmds",
+      "build_directory": "src/external/mail_cmds",
+      "default_all": true,
+      "compile_entries": 23,
+      "artifacts": [
+        {
+          "path": "src/external/mail_cmds/mail",
+          "exists": true,
+          "bytes": 109872
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "make_shim",
+      "id": "make_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/make",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "makewhatis",
+      "id": "makewhatis::@4434d7ac1cef701cecde",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/doc_cmds",
+      "build_directory": "src/external/doc_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/doc_cmds/makewhatis",
+          "exists": true,
+          "bytes": 29072
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "man",
+      "id": "man::@01bc1eed6e7a8d5d8451",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/man",
+      "build_directory": "src/external/man",
+      "default_all": true,
+      "compile_entries": 12,
+      "artifacts": [
+        {
+          "path": "src/external/man/man",
+          "exists": true,
+          "bytes": 54224
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "md5",
+      "id": "md5::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/md5",
+          "exists": true,
+          "bytes": 25040
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mean",
+      "id": "mean::@9250e8b80139d4db7dee",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/mean.tproj",
+      "build_directory": "src/external/system_cmds/mean.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/mean.tproj/mean",
+          "exists": true,
+          "bytes": 13648
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mediaremoted",
+      "id": "mediaremoted::@ccbe20d82d58a41bd451",
+      "type": "EXECUTABLE",
+      "source_directory": "src/mediaremoted",
+      "build_directory": "src/mediaremoted",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/mediaremoted/mediaremoted",
+          "exists": true,
+          "bytes": 61808
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "memberd",
+      "id": "memberd::@aa46826a5954d53a0c5b",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/OpenDirectory/memberd-21.1",
+      "build_directory": "src/external/OpenDirectory/memberd-21.1",
+      "default_all": true,
+      "compile_entries": 8,
+      "artifacts": [
+        {
+          "path": "src/external/OpenDirectory/memberd-21.1/memberd",
+          "exists": true,
+          "bytes": 68416
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "memberd_xtrace_mig",
+      "id": "memberd_xtrace_mig::@aa46826a5954d53a0c5b",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/OpenDirectory/memberd-21.1",
+      "build_directory": "src/external/OpenDirectory/memberd-21.1",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/OpenDirectory/memberd-21.1/libmemberd_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 9040
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "memory_entry_xtrace_mig",
+      "id": "memory_entry_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libmemory_entry_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8880
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "memory_pressure",
+      "id": "memory_pressure::@9ab64c5afc9eeae7f108",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/memory_pressure.tproj",
+      "build_directory": "src/external/system_cmds/memory_pressure.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/memory_pressure.tproj/memory_pressure",
+          "exists": true,
+          "bytes": 32448
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "menu",
+      "id": "menu::@d1ccf7c17ed18b9e5f7d",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/ncurses/ncurses/menu",
+      "build_directory": "src/external/ncurses/ncurses/menu",
+      "default_all": true,
+      "compile_entries": 26,
+      "artifacts": [
+        {
+          "path": "src/external/ncurses/ncurses/menu/libmenu.5.4.dylib",
+          "exists": true,
+          "bytes": 31168
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mesg",
+      "id": "mesg::@b9d16cc8d98bec8a386f",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/basic_cmds",
+      "build_directory": "src/external/basic_cmds",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/basic_cmds/mesg",
+          "exists": true,
+          "bytes": 13488
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mig_shim",
+      "id": "mig_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/mig",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "migcom",
+      "id": "migcom::@42326863b2994242c377",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/bootstrap_cmds",
+      "build_directory": "src/external/bootstrap_cmds",
+      "default_all": true,
+      "compile_entries": 14,
+      "artifacts": [
+        {
+          "path": "src/external/bootstrap_cmds/migcom",
+          "exists": true,
+          "bytes": 241696
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "migexe",
+      "id": "migexe::@42326863b2994242c377",
+      "type": "UTILITY",
+      "source_directory": "src/external/bootstrap_cmds",
+      "build_directory": "src/external/bootstrap_cmds",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "mkbom",
+      "id": "mkbom::@26d6a115e9befb49f385",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/bomutils",
+      "build_directory": "src/external/bomutils",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/external/bomutils/mkbom",
+          "exists": true,
+          "bytes": 85328
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mkdep_shim",
+      "id": "mkdep_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/mkdep",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mkdir",
+      "id": "mkdir::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/mkdir",
+          "exists": true,
+          "bytes": 14192
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mkfifo",
+      "id": "mkfifo::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/mkfifo",
+          "exists": true,
+          "bytes": 13968
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mkfile",
+      "id": "mkfile::@946c08ed2189ee08dd6f",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/mkfile.tproj",
+      "build_directory": "src/external/system_cmds/mkfile.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/mkfile.tproj/mkfile",
+          "exists": true,
+          "bytes": 13920
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mklocale",
+      "id": "mklocale::@c8ec12be58958d53f831",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/adv_cmds",
+      "build_directory": "src/external/adv_cmds",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/external/adv_cmds/mklocale",
+          "exists": true,
+          "bytes": 57696
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mknod",
+      "id": "mknod::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/mknod",
+          "exists": true,
+          "bytes": 19184
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mktemp",
+      "id": "mktemp::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/mktemp",
+          "exists": true,
+          "bytes": 14256
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mldr",
+      "id": "mldr::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 12,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr",
+          "exists": true,
+          "bytes": 1062800
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 2,
+            "path": "libexec/darling/usr/libexec/darling"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mldr_commpage_test",
+      "id": "mldr_commpage_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_commpage_test",
+          "exists": true,
+          "bytes": 40040
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_cpu_caps_x86_test",
+      "id": "mldr_cpu_caps_x86_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_cpu_caps_x86_test",
+          "exists": true,
+          "bytes": 24112
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_dserver_rpc",
+      "id": "mldr_dserver_rpc::@69f1acc4fe3502f8a1c8",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/libmldr_dserver_rpc.a",
+          "exists": true,
+          "bytes": 1302656
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_exec_policy_test",
+      "id": "mldr_exec_policy_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_exec_policy_test",
+          "exists": true,
+          "bytes": 26648
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_fat_slice_test",
+      "id": "mldr_fat_slice_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_fat_slice_test",
+          "exists": true,
+          "bytes": 47000
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_image_protection_test",
+      "id": "mldr_image_protection_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_image_protection_test",
+          "exists": true,
+          "bytes": 49008
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_interpreter_path_test",
+      "id": "mldr_interpreter_path_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_interpreter_path_test",
+          "exists": true,
+          "bytes": 28552
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_layout_retry_test",
+      "id": "mldr_layout_retry_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_layout_retry_test",
+          "exists": true,
+          "bytes": 74336
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_native_fork_test",
+      "id": "mldr_native_fork_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_native_fork_test",
+          "exists": true,
+          "bytes": 36520
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_segment_mapping_test",
+      "id": "mldr_segment_mapping_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_segment_mapping_test",
+          "exists": true,
+          "bytes": 53984
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_socket_bitmap_test",
+      "id": "mldr_socket_bitmap_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_socket_bitmap_test",
+          "exists": true,
+          "bytes": 31032
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_thread_stack_test",
+      "id": "mldr_thread_stack_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_thread_stack_test",
+          "exists": true,
+          "bytes": 36352
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "mldr_tsd_rewrite_test",
+      "id": "mldr_tsd_rewrite_test::@69f1acc4fe3502f8a1c8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup/mldr",
+      "build_directory": "src/startup/mldr",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/startup/mldr/mldr_tsd_rewrite_test",
+          "exists": true,
+          "bytes": 53888
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "msgs",
+      "id": "msgs::@29c0121de0dd937e4290",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/mail_cmds",
+      "build_directory": "src/external/mail_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/mail_cmds/msgs",
+          "exists": true,
+          "bytes": 25552
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mslutil",
+      "id": "mslutil::@a8dee14ec345c3b37e13",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/mslutil",
+      "build_directory": "src/external/system_cmds/mslutil",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/mslutil/mslutil",
+          "exists": true,
+          "bytes": 13312
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mv",
+      "id": "mv::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/mv",
+          "exists": true,
+          "bytes": 20688
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nano",
+      "id": "nano::@63d3f7390da99db61f08",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/nano",
+      "build_directory": "src/external/nano",
+      "default_all": true,
+      "compile_entries": 15,
+      "artifacts": [
+        {
+          "path": "src/external/nano/nano",
+          "exists": true,
+          "bytes": 235280
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nasm_shim",
+      "id": "nasm_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/nasm",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nc",
+      "id": "nc::@7b94516dd22d3bcc37cc",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/netcat",
+      "build_directory": "src/external/netcat",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/netcat/nc",
+          "exists": true,
+          "bytes": 49744
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nc_dump_entry",
+      "id": "nc_dump_entry::@5492da12eb6185307e61",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/ncurses",
+      "build_directory": "src/external/ncurses",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/ncurses/CMakeFiles/nc_dump_entry.dir/ncurses/progs/dump_entry.c.o",
+          "exists": true,
+          "bytes": 34280
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "nc_tparm_type",
+      "id": "nc_tparm_type::@5492da12eb6185307e61",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/ncurses",
+      "build_directory": "src/external/ncurses",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/ncurses/CMakeFiles/nc_tparm_type.dir/ncurses/progs/tparm_type.c.o",
+          "exists": true,
+          "bytes": 1856
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "nc_transform",
+      "id": "nc_transform::@5492da12eb6185307e61",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/ncurses",
+      "build_directory": "src/external/ncurses",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/ncurses/CMakeFiles/nc_transform.dir/ncurses/progs/transform.c.o",
+          "exists": true,
+          "bytes": 752
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "ncal",
+      "id": "ncal::@f70d7455b4e465e40cb8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/misc_cmds",
+      "build_directory": "src/external/misc_cmds",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/misc_cmds/ncal",
+          "exists": true,
+          "bytes": 36592
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ncurses",
+      "id": "ncurses::@883fecdb58aa918bb5f1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/ncurses/ncurses/ncurses",
+      "build_directory": "src/external/ncurses/ncurses/ncurses",
+      "default_all": true,
+      "compile_entries": 166,
+      "artifacts": [
+        {
+          "path": "src/external/ncurses/ncurses/ncurses/libncurses.5.4.dylib",
+          "exists": true,
+          "bytes": 376432
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ndisasm_shim",
+      "id": "ndisasm_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/ndisasm",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ndp",
+      "id": "ndp::@ef828584da0d9b877f83",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/network_cmds/ndp.tproj",
+      "build_directory": "src/external/network_cmds/ndp.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/network_cmds/ndp.tproj/ndp",
+          "exists": true,
+          "bytes": 39648
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "netname_xtrace_mig",
+      "id": "netname_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libnetname_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8880
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "netstat",
+      "id": "netstat::@1c20ad3a069ec1d335fe",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/network_cmds/netstat.tproj",
+      "build_directory": "src/external/network_cmds/netstat.tproj",
+      "default_all": true,
+      "compile_entries": 15,
+      "artifacts": [
+        {
+          "path": "src/external/network_cmds/netstat.tproj/netstat",
+          "exists": true,
+          "bytes": 174576
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          },
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "newgrp",
+      "id": "newgrp::@e691ac9ae5faedcb19e5",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/newgrp.tproj",
+      "build_directory": "src/external/system_cmds/newgrp.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/newgrp.tproj/newgrp",
+          "exists": true,
+          "bytes": 19184
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "newsyslog",
+      "id": "newsyslog::@0dea28c4714b2be08a11",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/crontabs/newsyslog",
+      "build_directory": "src/external/crontabs/newsyslog",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/crontabs/newsyslog/newsyslog",
+          "exists": true,
+          "bytes": 43264
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nghttp2",
+      "id": "nghttp2::@801523a924248fdda631",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/nghttp2",
+      "build_directory": "src/external/nghttp2",
+      "default_all": true,
+      "compile_entries": 22,
+      "artifacts": [
+        {
+          "path": "src/external/nghttp2/libapple_nghttp2.dylib",
+          "exists": true,
+          "bytes": 167488
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nice",
+      "id": "nice::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/nice",
+          "exists": true,
+          "bytes": 13952
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nl",
+      "id": "nl::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/nl",
+          "exists": true,
+          "bytes": 18912
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nm_cctools_misc",
+      "id": "nm_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools/misc",
+      "build_directory": "src/external/cctools/misc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/misc/nm",
+          "exists": true,
+          "bytes": 140784
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/Library/Developer/DarlingCLT/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nm_shim",
+      "id": "nm_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/nm",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nmedit_shim",
+      "id": "nmedit_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/nmedit",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nohup",
+      "id": "nohup::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/nohup",
+          "exists": true,
+          "bytes": 14080
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nologin",
+      "id": "nologin::@4aefc13351fbda7f0afc",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/nologin.tproj",
+      "build_directory": "src/external/system_cmds/nologin.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/nologin.tproj/nologin",
+          "exists": true,
+          "bytes": 13264
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "notify_ipc_xtrace_mig",
+      "id": "notify_ipc_xtrace_mig::@f8f14bfa4f28c33334ae",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libnotify",
+      "build_directory": "src/external/libnotify",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libnotify/libnotify_ipc_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 14528
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "notify_xtrace_mig",
+      "id": "notify_xtrace_mig::@8a5502eb521851ead8f3",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/launchd/src",
+      "build_directory": "src/launchd/src",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/launchd/src/libnotify_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8960
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "notifyd",
+      "id": "notifyd::@99345f43bee8bfa96aac",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/libnotify/notifyd",
+      "build_directory": "src/external/libnotify/notifyd",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/libnotify/notifyd/notifyd",
+          "exists": true,
+          "bytes": 81504
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "notifyutil",
+      "id": "notifyutil::@f8f14bfa4f28c33334ae",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/libnotify",
+      "build_directory": "src/external/libnotify",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libnotify/notifyutil",
+          "exists": true,
+          "bytes": 25584
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nslookup",
+      "id": "nslookup::@787e927de6991a1902cc",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/bind9/bind9/bin/dig",
+      "build_directory": "src/external/bind9/bind9/bin/dig",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/bind9/bind9/bin/dig/nslookup",
+          "exists": true,
+          "bytes": 2805632
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nsupdate",
+      "id": "nsupdate::@3421a58fa3e2a5515e37",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/bind9/bind9/bin/nsupdate",
+      "build_directory": "src/external/bind9/bind9/bin/nsupdate",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/bind9/bind9/bin/nsupdate/nsupdate",
+          "exists": true,
+          "bytes": 2790832
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ntalkd",
+      "id": "ntalkd::@ed888a33c9f31b374b03",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/remote_cmds/talkd.tproj",
+      "build_directory": "src/external/remote_cmds/talkd.tproj",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/remote_cmds/talkd.tproj/ntalkd",
+          "exists": true,
+          "bytes": 24720
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "nvram",
+      "id": "nvram::@d584e41298d868b90899",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/nvram.tproj",
+      "build_directory": "src/external/system_cmds/nvram.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/nvram.tproj/nvram",
+          "exists": true,
+          "bytes": 26064
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "objc",
+      "id": "objc::@bc406ece71d5600dde81",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/objc4/runtime",
+      "build_directory": "src/external/objc4/runtime",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/objc4/runtime/libobjc.A.dylib",
+          "exists": true,
+          "bytes": 500816
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "objc-trampolines",
+      "id": "objc-trampolines::@bc406ece71d5600dde81",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/objc4/runtime",
+      "build_directory": "src/external/objc4/runtime",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/objc4/runtime/libobjc-trampolines.dylib",
+          "exists": true,
+          "bytes": 54384
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "objc_firstpass",
+      "id": "objc_firstpass::@bc406ece71d5600dde81",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/objc4/runtime",
+      "build_directory": "src/external/objc4/runtime",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/objc4/runtime/libobjc_firstpass.dylib",
+          "exists": true,
+          "bytes": 519664
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "objc_obj",
+      "id": "objc_obj::@bc406ece71d5600dde81",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/objc4/runtime",
+      "build_directory": "src/external/objc4/runtime",
+      "default_all": true,
+      "compile_entries": 44,
+      "artifacts": [
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/maptable.mm.o",
+          "exists": true,
+          "bytes": 10200
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/hashtable2.mm.o",
+          "exists": true,
+          "bytes": 10904
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/NSObject.mm.o",
+          "exists": true,
+          "bytes": 81880
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-accessors.mm.o",
+          "exists": true,
+          "bytes": 4472
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-auto.mm.o",
+          "exists": true,
+          "bytes": 5376
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-block-trampolines.mm.o",
+          "exists": true,
+          "bytes": 9456
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-cache.mm.o",
+          "exists": true,
+          "bytes": 12880
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-cache-old.mm.o",
+          "exists": true,
+          "bytes": 296
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-class.mm.o",
+          "exists": true,
+          "bytes": 21560
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-class-old.mm.o",
+          "exists": true,
+          "bytes": 296
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-errors.mm.o",
+          "exists": true,
+          "bytes": 5616
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-exception.mm.o",
+          "exists": true,
+          "bytes": 17736
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-file.mm.o",
+          "exists": true,
+          "bytes": 13600
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-file-old.mm.o",
+          "exists": true,
+          "bytes": 296
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-initialize.mm.o",
+          "exists": true,
+          "bytes": 18160
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-layout.mm.o",
+          "exists": true,
+          "bytes": 7040
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-loadmethod.mm.o",
+          "exists": true,
+          "bytes": 5136
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-load.mm.o",
+          "exists": true,
+          "bytes": 296
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-lockdebug.mm.o",
+          "exists": true,
+          "bytes": 296
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-opt.mm.o",
+          "exists": true,
+          "bytes": 13616
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-os.mm.o",
+          "exists": true,
+          "bytes": 15632
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-references.mm.o",
+          "exists": true,
+          "bytes": 19272
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-runtime.mm.o",
+          "exists": true,
+          "bytes": 40168
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-runtime-new.mm.o",
+          "exists": true,
+          "bytes": 242608
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-runtime-old.mm.o",
+          "exists": true,
+          "bytes": 296
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sel.mm.o",
+          "exists": true,
+          "bytes": 8304
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sel-old.mm.o",
+          "exists": true,
+          "bytes": 296
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sel-set.mm.o",
+          "exists": true,
+          "bytes": 296
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sync.mm.o",
+          "exists": true,
+          "bytes": 4072
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-typeencoding.mm.o",
+          "exists": true,
+          "bytes": 4360
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-weak.mm.o",
+          "exists": true,
+          "bytes": 6408
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-zalloc.mm.o",
+          "exists": true,
+          "bytes": 1720
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Object.mm.o",
+          "exists": true,
+          "bytes": 3640
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Protocol.mm.o",
+          "exists": true,
+          "bytes": 4424
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-arm.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-arm64.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-i386.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-x86_64.S.o",
+          "exists": true,
+          "bytes": 66064
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sel-table.S.o",
+          "exists": true,
+          "bytes": 16944
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-arm.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-arm64.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-retain-release-helpers-arm64.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-i386.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-x86_64.S.o",
+          "exists": true,
+          "bytes": 10984
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "objdump_shim",
+      "id": "objdump_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/objdump",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ocspd_xtrace_mig",
+      "id": "ocspd_xtrace_mig::@77496dfc5b39f105cbfb",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/security/OSX/libsecurity_ocspd",
+      "build_directory": "src/external/security/OSX/libsecurity_ocspd",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/libsecurity_ocspd/libocspd_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 9184
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "od_passwd_file_test",
+      "id": "od_passwd_file_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/od_passwd_file_test",
+          "exists": true,
+          "bytes": 41104
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "openbsd_compat",
+      "id": "openbsd_compat::@eae16b99569d167f9ac5",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "default_all": true,
+      "compile_entries": 82,
+      "artifacts": [
+        {
+          "path": "src/external/openssh/libopenbsd_compat.a",
+          "exists": true,
+          "bytes": 247792
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "opendiff_shim",
+      "id": "opendiff_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/opendiff",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "opendirectory_internal",
+      "id": "opendirectory_internal::@33872720f43bc17a67e7",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/opendirectory_internal",
+      "build_directory": "src/opendirectory_internal",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/opendirectory_internal/libopendirectory_internal.a",
+          "exists": true,
+          "bytes": 4408
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "opendirectoryd",
+      "id": "opendirectoryd::@708cb4b3cb92b652f7d5",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/OpenDirectory/opendirectoryd",
+      "build_directory": "src/external/OpenDirectory/opendirectoryd",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/OpenDirectory/opendirectoryd/opendirectoryd",
+          "exists": true,
+          "bytes": 20576
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "openssl",
+      "id": "openssl::@fa4457f805f20a3c8f76",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/libressl-2.8.3",
+      "build_directory": "src/external/libressl-2.8.3",
+      "default_all": true,
+      "compile_entries": 50,
+      "artifacts": [
+        {
+          "path": "src/external/libressl-2.8.3/openssl",
+          "exists": true,
+          "bytes": 475056
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "openssl_3_3_6",
+      "id": "openssl_3_3_6::@ef0a95ef808730e52a95",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/libressl-3.3.6",
+      "build_directory": "src/external/libressl-3.3.6",
+      "default_all": true,
+      "compile_entries": 51,
+      "artifacts": [
+        {
+          "path": "src/external/libressl-3.3.6/openssl",
+          "exists": true,
+          "bytes": 513392
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "otool",
+      "id": "otool::@8a367c23fba4dac2bcba",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools/otool",
+      "build_directory": "src/external/cctools/otool",
+      "default_all": true,
+      "compile_entries": 17,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/otool/otool",
+          "exists": true,
+          "bytes": 768752
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/Library/Developer/DarlingCLT/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "otool_shim",
+      "id": "otool_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/otool",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pagestuff_cctools_misc",
+      "id": "pagestuff_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools/misc",
+      "build_directory": "src/external/cctools/misc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/misc/pagestuff",
+          "exists": true,
+          "bytes": 141088
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/Library/Developer/DarlingCLT/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pagestuff_shim",
+      "id": "pagestuff_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/pagestuff",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam.1",
+      "id": "pam.1::@ed5ebc8bff8dba5484c9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/libpam.1.dylib",
+          "exists": true,
+          "bytes": 14512
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam.2",
+      "id": "pam.2::@ed5ebc8bff8dba5484c9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "default_all": true,
+      "compile_entries": 42,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/libpam.2.dylib",
+          "exists": true,
+          "bytes": 36048
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_akm",
+      "id": "pam_akm::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_akm.so.2",
+          "exists": true,
+          "bytes": 9984
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_deny",
+      "id": "pam_deny::@ed5ebc8bff8dba5484c9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/pam_deny.so.2",
+          "exists": true,
+          "bytes": 4784
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_env",
+      "id": "pam_env::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_env.so.2",
+          "exists": true,
+          "bytes": 18896
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_group",
+      "id": "pam_group::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_group.so.2",
+          "exists": true,
+          "bytes": 9520
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_krb5",
+      "id": "pam_krb5::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_krb5.so.2",
+          "exists": true,
+          "bytes": 38320
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_launchd",
+      "id": "pam_launchd::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_launchd.so.2",
+          "exists": true,
+          "bytes": 10112
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_localauthentication",
+      "id": "pam_localauthentication::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_localauthentication.so.2",
+          "exists": true,
+          "bytes": 10064
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_mount",
+      "id": "pam_mount::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_mount.so.2",
+          "exists": true,
+          "bytes": 26768
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_nologin",
+      "id": "pam_nologin::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_nologin.so.2",
+          "exists": true,
+          "bytes": 9408
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_ntlm",
+      "id": "pam_ntlm::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_ntlm.so.2",
+          "exists": true,
+          "bytes": 22240
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_opendirectory",
+      "id": "pam_opendirectory::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_opendirectory.so.2",
+          "exists": true,
+          "bytes": 27200
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_permit",
+      "id": "pam_permit::@ed5ebc8bff8dba5484c9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam",
+      "build_directory": "src/external/openpam",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/pam_permit.so.2",
+          "exists": true,
+          "bytes": 4784
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_rootok",
+      "id": "pam_rootok::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_rootok.so.2",
+          "exists": true,
+          "bytes": 8832
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_sacl",
+      "id": "pam_sacl::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_sacl.so.2",
+          "exists": true,
+          "bytes": 9424
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_self",
+      "id": "pam_self::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_self.so.2",
+          "exists": true,
+          "bytes": 9040
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_smartcard",
+      "id": "pam_smartcard::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_smartcard.so.2",
+          "exists": true,
+          "bytes": 42096
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_tid",
+      "id": "pam_tid::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_tid.so.2",
+          "exists": true,
+          "bytes": 15168
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pam_uwtmp",
+      "id": "pam_uwtmp::@7d95c9d8a32dca95eeb1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "build_directory": "src/external/openpam/darling/submodules/pam_modules",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/openpam/darling/submodules/pam_modules/pam_uwtmp.so.2",
+          "exists": true,
+          "bytes": 9520
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/pam"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "panel",
+      "id": "panel::@67912313bd041eb6a231",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/ncurses/ncurses/panel",
+      "build_directory": "src/external/ncurses/ncurses/panel",
+      "default_all": true,
+      "compile_entries": 15,
+      "artifacts": [
+        {
+          "path": "src/external/ncurses/ncurses/panel/libpanel.5.4.dylib",
+          "exists": true,
+          "bytes": 13984
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "paste",
+      "id": "paste::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/paste",
+          "exists": true,
+          "bytes": 13984
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "patch",
+      "id": "patch::@3dfbc20359678bc5eb84",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/gpatch",
+      "build_directory": "src/external/gpatch",
+      "default_all": true,
+      "compile_entries": 20,
+      "artifacts": [
+        {
+          "path": "src/external/gpatch/patch",
+          "exists": true,
+          "bytes": 110944
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "path_helper",
+      "id": "path_helper::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/path_helper",
+          "exists": true,
+          "bytes": 18976
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pathchk",
+      "id": "pathchk::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/pathchk",
+          "exists": true,
+          "bytes": 14080
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pax",
+      "id": "pax::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 17,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/pax",
+          "exists": true,
+          "bytes": 173504
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pcap",
+      "id": "pcap::@83ae4488091169b66eec",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libpcap",
+      "build_directory": "src/external/libpcap",
+      "default_all": true,
+      "compile_entries": 21,
+      "artifacts": [
+        {
+          "path": "src/external/libpcap/libpcap.A.dylib",
+          "exists": true,
+          "bytes": 334784
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pcre",
+      "id": "pcre::@356089fd14a5e92a6508",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/pcre",
+      "build_directory": "src/external/pcre",
+      "default_all": true,
+      "compile_entries": 21,
+      "artifacts": [
+        {
+          "path": "src/external/pcre/libpcre.0.dylib",
+          "exists": true,
+          "bytes": 125232
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pcregrep",
+      "id": "pcregrep::@356089fd14a5e92a6508",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/pcre",
+      "build_directory": "src/external/pcre",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/pcre/pcregrep",
+          "exists": true,
+          "bytes": 43216
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pcreposix",
+      "id": "pcreposix::@356089fd14a5e92a6508",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/pcre",
+      "build_directory": "src/external/pcre",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/pcre/libpcreposix.0.dylib",
+          "exists": true,
+          "bytes": 9504
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pcretest",
+      "id": "pcretest::@356089fd14a5e92a6508",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/pcre",
+      "build_directory": "src/external/pcre",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/pcre/pcretest",
+          "exists": true,
+          "bytes": 72176
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "periodic-wrapper",
+      "id": "periodic-wrapper::@02818cf684cbad787956",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/crontabs/periodic",
+      "build_directory": "src/external/crontabs/periodic",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/crontabs/periodic/periodic-wrapper",
+          "exists": true,
+          "bytes": 14576
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pfbtops",
+      "id": "pfbtops::@9cc1f473d97f53db061d",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/utils/pfbtops",
+      "build_directory": "src/external/groff/groff/src/utils/pfbtops",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/utils/pfbtops/pfbtops",
+          "exists": true,
+          "bytes": 22688
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pic",
+      "id": "pic::@51da6b104c15970adf70",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/preproc/pic",
+      "build_directory": "src/external/groff/groff/src/preproc/pic",
+      "default_all": true,
+      "compile_entries": 7,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/preproc/pic/pic",
+          "exists": true,
+          "bytes": 276304
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ping",
+      "id": "ping::@0d4184fcc88a6047b8eb",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/network_cmds/ping.tproj",
+      "build_directory": "src/external/network_cmds/ping.tproj",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/network_cmds/ping.tproj/ping",
+          "exists": true,
+          "bytes": 42624
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "platform",
+      "id": "platform::@c2f810b237b55e0e5f7d",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libplatform",
+      "build_directory": "src/external/libplatform",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libplatform/libsystem_platform.dylib",
+          "exists": true,
+          "bytes": 46896
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/system"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/system"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "platform_firstpass",
+      "id": "platform_firstpass::@c2f810b237b55e0e5f7d",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libplatform",
+      "build_directory": "src/external/libplatform",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libplatform/libplatform_firstpass.dylib",
+          "exists": true,
+          "bytes": 48800
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "platform_obj",
+      "id": "platform_obj::@c2f810b237b55e0e5f7d",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libplatform",
+      "build_directory": "src/external/libplatform",
+      "default_all": true,
+      "compile_entries": 39,
+      "artifacts": [
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/init.c.o",
+          "exists": true,
+          "bytes": 1744
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/force_libplatform_to_build.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/atomics/init.c.o",
+          "exists": true,
+          "bytes": 1120
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/atomics/common/MKGetTimeBaseInfo.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/cachecontrol/generic/cache.c.o",
+          "exists": true,
+          "bytes": 752
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/alloc_once.c.o",
+          "exists": true,
+          "bytes": 1616
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/atomic.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/lock.c.o",
+          "exists": true,
+          "bytes": 11520
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/semaphore.c.o",
+          "exists": true,
+          "bytes": 1304
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/wait_on_address.c.o",
+          "exists": true,
+          "bytes": 1384
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/setjmp/generic/setjmperr.c.o",
+          "exists": true,
+          "bytes": 776
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/setjmp/generic/sigaction.c.o",
+          "exists": true,
+          "bytes": 848
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/setjmp/generic/sigtramp.c.o",
+          "exists": true,
+          "bytes": 792
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/simple/asl.c.o",
+          "exists": true,
+          "bytes": 5512
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/simple/getenv.c.o",
+          "exists": true,
+          "bytes": 824
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/simple/string_io.c.o",
+          "exists": true,
+          "bytes": 13664
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/bzero.c.o",
+          "exists": true,
+          "bytes": 1512
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/ffsll.c.o",
+          "exists": true,
+          "bytes": 896
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/flsll.c.o",
+          "exists": true,
+          "bytes": 896
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memccpy.c.o",
+          "exists": true,
+          "bytes": 816
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memchr.c.o",
+          "exists": true,
+          "bytes": 1528
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memcmp.c.o",
+          "exists": true,
+          "bytes": 1520
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memmove.c.o",
+          "exists": true,
+          "bytes": 3296
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memset_pattern.c.o",
+          "exists": true,
+          "bytes": 1664
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/arm64/static.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strchr.c.o",
+          "exists": true,
+          "bytes": 672
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strcmp.c.o",
+          "exists": true,
+          "bytes": 664
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strcpy.c.o",
+          "exists": true,
+          "bytes": 744
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strlcat.c.o",
+          "exists": true,
+          "bytes": 888
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strlcpy.c.o",
+          "exists": true,
+          "bytes": 816
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strlen.c.o",
+          "exists": true,
+          "bytes": 968
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strncmp.c.o",
+          "exists": true,
+          "bytes": 680
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strncpy.c.o",
+          "exists": true,
+          "bytes": 848
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strnlen.c.o",
+          "exists": true,
+          "bytes": 656
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strstr.c.o",
+          "exists": true,
+          "bytes": 824
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/ucontext/generic/getmcontext.c.o",
+          "exists": true,
+          "bytes": 928
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/ucontext/generic/makecontext.c.o",
+          "exists": true,
+          "bytes": 1624
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/ucontext/generic/setcontext.c.o",
+          "exists": true,
+          "bytes": 784
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_obj.dir/src/ucontext/generic/swapcontext.c.o",
+          "exists": true,
+          "bytes": 832
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "platform_static_lipo",
+      "id": "platform_static_lipo::@c2f810b237b55e0e5f7d",
+      "type": "UTILITY",
+      "source_directory": "src/external/libplatform",
+      "build_directory": "src/external/libplatform",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "platform_static_x86_64",
+      "id": "platform_static_x86_64::@c2f810b237b55e0e5f7d",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libplatform",
+      "build_directory": "src/external/libplatform",
+      "default_all": true,
+      "compile_entries": 39,
+      "artifacts": [
+        {
+          "path": "src/external/libplatform/libplatform_static_x86_64.a",
+          "exists": true,
+          "bytes": 87160
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "platform_x86_64",
+      "id": "platform_x86_64::@c2f810b237b55e0e5f7d",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libplatform",
+      "build_directory": "src/external/libplatform",
+      "default_all": true,
+      "compile_entries": 10,
+      "artifacts": [
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/setjmp/x86_64/_setjmp.S.o",
+          "exists": true,
+          "bytes": 544
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/setjmp/x86_64/setjmp.S.o",
+          "exists": true,
+          "bytes": 784
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/setjmp/x86_64/_sigtramp.S.o",
+          "exists": true,
+          "bytes": 872
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/ucontext/x86_64/_ctx_start.S.o",
+          "exists": true,
+          "bytes": 408
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/ucontext/x86_64/getcontext.S.o",
+          "exists": true,
+          "bytes": 456
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/ucontext/x86_64/_setcontext.S.o",
+          "exists": true,
+          "bytes": 392
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/cachecontrol/x86_64/cache.S.o",
+          "exists": true,
+          "bytes": 424
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/atomics/x86_64/pfz.S.o",
+          "exists": true,
+          "bytes": 416
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/atomics/x86_64/OSAtomic.S.o",
+          "exists": true,
+          "bytes": 2392
+        },
+        {
+          "path": "src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/string/x86_64/bzero.S.o",
+          "exists": true,
+          "bytes": 408
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "plconvert",
+      "id": "plconvert::@3e3d6f56bd4e5592267d",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/corefoundation",
+      "build_directory": "src/external/corefoundation",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/corefoundation/plconvert",
+          "exists": true,
+          "bytes": 10416
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "plockstat",
+      "id": "plockstat::@588c305a06b5b835860d",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/dtrace",
+      "build_directory": "src/external/dtrace",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/dtrace/plockstat",
+          "exists": true,
+          "bytes": 32752
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "plutil",
+      "id": "plutil::@8fffba6c8733e68a6738",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/foundation/plutil",
+          "exists": true,
+          "bytes": 9392
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pmenergy",
+      "id": "pmenergy::@eb93e94ea41bacee7e32",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libpmenergy",
+      "build_directory": "src/libpmenergy",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libpmenergy/libpmenergy.dylib",
+          "exists": true,
+          "bytes": 4864
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pmsample",
+      "id": "pmsample::@eb93e94ea41bacee7e32",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libpmenergy",
+      "build_directory": "src/libpmenergy",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libpmenergy/libpmsample.dylib",
+          "exists": true,
+          "bytes": 4864
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "post-grohtml",
+      "id": "post-grohtml::@b63c8ec198b4eea608dd",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/devices/grohtml",
+      "build_directory": "src/external/groff/groff/src/devices/grohtml",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/devices/grohtml/post-grohtml",
+          "exists": true,
+          "bytes": 215328
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "powermanagement_xtrace_mig",
+      "id": "powermanagement_xtrace_mig::@8a1aaa866c7974acbdca",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/IOKitUser/libpowermanagement_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 19360
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pr",
+      "id": "pr::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/pr",
+          "exists": true,
+          "bytes": 33744
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pre-grohtml",
+      "id": "pre-grohtml::@f7977d4f1bab6a294f24",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/preproc/html",
+      "build_directory": "src/external/groff/groff/src/preproc/html",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/preproc/html/pre-grohtml",
+          "exists": true,
+          "bytes": 95008
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "prefsd_validate_test",
+      "id": "prefsd_validate_test::@c236f820391650dc0097",
+      "type": "EXECUTABLE",
+      "source_directory": "src/startup",
+      "build_directory": "src/startup",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/startup/prefsd_validate_test",
+          "exists": true,
+          "bytes": 56648
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "printenv",
+      "id": "printenv::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/printenv",
+          "exists": true,
+          "bytes": 13792
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "printf",
+      "id": "printf::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/printf",
+          "exists": true,
+          "bytes": 23520
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "proc_uuid_policy",
+      "id": "proc_uuid_policy::@08a211007031b72d5126",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/proc_uuid_policy.tproj",
+      "build_directory": "src/external/system_cmds/proc_uuid_policy.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/proc_uuid_policy.tproj/proc_uuid_policy",
+          "exists": true,
+          "bytes": 18272
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "processor_set_xtrace_mig",
+      "id": "processor_set_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libprocessor_set_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 13504
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "processor_xtrace_mig",
+      "id": "processor_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libprocessor_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8992
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "protocol_xtrace_mig",
+      "id": "protocol_xtrace_mig::@c12cf6a366a45f43bb63",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libdispatch",
+      "build_directory": "src/external/libdispatch",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libdispatch/libprotocol_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 10384
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ps",
+      "id": "ps::@c8ec12be58958d53f831",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/adv_cmds",
+      "build_directory": "src/external/adv_cmds",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/adv_cmds/ps",
+          "exists": true,
+          "bytes": 66832
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pthread_static",
+      "id": "pthread_static::@461c9a0475b42f1e5bfc",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libpthread/src",
+      "build_directory": "src/external/libpthread/src",
+      "default_all": true,
+      "compile_entries": 12,
+      "artifacts": [
+        {
+          "path": "src/external/libpthread/src/libpthread_static.a",
+          "exists": true,
+          "bytes": 85824
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "purge",
+      "id": "purge::@c50a13d5f608f57feb2b",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/purge.tproj",
+      "build_directory": "src/external/system_cmds/purge.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/purge.tproj/purge",
+          "exists": true,
+          "bytes": 13040
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pwd",
+      "id": "pwd::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/pwd",
+          "exists": true,
+          "bytes": 13872
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "pwd_mkdb",
+      "id": "pwd_mkdb::@24717140b280f760e215",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/pwd_mkdb.tproj",
+      "build_directory": "src/external/system_cmds/pwd_mkdb.tproj",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/pwd_mkdb.tproj/pwd_mkdb",
+          "exists": true,
+          "bytes": 24160
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "quit",
+      "id": "quit::@59800b8926f1df64b94e",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libquit",
+      "build_directory": "src/libquit",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libquit/libquit.dylib",
+          "exists": true,
+          "bytes": 9744
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ranlib",
+      "id": "ranlib::@98d052f9dc1313bb7c00",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools-port/cctools/ar",
+      "build_directory": "src/external/cctools-port/cctools/ar",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib",
+          "exists": true,
+          "bytes": 184416
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "ranlib_shim",
+      "id": "ranlib_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/ranlib",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "rarpd",
+      "id": "rarpd::@71f788986fd75c71deca",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/network_cmds/rarpd.tproj",
+      "build_directory": "src/external/network_cmds/rarpd.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/network_cmds/rarpd.tproj/rarpd",
+          "exists": true,
+          "bytes": 26016
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "rebase_shim",
+      "id": "rebase_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/rebase",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "reboot",
+      "id": "reboot::@d9bef55858cb1ee1d8f2",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/reboot.tproj",
+      "build_directory": "src/external/system_cmds/reboot.tproj",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/reboot.tproj/reboot",
+          "exists": true,
+          "bytes": 20144
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "redo_prebinding_cctools_misc",
+      "id": "redo_prebinding_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools/misc",
+      "build_directory": "src/external/cctools/misc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/misc/redo_prebinding",
+          "exists": true,
+          "bytes": 229552
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/Library/Developer/DarlingCLT/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "redo_prebinding_shim",
+      "id": "redo_prebinding_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/redo_prebinding",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "refer",
+      "id": "refer::@7bc6c2a68fac3f22608c",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/preproc/refer",
+      "build_directory": "src/external/groff/groff/src/preproc/refer",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/preproc/refer/refer",
+          "exists": true,
+          "bytes": 174496
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "removefile",
+      "id": "removefile::@cd59b48c9403823e03fd",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/removefile",
+      "build_directory": "src/external/removefile",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/removefile/libremovefile.dylib",
+          "exists": true,
+          "bytes": 20096
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib/system"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib/system"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "renice",
+      "id": "renice::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/renice",
+          "exists": true,
+          "bytes": 13808
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "resolv-darwin",
+      "id": "resolv-darwin::@8dcac43aaeaca254258e",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libresolv",
+      "build_directory": "src/external/libresolv",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libresolv/libresolv.9.dylib",
+          "exists": true,
+          "bytes": 161408
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "resolv-darwin_firstpass",
+      "id": "resolv-darwin_firstpass::@8dcac43aaeaca254258e",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libresolv",
+      "build_directory": "src/external/libresolv",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libresolv/libresolv-darwin_firstpass.dylib",
+          "exists": true,
+          "bytes": 163808
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "resolv-darwin_obj",
+      "id": "resolv-darwin_obj::@8dcac43aaeaca254258e",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libresolv",
+      "build_directory": "src/external/libresolv",
+      "default_all": true,
+      "compile_entries": 27,
+      "artifacts": [
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/base64.c.o",
+          "exists": true,
+          "bytes": 2264
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dns_async.c.o",
+          "exists": true,
+          "bytes": 2368
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dns.c.o",
+          "exists": true,
+          "bytes": 20240
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dns_util.c.o",
+          "exists": true,
+          "bytes": 26440
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dst_api.c.o",
+          "exists": true,
+          "bytes": 3288
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dst_hmac_link.c.o",
+          "exists": true,
+          "bytes": 632
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/dst_support.c.o",
+          "exists": true,
+          "bytes": 2896
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_date.c.o",
+          "exists": true,
+          "bytes": 2104
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_name.c.o",
+          "exists": true,
+          "bytes": 7328
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_netint.c.o",
+          "exists": true,
+          "bytes": 1016
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_parse.c.o",
+          "exists": true,
+          "bytes": 2752
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_print.c.o",
+          "exists": true,
+          "bytes": 14216
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_samedomain.c.o",
+          "exists": true,
+          "bytes": 2328
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_sign.c.o",
+          "exists": true,
+          "bytes": 4632
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_ttl.c.o",
+          "exists": true,
+          "bytes": 2664
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/ns_verify.c.o",
+          "exists": true,
+          "bytes": 5192
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_comp.c.o",
+          "exists": true,
+          "bytes": 3000
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_data.c.o",
+          "exists": true,
+          "bytes": 6480
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_debug.c.o",
+          "exists": true,
+          "bytes": 27080
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_findzonecut.c.o",
+          "exists": true,
+          "bytes": 11128
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_init.c.o",
+          "exists": true,
+          "bytes": 17336
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_mkquery.c.o",
+          "exists": true,
+          "bytes": 2464
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_mkupdate.c.o",
+          "exists": true,
+          "bytes": 15280
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_query.c.o",
+          "exists": true,
+          "bytes": 12336
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_send.c.o",
+          "exists": true,
+          "bytes": 18552
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_sendsigned.c.o",
+          "exists": true,
+          "bytes": 2304
+        },
+        {
+          "path": "src/external/libresolv/CMakeFiles/resolv-darwin_obj.dir/res_update.c.o",
+          "exists": true,
+          "bytes": 3504
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "resolveLinks_shim",
+      "id": "resolveLinks_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/resolveLinks",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "rev",
+      "id": "rev::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/rev",
+          "exists": true,
+          "bytes": 13584
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "rm",
+      "id": "rm::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/rm",
+          "exists": true,
+          "bytes": 21584
+        }
+      ],

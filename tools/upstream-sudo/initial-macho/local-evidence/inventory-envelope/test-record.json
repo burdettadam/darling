@@ -1,0 +1,88 @@
+{
+  "base_commit": "a0ccaec393f898e2b6f1b9b92049d58de32af237",
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/initial-macho/tests.py"
+  ],
+  "cwd": "/workspace/scratch/ad610829ee8d/root-open-policy",
+  "final_focused": {
+    "changes_since_full_suite": "final-review-adjustments.patch",
+    "command": [
+      "python3",
+      "-I",
+      "-B",
+      "tools/upstream-sudo/initial-macho/tests.py",
+      "CoreInventoryControls.test_noncanonical_base64_pad_bits_preserve_gzip_but_are_refused",
+      "CoreInventoryControls.test_decode_rejects_noncanonical_duplicate_and_wrong_version_json"
+    ],
+    "elapsed_seconds": 0.001,
+    "failures": 0,
+    "log": "controls-final-focused.log",
+    "source_files": {
+      "tools/upstream-sudo/initial-macho/build.py": {
+        "bytes": 22269,
+        "sha256": "18b57b5c4740d0afd8d770e9f80748884de3ea8b74cabaa925c999c4bfdef515"
+      },
+      "tools/upstream-sudo/initial-macho/contract.py": {
+        "bytes": 28423,
+        "sha256": "5cedc718f821e2a46309b65181f2305bc9ba0fe88d5d6b6619f361f5cca8ca74"
+      },
+      "tools/upstream-sudo/initial-macho/recover.py": {
+        "bytes": 20856,
+        "sha256": "1a73134ecd4b1044e1cdd61be4c561098e46879deb9662477f3c22641d0f58b8"
+      },
+      "tools/upstream-sudo/initial-macho/tests.py": {
+        "bytes": 21236,
+        "sha256": "29dcaa0ce27aad308c0a4c757381c6c454c332fb7e37c1c1643a6bb15cc80161"
+      }
+    },
+    "tests": 2
+  },
+  "format": 1,
+  "full_suite": {
+    "elapsed_seconds": 5.488,
+    "failures": 0,
+    "log": "controls-31.log",
+    "source_files": {
+      "tools/upstream-sudo/initial-macho/build.py": {
+        "bytes": 22269,
+        "sha256": "18b57b5c4740d0afd8d770e9f80748884de3ea8b74cabaa925c999c4bfdef515"
+      },
+      "tools/upstream-sudo/initial-macho/contract.py": {
+        "bytes": 28431,
+        "sha256": "b12a333d6b634080a01a59b30dc8b25d6e1dd9c93515ae5cff6433f54ca1d748"
+      },
+      "tools/upstream-sudo/initial-macho/recover.py": {
+        "bytes": 20856,
+        "sha256": "1a73134ecd4b1044e1cdd61be4c561098e46879deb9662477f3c22641d0f58b8"
+      },
+      "tools/upstream-sudo/initial-macho/tests.py": {
+        "bytes": 20131,
+        "sha256": "526f6e36f1f1d37ab7cd639a782f2c9e16b5ed58ac3b822fcd4e56957ee69a7d"
+      }
+    },
+    "tests": 31
+  },
+  "qualification": "Synthetic codec, payload binding/staging and receipt controls only; no guest execution or core compiler result is supplied by these tests.",
+  "sparse_attempt": {
+    "failure": "src/startup/mldr/mldr.c absent in sparse checkout",
+    "failures": 1,
+    "log": "controls-sparse.log",
+    "resolution": [
+      "git",
+      "sparse-checkout",
+      "add",
+      "src/startup/mldr"
+    ],
+    "source_hash_checkpoint_available": false,
+    "tests": 29
+  },
+  "synthetic_inventory": {
+    "decoded_exceeds_original_64_mib": true,
+    "encoded_within_64_mib": true,
+    "exact_sizes_recorded": false,
+    "source_rows": 180000
+  }
+}

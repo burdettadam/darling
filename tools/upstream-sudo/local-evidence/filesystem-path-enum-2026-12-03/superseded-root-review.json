@@ -1,0 +1,15 @@
+{
+  "cohort_drivers_passed": 45,
+  "cohort_index_sha256": "a272392f2b739e49574e7e6c66846a802a94a63f5690185f3c1c56acca2c9915",
+  "cohort_sources_verified": 1096,
+  "kind": "independent-superseded-root-integrity-review",
+  "ordinary_files_verified": 189,
+  "prepared_entries_verified": 190,
+  "reason": "Existing filesystem-object.hpp and new path-resolver.hpp declare incompatible FinalSymlink enums in the same namespace. Positive isolated controls did not cover combined headers. Correction and evidence required.",
+  "reviewer": "/root/fid_candidate_review",
+  "root_parent": "791ed6fc6d407308c826287540df94df95e9fdd3",
+  "root_ref_updated": false,
+  "superseded_manifest_sha256": "910a2a550a7e9c1561005dacaa864c24f585dc0990b0282bc2ad9df04bcdd1d8",
+  "verdict": "blocked-header-integration-defect",
+  "verified_prepared_tree": "fadb3faa34beb43717bbe6a8f370dc7114311b16"
+}

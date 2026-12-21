@@ -1,0 +1,13 @@
+..........................F..
+======================================================================
+FAIL: test_frozen_source_names_are_present_unique_and_relative (__main__.RecoveryControls.test_frozen_source_names_are_present_unique_and_relative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/initial-macho/tests.py", line 307, in test_frozen_source_names_are_present_unique_and_relative
+    self.assertTrue((HERE.parents[2] / name).is_file(), name)
+AssertionError: False is not true : src/startup/mldr/mldr.c
+
+----------------------------------------------------------------------
+Ran 29 tests in 5.441s
+
+FAILED (failures=1)

@@ -1,0 +1,22 @@
+[ 14%] Generating generated/rpc/include/darlingserver/rpc.h, generated/rpc/internal-include/darlingserver/rpc.internal.h, generated/rpc/src/rpc.c
+[ 14%] Built target dserver_test_rpc
+[ 28%] Generating generated/process_filesystem_declarations.inc
+[ 28%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/host/composefs_authority_test.cpp.o
+[ 28%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/process-filesystem.cpp.o
+[ 42%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-process-state.cpp.o
+[ 42%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/fork-reservation.cpp.o
+[ 42%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-open-description.cpp.o
+[ 57%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-path-resolver.cpp.o
+[ 57%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-path-context.cpp.o
+[ 57%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-authority.cpp.o
+[ 57%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-records.cpp.o
+[ 71%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/utility.cpp.o
+[ 71%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/image-generation.cpp.o
+[ 71%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/guest-metadata.cpp.o
+[ 85%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/startup-directories.cpp.o
+[ 85%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/protected-installation.cpp.o
+[ 85%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/filesystem-object.cpp.o
+[100%] Building CXX object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/src/readable-object.cpp.o
+[100%] Building C object server-tests/CMakeFiles/dserver_composefs_authority_test.dir/__/duct-tape/src/task-credentials.c.o
+[100%] Linking CXX executable dserver_composefs_authority_test
+[100%] Built target dserver_composefs_authority_test

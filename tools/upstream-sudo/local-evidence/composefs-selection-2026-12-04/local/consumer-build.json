@@ -1,0 +1,10 @@
+{
+  "command": [
+    "sh",
+    "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/build-composefs-authority.sh",
+    "/workspace/scratch/5ab327458473/selection-checks/composefs-selection-consumer"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 25.359,
+  "binary_sha256": "0422ddb17b2499e59859e8bc97eb724108450e82441fb51ef9f7efb4ceb6cd1b"
+}

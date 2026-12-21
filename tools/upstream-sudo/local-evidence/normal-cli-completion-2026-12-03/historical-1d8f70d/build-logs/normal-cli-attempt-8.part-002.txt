@@ -1,0 +1,1569 @@
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:149:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  149 | - (void) removeConnection: (NSConnection *) connection
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:61:1: note: method 'removeConnection:fromRunLoop:forMode:' declared here
+   61 | - (void) removeConnection: (NSConnection *) connection
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:59:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+   59 | + (NSPort *)port
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:37:1: note: method 'port' declared here
+   37 | + (NSPort *) port;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:191:18: warning: designated initializer should only invoke a designated initializer on 'super' [-Wobjc-designated-initializers]
+  191 |     return [self initWithMachPort: machPort options: options];
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:79:1: note: method marked as designated initializer of the class here
+   79 | - (id) initWithMachPort: (uint32_t) machPort NS_DESIGNATED_INITIALIZER;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:188:1: warning: designated initializer missing a 'super' call to a designated initializer of the super class [-Wobjc-designated-initializers]
+  188 | - (id) initWithMachPort: (uint32_t) machPort
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:79:1: note: method marked as designated initializer of the class here
+   79 | - (id) initWithMachPort: (uint32_t) machPort NS_DESIGNATED_INITIALIZER;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:292:23: warning: convenience initializer should not invoke an initializer on 'super' [-Wobjc-designated-initializers]
+  292 |         self = [super init];
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:288:1: warning: convenience initializer missing a 'self' call to another initializer [-Wobjc-designated-initializers]
+  288 | - (id) initWithMachPort: (uint32_t) machPort
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:546:32: warning: sending 'id<NSPortDelegate>' to parameter of incompatible type 'id<NSMachPortDelegate>'
+  546 |             [self setDelegate: (id<NSPortDelegate>) connection];
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:83:48: note: passing argument to parameter 'anObject' here
+   83 | - (void) setDelegate: (id<NSMachPortDelegate>) anObject;
+      |                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:188:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  188 | - (id) initWithMachPort: (uint32_t) machPort
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:79:1: note: method 'initWithMachPort:' declared here
+   79 | - (id) initWithMachPort: (uint32_t) machPort NS_DESIGNATED_INITIALIZER;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:288:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  288 | - (id) initWithMachPort: (uint32_t) machPort
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:80:1: note: method 'initWithMachPort:options:' declared here
+   80 | - (id) initWithMachPort: (uint32_t) machPort options: (NSMachPortOptions) options;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:332:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  332 | - (uint32_t) machPort
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:81:1: note: method 'machPort' declared here
+   81 | - (uint32_t) machPort;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:162:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  162 | + (NSPort *) portWithMachPort: (uint32_t) machPort
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:77:1: note: method 'portWithMachPort:' declared here
+   77 | + (NSPort *) portWithMachPort: (uint32_t) machPort;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:167:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  167 | + (NSPort *) portWithMachPort: (uint32_t) machPort
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPort.h:78:1: note: method 'portWithMachPort:options:' declared here
+   78 | + (NSPort *)portWithMachPort: (uint32_t) machPort options:(NSMachPortOptions) options;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:440:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  440 | - (BOOL) sendBeforeTime: (NSTimeInterval) time
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:27:1: note: method 'sendBeforeTime:streamData:components:from:msgid:' declared here
+   27 | - (BOOL) sendBeforeTime: (NSTimeInterval) time
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:454:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  454 | + (BOOL) sendBeforeTime: (NSTimeInterval) time
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:33:1: note: method 'sendBeforeTime:streamData:components:to:from:msgid:' declared here
+   33 | + (BOOL) sendBeforeTime: (NSTimeInterval) time
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPort.m:260:44: warning: instance method '-initWithBytes:length:copy:freeWhenDone:bytesAreVM:' not found (return type defaults to 'id') [-Wobjc-method-access]
+  260 |             NSData *data = [[NSData alloc] initWithBytes: ool_descriptor->address
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  261 |                                                   length: ool_descriptor->size
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  262 |                                                     copy: NO
+      |                                                     ~~~~~~~~
+  263 |                                             freeWhenDone: YES
+      |                                             ~~~~~~~~~~~~~~~~~
+  264 |                                               bytesAreVM: YES];
+      |                                               ~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSData.h:48:12: note: receiver is instance of class declared here
+   48 | @interface NSData : NSObject <NSCopying, NSMutableCopying, NSSecureCoding>
+      |            ^
+[ 25%] Built target nc_transform
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSocketPort.m.o
+24 warnings generated.
+[ 25%] Building C object src/external/libressl-2.8.3/CMakeFiles/libressl_2_8_3_libcompat.dir/crypto/compat/freezero.c.o
+[ 25%] Building C object src/external/libressl-2.8.3/CMakeFiles/libressl_2_8_3_libcompat.dir/crypto/compat/reallocarray.c.o
+[ 25%] Building C object src/external/libressl-2.8.3/CMakeFiles/libressl_2_8_3_libcompat.dir/crypto/compat/recallocarray.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSocketPort.m:31:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/libressl-2.8.3/CMakeFiles/libressl_2_8_3_libcompat.dir/crypto/compat/explicit_bzero.c.o
+[ 25%] Building C object src/external/libressl-2.8.3/CMakeFiles/libressl_2_8_3_libcompat.dir/crypto/compat/timingsafe_memcmp.c.o
+[ 25%] Linking C static library liblibressl_2_8_3_libcompat.a
+[ 25%] Built target libressl_2_8_3_libcompat
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSocketPortNameServer.m.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPortCoder.m.o
+[ 25%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44_64.dir/crypto/asn1/a_time_tm.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPortCoder.m:6:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPortMessage.m.o
+[ 25%] Built target crypto44_64
+[ 25%] Building C object src/external/libressl-3.3.6/CMakeFiles/libressl_3_3_6_libcompat.dir/crypto/compat/freezero.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPortMessage.m:56:9: warning: instance method '-shouldNotImplement:' not found (return type defaults to 'id') [-Wobjc-method-access]
+   56 |   [self shouldNotImplement: _cmd];
+      |         ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPortMessage.h:45:12: note: receiver is instance of class declared here
+   45 | @interface      NSPortMessage : NSObject
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPortMessage.m:63:9: warning: instance method '-shouldNotImplement:' not found (return type defaults to 'id') [-Wobjc-method-access]
+   63 |   [self shouldNotImplement: _cmd];
+      |         ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSPortMessage.h:45:12: note: receiver is instance of class declared here
+   45 | @interface      NSPortMessage : NSObject
+      |                 ^
+2 warnings generated.
+[ 25%] Building C object src/external/libressl-3.3.6/CMakeFiles/libressl_3_3_6_libcompat.dir/crypto/compat/reallocarray.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcretePortCoder.m.o
+[ 25%] Building C object src/external/libressl-3.3.6/CMakeFiles/libressl_3_3_6_libcompat.dir/crypto/compat/recallocarray.c.o
+[ 25%] Building C object src/external/libressl-3.3.6/CMakeFiles/libressl_3_3_6_libcompat.dir/crypto/compat/explicit_bzero.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcretePortCoder.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcretePortCoder.m:25:17: warning: method definition for 'encodePortObject:forKey:' not found [-Wincomplete-implementation]
+   25 | @implementation NSConcretePortCoder
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcretePortCoder.h:37:1: note: method 'encodePortObject:forKey:' declared here
+   37 | - (void) encodePortObject: (NSPort *) port forKey: (NSString *) key;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcretePortCoder.m:25:17: warning: method definition for 'decodePortObjectForKey:' not found [-Wincomplete-implementation]
+   25 | @implementation NSConcretePortCoder
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcretePortCoder.h:38:1: note: method 'decodePortObjectForKey:' declared here
+   38 | - (NSPort *) decodePortObjectForKey: (NSString *) key;
+      | ^
+3 warnings generated.
+[ 25%] Building C object src/external/libressl-3.3.6/CMakeFiles/libressl_3_3_6_libcompat.dir/crypto/compat/timingsafe_memcmp.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnkeyedPortCoder.m.o
+[ 25%] Building C object src/external/libressl-3.3.6/CMakeFiles/libressl_3_3_6_libcompat.dir/crypto/compat/syslog_r.c.o
+[ 25%] Linking C static library liblibressl_3_3_6_libcompat.a
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUnkeyedPortCoder.m:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/NSInvocationInternal.h:3:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 25%] Built target libressl_3_3_6_libcompat
+[ 25%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46_64.dir/crypto/asn1/a_time_tm.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUnkeyedPortCoder.m:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Built target crypto46_64
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyedPortCoder.m.o
+3 warnings generated.
+[ 25%] Building C object src/external/libarchive/libarchive/CMakeFiles/archive_fe.dir/libarchive_fe/err.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSKeyedPortCoder.m:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/NSInvocationInternal.h:3:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 25%] Building C object src/external/libarchive/libarchive/CMakeFiles/archive_fe.dir/libarchive_fe/line_reader.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSKeyedPortCoder.m:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/libarchive/libarchive/CMakeFiles/archive_fe.dir/libarchive_fe/passphrase.c.o
+[ 25%] Built target archive_fe
+[ 25%] Generating memberdUser.c, memberd.h, memberdServer.c, memberdServer.h, memberdXtraceMig.c
+[ 25%] Building C object src/external/OpenDirectory/memberd-21.1/CMakeFiles/memberd_xtrace_mig.dir/memberdXtraceMig.c.o
+3 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConnection.m.o
+[ 25%] Linking C shared library libmemberd_xtrace_mig.dylib
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConnection.m:852:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+  852 | }
+      | ^
+[ 25%] Built target memberd_xtrace_mig
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/eaccess.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/fmtulong.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDistantObject.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/fmtumax.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/getenv.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDistantObjectRequest.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/itos.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/mailstat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSDistantObjectRequest.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcreteDistantObjectRequest.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/makepath.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSProtocolChecker.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/netconn.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSProtocolChecker.m:25:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/netopen.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcreteProtocolChecker.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/oslib.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPortNameServer.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/pathcanon.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/pathphys.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPortNameServer.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMachBootstrapServer.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/setlinebuf.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/shmatch.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPointerArray.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/shquote.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerArray.m:10:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctionsArchiving.h:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerArray.m:10:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctionsArchiving.h:99:41: warning: receiver 'NSString' is a forward class and corresponding @interface may not exist [-Wreceiver-forward-class]
+   99 |     return [coder containsValueForKey: [NSString stringWithFormat: @"$$%d", position]];
+      |                                         ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFBase.h:250:8: note: forward declaration of class here
+  250 | @class NSString;
+      |        ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerArray.m:10:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctionsArchiving.h:99:50: warning: class method '+stringWithFormat:' not found (return type defaults to 'id') [-Wobjc-method-access]
+   99 |     return [coder containsValueForKey: [NSString stringWithFormat: @"$$%d", position]];
+      |                                                  ^~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerArray.m:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctionsInternal.h:3:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerArray.m:19:17: warning: method 'countByEnumeratingWithState:objects:count:' in protocol 'NSFastEnumeration' not implemented [-Wprotocol]
+   19 | @implementation NSPointerArray
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSEnumerator.h:14:1: note: method 'countByEnumeratingWithState:objects:count:' declared here
+   14 | - (NSUInteger)countByEnumeratingWithState:(NSFastEnumerationState *)state objects:(id __unsafe_unretained [])buffer count:(NSUInteger)len;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerArray.m:19:17: warning: method 'encodeWithCoder:' in protocol 'NSCoding' not implemented [-Wprotocol]
+   19 | @implementation NSPointerArray
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSObject.h:22:1: note: method 'encodeWithCoder:' declared here
+   22 | - (void)encodeWithCoder:(NSCoder *)aCoder;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerArray.m:246:91: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  246 |                     format:@"Invalid set of options to initialize an NSPointerArray: %x", options];
+      |                                                                                      ~~   ^~~~~~~
+      |                                                                                      %lx  (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerArray.m:172:81: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  172 |         [NSException raise:exceptionName format:@"%d is out of range of array", index];
+      |                                                   ~~                            ^~~~~
+      |                                                   %lu                           (unsigned long)
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/shtty.c.o
+8 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPointerFunctions.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/spell.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctions.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctionsInternal.h:3:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctions.m:9:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:538:66: warning: implicit conversion from 'unsigned long' to 'double' changes value from 18446744073709551615 to 18446744073709551616 [-Wimplicit-const-int-float-conversion]
+  538 |     return (CFHashCode)(integralHash + (CFHashCode)((d - dInt) * ULONG_MAX));
+      |                                                                ~ ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/limits.h:79:25: note: expanded from macro 'ULONG_MAX'
+   79 | #define ULONG_MAX       0xffffffffffffffffUL    /* max unsigned long */
+      |                         ^~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctions.m:9:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:604:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/Foundation.h:38:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/strindex.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/stringlist.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctions.m:238:46: warning: cast to smaller integer type 'int' from 'const void *' [-Wvoid-pointer-to-int-cast]
+  238 |     return [NSString stringWithFormat:@"%d", (int)item];
+      |                                              ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctions.m:490:11: warning: values of type 'NSPointerFunctionsOptions' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  489 |     NSLog(@"Invalid combination of NSPointerFunctionsOptions in %x (memory type %d, personality %d, copy in %d)",
+      |                                                                 ~~
+      |                                                                 %lx
+  490 |           options, memory, personality, copyIn);
+      |           ^~~~~~~
+      |           (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctions.m:490:20: warning: values of type 'NSPointerFunctionsOptions' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  489 |     NSLog(@"Invalid combination of NSPointerFunctionsOptions in %x (memory type %d, personality %d, copy in %d)",
+      |                                                                                 ~~
+      |                                                                                 %lu
+  490 |           options, memory, personality, copyIn);
+      |                    ^~~~~~
+      |                    (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctions.m:490:28: warning: values of type 'NSPointerFunctionsOptions' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  489 |     NSLog(@"Invalid combination of NSPointerFunctionsOptions in %x (memory type %d, personality %d, copy in %d)",
+      |                                                                                                 ~~
+      |                                                                                                 %lu
+  490 |           options, memory, personality, copyIn);
+      |                            ^~~~~~~~~~~
+      |                            (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctions.m:490:41: warning: values of type 'NSPointerFunctionsOptions' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  489 |     NSLog(@"Invalid combination of NSPointerFunctionsOptions in %x (memory type %d, personality %d, copy in %d)",
+      |                                                                                                             ~~
+      |                                                                                                             %lu
+  490 |           options, memory, personality, copyIn);
+      |                                         ^~~~~~
+      |                                         (unsigned long)
+8 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPredicateLexer.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/stringvec.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/strnlen.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateLexer.m:629:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/strtoimax.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/strtoumax.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/strtrans.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPredicate.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/timeval.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicate.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/tmpfile.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/wcsdup.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPredicateOperator.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/winsize.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/xstrchr.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateOperator.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateOperator.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/zcatfd.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPresentationIntent.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/zread.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_sh.dir/bash-3.2/lib/sh/zwrite.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPredicateParser.tab.c.o
+[ 25%] Linking C static library libbash_sh.a
+[ 25%] Built target bash_sh
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/bindtextdom.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/dcgettext.c.o
+In file included from NSPredicateParser.ym:7:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/dcigettext.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_NSPredicateOperatorUtilities.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/dcngettext.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/_NSPredicateOperatorUtilities.m:10:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/_NSPredicateOperatorUtilities.h:3:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSMatchingPredicateOperator.h:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSStringPredicateOperator.h:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateOperator.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/_NSPredicateOperatorUtilities.m:18:2: warning: TODO predicates [-W#warnings]
+   18 | #warning TODO predicates
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/_NSPredicateOperatorUtilities.m:167:2: warning: TODO predicates [-W#warnings]
+  167 | #warning TODO predicates
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/_NSPredicateOperatorUtilities.m:174:2: warning: TODO predicates [-W#warnings]
+  174 | #warning TODO predicates
+      |  ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/dgettext.c.o
+4 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_NSPredicateUtilities.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/dngettext.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/explodename.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/_NSPredicateUtilities.m:10:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSBetweenPredicateOperator.h:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateOperator.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/_NSPredicateUtilities.m:595:2: warning: TODO predicates [-W#warnings]
+  595 | #warning TODO predicates
+      |  ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/finddomain.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/gettext.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/l10nflist.c.o
+2 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSProcessInfo.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/loadmsgcat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSProcessInfo.m:17:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/localcharset.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSProgress.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/localealias.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSProgress.m:757:94: warning: parameter of overriding method should be annotated with __attribute__((noescape)) [-Wmissing-noescape]
+  757 | - (void)performAsCurrentWithPendingUnitCount: (int64_t)unitCount usingBlock: (void (^)(void))work
+      |                                                                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSProgress.h:52:104: note: parameter of overridden method is annotated with __attribute__((noescape))
+   52 | - (void)performAsCurrentWithPendingUnitCount:(int64_t)unitCount usingBlock:(void (NS_NOESCAPE ^)(void))work NS_REFINED_FOR_SWIFT;
+      |                                                                                                        ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/localename.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/log.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/ngettext.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSProxy.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/plural-exp.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSProxy.m:32:17: warning: method definition for 'finalize' not found [-Wincomplete-implementation]
+   32 | @implementation NSProxy
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSProxy.h:17:1: note: method 'finalize' declared here
+   17 | - (void)finalize;
+      | ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/plural.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRange.m.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRangeEntries.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeEntries.m:426:33: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  426 |         NSLog(@"**** %d %d %p", self->entries[i].range.location,
+      |                      ~~         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %lu        (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeEntries.m:427:15: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  426 |         NSLog(@"**** %d %d %p", self->entries[i].range.location,
+      |                         ~~
+      |                         %lu
+  427 |               self->entries[i].range.length, self->entries[i].value);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |               (unsigned long)
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_intl.dir/bash-3.2/lib/intl/textdomain.c.o
+[ 25%] Linking C static library libbash_intl.a
+[ 25%] Built target bash_intl
+2 warnings generated.
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_glob.dir/bash-3.2/lib/glob/glob.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRaise.m.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRegularExpressionCheckingResult.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_glob.dir/bash-3.2/lib/glob/smatch.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.m:12:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.m:13:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTextCheckingResultCoding.h:60:13: warning: receiver 'NSSet' is a forward class and corresponding @interface may not exist [-Wreceiver-forward-class]
+   60 |     return [NSSet setWithObjects:primary, [NSString class], [NSNumber class], nil];
+      |             ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFBase.h:260:8: note: forward declaration of class here
+  260 | @class NSSet;
+      |        ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.m:13:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTextCheckingResultCoding.h:60:19: warning: class method '+setWithObjects:' not found (return type defaults to 'id') [-Wobjc-method-access]
+   60 |     return [NSSet setWithObjects:primary, [NSString class], [NSNumber class], nil];
+      |                   ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.m:17:17: warning: property 'rangeArray' requires method 'rangeArray' to be defined - use @synthesize, @dynamic or provide a method implementation in this class implementation [-Wobjc-property-implementation]
+   17 | @implementation NSRegularExpressionCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.h:13:31: note: property declared here
+   13 | @property (readonly) NSArray *rangeArray;
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.h:11:12: note: class with specified objc_requires_property_definitions attribute is declared here
+   11 | @interface NSRegularExpressionCheckingResult : NSTextCheckingResult
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.m:17:17: warning: property 'regularExpression' requires method 'regularExpression' to be defined - use @synthesize, @dynamic or provide a method implementation in this class implementation [-Wobjc-property-implementation]
+   17 | @implementation NSRegularExpressionCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.h:14:43: note: property declared here
+   14 | @property (readonly) NSRegularExpression *regularExpression;
+      |                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.h:11:12: note: class with specified objc_requires_property_definitions attribute is declared here
+   11 | @interface NSRegularExpressionCheckingResult : NSTextCheckingResult
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.m:17:17: warning: method definition for 'description' not found [-Wincomplete-implementation]
+   17 | @implementation NSRegularExpressionCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.h:22:1: note: method 'description' declared here
+   22 | - (NSString *)description;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.m:143:110: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  143 |         NSAssert(count <= NSRegularExpressionCheckingResultSimpleLimit, @"Should be no more than %u ranges", NSRegularExpressionCheckingResultSimpleLimit);
+      |                                                                                                  ~~          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                  %lu         (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSException.h:37:55: note: expanded from macro 'NSAssert'
+   37 |             lineNumber:__LINE__ description:(desc), ##__VA_ARGS__]; \
+      |                                              ~~~~     ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpressionCheckingResult.m:223:112: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  223 |         NSAssert(count <= NSRegularExpressionCheckingResultExtendedLimit, @"Should be no more than %u ranges", NSRegularExpressionCheckingResultExtendedLimit);
+      |                                                                                                    ~~          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                    %lu         (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSException.h:37:55: note: expanded from macro 'NSAssert'
+   37 |             lineNumber:__LINE__ description:(desc), ##__VA_ARGS__]; \
+      |                                              ~~~~     ^~~~~~~~~~~
+8 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRegularExpression.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpression.m:15:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpression.m:205:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=251 [-W#warnings]
+  205 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=251
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRegularExpression.m:26:17: warning: method 'copyWithZone:' in protocol 'NSCopying' not implemented [-Wprotocol]
+   26 | @implementation NSRegularExpression
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSObject.h:10:1: note: method 'copyWithZone:' declared here
+   10 | - (id)copyWithZone:(NSZone *)zone;
+      | ^
+3 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRunLoop.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRunLoop.m:15:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_glob.dir/bash-3.2/lib/glob/strmatch.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_glob.dir/bash-3.2/lib/glob/xmbsrtowcs.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScanner.m.o
+[ 25%] Linking C static library libbash_glob.a
+[ 25%] Built target bash_glob
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/bind.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSScanner.m:12:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSScanner.m:484:2: warning: TODO : implement non-naive IEEE 754 implementation -- Issue #301 [-W#warnings]
+  484 | #warning TODO : implement non-naive IEEE 754 implementation -- Issue #301
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSScanner.m:30:17: warning: method 'copyWithZone:' in protocol 'NSCopying' not implemented [-Wprotocol]
+   30 | @implementation NSScanner
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSObject.h:10:1: note: method 'copyWithZone:' declared here
+   10 | - (id)copyWithZone:(NSZone *)zone;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSScanner.m:907:121: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  907 |         [NSException raise:NSRangeException format:@"Cannot set ScanLocation (%d) beyond NSScanner string length (%d)", pos, [[self string] length]];
+      |                                                                               ~~                                        ^~~
+      |                                                                               %lu                                       (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSScanner.m:907:126: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  907 |         [NSException raise:NSRangeException format:@"Cannot set ScanLocation (%d) beyond NSScanner string length (%d)", pos, [[self string] length]];
+      |                                                                                                                   ~~         ^~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                   %lu        (unsigned long)
+5 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSelfExpression.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSelfExpression.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSExpressionInternal.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSetExpression.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSetExpression.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSExpressionInternal.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSetExpression.m:12:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+2 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSet.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/callback.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/compat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:12:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/complete.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFastEnumerationEnumerator.h:2:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:538:66: warning: implicit conversion from 'unsigned long' to 'double' changes value from 18446744073709551615 to 18446744073709551616 [-Wimplicit-const-int-float-conversion]
+  538 |     return (CFHashCode)(integralHash + (CFHashCode)((d - dInt) * ULONG_MAX));
+      |                                                                ~ ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/limits.h:79:25: note: expanded from macro 'ULONG_MAX'
+   79 | #define ULONG_MAX       0xffffffffffffffffUL    /* max unsigned long */
+      |                         ^~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFastEnumerationEnumerator.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:604:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/Foundation.h:133:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSGeometry.h:266:21: warning: duplicate definition of category 'NSGeometryCoding' on interface 'NSCoder' [-Wobjc-duplicate-category-definition]
+  266 | @interface NSCoder (NSGeometryCoding)
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSCoderInternal.h:28:12: note: previous definition is here
+   28 | @interface NSCoder (NSGeometryCoding)
+      |            ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:67:92: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+   67 |             object = [coder decodeObjectForKey:[NSString stringWithFormat:@"NS.object.%d", index]];
+      |                                                                                       ~~   ^~~~~
+      |                                                                                       %lu  (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:118:95: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+  118 |                 [coder encodeObject:object forKey:[NSString stringWithFormat:@"NS.object.%d", idx]];
+      |                                                                                          ~~   ^~~
+      |                                                                                          %lu  (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:153:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=267 [-W#warnings]
+  153 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=267
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:197:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=265 [-W#warnings]
+  197 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=265
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:219:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=265 [-W#warnings]
+  219 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=265
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:254:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=265 [-W#warnings]
+  254 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=265
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:270:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=265 [-W#warnings]
+  270 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=265
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:302:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=265 [-W#warnings]
+  302 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=265
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:387:18: warning: designated initializer should only invoke a designated initializer on 'super' [-Wobjc-designated-initializers]
+  387 |     return [self initWithCapacity:0];
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:63:1: note: method marked as designated initializer of the class here
+   63 | - (instancetype)init
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSet.m:385:1: warning: designated initializer missing a 'super' call to a designated initializer of the super class [-Wobjc-designated-initializers]
+  385 | - (id)init
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:63:1: note: method marked as designated initializer of the class here
+   63 | - (instancetype)init
+      | ^
+14 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSortDescriptor.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSortDescriptor.m:13:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSpellCheckingResult.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSpellCheckingResult.m:10:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTextCheckingResultCoding.h:60:44: warning: receiver 'NSString' is a forward class and corresponding @interface may not exist [-Wreceiver-forward-class]
+   60 |     return [NSSet setWithObjects:primary, [NSString class], [NSNumber class], nil];
+      |                                            ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFBase.h:250:8: note: forward declaration of class here
+  250 | @class NSString;
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:104:1: note: method 'class' is used for the forward class
+  104 | + (Class)class OBJC_SWIFT_UNAVAILABLE("use 'aClass.self' instead");
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSpellCheckingResult.m:10:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTextCheckingResultCoding.h:60:13: warning: receiver 'NSSet' is a forward class and corresponding @interface may not exist [-Wreceiver-forward-class]
+   60 |     return [NSSet setWithObjects:primary, [NSString class], [NSNumber class], nil];
+      |             ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFBase.h:260:8: note: forward declaration of class here
+  260 | @class NSSet;
+      |        ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSpellCheckingResult.m:10:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTextCheckingResultCoding.h:60:19: warning: class method '+setWithObjects:' not found (return type defaults to 'id') [-Wobjc-method-access]
+   60 |     return [NSSet setWithObjects:primary, [NSString class], [NSNumber class], nil];
+      |                   ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSpellCheckingResult.m:13:17: warning: method definition for '_adjustRangesWithOffset:' not found [-Wincomplete-implementation]
+   13 | @implementation NSSpellCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSpellCheckingResult.h:10:1: note: method '_adjustRangesWithOffset:' declared here
+   10 | - (BOOL)_adjustRangesWithOffset:(NSInteger)offset;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSpellCheckingResult.m:13:17: warning: method definition for 'resultByAdjustingRangesWithOffset:' not found [-Wincomplete-implementation]
+   13 | @implementation NSSpellCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSpellCheckingResult.h:11:1: note: method 'resultByAdjustingRangesWithOffset:' declared here
+   11 | - (id)resultByAdjustingRangesWithOffset:(NSInteger)offset;
+      | ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/display.c.o
+5 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSString.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:18:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSStringInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:31:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeCheck.h:7:86: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+    7 |         [NSException raise:NSRangeException format:@"range {%d,%d} causes overflow", range.location, range.length];
+      |                                                             ~~                       ^~~~~~~~~~~~~~
+      |                                                             %lu                      (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeCheck.h:7:102: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+    7 |         [NSException raise:NSRangeException format:@"range {%d,%d} causes overflow", range.location, range.length];
+      |                                                                ~~                                    ^~~~~~~~~~~~
+      |                                                                %lu                                   (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeCheck.h:21:88: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+   21 |         [NSException raise:NSRangeException format:@"range {%d,%d} exceeds length %d", range.location, range.length, length];
+      |                                                             ~~                         ^~~~~~~~~~~~~~
+      |                                                             %lu                        (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeCheck.h:21:104: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+   21 |         [NSException raise:NSRangeException format:@"range {%d,%d} exceeds length %d", range.location, range.length, length];
+      |                                                                ~~                                      ^~~~~~~~~~~~
+      |                                                                %lu                                     (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeCheck.h:21:118: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+   21 |         [NSException raise:NSRangeException format:@"range {%d,%d} exceeds length %d", range.location, range.length, length];
+      |                                                                                   ~~                                 ^~~~~~
+      |                                                                                   %lu                                (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeCheck.h:35:88: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+   35 |         [NSException raise:NSRangeException format:@"range {%d,%d} exceeds length %d", range.location, range.length, length];
+      |                                                             ~~                         ^~~~~~~~~~~~~~
+      |                                                             %lu                        (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeCheck.h:35:104: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+   35 |         [NSException raise:NSRangeException format:@"range {%d,%d} exceeds length %d", range.location, range.length, length];
+      |                                                                ~~                                      ^~~~~~~~~~~~
+      |                                                                %lu                                     (unsigned long)
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSRangeCheck.h:35:118: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+   35 |         [NSException raise:NSRangeException format:@"range {%d,%d} exceeds length %d", range.location, range.length, length];
+      |                                                                                   ~~                                 ^~~~~~
+      |                                                                                   %lu                                (unsigned long)
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:32:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:538:66: warning: implicit conversion from 'unsigned long' to 'double' changes value from 18446744073709551615 to 18446744073709551616 [-Wimplicit-const-int-float-conversion]
+  538 |     return (CFHashCode)(integralHash + (CFHashCode)((d - dInt) * ULONG_MAX));
+      |                                                                ~ ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/limits.h:79:25: note: expanded from macro 'ULONG_MAX'
+   79 | #define ULONG_MAX       0xffffffffffffffffUL    /* max unsigned long */
+      |                         ^~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:604:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/Foundation.h:133:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSGeometry.h:266:21: warning: duplicate definition of category 'NSGeometryCoding' on interface 'NSCoder' [-Wobjc-duplicate-category-definition]
+  266 | @interface NSCoder (NSGeometryCoding)
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSCoderInternal.h:28:12: note: previous definition is here
+   28 | @interface NSCoder (NSGeometryCoding)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:451:1: warning: designated initializer missing a 'super' call to a designated initializer of the super class [-Wobjc-designated-initializers]
+  451 | - (id)init
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:63:1: note: method marked as designated initializer of the class here
+   63 | - (instancetype)init
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:504:61: warning: passing 'const char *' to parameter of type 'const UInt8 *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  504 |     return (id)CFStringCreateWithBytes(kCFAllocatorDefault, str, length, CFStringGetSystemEncoding(), false);
+      |                                                             ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFString.h:222:72: note: passing argument to parameter 'bytes' here
+  222 | CFStringRef CFStringCreateWithBytes(CFAllocatorRef alloc, const UInt8 *bytes, CFIndex numBytes, CFStringEncoding encoding, Boolean isExternalRepresentation);
+      |                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:514:67: warning: passing 'char *' to parameter of type 'const UInt8 *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  514 |     return (id)CFStringCreateWithBytesNoCopy(kCFAllocatorDefault, str, length, CFStringGetSystemEncoding(), false, freeBuffer ? kCFAllocatorMalloc : kCFAllocatorNull);
+      |                                                                   ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFString.h:253:78: note: passing argument to parameter 'bytes' here
+  253 | CFStringRef CFStringCreateWithBytesNoCopy(CFAllocatorRef alloc, const UInt8 *bytes, CFIndex numBytes, CFStringEncoding encoding, Boolean isExternalRepresentation, CFAllocatorRef contentsDeallocator);
+      |                                                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:564:71: warning: passing 'char *' to parameter of type 'const UInt8 *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  564 |     CFStringRef string = CFStringCreateWithBytes(kCFAllocatorDefault, str, length, CFStringGetSystemEncoding(), false);
+      |                                                                       ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFString.h:222:72: note: passing argument to parameter 'bytes' here
+  222 | CFStringRef CFStringCreateWithBytes(CFAllocatorRef alloc, const UInt8 *bytes, CFIndex numBytes, CFStringEncoding encoding, Boolean isExternalRepresentation);
+      |                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:606:71: warning: passing 'const char *' to parameter of type 'const UInt8 *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  606 |     CFStringRef string = CFStringCreateWithBytes(kCFAllocatorDefault, str, strlen(str), kCFStringEncodingUTF8, false);
+      |                                                                       ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFString.h:222:72: note: passing argument to parameter 'bytes' here
+  222 | CFStringRef CFStringCreateWithBytes(CFAllocatorRef alloc, const UInt8 *bytes, CFIndex numBytes, CFStringEncoding encoding, Boolean isExternalRepresentation);
+      |                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:639:1: warning: designated initializer missing a 'super' call to a designated initializer of the super class [-Wobjc-designated-initializers]
+  639 | - (id)init
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:63:1: note: method marked as designated initializer of the class here
+   63 | - (instancetype)init
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:535:17: warning: method definition for '_tryRetain' not found [-Wincomplete-implementation]
+  535 | @implementation NSPlaceholderMutableString
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSStringInternal.h:77:1: note: method '_tryRetain' declared here
+   77 | - (BOOL)_tryRetain;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:535:17: warning: method definition for '_isDeallocating' not found [-Wincomplete-implementation]
+  535 | @implementation NSPlaceholderMutableString
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSStringInternal.h:78:1: note: method '_isDeallocating' declared here
+   78 | - (BOOL)_isDeallocating;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:535:17: warning: method definition for 'autorelease' not found [-Wincomplete-implementation]
+  535 | @implementation NSPlaceholderMutableString
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSStringInternal.h:82:1: note: method 'autorelease' declared here
+   82 | - (id)autorelease;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:671:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=269 [-W#warnings]
+  671 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=269
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:2050:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=272 [-W#warnings]
+ 2050 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=272
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:1169:93: warning: comparison of different enumeration types ('NSComparisonResult' (aka 'enum NSComparisonResult') and 'enum CFComparisonResult') [-Wenum-compare]
+ 1169 |     return [self compare:str options:NSLiteralSearch range:NSMakeRange(0, len1) locale:nil] == kCFCompareEqualTo;
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:667:17: warning: method definition for 'init' not found [-Wincomplete-implementation]
+  667 | @implementation NSString (NSStringExtensionMethods)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSString.h:101:1: note: method 'init' declared here
+  101 | - (instancetype)init;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:667:17: warning: method definition for 'initWithCharactersNoCopy:length:deallocator:' not found [-Wincomplete-implementation]
+  667 | @implementation NSString (NSStringExtensionMethods)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSString.h:103:1: note: method 'initWithCharactersNoCopy:length:deallocator:' declared here
+  103 | - (instancetype)initWithCharactersNoCopy:(unichar *)chars length:(NSUInteger)len deallocator:(void (^)(unichar *, NSUInteger))deallocator;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:667:17: warning: method definition for 'initWithBytesNoCopy:length:encoding:deallocator:' not found [-Wincomplete-implementation]
+  667 | @implementation NSString (NSStringExtensionMethods)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSString.h:114:1: note: method 'initWithBytesNoCopy:length:encoding:deallocator:' declared here
+  114 | - (instancetype)initWithBytesNoCopy:(void *)bytes length:(NSUInteger)len encoding:(NSStringEncoding)encoding deallocator:(void (^)(void *, NSUInteger))deallocator;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:667:17: warning: method definition for 'hash' not found [-Wincomplete-implementation]
+  667 | @implementation NSString (NSStringExtensionMethods)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSString.h:172:1: note: method 'hash' declared here
+  172 | - (NSUInteger)hash;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:667:17: warning: method definition for 'getBytes:maxLength:usedLength:encoding:options:range:remainingRange:' not found [-Wincomplete-implementation]
+  667 | @implementation NSString (NSStringExtensionMethods)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSString.h:180:1: note: method 'getBytes:maxLength:usedLength:encoding:options:range:remainingRange:' declared here
+  180 | - (BOOL)getBytes:(void *)buffer maxLength:(NSUInteger)maxBufferCount usedLength:(NSUInteger *)usedBufferCount encoding:(NSStringEncoding)encoding options:(NSStringEncodingConversionOptions)options range:(NSRange)range remainingRange:(NSRangePointer)leftover;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:1788:49: warning: passing 'char[stackBufferSize]' to parameter of type 'const UInt8 *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1788 |             CFDataRef data = CFDataCreate(NULL, buffer, byteLength+1);
+      |                                                 ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFData.h:25:63: note: passing argument to parameter 'bytes' here
+   25 | CFDataRef CFDataCreate(CFAllocatorRef allocator, const UInt8 *bytes, CFIndex length);
+      |                                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:1789:25: warning: initializing 'const char *' with an expression of type 'const UInt8 *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1789 |             const char *bytes = CFDataGetBytePtr(data);
+      |                         ^       ~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:2477:17: warning: method definition for 'initWithCStringNoCopy:length:freeWhenDone:' not found [-Wincomplete-implementation]
+ 2477 | @implementation NSString (NSStringDeprecated)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSString.h:274:1: note: method 'initWithCStringNoCopy:length:freeWhenDone:' declared here
+  274 | - (id)initWithCStringNoCopy:(char *)bytes length:(NSUInteger)length freeWhenDone:(BOOL)freeBuffer;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:2477:17: warning: method definition for 'initWithCString:length:' not found [-Wincomplete-implementation]
+ 2477 | @implementation NSString (NSStringDeprecated)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSString.h:275:1: note: method 'initWithCString:length:' declared here
+  275 | - (id)initWithCString:(const char *)bytes length:(NSUInteger)length;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSString.m:2477:17: warning: method definition for 'initWithCString:' not found [-Wincomplete-implementation]
+ 2477 | @implementation NSString (NSStringDeprecated)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSString.h:276:1: note: method 'initWithCString:' declared here
+  276 | - (id)initWithCString:(const char *)bytes;
+      | ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/funmap.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/histexpand.c.o
+34 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSStringPredicateOperator.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSStringPredicateOperator.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSStringPredicateOperator.h:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateOperator.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSubqueryExpression.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/histfile.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSubqueryExpression.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSExpressionInternal.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSubqueryExpression.m:13:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+2 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSReplacementCheckingResult.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/history.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSReplacementCheckingResult.m:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTextCheckingResultCoding.h:60:13: warning: receiver 'NSSet' is a forward class and corresponding @interface may not exist [-Wreceiver-forward-class]
+   60 |     return [NSSet setWithObjects:primary, [NSString class], [NSNumber class], nil];
+      |             ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFBase.h:260:8: note: forward declaration of class here
+  260 | @class NSSet;
+      |        ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSReplacementCheckingResult.m:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTextCheckingResultCoding.h:60:19: warning: class method '+setWithObjects:' not found (return type defaults to 'id') [-Wobjc-method-access]
+   60 |     return [NSSet setWithObjects:primary, [NSString class], [NSNumber class], nil];
+      |                   ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSReplacementCheckingResult.m:14:17: warning: method definition for '_adjustRangesWithOffset:' not found [-Wincomplete-implementation]
+   14 | @implementation NSReplacementCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSReplacementCheckingResult.h:15:1: note: method '_adjustRangesWithOffset:' declared here
+   15 | - (BOOL)_adjustRangesWithOffset:(NSInteger)offset;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSReplacementCheckingResult.m:14:17: warning: method definition for 'resultByAdjustingRangesWithOffset:' not found [-Wincomplete-implementation]
+   14 | @implementation NSReplacementCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSReplacementCheckingResult.h:16:1: note: method 'resultByAdjustingRangesWithOffset:' declared here
+   16 | - (id)resultByAdjustingRangesWithOffset:(NSInteger)offset;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSReplacementCheckingResult.m:14:17: warning: method definition for 'description' not found [-Wincomplete-implementation]
+   14 | @implementation NSReplacementCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSReplacementCheckingResult.h:18:1: note: method 'description' declared here
+   18 | - (NSString *)description;
+      | ^
+5 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSubstringPredicateOperator.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/histsearch.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSubstringPredicateOperator.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSubstringPredicateOperator.h:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSStringPredicateOperator.h:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateOperator.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/input.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSymbolicExpression.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/isearch.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSSymbolicExpression.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSExpressionInternal.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTask.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTask.m:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/keymaps.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTask.m:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTask.m:510:26: warning: passing 'char **' to parameter of type 'const char **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  510 |                         cEnv = dupStringArray(*_NSGetEnviron(), SIZE_MAX);
+      |                                               ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTask.m:50:49: note: passing argument to parameter 'array' here
+   50 | static const char** dupStringArray(const char** array, size_t length) {
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTask.m:577:65: warning: passing 'const char **' to parameter of type 'char *const *' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  577 |                 int spawn_rc = posix_spawn(&_pid, cArgs[0], &actions, &attrs, cArgs, cEnv);
+      |                                                                               ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/spawn.h:63:17: note: passing argument to parameter '__argv' here
+   63 |     char *const __argv[__restrict],
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTask.m:577:72: warning: passing 'const char **' to parameter of type 'char *const *' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  577 |                 int spawn_rc = posix_spawn(&_pid, cArgs[0], &actions, &attrs, cArgs, cEnv);
+      |                                                                                      ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/spawn.h:64:17: note: passing argument to parameter '__envp' here
+   64 |     char *const __envp[__restrict]) __API_AVAILABLE(macos(10.5), ios(2.0)) __SPI_AVAILABLE(watchos(2.0), tvos(9.0), bridgeos(1.0));
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTask.m:559:4: warning: 'posix_spawn_file_actions_addchdir_np' is only available on macOS 10.15 or newer [-Wunguarded-availability-new]
+  559 |                         posix_spawn_file_actions_addchdir_np(&actions, cwd.fileSystemRepresentation);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/spawn.h:178:9: note: 'posix_spawn_file_actions_addchdir_np' has been marked as being introduced in macOS 10.15 here, but the deployment target is macOS 10.10.0
+  178 | int     posix_spawn_file_actions_addchdir_np(posix_spawn_file_actions_t *,
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTask.m:559:4: note: enclose 'posix_spawn_file_actions_addchdir_np' in an @available check to silence this warning
+  559 |                         posix_spawn_file_actions_addchdir_np(&actions, cwd.fileSystemRepresentation);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                         
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/kill.c.o
+6 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTernaryExpression.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/macro.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/mbutil.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTernaryExpression.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSExpressionInternal.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTernaryExpression.m:13:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+2 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTextCheckingResult.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/misc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTextCheckingResult.m:31:17: warning: method 'encodeWithCoder:' in protocol 'NSCoding' not implemented [-Wprotocol]
+   31 | @implementation NSTextCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSObject.h:22:1: note: method 'encodeWithCoder:' declared here
+   22 | - (void)encodeWithCoder:(NSCoder *)aCoder;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTextCheckingResult.m:31:17: warning: method 'initWithCoder:' in protocol 'NSCoding' not implemented [-Wprotocol]
+   31 | @implementation NSTextCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSObject.h:23:1: note: method 'initWithCoder:' declared here
+   23 | - (id)initWithCoder:(NSCoder *)aDecoder;
+      | ^
+2 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSThread.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/nls.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/parens.c.o
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTimer.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/readline.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTimer.m:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTimeZone.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/rltty.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTimeZone.m:14:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTokenMatchingPredicateOperator.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/savestring.c.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/search.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTokenMatchingPredicateOperator.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTokenMatchingPredicateOperator.h:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSStringPredicateOperator.h:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateOperator.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/signals.c.o
+1 warning generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTransitInformationCheckingResult.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTransitInformationCheckingResult.m:16:17: warning: method definition for '_adjustRangesWithOffset:' not found [-Wincomplete-implementation]
+   16 | @implementation NSTransitInformationCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTransitInformationCheckingResult.h:13:1: note: method '_adjustRangesWithOffset:' declared here
+   13 | - (BOOL)_adjustRangesWithOffset:(NSInteger)offset;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTransitInformationCheckingResult.m:16:17: warning: method definition for 'resultByAdjustingRangesWithOffset:' not found [-Wincomplete-implementation]
+   16 | @implementation NSTransitInformationCheckingResult
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTransitInformationCheckingResult.h:14:1: note: method 'resultByAdjustingRangesWithOffset:' declared here
+   14 | - (id)resultByAdjustingRangesWithOffset:(NSInteger)offset;
+      | ^
+2 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTruePredicate.m.o
+[ 25%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/terminal.c.o
+[ 26%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/text.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSTruePredicate.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 26%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUbiquitousKeyValueStore.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUbiquitousKeyValueStore.m:9:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 26%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUndoGroup.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUndoGroup.m:82:45: warning: format specifies type 'unsigned long' but the argument has type 'NSUndoGroup *' [-Wformat]
+   81 |             stringWithFormat: @"<%@[0x%lx] parentGroup: %@, %d invocations>",
+      |                                       ~~~
+      |                                       %@
+   82 |                               [self class], self, _parentGroup,
+      |                                             ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUndoGroup.m:83:31: warning: values of type 'NSUInteger' should not be used as format arguments; add an explicit cast to 'unsigned long' instead [-Wformat]
+   81 |             stringWithFormat: @"<%@[0x%lx] parentGroup: %@, %d invocations>",
+      |                                                             ~~
+      |                                                             %lu
+   82 |                               [self class], self, _parentGroup,
+   83 |                               [_invocations count]];
+      |                               ^~~~~~~~~~~~~~~~~~~~
+      |                               (unsigned long)
+2 warnings generated.
+[ 26%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUndoManager.m.o
+[ 26%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/tilde.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUndoManager.m:357:40: warning: instance method '-numberOfArguments' not found (return type defaults to 'id') [-Wobjc-method-access]
+  357 |     if (signature == nil || [signature numberOfArguments] < 3)
+      |                                        ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:13:18: note: receiver is instance of class declared here
+   13 | @class NSString, NSMethodSignature, NSInvocation;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUndoManager.m:357:59: warning: ordered comparison between pointer and integer ('id' and 'int')
+  357 |     if (signature == nil || [signature numberOfArguments] < 3)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUndoManager.m:358:22: warning: receiver 'NSMethodSignature' is a forward class and corresponding @interface may not exist [-Wreceiver-forward-class]
+  358 |         signature = [NSMethodSignature signatureWithObjCTypes: "v@:@"];
+      |                      ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:13:18: note: forward declaration of class here
+   13 | @class NSString, NSMethodSignature, NSInvocation;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUndoManager.m:358:40: warning: class method '+signatureWithObjCTypes:' not found (return type defaults to 'id') [-Wobjc-method-access]
+  358 |         signature = [NSMethodSignature signatureWithObjCTypes: "v@:@"];
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUndoManager.m:361:40: warning: instance method '-initWithMethodSignature:' not found (return type defaults to 'id') [-Wobjc-method-access]
+  361 |     invocation = [[NSInvocation alloc] initWithMethodSignature: signature];
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSInvocation.h:5:12: note: receiver is instance of class declared here
+    5 | @interface NSInvocation : NSObject
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUndoManager.m:53:17: warning: method definition for 'registerUndoWithTarget:handler:' not found [-Wincomplete-implementation]
+   53 | @implementation NSUndoManager
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSUndoManager.h:86:1: note: method 'registerUndoWithTarget:handler:' declared here
+   86 | - (void) registerUndoWithTarget: (id) target
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUndoManager.m:553:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  553 | - (void) registerUndoWithTarget: (id) target
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSUndoManager.h:86:1: note: method 'registerUndoWithTarget:handler:' declared here
+   86 | - (void) registerUndoWithTarget: (id) target
+      | ^
+[ 26%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/undo.c.o
+7 warnings generated.
+[ 26%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUserActivity.m.o
+[ 26%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/util.c.o
+[ 26%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUserDefaults.m.o
+[ 26%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/vi_keymap.c.o
+[ 26%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/vi_mode.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUserDefaults.m:9:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:538:66: warning: implicit conversion from 'unsigned long' to 'double' changes value from 18446744073709551615 to 18446744073709551616 [-Wimplicit-const-int-float-conversion]
+  538 |     return (CFHashCode)(integralHash + (CFHashCode)((d - dInt) * ULONG_MAX));
+      |                                                                ~ ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/limits.h:79:25: note: expanded from macro 'ULONG_MAX'
+   79 | #define ULONG_MAX       0xffffffffffffffffUL    /* max unsigned long */
+      |                         ^~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUserDefaults.m:9:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:604:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/Foundation.h:38:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUserDefaults.m:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUserDefaults.m:70:18: warning: designated initializer should only invoke a designated initializer on 'super' [-Wobjc-designated-initializers]
+   70 |     return [self initWithSuiteName: nil];
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:63:1: note: method marked as designated initializer of the class here
+   63 | - (instancetype)init
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUserDefaults.m:47:17: warning: method definition for 'objectIsForcedForKey:' not found [-Wincomplete-implementation]
+   47 | @implementation NSUserDefaults (NSUserDefaults)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSUserDefaults.h:68:1: note: method 'objectIsForcedForKey:' declared here
+   68 | - (BOOL)objectIsForcedForKey:(NSString *)key;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUserDefaults.m:47:17: warning: method definition for 'objectIsForcedForKey:inDomain:' not found [-Wincomplete-implementation]
+   47 | @implementation NSUserDefaults (NSUserDefaults)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSUserDefaults.h:69:1: note: method 'objectIsForcedForKey:inDomain:' declared here
+   69 | - (BOOL)objectIsForcedForKey:(NSString *)key inDomain:(NSString *)domain;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUserDefaults.m:531:2: warning: TODO https://code.google.com/p/apportable/issues/detail?id=253 [-W#warnings]
+  531 | #warning TODO https://code.google.com/p/apportable/issues/detail?id=253
+      |  ^
+7 warnings generated.
+[ 26%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSURLComponents.m.o
+[ 26%] Building C object src/external/bash/CMakeFiles/bash_readline.dir/bash-3.2/lib/readline/xmalloc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:278:57: warning: '_kCFURLComponentsNameKey' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  278 |             initWithName:[pair objectForKey:(NSString *)_kCFURLComponentsNameKey]
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFURLComponents.h:110:29: note: '_kCFURLComponentsNameKey' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+  110 | CF_EXPORT const CFStringRef _kCFURLComponentsNameKey _CF_URL_COMPONENTS_API_AVAILABLE(macos(10.13), ios(11.0), watchos(4.0), tvos(11.0));
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:278:57: note: enclose '_kCFURLComponentsNameKey' in an @available check to silence this warning
+  277 |         [items addObject:[[[NSURLQueryItem alloc]
+  278 |             initWithName:[pair objectForKey:(NSString *)_kCFURLComponentsNameKey]
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~
+  279 |             value:[pair objectForKey:(NSString *)_kCFURLComponentsValueKey]] autorelease]];
+      |                                                                                            
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:279:50: warning: '_kCFURLComponentsValueKey' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  279 |             value:[pair objectForKey:(NSString *)_kCFURLComponentsValueKey]] autorelease]];
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFURLComponents.h:111:29: note: '_kCFURLComponentsValueKey' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+  111 | CF_EXPORT const CFStringRef _kCFURLComponentsValueKey _CF_URL_COMPONENTS_API_AVAILABLE(macos(10.13), ios(11.0), watchos(4.0), tvos(11.0));
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:279:50: note: enclose '_kCFURLComponentsValueKey' in an @available check to silence this warning
+  277 |         [items addObject:[[[NSURLQueryItem alloc]
+  278 |             initWithName:[pair objectForKey:(NSString *)_kCFURLComponentsNameKey]
+  279 |             value:[pair objectForKey:(NSString *)_kCFURLComponentsValueKey]] autorelease]];
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~                 
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:301:34: warning: '_CFURLComponentsCopyPercentEncodedQueryItems' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  301 |     NSArray *pairs = [(NSArray *)_CFURLComponentsCopyPercentEncodedQueryItems(_components) autorelease];
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFURLComponents.h:116:32: note: '_CFURLComponentsCopyPercentEncodedQueryItems' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+  116 | CF_EXPORT _Nullable CFArrayRef _CFURLComponentsCopyPercentEncodedQueryItems(CFURLComponentsRef components) _CF_URL_COMPONENTS_API_AVAILABLE(macos(10.13), ios(11.0), watchos(4.0), tvos(11.0));
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:301:34: note: enclose '_CFURLComponentsCopyPercentEncodedQueryItems' in an @available check to silence this warning
+  301 |     NSArray *pairs = [(NSArray *)_CFURLComponentsCopyPercentEncodedQueryItems(_components) autorelease];
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  302 |     if (!pairs) return nil;
+  303 |     NSMutableArray *items = [NSMutableArray arrayWithCapacity:[pairs count]];
+  304 |     for (NSDictionary *pair in pairs) {
+  305 |         [items addObject:[[[NSURLQueryItem alloc]
+  306 |             initWithName:[pair objectForKey:(NSString *)_kCFURLComponentsNameKey]
+  307 |             value:[pair objectForKey:(NSString *)_kCFURLComponentsValueKey]] autorelease]];
+  308 |     }
+      |      
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:306:57: warning: '_kCFURLComponentsNameKey' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  306 |             initWithName:[pair objectForKey:(NSString *)_kCFURLComponentsNameKey]
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFURLComponents.h:110:29: note: '_kCFURLComponentsNameKey' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+  110 | CF_EXPORT const CFStringRef _kCFURLComponentsNameKey _CF_URL_COMPONENTS_API_AVAILABLE(macos(10.13), ios(11.0), watchos(4.0), tvos(11.0));
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:306:57: note: enclose '_kCFURLComponentsNameKey' in an @available check to silence this warning
+  305 |         [items addObject:[[[NSURLQueryItem alloc]
+  306 |             initWithName:[pair objectForKey:(NSString *)_kCFURLComponentsNameKey]
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~
+  307 |             value:[pair objectForKey:(NSString *)_kCFURLComponentsValueKey]] autorelease]];
+      |                                                                                            
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:307:50: warning: '_kCFURLComponentsValueKey' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  307 |             value:[pair objectForKey:(NSString *)_kCFURLComponentsValueKey]] autorelease]];
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFURLComponents.h:111:29: note: '_kCFURLComponentsValueKey' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+  111 | CF_EXPORT const CFStringRef _kCFURLComponentsValueKey _CF_URL_COMPONENTS_API_AVAILABLE(macos(10.13), ios(11.0), watchos(4.0), tvos(11.0));
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:307:50: note: enclose '_kCFURLComponentsValueKey' in an @available check to silence this warning
+  305 |         [items addObject:[[[NSURLQueryItem alloc]
+  306 |             initWithName:[pair objectForKey:(NSString *)_kCFURLComponentsNameKey]
+  307 |             value:[pair objectForKey:(NSString *)_kCFURLComponentsValueKey]] autorelease]];
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~                 
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:324:10: warning: '_CFURLComponentsSetPercentEncodedQueryItems' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  324 |     if (!_CFURLComponentsSetPercentEncodedQueryItems(_components, (CFArrayRef)names, (CFArrayRef)values))
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFURLComponents.h:117:19: note: '_CFURLComponentsSetPercentEncodedQueryItems' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+  117 | CF_EXPORT Boolean _CFURLComponentsSetPercentEncodedQueryItems(CFURLComponentsRef components, CFArrayRef names, CFArrayRef values) _CF_URL_COMPONENTS_API_AVAILABLE(macos(10.13), ios(11.0), watchos(4.0), tvos(11.0));
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURLComponents.m:324:10: note: enclose '_CFURLComponentsSetPercentEncodedQueryItems' in an @available check to silence this warning
+  324 |     if (!_CFURLComponentsSetPercentEncodedQueryItems(_components, (CFArrayRef)names, (CFArrayRef)values))
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  325 |         [NSException raise:NSInvalidArgumentException format:@"invalid percent-encoded query item"];
+      |                                                                                                     
+6 warnings generated.
+[ 26%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSURLError.m.o
+[ 26%] Linking C static library libbash_readline.a
+[ 26%] Built target bash_readline
+[ 26%] Giving libswiftAVFoundation.dylib absolute dependency paths
+[ 26%] Giving libswiftAccelerate.dylib absolute dependency paths
+[ 26%] Giving libswiftCloudKit.dylib absolute dependency paths
+[ 26%] Giving libswiftContacts.dylib absolute dependency paths
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSStreamConstants.m.o
+[ 27%] Giving libswiftCoreImage.dylib absolute dependency paths
+[ 27%] Giving libswiftCoreLocation.dylib absolute dependency paths
+[ 27%] Giving libswiftCoreMedia.dylib absolute dependency paths
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSURL.m.o
+[ 27%] Giving libswiftCryptoTokenKit.dylib absolute dependency paths
+[ 27%] Giving libswiftGLKit.dylib absolute dependency paths
+[ 27%] Giving libswiftGameplayKit.dylib absolute dependency paths
+[ 27%] Giving libswiftIntents.dylib absolute dependency paths
+[ 27%] Giving libswiftMapKit.dylib absolute dependency paths
+[ 27%] Giving libswiftMetal.dylib absolute dependency paths
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURL.m:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURL.m:15:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:538:66: warning: implicit conversion from 'unsigned long' to 'double' changes value from 18446744073709551615 to 18446744073709551616 [-Wimplicit-const-int-float-conversion]
+  538 |     return (CFHashCode)(integralHash + (CFHashCode)((d - dInt) * ULONG_MAX));
+      |                                                                ~ ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/limits.h:79:25: note: expanded from macro 'ULONG_MAX'
+   79 | #define ULONG_MAX       0xffffffffffffffffUL    /* max unsigned long */
+      |                         ^~~~~~~~~~~~~~~~~~~~
+[ 27%] Giving libswiftMetalKit.dylib absolute dependency paths
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURL.m:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:604:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/Foundation.h:38:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+[ 27%] Giving libswiftModelIO.dylib absolute dependency paths
+[ 27%] Giving libswiftNaturalLanguage.dylib absolute dependency paths
+[ 27%] Giving libswiftOpenCL.dylib absolute dependency paths
+[ 27%] Giving libswiftPhotos.dylib absolute dependency paths
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURL.m:162:108: warning: passing 'const char *' to parameter of type 'const UInt8 *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  162 |             _reserved = (void *)CFURLCreateFromFileSystemRepresentationRelativeToBase(kCFAllocatorDefault, path, strlen(path), isDir, (CFURLRef)baseURL);
+      |                                                                                                            ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFURL.h:108:103: note: passing argument to parameter 'buffer' here
+  108 | CFURLRef CFURLCreateFromFileSystemRepresentationRelativeToBase(CFAllocatorRef allocator, const UInt8 *buffer, CFIndex bufLen, Boolean isDirectory, CFURLRef baseURL);
+      |                                                                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURL.m:94:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+   94 | - (id)initFileURLWithPath:(NSString *)path isDirectory:(BOOL)isDir relativeToURL:(NSURL *)baseURL
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSURL.h:208:1: note: method 'initFileURLWithPath:isDirectory:relativeToURL:' declared here
+  208 | - (instancetype)initFileURLWithPath:(NSString *)path isDirectory:(BOOL)isDir relativeToURL:(NSURL *)baseURL;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURL.m:123:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  123 | - (id)initFileURLWithPath:(NSString *)path relativeToURL:(NSURL *)baseURL
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSURL.h:209:1: note: method 'initFileURLWithPath:relativeToURL:' declared here
+  209 | - (instancetype)initFileURLWithPath:(NSString *)path relativeToURL:(NSURL *)baseURL;
+      | ^
+[ 27%] Giving libswiftQuartzCore.dylib absolute dependency paths
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSURL.m:886:66: warning: passing 'char *' to parameter of type 'UInt8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  886 |     return CFURLGetFileSystemRepresentation([self _cfurl], true, buffer, maxBufferLength);
+      |                                                                  ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFURL.h:118:91: note: passing argument to parameter 'buffer' here
+  118 | Boolean CFURLGetFileSystemRepresentation(CFURLRef url, Boolean resolveAgainstBase, UInt8 *buffer, CFIndex maxBufLen);
+      |                                                                                           ^
+[ 27%] Giving libswiftSafariServices.dylib absolute dependency paths
+[ 27%] Giving libswiftSceneKit.dylib absolute dependency paths
+[ 27%] Giving libswiftSpriteKit.dylib absolute dependency paths
+[ 27%] Giving libswiftVision.dylib absolute dependency paths
+[ 27%] Giving libswiftXCTest.dylib absolute dependency paths
+7 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUUID.m.o
+[ 27%] Giving libswift_Builtin_float.dylib absolute dependency paths
+[ 27%] Giving libswiftsimd.dylib absolute dependency paths
+[ 27%] Built target swift_prebuilt_rewritten
+[ 27%] Building C object src/external/lzfse/CMakeFiles/lzfse.dir/src/lzfse_decode.c.o
+[ 27%] Building C object src/external/lzfse/CMakeFiles/lzfse.dir/src/lzfse_decode_base.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUUID.m:12:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUUID.m:87:17: warning: initializing 'const char *' with an expression of type 'const uint8_t *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+   87 |     const char *uuidBytes = [aDecoder decodeBytesForKey:NSUUIDBytesKey returnedLength:&decodedLength];
+      |                 ^           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUUID.m:90:40: warning: sending 'const char *' to parameter of type 'const unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+   90 |         return [self initWithUUIDBytes:uuidBytes];
+      |                                        ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSUUID.h:16:60: note: passing argument to parameter 'bytes' here
+   16 | - (FOUNDATION_INSTANCETYPE)initWithUUIDBytes:(const uuid_t)bytes;
+      |                                                            ^
+3 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSValue.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSValue.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSValueInternal.h:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+[ 27%] Building C object src/external/lzfse/CMakeFiles/lzfse.dir/src/lzfse_encode.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSValue.m:18:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:538:66: warning: implicit conversion from 'unsigned long' to 'double' changes value from 18446744073709551615 to 18446744073709551616 [-Wimplicit-const-int-float-conversion]
+  538 |     return (CFHashCode)(integralHash + (CFHashCode)((d - dInt) * ULONG_MAX));
+      |                                                                ~ ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/limits.h:79:25: note: expanded from macro 'ULONG_MAX'
+   79 | #define ULONG_MAX       0xffffffffffffffffUL    /* max unsigned long */
+      |                         ^~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSValue.m:18:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:604:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/Foundation.h:38:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+[ 27%] Building C object src/external/lzfse/CMakeFiles/lzfse.dir/src/lzfse_encode_base.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSValue.m:18:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:604:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/Foundation.h:133:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSGeometry.h:266:21: warning: duplicate definition of category 'NSGeometryCoding' on interface 'NSCoder' [-Wobjc-duplicate-category-definition]
+  266 | @interface NSCoder (NSGeometryCoding)
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSCoderInternal.h:28:12: note: previous definition is here
+   28 | @interface NSCoder (NSGeometryCoding)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSValue.m:180:41: warning: passing 'const char *' to parameter of type 'const uint8_t *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  180 |     return CFStringHashISOLatin1CString(type->name, strlen(type->name));
+      |                                         ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:376:66: note: passing argument to parameter 'bytes' here
+  376 | CF_EXPORT CFHashCode CFStringHashISOLatin1CString(const uint8_t *bytes, CFIndex len);
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSValue.m:682:17: warning: enumeration value 'NSOffsetType' not handled in switch [-Wswitch]
+  682 |         switch (_specialFlags)
+      |                 ^~~~~~~~~~~~~
+6 warnings generated.
+[ 27%] Building C object src/external/lzfse/CMakeFiles/lzfse.dir/src/lzfse_fse.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSValueTransformer.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSValueTransformer.m:14:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+[ 27%] Building C object src/external/lzfse/CMakeFiles/lzfse.dir/src/lzvn_decode_base.c.o
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSVariableAssignmentExpression.m.o
+[ 27%] Building C object src/external/lzfse/CMakeFiles/lzfse.dir/src/lzvn_encode_base.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSVariableAssignmentExpression.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSExpressionInternal.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSVariableAssignmentExpression.m:13:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+2 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSVariableExpression.m.o
+[ 27%] Linking C static library liblzfse.a
+[ 27%] Built target lzfse
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_heimcred.dir/lib/heimcred/client.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSVariableExpression.m:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSExpressionInternal.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPredicateInternal.h:2:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSWebKitSupport.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLDocument.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_heimcred.dir/lib/heimcred/common.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLDTD.m.o
+[ 27%] Linking C static library libheim_heimcred.a
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLDTDNode.m.o
+[ 27%] Built target heim_heimcred
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/add_et_list.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLElement.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLNode.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/addr_families.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLParser.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXMLParser.m:55:17: warning: method definition for 'initWithContentsofURL:' not found [-Wincomplete-implementation]
+   55 | @implementation NSXMLParser
+      |                 ^

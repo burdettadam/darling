@@ -6,6 +6,7 @@ Hashes detect changes between those steps; they do not attest who built a file.
 """
 import argparse
 import hashlib
+from itertools import chain
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -13,21 +14,100 @@ import subprocess
 import sys
 
 
+# Guest load commands reachable from sudo, libsudo_util and sudoers.so.
+# check-sudo-parser-link.py --sudoers checks this list against the build.
+# Keep receipt verification independent of LLVM and of the files being verified.
+GUEST_DYLIBS = (
+    '/usr/lib/libSystem.B.dylib',
+    '/usr/lib/libc++.1.dylib',
+    '/usr/lib/libc++abi.dylib',
+    '/usr/lib/libcrypto.46.dylib',
+    '/usr/lib/libobjc.A.dylib',
+    '/usr/lib/libpam.2.dylib',
+    '/usr/lib/libresolv.9.dylib',
+    '/usr/lib/libssl.48.dylib',
+    '/usr/lib/libutil1.0.dylib',
+    '/usr/lib/libz.1.dylib',
+    '/usr/lib/system/libcache.dylib',
+    '/usr/lib/system/libcommonCrypto.dylib',
+    '/usr/lib/system/libcompiler_rt.dylib',
+    '/usr/lib/system/libcopyfile.dylib',
+    '/usr/lib/system/libcorecrypto.dylib',
+    '/usr/lib/system/libdispatch.dylib',
+    '/usr/lib/system/libdyld.dylib',
+    '/usr/lib/system/libkeymgr.dylib',
+    '/usr/lib/system/liblaunch.dylib',
+    '/usr/lib/system/libmacho.dylib',
+    '/usr/lib/system/libquarantine.dylib',
+    '/usr/lib/system/libremovefile.dylib',
+    '/usr/lib/system/libsystem_asl.dylib',
+    '/usr/lib/system/libsystem_blocks.dylib',
+    '/usr/lib/system/libsystem_c.dylib',
+    '/usr/lib/system/libsystem_configuration.dylib',
+    '/usr/lib/system/libsystem_coreservices.dylib',
+    '/usr/lib/system/libsystem_coretls.dylib',
+    '/usr/lib/system/libsystem_darwin.dylib',
+    '/usr/lib/system/libsystem_dnssd.dylib',
+    '/usr/lib/system/libsystem_duct.dylib',
+    '/usr/lib/system/libsystem_eligibility.dylib',
+    '/usr/lib/system/libsystem_featureflags.dylib',
+    '/usr/lib/system/libsystem_info.dylib',
+    '/usr/lib/system/libsystem_kernel.dylib',
+    '/usr/lib/system/libsystem_m.dylib',
+    '/usr/lib/system/libsystem_malloc.dylib',
+    '/usr/lib/system/libsystem_networkextension.dylib',
+    '/usr/lib/system/libsystem_notify.dylib',
+    '/usr/lib/system/libsystem_platform.dylib',
+    '/usr/lib/system/libsystem_pthread.dylib',
+    '/usr/lib/system/libsystem_sandbox.dylib',
+    '/usr/lib/system/libsystem_trace.dylib',
+    '/usr/lib/system/libunwind.dylib',
+    '/usr/lib/system/libxpc.dylib',
+)
+
+# The pinned /bin/sh also loads libSystem (above) and this terminal library.
+SHELL_CURSES = '/usr/lib/libncurses.5.4.dylib'
+
+# DarlingServer starts launchd and the launcher waits for shellspawn before
+# the runner can reach the shell. STATE_READ uses cat and stat to record the
+# prefix state that must survive the upgrade and rollback.
+STARTUP_LIBRARIES = {
+    '/sbin/launchd': ('/usr/lib/libSystem.B.dylib', '/usr/lib/libbsm.0.dylib'),
+    '/bin/launchctl': ('/usr/lib/system/libxpc.dylib',
+                       '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation',
+                       '/usr/lib/libedit.3.dylib', '/usr/lib/libSystem.B.dylib'),
+    '/usr/libexec/shellspawn': ('/usr/lib/libSystem.B.dylib',),
+    '/bin/sh': ('/usr/lib/libSystem.B.dylib', SHELL_CURSES),
+    '/usr/bin/id': ('/usr/lib/libSystem.B.dylib',),
+    '/bin/cat': ('/usr/lib/libSystem.B.dylib',),
+    '/usr/bin/stat': ('/usr/lib/libSystem.B.dylib',),
+}
+
+# CoreFoundation loads ICU transitively. Keep startup-only libraries out of
+# the sudo-only link check and out of launchctl's direct load list.
+GUEST_LIBRARIES = tuple(dict.fromkeys(chain(GUEST_DYLIBS, *STARTUP_LIBRARIES.values(),
+                                          ('/usr/lib/libicucore.A.dylib',))))
+
+# src/shellspawn installs this job verbatim alongside the executable.
+SHELLSPAWN_SOURCE = Path(__file__).resolve().parents[2] / 'src/shellspawn/org.darlinghq.shellspawn.plist'
+SHELLSPAWN_PLIST = '/System/Library/LaunchDaemons/' + SHELLSPAWN_SOURCE.name
+
 RUNTIME_FILES = (
     'bin/darling',
     'bin/darlingserver',
-    'libexec/darling/bin/sh',
+    'libexec/darling' + SHELLSPAWN_PLIST,
+    *('libexec/darling' + name for name in STARTUP_LIBRARIES),
     'libexec/darling/usr/libexec/darling/mldr',
     'libexec/darling/usr/lib/dyld',
-    'libexec/darling/usr/lib/libSystem.B.dylib',
-    'libexec/darling/usr/lib/system/libsystem_kernel.dylib',
-    'libexec/darling/usr/lib/system/libsystem_c.dylib',
-    'libexec/darling/usr/lib/libutil1.0.dylib',
-    'libexec/darling/usr/lib/libpam.2.dylib',
-    'libexec/darling/usr/lib/libssl.48.dylib',
-    'libexec/darling/usr/lib/libcrypto.46.dylib',
+    *('libexec/darling' + name for name in GUEST_LIBRARIES),
     'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld',
 )
+
+
+def check_shellspawn_plist(sha256, *other_hashes):
+    expected = hashlib.sha256(SHELLSPAWN_SOURCE.read_bytes()).hexdigest()
+    if any(value != expected for value in (sha256, *other_hashes)):
+        raise ValueError('Guest service differs from the source definition: ' + SHELLSPAWN_PLIST)
 
 
 def git(directory, *args):
@@ -120,6 +200,10 @@ def main():
             raise ValueError('Receipt omits required runtime files')
         actual = record(args, expected['darling']['commit'], expected['sudo']['commit'], files)
         if actual != expected:
+            changed = [name for name in sorted(RUNTIME_FILES)
+                       if actual['runtime']['files'][name] != files[name]]
+            if changed:
+                raise ValueError('Runtime hash mismatch for ' + ', '.join(changed))
             raise ValueError('Source or installed runtime differs from the build receipt')
         print('Verified source revisions, recursive gitlinks, and installed runtime hashes')
 

@@ -1,0 +1,19 @@
+test_both_native_clients_and_same_uid_observer_remain_unprivileged (__main__.ActualServerEvidence.test_both_native_clients_and_same_uid_observer_remain_unprivileged) ... ok
+test_build_keeps_large_original_and_bounded_packaged_stages_distinct (__main__.ActualServerEvidence.test_build_keeps_large_original_and_bounded_packaged_stages_distinct) ... ok
+test_coherent_substituted_build_cannot_match_the_host_binding (__main__.ActualServerEvidence.test_coherent_substituted_build_cannot_match_the_host_binding) ... ok
+test_complete_synthetic_model_only_checks_the_verifier (__main__.ActualServerEvidence.test_complete_synthetic_model_only_checks_the_verifier) ... ok
+test_descriptor_roles_cannot_alias_replace_or_hide_extra_handles (__main__.ActualServerEvidence.test_descriptor_roles_cannot_alias_replace_or_hide_extra_handles) ... ok
+test_empty_legacy_lower_cannot_reexpose_the_private_projection (__main__.ActualServerEvidence.test_empty_legacy_lower_cannot_reexpose_the_private_projection) ... ok
+test_every_cleanup_claim_and_exact_child_retirement_is_required (__main__.ActualServerEvidence.test_every_cleanup_claim_and_exact_child_retirement_is_required) ... ok
+test_every_native_runtime_observation_is_required (__main__.ActualServerEvidence.test_every_native_runtime_observation_is_required) ... ok
+test_gc_is_bound_to_selected_digest_and_live_then_retired_owner (__main__.ActualServerEvidence.test_gc_is_bound_to_selected_digest_and_live_then_retired_owner) ... ok
+test_native_transport_does_not_qualify_public_guest_io (__main__.ActualServerEvidence.test_native_transport_does_not_qualify_public_guest_io) ... ok
+test_original_child_pidfd_and_native_process_must_agree (__main__.ActualServerEvidence.test_original_child_pidfd_and_native_process_must_agree) ... ok
+test_qualification_cannot_be_promoted_or_replaced_by_integer_booleans (__main__.ActualServerEvidence.test_qualification_cannot_be_promoted_or_replaced_by_integer_booleans) ... ok
+test_readonly_protocol_bounds_and_version_are_exact (__main__.ActualServerEvidence.test_readonly_protocol_bounds_and_version_are_exact) ... ok
+test_readonly_transport_cannot_be_missing_or_partially_observed (__main__.ActualServerEvidence.test_readonly_transport_cannot_be_missing_or_partially_observed) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.037s
+
+OK

@@ -5,6 +5,10 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#define DARLING_ELFCALLS_HAS_ARM64_GUEST_HWCAP 1
+#define DARLING_ELFCALLS_HAS_NATIVE_FORK_HANDLE 1
+#define MLDR_SELECTED_RUNTIME_ROOT_CONTRACT UINT64_C(0x4453524f4f540001)
+
 struct darling_thread_create_callbacks {
 	unsigned int (*thread_self_trap)(void);
 	void (*thread_set_tsd_base)(void*, int);
@@ -85,6 +89,72 @@ struct elf_calls
 	// reinitialize mldr's locks before the child closes the parent's descriptors
 	// through the socket bitmap.
 	void (*postfork_child)(void);
+
+	// Frees `ptr` and returns 1 when it is a block of the host heap that the
+	// host libraries a 32-bit guest calls allocate from (below 4 GiB, see
+	// emu/emu_lowheap32.h); returns 0 and leaves `ptr` alone otherwise. For a
+	// Darwin free() given a pointer that no malloc zone owns: a block a host
+	// library allocated for its caller to release, such as jpeg_mem_dest's
+	// buffer. NULL when this mldr runs no such guest.
+	int (*free_host_block)(void* ptr);
+
+	// For a 32-bit x86 guest whose code runs in the processor's compatibility
+	// mode inside this 64-bit mldr (emu/emu_compat32.h): makes the guest's
+	// Linux syscall `nr` (its i386 number) that changes how signals are
+	// handled, rt_sigaction, rt_sigprocmask or sigaltstack, with that syscall's
+	// arguments. mldr keeps the guest's handlers and alternate signal stack, so
+	// these must not reach the kernel. Returns what the syscall would: a
+	// negative errno on failure. NULL when the guest's syscalls go to the
+	// kernel as they are.
+	long (*linux_signal_syscall)(int nr, long a1, long a2, long a3, long a4);
+
+	// Native selected startup extends the fixed upstream callback prefix.
+	// Consumers require both the advertised complete size and this contract
+	// tag before calling the Server-admitted runtime-root accessor. Emulated
+	// tables do not expose this extension.
+	uint64_t selected_runtime_root_contract;
+	const char* (*selected_runtime_root)(void);
+
+	// Keep the old emulated ARM64 guest_hwcap slot empty on native hosts.
+	// Both fork callbacks require a table large enough for the complete pair.
+	uint64_t (*reserved_guest_hwcap)(unsigned int word);
+	int (*native_fork_with_child_handle)(int* parent_channel);
+	int (*native_fork_child_pidfd)(int parent_channel);
+	int (*native_fork_cancel_child_handle)(int parent_channel);
+	// Selected native startup keeps its two inherited child channels outside
+	// the Server-authored guest environment. Transfer them once to libkernel.
+	int (*selected_fork_channels)(int fds[2]);
 };
+
+// Only the emulated ARM64 loader publishes this extension and its full size.
+struct arm64_elf_calls {
+	unsigned char common_prefix[offsetof(struct elf_calls, reserved_guest_hwcap)];
+	// Linux guest HWCAP (word 0) and HWCAP2 (word 1).
+	uint64_t (*guest_hwcap)(unsigned int word);
+};
+
+/* Table entries and dlsym results are raw host addresses, but arm64e
+ * callers authenticate function pointers before calling. ELFCALL signs
+ * a table member for a call, ELFCALLS_SIGN signs a dlsym result before
+ * it is stored in a typed pointer, ELFCALLS_STRIP hands an arm64e
+ * callback to host code. All three are the identity on arm64 and ELF.
+ * They assume discriminator 0 (Apple's default arm64e C ABI), so
+ * -fptrauth-function-pointer-type-discrimination would break them. */
+#if defined(__has_feature)
+# if __has_feature(ptrauth_calls)
+#  define ELFCALL(tbl, member) ((__typeof__((tbl)->member)) \
+	__builtin_ptrauth_sign_unauthenticated( \
+		*(void* const*)&(tbl)->member, 0, 0))
+#  define ELFCALLS_SIGN(raw) \
+	__builtin_ptrauth_sign_unauthenticated((void*)(raw), 0, 0)
+#  define ELFCALLS_STRIP(fn) \
+	((__typeof__(&*(fn)))__builtin_ptrauth_strip((void*)(fn), 0))
+# endif
+#endif
+#ifndef ELFCALL
+# define ELFCALL(tbl, member) ((tbl)->member)
+# define ELFCALLS_SIGN(raw)   ((void*)(raw))
+# define ELFCALLS_STRIP(fn)   (fn)
+#endif
 
 #endif

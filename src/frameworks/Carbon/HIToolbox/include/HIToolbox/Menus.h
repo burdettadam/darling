@@ -22,6 +22,7 @@
 
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreServices/MacTypes.h>
+#include <CarbonCore/TextCommon.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -253,7 +254,25 @@ UInt32 MenuEvent(const struct EventRecord* inEvent);
 Boolean IsMenuKeyEvent(MenuRef inStartMenu, EventRef inEvent, MenuEventOptions inOptions, MenuRef* outMenu, MenuItemIndex* outMenuItem);
 UInt32 PopUpMenuSelect(MenuRef menu, SInt16 top, SInt16 left, SInt16 popUpItem);
 void HiliteMenu(MenuID menuID);
+// The highlighted menu, as the low-memory global TheMenu held it
+MenuID LMGetTheMenu(void);
 OSStatus CancelMenuTracking(MenuRef inRootMenu, Boolean inImmediate, UInt32 inDismissalReason);
+
+// What GetMenuTrackingData reports about the menu being tracked: the highlighted item, the item under the
+// pointer, the item's rectangle and the top and bottom of the menu's window, all in global coordinates
+struct MenuTrackingData {
+	MenuRef menu;
+	MenuItemIndex itemSelected;
+	MenuItemIndex itemUnderMouse;
+	Rect itemRect;
+	SInt32 virtualMenuTop;
+	SInt32 virtualMenuBottom;
+};
+typedef struct MenuTrackingData MenuTrackingData;
+OSStatus GetMenuTrackingData(MenuRef theMenu, MenuTrackingData* outData);
+// The menu content view of a menu: none (noErr and NULL), as the menus here are drawn without HIViews
+struct OpaqueControlRef;
+OSStatus HIMenuGetContentView(MenuRef inMenu, UInt16 inMenuType, struct OpaqueControlRef** outView);
 EventTargetRef GetMenuEventTarget(MenuRef menu);
 
 #if !__LP64__
@@ -286,6 +305,10 @@ OSStatus GetMenuItemPropertySize(MenuRef menu, MenuItemIndex item, OSType proper
 OSStatus GetMenuItemIndent(MenuRef inMenu, MenuItemIndex inItem, UInt32* outIndent);
 OSStatus SetMenuItemFontID(MenuRef inMenu, MenuItemIndex inItem, SInt16 inFontID);
 OSStatus GetMenuItemFontID(MenuRef inMenu, MenuItemIndex inItem, SInt16* outFontID);
+OSStatus SetMenuItemTextEncoding(MenuRef inMenu, MenuItemIndex inItem, TextEncoding inScriptID);
+OSStatus GetMenuItemTextEncoding(MenuRef inMenu, MenuItemIndex inItem, TextEncoding* outScriptID);
+OSStatus SetMenuFont(MenuRef menu, SInt16 inFontID, UInt16 inFontSize);
+OSStatus GetMenuFont(MenuRef menu, SInt16* outFontID, UInt16* outFontSize);
 UInt32 MenuKey(CharParameter ch);
 UInt32 CountMenuItemsWithCommandID(MenuRef inMenu, MenuCommand inCommandID);
 Boolean MenuHasEnabledItems(MenuRef menu);
@@ -295,6 +318,57 @@ OSStatus RetainMenu(MenuRef inMenu);
 OSStatus ReleaseMenu(MenuRef inMenu);
 ItemCount GetMenuRetainCount(MenuRef inMenu);
 OSStatus ContextualMenuSelect(MenuRef inMenu, Point inGlobalLocation, Boolean inReserved, UInt32 inHelpType, ConstStr255Param inHelpItemString, const void* inSelection, UInt32* outUserSelectionType, SInt16* outMenuID, UInt16* outMenuItem);
+void InsertResMenu(MenuRef theMenu, ResType theType, MenuItemIndex afterItem);
+void AppendResMenu(MenuRef theMenu, ResType theType);
+void InsertFontResMenu(MenuRef theMenu, MenuItemIndex afterItem, short scriptFilter);
+void InsertIntlResMenu(MenuRef theMenu, ResType theType, MenuItemIndex afterItem, short scriptFilter);
+enum {
+	kHierarchicalFontMenuOption = 0x00000001
+};
+OSStatus CreateStandardFontMenu(MenuRef menu, MenuItemIndex afterItem, MenuID firstHierMenuID, OptionBits options, ItemCount* outHierMenuCount);
+OSStatus UpdateStandardFontMenu(MenuRef menu, ItemCount* outHierMenuCount);
+OSStatus GetFontFamilyFromMenuSelection(MenuRef menu, MenuItemIndex item, SInt16* outFontFamily, SInt16* outStyle);
+
+// A menu definition function of the application (the classic 'MDEF'): the Menu Manager calls it to size the menu, to draw it
+// into the current port, to find (and highlight) the item under the pointer, and to place a pop-up menu
+typedef void (*MenuDefProcPtr)(short message, MenuRef theMenu, Rect* menuRect, Point hitPt, short* whichItem);
+typedef MenuDefProcPtr MenuDefUPP;
+MenuDefUPP NewMenuDefUPP(MenuDefProcPtr userRoutine);
+void DisposeMenuDefUPP(MenuDefUPP userUPP);
+void InvokeMenuDefUPP(short message, MenuRef theMenu, Rect* menuRect, Point hitPt, short* whichItem, MenuDefUPP userUPP);
+// The messages
+enum {
+	kMenuDrawMsg = 0,
+	kMenuChooseMsg = 1,
+	kMenuSizeMsg = 2,
+	kMenuPopUpMsg = 3,
+	mDrawMsg = kMenuDrawMsg,
+	mChooseMsg = kMenuChooseMsg,
+	mSizeMsg = kMenuSizeMsg,
+	mPopUpMsg = kMenuPopUpMsg,
+};
+typedef UInt32 MenuDefType;
+enum {
+	kMenuDefProcPtr = 0,
+	kMenuDefClassID = 1,
+};
+typedef struct MenuDefSpec
+{
+	MenuDefType defType;
+	union
+	{
+		MenuDefUPP defProc;
+		struct
+		{
+			CFStringRef classID;
+			EventRef initEvent;
+		} view;
+	} u;
+} MenuDefSpec;
+typedef MenuDefSpec* MenuDefSpecPtr;
+OSStatus SetMenuDefinition(MenuRef menu, const MenuDefSpec* defSpec);
+OSStatus GetMenuDefinition(MenuRef menu, MenuDefSpecPtr outDefSpec);
+OSStatus RegisterMenuDefinition(SInt16 inResID, MenuDefSpecPtr inDefSpec);
 #endif
 
 #ifdef __cplusplus

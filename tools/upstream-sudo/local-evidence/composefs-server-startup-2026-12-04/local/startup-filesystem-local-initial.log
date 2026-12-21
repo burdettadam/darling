@@ -1,0 +1,6 @@
+/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/startup_filesystem_test.cpp: In function ‘int main(int, char**)’:
+/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/startup_filesystem_test.cpp:135:37: error: moving ‘replacement’ of type ‘DarlingServer::StartupFilesystem’ to itself [-Werror=self-move]
+  135 |                         replacement = std::move(replacement);
+      |                         ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/startup_filesystem_test.cpp:135:37: note: remove ‘std::move’ call
+cc1plus: all warnings being treated as errors

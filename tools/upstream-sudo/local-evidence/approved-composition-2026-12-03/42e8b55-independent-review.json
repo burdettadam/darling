@@ -1,0 +1,45 @@
+{
+  "acceptance_bound_files_verified": 24,
+  "acceptance_tests_passed": 75,
+  "admission_registered_ctests_passed": 9,
+  "driver_logs_verified": 42,
+  "elapsed_seconds": 92.014951,
+  "evidence_indexes": {
+    "filesystem-authority-2026-12-03/index.json": "4151a9cf4afa65833777ad270d9cd430770e7fb518438426f1b63dea7d0523f1",
+    "final-component-composition-2026-12-03/index.json": "e3ca944af2e16fb480804e1d036aa08b07094da3946e7346400b1a7dbc64cb7f",
+    "impersonation-admission-2026-12-03/SHA256-BYTES.json": "c76cb2454863e80a360521af922b8c974e0c275fb5573381d2c70c50d26780c9"
+  },
+  "execution_root_edits_manifested": true,
+  "execution_root_head": "08b6e661d3515dffcf9c8e8f8591ee8bf8a61dfc",
+  "execution_source_manifest_sha256": "8d64ca75d1d272b8f338877efb81db97a8fb8de2a8b43e09e65a6b905632d320",
+  "filesystem_internal_controls_passed": 204,
+  "filesystem_registered_ctests_passed": 4,
+  "finding": "No material scope, count, hash, registration, or source-binding mismatch remains. Both earlier publication prerequisites resolved.",
+  "format": 1,
+  "full_build_executed": false,
+  "guest_executed": false,
+  "held_units_inspected": false,
+  "published_server_objects": {
+    "46ca29cc770a4b3866ac5b885e122ad2891343f2": {
+      "dependencies_verified": 3,
+      "frozen_files_verified": 14
+    },
+    "5fe02e1f8ee25f76b2b8cd4d40672e728da06459": {
+      "frozen_files_verified": 20
+    }
+  },
+  "read_only": true,
+  "required_host_names": 171,
+  "required_recipe_names_per_layout": 35,
+  "result": "approved within documented component scope",
+  "reviewer_task": "/root/native_backend_independent_review",
+  "runtime_qualified": false,
+  "source_objects_by_repository": {
+    "root": 218,
+    "server": 298,
+    "xnu": 558
+  },
+  "source_objects_verified": 1074,
+  "subsequent_root_publication": "42e8b558cad6c8a32184427d1b812282d0101a6d",
+  "test_reruns": false
+}

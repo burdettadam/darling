@@ -1,0 +1,62 @@
+{
+  "root_head": "e45e7d9926521fafac71371f3d42b189257b99c7",
+  "predecessor_root": "e45e7d9926521fafac71371f3d42b189257b99c7",
+  "predecessor_integration_sha256": "63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9",
+  "files": [
+    {
+      "path": "src/CMakeLists.txt",
+      "bytes": 27088,
+      "sha256": "bc7308eb818ca6cb984d8e247f9e0a9d4fcc77bcd295ac600adee1d8cf155495"
+    },
+    {
+      "path": "cmake/darling_resource_metadata.cmake",
+      "bytes": 4383,
+      "sha256": "2378b0029d8864a25a6c8064dac8b0d90508e767bd59f01186ed946086f5a360"
+    },
+    {
+      "path": "cmake/verify-resource-source.py",
+      "bytes": 19857,
+      "sha256": "0fbd779d8ec86bd1191ae20705233dc14e4905009ba8bd7c0da29798267ec203"
+    },
+    {
+      "path": "tests/guest-resource-metadata.py",
+      "bytes": 27491,
+      "sha256": "d82da6a4494878ddfe8cccd3ac0143fbda74c1c01628c81f7735221088898470"
+    },
+    {
+      "path": "tools/install/resource-family-metadata.md",
+      "bytes": 8526,
+      "sha256": "30ad9dcfee1185499f245ccd4d056b12d8c487aef7bb6ab6b2e4c210d6603016"
+    },
+    {
+      "path": "cmake/resource-source-inventories/curl-manuals.json",
+      "bytes": 413266,
+      "sha256": "00b26254ee7e419a27ab3945f9e9d18c58c2484157f5a46f1894044a7cccf954"
+    },
+    {
+      "path": "cmake/resource-source-inventories/file-magic.json",
+      "bytes": 132507,
+      "sha256": "f9591409dc93a2c9c271000ee4b27abdcc441e445c8d5b6e59129bfdbe4c737e"
+    },
+    {
+      "path": "cmake/resource-source-inventories/groff-static.json",
+      "bytes": 179684,
+      "sha256": "5c2420753c38ed47d8a68bd1d17be00cfa72ec79466181e97f8c8ae875293539"
+    },
+    {
+      "path": "cmake/resource-source-inventories/libc-locales.json",
+      "bytes": 738703,
+      "sha256": "c372465c591ba56eab54c8307f6736d4e3cb3bebf04061af1094061ecf62f73f"
+    },
+    {
+      "path": "cmake/resource-source-inventories/vim.json",
+      "bytes": 840486,
+      "sha256": "8406780528721093c7885b9d9660e24a328ed7830ae433c01a7b269ec6df0c3f"
+    },
+    {
+      "path": "cmake/resource-source-inventories/zsh-shared.json",
+      "bytes": 563526,
+      "sha256": "c7a0a80da0977d7db96c21f48e22ef00daccec4fb5ff1ba477b5864e315be45a"
+    }
+  ]
+}

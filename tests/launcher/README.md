@@ -28,6 +28,58 @@ server and its pid file is removed:
 python3 tests/launcher/stale-init-pid.py src/startup
 ```
 
+## Prefix commands
+
+```sh
+cc -std=gnu11 -Wall -Wextra -Werror -D_GNU_SOURCE -Isrc/startup tests/launcher/marker.c src/startup/launcher-marker.c -o /tmp/marker-test
+/tmp/marker-test
+```
+
+covers what `darling prefix` decides with: a prefix made by an older launcher (the markers
+`prefix-state.h` knows, no marker file) is still a Darling prefix, a marker alone is enough for one
+that needs `prefix update`, an empty directory is a place for a new prefix and anything else is left
+alone; the marker is written once and read back (including a branch name with a quote or a backslash),
+a file the launcher does not understand stays present with no schema and is never overwritten, an
+unreadable one is reported as such rather than as "no marker", and nothing known renders as `null`
+instead of a guess. The removal behind `prefix delete` is exercised on a tree several levels deep with
+two links out of it: nothing outside the tree changes, a symbolic link or a file where a prefix should
+be is refused, the root itself and relative paths are refused, and a prefix another user owns is not
+this user's to remove.
+
+## Overlay work directory
+
+```sh
+cc -std=gnu11 -Wall -Wextra -Werror -D_GNU_SOURCE -Isrc/startup tests/launcher/workdir.c src/startup/launcher-workdir.c -o /tmp/workdir-test
+/tmp/workdir-test
+```
+
+covers `darling remove-workdir` without root: the work directory is found next to the prefix (also with a trailing
+slash, and after the prefix was deleted), a link or a file in its place is refused and never followed, links inside
+it are removed as links, directories without permissions of the user's own are removed, and the root step leaves a
+`private` directory that is not root's to the user. With the test's own uid standing in for root, the root step removes
+only overlayfs's root-only `work` and `index` directories (in an older launcher's work directory of root's, and in a
+`private` that holds nothing else), and leaves the contents of any other directory of root's named `<something>.workdir`.
+
+## Status
+
+```sh
+cc -std=gnu11 -Wall -Wextra -Werror -D_GNU_SOURCE -Isrc/startup tests/launcher/status.c src/startup/launcher-status.c src/startup/launcher-mode.c -o /tmp/status-test
+/tmp/status-test
+python3 tests/launcher/status-json.py /tmp/status-test
+```
+
+covers `darling status`: the facts it is given render as one JSON document (fields present, values
+enumerated, strings escaped, an empty fact set still a document a caller can read), and the probes
+that gather them read what they say they read: a mode file and a pid file with a newline, a pid file
+without one, a value that is not a pid, a number in a line that has more in it, an absent file, a
+binary search path with the program in the first and the last directory, a binfmt_misc directory
+with and without a registered Mach-O handler (and with the `status`/`register` control files only),
+a boolean control that exists and one the kernel does not publish, a fat Mach-O header in both byte
+orders plus a thin file, a short file, a directory and a missing file, and the emulator backends
+beside the image (a `libdarling-<name>.so.bak` is not one). `status-json.py` then reads the document
+the test dumps with a real JSON parser and checks the fields a caller switches on, since the C test
+can only check the shape of the text.
+
 ## Modes
 
 ```sh
@@ -46,6 +98,25 @@ Manual checks in an installed Darling (not part of the automated tests):
 - `DARLING_ROOTLESS=1 darling shell true` with a non-setuid `darling`, then `darling shutdown`.
 - `DARLING_NONROOT=1 darling shell true` likewise; the prefix's `/proc` is a link to `/Volumes/SystemRoot/proc`.
 - With the setuid `darling`, `DARLING_NONROOT=1 darling shell true` still runs in the root mode.
+
+For a cold NonRoot bootstrap check, use an unprivileged launcher and a fresh
+`DPREFIX` in a disposable Linux VM. Full `id` must resolve the caller's name
+and groups. Numeric `id -u` alone can succeed while the per-user launchd
+is stuck and notify registration never returns.
+
+```sh
+(
+    set -eu
+    : "${DPREFIX:?set DPREFIX to a fresh test prefix}"
+    test ! -e "$DPREFIX"
+    test ! -L "$DPREFIX"
+    test "$(id -u)" != 0
+    export DPREFIX DARLING_NONROOT=1
+    trap 'timeout -k 5 35 darling shutdown || exit 1' EXIT
+    identity=$(timeout -k 5 100 darling shell /usr/bin/id)
+    printf '%s\n' "$identity" | grep -F "uid=$(id -u)($(id -un)) gid=$(id -g)("
+)
+```
 
 ## Default locale
 

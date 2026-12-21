@@ -1,0 +1,1706 @@
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pipe.c.o
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/semaphore.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/aio/aio.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/semaphore.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/semaphore.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/semaphore.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pread.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/preadv.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/shims.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pwrite.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pwritev.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mach/mach_eventlink.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/read.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/readlink.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/shims/lock.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/readlinkat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims/lock.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/readv.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims/lock.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims/lock.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/rename.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/renameat.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/shims/yield.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/renameatx_np.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims/yield.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setegid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims/yield.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/seteuid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims/yield.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setgid.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/source.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setgroups.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setpgid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/source.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setreuid.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setregid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/source.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/source.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setsid.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/settid.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setuid.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/source.c:941:11: warning: comparison of distinct pointer types ('dispatch_workloop_t' (aka 'struct dispatch_workloop_s *') and 'dispatch_wlh_t' (aka 'struct dispatch_wlh_s *')) [-Wcompare-distinct-pointer-types]
+  941 |                 if (dwl == DISPATCH_WLH_ANON) {
+      |                     ~~~ ^  ~~~~~~~~~~~~~~~~~
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/symlink.c.o
+5 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/swift_concurrency.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/symlinkat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/swift_concurrency.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/sync.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/truncate.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/swift_concurrency.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/swift_concurrency.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/umask.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/unlink.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/time.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/unlinkat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/time.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/write.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/writev.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/time.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/time.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_close.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_open.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_post.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/transform.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_trywait.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_unlink.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/transform.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_wait.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/shm_open.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/transform.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/shm_unlink.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/transform.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fgetattrlist.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/voucher.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/voucher.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/voucher.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/voucher.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fgetxattr.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/workgroup.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/flistxattr.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/workgroup.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fremovexattr.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/workgroup.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/workgroup.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fsetattrlist.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fsetxattr.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/protocolServer.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/getattrlist.c.o
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/protocolUser.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/getattrlistat.c.o
+[ 12%] Built target libdispatch_shared_obj
+[ 12%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/commpage.c.o
+[ 12%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/libnotify.c.o
+[ 12%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/numcpus.c.o
+[ 12%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/CRGetCrashLogMessage.c.o
+[ 12%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/acl.c.o
+[ 12%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/dns_sd.c.o
+[ 12%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/sa_dst_compare.c.o
+[ 12%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/os_log.c.o
+[ 12%] Built target system_duct_obj
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/getattrlistbulk.c.o
+[ 12%] Generating aslcommon/asl_ipcUser.c, aslcommon/asl_ipc.h, aslcommon/asl_ipcServer.c, aslcommon/asl_ipcServer.h, aslcommon/asl_ipcXtraceMig.c
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/getxattr.c.o
+"/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/aslcommon/asl_ipc.defs", line 59: warning: SimpleRoutine _asl_server_message specifies a SendTime/WaitTime which may leak resources, adopt "ConsumeOnSendError Timeout"
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/listxattr.c.o
+[ 12%] Built target syslog_generate_mig_headers
+[ 12%] Building C object src/external/syslog/CMakeFiles/asl_ipc_user.dir/aslcommon/asl_ipcUser.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/removexattr.c.o
+[ 12%] Built target asl_ipc_user
+[ 12%] Building C object src/external/syslog/aslcommon/CMakeFiles/aslcommon.dir/asl_common.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/setattrlist.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/setattrlistat.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/setxattr.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/mach_syscall_table.c.o
+[ 12%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/mach_syscall.S.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/impl/mach_time.c.o
+[ 12%] Building C object src/external/syslog/aslcommon/CMakeFiles/aslcommon.dir/asl_memory.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/impl/mach_traps.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/impl/mach_sq.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/__/__/__/__/__/darlingserver/sq/mach-sq.c.o
+[ 12%] Built target aslcommon
+[ 12%] Building C object src/external/libclosure/CMakeFiles/system_blocks_obj.dir/data.c.o
+[ 12%] Building C object src/external/libclosure/CMakeFiles/system_blocks_obj.dir/data.m.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/machdep/machdep_syscall_table.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libclosure/data.m:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libclosure/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libclosure/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 12%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/machdep/machdep_syscall.S.o
+2 warnings generated.
+[ 12%] Building CXX object src/external/libclosure/CMakeFiles/system_blocks_obj.dir/runtime.cpp.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/machdep/impl/tls.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/__/__/__/__/__/darlingserver/src/rpc.c.o
+[ 12%] Built target system_blocks_obj
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/maptable.mm.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/hashtable2.mm.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/NSObject.mm.o
+[ 12%] Built target emulation_dyld
+[ 12%] Linking C static library libsystem_trace_static.a
+[ 12%] Built target system_trace_static
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/arch.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/get_end.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/getsecbyname.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/getsegbyname.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/hppa_swap.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/objc4/runtime/NSObject.mm:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/objc4/runtime/objc-private.h:265:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/objc4/runtime/objc-internal.h:50:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:53:12: warning: class 'NSObject' defined without specifying a base class [-Wobjc-root-class]
+   53 | @interface NSObject <NSObject> {
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:53:20: note: add a super class to fix this problem
+   53 | @interface NSObject <NSObject> {
+      |                    ^
+      |                     : NSObject 
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/i386_swap.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/i860_swap.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/m68k_swap.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/m88k_swap.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/ppc_swap.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/slot_name.c.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/sparc_swap.c.o
+1 warning generated.
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-accessors.mm.o
+[ 12%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/swap.c.o
+[ 12%] Built target macho_obj
+[ 12%] Generating jobUser.c, job.h, jobServer.c, jobServer.h, jobXtraceMig.c
+[ 12%] Generating helperUser.c, helper.h, helperServer.c, helperServer.h, helperXtraceMig.c
+[ 12%] Building C object src/launchd/liblaunch/CMakeFiles/launch_obj.dir/libbootstrap.c.o
+[ 12%] Building C object src/launchd/liblaunch/CMakeFiles/launch_obj.dir/liblaunch.c.o
+[ 12%] Building C object src/launchd/liblaunch/CMakeFiles/launch_obj.dir/libvproc.c.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-auto.mm.o
+[ 12%] Building C object src/launchd/liblaunch/CMakeFiles/launch_obj.dir/jobUser.c.o
+[ 12%] Building C object src/launchd/liblaunch/CMakeFiles/launch_obj.dir/helperServer.c.o
+[ 12%] Built target launch_obj
+[ 12%] Building C object src/libm/CMakeFiles/system_m_extra_x86_64.dir/Source/Intel/xmm_misc.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_extra_x86_64.dir/Source/Intel/xmm_log.c.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_extra_x86_64.dir/Source/Intel/fmaxfminfdim.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_extra_x86_64.dir/Source/Intel/nextafter.S.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_extra_x86_64.dir/Source/Intel/xmm_remainder.c.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-block-trampolines.mm.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_extra_x86_64.dir/Source/Intel/e_remquol.S.o
+[ 12%] Built target system_m_extra_x86_64
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/abs.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/sincos.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/exp10.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/roundeven.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/simd_invert.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/simd_identity.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/acos.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/asin.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/atan.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/complex.c.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-cache.mm.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/containsNothingIntel.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_acosh.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_atanh.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_cosh.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_j0.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_j1.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_jn.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_sinh.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/expf_logf_powf.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/fenv.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/fmaf.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nan.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nanl.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/rndtol.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_asinh.c.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-cache-old.mm.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/sincostan.c.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-class.mm.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_matherr.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_tanh.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_arcsincostan.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_erfgamma.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_exp.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_fma.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_log.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_misc.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_nextafter.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_power.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_remainder.c.o
+[ 12%] Building C object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/xmm_sqrt.c.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/acosf.S.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-class-old.mm.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-errors.mm.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/acoshf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/asinf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/asinhf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/atan2f.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/atanf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/atanhf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/cbrtf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/ceilf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/ceill.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/ceil.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/copysign.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/coshf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/cosh.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_acos.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_asin.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_atan2.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_cbrtl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_exp.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_log10.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_log.S.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-exception.mm.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_remainder.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/e_sqrt.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/exp2f.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/exp2.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/expf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/expl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/expm1f.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/expm1.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/exp.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/floorf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/floorl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/floor.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/fmaxfminfdim.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/fmod.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/frexp.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/fyl2x.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/hypotf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/hypotl.S.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-file.mm.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/hypot.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/ilogb.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/log10f.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/log2f.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/log2.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/logf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/log.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/lrintl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/lroundf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/lroundl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/lround.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/modff.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/modfl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/modf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nearbyintf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nearbyintl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nearbyint.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nextafterf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nextafterl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nextafter.S.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-file-old.mm.o
+[ 12%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-initialize.mm.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/rintf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/rintl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/rint.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/roundf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/roundl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/round.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_atan.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/scalbnf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/scalbnl.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/scalbn.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_cosisin.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_cos.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/sinfcosf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/sinhf.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/sinh.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_log1p.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_rint.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_sin.S.o
+[ 12%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_tan.S.o
+[ 13%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/tanf.S.o
+[ 13%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/tanhf.S.o
+[ 13%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/tanh.S.o
+[ 13%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/truncf.S.o
+[ 13%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/truncl.S.o
+[ 13%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/trunc.S.o
+[ 13%] Built target system_m_x86_64
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-layout.mm.o
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/bsm_wrappers.c.o
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/init.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/init.c:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:55:9: warning: 'XPC_DECL' macro redefined [-Wmacro-redefined]
+   55 | #define XPC_DECL(name) typedef struct _##name##_s *name##_t
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/prefix.h:41:9: note: previous definition is here
+   41 | #define XPC_DECL(name) OS_OBJECT_DECL_SUBCLASS(name, xpc_object)
+      |         ^
+1 warning generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/reboot3.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/reboot3.c:21:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:55:9: warning: 'XPC_DECL' macro redefined [-Wmacro-redefined]
+   55 | #define XPC_DECL(name) typedef struct _##name##_s *name##_t
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/prefix.h:41:9: note: previous definition is here
+   41 | #define XPC_DECL(name) OS_OBJECT_DECL_SUBCLASS(name, xpc_object)
+      |         ^
+1 warning generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/activity.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/activity.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:17:1: note: expanded from here
+   17 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/activity.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/activity.m:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/activity.h:33:1: warning: duplicate protocol definition of 'OS_xpc_activity' is ignored [-Wduplicate-protocol]
+   33 | XPC_DECL(xpc_activity);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/prefix.h:41:24: note: expanded from macro 'XPC_DECL'
+   41 | #define XPC_DECL(name) OS_OBJECT_DECL_SUBCLASS(name, xpc_object)
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:143:3: note: expanded from macro 'OS_OBJECT_DECL_SUBCLASS'
+  143 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <OS_OBJECT_CLASS(super)>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:46:1: note: expanded from here
+   46 | OS_xpc_activity
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/activity.h:26:1: note: previous definition is here
+   26 | XPC_CLASS_DECL(activity);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:37:30: note: expanded from macro 'XPC_CLASS_DECL'
+   37 | #define XPC_CLASS_DECL(name) OS_OBJECT_DECL_SUBCLASS(xpc_ ## name, xpc_object)
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:143:3: note: expanded from macro 'OS_OBJECT_DECL_SUBCLASS'
+  143 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <OS_OBJECT_CLASS(super)>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:422:1: note: expanded from here
+  422 | OS_xpc_activity
+      | ^
+3 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/array.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/array.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:55:1: note: expanded from here
+   55 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/array.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/base.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/base.m:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:26:1: note: expanded from here
+   26 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+1 warning generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/bool.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/bool.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:149:1: note: expanded from here
+  149 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/bool.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/bundle.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/bundle.m:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:204:1: note: expanded from here
+  204 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/bundle.m:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-loadmethod.mm.o
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/coalition.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/coalition.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/connection.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/connection.m:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/connection.h:32:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:120:1: note: expanded from here
+  120 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:59:1: note: expanded from here
+   59 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/connection.m:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/connection.m:855:3: warning: call to undeclared function 'xpc_bundle_services_register_loaded'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  855 |                 xpc_bundle_services_register_loaded();
+      |                 ^
+3 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/data.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/data.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:177:1: note: expanded from here
+  177 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/data.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/date.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/date.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:149:1: note: expanded from here
+  149 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/date.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/dictionary.m.o
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-load.mm.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/dictionary.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:21:1: note: expanded from here
+   21 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/dictionary.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/double.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/double.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:153:1: note: expanded from here
+  153 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/double.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/endpoint.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/endpoint.m:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/endpoint.h:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/connection.h:32:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:95:1: note: expanded from here
+   95 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/endpoint.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/error.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/error.m:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:31:1: note: expanded from here
+   31 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/error.m:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/event.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/event.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/connection.h:32:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:102:1: note: expanded from here
+  102 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/event.m:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/fd.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/fd.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:149:1: note: expanded from here
+  149 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/fd.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/file_transfer.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/file_transfer.m:21:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:131:1: note: expanded from here
+  131 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/file_transfer.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/int64.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/int64.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:151:1: note: expanded from here
+  151 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/int64.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-lockdebug.mm.o
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/launchd.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/launchd.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/mach_recv.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/mach_recv.m:21:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:134:1: note: expanded from here
+  134 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/mach_recv.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/mach_send.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/mach_send.m:21:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:139:1: note: expanded from here
+  139 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/mach_send.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/misc.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/misc.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/null.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/null.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:149:1: note: expanded from here
+  149 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/null.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/objc1.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/objc1.m:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:120:1: note: expanded from here
+  120 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+1 warning generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/pipe.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/pipe.m:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:14:1: note: expanded from here
+   14 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/pipe.m:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-opt.mm.o
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/plist.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/plist.m:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/private.h:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:38:1: note: expanded from here
+   38 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/plist.m:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/pointer.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/pointer.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:153:1: note: expanded from here
+  153 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:32:1: note: previous definition is here
+   32 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:396:1: note: expanded from here
+  396 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/pointer.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/runtime.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/runtime.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 13%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/serialization.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/serialization.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/internal.h:25:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/serialization.m:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/activity.h:33:1: warning: duplicate protocol definition of 'OS_xpc_activity' is ignored [-Wduplicate-protocol]
+   33 | XPC_DECL(xpc_activity);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/prefix.h:41:24: note: expanded from macro 'XPC_DECL'
+   41 | #define XPC_DECL(name) OS_OBJECT_DECL_SUBCLASS(name, xpc_object)
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:143:3: note: expanded from macro 'OS_OBJECT_DECL_SUBCLASS'
+  143 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <OS_OBJECT_CLASS(super)>)
+      |                 ^

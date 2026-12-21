@@ -26,6 +26,7 @@
 #import <ModelIO/MDLAssetResolver.h>
 #import <ModelIO/MDLComponent.h>
 #import <ModelIO/MDLJointAnimation.h>
+#import <ModelIO/MDLMeshBuffer.h>
 #import <ModelIO/MDLMeshBufferAllocator.h>
 #import <ModelIO/MDLMeshBufferZone.h>
 #import <ModelIO/MDLMorphDeformerComponent.h>
@@ -104,6 +105,7 @@
 #import <ModelIO/MDLObjectContainer.h>
 #import <ModelIO/MDLTexture.h>
 #import <ModelIO/MDLNoiseTexture.h>
+#import <ModelIO/MDLTypes.h>
 #import <ModelIO/MDLURLTexture.h>
 #import <ModelIO/MDLCheckerboardTexture.h>
 #import <ModelIO/MDLColorSwatchTexture.h>
