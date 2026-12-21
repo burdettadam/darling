@@ -5,7 +5,7 @@ umask 022
 d=/opt/cli-install
 phase=$1
 case "$phase" in
-    prepare|verify|reject|restore|remove) revision=1 ;;
+    prepare|verify|reject|restore|remove|reinstall) revision=1 ;;
     upgrade) revision=2 ;;
     *) exit 64 ;;
 esac
@@ -55,7 +55,9 @@ install_payload() (
         # Reuse the first package's payload and BOM. The flat package's
         # preinstall must still see v1 and reject before any files are removed.
         test "$target" = /opt/system-package
-        size=$(/usr/bin/wc -c <"$work/archive")
+        # Use the original v1 payload size even after building the v2 archive.
+        /usr/bin/gzip -dc "$work/package-1/Payload" >"$work/v1.cpio"
+        size=$(/usr/bin/wc -c <"$work/v1.cpio")
         mkdir "$work/reject"
         (
             cd "$work/reject"
@@ -75,6 +77,23 @@ install_payload() (
         /bin/cat "$work/reject/log"
         test "$rc" -ne 0
         /usr/bin/grep -qF 'The script has terminated with exit code 42' "$work/reject/log"
+        # A script may have side effects even when the old files are intact.
+        # Keep this attempt unresolved in the disposable prefix.
+        status="$work/reject/status"
+        /usr/sbin/installer-journal status >"$status"
+        /usr/bin/grep -qxE 'Attempt: [1-9][0-9]*' "$status"
+        for field in "Package: $id" "Target: $target" 'Version: 2' 'Phase: needs-review' \
+            'Receipt snapshot: unavailable'; do
+            /usr/bin/grep -qxF "$field" "$status"
+        done
+        read -r label attempt <"$status"
+        test "$label" = Attempt:
+        rc=0
+        /usr/sbin/installer -pkg "$work/application-2.pkg" -target "$target" >"$work/reject/retry" 2>&1 || rc=$?
+        test "$rc" = 1
+        /usr/bin/grep -Fx "installer: Unresolved installation attempt $attempt (needs-review). Run installer-journal status" "$work/reject/retry"
+        /usr/sbin/installer-journal status >"$work/reject/after"
+        /usr/bin/cmp "$status" "$work/reject/after"
     elif [ "$phase" != verify ] && [ "$phase" != remove ]; then
         echo "package: $phase $id revision $revision"
         /usr/sbin/installer -pkg "$work/application-$revision.pkg" -target "$target"
@@ -135,6 +154,10 @@ if [ "${2-}" = system ]; then
     fi
     install_payload "$id" "$target" "$(($# + 3))" bin sbin libexec libexec/sudo \
         bin/sudo bin/sudoedit etc etc/sudoers.dist "$@"
+    if [ "$phase" != reject ]; then
+        /usr/sbin/installer-journal status >"$d/$id/journal"
+        printf 'No unresolved installation\n' | /usr/bin/cmp - "$d/$id/journal"
+    fi
     # Check the receipt independently of the Linux backing file checks.
     receipt="$d/$id/file-info"
     /usr/bin/pkgutil --file-info "$target/etc/sudoers" >"$receipt"
