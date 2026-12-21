@@ -38,7 +38,12 @@ with tempfile.TemporaryDirectory() as tmp:
             dest = root / str(len(outputs))
             subprocess.run([binary, src, dest], check=True)
             outputs.append(dest.read_bytes())
-        assert len(outputs) == 2 and outputs[0] == outputs[1] and len(outputs[0]) >= 4096
+        # The old converter only initialized segname[0]. Compare every
+        # defined byte and independently require a fully zeroed new name.
+        name = (28 if bits == 32 else 32) + 8
+        assert outputs[0][name] == 0 and outputs[1][name:name + 16] == bytes(16)
+        expected = outputs[0][:name] + bytes(16) + outputs[0][name + 16:]
+        assert expected == outputs[1] and outputs[1].endswith(bytes(range(256)) * 16)
         print(f'ELF{bits} Mach-O output matches')
         src.write_bytes(core(bits)[:128])
         assert subprocess.run([sys.argv[2], src, dest]).returncode == 1

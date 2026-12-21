@@ -811,7 +811,7 @@ bool macho_dump_headers32(struct coredump_params* cprm)
 
 	for (size_t i = 0; i < cprm->vm_area_count; ++i) {
 		struct vm_area* vma = &cprm->vm_areas[i];
-		struct segment_command sc;
+		struct segment_command sc = {};
 
 		if (!vma->valid) {
 			// ignore inaccessible/invalid regions (like the __PAGEZERO segment, which may be really large)
@@ -957,7 +957,7 @@ bool macho_dump_headers64(struct coredump_params* cprm)
 
 	for (size_t i = 0; i < cprm->vm_area_count; ++i) {
 		struct vm_area* vma = &cprm->vm_areas[i];
-		struct segment_command_64 sc;
+		struct segment_command_64 sc = {};
 
 		if (!vma->valid) {
 			// ignore inaccessible/invalid regions (like the __PAGEZERO segment, which may be really large)
