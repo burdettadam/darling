@@ -19,6 +19,9 @@ ROOT = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('ownership_backing', ROOT / 'backing.py')
 backing = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(backing)
+fixture_spec = importlib.util.spec_from_file_location('native_ownership_fixture', ROOT / 'native_test_fixture.py')
+fixture = importlib.util.module_from_spec(fixture_spec)
+fixture_spec.loader.exec_module(fixture)
 
 
 class HelperImports(unittest.TestCase):
@@ -37,6 +40,23 @@ class HelperImports(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('snapshot,select-mode,verify', result.stdout)
         self.assertIn('snapshot-links,select-links,verify-links', result.stdout)
+
+    def test_shared_lower_fixture_modes_do_not_depend_on_umask(self):
+        with tempfile.TemporaryDirectory(prefix='ownership-native-fixture-') as runtime:
+            root = Path(runtime) / backing.FIXTURE
+            previous = os.umask(0o077)
+            try:
+                fixture.create_lower_fixture(root, backing.LOWER)
+            finally:
+                os.umask(previous)
+            result = backing.snapshot_links(runtime, '/' + backing.FIXTURE + '/links',
+                                            expected_owner=(os.getuid(), os.getgid()))
+            self.assertEqual(result['root']['st_mode'] & 0o7777, 0o755)
+            self.assertEqual(result['directory']['st_mode'] & 0o7777, 0o777)
+            self.assertEqual((root / 'lower').stat().st_mode & 0o7777, 0o666)
+            self.assertEqual(result['lower']['source']['st_mode'] & 0o7777, 0o666)
+            self.assertEqual(result['lower']['source'], result['lower']['alias'])
+            self.assertFalse(result['guest_ownership_qualified'])
 
 
 class Fixture(unittest.TestCase):
@@ -488,15 +508,8 @@ class LinkBackingReceipts(unittest.TestCase):
         self.guest = '/opt/darling-ownership-contracts/links'
         self.lower = self.runtime / self.guest.lstrip('/')
         self.upper = self.prefix / self.guest.lstrip('/')
-        self.lower.mkdir(parents=True)
-        self.lower.parent.chmod(0o755)
-        (self.lower.parent / 'lower').write_bytes(backing.LOWER)
-        (self.lower.parent / 'lower').chmod(0o666)
-        self.lower.chmod(0o777)
+        fixture.create_lower_fixture(self.lower.parent, backing.LOWER)
         self.upper.mkdir(parents=True)
-        (self.lower / 'source').write_bytes(backing.LOWER)
-        (self.lower / 'source').chmod(0o666)
-        os.link(self.lower / 'source', self.lower / 'alias')
         (self.prefix / '.darling-fsmode').write_text('overlayfs\n')
         self.owner = (os.getuid(), os.getgid())
         self.mode = {'selected_mode': 'overlayfs', 'prefix': str(self.prefix),

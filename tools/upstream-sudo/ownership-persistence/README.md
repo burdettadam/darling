@@ -283,5 +283,14 @@ unchanged. The public full-integration workflow runs these native controls
 before compiling the source. Locally the original 68 controls and all 72
 candidate controls passed; this is not a guest ownership or runtime pass.
 
+Integrated run 176 found that the separate acceptance-ledger test fixture
+did not explicitly set every native mode required by that inventory. The
+native ownership and acceptance-ledger Python controls now construct their
+inert lower tree through the same test-only helper, including explicit file
+and directory modes under a restrictive umask. The independently declared
+installer catalog, runtime fixture preparation, guest assertions and
+post-build recipe checks remain unchanged. The pre-build ledger controls
+catch any such fixture drift before compiling the matched source tree.
+
 Provenance: existing Darling installation and qualification code. No private
 Apple code was used.
