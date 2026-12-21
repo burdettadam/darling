@@ -26,7 +26,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 
 class PCMResampler;
 
-// Converts between linear PCM formats without any codec library: sample format,
+// Converts between linear PCM formats without a mandatory codec dependency: sample format,
 // byte order, packing and alignment, interleaving, channel count (optionally with
 // a channel map) and sample rate.
 class __attribute__((visibility("hidden"))) PCMConverter

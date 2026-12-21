@@ -18,6 +18,8 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 #include "PCMConverter.h"
+#include "FFmpegPCMResampler.h"
+#include "../FFmpegAvailability.h"
 #include <CarbonCore/MacErrors.h>
 #include <algorithm>
 #include <cmath>
@@ -52,8 +54,8 @@ inline uint64_t swap64(uint64_t v) { return __builtin_bswap64(v); }
 
 }
 
-// A windowed-sinc resampler for any rate ratio. The kernel is a Kaiser-windowed sinc whose
-// cutoff is lowered when reducing the rate, so that nothing above the new Nyquist rate folds back.
+// Prefer libswresample. The portable fallback uses a Kaiser-windowed sinc
+// with a lower cutoff when downsampling to suppress aliasing.
 class __attribute__((visibility("hidden"))) PCMResampler
 {
 public:
@@ -74,7 +76,10 @@ public:
 		else
 			m_lobes = 8;
 
-		const double beta = (quality >= kAudioConverterQuality_High) ? 10.0 : 8.0;
+		const int beta = (quality >= kAudioConverterQuality_High) ? 10 : 8;
+		if (ffmpegResamplingAvailable() && m_ffmpeg.start(inRate, outRate, channels, m_lobes, beta))
+			return;
+
 		const double norm = bessel0(beta);
 
 		m_table.resize(size_t(m_lobes) * RESOLUTION + 2, 0.0);
@@ -99,7 +104,7 @@ public:
 	// Produces up to maxFrames, in planar form. Without flushing, output that would need
 	// input that has not arrived yet waits. When flushing, the end of the stream is silence and
 	// the output stops at the length implied by the input length.
-	UInt32 produce(std::vector<std::vector<double>>& out, UInt32 maxFrames, bool flushing)
+	int produce(std::vector<std::vector<double>>& out, UInt32 maxFrames, bool flushing)
 	{
 		UInt32 produced = 0;
 
@@ -107,6 +112,19 @@ public:
 			channel.clear();
 
 		const int64_t target = int64_t(std::llround(double(m_inputFrames) * m_ratio));
+
+		if (m_ffmpeg.active())
+		{
+			if (flushing && target <= m_outputFrames)
+				return 0;
+			if (flushing)
+				maxFrames = UInt32(std::min<int64_t>(maxFrames, target - m_outputFrames));
+			const int n = m_ffmpeg.convert(m_buffers, out, maxFrames, flushing);
+			if (n < 0 || (flushing && n == 0))
+				return -1;
+			m_outputFrames += n;
+			return n;
+		}
 
 		while (produced < maxFrames)
 		{
@@ -129,15 +147,6 @@ public:
 
 		trim();
 		return produced;
-	}
-
-	void reset()
-	{
-		for (auto& buffer : m_buffers)
-			buffer.clear();
-		m_base = 0;
-		m_inputFrames = 0;
-		m_outputFrames = 0;
 	}
 
 	double inputPerOutput() const { return m_step; }
@@ -184,6 +193,7 @@ private:
 	}
 
 private:
+	FFmpegPCMResampler m_ffmpeg;
 	static const int RESOLUTION = 512;
 
 	double m_step, m_ratio, m_cutoff = 1, m_span = 0;
@@ -274,8 +284,7 @@ PCMConverter::~PCMConverter() = default;
 void PCMConverter::reset()
 {
 	m_flushing = false;
-	if (m_resampler)
-		m_resampler->reset();
+	m_resampler.reset();
 }
 
 void PCMConverter::rebuildMap()
@@ -673,7 +682,14 @@ OSStatus PCMConverter::fillWithResampling(AudioConverterRef owner, AudioConverte
 
 	while (produced < capacity)
 	{
-		const UInt32 n = m_resampler->produce(planar, capacity - produced, m_flushing);
+		const UInt32 chunk = std::min<UInt32>(4096, capacity - produced);
+		const int result = m_resampler->produce(planar, chunk, m_flushing);
+		if (result < 0)
+		{
+			reset();
+			return kAudioConverterErr_UnspecifiedError;
+		}
+		const UInt32 n = UInt32(result);
 
 		for (UInt32 f = 0; f < n; f++)
 		{
@@ -685,16 +701,18 @@ OSStatus PCMConverter::fillWithResampling(AudioConverterRef owner, AudioConverte
 		if (produced == capacity)
 			break;
 
+		if (n == chunk)
+			continue;
+
 		if (m_flushing)
 		{
 			// The whole stream has come out, and what follows is a new one
-			m_resampler->reset();
-			m_flushing = false;
+			reset();
 			break;
 		}
 
 		AudioBufferList* list = input.list();
-		UInt32 wanted = std::min<UInt32>(4096, UInt32((capacity - produced) * m_resampler->inputPerOutput()) + 16);
+		UInt32 wanted = UInt32(std::min(4096.0, (capacity - produced) * m_resampler->inputPerOutput() + 16));
 
 		list->mNumberBuffers = m_src.buffers;
 		for (UInt32 i = 0; i < m_src.buffers; i++)
@@ -936,7 +954,7 @@ OSStatus PCMConverter::setProperty(AudioConverterPropertyID id, UInt32 size, con
 	{
 		case kAudioConverterSampleRateConverterQuality:
 			m_quality = *static_cast<const UInt32*>(in);
-			m_resampler.reset();
+			reset();
 			break;
 		case kAudioConverterSampleRateConverterComplexity:
 			m_complexity = *static_cast<const UInt32*>(in);

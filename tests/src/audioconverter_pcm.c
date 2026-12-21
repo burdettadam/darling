@@ -836,6 +836,34 @@ static void test_sample_rate_conversion(void)
 	}
 }
 
+static void test_resampling_boundaries(void)
+{
+	static float input[6000], small[8000], large[8000];
+	for (int i = 0; i < 6000; ++i)
+		input[i] = 0.25f * cosf(i * 0.1f);
+
+	// A clip shorter than the filter still has a rounded output duration.
+	CHECK_EQ(resampledLength(44100, 48000, 0, 1, small, 8000, input), 0);
+	CHECK_EQ(resampledLength(44100, 48000, 1, 1, small, 8000, input), 1);
+	CHECK(isfinite(small[0]) && small[0] > 0.1f);
+	CHECK_EQ(resampledLength(48000, 8000, 2, 1, small, 8000, input), 0);
+	CHECK_EQ(resampledLength(48000, 8000, 3, 1, small, 8000, input), 1);
+	CHECK_EQ(resampledLength(8000, 192000, 1, 1, small, 8000, input), 24);
+	CHECK_EQ(resampledLength(44100.5, 48000, 441, 7, small, 8000, input), 480);
+
+	// Cross the internal processing chunk and drain the tail one frame at a time.
+	CHECK_EQ(resampledLength(44100, 48000, 6000, 1, small, 8000, input), 6531);
+	CHECK_EQ(resampledLength(44100, 48000, 6000, 8000, large, 8000, input), 6531);
+	for (int i = 0; i < 6531; ++i)
+	{
+		if (!(fabsf(small[i] - large[i]) < 1e-6f))
+		{
+			CHECK(0);
+			break;
+		}
+	}
+}
+
 static void test_reset(void)
 {
 	static float input[200], output[400];
@@ -889,6 +917,7 @@ int main(void)
 	test_properties();
 	test_convert_buffer();
 	test_sample_rate_conversion();
+	test_resampling_boundaries();
 	test_reset();
 
 	if (g_failures)
