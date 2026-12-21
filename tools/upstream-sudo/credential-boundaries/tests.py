@@ -49,6 +49,47 @@ class ProtocolAndSources(unittest.TestCase):
         with self.assertRaises(controller.Failure):
             controller.decode(self.record(count=0), "a" * 64)
 
+    def test_fixture_entry_rejection_is_not_a_connection_failure(self):
+        channel = mock.Mock()
+        channel.recv.return_value = self.record(kind=controller.ERROR, error=22, detail=1)
+        instance = controller.Controller(mock.Mock(), "a" * 64, {}, {}, {}, [])
+        with mock.patch.object(controller.select, "select", return_value=([channel], [], [])):
+            with self.assertRaises(controller.Failure) as failure:
+                instance.receive(channel)
+        self.assertEqual(failure.exception.status, "not_reached")
+        self.assertEqual(instance.report["stage"], "fixture-entry-rejected")
+        self.assertEqual(instance.report["observations"]["fixture_error"]["detail"], 1)
+        self.assertEqual(instance.report["events"][-1]["event"], "fixture-entry-rejected")
+        self.assertFalse(instance.traced)
+        report = dict(instance.report, status=failure.exception.status,
+                      error=str(failure.exception), source_sha="a" * 40,
+                      elapsed_seconds=0, full_transition_qualified=False)
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            with (work / "result.json").open("wb") as a, (work / "result.xml").open("wb") as b:
+                producer.write_results(a, b, report)
+            suite = ET.parse(work / "result.xml").getroot()
+            self.assertEqual(suite.attrib["failures"], "1")
+            self.assertIn("fixture-entry-rejected", suite.find("testcase/failure").text)
+
+    def test_fixture_mutation_rejection_retains_failed_status(self):
+        channel = mock.Mock()
+        channel.recv.return_value = self.record(kind=controller.ERROR, error=1, detail=6)
+        instance = controller.Controller(mock.Mock(), "a" * 64, {}, {}, {}, [])
+        instance.traced.add(123)
+        with mock.patch.object(controller.select, "select", return_value=([channel], [], [])):
+            with self.assertRaises(controller.Failure) as failure:
+                instance.receive(channel)
+        self.assertEqual(failure.exception.status, "failed")
+        self.assertEqual(instance.report["stage"], "fixture-mutation-rejected")
+        self.assertEqual(instance.report["observations"]["fixture_error"]["detail"], 6)
+
+    def test_invalid_fixture_error_stage_does_not_claim_known_rejection(self):
+        for stage, error in ((0, 22), (9, 22), (1, 0)):
+            with self.subTest(stage=stage, error=error):
+                with self.assertRaises(controller.Failure):
+                    controller.decode(self.record(kind=controller.ERROR, error=error, detail=stage), "a" * 64)
+
     def test_inherited_and_changed_states_are_distinct(self):
         value = controller.decode(self.record(), "a" * 64)
         controller.expect_state(value, 1001, 1001, False)
@@ -286,6 +327,7 @@ class NativeController(unittest.TestCase):
 
     def test_parent_setter_failure_cleans_up_held_child(self):
         result = self.assert_failure("change-fails")
+        self.assertEqual(result["stage"], "fixture-mutation-rejected")
         self.assertIn("child_identity", result)
         self.assertEqual(len(result["native_exits"]), 2)
 
@@ -317,6 +359,7 @@ class NativeController(unittest.TestCase):
     def test_entry_error_is_prompt_and_never_attached(self):
         result = self.assert_failure("entry-error")
         self.assertEqual(result["status"], "not_reached")
+        self.assertEqual(result["stage"], "fixture-entry-rejected")
         self.assertNotIn("forker-seized", [x["event"] for x in result["events"]])
 
     def test_exit_before_endpoint_is_prompt(self):

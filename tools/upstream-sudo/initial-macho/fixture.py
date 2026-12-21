@@ -1240,6 +1240,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     directories = binding.get('directory_descriptions', False)
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
+    disk_generation = binding.get('disk_image_generation')
+    generation_label = disk_generation or 'a'
     replacement = name in contract.ORDINARY_CASES
     closed_stderr = name == contract.CLOSED_STDERR_CASE
     parser = name in contract.PARSER_CASES
@@ -1255,6 +1257,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     image_name = 'signed' if replacement else name
     result = {'name': name, 'status': 'failed', 'image': binding['images'][image_name],
               **{key: False for key in CASE_TRUE}}
+    if disk_generation is not None:
+        result['disk_image_generation'] = disk_generation
     if replacement:
         result['replacement_image'] = binding['images'][contract.REPLACEMENT_IMAGE]
     actor = case_root = pin = prefix = prefix_pin = memory_owner = replacement_owner = native_exec_observer = None
@@ -1291,7 +1295,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         (prefix / 'mount').mkdir(mode=0o700)
         outer, namespace = Path('/proc/self/mountinfo').read_bytes(), startup.namespace_identity('self')
         probe = backing.Probe(fixture['probe'], fixture['runtime'], commands)
-        inputs = startup.installation_fixture(case_root, fixture, probe, 'normal', uid, gid)
+        inputs = startup.installation_fixture(case_root, fixture, probe, 'normal', uid, gid,
+                                              generation_label=generation_label)
         inputs['legacy_lower'] = case_root / 'legacy-lower'; inputs['legacy_lower'].mkdir(mode=0o700)
         lower_identity = shared.identity(inputs['legacy_lower'].stat())
         selected = inputs['selection']
@@ -1370,8 +1375,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                           replacement_memory=replacement_memory, startup_null=replacement,
                           selected_fork=selected_fork)
         result.update(independent_startup_observed=True, same_uid_sibling_refused=True)
-        probe.call('remove-ref', inputs['repo'], 'a')
-        live = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], inputs['parts'], inputs['built']['images'], retained=True)
+        subject, preserved = generation_label, 'b' if generation_label == 'a' else 'a'
+        gc_parts, gc_images = startup.collection_view(subject, preserved, inputs['parts'], inputs['built']['images'])
+        probe.call('remove-ref', inputs['repo'], subject)
+        live = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], gc_parts, gc_images, retained=True)
         result['live_gc'] = reference(encoded(live)); result['live_generation_retained'] = True
         if replacement:
             native_exec_observer = actor.observe_native_execs(replacement_owner,
@@ -1437,18 +1444,20 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 require(result['native_exec_return_observation'] == native_exec_observer.exec_return_receipt(),
                         'completed retry changed the previously observed native return')
             policy = memory = metadata = stream_output = file_output = None
-            directory_output = enumeration_output = path_query_output = None
+            directory_output = enumeration_output = path_query_output = disk_output = None
         else:
             output = actor.receive_execution(startup_streams=streams, regular_file_read=files,
                                              directory_descriptions=directories, directory_enumeration=enumeration,
                                              path_queries=paths, selected_fork=selected_fork,
-                                             selected_child_exec=selected_child_exec)
+                                             selected_child_exec=selected_child_exec,
+                                             disk_generation=disk_generation if name == 'signed' else None)
             observed, policy, memory, metadata = output[:4]
             stream_output = output[4] if streams else None
             file_output = output[5] if files else None
             directory_output = output[6] if directories else None
             enumeration_output = output[7] if enumeration else None
             path_query_output = output[8] if paths else None
+            disk_output = output[9] if disk_generation is not None and name == 'signed' else None
             if selected_fork:
                 require(selected_initial_owner is not None and selected_initial_owner.proof is not None and
                         selected_initial_owner.proof['scope'] == 'selected-fork-initial-image',
@@ -1472,7 +1481,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                                               directory_descriptions=directories, directory_output=directory_output,
                                               directory_enumeration=enumeration, enumeration_output=enumeration_output,
                                               path_queries=paths, path_query_output=path_query_output,
-                                              selected_fork=selected_fork, selected_child_exec=selected_child_exec)
+                                              selected_fork=selected_fork, selected_child_exec=selected_child_exec,
+                                              disk_generation=disk_generation, disk_output=disk_output)
+        if disk_generation is not None:
+            result['disk_output'] = disk_output
         result.update(policy_output=policy, memory_output=memory, stat_output=metadata)
         if streams:
             result['stream_output'] = stream_output
@@ -1539,7 +1551,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             'installed_helper_sha256': inputs['helper_sha256'], 'command': command[:command.index('--initial-macho')]}
         startup.validate_selector(selector_row, invocation='--installed')
         result['selector'] = reference(encoded(selector_row)); result['selector_stable'] = True
-        retired = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], inputs['parts'], inputs['built']['images'], retained=False)
+        retired = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], gc_parts, gc_images, retained=False)
         result['retired_gc'] = reference(encoded(retired))
         result.update(retired_generation_collected=True, remaining_generation_preserved=True)
         require(not list(inputs['target'].iterdir()) and not list((prefix / 'mount').iterdir()) and
@@ -1585,6 +1597,7 @@ def validate_result(result, binding=None):
     directories = isinstance(result, dict) and 'directory_descriptions_qualified' in result
     enumeration = isinstance(result, dict) and 'directory_enumeration_qualified' in result
     paths = isinstance(result, dict) and 'path_queries_qualified' in result
+    disk = isinstance(result, dict) and 'disk_image_parser_qualified' in result
     replacement = isinstance(result, dict) and 'ordinary_replacement_qualified' in result
     closed_stderr = isinstance(result, dict) and 'ordinary_replacement_closed_stderr_qualified' in result
     lifecycle = isinstance(result, dict) and 'ordinary_context_lifecycle_observed' in result
@@ -1604,6 +1617,7 @@ def validate_result(result, binding=None):
         ({'directory_descriptions_qualified'} if directories else set()) |
         ({'directory_enumeration_qualified'} if enumeration else set()) |
         ({'path_queries_qualified'} if paths else set()) |
+        ({'disk_image_parser_qualified', 'disk_image_generation'} if disk else set()) |
         ({'ordinary_replacement_qualified'} if replacement else set()) |
         ({'ordinary_replacement_closed_stderr_qualified'} if closed_stderr else set()) |
         ({'ordinary_context_lifecycle_observed'} if lifecycle else set()) |
@@ -1621,6 +1635,8 @@ def validate_result(result, binding=None):
         (not directories or (files and binding is not None and result['directory_descriptions_qualified'] is True)) and
         (not enumeration or (directories and binding is not None and result['directory_enumeration_qualified'] is True)) and
         (not paths or (enumeration and binding is not None and result['path_queries_qualified'] is True)) and
+        (not disk or (paths and binding is not None and not replacement and not selected and
+                      result['disk_image_parser_qualified'] is True and result['disk_image_generation'] in ('a', 'b'))) and
         (not replacement or (paths and binding is not None and result['ordinary_replacement_qualified'] is True)) and
         (not version or (user and not parser and result['sudo_version_refusal_observed'] is True)) and
         (not parser or (user and result['visudo_parser_observed'] is True)) and
@@ -1636,7 +1652,7 @@ def validate_result(result, binding=None):
         (not returning or (replacement and not closed_stderr and not lifecycle and not destruction and not inverse and
                            not refusal and result['ordinary_returning_exec_observed'] is True)) and
         (not selected_child_exec or (selected and result['selected_child_exec_observed'] is True)) and
-        type(result['format']) is int and result['format'] == (20 if selected_child_exec else 19 if selected else 18 if version else 21 if parser else 16 if user else 15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
+        type(result['format']) is int and result['format'] == (22 if disk else 20 if selected_child_exec else 19 if selected else 18 if version else 21 if parser else 16 if user else 15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
         type(result['case_count']) is int and result['case_count'] == (5 if closed_stderr or refusal or returning or parser else 4 if replacement else 3) and
         result['initial_macho_joined'] is True and result['macho_initial_execution_qualified'] is True and
         all(result[key] is False for key in contract.FALSE_SCOPES), 'initial Mach-O qualification is incomplete or widened')
@@ -1649,6 +1665,8 @@ def validate_result(result, binding=None):
                 directories is binding.get('directory_descriptions', False) and
                 enumeration is binding.get('directory_enumeration', False) and
                 paths is binding.get('path_queries', False) and
+                (result.get('disk_image_generation') == binding.get('disk_image_generation')) and
+                disk is ('disk_image_generation' in binding) and
                 replacement is binding.get('ordinary_replacement', False) and
                 closed_stderr is binding.get('ordinary_replacement_closed_stderr', False) and
                 lifecycle is binding.get('ordinary_context_lifecycle', False) and
@@ -1683,6 +1701,7 @@ def validate_result(result, binding=None):
             ({'directory_output'} if directories else set()) |
             ({'enumeration_output'} if enumeration else set()) |
             ({'path_query_output'} if paths else set()) |
+            ({'disk_image_generation', 'disk_output'} if disk else set()) |
             ({'replacement_image_memory_transport'} if replacement_memory else set()) |
             ({'replacement_image', 'replacement_output', 'replacement_standard_slots', 'native_exec_observation'} if ordinary else set()) |
             ({'native_exec_return_observation', 'returning_exec_controls'} if returned else set()) |
@@ -1691,6 +1710,9 @@ def validate_result(result, binding=None):
               'selected_child_native_exec_observation'} if selected_child_exec and row.get('name') == 'signed' else set()) |
             ({'actor_output_bytes'} if row.get('name') == contract.CLOSED_STDERR_CASE else set()) and row['status'] == 'completed' and
             all(row[key] is True for key in CASE_TRUE), 'initial execution case or cleanup incomplete')
+        if disk:
+            require(row['disk_image_generation'] == result['disk_image_generation'],
+                    'initial execution used another disk generation')
         if selected and row['name'] == 'signed':
             require(row['selected_fork_output'] == ('MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1'
                     if selected_child_exec else 'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1'),
@@ -1746,7 +1768,8 @@ def validate_result(result, binding=None):
                             directory_enumeration=enumeration, enumeration_output=row.get('enumeration_output'),
                             path_queries=paths, path_query_output=row.get('path_query_output'),
                             selected_fork=selected and row['name'] == 'signed',
-                            selected_child_exec=selected_child_exec and row['name'] == 'signed')
+                            selected_child_exec=selected_child_exec and row['name'] == 'signed',
+                            disk_generation=result.get('disk_image_generation'), disk_output=row.get('disk_output'))
         validate_external(row['external'], startup_streams=streams, regular_file_read=files,
                           replacement_memory=replacement_memory, startup_null=ordinary,
                           selected_fork=selected and row['name'] == 'signed')
@@ -1842,6 +1865,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
     binding = contract.validate_binding(fixture['initial_macho'])
     selected_fork = binding.get('selected_fork', False)
     selected_child_exec = binding.get('selected_child_exec', False)
+    disk_generation = binding.get('disk_image_generation')
     require(type(ordinary_replacement) is bool and ordinary_replacement is binding.get('ordinary_replacement', False),
             'ordinary replacement must be explicitly selected by its bound authority profile')
     require(type(ordinary_replacement_closed_stderr) is bool and
@@ -1903,7 +1927,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
     destruction = binding.get('predecessor_native_destruction', False)
-    result = {'format': 20 if selected_child_exec else 19 if selected_fork else 18 if version else 21 if parser else 16 if user else 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
+    result = {'format': 22 if disk_generation is not None else 20 if selected_child_exec else 19 if selected_fork else 18 if version else 21 if parser else 16 if user else 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
         'case_count': len(rows), 'cases': rows, 'initial_macho_joined': passed,
         'macho_initial_execution_qualified': passed, **{key: False for key in contract.FALSE_SCOPES}}
     if streams:
@@ -1916,6 +1940,8 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
         result['directory_enumeration_qualified'] = passed
     if paths:
         result['path_queries_qualified'] = passed
+    if disk_generation is not None:
+        result.update(disk_image_parser_qualified=passed, disk_image_generation=disk_generation)
     if ordinary_replacement:
         result['ordinary_replacement_qualified'] = passed
     if ordinary_replacement_closed_stderr:

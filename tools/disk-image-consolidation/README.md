@@ -423,3 +423,32 @@ bind it to the native stream byte count and hash. Six local receipt controls
 and both native snapshot corpora passed. The linked caller, profile admission,
 and selected runtime are not yet qualified. This candidate does not enable the
 adapter by default or remove required compatibility fallback paths.
+
+### Selected-authority admission and independent generation gates
+
+Run 50890608564 (#18) completed native and real Mach-O guest qualification,
+including the repaired clean recursive checkout and runtime preflight.
+Run 50892308701 (#19) also completed its native job; the matched guest job
+was underway when the next candidate was prepared.
+
+The initial-Mach-O builder now has an explicit `--disk-image-generation a|b`
+profile layered on the existing path-query configuration. Each profile
+builds the noninstalled caller as an unsigned image, signs a copy with the
+source-built signer, and derives an independently tampered control. The
+packager measures the caller's exact Mach-O dependency closure and the
+same-build native ELF bridge, without admitting a wider CLI runtime.
+The shared native runtime requires the exact measured bridge, libblkid and
+the distinct bridge dependency inspection. The VM keeps the existing
+signed-image decision, authority lease, selected generation policy and
+garbage collection observations. Both A and B runs bind their own corpus
+and expectation; unsigned and tampered callers must report no disk output.
+
+The exact approved disk branch/workflow gate now schedules the independent
+A/B profiles on public standard hosted runners, requires a fresh selected
+VM and refuses a generation different from the core receipt. An extra
+workflow step checks both the actual native execution receipt and its
+source binding. No generic selected-fork pass can substitute for this test.
+Local contract tests passed (143 initial-Mach-O, 112 VM including one
+skip, 99 startup, six parser corpus controls). These tests do not establish
+actual selected execution, which must pass both hosted generation lanes.
+The adapter remains opt-in, and required legacy compatibility paths remain.

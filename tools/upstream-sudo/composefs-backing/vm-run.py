@@ -481,6 +481,8 @@ def initial_macho_runtime_matches(binding, directory, runtime=None, reader=read_
     require(len(raw) == reference['bytes'] and sha256(raw) == reference['sha256'],
             'Initial Mach-O native runtime reference differs')
     native_runtime = json.loads(raw)
+    disk = binding.get('disk_image_generation') is not None
+    purposes = {'mldr', 'disk-image-bridge'} if disk else {'mldr'}
     require(isinstance(native_runtime, dict) and
             set(native_runtime) == {'format', 'libraries', 'ldd_output_sha256'} and
             type(native_runtime['format']) is int and native_runtime['format'] == 1 and
@@ -488,10 +490,18 @@ def initial_macho_runtime_matches(binding, directory, runtime=None, reader=read_
             0 < len(native_runtime['libraries']) <= 32 and
             'ld-linux-x86-64.so.2' in native_runtime['libraries'] and
             isinstance(native_runtime['ldd_output_sha256'], dict) and
-            set(native_runtime['ldd_output_sha256']) == {'mldr'} and
-            isinstance(native_runtime['ldd_output_sha256']['mldr'], str) and
-            re.fullmatch('[0-9a-f]{64}', native_runtime['ldd_output_sha256']['mldr']),
+            set(native_runtime['ldd_output_sha256']) == purposes and
+            all(isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest)
+                for digest in native_runtime['ldd_output_sha256'].values()),
             'Initial Mach-O native runtime manifest differs')
+    bridge = initial_macho_api().DISK_BRIDGE
+    if disk:
+        libraries = native_runtime['libraries']
+        require(bridge in libraries and 'libblkid.so.1' in libraries and
+                {key: libraries[bridge].get(key) for key in ('bytes', 'sha256')} == binding['disk_bridge'],
+                'Selected disk bridge or libblkid is absent from the exact native runtime')
+    else:
+        require(bridge not in native_runtime['libraries'], 'Unrequested selected disk bridge')
     total = 0
     for name, entry in native_runtime['libraries'].items():
         require(isinstance(name, str) and re.fullmatch('[A-Za-z0-9_.+-]+', name) and
@@ -790,7 +800,7 @@ def tool_inventory(cargo, rustc, *, authority=False):
     return result
 
 
-def pack_runtime(target, work, commands, additional=()):
+def pack_runtime(target, work, commands, additional=(), *, bound_bridge=None):
     runtime = work / 'probe-runtime'
     runtime.mkdir(mode=0o700)
     inventory, inventories = {}, {}
@@ -822,6 +832,18 @@ def pack_runtime(target, work, commands, additional=()):
                 output.write(contents)
             (runtime / name).chmod(0o444)
             inventory[name] = entry
+    if bound_bridge is not None:
+        path, expected = bound_bridge
+        name = initial_macho_api().DISK_BRIDGE
+        require(path.name == name and path.is_absolute() and path.resolve(strict=True) == path and
+                name not in inventory and not path.is_symlink(), 'invalid bound native disk bridge path')
+        contents = read_file(path, MAX_PROBE)
+        require(contents.startswith(b'\x7fELF') and {'bytes': len(contents), 'sha256': sha256(contents)} == expected,
+                'native disk bridge differs from its selected build')
+        with (runtime / name).open('xb') as output:
+            output.write(contents)
+        (runtime / name).chmod(0o444)
+        inventory[name] = {'source_path': str(path), **expected}
     require(len(inventory) <= 32 and sum(item['bytes'] for item in inventory.values()) <= MAX_RUNTIME,
             'combined runtime exceeds its bound')
     write_json(work / 'probe-runtime.json', RUNTIME_MANIFEST)
@@ -1159,8 +1181,14 @@ def build_runtime(checkout, work, commands, consumer, server_sources, initial_co
                                       work / INITIAL_MACHO_PAYLOAD)
             additional += (work / SERVER_PAYLOAD / 'initial-macho-test',
                            initial_api.runtime_loader(initial_binding, initial_core))
+    bound_bridge = None
+    if initial_binding is not None and 'disk_image_generation' in initial_binding:
+        bridge = initial_api.disk_bridge(initial_binding, initial_core)
+        additional += (bridge,)
+        bound_bridge = (bridge, initial_binding['disk_bridge'])
     build, probe_hash = probe.result()
-    inventory, build['runtime_ldd_sha256'] = pack_runtime(work / 'composefs-probe', work, commands, additional)
+    inventory, build['runtime_ldd_sha256'] = pack_runtime(work / 'composefs-probe', work, commands, additional,
+                                                       bound_bridge=bound_bridge)
     write_json(work / 'build-report.json', build)
     return build, inventory, probe_hash, server_binding, initial_binding
 
@@ -1540,7 +1568,8 @@ def run(args):
         convert_jobs = getattr(args, 'vm_convert_jobs', None)
         package_experiment = getattr(args, 'package_archive_experiment', False)
         packed_metadata = getattr(args, 'packed_ext4_metadata', False)
-        if convert_jobs is not None or package_experiment or packed_metadata:
+        initrd_fast = getattr(args, 'initrd_fast_benchmark', False)
+        if convert_jobs is not None or package_experiment or packed_metadata or initrd_fast:
             require(initial_mode and authority_mode and server_mode and
                     os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
                     os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
@@ -1564,7 +1593,7 @@ def run(args):
                 approved_workflow,
                 'VM requires the approved fork, branch and workflow')
         if os.environ.get('GITHUB_REF') == DISK_IMAGE_REF:
-            require(initial_mode and os.environ.get('MANAGED_EXEC_PROFILE') == 'selected' and
+            require(initial_mode and os.environ.get('MANAGED_EXEC_PROFILE') in ('disk-a', 'disk-b') and
                     server_origin is None and crate_origin is None and not reuse_initrd and not reuse_helpers,
                     'disk-image qualification requires a fresh selected test VM')
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
@@ -1591,6 +1620,9 @@ def run(args):
             require(core_profile.get('root_commit') == commit and
                     ('selected_fork' not in core_profile or selected_fork),
                     'selected native Server build profile differs from its bound core receipt')
+            if os.environ.get('GITHUB_REF') == DISK_IMAGE_REF:
+                require(core_profile.get('disk_image_generation') == os.environ['MANAGED_EXEC_PROFILE'][-1] and
+                        not selected_fork, 'selected disk generation differs from the explicit hosted profile')
         reuse_primary = 'sudo_version'
         if server_origin is not None:
             paired = (initial_mode and server_mode and not selected_fork and
@@ -1783,6 +1815,8 @@ def run(args):
             seed_args = ['--initrd-seed-sha256', stage_paired_initrd(work, server_origin, commit, before, kernel)]
         if packed_metadata:
             seed_args.append('--packed-ext4-metadata')
+        if initrd_fast:
+            seed_args.append('--initrd-fast-benchmark')
         if package_experiment:
             if server_origin is None:
                 seed_args.append('--package-archive-experiment')
@@ -1809,6 +1843,11 @@ def run(args):
             report['pristine_packages_first'] = True
         if reuse_initrd:
             report['same_run_initrd_reused'] = preparation.get('same_run_initrd_reused') is True
+        if initrd_fast:
+            require(preparation.get('initrd_fast_benchmark') is True or
+                    (reuse_initrd and preparation.get('same_run_initrd_reused') is True),
+                    'fast initramfs preparation was not observed')
+            report['initrd_fast_benchmark'] = True
         if packed_metadata:
             require(preparation.get('packed_ext4_metadata') is True, 'packed ext4 metadata lane not observed')
             report['packed_ext4_metadata'] = True
@@ -1922,6 +1961,8 @@ if __name__ == '__main__':
                         help='benchmark bounded Server compilation parallelism')
     parser.add_argument('--related-boot-lock', type=Path,
                         help='serialize KVM boot while related VM preparation overlaps')
+    parser.add_argument('--initrd-fast-benchmark', action='store_true',
+                        help='measure baseline vs low-level zstd initramfs, then boot the candidate')
     parser.add_argument('--packed-ext4-metadata', action='store_true',
                         help='benchmark fresh ext4 metadata placement without changing features or capacity')
     parser.add_argument('--vm-convert-jobs', type=int, choices=(2, 4),

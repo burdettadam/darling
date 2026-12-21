@@ -575,7 +575,8 @@ def run(args):
         fixture_options = {
             'regular_file_read': initial_enabled and initial_binding.get('regular_file_read', False),
             'directory_enumeration': initial_enabled and initial_binding.get('directory_enumeration', False),
-            'path_queries': initial_enabled and initial_binding.get('path_queries', False)}
+            'path_queries': initial_enabled and initial_binding.get('path_queries', False),
+            'disk_image_parser': initial_enabled and 'disk_image_generation' in initial_binding}
         if initial_enabled and (initial_binding.get('ordinary_replacement', False) or
                                 initial_binding.get('selected_child_exec', False)):
             initial_api = backing.vm.initial_macho_api()

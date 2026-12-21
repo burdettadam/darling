@@ -1593,6 +1593,92 @@ class PayloadControls(unittest.TestCase):
         c.validate_binding(old)
         with self.assertRaises(ValueError): c.validate_core_profile(old, self.core_receipt, self.core_inventory)
 
+    def test_disk_generation_binding_and_receipt(self):
+        builder = load('initial_disk_profile_builder', HERE / 'build.py')
+        options = dict(regular_file_read=True, directory_descriptions=True,
+                       directory_enumeration=True, path_queries=True)
+        old = self.streams_binding(**options)
+        config, mode, defines = builder.build_profile(True, **options, disk_image_generation='b')
+        self.assertEqual(mode, 'caller-path-queries')
+        self.assertIn('-DCOMPONENTS=cli', config)
+        self.assertIn('-DWITH_GUEST_BLKID_SNAPSHOT=ON', config)
+        self.assertEqual(defines.count(c.DISK_DEFINE), 1)
+        for change in (dict(disk_image_generation='c'), dict(path_queries=False),
+                       dict(ordinary_replacement=True), dict(selected_fork=True)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                builder.build_profile(True, **(options | {'disk_image_generation': 'b'} | change))
+
+        # Synthetic bytes test admission and receipt plumbing only.
+        bridge = b'\x7fELFsynthetic-bound-bridge'
+        (self.core / c.DISK_BRIDGE).write_bytes(bridge)
+        disk = {'disk_image_generation': 'b', 'disk_bridge': c.reference(bridge)}
+        self.core_receipt.update(disk)
+        libraries = {name: {'source_path': str(self.core / name), **c.reference(raw)}
+                     for name, raw in (('ld-linux-x86-64.so.2', b'model loader'),
+                                       ('libblkid.so.1', b'model libblkid'),
+                                       (c.DISK_BRIDGE, bridge))}
+        self.write(self.core, 'native-runtime.json', {'format': 1, 'libraries': libraries,
+            'ldd_output_sha256': {'mldr': 'a' * 64, 'disk-image-bridge': 'b' * 64}})
+        self.core_receipt['native_runtime'] = c.reference((self.core / 'native-runtime.json').read_bytes())
+        self.core_inventory.update(disk, configuration=list(config))
+        self.core_inventory['policy_caller'].update(mode=mode, defines=list(defines),
+            linked_parser='tools/disk-image-consolidation/test-integrated-partitions.cpp')
+        raw = c.pack_core_inventory(self.core_inventory)
+        (self.core / 'core-build-inventory.json').write_bytes(raw)
+        self.core_receipt['core_inventory'] = c.reference(raw)
+        self.write(self.core, 'core-build-receipt.json', self.core_receipt)
+        self.binding = c.make_binding(self.core, self.native)
+        self.assertEqual(self.binding['format'], 20)
+        self.assertEqual(self.binding['disk_image_generation'], 'b')
+        staged = self.stage()
+        c.verify_payload(self.binding, staged)
+        vm = load('initial_disk_native_runtime_controls', HERE.parent / 'composefs-backing/vm-run.py')
+        vm.initial_macho_runtime_matches(self.binding, staged, libraries)
+        for name in (c.DISK_BRIDGE, 'libblkid.so.1'):
+            changed = copy.deepcopy(libraries)
+            changed.pop(name)
+            with self.assertRaises(ValueError):
+                vm.initial_macho_runtime_matches(self.binding, staged, changed)
+        for key, value in (('disk_image_generation', 'c'), ('format', 6), ('disk_bridge', {})):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                c.validate_binding({**self.binding, key: value})
+        with self.assertRaises(ValueError):
+            c.validate_core_profile(old, self.core_receipt, self.core_inventory)
+        for key in ('disk_image_generation', 'disk_bridge'):
+            changed = copy.deepcopy(self.core_inventory)
+            del changed[key]
+            with self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, self.core_receipt, changed)
+        changed = copy.deepcopy(self.core_inventory)
+        changed['policy_caller']['defines'].remove(c.DISK_DEFINE)
+        with self.assertRaises(ValueError):
+            c.validate_core_profile(self.binding, self.core_receipt, changed)
+        (self.core / c.DISK_BRIDGE).write_bytes(bridge + b'changed')
+        with self.assertRaises(ValueError):
+            c.disk_bridge(self.binding, self.core)
+
+        result = PathQueryReceiptControls.result(self.binding)
+        result.update(format=22, disk_image_parser_qualified=True, disk_image_generation='b')
+        corpus = f.disk_corpus()
+        receipt = [corpus.CASE_PREFIX.decode() + path + '\t' + str(row['returncode']) +
+                   '\t' + row['stdout'].hex() + '\t' + row['stderr'].hex()
+                   for path, row in corpus.declarations('b').items()]
+        for row in result['cases']:
+            row.update(disk_image_generation='b', disk_output=receipt if row['name'] == 'signed' else None)
+        stdout = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES,
+            f.DIRECTORIES, f.ENUMERATION, f.PATH_QUERIES, *receipt)) + '\n').encode()
+        result['cases'][0]['native']['startup_streams'].update(
+            stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        f.validate_result(result, self.binding)
+        for kind in ('wrong-generation', 'missing-output', 'wrong-stream', 'refused-output'):
+            changed = copy.deepcopy(result)
+            if kind == 'wrong-generation': changed['cases'][0]['disk_image_generation'] = 'a'
+            if kind == 'missing-output': changed['cases'][0]['disk_output'].pop()
+            if kind == 'wrong-stream': changed['cases'][0]['native']['startup_streams']['stdout_sha256'] = '0' * 64
+            if kind == 'refused-output': changed['cases'][1]['disk_output'] = receipt
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                f.validate_result(changed, self.binding)
+
     def test_selected_fork_binding_joins_only_the_path_query_build(self):
         self.streams_binding(regular_file_read=True, directory_descriptions=True,
                              directory_enumeration=True, path_queries=True)
