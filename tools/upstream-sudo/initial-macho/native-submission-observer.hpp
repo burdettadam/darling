@@ -6,10 +6,49 @@
 #include <cstddef>
 #include <array>
 #include <memory>
+#include <atomic>
+#include <chrono>
+#include <thread>
 
 namespace DarlingServer { class Process; class Thread; }
 
 namespace NativeSubmissionObserver {
+
+// One-shot, fixture-only rendezvous for the short-lived initial refusal cases.
+// The observer releases only after observing the original live Process,
+// Thread, credentials and memory. The successful check-in reply is not sent
+// until then. No production code or guest refusal policy participates.
+class InitialReplyGate {
+    enum State : unsigned { Unarmed, Armed, Released, Passed, Failed };
+    std::atomic<unsigned> state{Unarmed};
+public:
+    bool arm() noexcept {
+        unsigned expected = Unarmed;
+        return state.compare_exchange_strong(expected, Armed);
+    }
+    bool release() noexcept {
+        unsigned expected = Armed;
+        return state.compare_exchange_strong(expected, Released);
+    }
+    bool wait(std::chrono::milliseconds timeout) noexcept {
+        const auto deadline = std::chrono::steady_clock::now() + timeout;
+        for (;;) {
+            unsigned expected = Released;
+            if (state.compare_exchange_strong(expected, Passed)) return true;
+            if (expected != Armed) return false;
+            if (std::chrono::steady_clock::now() >= deadline) {
+                // A timed-out gate must not be reopened by a late observer.
+                state.store(Failed);
+                return false;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+    }
+    bool passed() const noexcept { return state.load() == Passed; }
+};
+bool armInitialReplyGate(int nativePid) noexcept;
+bool releaseInitialReplyGate() noexcept;
+bool initialReplyGatePassed() noexcept;
 
 // Linked only into initial-macho-test. Observe is the matched, unsealed
 // control; RefuseReplacementCapture seals one actual idle attempt domain.
