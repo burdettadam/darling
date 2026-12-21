@@ -69,3 +69,28 @@ the `.astc` header parser, the argument and truncation handling, the infill inde
 Mutation probes (`tools/mutation_probes.sh`) show the tests fail for 22 of 22 perturbations
 of the decoder. Sanitizer output and open questions: `maintainer-question.md`; guessed
 constants: `GUESS.tsv`.
+
+
+## Experimental Arm backend
+
+Use Arm astcenc 5.7.1 (0affb51aaf0e0de3a8b038fa32487d59754a1eed). From this directory:
+
+    git clone --depth 1 --branch 5.7.1 https://github.com/ARM-software/astc-encoder.git /tmp/astc-encoder
+    sh tests/check_arm.sh /tmp/astc-encoder/Source
+
+The host check compares 100 by 100 blocks for each footprint and each
+combination of DTC_SRGB and DTC_COMPAT. It checks cropped RGBA bytes and
+report totals against the C decoder, then runs the decoder and file unit
+tests with the Arm adapter. The ordinary make and CTest suites still use C.
+
+For a guest build, add `-DDARLING_ASTCENC_SOURCE_DIR=/tmp/astc-encoder/Source`
+to the Darling CMake configuration. Leave the path empty for the default C
+decoder. No dependency is downloaded during configuration. Retain Arm's
+Apache-2.0 license and notices when distributing a build with this option.
+
+This path allocates a single-threaded context per image, including single
+block calls. It uses the full library for block metadata and a decode-only
+context for pixels. The extra metadata pass distinguishes valid magenta
+from illegal blocks for ImageIO. Context creation failures return
+DTC_E_UNSUPPORTED. Guest linking, ImageIO behavior, size and throughput
+must be qualified before changing the default.

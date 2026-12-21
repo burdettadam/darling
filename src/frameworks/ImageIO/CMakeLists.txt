@@ -12,6 +12,10 @@ generate_sdk_framework(ImageIO
     HEADER "include/ImageIO"
 )
 
+if(DARLING_ASTCENC_SOURCE_DIR)
+	set(imageio_codec_runtime cxx)
+endif()
+
 add_framework(ImageIO
     FAT
     CURRENT_VERSION
@@ -26,6 +30,7 @@ add_framework(ImageIO
     DEPENDENCIES
         system
         objc
+        ${imageio_codec_runtime}
         Foundation
 	    CoreFoundation
 	    Onyx2D # Should be independent?

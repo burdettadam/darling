@@ -1,19 +1,38 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 project(libtexturecodec)
 
-# The texture decoder that ImageIO decodes ASTC data with (see README.md). It is plain C with no
-# dependency but libSystem, a static library linked into the frameworks that decode textures, so it
-# has no components and is not installed. It exports nothing: DTC_API is empty for the library and
-# for everything that links it, and the sources are compiled with hidden visibility, so no dtc_
-# symbol becomes part of the public surface of the image it is linked into.
-add_darling_static_library(darling_texturecodec FAT SOURCES
-	src/astc_block.c
-	src/astc_decode.c
-	src/astc_endpoint.c
-	src/astc_file.c
-	src/astc_ise.c
-	src/astc_partition.c
-)
+set(DARLING_ASTCENC_SOURCE_DIR "" CACHE PATH "Arm astcenc 5.7.1 Source directory (experimental)")
+set(codec_sources src/astc_file.c)
+if(DARLING_ASTCENC_SOURCE_DIR)
+	if(NOT EXISTS "${DARLING_ASTCENC_SOURCE_DIR}/astcenc.h")
+		message(FATAL_ERROR "DARLING_ASTCENC_SOURCE_DIR must contain astcenc.h")
+	endif()
+	# Compile the library for the guest architectures. The host library cannot
+	# be linked into ImageIO. The CLI uses a separate astcenccli_ prefix.
+	file(GLOB arm_sources CONFIGURE_DEPENDS "${DARLING_ASTCENC_SOURCE_DIR}/astcenc_*.cpp")
+	list(APPEND codec_sources src/astc_arm.cpp ${arm_sources})
+else()
+	list(APPEND codec_sources
+		src/astc_block.c
+		src/astc_decode.c
+		src/astc_endpoint.c
+		src/astc_ise.c
+		src/astc_partition.c)
+endif()
+
+add_darling_static_library(darling_texturecodec FAT SOURCES ${codec_sources})
+if(DARLING_ASTCENC_SOURCE_DIR)
+	target_include_directories(darling_texturecodec PRIVATE "${DARLING_ASTCENC_SOURCE_DIR}")
+	# Use the scalar backend for all slices. Keep the full library because
+	# ASTCENC_DECOMPRESS_ONLY disables astcenc_get_block_info.
+	target_compile_definitions(darling_texturecodec PRIVATE
+		ASTCENC_SSE=0 ASTCENC_AVX=0 ASTCENC_POPCNT=0 ASTCENC_F16C=0
+		ASTCENC_NEON=0 ASTCENC_SVE=0)
+	target_compile_options(darling_texturecodec PRIVATE
+		$<$<COMPILE_LANGUAGE:CXX>:-std=c++14>
+		$<$<COMPILE_LANGUAGE:CXX>:-fexceptions>
+		$<$<COMPILE_LANGUAGE:CXX>:-ffp-contract=off>)
+endif()
 target_include_directories(darling_texturecodec PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_definitions(darling_texturecodec PUBLIC DTC_API=)
 target_compile_options(darling_texturecodec PRIVATE -fvisibility=hidden)
