@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Selected input authoring and exact receipt controls; no VM or admission."""
 import importlib.util
+import json
 from pathlib import Path
 import unittest
 
@@ -70,6 +71,81 @@ class SelectedCorpus(unittest.TestCase):
                 self.assertNotEqual(row['stdout'], b[path]['stdout'])
         with self.assertRaises(ValueError):
             corpus.validate_result('a', 'other.img', 0, b'', b'')
+
+
+
+class SelectedParserTranscript(unittest.TestCase):
+    @staticmethod
+    def transcript(generation):
+        return [corpus.CASE_PREFIX + b'\t'.join((
+            path.encode('ascii'), str(row['returncode']).encode('ascii'),
+            row['stdout'].hex().encode('ascii'), row['stderr'].hex().encode('ascii')))
+            for path, row in corpus.declarations(generation).items()]
+
+    def test_exact_receipts_and_cross_generation_controls(self):
+        a, b = self.transcript('a'), self.transcript('b')
+        for generation, lines in (('a', a), ('b', b)):
+            self.assertEqual(len(corpus.validate_transcript(generation, lines)), 3)
+        for lines in (a[:2], a + a[:1], [a[1], a[0], a[2]],
+                      [a[0], a[0], a[2]], [a[0], a[1], a[2] + b'00'],
+                      [a[0].replace(b'\t0\t', b'\t2\t'), *a[1:]],
+                      [a[0] + b' ', *a[1:]], b):
+            with self.subTest(lines=lines), self.assertRaises(ValueError):
+                corpus.validate_transcript('a', lines)
+
+    def test_observer_accepts_only_explicit_selected_generation(self):
+        f = load('disk_initial_observer', HERE.parent / 'upstream-sudo/initial-macho/fixture.py')
+        prefix = [getattr(f, key).encode('ascii') for key in
+                  ('POLICY', 'MEMORY', 'STAT', 'STREAMS', 'FILES', 'DIRECTORIES',
+                   'ENUMERATION', 'PATH_QUERIES')]
+        final = b'{"observed":true}'
+        lines = self.transcript('a')
+
+        def receive(records, generation):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(b'\n'.join(records) + b'\n')
+            actor.records = []
+            return actor.receive_execution(startup_streams=True, regular_file_read=True,
+                directory_descriptions=True, directory_enumeration=True, path_queries=True,
+                disk_generation=generation)
+
+        output = receive(prefix + lines + [final], 'a')
+        self.assertEqual(output[0], json.loads(final))
+        self.assertEqual(output[-1], [line.decode('ascii') for line in lines])
+        for records, generation in ((prefix + lines + [final], None),
+                                    (prefix + lines + [final], 'b'),
+                                    (prefix + lines[:2] + [final], 'a'),
+                                    (prefix[:-1] + lines + [prefix[-1], final], 'a'),
+                                    (prefix + lines + lines[:1] + [final], 'a')):
+            with self.assertRaises(ValueError):
+                receive(records, generation)
+
+    def test_native_stdout_join_binds_the_exact_transcript(self):
+        f = load('disk_initial_stream_observer', HERE.parent / 'upstream-sudo/initial-macho/fixture.py')
+        prefix = [getattr(f, key).encode('ascii') for key in
+                  ('POLICY', 'MEMORY', 'STAT', 'STREAMS', 'FILES', 'DIRECTORIES',
+                   'ENUMERATION', 'PATH_QUERIES')]
+        lines = self.transcript('a')
+        stdout = b'\n'.join(prefix + lines) + b'\n'
+        value = {key: True for key in ('stdin_payload_sent', 'stdin_peer_closed',
+                     'stdout_eof', 'stderr_eof', 'guest_contract_completed')}
+        for channel, raw in (('stdout', stdout), ('stderr', f.STREAM_STDERR)):
+            value.update({channel + '_bytes': len(raw),
+                          channel + '_sha256': f.reference(raw)['sha256']})
+        options = dict(regular_file_read=True, directory_descriptions=True,
+                       directory_enumeration=True, path_queries=True)
+        output = [line.decode('ascii') for line in lines]
+        self.assertEqual(f.validate_native_streams(value, 'signed', f.STREAMS, **options,
+                         disk_generation='a', disk_output=output), value)
+        for generation, receipt in ((None, output), ('a', None), ('b', output),
+                                    ('a', output[:-1])):
+            with self.assertRaises(ValueError):
+                f.validate_native_streams(value, 'signed', f.STREAMS, **options,
+                    disk_generation=generation, disk_output=receipt)
+        bad = dict(value, stdout_sha256='0'*64)
+        with self.assertRaises(ValueError):
+            f.validate_native_streams(bad, 'signed', f.STREAMS, **options,
+                disk_generation='a', disk_output=output)
 
 
 if __name__ == '__main__':

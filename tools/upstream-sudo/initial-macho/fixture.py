@@ -33,6 +33,10 @@ contract = load('initial_macho_fixture_contract', HERE / 'contract.py')
 server = load('initial_macho_selected_server', HERE.parent / 'composefs-backing/server.py')
 startup, backing, native, shared = server.startup, server.backing, server.native, server.shared
 require, encoded, reference = contract.require, contract.encoded, contract.reference
+
+def disk_corpus():
+    return load('initial_macho_disk_corpus', HERE.parents[1] / 'disk-image-consolidation/selected-corpus.py')
+
 POLICY = 'POLICY_COMMAND tag=caller ruid=0 euid=0 rgid=0 egid=0'
 MEMORY = 'MACH_VM_SHARED_MAP zero_fill=1 shared_writes=1 aligned=1 mappings_released=1 port_released=1'
 STREAMS = 'MACH_STARTUP_STREAMS stdin_payload=1 stdin_eof=1 metadata=1 direction=1 alias=1 dup2=1 cloexec=1 nonblock=1 close=1 stderr=1'
@@ -150,7 +154,7 @@ class InitialActor(startup.Actor):
 
     def receive_execution(self, *, seconds=45, startup_streams=False, regular_file_read=False,
                           directory_descriptions=False, directory_enumeration=False, path_queries=False,
-                          selected_fork=False, selected_child_exec=False):
+                          selected_fork=False, selected_child_exec=False, disk_generation=None):
         """Consume the signed guest's identity and memory result, then its observer.
 
         The existing instance and readiness phases still use Actor.receive and
@@ -162,6 +166,10 @@ class InitialActor(startup.Actor):
                 (not regular_file_read or startup_streams) and (not directory_descriptions or regular_file_read) and
                 (not directory_enumeration or directory_descriptions) and
                 (not path_queries or directory_enumeration), 'invalid startup stream/file/directory/path output selection')
+        require(disk_generation is None or (disk_generation in ('a', 'b') and
+                path_queries and not selected_fork and not selected_child_exec),
+                'selected disk parser requires the separate composed path-query profile')
+        disk_lines = []
         deadline, policy, memory, metadata = time.monotonic() + seconds, None, None, None
         streams = files = directories = enumeration = queries = selected = None
         child_ready = child_post = None
@@ -210,6 +218,11 @@ class InitialActor(startup.Actor):
                         'unexpected, premature or repeated path-query output')
                 queries = raw.decode('ascii')
                 continue
+            if raw.startswith(b'MACH_DISK_PARSER_CASE\t'):
+                require(disk_generation is not None and queries == PATH_QUERIES and
+                        len(disk_lines) < 3, 'unexpected or premature selected disk parser receipt')
+                disk_lines.append(bytes(raw))
+                continue
             if raw.startswith(b'MACH_SELECTED_FORK_DONE '):
                 require(selected_fork and queries == PATH_QUERIES and selected is None and
                         raw == b'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1',
@@ -237,6 +250,10 @@ class InitialActor(startup.Actor):
             value = self._decode_record(raw, 'unexpected final initial-image output')
             require(not selected_fork or selected is not None,
                     'selected fork receipt missing before final initial-image record')
+            if disk_generation is not None:
+                disk_corpus().validate_transcript(disk_generation, disk_lines)
+                return (value, policy, memory, metadata, streams, files, directories, enumeration,
+                        queries, [line.decode('ascii') for line in disk_lines])
             if path_queries:
                 if selected_fork:
                     return (value, policy, memory, metadata, streams, files, directories, enumeration, queries,
@@ -255,7 +272,7 @@ class InitialActor(startup.Actor):
 def validate_native(value, name, policy, memory, metadata, *, startup_streams=False, stream_output=None,
                     regular_file_read=False, file_output=None, directory_descriptions=False, directory_output=None,
                     directory_enumeration=False, enumeration_output=None, path_queries=False, path_query_output=None,
-                    selected_fork=False, selected_child_exec=False):
+                    selected_fork=False, selected_child_exec=False, disk_generation=None, disk_output=None):
     require(type(startup_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_streams) and (not directory_descriptions or regular_file_read) and
@@ -283,8 +300,10 @@ def validate_native(value, name, policy, memory, metadata, *, startup_streams=Fa
         validate_native_streams(value.get('startup_streams'), name, stream_output,
                                 regular_file_read=regular_file_read, directory_descriptions=directory_descriptions,
                                 directory_enumeration=directory_enumeration, path_queries=path_queries,
-                                selected_fork=selected_fork, selected_child_exec=selected_child_exec)
+                                selected_fork=selected_fork, selected_child_exec=selected_child_exec,
+                                disk_generation=disk_generation, disk_output=disk_output)
     else:
+        require(disk_generation is None and disk_output is None, 'unrequested selected disk parser output')
         require(stream_output is None, 'unrequested initial startup stream output')
     if regular_file_read:
         validate_native_initial_memory(value.get('initial_image_memory'))
@@ -312,7 +331,7 @@ def validate_native(value, name, policy, memory, metadata, *, startup_streams=Fa
 
 def validate_native_streams(value, name, stream_output, *, regular_file_read=False, directory_descriptions=False,
                             directory_enumeration=False, path_queries=False, selected_fork=False,
-                            selected_child_exec=False):
+                            selected_child_exec=False, disk_generation=None, disk_output=None):
     flags = ('stdin_payload_sent', 'stdin_peer_closed', 'stdout_eof', 'stderr_eof')
     require(isinstance(value, dict) and set(value) == set(flags) |
             {'stdout_bytes', 'stderr_bytes', 'stdout_sha256', 'stderr_sha256', 'guest_contract_completed'} and
@@ -332,6 +351,20 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
               if name == 'signed' else b'')
     if name in contract.ORDINARY_CASES:
         stdout = ('\n'.join(replacement_output(name)) + '\n').encode('ascii')
+    if disk_generation is not None:
+        require(disk_generation in ('a', 'b') and path_queries and not selected_fork and
+                not selected_child_exec and name in contract.CASES,
+                'selected disk parser needs the separate initial path-query profile')
+        if name == 'signed':
+            require(isinstance(disk_output, list) and all(isinstance(line, str) for line in disk_output),
+                    'selected disk parser receipt missing')
+            raw = [line.encode('ascii') for line in disk_output]
+            disk_corpus().validate_transcript(disk_generation, raw)
+            stdout += b'\n'.join(raw) + b'\n'
+        else:
+            require(disk_output is None, 'refused image emitted a disk parser receipt')
+    else:
+        require(disk_output is None, 'unrequested selected disk parser receipt')
     for channel in ('stdout', 'stderr'):
         contract.validate_reference({'bytes': value[channel + '_bytes'], 'sha256': value[channel + '_sha256']},
                                     startup.MAX_OUTPUT)

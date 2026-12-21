@@ -71,9 +71,9 @@ def join_native_closures(loader, bridge, bridge_bytes):
     return {'format': 1, 'libraries': libraries, 'ldd_output_sha256': inspections}
 
 
-def assemble(runtime_root, build_root, stage, patchelf):
+def assemble(runtime_root, build_root, stage, patchelf, *, parser=None):
     prefix = installation_prefix(runtime_root)
-    parser = build_root / 'src/external/darling-dmg/guest-dmg-partitions'
+    parser = parser if parser is not None else build_root / 'src/external/darling-dmg/guest-dmg-partitions'
     bridge = build_root / 'src/disk-image-probe/libdarling-dmg-probe.so'
     built_loader = build_root / 'src/startup/mldr/mldr'
     installed_loader = runtime_root / contract.MLDR
@@ -138,12 +138,14 @@ def main():
     p.add_argument('--runtime-root', type=Path, required=True)
     p.add_argument('--build-root', type=Path, required=True)
     p.add_argument('--stage', type=Path, required=True)
+    p.add_argument('--parser', type=Path, help='Inspect an explicitly built parser caller instead of the standalone test executable')
     args = p.parse_args()
     patchelf = shutil.which('patchelf')
     if not patchelf:
         raise ValueError('Selected loader packager requires patchelf')
     receipt = assemble(args.runtime_root.resolve(strict=True),
-                       args.build_root.resolve(strict=True), args.stage, Path(patchelf))
+                       args.build_root.resolve(strict=True), args.stage, Path(patchelf),
+                       parser=args.parser.resolve(strict=True) if args.parser else None)
     checkout = HERE.parents[1]
     receipt.update(source_sha=inspector.git_commit(checkout),
                    **inspector.pinned_disk_source(checkout))

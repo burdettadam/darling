@@ -115,7 +115,7 @@ jobs:
             -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
           cmake --build "$RUNNER_TEMP/disk-image-build" --target darling-dmg-probe-elf --parallel 2
           file "$RUNNER_TEMP/disk-image-build/src/disk-image-probe/libdarling-dmg-probe.so" | grep -F 'ELF 64-bit'
-          cmake --build "$RUNNER_TEMP/disk-image-build" --target guest-dmg-partitions --parallel 4 >"$RUNNER_TEMP/dmg-probe-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-probe-build.log"; exit 1; }
+          cmake --build "$RUNNER_TEMP/disk-image-build" --target guest-dmg-partitions guest-dmg-selected-caller --parallel 4 >"$RUNNER_TEMP/dmg-probe-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-probe-build.log"; exit 1; }
           cmake --build "$RUNNER_TEMP/disk-image-build" --parallel 4 >"$RUNNER_TEMP/dmg-cli-build.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-cli-build.log"; exit 1; }
           sudo cmake --install "$RUNNER_TEMP/disk-image-build" >"$RUNNER_TEMP/dmg-install.log" 2>&1 || { tail -150 "$RUNNER_TEMP/dmg-install.log"; exit 1; }
       - name: Qualify the actual Mach-O snapshot bridge and disk-image regressions
@@ -132,9 +132,14 @@ jobs:
           binary="$DARLING_BUILD/src/external/darling-dmg/guest-dmg-partitions"
           file "$binary" | grep -F "Mach-O 64-bit x86_64"
           "$DARLING_BUILD/src/buildtools/adhoc-sign" "$binary"
+          caller="$DARLING_BUILD/src/guest-dmg-selected-caller"
+          file "$caller" | grep -F "Mach-O 64-bit x86_64"
+          "$DARLING_BUILD/src/buildtools/adhoc-sign" "$caller"
+          # This caller requires actual selected authority. Inspect it, but do
+          # not substitute ordinary guest execution for selected admission.
           # Record exact inputs and direct imports needed by a future selected VM
           # payload. This records packaging evidence, not selected execution.
-          for image in "$binary" \
+          for image in "$binary" "$caller" \
             "$DARLING_ROOT/usr/lib/darling/libdarling-dmg.dylib" \
             "$DARLING_ROOT/usr/lib/native/libdarling-dmg-probe.dylib"; do
             test -f "$image"
@@ -176,7 +181,8 @@ jobs:
           stage="$RUNNER_TEMP/dmg-selected-preflight"
           python3 tools/disk-image-consolidation/prepare-selected-runtime.py \
             --runtime-root /usr/libexec/darling \
-            --build-root "$RUNNER_TEMP/disk-image-build" --stage "$stage" \
+            --build-root "$RUNNER_TEMP/disk-image-build" \
+            --parser "$RUNNER_TEMP/disk-image-build/src/guest-dmg-selected-caller" --stage "$stage" \
             | tee "$RUNNER_TEMP/dmg-selected-preflight.json"
           cc -Wall -Wextra -Werror -O2 -Isrc/external/darling-dmg/src \
             -Isrc/startup/mldr/elfcalls \

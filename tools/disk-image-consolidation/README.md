@@ -407,3 +407,19 @@ URL resolved against the new fork account. The fork follow-up
 Darling APFS repository at the unchanged gitlink
 `34d487b20f50eac5728d24db240c38094124106c`. No parser source or fallback
 behavior changed. Requalify this clean recursive pin before admission.
+
+### In-process selected caller preparation
+
+Run 50890608564 (#18) passed standalone native qualification and the clean
+recursive guest checkout. At publication the matched guest build was pending.
+The next candidate builds a separate opt-in, noninstalled Mach-O
+`guest-dmg-selected-caller`, links the actual parser and bridge into the
+existing path-query policy caller, signs it, inventories its direct imports,
+and preflights its same-build runtime closure. The ordinary guest suite now
+also runs the generation A and B corpora in a single parser process, checking
+canonical exact output and rejection diagnostics. The receipt observer and
+native stream validator independently check the same bounded transcript and
+bind it to the native stream byte count and hash. Six local receipt controls
+and both native snapshot corpora passed. The linked caller, profile admission,
+and selected runtime are not yet qualified. This candidate does not enable the
+adapter by default or remove required compatibility fallback paths.

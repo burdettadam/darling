@@ -573,6 +573,23 @@ if (COMPONENT_cli)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli")
 
 	darling_add_unit(darling-dmg external/darling-dmg)
+	# Build-only qualification caller: the parser and existing selected path-query
+	# command execute in one Mach-O process. Never install it as a production tool.
+	if (WITH_GUEST_BLKID_SNAPSHOT AND TARGET darling-dmg AND TARGET darling-dmg-probe)
+		include(darling_exe)
+		add_darling_executable(guest-dmg-selected-caller
+			${CMAKE_SOURCE_DIR}/tools/upstream-sudo/policy/command.c
+			${CMAKE_SOURCE_DIR}/tools/disk-image-consolidation/test-integrated-partitions.cpp)
+		target_include_directories(guest-dmg-selected-caller PRIVATE ${CMAKE_SOURCE_DIR}/src/external/darling-dmg/src)
+		target_compile_definitions(guest-dmg-selected-caller PRIVATE
+			DARLING_DMG_GUEST_BLKID DARLING_DMG_SELECTED_LINK
+			DARLING_POLICY_MACH_VM=1 DARLING_POLICY_READONLY_STAT=1
+			DARLING_POLICY_STARTUP_PIPE_STREAMS=1 DARLING_POLICY_PUBLIC_FILE_READ=1
+			DARLING_POLICY_PUBLIC_DIRECTORY=1 DARLING_POLICY_PUBLIC_ENUMERATION=1
+			DARLING_POLICY_PUBLIC_PATH_QUERIES=1 DARLING_POLICY_DISK_IMAGE_PARSER=1)
+		target_link_libraries(guest-dmg-selected-caller darling-dmg darling-dmg-probe cxx)
+		set_target_properties(guest-dmg-selected-caller PROPERTIES EXCLUDE_FROM_ALL TRUE)
+	endif ()
 	add_subdirectory(DiskImageMounter)
 	add_subdirectory(Finder)
 	darling_add_unit(bomutils external/bomutils)
