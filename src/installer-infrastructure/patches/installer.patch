@@ -1,17 +1,20 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0474c3b..6489c84 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -17,6 +17,10 @@
- 
+@@ -18,6 +18,11 @@ include_directories(
  include(darling_exe)
  include(InstallSymlink)
-+
+ 
 +option(DARLING_INSTALLER_SHARED_BOM "Qualify the shared BOM backend" OFF)
 +option(DARLING_INSTALLER_SQLITE_JOURNAL "Qualify SQLite install attempts" OFF)
++option(DARLING_INSTALLER_INFRA_TESTS "Build guest journal qualification executables" OFF)
 +set(INSTALLER_INFRA_DIR "${CMAKE_SOURCE_DIR}/src/installer-infrastructure")
- 
++
  # What both the command line tools and the Installer application are built from
  set(INSTALLER_ENGINE_SOURCES
-@@ -41,6 +45,22 @@
+ 	src/archive/FileReader.cpp
+@@ -41,6 +46,22 @@ set(INSTALLER_ENGINE_SOURCES
  	src/pkg/Uninstaller.cpp
  )
  
@@ -34,7 +37,7 @@
  add_darling_executable(installer
  	${INSTALLER_ENGINE_SOURCES}
  	src/main.cpp
-@@ -51,6 +71,15 @@
+@@ -51,6 +72,23 @@ add_darling_executable(installer
  )
  
  target_link_libraries(installer z lzma darling_xar_archive xml2 cxx CoreFoundation Foundation)
@@ -46,11 +49,19 @@
 +		${INSTALLER_INFRA_DIR}/InstallJournal.cpp)
 +	target_link_libraries(installer-journal sqlite3 cxx)
 +	install(TARGETS installer-journal RUNTIME DESTINATION libexec/darling/usr/sbin)
++	if(DARLING_INSTALLER_INFRA_TESTS)
++		add_darling_executable(installer-receipt-pair-test
++			${INSTALLER_INFRA_DIR}/receipt-pair-test.cpp
++			${INSTALLER_INFRA_DIR}/ReceiptTransaction.cpp
++			${INSTALLER_INFRA_DIR}/InstallJournal.cpp)
++		target_compile_options(installer-receipt-pair-test PRIVATE -UNDEBUG)
++		target_link_libraries(installer-receipt-pair-test sqlite3 cxx)
++	endif()
 +endif()
  install(TARGETS installer RUNTIME DESTINATION libexec/darling/usr/bin)
  
  set(BINARY_PACKAGING_MODE ON)
-@@ -81,6 +110,10 @@
+@@ -81,6 +119,10 @@ if (COMPONENT_gui)
  		PROPERTIES COMPILE_FLAGS -fobjc-arc)
  	target_link_libraries(InstallerApp z lzma darling_xar_archive xml2 cxx AppKit CoreFoundation Foundation objc)
  
@@ -61,6 +72,8 @@
  	set(Installer_contents "libexec/darling/System/Library/CoreServices/Installer.app/Contents")
  	file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/PkgInfo "APPLinst")
  	install(TARGETS InstallerApp RUNTIME DESTINATION ${Installer_contents}/MacOS)
+diff --git a/src/bom/BOMFilesBTree.h b/src/bom/BOMFilesBTree.h
+index 1b788dd..b9a0f15 100644
 --- a/src/bom/BOMFilesBTree.h
 +++ b/src/bom/BOMFilesBTree.h
 @@ -1,15 +1,26 @@
@@ -91,7 +104,7 @@
  	enum
  	{
  		// Listing this directory will output a single directory named '.' (the root)
-@@ -21,6 +32,13 @@
+@@ -21,6 +32,13 @@ public:
  	void listDirectory(uint32_t parentID, std::map<uint32_t, BOMPathElement>& contents);
  	
  	bool lookupPath(const std::string& relative, BOMPathElement& entry);
@@ -105,9 +118,11 @@
  };
  
  #endif /* BOMFILESBTREE_H */
+diff --git a/src/bom/BOMPathElement.h b/src/bom/BOMPathElement.h
+index 626603a..60c3eab 100644
 --- a/src/bom/BOMPathElement.h
 +++ b/src/bom/BOMPathElement.h
-@@ -14,6 +14,20 @@
+@@ -14,6 +14,20 @@ class BOMPathElement
  {
  public:
  	BOMPathElement() {}
@@ -128,6 +143,8 @@
  	
  	BOMPathElement(const char* name, BOMPathRecord* record, uint64_t size64)
  	: m_name(name), m_size64(size64), m_record(*record)
+diff --git a/src/bom/BOMStore.h b/src/bom/BOMStore.h
+index af10f1b..d856771 100644
 --- a/src/bom/BOMStore.h
 +++ b/src/bom/BOMStore.h
 @@ -7,7 +7,11 @@
@@ -142,7 +159,7 @@
  
  class BOMFilesBTree;
  
-@@ -19,6 +23,12 @@
+@@ -19,6 +23,12 @@ public:
  	
  	std::shared_ptr<BOMFilesBTree> getFilesTree();
  	
@@ -155,7 +172,7 @@
  protected:
  	// Checks the header and calls loadTOC()
  	void loadStore();
-@@ -75,6 +85,7 @@
+@@ -75,6 +85,7 @@ private:
  	
  	friend class BOMBTreeNode;
  	friend class BOMFilesBTree;
@@ -163,6 +180,8 @@
  };
  
  #endif	/* BOMSTORE_H */
+diff --git a/src/pkg/Installer.cpp b/src/pkg/Installer.cpp
+index 251d1af..5a685cd 100644
 --- a/src/pkg/Installer.cpp
 +++ b/src/pkg/Installer.cpp
 @@ -1,6 +1,7 @@
@@ -183,7 +202,7 @@
  #include "Uninstaller.h"
  #include <CoreFoundation/CFDate.h>
  #include <dirent.h>
-@@ -1419,6 +1423,12 @@
+@@ -1419,6 +1423,12 @@ int Installer::installPayload(const char* subdir)
  	info("Installing package " + identifier + " version " + m_pkgInfo->version()
  			+ " (" + std::to_string(m_pkgInfo->installKBytes()) + " KB)");
  	phase("Installing package...", 10);
@@ -196,7 +215,7 @@
  	
  	if (m_archive->containsFile(getSubdirFilePath("Scripts")) || (m_bundle && !m_bundle->scriptsDirectory().empty()))
  	{
-@@ -1492,6 +1502,9 @@
+@@ -1492,6 +1502,9 @@ int Installer::installPayload(const char* subdir)
  	}
  
  	phase("Finishing the installation...", 90);
@@ -206,7 +225,7 @@
  	
  	// Write a plist about installed package
  	installedPackageInfo.identifier = identifier;
-@@ -1501,13 +1514,37 @@
+@@ -1501,13 +1514,37 @@ int Installer::installPayload(const char* subdir)
  	installedPackageInfo.prefixPath = concatPaths(m_target, m_installLocation);
  	installedPackageInfo.version = m_pkgInfo->version();
  	
@@ -246,6 +265,8 @@
  
  	phase("The software was successfully installed.", 100);
  
+diff --git a/src/pkg/ReceiptsDb.cpp b/src/pkg/ReceiptsDb.cpp
+index 7a8d5c4..92c6342 100644
 --- a/src/pkg/ReceiptsDb.cpp
 +++ b/src/pkg/ReceiptsDb.cpp
 @@ -4,6 +4,8 @@
@@ -257,7 +278,7 @@
  #include <stdexcept>
  #include <ctime>
  #include <sstream>
-@@ -46,8 +48,11 @@
+@@ -46,8 +48,11 @@ bool ReceiptsDb::getInstalledPackageInfo(const char* identifier, ReceiptsDb::Ins
  			kCFPropertyListImmutable, nullptr, nullptr);
  	CFRelease(data);
  	
@@ -271,7 +292,7 @@
  	
  	info.identifier = cfstring2stdstring((CFStringRef) CFDictionaryGetValue(plist, CFSTR("PackageIdentifier")));
  	info.version = cfstring2stdstring((CFStringRef) CFDictionaryGetValue(plist, CFSTR("PackageVersion")));
-@@ -56,7 +61,7 @@
+@@ -56,7 +61,7 @@ bool ReceiptsDb::getInstalledPackageInfo(const char* identifier, ReceiptsDb::Ins
  	info.packageFileName = cfstring2stdstring((CFStringRef) CFDictionaryGetValue(plist, CFSTR("PackageFileName")));
  	
  	date = (CFDateRef) CFDictionaryGetValue(plist, CFSTR("InstallDate"));
@@ -280,7 +301,7 @@
  	
  	CFRelease(plist);
  	return true;
-@@ -88,10 +93,17 @@
+@@ -88,10 +93,17 @@ bool ReceiptsDb::getInstalledPackageInfo(const char* identifier, std::string& pl
  			kCFPropertyListImmutable, nullptr, nullptr);
  	CFRelease(data);
  	
@@ -298,7 +319,7 @@
  	plistXml.assign((const char*) CFDataGetBytePtr(data), CFDataGetLength(data));
  	CFRelease(data);
  	
-@@ -119,59 +131,86 @@
+@@ -119,59 +131,86 @@ static std::string cfstring2stdstring(CFStringRef str)
  	std::unique_ptr<char[]> buffer;
  	CFIndex maxLen;
  	
@@ -330,7 +351,9 @@
 -		return;
 -	
 -	while (p != nullptr)
--	{
++	std::string path(dir);
++	for (size_t pos = 1; pos <= path.size(); ++pos)
+ 	{
 -		p = strchr(p, '/');
 -		if (p == nullptr)
 -			str = dir;
@@ -338,9 +361,6 @@
 -			str.assign(dir, p-dir);
 -		
 -		if (::mkdir(str.c_str(), 0755) != 0)
-+	std::string path(dir);
-+	for (size_t pos = 1; pos <= path.size(); ++pos)
-+	{
 +		if (pos < path.size() && path[pos] != '/')
 +			continue;
 +		std::string part = path.substr(0, pos);
@@ -382,10 +402,6 @@
 -		
 -		if (!p) break;
 -		p++;
--	}
--}
--
--void ReceiptsDb::putInstalledPackageInfo(const char* identifier, const ReceiptsDb::InstalledPackageInfo& info)
 +		if (::fchmod(fd, 0644) != 0 || ::fsync(fd) != 0)
 +			throw std::runtime_error("Cannot synchronize receipt");
 +		int closed = ::close(fd);
@@ -401,9 +417,10 @@
 +			::close(fd);
 +		::unlink(name.get());
 +		throw;
-+	}
-+}
-+
+ 	}
+ }
+ 
+-void ReceiptsDb::putInstalledPackageInfo(const char* identifier, const ReceiptsDb::InstalledPackageInfo& info)
 +std::vector<uint8_t> ReceiptsDb::serializeInstalledPackageInfo(const ReceiptsDb::InstalledPackageInfo& info)
  {
  	CFDictionaryRef plist;
@@ -417,7 +434,7 @@
  	keys[0] = CFSTR("PackageIdentifier");
  	keys[1] = CFSTR("PackageVersion");
  	keys[2] = CFSTR("InstallPrefixPath");
-@@ -199,29 +238,26 @@
+@@ -199,29 +238,26 @@ void ReceiptsDb::putInstalledPackageInfo(const char* identifier, const ReceiptsD
  	if (plistData == nullptr)
  		throw std::runtime_error("Cannot generate .plist");
  	
@@ -425,36 +442,33 @@
 -	fd = ::open(path.c_str(), O_WRONLY|O_CREAT|O_TRUNC, 0644);
 -	
 -	if (fd == -1)
--	{
++	std::vector<uint8_t> bytes;
++	try
+ 	{
 -		std::stringstream ss;
 -		ss << "Cannot write plist file: " << strerror(errno) << std::endl;
 -		throw std::runtime_error(ss.str());
--	}
--	
--	wr = ::write(fd, CFDataGetBytePtr(plistData), CFDataGetLength(plistData));
-+	std::vector<uint8_t> bytes;
-+	try
-+	{
 +		const UInt8* data = CFDataGetBytePtr(plistData);
 +		bytes.assign(data, data + CFDataGetLength(plistData));
-+	}
-+	catch (...)
-+	{
-+		CFRelease(plistData);
-+		throw;
-+	}
- 	CFRelease(plistData);
+ 	}
+-	
+-	wr = ::write(fd, CFDataGetBytePtr(plistData), CFDataGetLength(plistData));
+-	CFRelease(plistData);
 -	
 -	if (wr == -1)
--	{
++	catch (...)
+ 	{
 -		std::stringstream ss;
 -		ss << "Cannot write plist file: " << strerror(errno) << std::endl;
 -		
 -		::close(fd);
 -		throw std::runtime_error(ss.str());
--	}
++		CFRelease(plistData);
++		throw;
+ 	}
 -	
 -	::close(fd);
++	CFRelease(plistData);
 +	return bytes;
 +}
 +
@@ -466,24 +480,24 @@
  }
  
  static CFStringRef string2cfstring(const char* str)
-@@ -229,8 +265,11 @@
+@@ -229,8 +265,11 @@ static CFStringRef string2cfstring(const char* str)
  	return CFStringCreateWithCString(nullptr, str, kCFStringEncodingUTF8);
  }
  
 -std::string getReceiptsPath(const char* identifier, const char* ext)
--{
 +static std::string getReceiptsPath(const char* identifier, const char* ext)
-+{
+ {
 +	if (!identifier || !*identifier || strchr(identifier, '/') ||
 +			strcmp(identifier, ".") == 0 || strcmp(identifier, "..") == 0)
 +		throw std::runtime_error("Invalid package identifier");
  	std::string path;
  	
  	path = RECEIPTS_DIR;
-@@ -283,3 +322,11 @@
+@@ -282,3 +321,12 @@ void ReceiptsDb::removePackage(const char* identifier)
+ 	::unlink(path.c_str());
  }
  
- 
++
 +
 +#ifdef DARLING_INSTALLER_SQLITE_JOURNAL
 +std::string ReceiptsDb::prepareJournalPath()
@@ -492,6 +506,8 @@
 +	return std::string(RECEIPTS_DIR) + "/.darling-install-journal.sqlite3";
 +}
 +#endif
+diff --git a/src/pkg/ReceiptsDb.h b/src/pkg/ReceiptsDb.h
+index 8f51b09..711209a 100644
 --- a/src/pkg/ReceiptsDb.h
 +++ b/src/pkg/ReceiptsDb.h
 @@ -1,6 +1,8 @@
@@ -503,7 +519,7 @@
  #include <memory>
  #include <set>
  #include "bom/BOMStore.h"
-@@ -19,10 +21,14 @@
+@@ -19,10 +21,14 @@ namespace ReceiptsDb
  	bool getInstalledPackageInfo(const char* identifier, std::string& plist);
  	std::shared_ptr<BOMStore> getInstalledPackageBOM(const char* identifier);
  	

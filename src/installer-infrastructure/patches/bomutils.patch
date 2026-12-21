@@ -1,3 +1,5 @@
+diff --git a/src/lsbom.cpp b/src/lsbom.cpp
+index f71bb9e..afba3a8 100644
 --- a/src/lsbom.cpp
 +++ b/src/lsbom.cpp
 @@ -21,6 +21,9 @@
@@ -10,7 +12,7 @@
  
  #include <iostream>
  #include <iomanip>
-@@ -56,22 +59,6 @@
+@@ -56,22 +59,6 @@ enum {
  
  
  static int debug = 0;
@@ -33,7 +35,7 @@
  void short_usage() {
    cout << "Usage: lsbom [-h] [-s] [-f] [-d] [-l] [-b] [-c] [-m] [-x]\n"
         << "\t"
-@@ -224,88 +211,12 @@
+@@ -224,88 +211,12 @@ int main(int argc, char *argv[]) {
        cerr << "Unable to open file: \"" << argv[i] << "\"" << endl;
        return 1;
      }
@@ -127,7 +129,7 @@
              case TYPE_FILE:
                if (!(LIST_FILES & listType)) {
                  continue;
-@@ -322,7 +233,7 @@
+@@ -322,7 +233,7 @@ int main(int argc, char *argv[]) {
                }
                break;
              case TYPE_DEV: {
@@ -136,7 +138,7 @@
                bool isBlock = mode & 0x4000;
                if (isBlock && !(LIST_BDEVS & listType)) {
                  continue;
-@@ -351,29 +262,29 @@
+@@ -351,29 +262,29 @@ int main(int argc, char *argv[]) {
                    field << '"' << filename << '"';
                    goto fieldDone;
                  case 'g':
@@ -171,7 +173,7 @@
                        goto fieldDone;
                      case 'M':
                        error("Symbolic mode not yet supported");
-@@ -381,24 +292,24 @@
+@@ -381,24 +292,24 @@ int main(int argc, char *argv[]) {
                      }
                    }
  
@@ -201,7 +203,7 @@
                        goto fieldDone;
                      case 'S':
                        error("Formated size not yet supported");
-@@ -406,19 +317,19 @@
+@@ -406,19 +317,19 @@ int main(int argc, char *argv[]) {
                      }
                    }
  
@@ -226,7 +228,7 @@
  
                      switch (params[j]) {
                      case '0':
-@@ -446,64 +357,14 @@
+@@ -446,64 +357,14 @@ int main(int argc, char *argv[]) {
              }
              cout << '\n';
  
@@ -298,9 +300,11 @@
      }
    }
  
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index bc9359b..0f8a0a9 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -10,6 +10,10 @@
+@@ -10,6 +10,10 @@ if(DARLING)
              src/${tool}.cpp
              src/printnode.cpp
              src/crc32.cpp)
@@ -311,4 +315,3 @@
          target_compile_features(${tool} PRIVATE cxx_std_11)
          target_link_libraries(${tool} cxx)
          install(TARGETS ${tool} DESTINATION libexec/darling/usr/bin)
-
