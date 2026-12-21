@@ -6,6 +6,9 @@ on:
       - .github/workflows/archive-consolidation-guest.yaml
       - src/libarchive-xar/CMakeLists.txt
       - src/libarchive-xar/pbzx-qualification/StagePBZX.cmake
+      - src/libarchive-xar/payload-candidate/StageInstaller.cmake
+      - src/libarchive-xar/payload-candidate/installer-cutover.patch
+      - src/unxip/xip_extract_cpio_archive.c
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,13 +44,14 @@ jobs:
           test ! -e src/external/installer/src/archive/ArchivedFileReader.cpp
           git submodule status --recursive > "$RUNNER_TEMP/pins"
           awk '/^[^ ]/ {print; bad=1} END {exit bad || !NR}' "$RUNNER_TEMP/pins"
-      - name: Configure opt-in guest backend and build Mach-O payload probe
+      - name: Configure consolidated installer and XIP targets
         run: |
           set -euo pipefail
           cmake -S . -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
             -DCOMPONENTS=stock,jsc -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF \
             -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON -DDARLING_XAR_TESTS=ON \
-            -DDARLING_ARCHIVE_CONSOLIDATION=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+            -DDARLING_ARCHIVE_CONSOLIDATION=ON -DDARLING_ARCHIVE_CONSOLIDATION_INSTALLER=ON \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
           python3 - "$RUNNER_TEMP/build/compile_commands.json" <<'PY'
           import json,sys
           from pathlib import Path
@@ -59,8 +63,18 @@ jobs:
               if len(matches)!=1 or '/pbzx-stage/libarchive/' not in matches[0]['file']:
                   raise SystemExit(f'Unexpected guest source selection: {name}')
           print('PASS: one compiled guest copy of each patched PBZX unit')
+          for target in ('installer', 'InstallerApp'):
+              entries=[c for c in commands if f'CMakeFiles/{target}.dir/' in c['command']]
+              names=[Path(c['file']).name for c in entries]
+              for name in ('LibarchivePayload.cpp','PayloadHardlinks.cpp','Installer.cpp'):
+                  assert names.count(name)==1, (target,name,names.count(name))
+              assert not {'GzipReader.cpp','CPIOArchive.cpp','PbzxReader.cpp'}.intersection(names), target
+              assert all('/archive-installer-stage/' in c['file'] for c in entries if Path(c['file']).name in ('LibarchivePayload.cpp','PayloadHardlinks.cpp','Installer.cpp')), target
+          xip=[Path(c['file']).name for c in commands if 'CMakeFiles/xip_extract_cpio.dir/' in c['command']]
+          assert xip==['xip_extract_cpio_archive.c'], xip
+          print('PASS: CLI, GUI and XIP use only consolidated readers')
           PY
-          cmake --build "$RUNNER_TEMP/build" --target guest-payload-probe --parallel 4 >"$RUNNER_TEMP/probe.log" 2>&1 || { tail -100 "$RUNNER_TEMP/probe.log"; exit 1; }
+          cmake --build "$RUNNER_TEMP/build" --target guest-payload-probe installer InstallerApp xip_extract_cpio --parallel 4 >"$RUNNER_TEMP/probe.log" 2>&1 || { tail -100 "$RUNNER_TEMP/probe.log"; exit 1; }
           file "$RUNNER_TEMP/build/src/libarchive-xar/guest-payload-probe" | grep -F 'Mach-O 64-bit x86_64'
       - name: Install matching guest runtime
         run: |
@@ -74,3 +88,28 @@ jobs:
           export DPREFIX="$RUNNER_TEMP/payload-prefix"
           trap 'darling shutdown || true' EXIT
           PBZX_EXPERIMENTAL=1 sh src/libarchive-xar/payload-candidate/guest-payload.sh "$RUNNER_TEMP/build" "$RUNNER_TEMP/payload-fixtures"
+      - name: Exercise ten actual flat packages using the installed CLI
+        run: |
+          set -euo pipefail
+          export DPREFIX="$RUNNER_TEMP/archive-installer-prefix"
+          trap 'darling shutdown || true' EXIT
+          sh src/libarchive-xar/payload-candidate/guest-installer.sh "$RUNNER_TEMP/build" "$RUNNER_TEMP/archive-packages"
+          llvm-objdump --macho --dylibs-used /usr/libexec/darling/usr/libexec/xip_extract_cpio | grep -F /usr/lib/libdarling_xar_archive.dylib
+          XIP_GUEST=1 sh src/libarchive-xar/pbzx-qualification/xip-probe.sh
+      - name: Existing CLI installer and receipt regression suite
+        run: |
+          set -euo pipefail
+          fixtures=$(mktemp -d /tmp/archive-installer-suite.XXXXXX)
+          bash tests/installer.sh build "$fixtures"
+          export DPREFIX="$RUNNER_TEMP/archive-suite-prefix"
+          trap 'darling shutdown || true' EXIT
+          src="/Volumes/SystemRoot$GITHUB_WORKSPACE"
+          timeout -k 5s 600 darling shell /bin/bash "$src/src/libarchive-xar/run-suite.sh" "$fixtures" "$src/tests/installer.sh" </dev/null >"$RUNNER_TEMP/suite.log" 2>&1 || { cat "$RUNNER_TEMP/suite.log"; exit 1; }
+          tr -d '\r' <"$RUNNER_TEMP/suite.log" | tee "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'all passed' "$RUNNER_TEMP/suite.txt"
+      - name: GUI installer regression
+        timeout-minutes: 6
+        run: bash src/libarchive-xar/run-gui.sh
+      - name: Install isolated upstream sudo stage as package data
+        timeout-minutes: 18
+        run: bash src/libarchive-xar/check-sudo-stage.sh

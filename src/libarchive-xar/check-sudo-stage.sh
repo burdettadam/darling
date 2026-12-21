@@ -2,7 +2,7 @@
 # Hosted integration test only. The staged programs are data, never executed.
 set -euo pipefail
 [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_REPOSITORY" == burdettadam/darling ]]
-[[ "$GITHUB_REF" == refs/heads/work/libarchive-modernization ]]
+[[ "$GITHUB_REF" == refs/heads/work/libarchive-modernization || "$GITHUB_REF" == refs/heads/work/archive-consolidation ]]
 work=$(mktemp -d "$RUNNER_TEMP/xar-sudo.XXXXXX")
 export DARLING_SRC="$GITHUB_WORKSPACE" DARLING_PREFIX=/usr
 export SUDO_SRC="$work/sudo-source" BUILD_DIR="$work/sudo-build" STAGE_DIR="$work/sudo-stage"
