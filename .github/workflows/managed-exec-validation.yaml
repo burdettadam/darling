@@ -101,6 +101,9 @@ jobs:
       (github.ref == 'refs/heads/work/sudo-managed-exec' ||
        (github.ref == 'refs/heads/work/sudo-xar-integration' &&
         github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]')) ||
+       (github.ref == 'refs/heads/work/immutable-ownership-qualification' &&
+        github.event_name == 'workflow_dispatch' && inputs.profile == 'fork' &&
+        inputs.default_fork && inputs.indexed_copy_up) ||
        (github.ref == 'refs/heads/work/ordinary-birth-integration-20261217' &&
         github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') ||
        (github.ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217' &&

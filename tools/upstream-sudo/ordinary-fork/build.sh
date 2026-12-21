@@ -15,6 +15,10 @@ case "${DEFAULT_FORK:-false}" in
         fork_options=() ;;
     *) exit 64 ;;
 esac
+if [[ $GITHUB_REF == refs/heads/work/immutable-ownership-qualification ]]; then
+    [[ $MANAGED_EXEC_PROFILE == fork && $GITHUB_EVENT_NAME == workflow_dispatch &&
+        ${DEFAULT_FORK:-false} == true && ${INDEXED_COPY_UP:-false} == true ]]
+fi
 test "$(id -u)" != 0
 work="$RUNNER_TEMP/ordinary-fork"
 mkdir -m700 "$work"

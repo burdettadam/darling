@@ -24,6 +24,7 @@ ACCOUNT_CASES = ('lookup', 'groups', 'opendirectory', 'pam-same-user', 'pam-deni
 INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links', 'fresh-links', 'resumed-links')
 ORDINARY_BOOT = 'boot ordinary CLI fork guest'
 INDEXED_BOOT = 'boot indexed ordinary CLI guest'
+IMMUTABLE_REF = 'refs/heads/work/immutable-ownership-qualification'
 
 
 def record_entry_history(report, serial):
@@ -164,10 +165,10 @@ def validate_indexed(boot, serial):
     views = parent_views(serial)
     markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PARENT_VIEW'))]
     expected = [re.escape('INDEXED_BOOT ' + vm.RELEASE), 'INDEXED_RUNTIME_INITIAL', 'INDEXED_REFRESH_RETAINED', 'INDEXED_WARM_STOPPED',
-                'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_REFRESH_RETRIED', 'INDEXED_ATTACHED_STAT']
+                'INDEXED_LOWER_READONLY initial', 'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_REFRESH_RETRIED', 'INDEXED_ATTACHED_STAT']
     for phase in ('prepare', 'verify'):
         if phase == 'verify':
-            expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_UNMOUNTED prepare',
+            expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_UNMOUNTED prepare', 'INDEXED_LOWER_READONLY prepare',
                              'INDEXED_RESUME_AFTER_COPY_UP', 'INDEXED_LAYER_CHECK prepare', 'INDEXED_RESUMED_STAT'])
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
@@ -182,12 +183,33 @@ def validate_indexed(boot, serial):
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
-    expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_UNMOUNTED verify',
+    expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_UNMOUNTED verify', 'INDEXED_LOWER_READONLY verify',
                      'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                      'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_ORDINARY_EDIT', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
     require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
     for line, pattern in zip(markers, expected):
         require(re.fullmatch(pattern, line) is not None, 'expected indexed guest marker ' + pattern)
+    # The lower is a distinct, persistent read-only bind of the disposable
+    # ext4 image. Do not infer its mount flags from the merged layer.
+    lower_mounts = [i for i, line in enumerate(lines) if line.split()[4:5] == ['/mnt/lo']]
+    require(len(lower_mounts) == 3, 'expected three native lower mount observations')
+    lower_identity = None
+    for position, phase in zip(lower_mounts, ('initial', 'prepare', 'verify')):
+        left, separator, right = lines[position].partition(' - ')
+        before, after = left.split(), right.split()
+        require(separator and len(before) >= 6 and len(after) == 3 and
+                re.fullmatch(r'[1-9][0-9]*', before[0]) is not None and
+                re.fullmatch(r'[0-9]+:[0-9]+', before[2]) is not None and
+                before[3:5] == ['/lo', '/mnt/lo'] and after[0] == 'ext4' and
+                before[5].split(',').count('ro') == 1 and 'rw' not in before[5].split(',') and
+                not any(field.startswith(('shared:', 'master:', 'propagate_from:')) for field in before[6:]),
+                'native lower is not the private read-only ext4 mount')
+        require(position + 1 < len(lines) and lines[position + 1] == 'INDEXED_LOWER_READONLY ' + phase,
+                'lower mount observation is outside its phase')
+        identity = (before[0], before[1], before[2], before[3], after[0], after[1])
+        if lower_identity is None:
+            lower_identity = identity
+        require(identity == lower_identity, 'native lower mount identity changed')
     point = '/trial/home/prefix/opt/darling-ownership-contracts'
     # Linux may reuse mount IDs. Bind each observation to its own phase.
     mounts = [i for i, line in enumerate(lines) if line.split()[4:5] == [point]]
@@ -409,6 +431,7 @@ def admitted(ref, event, profile):
     return ((ref == vm.MANAGED_EXEC_REF and event in ('workflow_dispatch', 'push')
              and profile in ('fork', 'birth')) or
             (ref == vm.XAR_INTEGRATION_REF and event == 'push' and profile == 'fork') or
+            (ref == IMMUTABLE_REF and event == 'workflow_dispatch' and profile == 'fork') or
             (ref == 'refs/heads/work/ordinary-birth-integration-20261217'
              and event == 'workflow_dispatch' and profile == 'birth') or
             (ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217'
@@ -439,6 +462,9 @@ def main():
                 (profile == 'fork' and selection == 'true' and
                  os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch')),
                 'unexpected indexed copy-up selection')
+        require(os.environ.get('GITHUB_REF') != IMMUTABLE_REF or
+                (profile == 'fork' and selection == 'true' and indexed == 'true'),
+                'immutable qualification requires both explicit fixture selections')
         report['objects'] = compiled_profile(work / 'build', profile, default_fork=selection == 'true',
                                              indexed=indexed == 'true')
         report['fork_implementation'] = 'cli-default' if selection == 'true' else 'operation'
@@ -543,6 +569,7 @@ def main():
             indexed_raw = vm.read_file(indexed_serial, vm.shared.MAX_SERIAL)
             report['indexed_serial_sha256'] = vm.sha256(indexed_raw)
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
+            report['indexed_immutable_lower_observed'] = True
             report['indexed_resume_after_copy_up'] = True
             report['stopped_prefix_runtime_before_and_after'] = runtime_inputs
             report['ordinary_cvtsudoers_refresh_after_interruption'] = True
