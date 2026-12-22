@@ -1,0 +1,156 @@
+name: CI architecture microbenchmarks
+on:
+  push:
+    branches: [work/ci-compile-reuse-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-architecture-microbench-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native-preflight:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/ci-compile-reuse-audit' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci microbench]'))
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validate benchmark tooling
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          python3 -I -B tools/upstream-sudo/tests/native-preflight.py
+          python3 -I -B tools/upstream-sudo/tests/compile-reuse.py
+      - name: Compare native preflight groups before dependency setup
+        run: |
+          set -euo pipefail
+          status=0
+          trial=0
+          for workers in 1 2 2 1; do
+            trial=$((trial+1))
+            python3 -I -B tools/upstream-sudo/ci-native-preflight.py --phase before \
+              --workers "$workers" --work "$RUNNER_TEMP/native-before-$trial" || status=1
+          done
+          exit "$status"
+      - name: Match baseline host prerequisite preparation
+        run: |
+          set -euo pipefail
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends \
+            clang llvm cmake make ninja-build libssl-dev unzip file git-lfs \
+            devscripts equivs debhelper automake xdg-user-dirs
+      - name: Compare native preflight groups after dependency setup
+        run: |
+          set -euo pipefail
+          status=0
+          trial=0
+          for workers in 1 2 2 1; do
+            trial=$((trial+1))
+            python3 -I -B tools/upstream-sudo/ci-native-preflight.py --phase after \
+              --workers "$workers" --work "$RUNNER_TEMP/native-after-$trial" || status=1
+          done
+          exit "$status"
+  artifact-producer:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/ci-compile-reuse-audit' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci microbench]'))
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    outputs:
+      raw_sha: ${{ steps.pack.outputs.raw_sha }}
+      compressed_sha: ${{ steps.pack.outputs.compressed_sha }}
+      source: ${{ steps.pack.outputs.source }}
+      attempt: ${{ steps.pack.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Pack bounded public source sample with mode and link controls
+        id: pack
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          base="$RUNNER_TEMP/transport-sample"
+          mkdir -p "$base/payload"
+          git archive HEAD tools/upstream-sudo | tar -xf - -C "$base/payload"
+          printf 'transport probe\n' > "$base/payload/reference"
+          chmod 751 "$base/payload/reference"
+          ln "$base/payload/reference" "$base/payload/hardlink"
+          ln -s reference "$base/payload/symlink"
+          printf '%s\n%s:%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$base/payload/input-receipt"
+          # Bounded public source fixture only, never a live runtime or test result.
+          start=$(date +%s%N)
+          tar -C "$base" -cf "$base/sample.tar" payload
+          printf 'CI_TRANSPORT pack_ns=%s\n' "$(( $(date +%s%N)-start ))"
+          [[ $(stat -c %s "$base/sample.tar") -le 67108864 ]]
+          start=$(date +%s%N)
+          gzip -1 -n -c "$base/sample.tar" > "$base/sample.tar.gz"
+          printf 'CI_TRANSPORT gzip_ns=%s\n' "$(( $(date +%s%N)-start ))"
+          stat -c 'CI_TRANSPORT bytes=%s file=%n' "$base/sample.tar" "$base/sample.tar.gz"
+          printf 'raw_sha=%s\n' "$(sha256sum "$base/sample.tar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          printf 'compressed_sha=%s\n' "$(sha256sum "$base/sample.tar.gz" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          printf 'source=%s\nattempt=%s:%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Upload uncompressed tar sample
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: transport-raw-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/transport-sample/sample.tar
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Upload fast gzip sample
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: transport-gzip-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/transport-sample/sample.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  artifact-consumer:
+    needs: artifact-producer
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    env:
+      EXPECTED_RAW: ${{ needs.artifact-producer.outputs.raw_sha }}
+      EXPECTED_GZIP: ${{ needs.artifact-producer.outputs.compressed_sha }}
+      EXPECTED_SOURCE: ${{ needs.artifact-producer.outputs.source }}
+      EXPECTED_ATTEMPT: ${{ needs.artifact-producer.outputs.attempt }}
+    steps:
+      - name: Download same-run raw sample
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: transport-raw-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/raw-download
+      - name: Download same-run compressed sample
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: transport-gzip-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gzip-download
+      - name: Verify source and run binding, archive bytes and isolated restoration
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          [[ "$EXPECTED_SOURCE" == "$GITHUB_SHA" && "$EXPECTED_ATTEMPT" == "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" ]]
+          raw="$RUNNER_TEMP/raw-download/sample.tar"
+          compressed="$RUNNER_TEMP/gzip-download/sample.tar.gz"
+          [[ "$EXPECTED_RAW" =~ ^[a-f0-9]{64}$ && "$EXPECTED_GZIP" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$(sha256sum "$raw" | cut -d' ' -f1)" == "$EXPECTED_RAW" ]]
+          [[ "$(sha256sum "$compressed" | cut -d' ' -f1)" == "$EXPECTED_GZIP" ]]
+          start=$(date +%s%N)
+          gzip -dc "$compressed" > "$RUNNER_TEMP/recovered.tar"
+          [[ "$(sha256sum "$RUNNER_TEMP/recovered.tar" | cut -d' ' -f1)" == "$EXPECTED_RAW" ]]
+          printf 'CI_TRANSPORT gunzip_verify_ns=%s\n' "$(( $(date +%s%N)-start ))"
+          for variant in raw gzip; do
+            archive="$raw"
+            if [[ "$variant" == gzip ]]; then archive="$RUNNER_TEMP/recovered.tar"; fi
+            target=$(mktemp -d "$RUNNER_TEMP/transport-restore.XXXXXX")
+            start=$(date +%s%N)
+            tar --no-same-owner -xpf "$archive" -C "$target"
+            printf 'CI_TRANSPORT variant=%s extract_ns=%s\n' "$variant" "$(( $(date +%s%N)-start ))"
+            [[ "$(stat -c %a "$target/payload/reference")" == 751 ]]
+            [[ "$(readlink "$target/payload/symlink")" == reference ]]
+            [[ "$target/payload/reference" -ef "$target/payload/hardlink" ]]
+            printf '%s\n%s:%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | cmp - "$target/payload/input-receipt"
+          done
+          echo 'Source fixture transport verified; not runtime or qualification evidence.'
