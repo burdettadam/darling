@@ -345,9 +345,23 @@ class PrefixInstallation(unittest.TestCase):
         self.assertTrue(state['no_effects'])
         self.originals_equal()
 
-    def test_summary_does_not_expose_private_file_hashes_or_contents(self):
+    def test_installed_summary_reports_only_public_native_metadata(self):
         plan = self.plan()
-        output = json.dumps(installer.public_summary(plan, {'status': 'prepared'}))
+        state = installer.apply_transaction(plan, self.journal)
+        summary = installer.public_summary(plan, state)
+        fields = {'kind', 'uid', 'gid', 'mode'}
+        self.assertEqual(summary['original_native_metadata'], {
+            'private/etc/' + name: {key: receipt[key] for key in fields}
+            for name, receipt in self.before.items()
+        })
+        installed = summary['installed_native_metadata']
+        self.assertTrue({item['path'] for item in self.manifest['files']} <= installed.keys())
+        for name, receipt in installed.items():
+            actual = engine.object_receipt(self.prefix / name)
+            self.assertEqual(receipt, {key: actual[key] for key in fields})
+        self.assertFalse(summary['guest_ownership_qualified'])
+        self.assertFalse(summary['authentication_qualified'])
+        output = json.dumps(summary)
         for item in self.manifest['files']:
             if 'sha256' in item:
                 self.assertNotIn(item['sha256'], output)
@@ -355,6 +369,8 @@ class PrefixInstallation(unittest.TestCase):
             password = (self.stage / 'stage/opt/darling-pam-contracts' / filename).read_text().strip()
             self.assertNotIn(password, output)
         self.assertNotIn('source_sha256', output)
+        self.assertNotIn('xattrs_sha256', output)
+        self.assertNotIn('inode', output)
 
     def test_scope_requires_overall_work_and_disjoint_plain_paths(self):
         with mock.patch.dict(os.environ, {'SUDO_DARLING_EXPERIMENT': str(self.work),

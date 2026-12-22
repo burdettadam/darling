@@ -324,11 +324,25 @@ def restore_transaction(plan, journal):
 
 
 def public_summary(plan, state):
-    return {'format': 1, 'status': state['status'], 'service': plan['service'],
-            'include_sudo_service': plan['include_sudo_service'], 'prepared_accounts': 3,
-            'metadata_scope': plan['metadata_scope'], 'guest_ownership_qualified': False,
-            'authentication_qualified': False, 'no_effects': state.get('no_effects', False),
-            'retained_state_directories': len(state.get('retained_state_directories', []))}
+    summary = {'format': 1, 'status': state['status'], 'service': plan['service'],
+               'include_sudo_service': plan['include_sudo_service'], 'prepared_accounts': 3,
+               'metadata_scope': plan['metadata_scope'], 'guest_ownership_qualified': False,
+               'authentication_qualified': False, 'no_effects': state.get('no_effects', False),
+               'retained_state_directories': len(state.get('retained_state_directories', []))}
+    if state['status'] == 'installed':
+        # The installed state has already been verified against the stopped prefix.
+        # Export only metadata suitable for comparison with the guest stat report.
+        fields = ('kind', 'uid', 'gid', 'mode')
+        summary['original_native_metadata'] = {
+            item['guest']: {key: item['before'][key] for key in fields}
+            for item in plan['files'] if item['before'] is not None
+        }
+        summary['installed_native_metadata'] = {
+            name: {key: receipt[key] for key in fields}
+            for receipts in (state['installed'], state['directory_receipts'])
+            for name, receipt in receipts.items()
+        }
+    return summary
 
 
 def main():

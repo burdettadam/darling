@@ -243,8 +243,9 @@ python3 "$recipe/pam-contracts/prepare-account.py" --prefix "$DPREFIX" \
     >"$work/logs/pam-account-stage.log" 2>&1 || pam_stage_status=$?
 cat "$work/logs/pam-account-stage.log"
 if (( pam_stage_status == 0 )); then
-    account_transaction apply >"$work/logs/pam-account-install.log" 2>&1 || pam_stage_status=$?
-    cat "$work/logs/pam-account-install.log"
+    account_transaction apply >"$work/logs/pam-account-native-metadata.json" \
+        2>"$work/logs/pam-account-install.log" || pam_stage_status=$?
+    cat "$work/logs/pam-account-native-metadata.json" "$work/logs/pam-account-install.log"
 fi
 if (( pam_stage_status != 0 )); then
     # A partial installer failure must be restored before any further startup.
@@ -252,22 +253,6 @@ if (( pam_stage_status != 0 )); then
 fi
 printf '%s\n' "$pam_stage_status" >"$root_work/results/pam-account-stage.status"
 if (( pam_stage_status == 0 )); then
-    python3 - "$work/account-stage/manifest.json" >"$work/logs/pam-account-native-metadata.json" <<'PY'
-import json
-from pathlib import Path
-import stat
-import sys
-manifest = json.loads(Path(sys.argv[1]).read_text())
-prefix = Path(manifest['prefix'])
-installed = {}
-for name in ('passwd', 'master.passwd', 'group'):
-    metadata = (prefix / 'private/etc' / name).stat()
-    installed[name] = {'uid': metadata.st_uid, 'gid': metadata.st_gid,
-        'mode': format(stat.S_IMODE(metadata.st_mode), '04o')}
-print(json.dumps({'scope': 'native metadata only; no guest ownership qualification',
-    'original': manifest['source_native_metadata'], 'installed': installed}, sort_keys=True))
-PY
-    cat "$work/logs/pam-account-native-metadata.json"
     pam_inputs_status=0
     pam_inputs snapshot >"$work/results/pam-inputs-before.json" \
         2>"$work/logs/pam-inputs-before.log" || pam_inputs_status=$?
