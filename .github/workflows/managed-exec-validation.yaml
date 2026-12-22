@@ -84,6 +84,10 @@ on:
         description: Reuse the validated signed upstream build for an explicit version/parser pair
         default: true
         type: boolean
+      legacy_selected:
+        description: Keep selected-group qualification on one legacy runner
+        default: false
+        type: boolean
       profile_compiles:
         description: Measure compiler CPU time by target (diagnostic overhead)
         type: boolean
@@ -93,9 +97,42 @@ permissions:
   contents: read
 
 jobs:
+  selected-route:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      ((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')) ||
+       (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.route.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: route
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          python3 -I -B tools/upstream-sudo/tests/selected-route.py
+          python3 -I -B tools/upstream-sudo/ci-selected-route.py >> "$GITHUB_OUTPUT"
+  selected-parallel:
+    permissions:
+      contents: read
+      actions: read
+    needs: selected-route
+    if: needs.selected-route.outputs.mode == 'parallel'
+    uses: ./.github/workflows/ci-combined-selected-vm.yaml
   validate:
+    needs: selected-route
     name: Native lifetime (${{ matrix.profile }}${{ matrix.native_jobs && format(', native jobs {0}', matrix.native_jobs) || '' }}${{ matrix.core_jobs && format(', core jobs {0}', matrix.core_jobs) || '' }}${{ matrix.core_generator && format(', {0}', matrix.core_generator) || '' }}${{ matrix.optimization && format(', opt {0}', matrix.optimization) || '' }})
     if: >-
+      (!cancelled()) &&
+      (needs.selected-route.result == 'skipped' ||
+       (needs.selected-route.result == 'success' && needs.selected-route.outputs.mode == 'legacy')) &&
       github.repository == 'burdettadam/darling' &&
       github.event.repository.private == false &&
       (github.ref == 'refs/heads/work/sudo-managed-exec' ||

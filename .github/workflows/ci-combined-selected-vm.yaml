@@ -22,6 +22,7 @@ jobs:
         run: |
           python3 -I -B tools/upstream-sudo/tests/core-handoff.py
           python3 -I -B tools/upstream-sudo/tests/selected-route.py
+          python3 -I -B tools/upstream-sudo/tests/wait-producers.py
           python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
       - name: Prepare exact production core source and build dependencies
         run: |
@@ -513,14 +514,16 @@ jobs:
           exit "$failed"
 
   qualify:
-    needs: [build-core, build-server]
+    permissions:
+      contents: read
+      actions: read
     if: >-
       github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
       ((github.ref == 'refs/heads/work/ci-combined-selected-vm' && github.workflow == 'Combined selected core and Server VM artifact qualification') ||
        (github.ref == 'refs/heads/work/sudo-managed-exec' && github.workflow == 'Managed exec validation on Linux 7.3'))
     runs-on: ubuntu-26.04
     environment: ci-approval
-    timeout-minutes: 55
+    timeout-minutes: 85
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -538,26 +541,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: core-common-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/core-artifact
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: core-${{ matrix.binding }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/core-overlay
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: selected-server-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/server-artifact
-      - name: Restore exact profile and prepare fresh native VM dependencies
+      - name: Prepare fresh native VM dependencies while producers compile
         run: |
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
-          python3 -I -B tools/upstream-sudo/ci-core-handoff.py restore-split --profile "$HANDOFF_BINDING" \
-            --root "$RUNNER_TEMP/initial-macho-core" \
-            --common-archive "$RUNNER_TEMP/core-artifact/common.tar.gz" \
-            --archive "$RUNNER_TEMP/core-overlay/$HANDOFF_BINDING.tar.gz"
+          started=$SECONDS
+          trap 'printf "CI_VM_SETUP profile=%s elapsed_seconds=%s\\n" "$MANAGED_EXEC_PROFILE" "$((SECONDS - started))"' EXIT
           # All guests use independent work roots and fresh signed archive checks.
           source tools/upstream-sudo/ci-host-apt.sh
           ci_host_apt_fetch update
@@ -590,6 +579,30 @@ jobs:
           tail -n 30 "$RUNNER_TEMP/sources.log"
           tail -n 30 "$RUNNER_TEMP/deps.log"
           (( status == 0 ))
+      - name: Join both successful same-attempt native producers
+        timeout-minutes: 46
+        env:
+          CI_ACTIONS_READ_TOKEN: ${{ github.token }}
+        run: python3 -I -B tools/upstream-sudo/ci-wait-producers.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: core-common-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/core-artifact
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: core-${{ matrix.binding }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/core-overlay
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: selected-server-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/server-artifact
+      - name: Restore exact profile after successful producer join
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/ci-core-handoff.py restore-split --profile "$HANDOFF_BINDING" \
+            --root "$RUNNER_TEMP/initial-macho-core" \
+            --common-archive "$RUNNER_TEMP/core-artifact/common.tar.gz" \
+            --archive "$RUNNER_TEMP/core-overlay/$HANDOFF_BINDING.tar.gz"
       - name: Run full selected profile in fresh isolated KVM guest
         timeout-minutes: 30
         run: |
