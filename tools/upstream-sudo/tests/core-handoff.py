@@ -3,6 +3,7 @@ import io
 from pathlib import Path
 import tarfile
 import tempfile
+import shutil
 
 spec = importlib.util.spec_from_file_location("handoff", Path(__file__).resolve().parent.parent / "ci-core-handoff.py")
 m = importlib.util.module_from_spec(spec)
@@ -56,6 +57,8 @@ with tempfile.TemporaryDirectory() as directory:
         raise AssertionError("unsafe archive accepted")
     refusal(archive, parent / "wrong-run", {**bound, "run_attempt": "2"})
     refusal(archive, parent / "wrong-profile", {**bound, "profile": "selected-child-exec"})
+    primary = parent / "primary"
+    shutil.copytree(root, primary, symlinks=True)
     child = {**core, "selected_child_exec": True}
     child["images"] = {**core["images"], c.REPLACEMENT_IMAGE: write("images/" + c.REPLACEMENT_IMAGE, b"child", 0o444)}
     child_inventory = {**inventory, "selected_child_exec": True}
@@ -67,6 +70,35 @@ with tempfile.TemporaryDirectory() as directory:
     m.package(root, child_archive, child_bound)
     m.restore(child_archive, parent / "restored-child", child_bound)
     refusal(child_archive, parent / "wrong-parent-profile", bound)
+    pair = parent / "pair.tar.gz"
+    m.package_pair(primary, root, pair, bound)
+    for identity, expected in ((bound, primary), (child_bound, root)):
+        target = parent / ("pair-" + identity["profile"])
+        m.restore_pair(pair, target, identity)
+        assert c.tree_manifest(target / "runtime") == manifest
+        assert (target / "core-build-receipt.json").read_bytes() == (expected / "core-build-receipt.json").read_bytes()
+        assert (target / "core-build-inventory.json").read_bytes() == (expected / "core-build-inventory.json").read_bytes()
+        assert (target / "images" / c.REPLACEMENT_IMAGE).exists() == (identity == child_bound)
+    with tarfile.open(pair, "r:gz") as packed:
+        names = packed.getnames()
+        assert names.count("common/runtime/" + c.MLDR) == 1
+        assert not any(n.startswith("selected-fork/runtime/") or n.startswith("selected-child-exec/runtime/") for n in names)
+    def pair_refusal(path, target, identity):
+        try:
+            m.restore_pair(path, target, identity)
+        except ValueError:
+            return
+        raise AssertionError("unsafe paired archive accepted")
+    pair_refusal(pair, parent / "wrong-pair-run", {**bound, "run_attempt": "2"})
+    pair_refusal(pair, parent / "invalid-pair-profile", {**bound, "profile": "unknown"})
+    bad_pair = parent / "bad-pair.tar.gz"
+    with tarfile.open(pair, "r:gz") as original, tarfile.open(bad_pair, "w:gz") as out:
+        for member in original:
+            source = original.extractfile(member) if member.isfile() else None
+            if member.name == "selected-child-exec/images/" + c.REPLACEMENT_IMAGE:
+                source = io.BytesIO(b"wrong")
+            out.addfile(member, source)
+    pair_refusal(bad_pair, parent / "corrupt-other-profile", bound)
     bad = parent / "bad.tar.gz"
     with tarfile.open(archive, "r:gz") as original, tarfile.open(bad, "w:gz") as out:
         for member in original:

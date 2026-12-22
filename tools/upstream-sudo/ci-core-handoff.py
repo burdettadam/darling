@@ -2,6 +2,7 @@
 """Same-run selected core handoff, using the production initial-Mach-O manifest."""
 import argparse
 import importlib.util
+import hashlib
 import io
 import json
 import os
@@ -161,16 +162,130 @@ def restore(archive, root, bound):
     verify(root, rows, core, manifest)
     print(f"CI_CORE_HANDOFF verified_entries={len(rows)}", flush=True)
 
+# An archive carries exactly two same-run profiles. Identical rows are stored once;
+# each consumer independently reconstructs and validates only its own complete tree.
+PROFILES = ("selected-fork", "selected-child-exec")
+PAIR_LIMIT = 2 * MAX_ARCHIVE
+PAIR_HEADER = 2 * MAX_HEADER
+
+def pair_rows(headers, bound):
+    require(set(headers) == set(PROFILES), "incorrect paired profile set")
+    by_profile = {}
+    for profile in PROFILES:
+        h = headers[profile]
+        require(set(h) == {"binding", "core", "runtime"} and
+                h["binding"] == {**bound, "profile": profile}, "paired run/source binding differs")
+        by_profile[profile] = entries(h["core"], h["runtime"], h["binding"])
+    a, b = (by_profile[p] for p in PROFILES)
+    shared = {name for name in a.keys() & b.keys() if a[name] == b[name]}
+    require("runtime" in shared and headers[PROFILES[0]]["runtime"] ==
+            headers[PROFILES[1]]["runtime"], "paired runtime manifests differ")
+    require(all(name in shared for name in a if name.startswith("runtime/")),
+            "paired runtime content differs")
+    members = {}
+    for name in shared:
+        members["common/" + name] = (name, a[name], PROFILES)
+    for profile, rows in by_profile.items():
+        for name in rows.keys() - shared:
+            members[profile + "/" + name] = (name, rows[name], (profile,))
+    require(sum(row.get("bytes", 0) for _, row, _ in members.values()) <= PAIR_LIMIT,
+            "paired archive exceeds budget")
+    return by_profile, members
+
+def package_pair(root, child, archive, bound):
+    roots = dict(zip(PROFILES, (root, child)))
+    headers = {}
+    for profile, source in roots.items():
+        core = json.loads(contract.read_regular(source / "core-build-receipt.json", contract.MAX_RECEIPT))
+        manifest = json.loads(contract.read_regular(source / "runtime-manifest.json", contract.MAX_INVENTORY))
+        identity = {**bound, "profile": profile}
+        verify(source, entries(core, manifest, identity), core, manifest)
+        headers[profile] = {"binding": identity, "core": core, "runtime": manifest}
+    by_profile, members = pair_rows(headers, bound)
+    header = contract.encoded({"format": 2, "kind": "paired-selected-core-inputs-only", "profiles": headers})
+    require(len(header) <= PAIR_HEADER, "paired header exceeds budget")
+    with tarfile.open(archive, "x:gz", compresslevel=1) as tar:
+        info = tarfile.TarInfo("handoff.json"); info.mode = 0o444; info.size = len(header)
+        tar.addfile(info, io.BytesIO(header))
+        for member, (name, row, profiles) in sorted(members.items()):
+            # Never encode archive hardlinks; each member has an independent receipt.
+            tar.inodes.clear()
+            tar.add(roots[profiles[0]] / name, arcname=member, recursive=False)
+    print(f"CI_CORE_PAIR archive_bytes={archive.stat().st_size} entries={len(members)} "
+          f"deduplicated_entries={sum(map(len, by_profile.values())) - len(members)}", flush=True)
+
+def restore_pair(archive, root, bound):
+    require(bound["profile"] in PROFILES and archive.stat().st_size <= PAIR_LIMIT,
+            "invalid paired archive or profile")
+    root.mkdir(mode=0o755)
+    with tarfile.open(archive, "r:gz") as tar:
+        first = tar.next()
+        require(first is not None and first.name == "handoff.json" and first.isfile()
+                and first.size <= PAIR_HEADER, "missing bounded paired header")
+        header = json.loads(tar.extractfile(first).read())
+        require(set(header) == {"format", "kind", "profiles"} and header["format"] == 2
+                and header["kind"] == "paired-selected-core-inputs-only", "wrong paired format")
+        headers = header["profiles"]
+        by_profile, members = pair_rows(headers, bound)
+        profile = bound["profile"]
+        rows = by_profile[profile]
+        for name, row in sorted(rows.items(), key=lambda item: (item[0].count("/"), item[0])):
+            if row["kind"] == "directory":
+                (root / name).mkdir(mode=0o755)
+        seen = set()
+        while (member := tar.next()) is not None:
+            require(member.name in members and member.name not in seen, "unexpected or duplicate paired member")
+            name, row, profiles = members[member.name]
+            selected = profile in profiles
+            if row["kind"] == "directory":
+                require(member.isdir() and member.mode == row["mode"] and member.size == 0, "unsafe directory")
+            elif row["kind"] == "symlink":
+                require(member.issym() and member.linkname == row["target"] and member.size == 0, "unsafe link")
+            else:
+                require(member.isfile() and not member.islnk() and member.mode == row["mode"]
+                        and member.size == row["bytes"], "unsafe paired file")
+                with tar.extractfile(member) as source:
+                    if selected:
+                        with (root / name).open("xb") as output:
+                            shutil.copyfileobj(source, output, 1024 * 1024)
+                        (root / name).chmod(row["mode"])
+                    else:
+                        digest = hashlib.sha256()
+                        while block := source.read(1024 * 1024):
+                            digest.update(block)
+                        require(digest.hexdigest() == row["sha256"], "unselected profile bytes differ")
+            seen.add(member.name)
+        require(seen == set(members), "missing paired archive entries")
+        for name, row in rows.items():
+            if row["kind"] == "symlink":
+                (root / name).symlink_to(row["target"])
+        for name, row in sorted(rows.items(), key=lambda item: -item[0].count("/")):
+            if row["kind"] == "directory":
+                (root / name).chmod(row["mode"])
+    h = headers[bound["profile"]]
+    verify(root, rows, h["core"], h["runtime"])
+    print(f"CI_CORE_PAIR verified_profile={bound['profile']} verified_entries={len(rows)}", flush=True)
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("package", "restore"))
+    p.add_argument("mode", choices=("package", "restore", "package-pair", "restore-pair"))
     p.add_argument("--profile", choices=("selected-fork", "selected-child-exec"), default="selected-fork")
     p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--child-root", type=Path)
     p.add_argument("--archive", type=Path, required=True)
     a = p.parse_args()
     start = time.monotonic()
-    (package if a.mode == "package" else restore)(a.root if a.mode == "package" else a.archive,
-             a.archive if a.mode == "package" else a.root, binding(a.profile))
+    identity = binding(a.profile)
+    require((a.child_root is not None) == (a.mode == "package-pair"), "child root requires pair packaging")
+    if a.mode == "package-pair":
+        require(a.profile == PROFILES[0], "pair producer must use selected-fork binding")
+        package_pair(a.root, a.child_root, a.archive, identity)
+    elif a.mode == "restore-pair":
+        restore_pair(a.archive, a.root, identity)
+    elif a.mode == "package":
+        package(a.root, a.archive, identity)
+    else:
+        restore(a.archive, a.root, identity)
     print(f"CI_CORE_HANDOFF {a.mode}_seconds={time.monotonic()-start:.3f}", flush=True)
 
 if __name__ == "__main__":
