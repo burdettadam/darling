@@ -1,0 +1,126 @@
+name: Same-run compiled binary transport benchmark
+on:
+  push:
+    branches: [work/ci-binary-artifact-bench]
+permissions:
+  contents: read
+jobs:
+  producer:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    outputs:
+      archive_sha: ${{ steps.pack.outputs.archive_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validate transport manifest and pinned source
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          python3 -I -B tools/upstream-sudo/tests/build-artifacts.py
+          git submodule update --init --depth 1 -- src/external/darlingserver
+          [[ "$(git -C src/external/darlingserver rev-parse HEAD)" == e553394b36154db945fd48202db2c9472796ab89 ]]
+      - name: Compile actual Server test payload and seal exact inputs
+        id: pack
+        run: |
+          set -euo pipefail
+          source="$GITHUB_WORKSPACE/src/external/darlingserver"
+          fixture=$(mktemp -d "$RUNNER_TEMP/message-cmake.XXXXXX")
+          python3 -I -B - "$source" "$fixture" <<'PY'
+          from pathlib import Path
+          import sys
+          root, fixture = map(Path, sys.argv[1:])
+          code = (root / "tests/CMakeLists.txt").read_text()
+          function = "function(dserver_host_test topic)" + code.split("function(dserver_host_test topic)", 1)[1].split("endfunction()", 1)[0] + "endfunction()\n"
+          section = "option(DSERVER_MESSAGE_TEST_OBJECT_REUSE" + code.split("option(DSERVER_MESSAGE_TEST_OBJECT_REUSE", 1)[1].split("unset(message_test_sources)", 1)[0] + "unset(message_test_sources)\n"
+          header = ('cmake_minimum_required(VERSION 3.13)\nproject(server_message_benchmark CXX)\nenable_testing()\n'
+                    f'set(root "{root}")\nset(host "{root}/tests/host")\n'
+                    f'include_directories("{root}/include" "{root}/internal-include")\n')
+          (fixture / "CMakeLists.txt").write_text(header + function + section)
+          PY
+          build="$fixture/build"
+          cmake -S "$fixture" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DDSERVER_MESSAGE_TEST_OBJECT_REUSE=ON
+          start=$(date +%s%N)
+          cmake --build "$build" --parallel 2
+          printf 'CI_BINARY_TRANSPORT compile_ns=%s\n' "$(( $(date +%s%N)-start ))"
+          base="$RUNNER_TEMP/native-binary-transport"
+          mkdir -p "$base/payload"
+          files=()
+          for topic in message_recv message_recv_reuse message_send message_send_stall message_direct_send message_credentials; do
+            name="dserver_$topic"_test
+            install -m 755 "$build/$name" "$base/payload/$name"
+            files+=(--file "$name")
+          done
+          tools=$(bash tools/upstream-sudo/ci-build-artifact-toolchain.sh)
+          python3 -I -B tools/upstream-sudo/ci-build-artifacts.py create \
+            --root "$base/payload" --receipt "$base/receipt.json" \
+            --source "$GITHUB_SHA" --attempt "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
+            --profile server-message-native --tools "$tools" "${files[@]}"
+          start=$(date +%s%N)
+          tar -C "$base" -cf - payload receipt.json | gzip -1 -n > "$base/native.tar.gz"
+          printf 'CI_BINARY_TRANSPORT pack_ns=%s\n' "$(( $(date +%s%N)-start ))"
+          stat -c 'CI_BINARY_TRANSPORT archive_bytes=%s' "$base/native.tar.gz"
+          [[ $(stat -c %s "$base/native.tar.gz") -le 67108864 ]]
+          printf 'archive_sha=%s\n' "$(sha256sum "$base/native.tar.gz" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Upload bounded same-run binary artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-message-binaries-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-binary-transport/native.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  independent-test:
+    needs: producer
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    env:
+      EXPECTED_ARCHIVE_SHA: ${{ needs.producer.outputs.archive_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Download only this attempt's build payload
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: native-message-binaries-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-binary-download
+      - name: Verify and execute all six tests in independent scratch directories
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          archive="$RUNNER_TEMP/native-binary-download/native.tar.gz"
+          [[ "$EXPECTED_ARCHIVE_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$(sha256sum "$archive" | cut -d' ' -f1)" == "$EXPECTED_ARCHIVE_SHA" ]]
+          base=$(mktemp -d "$RUNNER_TEMP/native-transport-restored.XXXXXX")
+          start=$(date +%s%N)
+          tar --no-same-owner -xzpf "$archive" -C "$base"
+          files=()
+          names=()
+          for topic in message_recv message_recv_reuse message_send message_send_stall message_direct_send message_credentials; do
+            name="dserver_$topic"_test
+            files+=(--file "$name")
+            names+=("$name")
+          done
+          tools=$(bash tools/upstream-sudo/ci-build-artifact-toolchain.sh)
+          python3 -I -B tools/upstream-sudo/ci-build-artifacts.py verify \
+            --root "$base/payload" --receipt "$base/receipt.json" \
+            --source "$GITHUB_SHA" --attempt "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
+            --profile server-message-native --tools "$tools" "${files[@]}"
+          printf 'CI_BINARY_TRANSPORT restore_verify_ns=%s\n' "$(( $(date +%s%N)-start ))"
+          failed=0
+          for name in "${names[@]}"; do
+            scratch=$(mktemp -d "$RUNNER_TEMP/native-message-test.XXXXXX")
+            if timeout -s KILL 35 "$base/payload/$name" "$scratch"; then
+              printf 'CI_BINARY_TRANSPORT test=%s status=success\n' "$name"
+            else
+              printf 'CI_BINARY_TRANSPORT test=%s status=failure\n' "$name"
+              failed=1
+            fi
+          done
+          exit "$failed"
