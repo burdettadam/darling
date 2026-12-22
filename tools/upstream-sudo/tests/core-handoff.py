@@ -99,6 +99,35 @@ with tempfile.TemporaryDirectory() as directory:
                 source = io.BytesIO(b"wrong")
             out.addfile(member, source)
     pair_refusal(bad_pair, parent / "corrupt-other-profile", bound)
+    split = parent / "split"
+    m.package_split(primary, root, split, bound)
+    common = split / "common.tar.gz"
+    for identity, expected in ((bound, primary), (child_bound, root)):
+        overlay = split / (identity["profile"] + ".tar.gz")
+        target = parent / ("split-" + identity["profile"])
+        m.restore_split(common, overlay, target, identity)
+        assert c.tree_manifest(target / "runtime") == manifest
+        assert (target / "core-build-receipt.json").read_bytes() == (expected / "core-build-receipt.json").read_bytes()
+        assert (target / "core-build-inventory.json").read_bytes() == (expected / "core-build-inventory.json").read_bytes()
+        assert (target / "images" / c.REPLACEMENT_IMAGE).exists() == (identity == child_bound)
+        with tarfile.open(overlay, "r:gz") as packed:
+            assert not any("/runtime/" in name for name in packed.getnames())
+    def split_refusal(common, overlay, target, identity):
+        try:
+            m.restore_split(common, overlay, target, identity)
+        except ValueError:
+            return
+        raise AssertionError("unsafe split archive accepted")
+    split_refusal(common, split / "selected-child-exec.tar.gz", parent / "cross-overlay", bound)
+    split_refusal(common, split / "selected-fork.tar.gz", parent / "wrong-split-attempt", {**bound, "run_attempt": "2"})
+    corrupt = parent / "corrupt-split.tar.gz"
+    with tarfile.open(common, "r:gz") as original, tarfile.open(corrupt, "w:gz") as out:
+        for member in original:
+            source = original.extractfile(member) if member.isfile() else None
+            if member.name == "common/runtime/" + c.MLDR:
+                source = io.BytesIO(b"x" * member.size)
+            out.addfile(member, source)
+    split_refusal(corrupt, split / "selected-fork.tar.gz", parent / "bad-common", bound)
     bad = parent / "bad.tar.gz"
     with tarfile.open(archive, "r:gz") as original, tarfile.open(bad, "w:gz") as out:
         for member in original:

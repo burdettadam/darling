@@ -45,6 +45,8 @@ COMBINED_HANDOFF_REF = 'refs/heads/work/ci-combined-selected-vm'
 COMBINED_HANDOFF_WORKFLOW = 'Combined selected core and Server VM artifact qualification'
 COMBINED_HANDOFF_SOURCE = '.github/workflows/ci-combined-selected-vm.yaml'
 SERVER_HANDOFF_TOOL = 'tools/upstream-sudo/ci-server-handoff.py'
+SELECTED_ROUTE_TOOL = 'tools/upstream-sudo/ci-selected-route.py'
+SELECTED_ROUTE_TEST = 'tools/upstream-sudo/tests/selected-route.py'
 KVM_READY_HELPER = 'tools/upstream-sudo/ci-kvm-ready.sh'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
@@ -209,7 +211,8 @@ def source_names(authority=False, *, server_startup=False, initial_macho=False, 
         return tuple(sorted(set(SERVER_STARTUP_SOURCE_NAMES + initial_macho_api().source_names() +
                                 (MANAGED_EXEC_WORKFLOW_SOURCE, KVM_READY_HELPER,
                                  SELECTED_HANDOFF_SOURCE, SELECTED_HANDOFF_TOOL,
-                                 COMBINED_HANDOFF_SOURCE, SERVER_HANDOFF_TOOL) +
+                                 COMBINED_HANDOFF_SOURCE, SERVER_HANDOFF_TOOL,
+                                 SELECTED_ROUTE_TOOL, SELECTED_ROUTE_TEST) +
                                 (RETAINED_MEMORY_SOURCES if retained_memory else ()))))
     if server_startup:
         return SERVER_STARTUP_SOURCE_NAMES
@@ -1604,7 +1607,17 @@ def run(args):
                 os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
                 approved_workflow,
                 'VM requires the approved fork, branch and workflow')
-        combined_handoff = os.environ.get('GITHUB_REF') == COMBINED_HANDOFF_REF
+        ref, workflow = os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW')
+        production_handoff = (ref, workflow) == (MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW) and (
+            os.environ.get('CI_SELECTED_HANDOFF') == '1')
+        if production_handoff:
+            route = load('ci_selected_route', HERE.parent / 'ci-selected-route.py')
+            event_file = Path(os.environ['GITHUB_EVENT_PATH'])
+            with event_file.open() as event_handle:
+                event = json.load(event_handle)
+            require(route.selected_route(ref, os.environ['GITHUB_EVENT_NAME'], event) == 'parallel',
+                    'selected handoff requires the exact unmodified production pair')
+        combined_handoff = (ref, workflow) == (COMBINED_HANDOFF_REF, COMBINED_HANDOFF_WORKFLOW) or production_handoff
         fresh_server_archive = getattr(args, 'fresh_server_archive', None)
         require((fresh_server_archive is not None) == combined_handoff,
                 'fresh Server archive requires exactly the combined selected handoff cohort')
