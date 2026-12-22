@@ -23,7 +23,7 @@ def groups(phase, work):
             "package-isolation": [
                 command(60, root + "package-isolation/tests.py", isolated=False),
                 command(180, root + "package-isolation/run.py", "--work",
-                        str(work / "isolation"), isolated=False),
+                        str(work.with_name(work.name + "-isolation")), isolated=False),
             ],
         }
     if phase == "after":
