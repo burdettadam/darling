@@ -3,7 +3,7 @@ name: Sudo replacement integration
 
 on:
   push:
-    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/credential-consolidation, work/accelerate-consolidation]
+    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/credential-consolidation, work/accelerate-consolidation, work/ci-architecture-bench]
   workflow_dispatch:
 
 permissions:
@@ -18,6 +18,9 @@ jobs:
   integration:
     if: >-
       github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      (github.ref != 'refs/heads/work/ci-architecture-bench' ||
+       github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci architecture-benchmark]'))) &&
       (github.ref != 'refs/heads/work/sudo-managed-exec' ||
        github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-acceptance]'))) &&
@@ -29,6 +32,13 @@ jobs:
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-acceptance]'))) &&
       (github.ref != 'refs/heads/work/sudo-xar-integration' ||
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]')))
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: ${{ fromJSON(github.ref == 'refs/heads/work/ci-architecture-bench' && '["make-serial","ninja-serial","ninja-prefetch"]' || '["make-serial"]') }}
+    env:
+      DARLING_INTEGRATION_PROFILE: ${{ matrix.profile }}
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 120
@@ -131,6 +141,13 @@ jobs:
             --source-root "$GITHUB_WORKSPACE" --source-sha "$GITHUB_SHA" \
             > "$SUDO_DARLING_EXPERIMENT/logs/saved-id-development-preflight.json"
 
+      - name: Calibrate standard hosted runner for full-build comparison
+        if: github.ref == 'refs/heads/work/ci-architecture-bench'
+        run: |
+          python3 -I -B tools/upstream-sudo/ci-critical-path.py --calibrate
+          nproc
+          lscpu | grep -E 'Model name|^CPU\(s\)' || true
+
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
         run: |
@@ -177,7 +194,7 @@ jobs:
       - name: Run IPC, file, group, set-ID and access contracts in a fresh prefix
         id: privileges
         env:
-          INDEXED_FIRST_START: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci indexed-startup]') }}
+          INDEXED_FIRST_START: ${{ github.ref == 'refs/heads/work/ci-architecture-bench' || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci indexed-startup]')) }}
         if: always() && steps.build.outputs.runtime_ready == 'true'
         run: |
           python3 tools/upstream-sudo/run-phase.py --phase primitives \
@@ -258,6 +275,7 @@ jobs:
             printf '## Fork integration execution\n\n'
             printf 'All development and execution in this run are on the public fork. No upstream PR is created.\n\n'
             printf 'Source: `%s`. Full source build: `COMPONENTS=cli`, x86_64, no binary baseline packages.\n\n' "$GITHUB_SHA"
+            printf 'Integration build profile: `%s`.\n\n' "$DARLING_INTEGRATION_PROFILE"
             printf '| Gate | Workflow step outcome |\n|---|---|\n'
             printf '| Native fork controller controls before source preparation | %s |\n' "$BOUNDARY_CONTROLS_OUTCOME"
             printf '| Lifecycle result controls before source preparation | %s |\n' "$LIFECYCLE_CONTROLS_OUTCOME"
