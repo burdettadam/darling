@@ -194,7 +194,7 @@ COMPONENT_HOST_CASES = (
     "darlingserver_kernel_cleanup",
     "darlingserver_thread_registration",
     "darlingserver_credential_pairs",
-    "darlingserver_credential_transition",
+    "darlingserver_credential_transition", "darlingserver_exec_retirement",
     "darlingserver_kernel_async",
     "darlingserver_stack_pool",
     "darlingserver_ordinary_lifetime",
@@ -363,7 +363,7 @@ REQUIREMENTS = (
         ("account-contracts", "pam-inputs", "direct-runtime"),
         "account-contracts/results/ctest.xml", ACCOUNT_CASES, len(ACCOUNT_CASES)),
     ("Real PAM and account/session", 4, ("pam-contracts", "pam-inputs", "pam-guest-metadata", "direct-runtime"),
-        "pam-contracts/results/ctest.xml", ("guest-pam.password-lifecycle",), 1),
+        "pam-contracts/results/ctest.xml", ("guest-pam.entry", "guest-pam.password-pair", "guest-pam.password-lifecycle"), 3),
     ("Sudo authentication and account rejection", 4, ("sudo-authentication", "pam-inputs", "pam-guest-metadata", "direct-runtime"),
         "pam-contracts/results/sudo-authentication.xml",
         tuple("guest-sudo-auth." + case for case in

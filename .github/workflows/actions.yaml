@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   # Unrelated pushes can skip this job but still cancel a ref-scoped workflow.
-  group: sudo-replacement-${{ (github.ref == 'refs/heads/work/sudo-managed-exec' || github.ref == 'refs/heads/work/accelerate-consolidation') && github.sha || github.ref }}
+  group: sudo-replacement-${{ (github.ref == 'refs/heads/work/sudo-managed-exec' || github.ref == 'refs/heads/work/credential-consolidation' || github.ref == 'refs/heads/work/accelerate-consolidation') && github.sha || github.ref }}
   cancel-in-progress: true
 
 jobs:

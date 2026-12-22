@@ -174,7 +174,7 @@ static void pam_result(pam_handle_t *handle, const char *phase, const char *oper
 
 static void transaction(const char *service, const char *user, const char *password,
     const char *phase, int expected_authentication, int expected_account,
-    const struct terminal_fixture *terminal)
+    const struct terminal_fixture *terminal, bool password_only)
 {
     struct conversation data = {user, password, 0, 0};
     struct pam_conv conversation = {converse, &data};
@@ -222,6 +222,8 @@ static void transaction(const char *service, const char *user, const char *passw
     check(authenticated_user != NULL && strcmp(authenticated_user, user) == 0,
         "PAM authenticated the requested disposable account");
     if (authenticated_user == NULL || strcmp(authenticated_user, user) != 0)
+        goto finish;
+    if (password_only)
         goto finish;
     status = pam_acct_mgmt(handle, PAM_DISALLOW_NULL_AUTHTOK);
     pam_result(handle, phase, "pam_acct_mgmt", status, expected_account);
@@ -273,14 +275,16 @@ int main(int argc, char **argv)
     bool account_matrix = false, accounting = false;
     struct terminal_fixture terminal = {-1, -1, {0}};
 
-    if (argc < 5 || strncmp(argv[2], prefix, sizeof(prefix) - 1) != 0 ||
+    bool entry_only = argc == 4 && strcmp(argv[3], "--entry-only") == 0;
+    bool password_only = argc == 6 && strcmp(argv[5], "--password-only") == 0;
+    if ((!entry_only && argc < 5) || strncmp(argv[2], prefix, sizeof(prefix) - 1) != 0 ||
         argv[2][sizeof(prefix) - 1] == 0 || strlen(argv[2]) >= PAM_MAX_RESP_SIZE ||
         argv[1][0] == 0 || strchr(argv[1], '/') != NULL) {
         fprintf(stderr, "FAIL: usage: pam-contract SERVICE darling-sudo-test-NAME "
-            "CORRECT_PASSWORD_FILE WRONG_PASSWORD_FILE [--fixture-accounts] [--utmpx-session]\n");
+            "(--entry-only | CORRECT_PASSWORD_FILE WRONG_PASSWORD_FILE [--password-only | --fixture-accounts --utmpx-session])\n");
         return 2;
     }
-    for (int index = 5; index < argc; ++index) {
+    for (int index = password_only ? 6 : 5; index < argc; ++index) {
         if (strcmp(argv[index], "--fixture-accounts") == 0 && !account_matrix)
             account_matrix = true;
         else if (strcmp(argv[index], "--utmpx-session") == 0 && !accounting)
@@ -290,6 +294,16 @@ int main(int argc, char **argv)
             return 2;
         }
     }
+    // Verify the caller before attempting private fixture I/O. These focused
+    // checks cannot produce the full lifecycle marker.
+    if (entry_only || password_only || account_matrix || accounting) {
+        check(getuid() != 0 && geteuid() == 0,
+            "the extended PAM fixture enters through ordinary-to-root guest set-ID execution");
+        if (entry_only || failures) {
+            printf("PAM_ENTRY_RESULT failures=%u\n", failures);
+            return failures ? 1 : 0;
+        }
+    }
     correct = read_password(argv[3]);
     wrong = read_password(argv[4]);
     if (correct == NULL || wrong == NULL || strcmp(correct, wrong) == 0) {
@@ -297,12 +311,6 @@ int main(int argc, char **argv)
         if (correct != NULL) { erase(correct, PAM_MAX_RESP_SIZE + 1); free(correct); }
         if (wrong != NULL) { erase(wrong, PAM_MAX_RESP_SIZE + 1); free(wrong); }
         return 2;
-    }
-    if (account_matrix || accounting) {
-        check(getuid() != 0 && geteuid() == 0,
-            "the extended PAM fixture enters through ordinary-to-root guest set-ID execution");
-        if (failures)
-            goto finish;
     }
     if (accounting) {
         check(openpty(&terminal.master, &terminal.slave, NULL, NULL, NULL) == 0,
@@ -316,9 +324,9 @@ int main(int argc, char **argv)
             goto finish;
     }
     transaction(argv[1], argv[2], correct, "correct-password", PAM_SUCCESS, PAM_SUCCESS,
-        accounting ? &terminal : NULL);
+        accounting ? &terminal : NULL, password_only);
     transaction(argv[1], argv[2], wrong, "wrong-password", PAM_AUTH_ERR, PAM_SUCCESS,
-        accounting ? &terminal : NULL);
+        accounting ? &terminal : NULL, password_only);
     if (account_matrix) {
         char name[PAM_MAX_RESP_SIZE];
         bool names_fit = strlen(argv[2]) + sizeof("-unknown") <= sizeof(name);
@@ -327,13 +335,13 @@ int main(int argc, char **argv)
             goto finish;
         snprintf(name, sizeof(name), "%s-locked", argv[2]);
         transaction(argv[1], name, correct, "locked-password", PAM_AUTH_ERR, PAM_SUCCESS,
-            accounting ? &terminal : NULL);
+            accounting ? &terminal : NULL, password_only);
         snprintf(name, sizeof(name), "%s-unknown", argv[2]);
         transaction(argv[1], name, correct, "unknown-user", PAM_USER_UNKNOWN, PAM_SUCCESS,
-            accounting ? &terminal : NULL);
+            accounting ? &terminal : NULL, password_only);
         snprintf(name, sizeof(name), "%s-shell", argv[2]);
         transaction(argv[1], name, correct, "denied-shell", PAM_SUCCESS, PAM_PERM_DENIED,
-            accounting ? &terminal : NULL);
+            accounting ? &terminal : NULL, password_only);
     }
 finish:
     if (terminal.master >= 0)
@@ -344,6 +352,10 @@ finish:
     erase(wrong, PAM_MAX_RESP_SIZE + 1);
     free(correct);
     free(wrong);
+    if (password_only) {
+        printf("PAM_PASSWORD_PAIR_RESULT checks=%u failures=%u\n", checks, failures);
+        return failures ? 1 : 0;
+    }
     printf("PAM_CONTRACT_RESULT checks=%u failures=%u account_matrix=%s session_accounting=%s\n",
         checks, failures, account_matrix ? "requested" : "unrequested", accounting ? "utmpx" : "unrequested");
     return failures ? 1 : 0;

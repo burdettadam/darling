@@ -100,7 +100,33 @@ def main(stage):
             if any(f"CONTROL_OPERATION phase={phase} name=establish" in completed.stdout for phase in range(2, 6)):
                 raise AssertionError("A negative account control established credentials")
             print(f"PASS: host PAM-driver extended control {control}")
-        print(f"PAM_DRIVER_CONTROL_RESULT controls={len(controls) + len(malformed) + len(extended)} failures=0")
+        focused = 0
+        for mode, category, scenarios in (
+                ("--entry-only", "entry", ("success", "no-privilege", "native-root")),
+                ("--password-only", "authentication", ("success", "no-privilege", "native-root",
+                 "start", "deny-all", "accept-wrong", "no-prompt", "conversation-error",
+                 "changed-user", "end", "open"))):
+            if stage and stage != category:
+                continue
+            for scenario in scenarios:
+                args = [str(program), "sudo-fixture", "darling-sudo-test-driver"]
+                if mode == "--password-only":
+                    args.extend([str(correct), str(wrong)])
+                result = subprocess.run(args + [mode], capture_output=True, text=True, timeout=5,
+                    env=dict(os.environ, PAM_DRIVER_CONTROL=scenario))
+                passed = scenario in ("success", "open")
+                if (result.returncode == 0) != passed or "PAM_CONTRACT_RESULT" in result.stdout:
+                    raise AssertionError((mode, scenario, result.stdout))
+                if any("name=" + op in result.stdout for op in ("account", "establish", "open", "close", "delete")):
+                    raise AssertionError("focused test crossed transaction boundary")
+                if mode == "--entry-only" or scenario in ("no-privilege", "native-root"):
+                    if "CONTROL_END" in result.stdout or "PAM_ENTRY_RESULT" not in result.stdout:
+                        raise AssertionError("entry result missing or reached PAM")
+                elif passed and (result.stdout.count("CONTROL_END") != 2 or
+                                 "PAM_PASSWORD_PAIR_RESULT" not in result.stdout):
+                    raise AssertionError("password pair incomplete")
+                focused += 1
+        print(f"PAM_DRIVER_CONTROL_RESULT controls={len(controls) + len(malformed) + len(extended) + focused} failures=0")
 
 
 if __name__ == "__main__":

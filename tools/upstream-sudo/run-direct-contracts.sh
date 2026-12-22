@@ -342,7 +342,7 @@ if (( pam_status == 0 )); then
         -DPAM_FIXTURE_USER=darling-sudo-test-auth \
         -DPAM_CORRECT_PASSWORD_FILE="$pam_dir/correct-password" \
         -DPAM_WRONG_PASSWORD_FILE="$pam_dir/wrong-password" \
-        -DPAM_FIXTURE_ACCOUNTS=ON -DPAM_UTMPX_SESSION=ON || pam_status=$?
+        -DPAM_DIRECT_DIAGNOSTICS=ON -DPAM_FIXTURE_ACCOUNTS=ON -DPAM_UTMPX_SESSION=ON || pam_status=$?
 else
     printf '%s\n' "$pam_status" >"$root_work/results/pam-contracts.status"
 fi
