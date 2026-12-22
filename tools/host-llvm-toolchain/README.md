@@ -138,6 +138,29 @@ candidate job failed; do not use it as a selection receipt. In particular:
   reconstruction route has its own step and runs even if direct replacement
   fails.
 
+### Second remaining-track run
+
+[Host run #9](https://github.com/burdettadam/darling/actions/runs/50961943061)
+on `ddc0b2a1e4d81b9b33eb2bdcfc5c2318686c0483` passed the retained host
+baseline, all 13 observer controls and all five independent PPC reconstruction
+cases. Direct PPC replacement remained unqualified, so retain both opt-in
+modes and do not default either without the complete PPC cross-build.
+
+Complete universal archives matched retained ar/ranlib and linked through
+their symbol indices. Thin and nested archives, i386, malformed input refusal,
+and the complete CMake archive plus incremental rebuild also passed. The fifth
+mixed-input test could not establish an equivalence comparison because retained
+ranlib rejected the different thin-member CPU types. The mixed-input extension
+now has an explicit per-architecture ordered-input contract; if the retained
+backend refuses it, report that scope separately and still require candidate
+membership, symbol resolution, rejection of other-architecture symbols and
+deterministic output. Compatibility with the supported complete-universal
+domain remains independently required. No default archive backend change.
+
+The split-info editor and full LLD candidate remain unqualified; the retained
+production tools are still required. None of these host checks promotes the
+remaining guest acceptance gates.
+
 ## Provenance
 
 Existing public Darling build-tool contracts and CMake build graph, released

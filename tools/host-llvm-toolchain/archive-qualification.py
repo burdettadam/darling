@@ -93,24 +93,36 @@ class ArchiveQualification(unittest.TestCase):
         files = [first, thin[ARCHS[0]], second, thin[ARCHS[1]]]
         filelist = self.source(self.root / "object list.txt", "\n".join(map(str, files)) + "\n")
         archive = self.root / "universal.a"
-        retained = self.legacy_archive("retained-mixed.a", files)
+        # This is an extension of the complete-universal input domain. A
+        # retained ranlib may reject distinct thin member architectures in
+        # one archive (host run #9 did), rather than partitioning them. Do
+        # not treat that rejection as a passing legacy compatibility test.
+        # Require the exact ordered membership from the explicit inputs and
+        # compare to retained output only if the retained tool supports them.
+        retained = self.root / "retained-mixed.a"
+        self.call(self.legacy_ar, "qc", retained, *files)
+        baseline = subprocess.run([str(self.legacy_ranlib), str(retained)], cwd=self.root,
+                                  capture_output=True, timeout=90)
+        self.assertGreaterEqual(baseline.returncode, 0, baseline.stderr)
+        if baseline.returncode:
+            self.assertRegex(baseline.stderr, rb"cputype .*does not match previous archive members")
+            print("Retained ranlib rejects mixed thin architectures; testing candidate extension only")
         self.call(ARGS.libtool, "-static", "-D", "-filelist", filelist, "-o", archive)
         self.call(self.lipo, archive, "-verify_arch", *ARCHS)
         for arch in ARCHS:
-            # Compare to the retained production archiver with exactly the
-            # same ordered input. The position of the arch-specific member
-            # differs across slices when the input itself is interleaved.
-            reference_order = self.slice_members(retained, arch)
-            self.assertCountEqual(reference_order, ["shared.o", "shared.o", thin[arch].name])
-            self.inspect_slice(archive, arch, reference_order,
-                               ["first_symbol", "second_symbol", f"only_{arch}"])
-            # An architecture-local build must not resolve the other slice's
-            # architecture-specific symbol.
-            other = next(a for a in ARCHS if a != arch)
-            self.call(ARGS.linker, "-dylib", "-arch", arch, "-platform_version",
-                      "macos", "10.15", "10.15", "-undefined", "error",
-                      "-u", f"_only_{other}", archive,
-                      "-o", self.root / f"missing-{arch}.dylib", success=False)
+            with self.subTest(arch=arch):
+                reference_order = [p.name for p in files if p in (first, second, thin[arch])]
+                if baseline.returncode == 0:
+                    self.assertEqual(self.slice_members(retained, arch), reference_order)
+                self.inspect_slice(archive, arch, reference_order,
+                                   ["first_symbol", "second_symbol", f"only_{arch}"])
+                # An architecture-local build must not resolve the other slice's
+                # architecture-specific symbol.
+                other = next(a for a in ARCHS if a != arch)
+                self.call(ARGS.linker, "-dylib", "-arch", arch, "-platform_version",
+                          "macos", "10.15", "10.15", "-undefined", "error",
+                          "-u", f"_only_{other}", archive,
+                          "-o", self.root / f"missing-{arch}.dylib", success=False)
         # Make determinism observable rather than assuming -D is honored.
         repeat = self.root / "repeat.a"
         self.call(ARGS.libtool, "-static", "-D", "-filelist", filelist, "-o", repeat)
