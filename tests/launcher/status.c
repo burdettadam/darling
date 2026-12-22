@@ -520,6 +520,25 @@ static void testJson(void)
 	assert(!launcherStatusWriteJson(NULL, &facts));
 }
 
+static void testFilesystem(void)
+{
+	struct launcher_status_facts facts = { .mode = LAUNCHER_MODE_ROOT };
+	launcherStatusFilesystem(&facts, NULL);
+	assert(strcmp(facts.fsMode, "overlayfs") == 0 && strcmp(facts.fsModeSource, "default") == 0);
+	facts.recordedFsMode = "fuse-overlayfs";
+	launcherStatusFilesystem(&facts, "1");
+	assert(strcmp(facts.fsMode, "copy") == 0 && strcmp(facts.fsModeSource, "DARLING_NOOVERLAYFS") == 0);
+	facts.recordedFsMode = "indexed-overlayfs";
+	launcherStatusFilesystem(&facts, "1");
+	assert(strcmp(facts.fsMode, "indexed-overlayfs") == 0 && strcmp(facts.fsModeSource, "recorded") == 0);
+	facts.mode = LAUNCHER_MODE_NONROOT;
+	launcherStatusFilesystem(&facts, "0");
+	assert(strcmp(facts.fsMode, "indexed-overlayfs") == 0);
+	facts.recordedFsMode = NULL;
+	launcherStatusFilesystem(&facts, "0");
+	assert(strcmp(facts.fsMode, "copy") == 0 && strcmp(facts.fsModeSource, "nonroot") == 0);
+}
+
 int main(void)
 {
 	char rootTemplate[] = "/tmp/darling-status-XXXXXX";
@@ -528,6 +547,7 @@ int main(void)
 	assert(root != NULL);
 
 	testModeNames();
+	testFilesystem();
 	testEscape();
 	testReadLineAndPid(root);
 	testReadBool(root);

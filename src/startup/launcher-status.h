@@ -96,7 +96,7 @@ struct launcher_status_facts
 	struct launcher_marker marker;  // what the prefix's marker file says (launcher-marker.h)
 
 	// The filesystem mode the prefix would be assembled in.
-	const char* fsMode;             // "overlayfs", "fuse-overlayfs" or "copy"
+	const char* fsMode;             // "overlayfs", "indexed-overlayfs", "fuse-overlayfs" or "copy"
 	const char* fsModeSource;       // "DARLING_NOOVERLAYFS", "recorded", "nonroot" or "default"
 	const char* recordedFsMode;     // what <prefix>/.darling-fsmode says, or NULL
 
@@ -126,6 +126,9 @@ struct launcher_status_facts
 // Writes the JSON document for `facts` to `out`, one newline at the end. Every field is always
 // present; an unknown value is null. Returns false only on a write error.
 bool launcherStatusWriteJson(FILE* out, const struct launcher_status_facts* facts);
+
+// Report the requested backend. Server checks mount prerequisites at startup.
+void launcherStatusFilesystem(struct launcher_status_facts* facts, const char* noOverlay);
 
 // The spelling of a mode in the JSON document and in the help text.
 const char* launcherStatusModeName(enum launcher_mode mode);

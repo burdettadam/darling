@@ -29,6 +29,35 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "launcher-status.h"
 
+void launcherStatusFilesystem(struct launcher_status_facts* facts, const char* noOverlay)
+{
+	if (launcherIndexedFsMode(facts->recordedFsMode))
+	{
+		facts->fsMode = facts->recordedFsMode;
+		facts->fsModeSource = "recorded";
+	}
+	else if (facts->mode == LAUNCHER_MODE_NONROOT)
+	{
+		facts->fsMode = "copy";
+		facts->fsModeSource = "nonroot";
+	}
+	else if (noOverlay != NULL)
+	{
+		facts->fsMode = launcherSettingEnabled(noOverlay) ? "copy" : "overlayfs";
+		facts->fsModeSource = "DARLING_NOOVERLAYFS";
+	}
+	else if (facts->recordedFsMode != NULL)
+	{
+		facts->fsMode = facts->recordedFsMode;
+		facts->fsModeSource = "recorded";
+	}
+	else
+	{
+		facts->fsMode = "overlayfs";
+		facts->fsModeSource = "default";
+	}
+}
+
 const char* launcherStatusModeName(enum launcher_mode mode)
 {
 	switch (mode)
