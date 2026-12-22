@@ -161,6 +161,21 @@ The split-info editor and full LLD candidate remain unqualified; the retained
 production tools are still required. None of these host checks promotes the
 remaining guest acceptance gates.
 
+### Qualified archive and PPC fixture lanes
+
+[Host run #10](https://github.com/burdettadam/darling/actions/runs/50962398681)
+at `33c083ce719f89a02a7e56cdea91d63a319994fa` passed the retained host baseline,
+Debian/cache controls and all 13 candidate observer controls. The archive
+candidate passed all five real-tool tests, including the explicit mixed-input
+extension (retained ranlib refused the mixed thin architecture case). The
+independently selected PPC reconstruction also passed all five tests.
+They are ready for representative actual archive targets and the full PPC
+cross-build respectively, not default selection. Direct PPC replacement,
+split-info editing and the complete LLD matrix still failed, so the aggregate
+candidate workflow remains failed. Preserve the individual step results;
+do not treat a partially successful workflow as a release receipt. No new full
+guest build is requested by this documentation-only receipt.
+
 ## Provenance
 
 Existing public Darling build-tool contracts and CMake build graph, released
