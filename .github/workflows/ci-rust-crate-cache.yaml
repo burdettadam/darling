@@ -1,0 +1,42 @@
+name: Public locked Rust crate archive cache benchmark
+on:
+  push:
+    branches: [work/ci-rust-archive-cache-bench]
+permissions:
+  contents: read
+jobs:
+  cold:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare pinned Rust compiler
+        run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Fetch locked public crates and verify archive bytes
+        run: python3 -I -B tools/upstream-sudo/ci-rust-crate-cache-benchmark.py cold
+      - name: Save only verified public crate archives
+        uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/public-crate-cache/cargo-home/registry/cache
+          key: ci-public-crates-v1-${{ hashFiles('tools/upstream-sudo/composefs-backing/probe/Cargo.lock') }}
+  warm:
+    needs: cold
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare pinned Rust compiler
+        run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Restore exact lock-keyed public crate archives
+        uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/public-crate-cache/cargo-home/registry/cache
+          key: ci-public-crates-v1-${{ hashFiles('tools/upstream-sudo/composefs-backing/probe/Cargo.lock') }}
+          fail-on-cache-miss: true
+      - name: Revalidate every reused archive and resolve fresh dependency graph
+        run: python3 -I -B tools/upstream-sudo/ci-rust-crate-cache-benchmark.py warm
