@@ -830,7 +830,19 @@ def guest_stat_evidence(work):
         raise ValueError('Guest stat expectations differ from the account stage')
     actual = (work / observed).read_bytes()
     if actual != wanted:
-        raise ValueError('Guest account metadata: ' + metadata.metadata_difference(wanted, actual))
+        message = 'Guest account metadata: ' + '; '.join(metadata.metadata_differences(wanted, actual))
+        # The stopped-prefix installation receipt describes native owners only.
+        # Correlate the independent read-only guest observation on failure.
+        # This never changes the result or supplies missing guest evidence.
+        try:
+            native = json.loads((work / 'direct-contracts/logs/pam-account-native-metadata.json').read_text())
+            correlation = metadata.native_owner_correlation(wanted, actual, native)
+            if correlation is not None:
+                mismatched, matched = correlation
+                message += f'; {matched}/{mismatched} guest owner mismatches match installed native owners'
+        except (OSError, ValueError, TypeError):
+            pass
+        raise ValueError(message)
     return checksums
 
 

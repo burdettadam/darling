@@ -115,6 +115,51 @@ def metadata_difference(expected, observed):
     return differences[0] if differences else 'stat output differs in line formatting'
 
 
+def native_owner_correlation(expected, observed, summary):
+    """Read-only diagnostic for an already-failed guest stat comparison.
+
+    Return the number of guest fixture rows with an incorrect owner and how
+    many have the installed native UID/GID. No metadata authority is inferred.
+    Unavailable or malformed evidence gives no diagnostic.
+    """
+    if (not isinstance(summary, dict) or summary.get('status') != 'installed' or
+            summary.get('guest_ownership_qualified') is not False or
+            summary.get('authentication_qualified') is not False):
+        return None
+    installed = summary.get('installed_native_metadata')
+    if not isinstance(installed, dict) or not expected.endswith(b'\n') or not observed.endswith(b'\n'):
+        return None
+
+    def rows(data):
+        result = {}
+        for line in data[:-1].split(b'\n'):
+            match = re.fullmatch(rb'([0-9]{1,10}):([0-9]{1,10}):([0-7]{1,7}) (/[^\x00\r\n ]+)', line)
+            if not match:
+                return None
+            uid, gid, mode, path = match.groups()
+            name = path.decode('ascii', errors='replace').removeprefix('/')
+            ids = (int(uid), int(gid))
+            if name in result or max(ids) >= 2**32 - 1:
+                return None
+            result[name] = (*ids, int(mode, 8))
+        return result
+
+    wanted, actual = rows(expected), rows(observed)
+    if wanted is None or actual is None or list(wanted) != list(actual):
+        return None
+    if set(installed) != set(wanted) - {'opt/sudo-upstream/etc/sudo.conf'}:
+        return None
+    mismatched = matched = 0
+    for name, native in installed.items():
+        if (not isinstance(native, dict) or any(type(native.get(key)) is not int or
+                not 0 <= native[key] < 2**32 - 1 for key in ('uid', 'gid'))):
+            return None
+        if wanted[name][:2] != actual[name][:2]:
+            mismatched += 1
+            matched += (native['uid'], native['gid']) == actual[name][:2]
+    return mismatched, matched
+
+
 def main():
     if len(sys.argv) != 3:
         print('Usage: pam_fixture_metadata.py EXPECTED OBSERVED', file=sys.stderr)

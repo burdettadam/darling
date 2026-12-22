@@ -22,7 +22,8 @@ SERVER = "src/external/darlingserver"
 XNU = "src/external/xnu"
 CCTOOLS = "src/external/cctools"
 NCURSES = "src/external/ncurses"
-PROFILES = ("metadata", "filesystem", "exec", "packages")
+DEFAULT_PROFILES = ("metadata", "filesystem", "exec", "packages")
+PROFILES = DEFAULT_PROFILES + ("credential-pam",)
 
 
 def digest(path):
@@ -132,6 +133,17 @@ def source_state(profiles):
             "package_candidate.py", "package_producer.py", "acceptance.py", "manifest.py",
             "delivery.py", "tests/delivery.py", "delivery-transaction.py", "pam_policy.py",
             "package-baseline/official-20260608.json")]
+    if "credential-pam" in profiles:
+        # Include the actual fixtures, installer, receipt and comparison
+        # inputs. This profile needs no native installation or runtime.
+        scopes["."] += ["tools/upstream-sudo", "tools/install",
+                        "cmake/guest-metadata-payloads.py",
+                        "src/frameworks/OpenDirectory/CFOpenDirectory/src/od_account_verify.h"]
+        scopes.setdefault("src/external/libc", []).append("string/FreeBSD/timingsafe_bcmp.c")
+        scopes[SERVER] = ["include", "internal-include", "src", "tests",
+                          "scripts/generate-rpc-wrappers.py", "duct-tape/include",
+                          "duct-tape/src/credential-transition.h",
+                          "duct-tape/src/task-credentials.c", "duct-tape/src/task-fork-credentials.c"]
     if {"filesystem", "exec"} & set(profiles):
         scopes[SERVER] = ["CMakeLists.txt", "include", "internal-include", "src", "tests",
                           "scripts/generate-rpc-wrappers.py", "duct-tape/include",
@@ -326,6 +338,35 @@ def cases(profiles, tools, sanitize):
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
     if "packages" in profiles:
         add("upstream_sudo_package_lifecycle", "tools/upstream-sudo/tests/package-lifecycle.py")
+    if "credential-pam" in profiles:
+        sanitizer = {"SANITIZE": "address,undefined" if sanitize else "undefined"}
+        for topic in ("task_credentials", "credential_operations", "credential_pairs",
+                      "credential_token_readers", "credential_taint", "credential_exec_plans",
+                      "process_credentials", "legacy_uidgid", "guest_uid",
+                      "credential_taint_query", "supplementary_groups", "fork_snapshot"):
+            name = "darlingserver_" + topic
+            if not any(case["name"] == name for case in selected):
+                add(name, SERVER + "/tests/run-host.sh", topic, environment=sanitizer)
+        for name, driver, arguments in (
+                ("darlingserver_exec_attempts", "run-exec-attempts.sh", (cxx,)),
+                ("darlingserver_exec_admission", "run-exec-admission.sh", ()),
+                ("darlingserver_process_exec_startup", "run-process-exec-startup.sh", ())):
+            if not any(case["name"] == name for case in selected):
+                add(name, SERVER + "/tests/" + driver, *arguments)
+        recipe = "tools/upstream-sudo/"
+        ctest = tools.get("ctest", {}).get("path", str(Path(cmake).with_name("ctest")))
+        for name, driver, arguments in (
+                ("upstream_sudo_credential_entry_metadata", "tests/credential-entry-metadata.py", ()),
+                ("upstream_sudo_pam_runner", "pam-contracts/tests.py", ("--suite-tools", cmake, ctest)),
+                ("upstream_sudo_od_account_backend", "pam-contracts/test-backend.py", ()),
+                ("upstream_sudo_pam_install", "pam-contracts/test-install.py", ()),
+                ("upstream_sudo_pam_inputs", "pam-contracts/test-inputs.py", ()),
+                ("upstream_sudo_account_contracts", "account-contracts/tests.py", (cmake, ctest)),
+                ("upstream_sudo_direct_runner", "tests/direct-runner.py", ()),
+                ("upstream_sudo_acceptance_ledger", "tests/acceptance.py", ()),
+                ("upstream_sudo_saved_id_fixture", "credential-saved-ids/tests.py", (cmake, ctest))):
+            if not any(case["name"] == name for case in selected):
+                add(name, recipe + driver, *arguments)
     return selected
 
 
@@ -365,7 +406,7 @@ def run_case(case, environment, output, timeout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", action="append", choices=PROFILES,
-                        help="repeat to combine profiles; default: all four")
+                        help="repeat to combine profiles; default: metadata, filesystem, exec, packages")
     parser.add_argument("--output", type=Path, help="new directory for report and logs")
     parser.add_argument("--cc", default=os.environ.get("CC_FOR_BUILD", os.environ.get("CC", "cc")))
     parser.add_argument("--cxx", default=os.environ.get("CXX_FOR_BUILD", os.environ.get("CXX", "c++")))
@@ -378,7 +419,7 @@ def main():
     args = parser.parse_args()
     if not 10 <= args.timeout <= 120:
         parser.error("--timeout must be between 10 and 120 seconds")
-    profiles = [name for name in PROFILES if name in (args.profile or PROFILES)]
+    profiles = [name for name in PROFILES if name in (args.profile or DEFAULT_PROFILES)]
     if args.output:
         output = args.output.resolve()
         output.mkdir(parents=True, exist_ok=False)
@@ -403,8 +444,11 @@ def main():
         # through the actual CMake installation graph.
         report["tools"]["cc"] = tool("C compiler", args.cc)
         report["tools"]["cxx"] = tool("C++ compiler", args.cxx)
-        if {"metadata", "filesystem", "exec"} & set(profiles):
+        if {"metadata", "filesystem", "exec", "credential-pam"} & set(profiles):
             report["tools"]["cmake"] = tool("CMake", args.cmake)
+        if "credential-pam" in profiles:
+            report["tools"]["ctest"] = tool("CTest",
+                str(Path(report["tools"]["cmake"]["path"]).with_name("ctest")))
         if "metadata" in profiles:
             report["tools"]["clang"] = tool("native Clang", args.clang)
         if "packages" in profiles:
