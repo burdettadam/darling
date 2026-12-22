@@ -16,6 +16,8 @@ import tempfile
 sys.dont_write_bytecode = True
 
 
+INDEXED = 'indexed-overlayfs'
+OVERLAY_MODES = ('overlayfs', 'fuse-overlayfs', INDEXED)
 LOWER = b'Darling copy-up lower payload.\n'
 CHANGED = b'Darling copy-up modified payload.\n'
 
@@ -92,6 +94,60 @@ def snapshot(runtime, guest, *, expected_owner=(0, 0)):
             'guest': guest, 'lower': info, 'guest_ownership_qualified': False}
 
 
+def check_indexed_lower(runtime, prefix, guest, mode):
+    if mode != INDEXED:
+        return
+    # A recorded request alone proves neither the lower mount nor the
+    # mounted overlay's index setting. Check the latter in mounted_observation.
+    if named_file(prefix, '/.darling-fsmode').read_bytes() not in (INDEXED.encode(), (INDEXED + '\n').encode()):
+        raise ValueError('Expected an exact indexed overlay record')
+    if contained_path(prefix, '/.darling-image-mirror').exists():
+        raise ValueError('An eager mirror cannot qualify as an indexed prefix')
+    require_read_only_lower(runtime, guest)
+
+
+def require_read_only_lower(runtime, guest):
+    # The mounted observer reads only the installed lower. Prefix records
+    # are checked at the stopped boundaries in check_indexed_lower.
+    # Bind the mount flags to the installed lower and the exact fixture, not
+    # to two separately resolved pathnames. A nested mount or replaced leaf
+    # is not evidence of a read-only view of the installation.
+    publisher = publisher_module()
+    target = contained_path(runtime, guest)
+    with publisher.BoundDirectory(Path(runtime).absolute()) as root, \
+            publisher.BoundDirectory(target.parent) as parent:
+        with publisher.opened(target.name, publisher.READ, parent.fd) as fd:
+            before = os.fstat(fd)
+            if not (stat.S_ISREG(before.st_mode) or stat.S_ISDIR(before.st_mode)):
+                raise ValueError('Indexed copy-up requires a regular file or directory fixture')
+            mount = publisher.mount_id(root.fd)
+            def check(*descriptors):
+                for descriptor in descriptors:
+                    if publisher.mount_id(descriptor) != mount:
+                        raise ValueError('Indexed copy-up fixture is on a different lower mount')
+                    if not os.fstatvfs(descriptor).f_flag & os.ST_RDONLY:
+                        raise ValueError('Indexed copy-up requires a read-only installed lower')
+            check(root.fd, parent.fd, fd)
+            root.revalidate()
+            parent.revalidate()
+            publisher.same_named(parent.fd, target.name, fd, before)
+            with publisher.BoundDirectory(Path(runtime).absolute()) as reopened_root, \
+                    publisher.BoundDirectory(target.parent) as reopened_parent:
+                with publisher.opened(target.name, publisher.READ, reopened_parent.fd) as reopened:
+                    check(reopened_root.fd, reopened_parent.fd, reopened)
+                    if any(publisher.identity(os.fstat(original)) != publisher.identity(os.fstat(replacement))
+                           for original, replacement in ((root.fd, reopened_root.fd),
+                                                         (parent.fd, reopened_parent.fd))):
+                        raise ValueError('Indexed copy-up lower directory changed during observation')
+                    if publisher.observation(os.fstat(reopened)) != publisher.observation(before):
+                        raise ValueError('Indexed copy-up fixture changed during lower observation')
+            root.revalidate()
+            parent.revalidate()
+            check(root.fd, parent.fd, fd)
+            publisher.same_named(parent.fd, target.name, fd, before)
+
+
+
 def select_mode(runtime, prefix, guest, recorded, *, expected_owner=(0, 0)):
     """Select the existing prefix mode only at the runner's stopped boundary."""
     if snapshot(runtime, guest, expected_owner=expected_owner) != recorded:
@@ -102,13 +158,14 @@ def select_mode(runtime, prefix, guest, recorded, *, expected_owner=(0, 0)):
     mode_file = contained_path(prefix, '/.darling-fsmode')
     if mode_file.exists():
         mode = named_file(prefix, '/.darling-fsmode').read_text().strip()
-        if mode not in ('overlayfs', 'fuse-overlayfs'):
+        if mode not in OVERLAY_MODES:
             raise ValueError('An existing non-overlay prefix mode cannot qualify copy-up')
     else:
         mode = 'overlayfs'
         with mode_file.open('x') as stream:
             stream.write(mode + '\n')
         mode_file.chmod(0o600)
+    check_indexed_lower(runtime, prefix, guest, mode)
     return {'format': 1, 'guest': guest, 'prefix': str(Path(prefix).absolute()), 'selected_mode': mode,
             'upper_absent_before_preparation': True,
             'lower_snapshot_sha256': hashlib.sha256(json.dumps(recorded, sort_keys=True).encode()).hexdigest(),
@@ -126,12 +183,13 @@ def verify(runtime, prefix, guest, recorded, selection, *, expected_owner=(0, 0)
         'upper_absent_before_preparation': True,
         'lower_snapshot_sha256': hashlib.sha256(json.dumps(recorded, sort_keys=True).encode()).hexdigest(),
         'guest_ownership_qualified': False}
-    if selection != expected_selection or selection.get('selected_mode') not in ('overlayfs', 'fuse-overlayfs'):
+    if selection != expected_selection or selection.get('selected_mode') not in OVERLAY_MODES:
         raise ValueError('Missing matching explicit overlay selection and initial upper absence')
     mode_file = named_file(prefix, '/.darling-fsmode')
     mode = mode_file.read_text().strip()
     if mode != selection['selected_mode']:
         raise ValueError('The prefix filesystem selection changed during execution')
+    check_indexed_lower(runtime, prefix, guest, mode)
     upper = named_file(prefix, guest)
     info = metadata(upper)
     if (info['st_dev'], info['st_ino']) == (recorded['lower']['st_dev'], recorded['lower']['st_ino']):
@@ -270,7 +328,7 @@ def snapshot_links(runtime, guest, *, expected_owner=(0, 0)):
 
 def links_selection(prefix, guest, recorded, mode_selection):
     mode = mode_selection.get('selected_mode')
-    if (mode not in ('overlayfs', 'fuse-overlayfs') or
+    if (mode not in OVERLAY_MODES or
             mode_selection.get('prefix') != str(Path(prefix).absolute()) or
             mode_selection.get('guest_ownership_qualified') is not False or
             named_file(prefix, '/.darling-fsmode').read_text().strip() != mode):
@@ -329,6 +387,7 @@ def select_links(runtime, prefix, guest, recorded, mode_selection, *, expected_o
         if contained_path(prefix, guest + '/' + name).exists():
             raise ValueError('Hard-link copy-up requires absent upper names before preparation')
     selection = links_selection(prefix, guest, recorded, mode_selection)
+    check_indexed_lower(runtime, prefix, guest, selection['selected_mode'])
     # Prefix setup can mirror the directory without copying either file.
     # Record the lower mount's actual read-only flag too: OverlayFS treating
     # a lower layer as immutable is not equivalent to ST_RDONLY on that
@@ -359,6 +418,7 @@ def verify_links(runtime, prefix, guest, recorded, selection, mode_selection, *,
         raise ValueError('The lower hard-link pair changed during guest execution')
     if selection != links_selection(prefix, guest, recorded, mode_selection):
         raise ValueError('Hard-link copy-up lacks its exact initial selection and upper absence')
+    check_indexed_lower(runtime, prefix, guest, selection['selected_mode'])
     # An overlay backend may hold additional internal index links. The two
     # public guest names still require st_nlink == 2 in the independent fixture.
     pair = link_pair(prefix, guest, 'renamed', CHANGED, exact_links=False)
@@ -389,9 +449,11 @@ def mounted_observation(output, prefix, uid, gid, mode):
         entry = mounted.get(name)
         if not isinstance(entry, str) or not 0 < len(entry) <= maximum or '\0' in entry:
             raise ValueError('Mounted prefix lacks bounded actual ' + name)
-    if mode == 'overlayfs':
+    if mode in ('overlayfs', INDEXED):
         if value['filesystem_magic'] != 0x794c7630 or mounted['filesystem_type'] != 'overlay':
             raise ValueError('The selected kernel overlay is not the observed mounted filesystem')
+        if mode == INDEXED and overlay_options(value)['index'] != 'on':
+            raise ValueError('Indexed copy-up requires observed index=on')
     elif mode == 'fuse-overlayfs':
         if value['filesystem_magic'] != 0x65735546 or not (
                 mounted['filesystem_type'] == 'fuse' or mounted['filesystem_type'].startswith('fuse.')):
@@ -455,7 +517,14 @@ def observe_mounted(args):
         raise ValueError('Actual mounted-prefix observation failed; see ' + relative)
     observed = mounted_observation((work / relative).read_text(), prefix, os.getuid(), os.getgid(),
                                    selection.get('selected_mode'))
-    return {'format': 1, 'stage': args.stage, 'source_sha': args.source_sha, 'run_id': args.run_id,
+    # statvfs samples the runner view. The server independently checks its
+    # own lower, and the observer reports the assembled prefix mount.
+    indexed = {}
+    if selection.get('selected_mode') == INDEXED:
+        for name in ('lower', 'links'):
+            require_read_only_lower(args.runtime_root, '/' + FIXTURE + '/' + name)
+        indexed['native_lower_read_only'] = True
+    return {**indexed, 'format': 1, 'stage': args.stage, 'source_sha': args.source_sha, 'run_id': args.run_id,
         'input_manifest_sha256': receipt_hash, 'prefix': str(prefix),
         'native_expected': {'uid': os.getuid(), 'gid': os.getgid()},
         'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
@@ -486,6 +555,8 @@ def verify_mounted(work, source_sha, run_id, receipt_hash, selection):
                 report.get('guest_ownership_qualified') is not False or report.get('observer_sha256') != inventory[0] or
                 report.get('selection_sha256') != hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest()):
             raise ValueError('Mounted observations differ from this exact runtime invocation')
+        if selection.get('selected_mode') == INDEXED and report.get('native_lower_read_only') is not True:
+            raise ValueError('Indexed mount lacks read-only lower observation')
         uid, gid = report['native_expected']['uid'], report['native_expected']['gid']
         if any(type(value) is not int or not 0 < value < 0xffffffff for value in (uid, gid)):
             raise ValueError('Mounted observations require ordinary native IDs')

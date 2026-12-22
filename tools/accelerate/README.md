@@ -331,3 +331,41 @@ guest set-ID or hard-link ownership path. Request host and real installed
 guest qualification for the new complex operations. Keep integrated sudo
 acceptance mandatory before promotion, without duplicating pending full
 runtime builds on speculative fixes.
+
+## Milestone 9 — one non-fallback backend test for both loaders
+
+On `a6ebbb83763ceee2261309e380824896db6b47ab`,
+[host #10](https://github.com/burdettadam/darling/actions/runs/50929394416)
+passed the actual provider, package and benchmark steps. [Guest #8](https://github.com/burdettadam/darling/actions/runs/50929394321)
+built and installed the guest, compiled the additional PocketFFT slices,
+and passed the native backend checks, but its first Mach-O test failed to
+link: fourteen complex `da_*` calls had not been redirected through the
+loader by the test's separate per-symbol alias list. This was a test
+binding defect, not evidence of a missing numerical implementation.
+
+Use one invocation macro in the shared non-fallback backend test, with
+direct ELF calls on the host and the existing typed DA_TRY loader for
+the guest. No per-symbol guest alias list remains; all numeric and
+provider-status assertions are unchanged. Host qualification also builds
+the loader-only test without linking the companion and executes it against
+the actual provider. The original source fails that link on all fourteen
+symbols; the new source links and passes both invocation paths. Keep
+guest test output in a file and propagate the guest exit status, including
+a bounded kill timeout.
+
+Reconcile through `1b55f370aae1bf98e40ab0abbf06e814c603920f`, preserving the
+active indexed startup/profile work, new source bindings and shared
+ordinary ownership preparation. The active [sudo #203](https://github.com/burdettadam/darling/actions/runs/50950736186)
+still failed independent set-ID, root parent ownership before copy-up,
+real PAM and direct command gates. [Sudo #206](https://github.com/burdettadam/darling/actions/runs/50960408839)
+is qualifying the newer shared implementation. No runtime success is
+inferred from test fixture changes or host checks.
+
+Local direct and loader-only provider tests, public real/complex level-1
+tests, Debian dependency fixture and benchmark checksums passed with the
+available LP64 OpenBLAS and libyuv. The complete local CMake/guest and
+synthetic ownership/ledger suites cannot run in this checkout without
+CMake and installed Darling. PAM policy/input controls and all ten
+saved-ID root digests pass. Request host and installed guest qualification
+for the corrected candidate; require a full combined sudo acceptance
+on the exact candidate before promotion. No private Apple code was used.

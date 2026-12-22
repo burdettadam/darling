@@ -41,7 +41,10 @@ compile_run() {
     -I"$PWD/src/startup/mldr/host-accelerate" -I"$PWD/src/startup/mldr/elfcalls" \
     -o "$out/$name" "$source" -framework Accelerate "$@"
   "$build/src/buildtools/adhoc-sign" "$out/$name"
-  timeout 150 darling shell "/Volumes/SystemRoot$out/$name" </dev/null | tee "$out/$name.log"
+  local status=0
+  timeout -s KILL 150 darling shell "/Volumes/SystemRoot$out/$name" </dev/null >"$out/$name.log" 2>&1 || status=$?
+  cat "$out/$name.log"
+  if (( status != 0 )); then return "$status"; fi
   grep -E 'PASS|: OK' "$out/$name.log"
 }
 compile_run backend tools/accelerate/guest-backend-test.c

@@ -479,6 +479,76 @@ class BackingReceipts(unittest.TestCase):
         self.assertTrue(result['upper_absent_before_preparation'])
         self.assertFalse(result['guest_ownership_qualified'])
 
+    def test_indexed_overlay_requires_read_only_lower_through_verification(self):
+        self.upper.unlink()
+        mode = self.prefix / '.darling-fsmode'
+        mode.write_text('indexed-overlayfs\n')
+        def select():
+            return backing.select_mode(self.runtime, self.prefix, self.guest,
+                                       self.receipt, expected_owner=self.owner)
+        with self.assertRaisesRegex(ValueError, 'read-only'):
+            select()
+        with mock.patch.object(os, 'fstatvfs', return_value=mock.Mock(f_flag=os.ST_RDONLY)):
+            mode.write_text(' indexed-overlayfs\n')
+            with self.assertRaisesRegex(ValueError, 'exact indexed'):
+                select()
+            mode.write_text('indexed-overlayfs\n')
+            self.selection = select()
+            self.upper.write_bytes(backing.CHANGED)
+            self.assertEqual(self.verify()['filesystem_mode'], 'indexed-overlayfs')
+            stamp = self.prefix / '.darling-image-mirror'
+            stamp.touch()
+            with self.assertRaisesRegex(ValueError, 'eager mirror'):
+                self.verify()
+            stamp.unlink()
+        with self.assertRaisesRegex(ValueError, 'read-only'):
+            self.verify()
+
+    def test_indexed_overlay_refuses_fixture_on_a_different_mount(self):
+        mode = self.prefix / '.darling-fsmode'
+        mode.write_text('indexed-overlayfs\n')
+        publisher = backing.publisher_module()
+        actual_mount_id = publisher.mount_id
+        fixture_identity = publisher.identity(self.lower.stat())
+        def separate_fixture(fd):
+            actual = actual_mount_id(fd)
+            return actual + 1 if publisher.identity(os.fstat(fd)) == fixture_identity else actual
+        with mock.patch.object(os, 'fstatvfs', return_value=mock.Mock(f_flag=os.ST_RDONLY)), \
+                mock.patch.object(publisher, 'mount_id', side_effect=separate_fixture):
+            with self.assertRaisesRegex(ValueError, 'different lower mount'):
+                backing.check_indexed_lower(self.runtime, self.prefix, self.guest, backing.INDEXED)
+
+    def test_indexed_overlay_refuses_replaced_fixture_during_observation(self):
+        mode = self.prefix / '.darling-fsmode'
+        mode.write_text('indexed-overlayfs\n')
+        publisher = backing.publisher_module()
+        fixture_identity = publisher.identity(self.lower.stat())
+        def replace_on_observe(fd):
+            if publisher.identity(os.fstat(fd)) == fixture_identity and not self.lower.with_suffix('.old').exists():
+                self.lower.rename(self.lower.with_suffix('.old'))
+                self.lower.write_bytes(backing.LOWER)
+            return mock.Mock(f_flag=os.ST_RDONLY)
+        with mock.patch.object(os, 'fstatvfs', side_effect=replace_on_observe):
+            with self.assertRaises(ValueError):
+                backing.check_indexed_lower(self.runtime, self.prefix, self.guest, backing.INDEXED)
+
+    def test_indexed_overlay_requires_live_kernel_index_evidence(self):
+        mounted = {'mount_id': 44, 'mount_point': str(self.prefix), 'filesystem_type': 'overlay',
+                   'mount_source': 'overlay', 'mount_options': 'rw', 'super_options': 'rw,index=on'}
+        observation = {'format': 1, 'launcher_mode': 'Root', 'server_pid': 4321,
+                       'native_uid': 1001, 'native_gid': 1002, 'observer_userns': [4, 5],
+                       'server_userns': [4, 5], 'observer_mountns': [4, 6], 'server_mountns': [4, 7],
+                       'mount_owner_matches_userns': True, 'installed_server_matches': True,
+                       'prefix_matches': True, 'filesystem_magic': 0x794c7630, 'mount_info': mounted}
+        def observe():
+            return backing.mounted_observation(json.dumps(observation), self.prefix, 1001, 1002,
+                                               'indexed-overlayfs')
+        self.assertEqual(observe(), observation)
+        for options in ('rw', 'rw,index=off', 'rw,index=on,index=off', 'rw,index=invalid'):
+            mounted['super_options'] = options
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                observe()
+
     def test_mode_selection_rejects_an_eagerly_copied_upper(self):
         with self.assertRaisesRegex(ValueError, 'absent upper'):
             backing.select_mode(self.runtime, self.prefix, self.guest, self.receipt,
@@ -754,6 +824,91 @@ class LinkBackingReceipts(unittest.TestCase):
         self.mode['unrecorded_change'] = True
         with self.assertRaises(ValueError):
             self.verify()
+
+
+class IndexedStartup(unittest.TestCase):
+    def run_profile(self, fault=''):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            prefix = work / 'prefix'
+            if fault == 'existing':
+                prefix.mkdir()
+            launcher = work / 'darling'
+            launcher.write_text('#!/bin/bash\nset -eu\n[[ $1 == prefix && $2 == create && $3 == --prefix ]]\n'
+                                'mkdir -m700 "$4"\necho create\n')
+            launcher.chmod(0o755)
+            source = (ROOT.parent / 'run-privilege-contracts.sh').read_text()
+            fragment = source[source.index('indexed_mount_id='):source.index('cleanup() {')]
+            fragment = fragment.replace('/usr/bin/darling', str(launcher))
+            script = '''set -euo pipefail
+launcher=$1
+DPREFIX=$2
+fault=$3
+GITHUB_REF=refs/heads/work/sudo-managed-exec
+GITHUB_EVENT_NAME=push
+DARLING_ROOT=/usr/libexec/darling
+ownership_build_status=0
+realpath() { echo "$DARLING_ROOT"; }
+awk() { [[ $fault != mounted ]]; }
+sudo() { echo "$2 $3"; }
+findmnt() {
+    if [[ $* == *"-O ro"* && $fault == writable ]]; then return 1; fi
+    echo "${mount_id:-42}"
+}
+assert_stopped() { [[ $(cat "$DPREFIX/.darling-fsmode") == indexed-overlayfs ]]; echo stopped; }
+''' + fragment + '''
+prepare_indexed_start
+if [[ $fault == changed ]]; then mount_id=43; fi
+release_indexed_start
+'''
+            return subprocess.run(['bash', '-c', script, 'test', str(launcher), str(prefix), fault],
+                                  text=True, capture_output=True, timeout=10)
+
+    def test_failed_cleanup_cannot_publish_stopped(self):
+        source = (ROOT.parent / 'run-privilege-contracts.sh').read_text()
+        fragment = source[source.index('release_indexed_start() {'):source.index('trap cleanup EXIT')]
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / 'results').mkdir()
+            output = work / 'output'
+            script = '''set -euo pipefail
+work=$1
+SUDO_DARLING_EXPERIMENT=$work
+GITHUB_OUTPUT=$work/output
+started=false
+indexed_mount_id=$2
+findmnt() { echo 42; }
+sudo() { echo release; return "$release_status"; }
+survivors=$3
+release_status=$4
+assert_stopped() { return "$survivors"; }
+''' + fragment + 'cleanup\n'
+            for identity, survivors, release, expected in (
+                    ('unconfirmed', 0, 0, ''), ('42', 1, 0, ''), ('42', 0, 1, 'release')):
+                with self.subTest(identity=identity, survivors=survivors, release=release):
+                    result = subprocess.run(['bash', '-c', script, 'test', tmp, identity, str(survivors),
+                                             str(release)], capture_output=True, text=True, timeout=10)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout.strip(), expected)
+                    self.assertFalse(output.exists())
+
+    def test_prepare_stopped_prefix_and_release_matching_mount(self):
+        result = self.run_profile()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), [
+            '/usr/bin/mount --bind', '/usr/bin/mount -o', 'Indexed startup lower mount 42 observed read-only',
+            'create', 'stopped', '/usr/bin/umount /usr/libexec/darling'])
+
+    def test_conflicts_do_not_overwrite_a_prefix_or_release_a_different_mount(self):
+        for fault in ('existing', 'mounted', 'writable', 'changed'):
+            with self.subTest(fault=fault):
+                result = self.run_profile(fault)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn('/usr/bin/umount', result.stdout)
+                if fault != 'changed':
+                    self.assertNotIn('create', result.stdout)
+                if fault in ('existing', 'mounted'):
+                    self.assertNotIn('/usr/bin/mount', result.stdout)
 
 
 class InitialParentSequence(unittest.TestCase):

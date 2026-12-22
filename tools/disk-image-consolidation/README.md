@@ -522,3 +522,90 @@ mutation, and preservation of the other two parser results after a source
 failure. These are diagnostic/test-only changes, not new selected runtime
 qualification, and no additional hosted build is needed while run 435 is
 in progress. The independent integrated sudo acceptance gate remains open.
+
+
+### Selected-authority runtime result (2026-12-21)
+
+[Run 435](https://github.com/burdettadam/darling/actions/runs/50926383211)
+completed successfully on exact parent commit
+`c27d53f38caf547fb8e8633192bc4a3eef9e2fff`. Both independent generation
+jobs ran the fixed VM and passed the separate exact selected disk parser
+result verification. The native execution receipts recorded completed
+status, successful authority and startup joins, and qualified initial
+Mach-O execution. The report identities were:
+
+| Generation | Native report SHA-256 | Bytes |
+| --- | --- | ---: |
+| A | `9a48dd89b7e2252e72a09dd850f17b9591273e0de26896c66998a8c52ea5d763` | 258619 |
+| B | `328a272de7176f90e3146c71f4ea2a2d864cfca8ba020563df7f490286f625e8` | 258550 |
+
+This closes the selected parser runtime gate for that candidate. Together
+with guest run 22, it validates the existing default-on adapter in the
+supported matched x86_64 source-build profile. It does not establish
+general guest execution, production backing, package lifecycle or full
+sudo qualification. Compressed images, oversized inputs and unsupported
+geometries still require the compatible legacy reader paths; deleting
+those paths would exceed the proven replacement scope.
+
+[Integrated sudo run 193](https://github.com/burdettadam/darling/actions/runs/50928417673)
+failed the guest ownership and execution identity contracts and downstream
+authentication/delivery checks despite passing the host and sudo recipe
+tests. [Run 195](https://github.com/burdettadam/darling/actions/runs/50928737965)
+also failed integrated acceptance. The newer active branch has independent
+Server startup/source continuity, XNU and credential work after run 435.
+Requalify both disk generation lanes and run full integrated acceptance
+on the same newer candidate before declaring combined validation complete.
+Neither selected-parser success nor isolated ownership tests substitute for
+the integrated acceptance gate. All qualification remains limited to
+public, standard GitHub-hosted runners.
+
+The final workflow verifier now reuses the independently authored transcript
+validator instead of trusting a qualification flag and the parser row count.
+Six synthetic host controls cover the two exact expected generations,
+missing or false VM joins, incomplete/reordered cases, unexpected refusal
+output, malformed and cross-generation transcripts. Both actual signed
+transcripts retained in run 435's native log excerpts were independently
+revalidated against their respective declarations (three expected outcomes
+per generation, including the authored rejection). The local transcript
+check is not a replay of the entire native receipt or another guest run.
+The existing combined candidate jobs remain in progress; this verifier
+change does not modify runtime behavior or acceptance requirements.
+
+### Combined candidate requalification
+
+[Run 444](https://github.com/burdettadam/darling/actions/runs/50949880680)
+passed both exact selected disk generation jobs at
+`a3e7e00c0985f0f5e01b06f0100d59ec84cf60fc`. Both ran the fixed guest VM
+and the separate parser result verification.
+
+| Generation | Native report SHA-256 | Bytes |
+| --- | --- | ---: |
+| A | `229ce159eaf54538ac68f2da97365a9a3a0b78723b7a3e86d937cb4b45a4daa0` | 258642 |
+| B | `3b0b8c1625d71c345bc64a06558d922a28798887ec5bd963da7971b4207bd60b` | 258531 |
+
+The six current synthetic selected receipt controls pass locally, and
+both actual signed transcripts recovered from the run 444 native log
+excerpts match their independently authored generation declarations.
+This is transcript revalidation, not a replay of the full native
+receipts, and not a VM run on later Server pins.
+
+[Full acceptance 202](https://github.com/burdettadam/darling/actions/runs/50949880661)
+and [203](https://github.com/burdettadam/darling/actions/runs/50950736186)
+failed the independent execution identity, persistent ownership and
+downstream authentication and delivery tests. The explicit indexed
+startup profile and its launcher/receipt controls are subsequent work.
+A default legacy-prefix run does not qualify that profile. The indexed
+lower's stopped-prefix read-only observation now binds both the
+installation and its fixture through held descriptors, refuses a
+different mount or replacement during the observation, and rechecks
+the exact named objects. The 21 focused backing controls and three indexed-startup orchestration controls passed locally;
+this neither enables an indexed prefix by default nor replaces actual
+guest ownership, set-ID, authentication or delivery acceptance.
+
+[Full integration 205](https://github.com/burdettadam/darling/actions/runs/50960030726)
+is exercising the explicit indexed profile from the first primitive-suite
+startup on `05de476b717fd1ea2d7a5ff576441a59795817c7`. Preserve that
+in-progress run; this follow-up does not start another expensive full
+build before its result. The held-descriptor hardening also applies
+to its subsequent mounted-lower checks. Run 205 precedes that hardening,
+so its result must be attributed to its exact candidate.

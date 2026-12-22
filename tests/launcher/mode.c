@@ -227,6 +227,8 @@ static void testNextFsMode(void)
 	CHECK(strcmp(launcherNextFsMode("overlayfs", false), "copy") == 0);
 	CHECK(strcmp(launcherNextFsMode("bogus", false), "copy") == 0);
 	CHECK(strcmp(launcherNextFsMode("fuse-overlayfs", true), "copy") == 0);
+	CHECK(launcherNextFsMode("indexed-overlayfs", true) == NULL);
+	CHECK(launcherNextFsMode("indexed-overlayfs", false) == NULL);
 	// nothing after the copy, so a failing copy cannot loop
 	CHECK(launcherNextFsMode("copy", true) == NULL);
 	CHECK(launcherNextFsMode("copy", false) == NULL);

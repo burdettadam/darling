@@ -44,6 +44,12 @@ cp "$out/native-stage/usr/libexec/darling/lib/libdarling-accelerate.so" "$out/"
 "$cc" -O2 -I"$B" tools/accelerate/backend-test.c -L"$out" -ldarling-accelerate -lm -o "$out/backend"
 tools/accelerate/qualify-package.sh "$out/libdarling-accelerate.so"
 "$out/backend"
+# Compile the very same source used by the Mach-O loader test without linking
+# the native companion. Any accidental direct da_* reference must fail here,
+# before the expensive installed-guest build; execute via dlopen/dlsym too.
+"$cc" -O2 -I"$B" tools/accelerate/guest-backend-test.c -lm -ldl -pthread -o "$out/backend-through-loader"
+"$out/backend-through-loader"
+echo 'PASS loader-only backend test (no direct ELF companion linkage)'
 inc=(-DDARLING_ACCELERATE_BACKENDS=1 -I"$B")
 BLAS="$A/vecLib/BLAS"
 LAPACK="$A/vecLib/LAPACK"

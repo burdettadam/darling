@@ -73,9 +73,14 @@ bool launcherInstallPrefix(enum launcher_mode mode, const char* compiledPrefix, 
 	return true;
 }
 
+bool launcherIndexedFsMode(const char* recorded)
+{
+	return recorded != NULL && strcmp(recorded, "indexed-overlayfs") == 0;
+}
+
 const char* launcherNextFsMode(const char* failed, bool fuseOverlayfsUsable)
 {
-	if (failed != NULL && strcmp(failed, "copy") == 0)
+	if (launcherIndexedFsMode(failed) || (failed != NULL && strcmp(failed, "copy") == 0))
 		return NULL;
 	if (failed != NULL && strcmp(failed, "fuse-overlayfs") == 0)
 		return "copy";

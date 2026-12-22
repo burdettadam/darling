@@ -1711,6 +1711,15 @@ static int path_query_command(void)
     QUERY_REQUIRE(permission("/bin/task", W_OK) == -1 && errno == EROFS,
         "access preserves read-only authority");
     errno = 0;
+    QUERY_REQUIRE((scratch = open("/bin/task", O_WRONLY | O_CLOEXEC)) == -1 && errno == EROFS,
+        "write open of a regular file reports a read-only filesystem");
+    errno = 0;
+    QUERY_REQUIRE((scratch = openat(root, "bin", O_RDWR | O_CLOEXEC)) == -1 && errno == EISDIR,
+        "anchored write open distinguishes a directory from a read-only file");
+    errno = 0;
+    QUERY_REQUIRE((scratch = openat(alias, "missing", O_WRONLY)) == -1 && errno == ENOENT,
+        "missing write target reports lookup failure before read-only status");
+    errno = 0;
     QUERY_REQUIRE(permission("/path-query-dangling", F_OK) == -1 && errno == ENOENT,
         "access follows the final symlink");
     QUERY_REQUIRE(permission_at(AT_FDCWD, "/path-query-dangling", F_OK, AT_SYMLINK_NOFOLLOW) == 0 &&

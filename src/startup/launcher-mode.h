@@ -102,7 +102,11 @@ const char* launcherPickLoginName(const char* login, const char* userEnv, bool u
 // fails where the prefix's filesystem cannot be an upper layer (another overlay, as a
 // container's root file system is, or a network file system); fuse-overlayfs is next when it
 // can run here (fuseOverlayfsUsable: the tool is found and /dev/fuse can be opened), then the
-// copy, which works anywhere. Returns NULL after the copy: there is nothing left to try.
+// copy, which works anywhere. Copy and a recorded indexed-overlayfs profile
+// have no fallback. The latter must retain its backend across retries.
 const char* launcherNextFsMode(const char* failed, bool fuseOverlayfsUsable);
+
+// A recorded indexed overlay cannot be converted to a different backend.
+bool launcherIndexedFsMode(const char* recorded);
 
 #endif

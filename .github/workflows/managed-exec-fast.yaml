@@ -67,6 +67,7 @@ jobs:
             src/external/darlingserver src/external/xnu src/external/libc
           # Validate the actual pinned prefix walker without a guest or mount.
           bash src/external/darlingserver/tests/run-host.sh prefix_setup
+          sh src/external/darlingserver/tests/run-startup-directories.sh
           build="$RUNNER_TEMP/sudo-host"
           cmake -S tools/upstream-sudo -B "$build" -DUPSTREAM_SUDO_BUILD_TEST=OFF
           token=$(cat /proc/sys/kernel/random/uuid)

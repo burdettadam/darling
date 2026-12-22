@@ -2184,28 +2184,7 @@ static int statusCommand(int argc, char** argv)
 	if (!facts.containerRunning)
 		facts.containerPid = -1;
 
-	// The filesystem mode the prefix would be assembled in. The server decides again for itself (it
-	// knows about WSL 1, a recorded mode and a failed mount); this is what the launcher asks for.
-	if (mode == LAUNCHER_MODE_NONROOT)
-	{
-		facts.fsMode = "copy";
-		facts.fsModeSource = "nonroot";
-	}
-	else if (getenv("DARLING_NOOVERLAYFS") != NULL)
-	{
-		facts.fsMode = launcherSettingEnabled(getenv("DARLING_NOOVERLAYFS")) ? "copy" : "overlayfs";
-		facts.fsModeSource = "DARLING_NOOVERLAYFS";
-	}
-	else if (facts.recordedFsMode != NULL)
-	{
-		facts.fsMode = facts.recordedFsMode;
-		facts.fsModeSource = "recorded";
-	}
-	else
-	{
-		facts.fsMode = "overlayfs";
-		facts.fsModeSource = "default";
-	}
+	launcherStatusFilesystem(&facts, getenv("DARLING_NOOVERLAYFS"));
 
 	// The image and what it can run. The slices come from the core library every guest links.
 	if (libexecPath[0] != '\0')
@@ -2235,8 +2214,10 @@ static int statusCommand(int argc, char** argv)
 	if (lookUpLoginName())
 		facts.guestUser = g_loginName;
 
-	// The two situations in which a container will start and then fail in a confusing place.
-	if (mode != LAUNCHER_MODE_ROOT && facts.imageExists && !facts.imageOwnedByUser && !facts.imageWritable)
+	// Report an incompatible selection without changing the recorded backend.
+	if (launcherIndexedFsMode(facts.recordedFsMode) && mode != LAUNCHER_MODE_ROOT)
+		warnings[warningCount++] = "the indexed overlay development profile requires Root mode";
+	else if (mode != LAUNCHER_MODE_ROOT && facts.imageExists && !facts.imageOwnedByUser && !facts.imageWritable)
 		warnings[warningCount++] = "the system image is not yours to write, so a guest cannot modify a file that came with it; install Darling into a directory of your own, or run with DARLING_NONROOT=1";
 	if (mode == LAUNCHER_MODE_ROOTLESS && facts.apparmorRestrictsUserns)
 		warnings[warningCount++] = "this host lets you create a user namespace but not use it (AppArmor); allow it for the darling launcher in a profile, or run with DARLING_NONROOT=1";
@@ -2311,8 +2292,14 @@ static bool readFsMode(char* out, size_t size)
 int chooseFsMode(void)
 {
 	static const char* const modes[] = { "overlayfs", "fuse-overlayfs", "copy" };
-	char answer[16];
+	char answer[16], recorded[32];
 	int choice;
+	const char* failed = readFsMode(recorded, sizeof(recorded)) ? recorded : NULL;
+	if (launcherIndexedFsMode(failed))
+	{
+		fprintf(stderr, "Cannot change the filesystem mode of indexed prefix %s.\n", prefix);
+		return 0;
+	}
 
 	fprintf(stderr, "\nDarling could not set up the prefix %s with the current filesystem mode.\n", prefix);
 	fprintf(stderr, "The kernel's overlayfs cannot be used if the prefix is on a network or similar filesystem, such as NFS.\n");
@@ -2323,9 +2310,8 @@ int chooseFsMode(void)
 		// environment, which the recorded one does not override (darlingserver reads it first).
 		if (getenv("DARLING_NOOVERLAYFS") == NULL)
 		{
-			char recorded[32];
 			bool fuseUsable = commandInPath("fuse-overlayfs") && access("/dev/fuse", R_OK | W_OK) == 0;
-			const char* next = launcherNextFsMode(readFsMode(recorded, sizeof(recorded)) ? recorded : NULL, fuseUsable);
+			const char* next = launcherNextFsMode(failed, fuseUsable);
 
 			if (next != NULL && recordFsMode(next))
 			{
