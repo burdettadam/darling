@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install/restore a prepared PAM fixture only in an owned, stopped CI prefix.
+"""Install, verify, or restore a PAM fixture in an owned, stopped CI prefix.
 
 The root runner owns startup, shutdown and the guest ownership checks. Native
 storage ownership follows the initialized prefix, separately from the manifest's
@@ -347,7 +347,7 @@ def public_summary(plan, state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('apply', 'restore'))
+    parser.add_argument('command', choices=('apply', 'verify', 'restore'))
     for name in ('work', 'prefix', 'transaction'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--stage', type=Path)
@@ -368,9 +368,13 @@ def main():
                                    args.source_sha, args.run_id, runtime_digest)
         state = apply_transaction(plan, args.transaction)
     else:
-        # Source/PAM test failures never prevent restoration of matching objects.
         plan = load_transaction(args.transaction, args.prefix, args.source_sha, args.run_id)
-        state = restore_transaction(plan, args.transaction)
+        if args.command == 'verify':
+            state = json_file(args.transaction / 'state.json', private=True, owner=0)
+            verify_installed(plan, state, args.prefix, args.transaction)
+        else:
+            # Source/PAM test failures never prevent restoration of matching objects.
+            state = restore_transaction(plan, args.transaction)
     print(json.dumps(public_summary(plan, state), sort_keys=True))
     return 0
 

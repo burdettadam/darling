@@ -161,7 +161,7 @@ class PrefixInstallation(unittest.TestCase):
 
     def test_private_files_and_homes_remain_accessible_to_native_prefix_owner(self):
         plan = self.plan()
-        installer.apply_transaction(plan, self.journal)
+        state = installer.apply_transaction(plan, self.journal)
         private_files = ['private/etc/master.passwd',
                          'opt/darling-pam-contracts/correct-password',
                          'opt/darling-pam-contracts/wrong-password']
@@ -177,6 +177,7 @@ class PrefixInstallation(unittest.TestCase):
             marker = home / 'native-access-control'
             marker.write_text('ordinary native prefix owner')
             marker.unlink()
+        installer.verify_installed(plan, state, self.prefix, self.journal)
         installer.restore_transaction(plan, self.journal)
         self.originals_equal()
 

@@ -56,6 +56,8 @@ account_transaction() {
         --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
 }
 pam_inputs() {
+    # Tie the before/after content receipts to the exact installer objects.
+    account_transaction verify >/dev/null || return
     local -a image_arguments=(--image "$policy_dir/command" --image "$policy_dir/denied-command"
         --image "$command_dir/command-contract" --image "$command_dir/command-probe")
     (( pam_build_status != 0 )) || image_arguments+=(--image "$pam_dir/pam-contract")
