@@ -19,10 +19,14 @@ The repeated ICU unity conflicts establish that this source set is not
 suitable for blanket unity builds. The failed lane and its build settings are
 removed; no ICU source semantics are changed.
 
-Next benchmark: compare direct and preprocessed modes for the same-job private
-filesystem-authority cache using an ABBA sequence. The existing strict
-preprocessor default remains unchanged. Validate the normal independent VM
-qualifications in addition to the four individual host contract runs.
+Direct-mode comparison [50928799988](https://github.com/burdettadam/darling/actions/runs/50928799988):
+all four trials took 17s at the workflow's existing one-second timing resolution,
+11/20 hits per trial, and both independent VM qualifications passed. Retain
+preprocessed mode; no meaningful gain was measured.
+
+Next benchmark: compare compression enabled and disabled for the larger private
+native filesystem pair using an ABBA sequence, millisecond timing, and independent
+test statuses. The existing preprocessed and compression defaults remain unchanged.
 
 ## Comparing future measurements
 

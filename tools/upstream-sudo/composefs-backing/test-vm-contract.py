@@ -1120,6 +1120,7 @@ class ContractTests(unittest.TestCase):
                 ('push', critical + ' [ci initrd-fast-only]', ['initrd-fast']),
                 ('push', critical + ' [ci core-targets-only]', ['server-all-cache']),
                 ('push', critical + ' [ci authority-direct-only]', ['authority-direct']),
+                ('push', critical + ' [ci cache-compression-only]', ['cache-compression']),
                 ('push', '[ci critical-path-benchmark]', ['']),
                 ('push', critical + ' [ci ordinary-group]', ['']),
                 ('workflow_dispatch', critical, ['']),
@@ -1243,7 +1244,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(selected('CI_CORE_OPTIMIZATION'), lane if lane in ('icu-pipe', 'cmake-cache', 'server-cache') else '')
                 self.assertEqual(selected('RUST_OVERLAP'), 'true' if lane == 'rust-overlap' else 'false')
         for lane in ('critical-baseline', 'icu-pch', 'libcxx-cache', 'server-objects',
-                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache', 'initrd-fast', 'server-all-cache', 'authority-direct'):
+                     'expanded-native-cache', 'rust-budget', 'inventory6', 'image-verify', 'timing-profile', 'authority-cache', 'initrd-fast', 'server-all-cache', 'authority-direct', 'cache-compression'):
             with self.subTest(critical_lane=lane):
                 def selected(key):
                     return evaluate(key, 'push', 'selected',
@@ -1288,6 +1289,23 @@ class ContractTests(unittest.TestCase):
         self.assertIn('rm -rf -- "$authority_cache"', experiment)
         default = workflow.split('# Enable the measured reuse', 1)[1].split('batch_started=$SECONDS', 1)[0]
         self.assertIn('direct_mode = false', default)
+
+    def test_native_cache_compression_benchmark_isolated(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        experiment = workflow.split('if [[ "$OPTIMIZATION_LANE" == cache-compression ]]; then', 1)[1]
+        experiment = experiment.split('run_check xnu-exec-prepare', 1)[0]
+        self.assertIn('compressed-first uncompressed-first uncompressed-second compressed-last', experiment)
+        self.assertIn('compression=true', experiment)
+        self.assertIn('compression=false', experiment)
+        self.assertIn('direct_mode = false', experiment)
+        self.assertIn('compiler_check = content', experiment)
+        self.assertIn('sloppiness =', experiment)
+        self.assertIn('"${trial_env[@]}" sh "$server_source/tests/run-process-filesystem.sh"', experiment)
+        self.assertIn('"${trial_env[@]}" sh "$server_source/tests/run-open-file-description.sh"', experiment)
+        self.assertEqual(experiment.count('"$native_pair_check"'), 2)
+        self.assertIn('join_checks', experiment)
+        self.assertIn('EPOCHREALTIME', experiment)
+        self.assertIn('rm -rf -- "$trial_root"', experiment)
 
     def test_validated_native_compiler_default_keeps_benchmark_controls_isolated(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
