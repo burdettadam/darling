@@ -4,7 +4,7 @@ here=$(dirname "$(realpath "$0")")
 work=$1
 server="$here/../../../src/external/darlingserver"
 g++ -std=c++17 -O2 -static -I"$server/internal-include" "$here/mirror.cpp" \
-    "$server/src/prefix-setup.cpp" -o "$work/mirror"
+    "$server/src/"{prefix-setup,startup-directories,filesystem-object,utility}.cpp -o "$work/mirror"
 g++ -std=c++17 -O2 -static -I"$server/internal-include" "$here/indexed-mount.cpp" -o "$work/indexed-mount"
 bash "$here/stat-inputs/stage.sh" "$work"
 cd "$work/stage"
