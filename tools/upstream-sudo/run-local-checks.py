@@ -340,7 +340,8 @@ def cases(profiles, tools, sanitize):
         add("upstream_sudo_package_lifecycle", "tools/upstream-sudo/tests/package-lifecycle.py")
     if "credential-pam" in profiles:
         sanitizer = {"SANITIZE": "address,undefined" if sanitize else "undefined"}
-        for topic in ("task_credentials", "credential_operations", "credential_pairs",
+        for topic in ("recorded_stat_projection", "credential_transition", "task_credentials",
+                      "credential_operations", "credential_pairs",
                       "credential_token_readers", "credential_taint", "credential_exec_plans",
                       "process_credentials", "legacy_uidgid", "guest_uid",
                       "credential_taint_query", "supplementary_groups", "fork_snapshot"):

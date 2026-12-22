@@ -195,6 +195,7 @@ COMPONENT_HOST_CASES = (
     "darlingserver_thread_registration",
     "darlingserver_credential_pairs",
     "darlingserver_credential_transition", "darlingserver_exec_retirement",
+    "darlingserver_recorded_stat_projection",
     "darlingserver_kernel_async",
     "darlingserver_stack_pool",
     "darlingserver_ordinary_lifetime",

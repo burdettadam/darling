@@ -164,11 +164,12 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 61)
-        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 185)
-        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 185)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 62)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 186)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 186)
         self.assertIn('darlingserver_exec_retirement', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_credential_transition', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_recorded_stat_projection', ledger.COMPONENT_HOST_CASES)
         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('guest_cctools_metadata', ledger.COMPONENT_HOST_CASES)
@@ -220,7 +221,9 @@ class LedgerControls(unittest.TestCase):
         selected = runner.cases(('credential-pam',), tools, False)
         names = {case['name']: case for case in selected}
         self.assertEqual(len(names), len(selected))
-        self.assertEqual(len(names), 24)
+        self.assertEqual(len(names), 26)
+        self.assertIn("darlingserver_recorded_stat_projection", names)
+        self.assertIn("darlingserver_credential_transition", names)
         self.assertEqual(names['upstream_sudo_pam_runner']['command'][-3:],
                          ['--suite-tools', '/native/cmake', '/native/ctest'])
         self.assertEqual(names['darlingserver_credential_exec_plans']['environment'],
