@@ -117,6 +117,9 @@ jobs:
           printf 'actor:x:1001:\n' > "$root/etc/group"
           cp -a "$RUNNER_TEMP/runtime-restored" "$root/runtime"
           chmod 755 "$root/runtime" "$root/runtime/probe-runtime"
+          # Match production vm-prepare: the verified host closure is read-only;
+          # only its designated ELF interpreter is executable in the guest copy.
+          chmod 555 "$root/runtime/probe-runtime/ld-linux-x86-64.so.2"
           nonce=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
           cat > "$root/init" <<'SH'
           #!/bin/busybox sh
