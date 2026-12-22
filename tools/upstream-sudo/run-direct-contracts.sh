@@ -294,14 +294,13 @@ paths, expected = direct_stat_request(manifest)
 (results / 'pam-metadata-expected.txt').write_text(expected)
 PY
     mapfile -t pam_metadata_paths <"$work/results/pam-metadata-paths.txt"
-    "$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/stat -f '%u:%g:%p' \
+    "$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/stat -f '%u:%g:%p %N' \
         "${pam_metadata_paths[@]}" >"$work/logs/pam-metadata.log" \
         2>"$work/logs/pam-metadata-stderr.log" || pam_metadata_status=$?
     cat "$work/logs/pam-metadata.log"
     cat "$work/logs/pam-metadata-stderr.log"
     if ! cmp "$work/results/pam-metadata-expected.txt" "$work/logs/pam-metadata.log"; then
-        pam_metadata_status=1
-        # stat may omit a failed path. Never attribute shifted rows to later files.
+        (( pam_metadata_status != 0 )) || pam_metadata_status=1
         mapfile -t expected <"$work/results/pam-metadata-expected.txt"
         mapfile -t observed <"$work/logs/pam-metadata.log"
         if (( ${#observed[@]} != ${#pam_metadata_paths[@]} || ${#expected[@]} != ${#pam_metadata_paths[@]} )); then
@@ -310,8 +309,12 @@ PY
         else
             for i in "${!pam_metadata_paths[@]}"; do
                 [[ ${expected[i]} != "${observed[i]}" ]] || continue
+                if [[ ${observed[i]#* } != "${pam_metadata_paths[i]}" ]]; then
+                    printf 'Guest metadata path differs in stat row %d\n' "$((i + 1))"
+                    continue
+                fi
                 printf 'Guest metadata mismatch: %s expected=%s observed=%q\n' \
-                    "${pam_metadata_paths[i]}" "${expected[i]}" "${observed[i]}"
+                    "${pam_metadata_paths[i]}" "${expected[i]%% *}" "${observed[i]%% *}"
             done
         fi
     fi

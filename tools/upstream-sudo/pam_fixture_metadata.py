@@ -64,7 +64,8 @@ def stat_request(entries):
 def direct_stat_request(manifest):
     entries = guest_rows(manifest, include_sudo_service=True)
     entries.append(('/opt/sudo-upstream/etc/sudo.conf', 0, 0, stat.S_IFREG | 0o644))
-    return stat_request(entries)
+    return [entry[0] for entry in entries], ''.join(
+        f'{uid}:{gid}:{mode:o} {path}\n' for path, uid, gid, mode in entries)
 
 
 def metadata_difference(expected, observed):
@@ -80,9 +81,13 @@ def metadata_difference(expected, observed):
     for index, (wanted, actual) in enumerate(zip(rows, observed.split(b'\n')), 1):
         if actual == wanted:
             continue
-        if not re.fullmatch(rb'[0-9]+:[0-9]+:[0-7]+', actual):
+        wanted_metadata, _, wanted_path = wanted.partition(b' ')
+        actual_metadata, _, actual_path = actual.partition(b' ')
+        if wanted_path != actual_path:
+            return f'path differs in stat row {index}'
+        if not re.fullmatch(rb'[0-9]+:[0-9]+:[0-7]+', actual_metadata):
             return f'malformed stat row {index}'
         fields = [name for name, left, right in zip(
-            ('UID', 'GID', 'mode'), wanted.split(b':'), actual.split(b':')) if left != right]
+            ('UID', 'GID', 'mode'), wanted_metadata.split(b':'), actual_metadata.split(b':')) if left != right]
         return f'stat row {index} differs in ' + ', '.join(fields)
     return 'stat output differs in line formatting'

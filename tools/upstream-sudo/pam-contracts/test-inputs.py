@@ -279,7 +279,8 @@ class Inputs(unittest.TestCase):
         expected = (output / "pam-metadata-expected.txt").read_text().splitlines()
         self.assertEqual(len(paths), len(expected))
         self.assertEqual(paths.count(inputs.SUDO_CONFIGURATION), 1)
-        self.assertEqual(expected[paths.index(inputs.SUDO_CONFIGURATION)], "0:0:100644")
+        self.assertEqual(expected[paths.index(inputs.SUDO_CONFIGURATION)],
+                         "0:0:100644 " + inputs.SUDO_CONFIGURATION)
 
         # Replay the guest comparison independently of the launcher.
         source = (RECIPE / "run-direct-contracts.sh").read_text()
@@ -299,12 +300,20 @@ class Inputs(unittest.TestCase):
         self.assertEqual(compare(expected), (0, ""))
         self.assertEqual(compare(expected, 7), (7, ""))
         changed = expected.copy()
-        changed[0] = changed[-1] = "1001:1001:100644"
+        for index in (0, -1):
+            changed[index] = "1001:1001:100644 " + paths[index]
         code, message = compare(changed)
         self.assertEqual(code, 1)
         self.assertEqual(message.count("Guest metadata mismatch:"), 2)
         for index in (0, -1):
-            self.assertIn(f"{paths[index]} expected={expected[index]} observed={changed[index]}", message)
+            self.assertIn(f"{paths[index]} expected={expected[index].split()[0]} observed=1001:1001:100644", message)
+        self.assertEqual(compare(changed, 124)[0], 124)
+        duplicate = expected.copy()
+        duplicate[-1] = duplicate[0]
+        code, message = compare(duplicate)
+        self.assertEqual(code, 1)
+        self.assertIn("Guest metadata path differs in stat row", message)
+        self.assertNotIn("Guest metadata mismatch:", message)
         code, message = compare(changed[1:])
         self.assertEqual(code, 1)
         self.assertIn("Guest metadata unaligned", message)

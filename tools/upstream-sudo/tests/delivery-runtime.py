@@ -196,7 +196,7 @@ class ResultsControls(unittest.TestCase):
         write(self.work, 'direct-contracts/account-stage/manifest.json', manifest)
         paths, expected = producer.pam_fixture_metadata.direct_stat_request(manifest)
         self.assertEqual(paths[-2:], ['/private/etc/pam.d/sudo', '/opt/sudo-upstream/etc/sudo.conf'])
-        self.assertIn('60012:60020:40700\n', expected)
+        self.assertIn('60012:60020:40700 /Users/darling-sudo-test-auth-shell\n', expected)
         inputs = write(self.work, 'direct-contracts/results/pam-metadata-paths.txt', '\n'.join(paths) + '\n')
         wanted = write(self.work, 'direct-contracts/results/pam-metadata-expected.txt', expected)
         actual = write(self.work, 'direct-contracts/logs/pam-metadata.log', expected)
@@ -208,6 +208,9 @@ class ResultsControls(unittest.TestCase):
                 acceptance.guest_stat_evidence(self.work)
         actual.write_text(expected[:-1])
         with self.assertRaisesRegex(ValueError, 'final newline'):
+            acceptance.guest_stat_evidence(self.work)
+        actual.write_text(expected.replace(paths[-1], paths[0]))
+        with self.assertRaisesRegex(ValueError, 'path differs'):
             acceptance.guest_stat_evidence(self.work)
         wanted.write_text(actual.read_text())
         with self.assertRaisesRegex(ValueError, 'expectations differ'):
