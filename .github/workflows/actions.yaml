@@ -114,6 +114,7 @@ jobs:
           # Exercise preparation, mutation refusal, exact restore and native-only
           # receipt scope before compiling; this never qualifies guest PAM.
           timeout -s KILL 90 python3 -I -B tools/upstream-sudo/pam-contracts/test-install.py </dev/null
+          timeout -s KILL 30 python3 -I -B tools/host-llvm-toolchain/test-qualify-built-archives.py </dev/null
 
       - name: Verify saved-ID development source bindings before the source build
         id: saved_id_preflight
@@ -141,6 +142,26 @@ jobs:
             --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
             bash tools/upstream-sudo/build-integration.sh
+
+      - name: Compare actual CLI static archive targets with candidate LLVM libtool
+        if: >-
+          always() && steps.build.outputs.runtime_ready == 'true' &&
+          github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' &&
+          contains(github.event.head_commit.message, '[ci llvm-archive-target]')
+        run: |
+          set -euo pipefail
+          # Read only the generated object lists and built archives; this
+          # independent comparison cannot change the installed runtime or
+          # write a guest acceptance status. Subsequent gates keep their
+          # existing conditions even if this candidate comparison fails.
+          build="$SUDO_DARLING_EXPERIMENT/darling-build"
+          llvm="$(llvm-config --bindir)"
+          retained="$build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin"
+          timeout -s KILL 240 python3 -I -B tools/host-llvm-toolchain/qualify-built-archives.py \
+            --build "$build" --libtool "$llvm/llvm-libtool-darwin" \
+            --ar "$llvm/llvm-ar" --nm "$llvm/llvm-nm" \
+            --retained-ar "${retained}-ar" --retained-ranlib "${retained}-ranlib" \
+            --report "$SUDO_DARLING_EXPERIMENT/logs/llvm-real-archive-comparison.json"
 
       - name: Build the normal-path stage and inspect delivery prerequisites
         id: system

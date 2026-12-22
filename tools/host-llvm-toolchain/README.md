@@ -176,6 +176,27 @@ candidate workflow remains failed. Preserve the individual step results;
 do not treat a partially successful workflow as a release receipt. No new full
 guest build is requested by this documentation-only receipt.
 
+### Representative real-object lane
+
+For the normal x86_64 CLI build, an explicit `[ci llvm-archive-target]` push
+with `[ci full-acceptance]` compares two actual core static libraries in the
+same existing hosted integration run (`darling_dbus_loader` and
+`darling_texturecodec`). The comparison reads the generated Unix Makefiles
+archive commands and response files as data, accepts only the retained
+ar/ranlib sequence, and builds two independent candidates from the identical
+ordered objects with LLVM libtool. It compares membership, member bytes,
+the LLVM nm defined-symbol/index observation, and candidate determinism,
+without changing the retained archives, original objects or installed CLI.
+Inputs with unsupported command forms or duplicate member names are explicitly
+unqualified by this real-object lane, not silently omitted. The separate
+universal fixture lane retains its existing duplicate-member coverage.
+
+The candidate comparison is an independent workflow step, not a guest or
+package status. A failure does not prevent the existing integrated steps
+with their unchanged prerequisites. A successful comparison qualifies only
+these x86_64 real object lists, not complete-target CMake rule replacement,
+large unrelated archives, other architectures, or production defaults.
+
 ## Provenance
 
 Existing public Darling build-tool contracts and CMake build graph, released
