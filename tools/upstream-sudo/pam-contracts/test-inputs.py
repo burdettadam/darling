@@ -284,18 +284,28 @@ class Inputs(unittest.TestCase):
 
         # Replay the guest comparison independently of the launcher.
         source = (RECIPE / "run-direct-contracts.sh").read_text()
-        start = source.index('    if ! cmp "$work/results/pam-metadata-expected.txt"')
+        start = source.index('    if ! python3 -IB "$recipe/pam_fixture_metadata.py"')
         comparison = source[start:source.index("\nfi\n", start)]
         (work / "logs").mkdir()
+        observed = work / "logs/pam-metadata.log"
+
+        def compare_bytes(data, status=0):
+            if data is None:
+                observed.unlink(missing_ok=True)
+            else:
+                observed.write_bytes(data)
+            result = subprocess.run(["bash", "-eu", "-c",
+                'work=$1; pam_metadata_status=$2; recipe=$3\n'
+                + comparison + '\nexit "$pam_metadata_status"', "comparison", str(work), str(status), str(RECIPE)],
+                text=True, capture_output=True, timeout=5)
+            if data is None:
+                self.assertIn("Guest metadata comparison unavailable", result.stderr)
+            else:
+                self.assertEqual(result.stderr, "")
+            return result.returncode, result.stdout
 
         def compare(rows, status=0):
-            (work / "logs/pam-metadata.log").write_text("".join(row + "\n" for row in rows))
-            result = subprocess.run(["bash", "-eu", "-c",
-                'work=$1; pam_metadata_status=$2; mapfile -t pam_metadata_paths <"$work/results/pam-metadata-paths.txt"\n'
-                + comparison + '\nexit "$pam_metadata_status"', "comparison", str(work), str(status)],
-                text=True, capture_output=True, timeout=5)
-            self.assertEqual(result.stderr, "")
-            return result.returncode, result.stdout
+            return compare_bytes("".join(row + "\n" for row in rows).encode(), status)
 
         self.assertEqual(compare(expected), (0, ""))
         self.assertEqual(compare(expected, 7), (7, ""))
@@ -305,19 +315,32 @@ class Inputs(unittest.TestCase):
         code, message = compare(changed)
         self.assertEqual(code, 1)
         self.assertEqual(message.count("Guest metadata mismatch:"), 2)
-        for index in (0, -1):
-            self.assertIn(f"{paths[index]} expected={expected[index].split()[0]} observed=1001:1001:100644", message)
+        self.assertIn("stat row 1 differs in UID, GID", message)
+        self.assertIn(f"stat row {len(expected)} differs in UID, GID", message)
+        self.assertNotIn("1001:1001", message)
         self.assertEqual(compare(changed, 124)[0], 124)
         duplicate = expected.copy()
         duplicate[-1] = duplicate[0]
         code, message = compare(duplicate)
         self.assertEqual(code, 1)
-        self.assertIn("Guest metadata path differs in stat row", message)
-        self.assertNotIn("Guest metadata mismatch:", message)
+        self.assertIn("path differs in stat row", message)
         code, message = compare(changed[1:])
         self.assertEqual(code, 1)
-        self.assertIn("Guest metadata unaligned", message)
-        self.assertNotIn("Guest metadata mismatch:", message)
+        self.assertIn(f"expected {len(expected)} stat rows, received {len(expected)-1}", message)
+        self.assertNotIn("differs in UID", message)
+
+        exact = "".join(row + "\n" for row in expected).encode()
+        for data, description in (
+                (exact[:-1], "stat output lacks its final newline"),
+                (exact.replace(b"\n", b"\r\n"), "malformed stat row 1"),
+                (b"malformed\x00\n" + exact.split(b"\n", 1)[1], "malformed stat row 1"),
+                (exact.replace(paths[0].encode(), paths[0].encode() + b"\x00", 1), "malformed stat row 1")):
+            with self.subTest(description=description):
+                code, message = compare_bytes(data)
+                self.assertEqual(code, 1)
+                self.assertIn(description, message)
+        self.assertEqual(compare_bytes(None)[0], 1)
+        self.assertEqual(compare_bytes(None, 124)[0], 124)
 
     def test_snapshot_checks_guest_owners_independently_of_native_modes(self):
         for index, field, value in ((0, "guest_uid", 1001), (0, "guest_gid", False),

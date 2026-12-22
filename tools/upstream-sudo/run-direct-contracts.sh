@@ -299,24 +299,9 @@ PY
         2>"$work/logs/pam-metadata-stderr.log" || pam_metadata_status=$?
     cat "$work/logs/pam-metadata.log"
     cat "$work/logs/pam-metadata-stderr.log"
-    if ! cmp "$work/results/pam-metadata-expected.txt" "$work/logs/pam-metadata.log"; then
+    if ! python3 -IB "$recipe/pam_fixture_metadata.py" \
+        "$work/results/pam-metadata-expected.txt" "$work/logs/pam-metadata.log"; then
         (( pam_metadata_status != 0 )) || pam_metadata_status=1
-        mapfile -t expected <"$work/results/pam-metadata-expected.txt"
-        mapfile -t observed <"$work/logs/pam-metadata.log"
-        if (( ${#observed[@]} != ${#pam_metadata_paths[@]} || ${#expected[@]} != ${#pam_metadata_paths[@]} )); then
-            printf 'Guest metadata unaligned: paths=%d expected=%d observed=%d\n' \
-                "${#pam_metadata_paths[@]}" "${#expected[@]}" "${#observed[@]}"
-        else
-            for i in "${!pam_metadata_paths[@]}"; do
-                [[ ${expected[i]} != "${observed[i]}" ]] || continue
-                if [[ ${observed[i]#* } != "${pam_metadata_paths[i]}" ]]; then
-                    printf 'Guest metadata path differs in stat row %d\n' "$((i + 1))"
-                    continue
-                fi
-                printf 'Guest metadata mismatch: %s expected=%s observed=%q\n' \
-                    "${pam_metadata_paths[i]}" "${expected[i]%% *}" "${observed[i]%% *}"
-            done
-        fi
     fi
 fi
 printf '%s\n' "$pam_metadata_status" >"$root_work/results/pam-guest-metadata.status"

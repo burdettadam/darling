@@ -1,8 +1,10 @@
 """Guest account fixture expectations only. Native storage owners are independent."""
 
 
+from pathlib import Path
 import re
 import stat
+import sys
 
 
 def expectations(manifest, source_names, profile):
@@ -68,27 +70,55 @@ def direct_stat_request(manifest):
     return stat_request(entries)
 
 
-def metadata_difference(expected, observed):
-    """Describe a failed byte comparison without copying guest values into reports."""
+def metadata_differences(expected, observed):
+    """Compare exact bytes; describe differences without echoing guest values."""
+    if expected == observed:
+        return ()
     rows = expected.splitlines()
     count = observed.count(b'\n')
     if observed and not observed.endswith(b'\n'):
         count += 1
     if count != len(rows):
-        return f'expected {len(rows)} stat rows, received {count}'
+        return (f'expected {len(rows)} stat rows, received {count}',)
     if not observed.endswith(b'\n'):
-        return 'stat output lacks its final newline'
+        return ('stat output lacks its final newline',)
+    differences = []
     for index, (wanted, actual) in enumerate(zip(rows, observed.split(b'\n')), 1):
         if actual == wanted:
             continue
         wanted_metadata, _, wanted_path = wanted.partition(b' ')
         actual_metadata, _, actual_path = actual.partition(b' ')
         if (not re.fullmatch(rb'[0-9]+:[0-9]+:[0-7]+', actual_metadata) or
-                not actual_path or b'\r' in actual_path):
-            return f'malformed stat row {index}'
-        if wanted_path != actual_path:
-            return f'path differs in stat row {index}'
-        fields = [name for name, left, right in zip(
-            ('UID', 'GID', 'mode'), wanted_metadata.split(b':'), actual_metadata.split(b':')) if left != right]
-        return f'stat row {index} differs in ' + ', '.join(fields)
-    return 'stat output differs in line formatting'
+                not actual_path or b'\r' in actual_path or b'\x00' in actual_path):
+            differences.append(f'malformed stat row {index}')
+        elif wanted_path != actual_path:
+            differences.append(f'path differs in stat row {index}')
+        else:
+            fields = [name for name, left, right in zip(
+                ('UID', 'GID', 'mode'), wanted_metadata.split(b':'), actual_metadata.split(b':')) if left != right]
+            differences.append(f'stat row {index} differs in ' + ', '.join(fields))
+    return tuple(differences) or ('stat output differs in line formatting',)
+
+
+def metadata_difference(expected, observed):
+    """The normal-delivery report retains its first-difference summary."""
+    differences = metadata_differences(expected, observed)
+    return differences[0] if differences else 'stat output differs in line formatting'
+
+
+def main():
+    if len(sys.argv) != 3:
+        print('Usage: pam_fixture_metadata.py EXPECTED OBSERVED', file=sys.stderr)
+        return 2
+    try:
+        differences = metadata_differences(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]).read_bytes())
+    except OSError:
+        print('Guest metadata comparison unavailable', file=sys.stderr)
+        return 2
+    for problem in differences:
+        print('Guest metadata mismatch: ' + problem)
+    return int(bool(differences))
+
+
+if __name__ == '__main__':
+    sys.exit(main())
