@@ -31,7 +31,7 @@ class Preflight(unittest.TestCase):
             self.assertEqual(sum(map(len, preflight.groups("before", root).values())), 5)
             self.assertEqual(sum(map(len, preflight.groups("after", root).values())), 7)
             self.assertEqual(preflight.groups("before", root)["package-isolation"][1][-1],
-                             str(root / "isolation"))
+                             str(root.with_name(root.name + "-isolation")))
 
     def test_success(self):
         with tempfile.TemporaryDirectory() as scratch:
