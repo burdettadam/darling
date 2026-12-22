@@ -36,3 +36,19 @@ test statuses. The existing preprocessed and compression defaults remain unchang
 - Do not substitute development cache receipts for fresh acceptance evidence.
 - Keep VM image, package and source verification, independently initialized
   guest tests, and fresh executable linking intact.
+
+## Pipeline architecture benchmarks (2026-12-22)
+
+| Experiment | Evidence | Decision |
+|---|---|---|
+| Full CLI generator and sudo prefetch | [51123644072](https://github.com/burdettadam/darling/actions/runs/51123644072) Make serial, Ninja serial and Ninja prefetch | Pending full results; retain current full generator. |
+| Two-worker native preflight | [51127681687](https://github.com/burdettadam/darling/actions/runs/51127681687) all four trials per phase passed. Before setup: 12.291/3.609s serial vs 2.556/2.771s parallel (first serial cold outlier); after setup: 14.065/13.546s serial vs 7.577/7.582s parallel. [51128890860](https://github.com/burdettadam/darling/actions/runs/51128890860) exact production steps, individual outcomes and existing package receipt path passed. | Two workers by default in full integration; existing guest and delivery steps unchanged. |
+| Same-run public source fixture transport | [51127527814](https://github.com/burdettadam/darling/actions/runs/51127527814) 573,440-byte tar vs 151,298-byte gzip-1; source/run binding, digest, mode and links verified. | Prototype passed; not a full runtime artifact or measured CLI transfer speed. |
+| DarlingServer native message-test object reuse | [51128476664](https://github.com/burdettadam/darling/actions/runs/51128476664) 18 to 8 compile entries, 10 duplicate compiles eliminated; 7.198/7.583s versus 3.040/3.029s, each trial 6/6 CTests. | Enable on Server candidate branch, parent gitlink integration still pending. |
+| Component cache invalidation | [51129310545](https://github.com/burdettadam/darling/actions/runs/51129310545) exact six native message targets: cold, warm and one-target flag change. | Pending; no cross-run acceptance cache enabled. |
+
+All new jobs use standard public hosted runners. Source-fixture transport is not
+runtime qualification; do not reuse guest roots, qualification receipts or
+unverified build products. Current related-VM lanes already allow overlapping
+preparation with an execution lock because simultaneous KVM boot was rejected;
+separate-runner boot awaits complete verified runtime artifact transport.
