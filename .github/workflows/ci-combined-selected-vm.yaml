@@ -1,0 +1,661 @@
+name: Combined selected core and Server VM artifact qualification
+on:
+  workflow_call:
+  push:
+    branches: [work/ci-combined-selected-vm]
+permissions:
+  contents: read
+jobs:
+  build-core:
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      ((github.ref == 'refs/heads/work/ci-combined-selected-vm' && github.workflow == 'Combined selected core and Server VM artifact qualification') ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' && github.workflow == 'Managed exec validation on Linux 7.3'))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify archive boundary tests
+        run: |
+          python3 -I -B tools/upstream-sudo/tests/core-handoff.py
+          python3 -I -B tools/upstream-sudo/tests/selected-route.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+      - name: Prepare exact production core source and build dependencies
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          source tools/upstream-sudo/ci-host-apt.sh
+          ci_host_apt_fetch update
+          ci_host_apt_install -y --no-install-recommends install git-lfs clang llvm cmake make patchelf bison flex libxml2-dev libssl-dev pkg-config gcc g++ linux-libc-dev
+          (
+            export GIT_LFS_SKIP_SMUDGE=1
+            python3 tools/configure-submodule-remotes.py
+            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+            unset GIT_LFS_SKIP_SMUDGE
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+            pins=$(git submodule status --recursive)
+            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+            git diff --exit-code
+            git diff --cached --exit-code
+          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
+          source_pid=$!
+          (
+            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
+            dpkg-checkbuilddeps debian/control
+          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
+          deps_pid=$!
+          status=0
+          wait "$source_pid" || status=1
+          wait "$deps_pid" || status=1
+          tail -n 30 "$RUNNER_TEMP/sources.log"
+          tail -n 30 "$RUNNER_TEMP/deps.log"
+          (( status == 0 ))
+      - name: Build real selected core and package only its fresh verified output
+        run: |
+          set -euo pipefail
+          timeout -s KILL 3600 python3 -I -B tools/upstream-sudo/initial-macho/build.py \
+            --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
+            --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 --generator make \
+            --startup-pipe-streams --regular-file-read --directory-descriptions \
+            --directory-enumeration --path-queries --selected-fork \
+            --related-profiles-root "$RUNNER_TEMP/related-profiles"
+          # Preserve both existing production native message queue gates.
+          for topic in message_recv_reuse message_send_stall; do
+            timeout -s KILL 45 ctest --test-dir "$RUNNER_TEMP/initial-macho-core-build/build" \
+              --no-tests=error --output-on-failure --timeout 30 -R "^darlingserver_${topic}$"
+          done
+          python3 -I -B tools/upstream-sudo/ci-core-handoff.py package-split \
+            --root "$RUNNER_TEMP/initial-macho-core" \
+            --child-root "$RUNNER_TEMP/related-profiles/childexec/initial-macho-core" \
+            --archive "$RUNNER_TEMP/selected-split"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: core-common-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/selected-split/common.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: core-selected-fork-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/selected-split/selected-fork.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: core-selected-child-exec-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/selected-split/selected-child-exec.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+  build-server:
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      ((github.ref == 'refs/heads/work/ci-combined-selected-vm' && github.workflow == 'Combined selected core and Server VM artifact qualification') ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' && github.workflow == 'Managed exec validation on Linux 7.3'))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test regular-only archive boundaries
+        run: python3 -I -B tools/upstream-sudo/tests/server-handoff.py
+      - name: Prepare exact native source and identical build toolchain
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          source tools/upstream-sudo/ci-host-apt.sh
+          ci_host_apt_fetch update
+          ci_host_apt_install -y --no-install-recommends install git-lfs
+          (
+            export GIT_LFS_SKIP_SMUDGE=1
+            python3 tools/configure-submodule-remotes.py
+            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+            unset GIT_LFS_SKIP_SMUDGE
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+            pins=$(git submodule status --recursive)
+            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+            git diff --exit-code
+            git diff --cached --exit-code
+          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
+          source_pid=$!
+          (
+            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
+              libjitterentropy3-dev gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
+            dpkg-checkbuilddeps debian/control
+          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
+          deps_pid=$!
+          status=0
+          wait "$source_pid" || status=1
+          wait "$deps_pid" || status=1
+          tail -n 30 "$RUNNER_TEMP/sources.log"
+          tail -n 30 "$RUNNER_TEMP/deps.log"
+          (( status == 0 ))
+      - name: Build actual native Server and retain complete source and link proof
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -m 700 "$work"
+          started=$SECONDS
+          timeout -s KILL 920 python3 -I -B tools/upstream-sudo/server-startup/build.py \
+            --checkout "$GITHUB_WORKSPACE" --work "$work/server-startup-build" \
+            --output "$work/server-startup" --initial-macho --selected-fork
+          echo "CI_SERVER_HANDOFF fresh_build_seconds=$((SECONDS - started))"
+          python3 -I -B tools/upstream-sudo/ci-server-handoff.py package \
+            --work "$work" --archive "$RUNNER_TEMP/server-proof.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: selected-server-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/server-proof.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+  host-contracts:
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      ((github.ref == 'refs/heads/work/ci-combined-selected-vm' && github.workflow == 'Combined selected core and Server VM artifact qualification') ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' && github.workflow == 'Managed exec validation on Linux 7.3'))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 40
+    env:
+      MANAGED_EXEC_PROFILE: selected
+      RELATED_PROFILES: 'true'
+      OPTIMIZATION_LANE: ''
+      NATIVE_COMPILER_CACHE: 'true'
+      NATIVE_CONTRACT_BATCH: 'true'
+      NATIVE_TAIL_BATCH: 'true'
+      PARALLEL_HOST_CHECKS: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare exact native source and identical build toolchain
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          source tools/upstream-sudo/ci-host-apt.sh
+          ci_host_apt_fetch update
+          ci_host_apt_install -y --no-install-recommends install git-lfs
+          (
+            export GIT_LFS_SKIP_SMUDGE=1
+            python3 tools/configure-submodule-remotes.py
+            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+            unset GIT_LFS_SKIP_SMUDGE
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+            pins=$(git submodule status --recursive)
+            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+            git diff --exit-code
+            git diff --cached --exit-code
+          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
+          source_pid=$!
+          (
+            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
+              libjitterentropy3-dev qemu-system-x86 qemu-utils ccache ninja-build gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
+            dpkg-checkbuilddeps debian/control
+          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
+          deps_pid=$!
+          status=0
+          wait "$source_pid" || status=1
+          wait "$deps_pid" || status=1
+          tail -n 30 "$RUNNER_TEMP/sources.log"
+          tail -n 30 "$RUNNER_TEMP/deps.log"
+          (( status == 0 ))
+      - name: Run focused Server XNU and loader contracts
+        id: focused
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          host_logs="$RUNNER_TEMP/managed-exec-host"
+          server_source="$GITHUB_WORKSPACE/src/external/darlingserver"
+          xnu_tests="$GITHUB_WORKSPACE/src/external/xnu/darling/tests"
+          mkdir -p "$host_logs"
+          failed=0
+          check_seconds=180
+          # Keep each worker's output and scratch files separate. Only the
+          # independent Python suites below are queued; the isolated native pair
+          # is opt-in and resource gated.
+          pids=()
+          labels=()
+          run_worker() {
+            local label="$1" status=0 scratch started=$SECONDS
+            shift
+            scratch="$(mktemp -d /tmp/darling-ci.XXXXXXXX)" || return 1
+            printf 'COMMAND %s:' "$label" > "$host_logs/$label.log"
+            printf ' %q' "$@" >> "$host_logs/$label.log"
+            printf '\n' >> "$host_logs/$label.log"
+            TMPDIR="$scratch" timeout -s KILL "$check_seconds" "$@" >> "$host_logs/$label.log" 2>&1 || status=$?
+            rm -rf -- "$scratch"
+            printf '%ss\n' "$((SECONDS - started))" > "$host_logs/$label.seconds"
+            return "$status"
+          }
+          report_check() {
+            local label="$1" status="$2" token
+            if (( status != 0 )); then failed=1; fi
+            printf '%s\t%s\n' "$label" "$status" >> "$host_logs/results.tsv"
+            if [[ -f "$host_logs/$label.seconds" ]]; then printf 'Contract %s elapsed: %s\n' "$label" "$(cat "$host_logs/$label.seconds")"; fi
+            token="$(cat /proc/sys/kernel/random/uuid)"
+            printf '::group::%s (exit %s; last 32 KiB)\n::stop-commands::%s\n' "$label" "$status" "$token"
+            tail -c 32768 "$host_logs/$label.log"
+            printf '\n::%s::\n::endgroup::\n' "$token"
+          }
+          run_check() {
+            local label="$1" status=0
+            run_worker "$@" || status=$?
+            report_check "$label" "$status"
+          }
+          join_checks() {
+            local i status
+            for i in "${!pids[@]}"; do
+              status=0
+              wait "${pids[$i]}" || status=$?
+              report_check "${labels[$i]}" "$status"
+            done
+            pids=()
+            labels=()
+          }
+          queue_check() {
+            run_worker "$@" &
+            pids+=("$!")
+            labels+=("$1")
+            if (( ${#pids[@]} >= 2 )); then join_checks; fi
+          }
+          profile_check() {
+            if [[ "$PARALLEL_HOST_CHECKS" == true ]]; then queue_check "$@"; else run_check "$@"; fi
+          }
+          if [[ "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version ]]; then
+            check_seconds=60
+            profile_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+            profile_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+            join_checks
+            exit "$failed"
+          fi
+          if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then
+            check_seconds=60
+            profile_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+            profile_check namespace-failure-transport python3 -I -B tools/upstream-sudo/erofs-backing/test-native-namespace-failure.py
+            profile_check vm-setup python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+              ContractTests.test_managed_exec_download_join RuntimeTests \
+              ContractTests.test_initial_server_build_rechecks_the_same_optional_source_profile
+            profile_check returning-reply-link python3 -I -B tools/upstream-sudo/server-startup/test-build.py \
+              NativeSubmissionLink NativeDeallocationLink CMakeScopeModel.test_three_links_use_the_same_compiled_object
+            profile_check returning-reply-recovery python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py \
+              ServerRecovery.test_shared_object_receipt_requires_matching_pairs \
+              ServerRecovery.test_native_submission_proof_requires_exact_sources_objects_and_real_routes \
+              ServerRecovery.test_native_reply_entry_accepts_only_the_exact_generated_helper_hop
+            profile_check native-exec-return python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py \
+              NativeExecControls.test_exec_return_e2big_pair_preserves_signals_and_fresh_exec \
+              NativeExecControls.test_exec_return_wrong_real_errno_cannot_complete \
+              NativeExecControls.test_exec_return_successful_exec_cannot_supply_error_pair \
+              NativeExecControls.test_exec_return_missing_pair_deadline_wakes_blocked_child_wait \
+              NativeExecControls.test_exec_return_abort_retires_child_without_a_pair
+            if [[ "$RELATED_PROFILES" == true ]]; then
+              profile_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+              profile_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+            fi
+            join_checks
+            exit "$failed"
+          fi
+          queue_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          queue_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+          join_checks
+          run_check native-deallocation-observer sh tools/upstream-sudo/initial-macho/test-native-deallocation.sh
+          queue_check server-startup-build python3 -I -B tools/upstream-sudo/server-startup/test-build.py
+          queue_check build-diagnostics python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py
+          queue_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+          queue_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
+          queue_check native-exec-observer python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py
+          queue_check admit-standard-slot-observation python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+            AdmitStandardSlotObservation
+          queue_check memory-owner-channel python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+            ActualServerEvidence.test_initial_owner_channel_retirement_requires_actual_peer_eof \
+            ActualServerEvidence.test_replacement_channel_native_eof_retires_without_another_capture \
+            ActualServerEvidence.test_replacement_eof_keeps_exact_flags_controls_and_initial_refusal \
+            ActualServerEvidence.test_memory_owner_request_binds_the_actual_sender_and_retires_unexpected_fds
+          join_checks
+          # The audited suites create private scratch trees and have no
+          # dependency on each other's output. Keep the original serial
+          # sequence unless the explicit bounded experiment is admitted.
+          # Paired ABBA measurement on this runner; each cached repetition has a
+          # separate empty cache and each test retains its own scratch and exit status.
+          if [[ "$OPTIMIZATION_LANE" == authority-cache ]]; then
+            run_check authority-cache-wrapper-contract python3 -I -B tools/upstream-sudo/test-ci-native-compiler.py
+            run_check authority-baseline-first sh "$server_source/tests/run-filesystem-authority.sh"
+            for repeat in first second; do
+              authority_cache=$(mktemp -d "$RUNNER_TEMP/authority-cache.XXXXXXXX")
+              (umask 077; printf '%s\n' "cache_dir = $authority_cache/objects" 'max_size = 1G' \
+                'compiler_check = content' 'direct_mode = false' 'hard_link = false' \
+                'file_clone = false' 'sloppiness =' > "$authority_cache/ccache.conf")
+              printf '#!/bin/bash\nexec /usr/bin/python3 -I -B "%s/tools/upstream-sudo/ci-native-compiler.py" cxx "$@"\n' \
+                "$GITHUB_WORKSPACE" > "$authority_cache/cxx"
+              chmod 0700 "$authority_cache/cxx"
+              run_check "authority-cache-$repeat" env CXX="$authority_cache/cxx" \
+                CI_NATIVE_CACHE_CONFIG="$authority_cache/ccache.conf" sh "$server_source/tests/run-filesystem-authority.sh"
+              CCACHE_CONFIGPATH="$authority_cache/ccache.conf" /usr/bin/ccache --show-stats
+              rm -rf -- "$authority_cache"
+            done
+            run_check authority-baseline-last sh "$server_source/tests/run-filesystem-authority.sh"
+          fi
+          # Same-run ABBA comparison, with a fresh private cache for every trial.
+          # Both configurations bind the compiler by content, use no sloppiness,
+          # and link fresh executables. Direct mode is never the default here.
+          if [[ "$OPTIMIZATION_LANE" == authority-direct ]]; then
+            run_check authority-direct-wrapper-contract python3 -I -B tools/upstream-sudo/test-ci-native-compiler.py
+            for trial in preprocessed-first direct-first direct-second preprocessed-last; do
+              authority_cache=$(mktemp -d "$RUNNER_TEMP/authority-cache.XXXXXXXX")
+              mode=false
+              if [[ "$trial" == direct-* ]]; then mode=true; fi
+              (umask 077; printf '%s\n' "cache_dir = $authority_cache/objects" 'max_size = 1G' \
+                'compiler_check = content' "direct_mode = $mode" 'hard_link = false' \
+                'file_clone = false' 'sloppiness =' > "$authority_cache/ccache.conf")
+              printf '#!/bin/bash\nexec /usr/bin/python3 -I -B "%s/tools/upstream-sudo/ci-native-compiler.py" cxx "$@"\n' \
+                "$GITHUB_WORKSPACE" > "$authority_cache/cxx"
+              chmod 0700 "$authority_cache/cxx"
+              run_check "authority-$trial" env CXX="$authority_cache/cxx" \
+                CI_NATIVE_CACHE_CONFIG="$authority_cache/ccache.conf" sh "$server_source/tests/run-filesystem-authority.sh"
+              printf 'Authority compiler cache trial: %s\n' "$trial"
+              CCACHE_CONFIGPATH="$authority_cache/ccache.conf" /usr/bin/ccache --show-stats
+              rm -rf -- "$authority_cache"
+            done
+          fi
+          # Enable the measured reuse only in the ordinary selected-group lane.
+          # Keep all explicit benchmark lanes uncached as comparison controls.
+          authority_env=()
+          if [[ "$OPTIMIZATION_LANE" == "" && "$NATIVE_COMPILER_CACHE" == true ]]; then
+            run_check authority-cache-wrapper-contract python3 -I -B tools/upstream-sudo/test-ci-native-compiler.py
+            authority_cache=$(mktemp -d "$RUNNER_TEMP/authority-cache.XXXXXXXX")
+            (umask 077; printf '%s\n' "cache_dir = $authority_cache/objects" 'max_size = 1G' \
+              'compiler_check = content' 'direct_mode = false' 'hard_link = false' \
+              'file_clone = false' 'sloppiness =' > "$authority_cache/ccache.conf")
+            printf '#!/bin/bash\nexec /usr/bin/python3 -I -B "%s/tools/upstream-sudo/ci-native-compiler.py" cxx "$@"\n' \
+              "$GITHUB_WORKSPACE" > "$authority_cache/cxx"
+            chmod 0700 "$authority_cache/cxx"
+            authority_env=(env CXX="$authority_cache/cxx" CI_NATIVE_CACHE_CONFIG="$authority_cache/ccache.conf")
+          fi
+          batch_started=$SECONDS
+          available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          if [[ "$NATIVE_CONTRACT_BATCH" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
+            echo 'Native contract batch mode: two workers'
+            queue_check server-filesystem-authority "${authority_env[@]}" sh "$server_source/tests/run-filesystem-authority.sh"
+            queue_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+            queue_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
+            queue_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
+            queue_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
+            queue_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
+            queue_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
+            queue_check server-native-work sh "$server_source/tests/run-native-work.sh"
+            join_checks
+          else
+            echo 'Native contract batch mode: serial'
+            run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
+            run_check server-native-work sh "$server_source/tests/run-native-work.sh"
+            run_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
+            run_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
+            run_check server-filesystem-authority "${authority_env[@]}" sh "$server_source/tests/run-filesystem-authority.sh"
+            run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
+            run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
+            run_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+          fi
+          if (( ${#authority_env[@]} )); then
+            CCACHE_CONFIGPATH="$authority_cache/ccache.conf" /usr/bin/ccache --show-stats
+            rm -rf -- "$authority_cache"
+          fi
+          printf 'Native contract batch elapsed: %ss\n' "$((SECONDS - batch_started))"
+          # The five run-host invocations use separate scratch roots.
+          # No executable or test result is shared; join every status.
+          if [[ "$NATIVE_TAIL_BATCH" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
+            echo 'Native tail batch: two workers'
+            queue_check server-fork-completion env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" fork_completion
+            queue_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
+            queue_check server-region-lookup env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" process_region_lookup
+            queue_check server-ordinary-lifetime env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" ordinary_lifetime
+            queue_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
+            join_checks
+          else
+            run_check server-fork-completion env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" fork_completion
+            run_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
+            run_check server-region-lookup env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" process_region_lookup
+            run_check server-ordinary-lifetime env SANITIZE=undefined \
+              bash "$server_source/tests/run-host.sh" ordinary_lifetime
+            run_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
+          fi
+          # Both suites compile only into their private TMPDIR and publish
+          # isolated fixture generations. Preserve both status records and
+          # wait for the pair before any subsequent test.
+          native_pair_check=run_check
+          available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          if [[ "$PARALLEL_HOST_CHECKS" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
+            native_pair_check=queue_check
+          fi
+          printf 'Native filesystem pair mode: %s\n' "$native_pair_check"
+          native_compiler_env=()
+          if [[ "$NATIVE_COMPILER_CACHE" == true ]]; then
+            run_check native-compiler-cache-contract python3 -I -B tools/upstream-sudo/test-ci-native-compiler.py
+            # Fresh per-job cache, scoped to the two audited test commands.
+            cache_root=$(mktemp -d "$RUNNER_TEMP/native-cache.XXXXXXXX")
+            printf '%s\n' "cache_dir = $cache_root/objects" 'max_size = 1G' 'compiler_check = content' \
+              'direct_mode = false' 'hard_link = false' 'file_clone = false' 'sloppiness =' > "$cache_root/ccache.conf"
+            for mode in cc cxx; do
+              printf '#!/bin/bash\nexec /usr/bin/python3 -I -B "%s/tools/upstream-sudo/ci-native-compiler.py" %s "$@"\n' \
+                "$GITHUB_WORKSPACE" "$mode" > "$cache_root/$mode"
+              chmod 0700 "$cache_root/$mode"
+            done
+            native_compiler_env=(CC="$cache_root/cc" CXX="$cache_root/cxx" CI_NATIVE_CACHE_CONFIG="$cache_root/ccache.conf")
+          fi
+          native_pair_started=$SECONDS
+          "$native_pair_check" server-process-filesystem env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+            "${native_compiler_env[@]}" sh "$server_source/tests/run-process-filesystem.sh"
+          "$native_pair_check" server-open-description env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+            "${native_compiler_env[@]}" sh "$server_source/tests/run-open-file-description.sh"
+          join_checks
+          printf 'Native filesystem pair elapsed: %ss\n' "$((SECONDS - native_pair_started))"
+          if [[ "$NATIVE_COMPILER_CACHE" == true ]]; then
+            CCACHE_CONFIGPATH="$cache_root/ccache.conf" /usr/bin/ccache --show-stats
+          fi
+          # Compare the actual native filesystem pair on the same runner.
+          # Each trial starts with a separate empty cache and rejoins both
+          # independent checks, using the exact same resource-gated worker mode.
+          if [[ "$OPTIMIZATION_LANE" == cache-compression ]]; then
+            for trial in compressed-first uncompressed-first uncompressed-second compressed-last; do
+              trial_root=$(mktemp -d "$RUNNER_TEMP/native-compression.XXXXXXXX")
+              compression=true
+              if [[ "$trial" == uncompressed-* ]]; then compression=false; fi
+              (umask 077; printf '%s\n' "cache_dir = $trial_root/objects" 'max_size = 1G' \
+                'compiler_check = content' 'direct_mode = false' 'hard_link = false' \
+                'file_clone = false' 'sloppiness =' "compression = $compression" > "$trial_root/ccache.conf")
+              for mode in cc cxx; do
+                printf '#!/bin/bash\nexec /usr/bin/python3 -I -B "%s/tools/upstream-sudo/ci-native-compiler.py" %s "$@"\n' \
+                  "$GITHUB_WORKSPACE" "$mode" > "$trial_root/$mode"
+                chmod 0700 "$trial_root/$mode"
+              done
+              trial_env=(CC="$trial_root/cc" CXX="$trial_root/cxx" CI_NATIVE_CACHE_CONFIG="$trial_root/ccache.conf")
+              trial_started=${EPOCHREALTIME/./}
+              "$native_pair_check" "compression-$trial-process" env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+                "${trial_env[@]}" sh "$server_source/tests/run-process-filesystem.sh"
+              "$native_pair_check" "compression-$trial-open" env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+                "${trial_env[@]}" sh "$server_source/tests/run-open-file-description.sh"
+              join_checks
+              trial_finished=${EPOCHREALTIME/./}
+              printf 'Native cache compression trial %s elapsed: %sms\n' "$trial" "$(((trial_finished - trial_started) / 1000))"
+              CCACHE_CONFIGPATH="$trial_root/ccache.conf" /usr/bin/ccache --show-stats
+              du -sb "$trial_root"
+              rm -rf -- "$trial_root"
+            done
+          fi
+          run_check xnu-exec-prepare sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc exec-prepare
+          run_check xnu-readonly-descriptor sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc all
+          run_check xnu-rpc-receive-s2c sh "$xnu_tests/rpc-receive-s2c/run-host.sh" "$server_source"
+          run_check xnu-user-memory sh "$xnu_tests/user-memory/run-host.sh" cc
+          run_check xnu-elfcalls-selected-root python3 -I -B "$xnu_tests/elfcalls-selected-root/run-host.py" \
+            --root "$GITHUB_WORKSPACE"
+          run_check mldr-exec-transition python3 -I -B tests/mldr/run-exec-transition.py \
+            --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
+          run_check mldr-startup-transport python3 -I -B tests/mldr/run-startup-transport.py \
+            --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
+          run_check xnu-exec-transition python3 -I -B tests/mldr/run-xnu-exec-transition.py \
+            --cc /usr/bin/clang
+          exit "$failed"
+
+  qualify:
+    needs: [build-core, build-server]
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      ((github.ref == 'refs/heads/work/ci-combined-selected-vm' && github.workflow == 'Combined selected core and Server VM artifact qualification') ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' && github.workflow == 'Managed exec validation on Linux 7.3'))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - profile: selected
+            binding: selected-fork
+          - profile: childexec
+            binding: selected-child-exec
+    env:
+      CI_SELECTED_HANDOFF: '1'
+      MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
+      HANDOFF_BINDING: ${{ matrix.binding }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: core-common-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/core-artifact
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: core-${{ matrix.binding }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/core-overlay
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: selected-server-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/server-artifact
+      - name: Restore exact profile and prepare fresh native VM dependencies
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          python3 -I -B tools/upstream-sudo/ci-core-handoff.py restore-split --profile "$HANDOFF_BINDING" \
+            --root "$RUNNER_TEMP/initial-macho-core" \
+            --common-archive "$RUNNER_TEMP/core-artifact/common.tar.gz" \
+            --archive "$RUNNER_TEMP/core-overlay/$HANDOFF_BINDING.tar.gz"
+          # All guests use independent work roots and fresh signed archive checks.
+          source tools/upstream-sudo/ci-host-apt.sh
+          ci_host_apt_fetch update
+          ci_host_apt_install -y --no-install-recommends install git-lfs
+          (
+            export GIT_LFS_SKIP_SMUDGE=1
+            python3 tools/configure-submodule-remotes.py
+            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+            unset GIT_LFS_SKIP_SMUDGE
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+            pins=$(git submodule status --recursive)
+            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+            git diff --exit-code
+            git diff --cached --exit-code
+          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
+          source_pid=$!
+          (
+            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
+              libjitterentropy3-dev qemu-system-x86 qemu-utils gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
+            dpkg-checkbuilddeps debian/control
+            rustup toolchain install 1.100.1 --profile minimal
+            bash tools/upstream-sudo/ci-kvm-ready.sh
+          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
+          deps_pid=$!
+          status=0
+          wait "$source_pid" || status=1
+          wait "$deps_pid" || status=1
+          tail -n 30 "$RUNNER_TEMP/sources.log"
+          tail -n 30 "$RUNNER_TEMP/deps.log"
+          (( status == 0 ))
+      - name: Run full selected profile in fresh isolated KVM guest
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          bash tools/upstream-sudo/ci-kvm-ready.sh
+          cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          started=$SECONDS
+          trap 'printf "CI_INDEPENDENT_VM profile=%s elapsed_seconds=%s\n" "$MANAGED_EXEC_PROFILE" "$((SECONDS - started))"' EXIT
+          timeout -s KILL 1740 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+            --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+            --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
+            --fresh-server-archive "$RUNNER_TEMP/server-artifact/server-proof.tar.gz" \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+      - name: Preserve bounded complete profile result
+        if: always()
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import uuid
+          profile = os.environ['MANAGED_EXEC_PROFILE']
+          native_path = Path(os.environ['RUNNER_TEMP']) / (
+              'composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']) / 'guest/native.json'
+          # Preserve this complete bounded result even when its enclosing native
+          # report exceeds the separate head/tail or case-summary read limits.
+          # This is a diagnostic copy, not another acceptance or qualification.
+          if profile in ('returning', 'user', 'parser', 'version', 'selected', 'childexec'):
+              token = uuid.uuid4().hex
+              print('::group::Complete ' + profile + ' initial Mach-O result')
+              print('::stop-commands::' + token)
+              try:
+                  if not native_path.is_file() or native_path.is_symlink():
+                      raise ValueError('native report is unavailable')
+                  with native_path.open('rb') as stream:
+                      raw_native = stream.read(2 * 1024 * 1024 + 1)
+                  if len(raw_native) > 2 * 1024 * 1024:
+                      raise ValueError('native report exceeds 2 MiB producer bound')
+                  initial_report = json.loads(raw_native)['authority']['initial_macho']
+                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != {'returning': 15, 'user': 16, 'parser': 21, 'version': 18, 'selected': 19, 'childexec': 20}[profile]:
+                      raise ValueError(profile + ' initial result format is unavailable')
+                  raw_result = (json.dumps(initial_report, sort_keys=True, separators=(',', ':'),
+                                           allow_nan=False) + '\n').encode()
+                  limit = 48 if profile in ('returning', 'parser') else 32
+                  if len(raw_result) > limit * 1024:
+                      raise ValueError(f'initial result exceeds {limit} KiB export bound')
+                  print(json.dumps({'format': 1, 'scope': 'diagnostic-only',
+                      'json_path': ['authority', 'initial_macho'],
+                      'native_report_bytes': len(raw_native),
+                      'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
+                      'initial_result_bytes': len(raw_result),
+                      'initial_result_sha256': hashlib.sha256(raw_result).hexdigest()}, sort_keys=True))
+                  print(raw_result.decode('utf-8'), end='')
+              except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+                  print(json.dumps({'full_initial_result_unavailable': str(error)[:1024]}))
+              print('::' + token + '::')
+              print('::endgroup::')
+
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: profile-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/composefs-vm-${{ github.run_id }}-${{ github.run_attempt }}/report.json
+          retention-days: 1
+          if-no-files-found: warn
