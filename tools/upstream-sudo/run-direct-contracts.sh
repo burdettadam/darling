@@ -187,28 +187,27 @@ printf '%s\n' "$account_build_status" >"$root_work/results/account-fixture-build
 
 sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$policy_dir" "$DARLING_ROOT$command_dir" \
     "$DARLING_ROOT$pam_dir" "$DARLING_ROOT$auth_dir" "$DARLING_ROOT$account_dir"
+install_fixture() {
+    local source=$1 destination=$2 mode=$3
+    sudo -n install -o 0 -g 0 -m "$mode" "$source" "$DARLING_ROOT$destination" || return
+    cmp "$source" "$DARLING_ROOT$destination"
+}
 if (( account_build_status == 0 )); then
-    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/account-contract" "$DARLING_ROOT$account_dir/account-contract"
-    cmp "$work/bin/account-contract" "$DARLING_ROOT$account_dir/account-contract"
+    install_fixture "$work/bin/account-contract" "$account_dir/account-contract" 0755
 fi
 for name in command denied-command; do
-    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/policy-command" "$DARLING_ROOT$policy_dir/$name"
-    cmp "$work/bin/policy-command" "$DARLING_ROOT$policy_dir/$name"
+    install_fixture "$work/bin/policy-command" "$policy_dir/$name" 0755
 done
 if (( pam_build_status == 0 )); then
-    sudo -n install -o 0 -g 0 -m 4755 "$work/bin/pam-contract" "$DARLING_ROOT$pam_dir/pam-contract"
-    cmp "$work/bin/pam-contract" "$DARLING_ROOT$pam_dir/pam-contract"
+    install_fixture "$work/bin/pam-contract" "$pam_dir/pam-contract" 4755
 fi
 if (( auth_build_status == 0 )); then
-    sudo -n install -o 0 -g 0 -m 4755 "$work/bin/sudo-auth-contract" "$DARLING_ROOT$auth_dir/sudo-auth-contract"
-    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/session-probe" "$DARLING_ROOT$auth_dir/session-probe"
-    cmp "$work/bin/sudo-auth-contract" "$DARLING_ROOT$auth_dir/sudo-auth-contract"
-    cmp "$work/bin/session-probe" "$DARLING_ROOT$auth_dir/session-probe"
+    install_fixture "$work/bin/sudo-auth-contract" "$auth_dir/sudo-auth-contract" 4755
+    install_fixture "$work/bin/session-probe" "$auth_dir/session-probe" 0755
 fi
-sudo -n install -o 0 -g 0 -m 0755 "$recipe/policy/check-policy.sh" "$DARLING_ROOT$policy_dir/check-policy.sh"
+install_fixture "$recipe/policy/check-policy.sh" "$policy_dir/check-policy.sh" 0755
 for name in command-contract command-probe; do
-    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/$name" "$DARLING_ROOT$command_dir/$name"
-    cmp "$work/bin/$name" "$DARLING_ROOT$command_dir/$name"
+    install_fixture "$work/bin/$name" "$command_dir/$name" 0755
 done
 host_uid=$(id -u)
 host_gid=$(id -g)

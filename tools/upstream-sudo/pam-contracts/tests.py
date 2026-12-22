@@ -1,13 +1,38 @@
 #!/usr/bin/env python3
 """Check the PAM fixture's error accounting using an explicit stand-in interface."""
 from pathlib import Path
+import argparse
 import os
 import re
 import subprocess
 import tempfile
 
 
-def main():
+GROUPS = (
+    ("success", "start", "requester", "missing-module", "no-prompt", "conversation-error",
+     "deny-all", "accept-wrong", "changed-user", "account", "establish", "open", "close", "delete", "end"),
+    ("same-password", "empty", "embedded-newline", "embedded-nul", "carriage-return",
+     "too-long", "shared-mode", "final-symlink"),
+    ("success", "missing-accounting", "active-after-close", "accept-locked", "accept-unknown",
+     "allow-denied-shell", "no-privilege", "native-root", "tty", "restore-existing", "lose-existing"),
+)
+STAGES = {
+    "initialization": {"start", "requester", "missing-module"},
+    "conversation": {"no-prompt", "conversation-error"},
+    "authentication": {"success", "deny-all", "accept-wrong", "changed-user"},
+    "account": {"account", "accept-locked", "accept-unknown", "allow-denied-shell"},
+    "credentials": {"establish", "delete"},
+    "session": {"open", "close", "end", "missing-accounting", "active-after-close",
+                "tty", "restore-existing", "lose-existing"},
+    "entry": {"no-privilege", "native-root"},
+    "inputs": set(GROUPS[1]),
+}
+
+
+def main(stage):
+    if set.union(*STAGES.values()) != set().union(*GROUPS):
+        raise AssertionError("PAM stage inventory drift")
+
     source = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(prefix="darling-pam-driver-") as directory:
         work = Path(directory)
@@ -25,8 +50,10 @@ def main():
         wrong.write_text("wrong\n")
         correct.chmod(0o600)
         wrong.chmod(0o600)
-        controls = ("success", "start", "requester", "missing-module", "no-prompt", "conversation-error",
-            "deny-all", "accept-wrong", "changed-user", "account", "establish", "open", "close", "delete", "end")
+        controls, malformed, extended = (list(group) for group in GROUPS)
+        if stage:
+            for group in (controls, malformed, extended):
+                group[:] = [case for case in group if case in STAGES[stage]]
         for control in controls:
             completed = subprocess.run([str(program), "sudo-fixture", "darling-sudo-test-driver", str(correct),
                 str(wrong)], capture_output=True, text=True, timeout=5,
@@ -46,8 +73,6 @@ def main():
                 raise AssertionError(f"{control}: wrong-password transaction established credentials")
             print(f"PASS: host PAM-driver control {control}")
 
-        malformed = ("same-password", "empty", "embedded-newline", "embedded-nul", "carriage-return",
-            "too-long", "shared-mode", "final-symlink")
         for control in malformed:
             bad = work / ("bad-" + control)
             content = {"same-password": b"wrong", "empty": b"", "embedded-newline": b"a\nb",
@@ -62,8 +87,6 @@ def main():
             if completed.returncode != 2 or "CONTROL_END" in completed.stdout:
                 raise AssertionError(f"{control}: malformed password fixture reached PAM")
             print(f"PASS: host PAM-driver fixture {control}")
-        extended = ("success", "missing-accounting", "active-after-close", "accept-locked", "accept-unknown",
-            "allow-denied-shell", "no-privilege", "native-root", "tty", "restore-existing", "lose-existing")
         for control in extended:
             completed = subprocess.run([str(program), "sudo-fixture", "darling-sudo-test-driver", str(correct),
                 str(wrong), "--fixture-accounts", "--utmpx-session"], capture_output=True, text=True, timeout=5,
@@ -81,4 +104,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stage", choices=STAGES)
+    main(parser.parse_args().stage)

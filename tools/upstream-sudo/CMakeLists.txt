@@ -49,6 +49,12 @@ add_test(NAME upstream_sudo_delivery_runtime
 		${CMAKE_COMMAND} ${CMAKE_CTEST_COMMAND})
 add_test(NAME upstream_sudo_pam_runner
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/tests.py)
+add_test(NAME upstream_sudo_od_account_backend COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/test-backend.py)
+foreach(stage initialization conversation authentication account credentials session entry inputs)
+	add_test(NAME upstream_sudo_pam_control_${stage}
+		COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/tests.py --stage ${stage})
+	set_tests_properties(upstream_sudo_pam_control_${stage} PROPERTIES LABELS "pam;host-control" TIMEOUT 30)
+endforeach()
 add_test(NAME upstream_sudo_pam_accounts
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/test-account.py)
 add_test(NAME upstream_sudo_pam_install

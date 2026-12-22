@@ -151,9 +151,10 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 59)
-        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 183)
-        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 183)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 60)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 184)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 184)
+        self.assertIn('darlingserver_credential_transition', ledger.COMPONENT_HOST_CASES)
         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('guest_cctools_metadata', ledger.COMPONENT_HOST_CASES)
@@ -259,7 +260,11 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 35)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 44)
+        self.assertIn('upstream_sudo_od_account_backend', ledger.SUDO_RECIPE_CASES)
+        for stage in ('initialization', 'conversation', 'authentication', 'account',
+                      'credentials', 'session', 'entry', 'inputs'):
+            self.assertIn('upstream_sudo_pam_control_' + stage, ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_lifecycle', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_credential_boundaries', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)

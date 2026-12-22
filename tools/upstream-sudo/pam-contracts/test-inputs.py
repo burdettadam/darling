@@ -317,6 +317,7 @@ class Inputs(unittest.TestCase):
         self.assertEqual(message.count("Guest metadata mismatch:"), 2)
         self.assertIn("stat row 1 differs in UID, GID", message)
         self.assertIn(f"stat row {len(expected)} differs in UID, GID", message)
+        self.assertIn("(sudo configuration)", message)
         self.assertNotIn("1001:1001", message)
         self.assertEqual(compare(changed, 124)[0], 124)
         duplicate = expected.copy()

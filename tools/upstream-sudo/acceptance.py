@@ -194,6 +194,7 @@ COMPONENT_HOST_CASES = (
     "darlingserver_kernel_cleanup",
     "darlingserver_thread_registration",
     "darlingserver_credential_pairs",
+    "darlingserver_credential_transition",
     "darlingserver_kernel_async",
     "darlingserver_stack_pool",
     "darlingserver_ordinary_lifetime",
@@ -250,6 +251,15 @@ upstream_sudo_delivery
 upstream_sudo_delivery_transaction
 upstream_sudo_delivery_runtime
 upstream_sudo_pam_runner
+upstream_sudo_od_account_backend
+upstream_sudo_pam_control_initialization
+upstream_sudo_pam_control_conversation
+upstream_sudo_pam_control_authentication
+upstream_sudo_pam_control_account
+upstream_sudo_pam_control_credentials
+upstream_sudo_pam_control_session
+upstream_sudo_pam_control_entry
+upstream_sudo_pam_control_inputs
 upstream_sudo_pam_accounts
 upstream_sudo_pam_install
 upstream_sudo_pam_inputs
