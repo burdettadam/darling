@@ -1,6 +1,7 @@
 """Guest account fixture expectations only. Native storage owners are independent."""
 
 
+import re
 import stat
 
 
@@ -54,3 +55,34 @@ def guest_rows(manifest, *, include_sudo_service):
     if required:
         raise ValueError('Incomplete guest account fixture')
     return rows
+
+
+def stat_request(entries):
+    return [item[0] for item in entries], ''.join(f'{uid}:{gid}:{mode:o}\n' for unused, uid, gid, mode in entries)
+
+
+def direct_stat_request(manifest):
+    entries = guest_rows(manifest, include_sudo_service=True)
+    entries.append(('/opt/sudo-upstream/etc/sudo.conf', 0, 0, stat.S_IFREG | 0o644))
+    return stat_request(entries)
+
+
+def metadata_difference(expected, observed):
+    """Describe a failed byte comparison without copying guest values into reports."""
+    rows = expected.splitlines()
+    count = observed.count(b'\n')
+    if observed and not observed.endswith(b'\n'):
+        count += 1
+    if count != len(rows):
+        return f'expected {len(rows)} stat rows, received {count}'
+    if not observed.endswith(b'\n'):
+        return 'stat output lacks its final newline'
+    for index, (wanted, actual) in enumerate(zip(rows, observed.split(b'\n')), 1):
+        if actual == wanted:
+            continue
+        if not re.fullmatch(rb'[0-9]+:[0-9]+:[0-7]+', actual):
+            return f'malformed stat row {index}'
+        fields = [name for name, left, right in zip(
+            ('UID', 'GID', 'mode'), wanted.split(b':'), actual.split(b':')) if left != right]
+        return f'stat row {index} differs in ' + ', '.join(fields)
+    return 'stat output differs in line formatting'

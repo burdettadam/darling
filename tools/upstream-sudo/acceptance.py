@@ -450,6 +450,7 @@ PHASE_EXTRA_OUTPUTS = {
         "direct-contracts/logs/pam-account-native-metadata.json",
         "direct-contracts/results/pam-inputs-before.json",
         "direct-contracts/results/pam-inputs-after.json",
+        "direct-contracts/results/pam-metadata-paths.txt",
         "direct-contracts/results/pam-metadata-expected.txt",
         "direct-contracts/logs/pam-metadata.log",
         "direct-contracts/logs/pam-metadata-stderr.log"),
@@ -791,6 +792,31 @@ def pam_input_evidence(work, source_sha, runtime_digest):
     return checksums
 
 
+def guest_stat_evidence(work):
+    """Compare the sealed direct guest output with the validated fixture selection."""
+    stage = 'direct-contracts/account-stage/manifest.json'
+    paths = 'direct-contracts/results/pam-metadata-paths.txt'
+    expected = 'direct-contracts/results/pam-metadata-expected.txt'
+    observed = 'direct-contracts/logs/pam-metadata.log'
+    checksums = {name: output_digest(work, name) for name in (stage, paths, expected, observed)}
+    if None in checksums.values():
+        raise ValueError('Missing direct guest stat evidence')
+    spec = importlib.util.spec_from_file_location('guest_stat_inputs', Path(__file__).with_name('pam_fixture_metadata.py'))
+    metadata = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(metadata)
+    manifest = json.loads((work / stage).read_text())
+    names, text = metadata.direct_stat_request(manifest)
+    if (work / paths).read_bytes() != ('\n'.join(names) + '\n').encode():
+        raise ValueError('Guest stat paths differ from the account stage')
+    wanted = text.encode()
+    if (work / expected).read_bytes() != wanted:
+        raise ValueError('Guest stat expectations differ from the account stage')
+    actual = (work / observed).read_bytes()
+    if actual != wanted:
+        raise ValueError('Guest account metadata: ' + metadata.metadata_difference(wanted, actual))
+    return checksums
+
+
 def account_input_evidence(work):
     """Bind ordinary account results to the real fixture and its dependencies.
 
@@ -1008,6 +1034,13 @@ def collect(work, source_sha, run_id):
             try:
                 gate["evidence"].update(pam_input_evidence(work, source_sha, receipt.get("sha256")))
             except (OSError, ValueError, KeyError, TypeError) as error:
+                gate["status"] = "failed"
+                gate["problems"].append(str(error))
+        if ("pam-guest-metadata" in requirement[2] and evidence["status"] == "passed" and
+                gate["status"] != "not_run"):
+            try:
+                gate["evidence"].update(guest_stat_evidence(work))
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
                 gate["status"] = "failed"
                 gate["problems"].append(str(error))
         if "account-contracts" in requirement[2] and gate["status"] == "passed":

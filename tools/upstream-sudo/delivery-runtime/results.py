@@ -50,28 +50,7 @@ def metadata_expectations(manifest, inventory):
     entries.extend(('/' + name, 0, 0, stat.S_IFDIR | mode)
                    for name, mode in delivery.SYSTEM_DIRECTORIES.items())
     entries.extend((name, 0, 0, stat.S_IFREG | mode) for name, mode in HELPER_MODES.items())
-    return [item[0] for item in entries], ''.join(f'{uid}:{gid}:{mode:o}\n' for unused, uid, gid, mode in entries)
-
-
-def metadata_difference(expected, observed):
-    """Describe a failed byte comparison without copying guest values into reports."""
-    rows = expected.splitlines()
-    count = observed.count(b'\n')
-    if observed and not observed.endswith(b'\n'):
-        count += 1
-    if count != len(rows):
-        return f'expected {len(rows)} stat rows, received {count}'
-    if not observed.endswith(b'\n'):
-        return 'stat output lacks its final newline'
-    for index, (wanted, actual) in enumerate(zip(rows, observed.split(b'\n')), 1):
-        if actual == wanted:
-            continue
-        if not re.fullmatch(rb'[0-9]+:[0-9]+:[0-7]+', actual):
-            return f'malformed stat row {index}'
-        fields = [name for name, left, right in zip(
-            ('UID', 'GID', 'mode'), wanted.split(b':'), actual.split(b':')) if left != right]
-        return f'stat row {index} differs in ' + ', '.join(fields)
-    return 'stat output differs in line formatting'
+    return pam_fixture_metadata.stat_request(entries)
 
 
 def suite_cases(path, expected):
@@ -243,7 +222,7 @@ def produce(work, source, run_id):
                     raise ValueError(mismatch)
                 observed_metadata = read('delivery-runtime/' + scenario + '/results/' + profile + '-metadata.txt', 'bytes')
                 if observed_metadata != expected:
-                    raise ValueError(f'{mismatch} ({metadata_difference(expected, observed_metadata)})')
+                    raise ValueError(f'{mismatch} ({pam_fixture_metadata.metadata_difference(expected, observed_metadata)})')
             except (OSError, ValueError, KeyError, TypeError) as error:
                 context.append(str(error))
             contexts[(scenario, profile)] = context

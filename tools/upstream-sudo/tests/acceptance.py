@@ -348,6 +348,23 @@ class LedgerControls(unittest.TestCase):
             'direct-contracts/results/pam-inputs-after.json': inputs})
         return result
 
+    def test_success_status_and_junit_alone_cannot_qualify_guest_metadata(self):
+        self.make_receipt()
+        outputs = self.direct_outputs()
+        for requirement in ledger.REQUIREMENTS:
+            if 'pam-guest-metadata' not in requirement[2]:
+                continue
+            root = ET.Element('testsuite', tests=str(len(requirement[4])), failures='0', errors='0')
+            for name in requirement[4]:
+                ET.SubElement(root, 'testcase', name=name)
+            outputs.update({'results/' + name + '.status': '0\n' for name in requirement[2]})
+            outputs[requirement[3]] = ET.tostring(root, encoding='unicode')
+        self.assertEqual(self.run_phase(outputs=outputs).returncode, 0)
+        gates = {row['gate']: row for row in ledger.collect(self.work, SOURCE, RUN)['gates']}
+        for name in ('Real PAM and account/session', 'Sudo authentication and account rejection'):
+            self.assertEqual(gates[name]['status'], 'failed')
+            self.assertIn('Missing direct guest stat evidence', gates[name]['problems'])
+
     def test_pam_status_without_input_receipts_cannot_pass(self):
         self.make_receipt()
         outputs = self.direct_outputs()

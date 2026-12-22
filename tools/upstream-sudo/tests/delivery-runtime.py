@@ -189,6 +189,33 @@ class ResultsControls(unittest.TestCase):
     def produce(self):
         return producer.produce(self.work, SOURCE, RUN)
 
+    def test_direct_guest_stat_uses_exact_stage_order_and_guest_ids(self):
+        manifest = dict(self.manifest, include_sudo_service=True)
+        manifest['files'] = manifest['files'] + [
+            {'path': 'private/etc/pam.d/sudo', 'mode': '0644', 'guest_uid': 0, 'guest_gid': 0}]
+        write(self.work, 'direct-contracts/account-stage/manifest.json', manifest)
+        paths, expected = producer.pam_fixture_metadata.direct_stat_request(manifest)
+        self.assertEqual(paths[-2:], ['/private/etc/pam.d/sudo', '/opt/sudo-upstream/etc/sudo.conf'])
+        self.assertIn('60012:60020:40700\n', expected)
+        inputs = write(self.work, 'direct-contracts/results/pam-metadata-paths.txt', '\n'.join(paths) + '\n')
+        wanted = write(self.work, 'direct-contracts/results/pam-metadata-expected.txt', expected)
+        actual = write(self.work, 'direct-contracts/logs/pam-metadata.log', expected)
+        self.assertEqual(len(acceptance.guest_stat_evidence(self.work)), 4)
+        for replacement, reason in (('1001:1001:100644', 'UID, GID'), ('0:0:100600', 'mode'),
+                                    ('invalid', 'malformed stat row')):
+            actual.write_text(expected.replace('0:0:100644', replacement, 1))
+            with self.assertRaisesRegex(ValueError, reason):
+                acceptance.guest_stat_evidence(self.work)
+        actual.write_text(expected[:-1])
+        with self.assertRaisesRegex(ValueError, 'final newline'):
+            acceptance.guest_stat_evidence(self.work)
+        wanted.write_text(actual.read_text())
+        with self.assertRaisesRegex(ValueError, 'expectations differ'):
+            acceptance.guest_stat_evidence(self.work)
+        inputs.write_text('\n'.join(reversed(paths)) + '\n')
+        with self.assertRaisesRegex(ValueError, 'paths differ'):
+            acceptance.guest_stat_evidence(self.work)
+
     def test_complete_synthetic_evidence_retains_all_seventy_two_guest_nodes(self):
         report, junit = self.produce()
         self.assertEqual(report['status'], 'passed', report['problems'])

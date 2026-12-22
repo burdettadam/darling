@@ -284,20 +284,14 @@ if (( pam_metadata_status == 0 )); then
     python3 -IB - "$work/account-stage/manifest.json" "$work/results" "$recipe" <<'PY'
 import json
 from pathlib import Path
-import stat
 import sys
 sys.path.insert(0, sys.argv[3])
-from pam_fixture_metadata import guest_rows
+from pam_fixture_metadata import direct_stat_request
 manifest = json.loads(Path(sys.argv[1]).read_text())
 results = Path(sys.argv[2])
-paths, expected = [], []
-for path, uid, gid, mode in guest_rows(manifest, include_sudo_service=True):
-    paths.append(path)
-    expected.append(f"{uid}:{gid}:{mode:o}")
-paths.append('/opt/sudo-upstream/etc/sudo.conf')
-expected.append(f"0:0:{stat.S_IFREG | 0o644:o}")
+paths, expected = direct_stat_request(manifest)
 (results / 'pam-metadata-paths.txt').write_text('\n'.join(paths) + '\n')
-(results / 'pam-metadata-expected.txt').write_text('\n'.join(expected) + '\n')
+(results / 'pam-metadata-expected.txt').write_text(expected)
 PY
     mapfile -t pam_metadata_paths <"$work/results/pam-metadata-paths.txt"
     "$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/stat -f '%u:%g:%p' \
