@@ -73,6 +73,44 @@ class PrefixInstallation(unittest.TestCase):
         self.assertEqual(json.loads((self.stage / 'manifest.json').read_text()), self.manifest)
         self.originals_equal()
 
+    def test_private_catalog_matches_every_staged_object(self):
+        plan = self.plan()
+        directory = self.journal / 'guest-metadata'
+        catalog = json.loads((directory / 'accounts.json').read_text())
+        self.assertIs(catalog['runtime_admitted'], False)
+        self.assertEqual(catalog['coverage'], 'partial')
+        self.assertEqual(len(catalog['entries']), 10)
+        self.assertCountEqual(catalog['entries'], [
+            dict(path=item['path'], type=item.get('kind', 'file'), mode=item['mode'],
+                 uid=item['guest_uid'], gid=item['guest_gid']) for item in self.manifest['files']])
+        payloads = json.loads((directory / 'payloads.manifest').read_text())
+        self.assertEqual(payloads['declarations'], plan['guest_metadata_sha256']['generation.manifest'])
+        self.assertCountEqual([(row['path'], row['sha256']) for row in payloads['files']],
+                              [(item['path'], item['sha256']) for item in self.manifest['files']
+                               if item.get('kind', 'file') == 'file'])
+        installer.apply_transaction(plan, self.journal)
+        self.assertFalse((self.prefix / 'guest-metadata').exists())
+        (directory / 'accounts.json').unlink()
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+
+    def test_catalog_changes_prevent_mutation(self):
+        plan = self.plan()
+        directory = self.journal / 'guest-metadata'
+        for name in plan['guest_metadata_sha256']:
+            with self.subTest(name=name):
+                path = directory / name
+                contents = path.read_bytes()
+                path.write_bytes(contents + b' ')
+                with self.assertRaisesRegex(ValueError, 'catalog changed'):
+                    installer.apply_transaction(plan, self.journal)
+                path.write_bytes(contents)
+                self.originals_equal()
+        (directory / 'extra.json').touch()
+        with self.assertRaisesRegex(ValueError, 'catalog directory'):
+            installer.apply_transaction(plan, self.journal)
+        self.originals_equal()
+
     def test_plan_retains_each_validated_original_native_owner(self):
         # Simulate distinct source owners without chowning to unrelated host
         # IDs. The separate apply/restore control uses actual native metadata.

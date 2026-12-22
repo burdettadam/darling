@@ -185,6 +185,54 @@ def owned_paths(work, prefix, journal, output=None):
         raise ValueError('Transaction parent must already belong to the experiment')
 
 
+def catalog_receipt(directory):
+    info = directory.lstat()
+    names = {'accounts.json', 'generation.manifest', 'payloads.manifest'}
+    if (not stat.S_ISDIR(info.st_mode) or stat.S_IMODE(info.st_mode) != 0o700 or
+            info.st_uid != os.geteuid() or set(os.listdir(directory)) != names):
+        raise ValueError('Invalid private account catalog directory')
+    result = {}
+    for name in sorted(names):
+        path = directory / name
+        info = path.lstat()
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid() or
+                stat.S_IMODE(info.st_mode) != 0o600 or info.st_nlink != 1):
+            raise ValueError('Invalid private account catalog file')
+        result[name] = transaction.delivery.digest(path)
+    return result
+
+
+def stage_catalog(directory, stage, manifest):
+    """Record validated guest declarations privately, without admitting them at runtime."""
+    spec = importlib.util.spec_from_file_location(
+        'guest_metadata_payloads', RECIPE.parents[1] / 'cmake/guest-metadata-payloads.py')
+    payloads = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(payloads)
+    directory.mkdir(mode=0o700)
+    entries = [{'path': item['path'], 'type': item.get('kind', 'file'), 'mode': item['mode'],
+                'uid': item['guest_uid'], 'gid': item['guest_gid']}
+               for item in sorted(manifest['files'], key=lambda item: item['path'])]
+    catalog = directory / 'accounts.json'
+    transaction.save(catalog, {'format': 1, 'kind': 'darling-guest-metadata-declarations',
+                               'component': 'accounts', 'coverage': 'partial',
+                               'runtime_admitted': False, 'entries': entries})
+    generation = directory / 'generation.manifest'
+    with generation.open('xb') as stream:
+        stream.write(('darling-guest-metadata-generation 1\n' +
+                      transaction.delivery.digest(catalog) + ' accounts.json\n').encode('ascii'))
+    generation.chmod(0o600)
+    count, digest = payloads.produce(stage, directory, transaction.delivery.digest(generation))
+    record = directory / 'payloads.manifest'
+    record.chmod(0o600)
+    receipt = catalog_receipt(directory)
+    expected = {item['path']: item['sha256'] for item in manifest['files']
+                if item.get('kind', 'file') == 'file'}
+    actual = {item['path']: item['sha256'] for item in json_file(record, private=True)['files']}
+    if count != len(expected) or actual != expected or receipt[record.name] != digest:
+        raise ValueError('Account catalog does not match validated stage')
+    return receipt
+
+
 def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_digest):
     native_owner = native_prefix_owner(prefix)
     manifest, owners = validate_stage(output, prefix)
@@ -200,6 +248,7 @@ def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_dig
                 metadata_scope='native staging only; guest ownership requires separate validation',
                 guest_ownership_qualified=False, authentication_qualified=False)
     journal.mkdir(mode=0o700)
+    plan['guest_metadata_sha256'] = stage_catalog(journal / 'guest-metadata', output / 'stage', manifest)
     transaction.save(journal / 'plan.json', plan)
     transaction.save(journal / 'plan.sha256.json', {'sha256': transaction.delivery.digest(journal / 'plan.json')})
     transaction.save(journal / 'state.json', {'format': 1, 'status': 'prepared'})
@@ -214,6 +263,8 @@ def apply_transaction(plan, journal):
         raise ValueError('PAM manifest changed while the transaction was prepared')
     if native_prefix_owner(prefix) != tuple(plan['native_owner']):
         raise ValueError('Native prefix ownership changed after preparation')
+    if catalog_receipt(journal / 'guest-metadata') != plan['guest_metadata_sha256']:
+        raise ValueError('Private account catalog changed after preparation')
     return transaction.apply_plan(plan, journal)
 
 
