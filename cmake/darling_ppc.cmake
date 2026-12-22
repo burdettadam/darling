@@ -32,6 +32,10 @@ set(DARLING_PPC_DEPLOYMENT_TARGET "10.5" CACHE STRING "Minimum Mac OS X version 
 set(DARLING_PPC_HEADER_VERSION "10.15" CACHE STRING "Mac OS X version whose interfaces the ppc slice is compiled against")
 set(DARLING_PPC_LIPO "" CACHE FILEPATH "lipo used to add the ppc slice to the fat files (default: the toolchain's)")
 option(DARLING_PPC_LIPO_REPLACE "Use lipo -replace when refreshing a PowerPC slice (experimental)" OFF)
+option(DARLING_PPC_LIPO_REBUILD "Use lipo -thin and -create when refreshing a PowerPC slice (experimental)" OFF)
+if (DARLING_PPC_LIPO_REPLACE AND DARLING_PPC_LIPO_REBUILD)
+	message(FATAL_ERROR "Select at most one candidate PPC lipo merge mode")
+endif ()
 
 if (NOT DARLING_PPC_TOOLCHAIN)
 	message(FATAL_ERROR "DARLING_PPC is ON but DARLING_PPC_TOOLCHAIN is not set; point it at the extracted "
@@ -796,7 +800,8 @@ function(darling_ppc_merge target ppc_name)
 	set(stamp "${CMAKE_CURRENT_BINARY_DIR}/ppc/${target}.merge-stamp")
 	add_custom_command(OUTPUT "${stamp}"
 		COMMAND "${CMAKE_COMMAND}" -DLIPO=${DARLING_PPC_LIPO} "-DFAT=${fat}" -DPPC=${ppc_file}
-			"-DUSE_REPLACE=${DARLING_PPC_LIPO_REPLACE}" -P "${DARLING_PPC_MERGE_SCRIPT}"
+			"-DUSE_REPLACE=${DARLING_PPC_LIPO_REPLACE}" "-DUSE_REBUILD=${DARLING_PPC_LIPO_REBUILD}"
+			-P "${DARLING_PPC_MERGE_SCRIPT}"
 		COMMAND "${CMAKE_COMMAND}" -E touch "${stamp}"
 		DEPENDS ${target} ${ppc_name}_ppc "${ppc_file}" "${DARLING_PPC_MERGE_SCRIPT}"
 		COMMENT "Adding the ppc slice to $<TARGET_FILE_NAME:${target}>"

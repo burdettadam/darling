@@ -103,9 +103,15 @@ jobs:
             --linker "$RUNNER_TEMP/host-llvm/ld64/x86_64-apple-darwin-ld" \
             --lld "$(llvm-config --bindir)/ld64.lld" --nm "$(llvm-config --bindir)/llvm-nm" \
             --report "$RUNNER_TEMP/host-llvm/linker-qualification.json"
-      - name: Qualify PowerPC slice replacement with LLVM lipo
+      - name: Qualify direct PowerPC slice replacement with LLVM lipo
         if: always() && steps.controls.outcome == 'success'
         run: |
           set -euo pipefail
           python3 -B tools/host-llvm-toolchain/qualify-ppc-lipo.py \
-            --lipo "$RUNNER_TEMP/host-llvm/misc/lipo" --cmake "$(command -v cmake)"
+            --mode replace --lipo "$RUNNER_TEMP/host-llvm/misc/lipo" --cmake "$(command -v cmake)"
+      - name: Qualify independent PowerPC slice reconstruction with LLVM lipo
+        if: always() && steps.controls.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python3 -B tools/host-llvm-toolchain/qualify-ppc-lipo.py \
+            --mode rebuild --lipo "$RUNNER_TEMP/host-llvm/misc/lipo" --cmake "$(command -v cmake)"

@@ -98,7 +98,9 @@ workflow and its guest acceptance gates are unchanged.
 - **PowerPC:** `qualify-ppc-lipo.py` qualifies adding/replacing a PPC slice with
   LLVM lipo's documented `-replace` option, including byte-for-byte preservation
   of other slices and invalid-input refusal. `DARLING_PPC_LIPO_REPLACE` remains
-  off by default. A successful synthetic test still needs full PPC cross-build
+  off by default; the independent `DARLING_PPC_LIPO_REBUILD` candidate uses
+  `-thin` for retained slices and `-create` with the replacement, not automatic
+  retry of `-replace`. It is also off by default. A successful synthetic test still needs full PPC cross-build
   and slice qualification before default selection.
 
 See [linker and PPC qualification](LINKER-PPC-QUALIFICATION.md) for focused
@@ -109,6 +111,32 @@ lipo candidate contracts are established by their public LLVM command guides.
 No private Apple code or binaries were used. The candidate checks do not
 change the guest execution policy, promote authentication or establish sudo
 acceptance.
+
+### First remaining-track run
+
+[Host run #8](https://github.com/burdettadam/darling/actions/runs/50961274063)
+on `5e648472a48c50b8c69c87f5164b8f28bf71fe5a` passed the retained host
+toolchain, Debian/cache checks and nine observer controls. The complete
+candidate job failed; do not use it as a selection receipt. In particular:
+
+- The complete CMake fat archive and incremental-removal fixture passed.
+  Mixed fat/thin file-list member order differed from the expected order,
+  and LLVM lipo crashed on thin archive introspection. Use independent
+  retained-linker observations and an actual legacy archive comparison
+  rather than interpreting either observation as host archive qualification.
+- LLVM 21.1.8 edited the plain control successfully, but both split-info
+  and mixed universal cases refused load command `0x1e`. Keep cctools for
+  the actual full build; do not strip metadata or retry editing a failed input.
+- All twelve pinned ld64 linker cases passed. LLD lacks the required
+  relocatable-link and first-pass library remapping behavior, and rejects
+  i386. Neither partial 64-bit support nor an unsupported-architecture error
+  constitutes full linker compatibility.
+- Four of five PPC tests passed. LLVM lipo accepted the initial PPC slice
+  but rejected direct replacement of that slice, even reporting the selected
+  and incoming architecture as PPC. Keep legacy selection until an explicit
+  candidate alternative preserves all slices and qualifies. The independent
+  reconstruction route has its own step and runs even if direct replacement
+  fails.
 
 ## Provenance
 

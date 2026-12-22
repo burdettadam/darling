@@ -48,6 +48,22 @@ class FailureObserverTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "expected a normal nonzero error"):
             gate.command_failure(editor, self.input)
 
+    def test_required_edit_failure_is_reported_even_if_unchanged(self):
+        editor = self.candidate("exit 1")
+        with self.assertRaisesRegex(AssertionError, "input unchanged"):
+            gate.command_edit(editor, self.input)
+        self.assertEqual(self.input.read_bytes(), b"fixture")
+
+    def test_required_edit_failure_with_mutation_is_distinguished(self):
+        editor = self.candidate('printf changed > "$1"; exit 1')
+        with self.assertRaisesRegex(AssertionError, "changed the input"):
+            gate.command_edit(editor, self.input)
+
+    def test_required_edit_crash_is_not_clean_refusal(self):
+        editor = self.candidate(f"kill -{signal.SIGTERM.value} $$")
+        with self.assertRaisesRegex(AssertionError, "terminated by signal"):
+            gate.command_edit(editor, self.input)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

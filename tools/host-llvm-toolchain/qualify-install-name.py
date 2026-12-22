@@ -42,6 +42,20 @@ def command_failure(editor, path, *options):
         )
 
 
+def command_edit(editor, path, *options):
+    """Never retry an edit that failed, and distinguish refusal from mutation."""
+    original = path.read_bytes()
+    result = subprocess.run([str(editor), *options, str(path)], cwd=path.parent,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+    if result.returncode == 0:
+        return
+    if path.read_bytes() != original:
+        raise AssertionError(f"failed edit changed the input (exit {result.returncode})")
+    if result.returncode < 0:
+        raise AssertionError(f"editor terminated by signal {-result.returncode}; input retained")
+    raise AssertionError(f"edit refused (exit {result.returncode}, input unchanged): {result.stderr!r}")
+
+
 def fixture(q, arch, split):
     """Generate a dylib with data fixups, a dependency and sufficient padding."""
     target = f"{arch}-apple-macos10.15"
@@ -115,14 +129,14 @@ def inspect_slices(q, path, arches, split_arches, expected_id, expected_dep,
 
 def exercise_edits(q, editor, path, arches, split_arches, expected):
     """Apply documented combined and individual operations, checking every edit."""
-    q.call(editor, "-id", NEW_ID, "-change", OLD_DEP, NEW_DEP,
-           "-add_rpath", FIRST_RPATH, path)
+    command_edit(editor, path, "-id", NEW_ID, "-change", OLD_DEP, NEW_DEP,
+                 "-add_rpath", FIRST_RPATH)
     q.assertEqual(inspect_slices(q, path, arches, split_arches, NEW_ID, NEW_DEP,
                                  FIRST_RPATH, SECOND_RPATH), expected)
-    q.call(editor, "-rpath", FIRST_RPATH, SECOND_RPATH, path)
+    command_edit(editor, path, "-rpath", FIRST_RPATH, SECOND_RPATH)
     q.assertEqual(inspect_slices(q, path, arches, split_arches, NEW_ID, NEW_DEP,
                                  SECOND_RPATH, FIRST_RPATH), expected)
-    q.call(editor, "-delete_rpath", SECOND_RPATH, path)
+    command_edit(editor, path, "-delete_rpath", SECOND_RPATH)
     q.assertEqual(inspect_slices(q, path, arches, split_arches, NEW_ID, NEW_DEP,
                                  None, SECOND_RPATH), expected)
 

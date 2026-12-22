@@ -50,6 +50,19 @@ class GateControls(unittest.TestCase):
             with self.assertRaises(GATE.QualificationFailure):
                 fixture.command(sys.executable, "-c", "raise SystemExit(7)")
 
+    def test_error_requires_intended_missing_symbol(self):
+        pattern = r"(?is)undefined symbols?.*?\b_missing_value\b"
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = GATE.Fixture(None, pathlib.Path(tmp) / "fixture", "i386", None)
+            fixture.command(sys.executable, "-c",
+                            "import sys; sys.exit('Undefined symbols for i386: _missing_value')",
+                            fails=True, error_pattern=pattern)
+            for failure in ("missing or unsupported -arch i386",
+                            "undefined symbol: _wrong_value"):
+                with self.subTest(failure=failure), self.assertRaises(GATE.QualificationFailure):
+                    fixture.command(sys.executable, "-c", f"import sys; sys.exit({failure!r})",
+                                    fails=True, error_pattern=pattern)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

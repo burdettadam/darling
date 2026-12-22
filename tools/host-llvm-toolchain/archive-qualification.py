@@ -23,11 +23,14 @@ class ArchiveQualification(unittest.TestCase):
         self.root = Path(with_directory.name)
         self.lipo = ARGS.build / "misc/lipo"
         self.ar = ARGS.build / "llvm-thin-ar/x86_64-apple-darwin-ar"
+        self.legacy_ar = ARGS.build / "ar/x86_64-apple-darwin-ar"
+        self.legacy_ranlib = ARGS.build / "ar/x86_64-apple-darwin-ranlib"
 
     def call(self, *argv, success=True):
         result = subprocess.run([str(arg) for arg in argv], cwd=self.root,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 timeout=90)
+        self.assertGreaterEqual(result.returncode, 0, (argv, result.stdout, result.stderr))
         self.assertEqual(result.returncode == 0, success, (argv, result.stdout, result.stderr))
         return result.stdout
 
@@ -40,7 +43,8 @@ class ArchiveQualification(unittest.TestCase):
         source = self.source(self.root / arch / (name + ".c"),
                              f"int {symbol}(void) {{ return 42; }}\n")
         obj = source.with_suffix(".o")
-        self.call(ARGS.clang, "-target", f"{arch}-apple-macos10.15", "-c", source, "-o", obj)
+        version = "10.13" if arch == "i386" else "10.15"
+        self.call(ARGS.clang, "-target", f"{arch}-apple-macos{version}", "-c", source, "-o", obj)
         return obj
 
     def fat_object(self, directory, member, symbol):
@@ -50,22 +54,35 @@ class ArchiveQualification(unittest.TestCase):
         self.call(self.lipo, "-create", *objects, "-output", path)
         return path
 
-    def inspect_slice(self, archive, arch, expected, symbols, *, thin=False):
-        slice_path = self.root / f"{archive.stem}-{arch}.a"
-        if thin:
-            slice_path = archive
-        else:
+    def slice_members(self, archive, arch, *, thin=False):
+        slice_path = archive if thin else self.root / f"{archive.stem}-{arch}.a"
+        if not thin:
             self.call(self.lipo, "-thin", arch, archive, "-output", slice_path)
         members = self.call(self.ar, "t", slice_path).decode().splitlines()
-        self.assertEqual(members, expected)
         self.assertIn(b"__.SYMDEF", slice_path.read_bytes()[:128])
-        # Force undefined references so the retained linker must resolve them
-        # through the archive's real symbol index (not -force_load).
-        if arch in ARCHS:
-            flags = [piece for symbol in symbols for piece in ("-u", "_" + symbol)]
-            self.call(ARGS.linker, "-dylib", "-arch", arch, "-platform_version",
-                      "macos", "10.15", "10.15", "-undefined", "error", *flags, archive,
-                      "-o", self.root / f"{archive.stem}-{arch}.dylib")
+        return members
+
+    def link_symbols(self, archive, arch, symbols, *, success=True, label=""):
+        version = "10.13" if arch == "i386" else "10.15"
+        flags = [piece for symbol in symbols for piece in ("-u", "_" + symbol)]
+        self.call(ARGS.linker, "-dylib", "-arch", arch, "-platform_version",
+                  "macos", version, version, "-undefined", "error", *flags, archive,
+                  "-o", self.root / f"{archive.stem}-{arch}{label}.dylib", success=success)
+
+    def inspect_slice(self, archive, arch, expected, symbols, *, thin=False):
+        self.assertEqual(self.slice_members(archive, arch, thin=thin), expected)
+        # Force undefined references through the archive index; do not use
+        # llvm-lipo -archs on standalone thin archives (LLVM 21 crashes).
+        self.link_symbols(archive, arch, symbols)
+        if thin:
+            other = "arm64" if arch != "arm64" else "x86_64"
+            self.link_symbols(archive, other, symbols, success=False, label="-wrong-arch")
+
+    def legacy_archive(self, name, files):
+        archive = self.root / name
+        self.call(self.legacy_ar, "qc", archive, *files)
+        self.call(self.legacy_ranlib, archive)
+        return archive
 
     def test_fat_and_thin_members_are_partitioned_and_indexed(self):
         first = self.fat_object("first", "shared", "first_symbol")
@@ -76,10 +93,16 @@ class ArchiveQualification(unittest.TestCase):
         files = [first, thin[ARCHS[0]], second, thin[ARCHS[1]]]
         filelist = self.source(self.root / "object list.txt", "\n".join(map(str, files)) + "\n")
         archive = self.root / "universal.a"
+        retained = self.legacy_archive("retained-mixed.a", files)
         self.call(ARGS.libtool, "-static", "-D", "-filelist", filelist, "-o", archive)
         self.call(self.lipo, archive, "-verify_arch", *ARCHS)
         for arch in ARCHS:
-            self.inspect_slice(archive, arch, ["shared.o", thin[arch].name, "shared.o"],
+            # Compare to the retained production archiver with exactly the
+            # same ordered input. The position of the arch-specific member
+            # differs across slices when the input itself is interleaved.
+            reference_order = self.slice_members(retained, arch)
+            self.assertCountEqual(reference_order, ["shared.o", "shared.o", thin[arch].name])
+            self.inspect_slice(archive, arch, reference_order,
                                ["first_symbol", "second_symbol", f"only_{arch}"])
             # An architecture-local build must not resolve the other slice's
             # architecture-specific symbol.
@@ -93,13 +116,26 @@ class ArchiveQualification(unittest.TestCase):
         self.call(ARGS.libtool, "-static", "-D", "-filelist", filelist, "-o", repeat)
         self.assertEqual(archive.read_bytes(), repeat.read_bytes())
 
+    def test_complete_universal_input_matches_retained_archiver(self):
+        # The constrained CMake route supplies one complete universal object
+        # per target member. Qualify it independently if mixed inputs diverge.
+        files = [self.fat_object("first", "first", "first_symbol"),
+                 self.fat_object("second", "second", "second_symbol")]
+        retained = self.legacy_archive("retained-universal.a", files)
+        archive = self.root / "complete.a"
+        self.call(ARGS.libtool, "-static", "-D", "-o", archive, *files)
+        self.call(self.lipo, archive, "-verify_arch", *ARCHS)
+        for arch in ARCHS:
+            reference_order = self.slice_members(retained, arch)
+            self.assertEqual(reference_order, ["first.o", "second.o"])
+            self.inspect_slice(archive, arch, reference_order, ["first_symbol", "second_symbol"])
+
     def test_explicit_architecture_and_nested_archives(self):
         obj = self.fat_object("mixed", "member", "from_mixed")
         sliced = []
         for arch in ARCHS:
             thin_archive = self.root / f"only-{arch}.a"
             self.call(ARGS.libtool, "-static", "-arch_only", arch, "-o", thin_archive, obj)
-            self.assertEqual(self.call(self.lipo, "-archs", thin_archive).decode().split(), [arch])
             self.inspect_slice(thin_archive, arch, ["member.o"], ["from_mixed"], thin=True)
             sliced.append(thin_archive)
         universal = self.root / "recombined.a"
@@ -111,7 +147,6 @@ class ArchiveQualification(unittest.TestCase):
         obj = self.object("i386", "value", "value_symbol")
         archive = self.root / "i386.a"
         self.call(ARGS.libtool, "-static", "-o", archive, obj)
-        self.assertEqual(self.call(self.lipo, "-archs", archive).decode().split(), ["i386"])
         self.inspect_slice(archive, "i386", ["value.o"], ["value_symbol"], thin=True)
         invalid = self.source(self.root / "invalid.o", "not an object\n")
         result = self.root / "invalid.a"

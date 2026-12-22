@@ -17,7 +17,10 @@ From the normal host tool qualification build, run:
 ```sh
 python3 tools/host-llvm-toolchain/qualify-ppc-lipo.py \
   --lipo "$PWD/build-host-llvm/misc/lipo" \
-  --cmake "$(command -v cmake)"
+  --cmake "$(command -v cmake)" --mode replace
+python3 tools/host-llvm-toolchain/qualify-ppc-lipo.py \
+  --lipo "$PWD/build-host-llvm/misc/lipo" \
+  --cmake "$(command -v cmake)" --mode rebuild
 ```
 
 The test drives the actual CMake merge script, with synthetic PowerPC
@@ -25,13 +28,20 @@ big-endian and x86/arm64 Mach-O objects. It checks slice bytes rather than just
 architecture names; errors must leave the prior output intact. This also tests
 adding a slice, replacing the PPC-only input, and repeating a replacement.
 
-To try the new candidate in an actual PPC build, explicitly select
-`-DDARLING_PPC_LIPO=/absolute/path/to/llvm-lipo` and
-`-DDARLING_PPC_LIPO_REPLACE=ON`. The latter defaults to OFF. It selects direct
-replacement only when the existing image is universal and includes a PPC
-slice alongside other architectures. The legacy remove/create route remains
-available. A full PPC guest build with its existing slice, metadata,
-re-export and runtime contract tests still needs to pass before promotion.
+Host qualification #8 (job 157324048081)
+observed that LLVM 21.1.8 direct `-replace ppc` rejected the synthetic PPC
+replacement even though both observed architecture names were ppc. The
+direct replacement fixture remains separate and unqualified. The rebuild
+candidate deliberately instead extracts each non-PPC slice using `-thin`
+and joins those exact slices with the replacement using `-create`; it never
+automatically retries a failed `-replace`.
+
+To try a candidate in an actual PPC build, explicitly select
+`-DDARLING_PPC_LIPO=/absolute/path/to/llvm-lipo` and exactly one of
+`-DDARLING_PPC_LIPO_REPLACE=ON` or `-DDARLING_PPC_LIPO_REBUILD=ON`.
+Both default to OFF. The legacy remove/create route remains available. A
+full PPC guest build with its existing slice, metadata, re-export and
+runtime contract tests still needs to pass before promotion.
 
 ## Mach-O LLD
 
@@ -57,6 +67,12 @@ library re-export and first-pass `-dylib_file` path remapping (as used by
 `cmake/use_ld64.cmake`), and undefined-symbol refusal. It explicitly requires
 that the unmapped dependency control fail: a linker silently ignoring the
 remapping flag does not qualify.
+
+Host qualification #8 observed that LLVM 21.1.8 lacked relocatable linking
+(`-r` and `-keep_private_externs`), first-pass dependency remapping
+(`-dylib_file`), and i386 architecture support. Undefined-symbol rejection
+now specifically requires the intended missing-symbol diagnostic: an
+unsupported architecture does not qualify as an undefined-symbol refusal.
 
 Each fixture must work with the retained linker before its candidate result
 counts as evidence. Exit 1 is an unqualified baseline, exit 2 an unqualified

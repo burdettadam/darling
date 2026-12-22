@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qualify the production PPC merge script with LLVM's documented -replace.
+"""Qualify one explicit LLVM PPC merge candidate, without retrying another mode.
 
 Synthetic Mach-O object headers only (no Apple binaries or compiler required).
 Run with the real CMake and candidate lipo; success is fixture evidence, not a
@@ -63,7 +63,9 @@ class MergeQualification(unittest.TestCase):
 
     def merge(self, incoming, fail=False):
         self.call(ARGS.cmake, f"-DLIPO={ARGS.lipo}", f"-DFAT={self.fat}",
-                  f"-DPPC={incoming}", "-DUSE_REPLACE=ON", "-P", ARGS.merge_script,
+                  f"-DPPC={incoming}", "-DUSE_REPLACE=" + ("ON" if ARGS.mode == "replace" else "OFF"),
+                  "-DUSE_REBUILD=" + ("ON" if ARGS.mode == "rebuild" else "OFF"),
+                  "-P", ARGS.merge_script,
                   fail=fail)
 
     def check_slices(self, expected):
@@ -118,6 +120,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lipo", type=pathlib.Path, required=True)
     parser.add_argument("--cmake", type=pathlib.Path, required=True)
+    parser.add_argument("--mode", choices=("replace", "rebuild"), default="replace")
     parser.add_argument("--merge-script", type=pathlib.Path, default=(
         pathlib.Path(__file__).resolve().parents[2] / "cmake/ppc/merge-slice.cmake"))
     ARGS = parser.parse_args()
@@ -125,4 +128,5 @@ if __name__ == "__main__":
     ARGS.lipo = ARGS.lipo.absolute()
     ARGS.cmake = ARGS.cmake.absolute()
     ARGS.merge_script = ARGS.merge_script.absolute()
+    print(f"PPC lipo candidate: {ARGS.mode}", flush=True)
     unittest.main(argv=[__file__], verbosity=2)

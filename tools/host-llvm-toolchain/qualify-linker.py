@@ -8,6 +8,7 @@ This standalone gate does not select LLD for production or certify guest ABI.
 import argparse
 import json
 import pathlib
+import re
 import subprocess
 import tempfile
 import time
@@ -30,7 +31,7 @@ class Fixture:
         self.os_version = "11.0" if arch == "arm64" else "10.15"
         self.root.mkdir(parents=True)
 
-    def command(self, *argv, fails=False):
+    def command(self, *argv, fails=False, error_pattern=None):
         argv = [str(arg) for arg in argv]
         try:
             process = subprocess.run(argv, cwd=self.root, capture_output=True,
@@ -39,11 +40,13 @@ class Fixture:
             raise QualificationFailure(f"{argv!r}: {error}") from error
         # A signal or timeout is never an expected rejection.
         good = process.returncode > 0 if fails else process.returncode == 0
+        if fails and error_pattern:
+            good = good and re.search(error_pattern, process.stdout + "\n" + process.stderr) is not None
         if not good:
             raise QualificationFailure(
                 f"{argv!r}: exit {process.returncode}; expected "
                 f"{'positive error status' if fails else 'success'}; "
-                f"stdout={process.stdout[-4000:]!r}; stderr={process.stderr[-4000:]!r}")
+                f"required diagnostic={error_pattern!r}; stdout={process.stdout[-4000:]!r}; stderr={process.stderr[-4000:]!r}")
         return process.stdout
 
     def require(self, condition, diagnostic):
@@ -58,10 +61,10 @@ class Fixture:
                      "-fno-stack-protector", "-c", path, "-o", output)
         return output
 
-    def link(self, *flags, output, fails=False):
+    def link(self, *flags, output, fails=False, error_pattern=None):
         self.command(self.linker, "-arch", self.arch, "-platform_version",
                      "macos", self.os_version, self.os_version,
-                     *flags, "-o", output, fails=fails)
+                     *flags, "-o", output, fails=fails, error_pattern=error_pattern)
         if not fails:
             self.require(output.is_file() and output.stat().st_size,
                          f"linker returned success without output: {output}")
@@ -138,8 +141,11 @@ class Fixture:
 
     def unresolved_symbol(self):
         obj = self.compile("unresolved", "extern int missing_value; int *fixture_ref = &missing_value;\n")
+        # LLVM 21.1.8 rejects i386 before reading symbols. That is not a
+        # successful undefined-symbol refusal: require the intended diagnostic.
         self.link("-dylib", "-Z", "-undefined", "error", obj,
-                  output=self.root / "unresolved.dylib", fails=True)
+                  output=self.root / "unresolved.dylib", fails=True,
+                  error_pattern=r"(?is)undefined symbols?.*?\b_missing_value\b")
 
 
 def run_case(args, root, backend, arch, case, linker):
