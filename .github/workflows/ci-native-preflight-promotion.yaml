@@ -1,0 +1,74 @@
+name: Production native preflight validation
+on:
+  push:
+    branches: [work/ci-native-preflight-promotion]
+permissions:
+  contents: read
+jobs:
+  native-preflight:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Validate independent native preflight controls before dependency setup
+        id: native_before
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          python3 -I -B tools/upstream-sudo/tests/native-preflight.py
+          python3 -I -B tools/upstream-sudo/ci-native-preflight.py --phase before --workers 2 \
+            --work "$RUNNER_TEMP/ci-native-before-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --isolation-work "$RUNNER_TEMP/package-isolation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Prepare the disposable source-build runner
+        run: |
+          set -euo pipefail
+          # Avoid walking both SDK trees on roomy hosted images. Reserve
+          # more space for the full CLI and packaging than the core VM job.
+          free_kib=$(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}')
+          [[ "$free_kib" =~ ^[0-9]+$ ]]
+          echo "Free before setup: $free_kib KiB"
+          if (( free_kib < 80 * 1024 * 1024 )); then
+            sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends \
+            clang llvm cmake make ninja-build libssl-dev unzip file git-lfs \
+            devscripts equivs debhelper automake xdg-user-dirs
+          git lfs install --local
+          work=$(mktemp -d "$RUNNER_TEMP/sudo-replacement.XXXXXX")
+          mkdir -p "$work/logs" "$work/results"
+          {
+            printf 'SUDO_DARLING_EXPERIMENT=%s\n' "$work"
+            printf 'DARLING_SRC=%s\n' "$GITHUB_WORKSPACE"
+          } >> "$GITHUB_ENV"
+
+      - name: Validate independent native ownership and acceptance controls after dependency setup
+        id: native_after
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          python3 -I -B tools/upstream-sudo/ci-native-preflight.py --phase after --workers 2 \
+            --work "$RUNNER_TEMP/ci-native-after-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Verify all independent status outputs and original receipt path
+        env:
+          DIAGNOSTICS: ${{ steps.native_before.outputs.diagnostics }}
+          BOUNDARY: ${{ steps.native_before.outputs.boundary }}
+          LIFECYCLE: ${{ steps.native_before.outputs.lifecycle }}
+          PACKAGE_ISOLATION: ${{ steps.native_before.outputs.package_isolation }}
+          OWNERSHIP: ${{ steps.native_after.outputs.ownership }}
+          ACCEPTANCE: ${{ steps.native_after.outputs.acceptance }}
+        run: |
+          set -euo pipefail
+          for status in "$DIAGNOSTICS" "$BOUNDARY" "$LIFECYCLE" "$PACKAGE_ISOLATION" "$OWNERSHIP" "$ACCEPTANCE"; do
+            [[ "$status" == success ]]
+          done
+          test -s "$RUNNER_TEMP/package-isolation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/report.json"
+          echo 'All six group status outputs and existing package-isolation receipt path verified.'
