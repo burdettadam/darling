@@ -90,8 +90,7 @@ def check_file_state(plan, state, root, expected_state):
             raise ValueError('Transaction destination has moved')
         actual = engine.object_receipt(path) if os.path.lexists(path) else None
         if expected_state == 'installed' and item in plan['files']:
-            comparable = None if actual is None else {key: value for key, value in actual.items()
-                if key not in ('device', 'inode', 'links')}
+            comparable = None if actual is None else engine.payload_metadata(actual)
             if comparable != item['installed']:
                 raise ValueError('Installed transaction payload changed: ' + item['guest'])
         elif actual != item['before']:
@@ -246,15 +245,9 @@ def account_state(prefix, stage, journal, source, run_id):
         raise ValueError('Normal-path accounts must preserve the production PAM service')
     # Check private contents/metadata in memory. Only the aggregate manifest
     # digest is returned; individual password and master.passwd hashes stay private.
-    check_file_state(plan, state, prefix, 'installed')
+    accounts.verify_installed(plan, state, prefix, journal)
     if delivery.inventory(stage / 'stage') != plan['stage_inventory']:
         raise ValueError('The prepared account stage changed')
-    for item in plan['directories']:
-        path = accounts.plain_path(prefix, item['native'])
-        actual = engine.object_receipt(path)
-        if (actual['kind'] != 'directory' or actual['mode'] != item['mode'] or
-                [actual['uid'], actual['gid']] != item['native_owner']):
-            raise ValueError('Installed fixture home metadata changed')
     return checksum
 
 

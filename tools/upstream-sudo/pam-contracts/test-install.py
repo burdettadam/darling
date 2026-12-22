@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -280,11 +281,13 @@ class PrefixInstallation(unittest.TestCase):
 
     def test_replaced_or_changed_empty_home_is_preserved(self):
         plan = self.plan()
-        installer.apply_transaction(plan, self.journal)
+        state = installer.apply_transaction(plan, self.journal)
         replaced = self.prefix / 'Users/darling-sudo-test-auth'
         saved = self.prefix / 'saved-home'
         replaced.rename(saved)
         replaced.mkdir(mode=0o700)
+        with self.assertRaisesRegex(ValueError, 'account directory changed'):
+            installer.verify_installed(plan, state, self.prefix, self.journal)
         changed = self.prefix / 'Users/darling-sudo-test-auth-locked'
         changed.chmod(0o750)
         result = installer.restore_transaction(plan, self.journal)
@@ -292,6 +295,24 @@ class PrefixInstallation(unittest.TestCase):
         self.assertEqual(changed.stat().st_mode & 0o7777, 0o750)
         self.assertIn('Users/darling-sudo-test-auth', result['retained_state_directories'])
         self.assertIn('Users/darling-sudo-test-auth-locked', result['retained_state_directories'])
+        self.originals_equal()
+
+    def test_identical_account_copy_does_not_inherit_installation_identity(self):
+        plan = self.plan()
+        state = installer.apply_transaction(plan, self.journal)
+        path = self.prefix / 'private/etc/group'
+        held = self.work / 'installed-group'
+        path.rename(held)
+        shutil.copy2(held, path)
+        self.assertEqual(engine.installed_receipt(path), engine.installed_receipt(held))
+        with self.assertRaisesRegex(ValueError, 'account file changed'):
+            installer.verify_installed(plan, state, self.prefix, self.journal)
+        with self.assertRaisesRegex(ValueError, 'Installed object changed'):
+            installer.restore_transaction(plan, self.journal)
+        self.assertEqual(engine.object_receipt(self.prefix / 'private/etc/passwd'),
+                         state['installed']['private/etc/passwd'])
+        held.replace(path)
+        installer.restore_transaction(plan, self.journal)
         self.originals_equal()
 
     def test_replaced_home_symlink_blocks_restore_before_file_changes(self):

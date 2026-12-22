@@ -255,6 +255,33 @@ def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_dig
     return plan
 
 
+def verify_installed(plan, state, prefix, journal):
+    """Check the stopped native prefix only. Overlay identities are a separate domain."""
+    if (state.get('status') != 'installed' or directory_identity(prefix) != plan['prefix_identity'] or
+            native_prefix_owner(prefix) != tuple(plan['native_owner'])):
+        raise ValueError('Account installation or prefix identity changed')
+    if catalog_receipt(journal / 'guest-metadata') != plan['guest_metadata_sha256']:
+        raise ValueError('Private account catalog changed after installation')
+    transaction.existing_directory_receipts(plan, prefix)
+    if plan['preserved']:
+        raise ValueError('Unexpected preserved account payload')
+    for item in plan['directories'] + plan['files']:
+        name = item['guest']
+        if name != item['native']:
+            raise ValueError('Account destination moved')
+        actual = transaction.object_receipt(plain_path(prefix, name))
+        if 'installed' in item:
+            if (actual != state['installed'].get(name) or
+                    transaction.payload_metadata(actual) != item['installed']):
+                raise ValueError('Installed account file changed: ' + name)
+        else:
+            recorded = state['directory_receipts'].get(name)
+            if (not recorded or actual['kind'] != 'directory' or actual['mode'] != item['mode'] or
+                    [actual['uid'], actual['gid']] != item['native_owner'] or
+                    transaction.stable_directory(actual) != transaction.stable_directory(recorded)):
+                raise ValueError('Installed account directory changed: ' + name)
+
+
 def apply_transaction(plan, journal):
     output, prefix = Path(plan['stage']).parent, Path(plan['runtime_root'])
     # Recheck all source/absence requirements immediately before mutation.
@@ -265,7 +292,9 @@ def apply_transaction(plan, journal):
         raise ValueError('Native prefix ownership changed after preparation')
     if catalog_receipt(journal / 'guest-metadata') != plan['guest_metadata_sha256']:
         raise ValueError('Private account catalog changed after preparation')
-    return transaction.apply_plan(plan, journal)
+    state = transaction.apply_plan(plan, journal)
+    verify_installed(plan, state, prefix, journal)
+    return state
 
 
 def load_transaction(journal, prefix, source_sha, run_id):

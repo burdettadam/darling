@@ -51,9 +51,12 @@ def object_receipt(path):
     return result
 
 
-def installed_receipt(path):
-    value = object_receipt(path)
+def payload_metadata(value):
     return {key: item for key, item in value.items() if key not in ('device', 'inode', 'links')}
+
+
+def installed_receipt(path):
+    return payload_metadata(object_receipt(path))
 
 
 def destination(root, name, follow_final=False):
@@ -297,9 +300,11 @@ def restore_plan(plan, transaction):
                 raise ValueError('Original object is missing: ' + item['guest'])
             continue  # Application stopped before this object was moved.
         if current is not None:
-            comparable = {key: value for key, value in current.items()
-                          if key not in ('device', 'inode', 'links')}
-            if comparable != item['installed']:
+            # A partial apply may stop between rename and the journal update.
+            # Once recorded, even an identical copy is a different object.
+            recorded = state['installed'].get(item['native'])
+            if (payload_metadata(current) != item['installed'] or
+                    (state['status'] == 'installed' or recorded is not None) and current != recorded):
                 raise ValueError('Installed object changed; restore preserves it: ' + item['guest'])
         restore.append((item, has_backup))
     # The complete set is checked before any restoration begins.
