@@ -460,20 +460,17 @@ static void native_owner(const char *path, uid_t uid, gid_t gid)
         "native pathname stat reports the recorded file owner"))
         report_object("native-owner", "stat", &by_path);
     if (check(lstat(path, &by_link) == 0, "native pathname lstat succeeds"))
-        check(by_link.st_dev == by_path.st_dev && by_link.st_ino == by_path.st_ino &&
-            by_link.st_uid == by_path.st_uid && by_link.st_gid == by_path.st_gid,
+        check(same_metadata(&by_link, &by_path),
             "stat and lstat agree on the native file owner");
     if (check(fstatat(AT_FDCWD, path, &by_at, AT_SYMLINK_NOFOLLOW) == 0,
         "native pathname fstatat succeeds"))
-        check(by_at.st_dev == by_path.st_dev && by_at.st_ino == by_path.st_ino &&
-            by_at.st_uid == by_path.st_uid && by_at.st_gid == by_path.st_gid,
+        check(same_metadata(&by_at, &by_path),
             "stat and fstatat agree on the native file owner");
     fd = open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC);
     if (!check(fd >= 0, "native file opens without following a link"))
         return;
     if (check(fstat(fd, &by_fd) == 0, "native descriptor fstat succeeds")) {
-        check(by_fd.st_dev == by_path.st_dev && by_fd.st_ino == by_path.st_ino &&
-            by_fd.st_uid == by_path.st_uid && by_fd.st_gid == by_path.st_gid,
+        check(same_metadata(&by_fd, &by_path),
             "stat and fstat agree on the native file owner");
 #ifdef __APPLE__
         check(attributes_match(AT_FDCWD, path, -1, "native-owner", &by_path, true),

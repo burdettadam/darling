@@ -46,6 +46,13 @@ entry_probe() (
     fi
     sed -n "/^ENTRY_/ { s/^ENTRY_PROGRAM /ENTRY_$route /; p; }" "$log"
 )
+check_file_views() (
+    log="$HOME/$1.log"
+    guest /opt/ownership verify native-owner /unused "$2" 1000 1000 "$3" "$4" >"$log" 2>&1 &&
+        grep -qxF 'OWNERSHIP_PERSISTENCE_RESULT case=native-owner phase=verify checks=13 failures=0' "$log" &&
+        grep -qxF 'FORK_UNATTACHED_STAT_REFUSED' "$log" ||
+        { cat "$log"; exit 1; }
+)
 check_installed_sudo() {
     test ! -L "$DPREFIX$app"
     for dir in bin sbin etc etc/pam.d libexec libexec/sudo; do
@@ -130,16 +137,20 @@ for phase in prepare verify; do
         { cat "$log"; exit 1; }
     grep -Ex "OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=$phase checks=[1-9][0-9]* failures=0" "$log"
     if [ "$phase" = verify ]; then
-        native_log="$HOME/native-owner.log"
-        guest /opt/ownership verify native-owner /unused /Volumes/SystemRoot/trial/ownership 1000 1000 0 0 \
-            >"$native_log" 2>&1 || { cat "$native_log"; exit 1; }
-        grep -qxF 'OWNERSHIP_PERSISTENCE_RESULT case=native-owner phase=verify checks=13 failures=0' "$native_log"
-        grep -xF 'FORK_UNATTACHED_STAT_REFUSED' "$native_log"
+        check_file_views native-owner /Volumes/SystemRoot/trial/ownership 0 0 || exit 1
+        grep -xF 'FORK_UNATTACHED_STAT_REFUSED' "$HOME/native-owner.log"
         echo FORK_NATIVE_OWNER
     fi
     package_check "$phase"
     check_installed_sudo "$phase"
     if [ "$phase" = verify ]; then
+        # The isolated package belongs to the ordinary installer. Compare
+        # views within the guest without equating overlay and host inodes.
+        check_service
+        check_file_views installed-command "$app/bin/sudo" 1000 1000 || exit 1
+        echo FORK_INSTALLED_COMMAND_STAT
+        check_file_views installed-service /private/etc/pam.d/sudo 1000 1000 || exit 1
+        echo FORK_INSTALLED_SERVICE_STAT
         cmp /trial/command-probe "$DPREFIX/opt/command-probe"
         cmp /trial/ordinary-editor.sh "$DPREFIX/opt/ordinary-editor.sh"
         guest /bin/sh /Volumes/SystemRoot/trial/commands.sh
