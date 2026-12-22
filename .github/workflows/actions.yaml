@@ -94,6 +94,15 @@ jobs:
             --source-root "$GITHUB_WORKSPACE" --source-sha "$GITHUB_SHA" \
             > "$SUDO_DARLING_EXPERIMENT/logs/saved-id-development-preflight.json"
 
+      - name: Check startup ownership and descriptor protocol before full compilation
+        if: github.ref == 'refs/heads/work/credential-consolidation'
+        run: |
+          set -euo pipefail
+          server="$GITHUB_WORKSPACE/src/external/darlingserver"
+          timeout -s KILL 60 sh "$server/tests/run-startup-protected-generation.sh" c++
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/ownership-inputs/run-host.sh "$server" cc
+          timeout -s KILL 180 sh "$server/tests/run-readonly-filesystem-protocol.sh" cc "$server" c++
+
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
         run: |

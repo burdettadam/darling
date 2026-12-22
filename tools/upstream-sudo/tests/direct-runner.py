@@ -83,6 +83,11 @@ case "$CONTROL_CASE" in
         stop_guest deliberate || observed_stop=$?
         printf '%s\n' "$observed_stop" >"$work/observed-stop.status"
         ;;
+    failed-initialize)
+        pam_inputs_status=not-run
+        pam_inputs_recorded=false
+        start_guest initialize
+        ;;
     failed-startup)
         # A failed later startup must invalidate an earlier ready state.
         runtime_ready=true
@@ -105,7 +110,7 @@ STARTUP = r"""#!/bin/bash
 set -euo pipefail
 [[ $# == 2 && $1 == "$CONTROL_WORK/synthetic-launcher" && $2 == /usr/bin/id ]] || exit 96
 printf 'startup\n' >>"$CONTROL_TRACE"
-if [[ $CONTROL_CASE == failed-startup ]]; then exit 23; fi
+if [[ $CONTROL_CASE == failed-startup || $CONTROL_CASE == failed-initialize ]]; then exit 23; fi
 """
 
 
@@ -169,7 +174,10 @@ def check_case(bash, functions, root, case, changes):
     assert events.count("startup") == 1, (diagnostic, events)
     assert sum(event.startswith("shutdown:") for event in events) == expected["shutdowns"], (diagnostic, events)
     assert sum(event.startswith("stopped-check:") for event in events) == expected["stopped_checks"], (diagnostic, events)
-    assert events[-3:] == ["pam-verify", "account-restore", "policy-restore"], (diagnostic, events)
+    if case == "failed-initialize":
+        assert "pam-verify" not in events and events[-2:] == ["account-restore", "policy-restore"], events
+    else:
+        assert events[-3:] == ["pam-verify", "account-restore", "policy-restore"], (diagnostic, events)
     if "stop_status" in expected:
         assert (work / "observed-stop.status").read_text().strip() == expected["stop_status"], diagnostic
     if case == "failed-startup":
@@ -192,6 +200,8 @@ def main():
             "stopped_output": False, "policy_output": False},
         "failed-survivor-retry": {"exit": 1, "runtime": "1", "shutdowns": 2, "stopped_checks": 2,
             "stop_status": "1", "stopped_output": False, "policy_output": False},
+        "failed-initialize": {"exit": 1, "runtime": "1", "pam": "not-run",
+            "stopped_output": False, "policy_output": False},
         "failed-startup": {"exit": 1, "runtime": "1", "stopped_output": False, "policy_output": False},
         "account-restore-failure": {"exit": 1, "runtime": "1", "accounts_restored": False,
             "stopped_output": False, "policy_output": False},
