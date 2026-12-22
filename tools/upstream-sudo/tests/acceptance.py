@@ -222,7 +222,9 @@ class LedgerControls(unittest.TestCase):
         selected = runner.cases(('credential-pam',), tools, False)
         names = {case['name']: case for case in selected}
         self.assertEqual(len(names), len(selected))
-        self.assertEqual(len(names), 28)
+        self.assertEqual(len(names), 30)
+        self.assertIn("darlingserver_startup_directories", names)
+        self.assertEqual(names["darlingserver_protected_legacy_config"]["command"][-1], "/native/cmake")
         self.assertIn("darlingserver_executable_preparation", names)
         self.assertIn("xnu_vchroot_object_metadata", names)
         self.assertIn("darlingserver_recorded_stat_projection", names)
@@ -239,6 +241,8 @@ class LedgerControls(unittest.TestCase):
             scopes = runner.source_state(('credential-pam',))
         self.assertIn('tools/upstream-sudo', scopes['.']['scopes'])
         self.assertIn('duct-tape/src/task-credentials.c', scopes[runner.SERVER]['scopes'])
+        self.assertIn("cmake/ProtectedLegacy.cmake", scopes[runner.SERVER]["scopes"])
+        self.assertIn("cmake/protected-legacy.hpp.in", scopes[runner.SERVER]["scopes"])
         self.assertIn('string/FreeBSD/timingsafe_bcmp.c', scopes['src/external/libc']['scopes'])
         self.assertIn("darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c",
                       scopes[runner.XNU]["scopes"])

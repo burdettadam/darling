@@ -181,6 +181,7 @@ def source_state(profiles):
             scopes[XNU] += ["darling/src/libsystem_kernel/emulation/src/common/user_memory.c",
                             "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/exec_environment.c"]
     if "credential-pam" in profiles:
+        scopes[SERVER].extend(["cmake/ProtectedLegacy.cmake", "cmake/protected-legacy.hpp.in"])
         # Bind the actual native stat converter, resolver, adapters and
         # test headers used by the ownership projection control.
         scopes.setdefault(XNU, []).extend([
@@ -351,6 +352,9 @@ def cases(profiles, tools, sanitize):
     if "packages" in profiles:
         add("upstream_sudo_package_lifecycle", "tools/upstream-sudo/tests/package-lifecycle.py")
     if "credential-pam" in profiles:
+        if not any(case["name"] == "darlingserver_startup_directories" for case in selected):
+            add("darlingserver_startup_directories", SERVER + "/tests/run-startup-directories.sh", cxx)
+        add("darlingserver_protected_legacy_config", SERVER + "/tests/host/protected-legacy-config.py", cmake)
         if not any(case["name"] == "xnu_vchroot_object_metadata" for case in selected):
             add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
                 "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
