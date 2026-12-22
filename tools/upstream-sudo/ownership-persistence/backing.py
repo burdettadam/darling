@@ -103,6 +103,12 @@ def check_indexed_lower(runtime, prefix, guest, mode):
         raise ValueError('Expected an exact indexed overlay record')
     if contained_path(prefix, '/.darling-image-mirror').exists():
         raise ValueError('An eager mirror cannot qualify as an indexed prefix')
+    require_read_only_lower(runtime, guest)
+
+
+def require_read_only_lower(runtime, guest):
+    # The mounted observer reads only the installed lower. Prefix records
+    # are checked at the stopped boundaries in check_indexed_lower.
     for path in (runtime, contained_path(runtime, guest)):
         if not os.statvfs(path).f_flag & os.ST_RDONLY:
             raise ValueError('Indexed copy-up requires a read-only installed lower')
@@ -482,7 +488,7 @@ def observe_mounted(args):
     indexed = {}
     if selection.get('selected_mode') == INDEXED:
         for name in ('lower', 'links'):
-            check_indexed_lower(args.runtime_root, prefix, '/' + FIXTURE + '/' + name, INDEXED)
+            require_read_only_lower(args.runtime_root, '/' + FIXTURE + '/' + name)
         indexed['native_lower_read_only'] = True
     return {**indexed, 'format': 1, 'stage': args.stage, 'source_sha': args.source_sha, 'run_id': args.run_id,
         'input_manifest_sha256': receipt_hash, 'prefix': str(prefix),

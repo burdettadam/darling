@@ -53,6 +53,39 @@ print('Verified Darling shutdown')
 PY
 }
 
+# Disposable hosted runner only. Keep the installed bytes and inode identities
+# intact. The read-only view lasts from first start through the final stop.
+indexed_mount_id=
+prepare_indexed_start() {
+    [[ $GITHUB_REF == refs/heads/work/sudo-managed-exec && $GITHUB_EVENT_NAME == push ]]
+    [[ $launcher == /usr/bin/darling && $ownership_build_status == 0 ]]
+    [[ ! -e $DPREFIX && ! -L $DPREFIX && ! -e $DPREFIX.workdir && ! -L $DPREFIX.workdir ]]
+    [[ $(realpath -e "$DARLING_ROOT") == /usr/libexec/darling ]]
+    # Never cover a pre-existing mount or any mounted subtree.
+    awk '$5 == "/usr/libexec/darling" || index($5, "/usr/libexec/darling/") == 1 { exit 1 }' /proc/self/mountinfo
+    sudo -n /usr/bin/mount --bind /usr/libexec/darling /usr/libexec/darling
+    indexed_mount_id=unconfirmed
+    local observed
+    observed=$(findmnt -nr -M /usr/libexec/darling -o ID)
+    [[ $observed =~ ^[1-9][0-9]*$ ]]
+    indexed_mount_id=$observed
+    sudo -n /usr/bin/mount -o remount,bind,ro /usr/libexec/darling
+    [[ $(findmnt -nr -M /usr/libexec/darling -O ro -o ID) == "$indexed_mount_id" ]]
+    printf 'Indexed startup lower mount %s observed read-only\n' "$indexed_mount_id"
+    # A mode file alone would make an uninitialized prefix nonempty. The
+    # normal launcher creates and checks the user-owned layout without booting.
+    "$launcher" prefix create --prefix "$DPREFIX" --json
+    [[ -O $DPREFIX && -d $DPREFIX && ! -L $DPREFIX ]]
+    (umask 077; set -C; printf '%s\n' indexed-overlayfs >"$DPREFIX/.darling-fsmode")
+    assert_stopped
+}
+
+release_indexed_start() {
+    [[ -n $indexed_mount_id ]] || return 0
+    [[ $(findmnt -nr -M /usr/libexec/darling -o ID) == "$indexed_mount_id" ]] || return 1
+    sudo -n /usr/bin/umount /usr/libexec/darling
+}
+
 cleanup() {
     local status=$? shutdown_status=0 survivor_status=0 name
     trap - EXIT
@@ -69,7 +102,7 @@ cleanup() {
         (( shutdown_status == 0 )) || status=1
     fi
     assert_stopped || survivor_status=$?
-    if (( shutdown_status == 0 && survivor_status == 0 )); then
+    if (( shutdown_status == 0 && survivor_status == 0 )) && release_indexed_start; then
         printf 'runtime_stopped=true\n' >>"$GITHUB_OUTPUT"
     else
         status=1
@@ -459,6 +492,10 @@ printf '%s\n' "$lifecycle_status" >"$SUDO_DARLING_EXPERIMENT/results/lifecycle.s
 # No later guest startup follows an unverified lifecycle stop, even if a failed
 # lifecycle result has already been written.
 assert_stopped
+
+if [[ ${INDEXED_FIRST_START:-false} == true ]]; then
+    prepare_indexed_start
+fi
 
 observe_initial_ownership_parent() {
     # These read-only native diagnostics distinguish initial prefix creation

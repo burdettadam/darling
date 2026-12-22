@@ -798,6 +798,91 @@ class LinkBackingReceipts(unittest.TestCase):
             self.verify()
 
 
+class IndexedStartup(unittest.TestCase):
+    def run_profile(self, fault=''):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            prefix = work / 'prefix'
+            if fault == 'existing':
+                prefix.mkdir()
+            launcher = work / 'darling'
+            launcher.write_text('#!/bin/bash\nset -eu\n[[ $1 == prefix && $2 == create && $3 == --prefix ]]\n'
+                                'mkdir -m700 "$4"\necho create\n')
+            launcher.chmod(0o755)
+            source = (ROOT.parent / 'run-privilege-contracts.sh').read_text()
+            fragment = source[source.index('indexed_mount_id='):source.index('cleanup() {')]
+            fragment = fragment.replace('/usr/bin/darling', str(launcher))
+            script = '''set -euo pipefail
+launcher=$1
+DPREFIX=$2
+fault=$3
+GITHUB_REF=refs/heads/work/sudo-managed-exec
+GITHUB_EVENT_NAME=push
+DARLING_ROOT=/usr/libexec/darling
+ownership_build_status=0
+realpath() { echo "$DARLING_ROOT"; }
+awk() { [[ $fault != mounted ]]; }
+sudo() { echo "$2 $3"; }
+findmnt() {
+    if [[ $* == *"-O ro"* && $fault == writable ]]; then return 1; fi
+    echo "${mount_id:-42}"
+}
+assert_stopped() { [[ $(cat "$DPREFIX/.darling-fsmode") == indexed-overlayfs ]]; echo stopped; }
+''' + fragment + '''
+prepare_indexed_start
+if [[ $fault == changed ]]; then mount_id=43; fi
+release_indexed_start
+'''
+            return subprocess.run(['bash', '-c', script, 'test', str(launcher), str(prefix), fault],
+                                  text=True, capture_output=True, timeout=10)
+
+    def test_failed_cleanup_cannot_publish_stopped(self):
+        source = (ROOT.parent / 'run-privilege-contracts.sh').read_text()
+        fragment = source[source.index('release_indexed_start() {'):source.index('trap cleanup EXIT')]
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / 'results').mkdir()
+            output = work / 'output'
+            script = '''set -euo pipefail
+work=$1
+SUDO_DARLING_EXPERIMENT=$work
+GITHUB_OUTPUT=$work/output
+started=false
+indexed_mount_id=$2
+findmnt() { echo 42; }
+sudo() { echo release; return "$release_status"; }
+survivors=$3
+release_status=$4
+assert_stopped() { return "$survivors"; }
+''' + fragment + 'cleanup\n'
+            for identity, survivors, release, expected in (
+                    ('unconfirmed', 0, 0, ''), ('42', 1, 0, ''), ('42', 0, 1, 'release')):
+                with self.subTest(identity=identity, survivors=survivors, release=release):
+                    result = subprocess.run(['bash', '-c', script, 'test', tmp, identity, str(survivors),
+                                             str(release)], capture_output=True, text=True, timeout=10)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout.strip(), expected)
+                    self.assertFalse(output.exists())
+
+    def test_prepare_stopped_prefix_and_release_matching_mount(self):
+        result = self.run_profile()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), [
+            '/usr/bin/mount --bind', '/usr/bin/mount -o', 'Indexed startup lower mount 42 observed read-only',
+            'create', 'stopped', '/usr/bin/umount /usr/libexec/darling'])
+
+    def test_conflicts_do_not_overwrite_a_prefix_or_release_a_different_mount(self):
+        for fault in ('existing', 'mounted', 'writable', 'changed'):
+            with self.subTest(fault=fault):
+                result = self.run_profile(fault)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn('/usr/bin/umount', result.stdout)
+                if fault != 'changed':
+                    self.assertNotIn('create', result.stdout)
+                if fault in ('existing', 'mounted'):
+                    self.assertNotIn('/usr/bin/mount', result.stdout)
+
+
 class InitialParentSequence(unittest.TestCase):
     """The initial observation must bracket only first startup, not later suites."""
 
