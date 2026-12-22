@@ -522,3 +522,39 @@ mutation, and preservation of the other two parser results after a source
 failure. These are diagnostic/test-only changes, not new selected runtime
 qualification, and no additional hosted build is needed while run 435 is
 in progress. The independent integrated sudo acceptance gate remains open.
+
+
+### Selected-authority runtime result (2026-12-21)
+
+[Run 435](https://github.com/burdettadam/darling/actions/runs/50926383211)
+completed successfully on exact parent commit
+`c27d53f38caf547fb8e8633192bc4a3eef9e2fff`. Both independent generation
+jobs ran the fixed VM and passed the separate exact selected disk parser
+result verification. The native execution receipts recorded completed
+status, successful authority and startup joins, and qualified initial
+Mach-O execution. The report identities were:
+
+| Generation | Native report SHA-256 | Bytes |
+| --- | --- | ---: |
+| A | `9a48dd89b7e2252e72a09dd850f17b9591273e0de26896c66998a8c52ea5d763` | 258619 |
+| B | `328a272de7176f90e3146c71f4ea2a2d864cfca8ba020563df7f490286f625e8` | 258550 |
+
+This closes the selected parser runtime gate for that candidate. Together
+with guest run 22, it validates the existing default-on adapter in the
+supported matched x86_64 source-build profile. It does not establish
+general guest execution, production backing, package lifecycle or full
+sudo qualification. Compressed images, oversized inputs and unsupported
+geometries still require the compatible legacy reader paths; deleting
+those paths would exceed the proven replacement scope.
+
+[Integrated sudo run 193](https://github.com/burdettadam/darling/actions/runs/50928417673)
+failed the guest ownership and execution identity contracts and downstream
+authentication/delivery checks despite passing the host and sudo recipe
+tests. [Run 195](https://github.com/burdettadam/darling/actions/runs/50928737965)
+also failed integrated acceptance. The newer active branch has independent
+Server startup/source continuity, XNU and credential work after run 435.
+Requalify both disk generation lanes and run full integrated acceptance
+on the same newer candidate before declaring combined validation complete.
+Neither selected-parser success nor isolated ownership tests substitute for
+the integrated acceptance gate. All qualification remains limited to
+public, standard GitHub-hosted runners.
