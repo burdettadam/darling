@@ -89,7 +89,29 @@ jobs:
           chmod 755 "$root"
           mkdir "$root"/{dev,bin,proc,etc}
           cp /usr/bin/busybox "$root/bin/busybox"
-          /usr/bin/busybox --list | grep -Fx setuidgid
+          # The hosted busybox-static package omits setuidgid. Use a tiny,
+          # unprivileged-exec-only initramfs harness, not a setuid executable.
+          cat > "$work/drop.c" <<'C'
+          #define _GNU_SOURCE
+          #include <grp.h>
+          #include <stdio.h>
+          #include <unistd.h>
+          int main(int argc, char **argv) {
+              uid_t r, e, s;
+              gid_t gr, ge, gs;
+              if (argc < 2 || setgroups(0, NULL) || setgid(1001) || setuid(1001) ||
+                  getresuid(&r, &e, &s) || getresgid(&gr, &ge, &gs) ||
+                  r != 1001 || e != 1001 || s != 1001 ||
+                  gr != 1001 || ge != 1001 || gs != 1001) {
+                  perror("guest identity drop");
+                  return 90;
+              }
+              execv(argv[1], argv + 1);
+              perror("guest fixture exec");
+              return 91;
+          }
+          C
+          cc -static -O2 -Wall -Wextra -Werror "$work/drop.c" -o "$root/bin/drop"
           sudo -n mknod -m 600 "$root/dev/console" c 5 1
           printf 'actor:x:1001:1001:actor:/:/bin/busybox\n' > "$root/etc/passwd"
           printf 'actor:x:1001:\n' > "$root/etc/group"
@@ -102,8 +124,8 @@ jobs:
           exec >/dev/console 2>&1
           /bin/busybox mount -t proc proc /proc
           loader=/runtime/probe-runtime/ld-linux-x86-64.so.2
-          /bin/busybox setuidgid actor "$loader" --library-path /runtime/probe-runtime /runtime/native-payload
-          /bin/busybox setuidgid actor "$loader" --library-path /runtime/probe-runtime /runtime/authority-consumer --ordinary-refusal
+          /bin/drop "$loader" --library-path /runtime/probe-runtime /runtime/native-payload
+          /bin/drop "$loader" --library-path /runtime/probe-runtime /runtime/authority-consumer --ordinary-refusal
           SH
           printf '/bin/busybox printf "\\nCI_VM_RUNTIME_GUEST=%s\\n"\n/bin/busybox sleep 1\n/bin/busybox poweroff -f\n' "$nonce" >> "$root/init"
           chmod 755 "$root/init"
