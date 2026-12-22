@@ -79,8 +79,8 @@ int main(int argc, char** argv) {
 		check(owners.lookup(*lower, owner), "owner lookup");
 		check(owner.uid != expected(path).uid || owner.gid != expected(path).gid, path);
 	};
-	for (auto path : paths) verify(path);
 	if (!remounted) {
+		for (auto path : paths) verify(path);
 		puts("Lower descendants, symlink and aliases passed");
 		std::ofstream("merged/dir/file") << "changed";
 	}
@@ -91,8 +91,18 @@ int main(int argc, char** argv) {
 	};
 	check(contents("lower/dir/file") != "original" || contents("merged/dir/file") != "changed"
 		|| contents("merged/dir/alias") != "changed", "indexed alias copy-up");
-	for (auto path : paths) verify(path);
-	if (!remounted) std::ofstream("merged/dir/copy") << std::ifstream("merged/dir/file").rdbuf();
+	if (!remounted) {
+		for (auto path : paths) verify(path);
+		std::ofstream("merged/dir/copy") << std::ifstream("merged/dir/file").rdbuf();
+		if (rename("merged/dir/alias", "merged/dir/moved")) check(-errno, "rename indexed alias");
+		if (link("merged/dir/copy", "merged/dir/alias")) check(-errno, "replace old name with copy");
+		if (link("merged/dir/moved", "merged/dir/new-link")) check(-errno, "link copied-up origin");
+	}
+	for (auto path : {"dir", "dir/file", "dir/link", "dir/moved", "dir/new-link"}) verify(path);
+	verify("dir/alias", true);
+	check(contents("merged/dir/moved") != "changed" || contents("merged/dir/new-link") != "changed",
+		"renamed origin contents");
+	puts("Renamed origin, new hard link and replacement at original path passed");
 	check(contents("merged/dir/copy") != "changed", "copy contents");
 	verify("dir/copy", true);
 	puts(remounted ? "Remounted origins and independent copy passed" : "Indexed copy-up and independent copy passed");
