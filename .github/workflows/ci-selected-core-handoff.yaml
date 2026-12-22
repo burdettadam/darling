@@ -1,0 +1,89 @@
+name: Fresh selected core artifact handoff qualification
+on:
+  push:
+    branches: [work/ci-selected-core-handoff]
+permissions:
+  contents: read
+jobs:
+  build-core:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify archive boundary tests
+        run: python3 -I -B tools/upstream-sudo/tests/core-handoff.py
+      - name: Prepare exact production core source and build dependencies
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          source tools/upstream-sudo/ci-host-apt.sh
+          ci_host_apt_fetch update
+          ci_host_apt_install -y --no-install-recommends install git-lfs clang llvm cmake make patchelf bison flex libxml2-dev libssl-dev pkg-config gcc g++ linux-libc-dev
+          (
+            export GIT_LFS_SKIP_SMUDGE=1
+            python3 tools/configure-submodule-remotes.py
+            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+            unset GIT_LFS_SKIP_SMUDGE
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+            pins=$(git submodule status --recursive)
+            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+            git diff --exit-code
+            git diff --cached --exit-code
+          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
+          source_pid=$!
+          (
+            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
+            dpkg-checkbuilddeps debian/control
+          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
+          deps_pid=$!
+          status=0
+          wait "$source_pid" || status=1
+          wait "$deps_pid" || status=1
+          tail -n 30 "$RUNNER_TEMP/sources.log"
+          tail -n 30 "$RUNNER_TEMP/deps.log"
+          (( status == 0 ))
+      - name: Build real selected core and package only its fresh verified output
+        run: |
+          set -euo pipefail
+          timeout -s KILL 3000 python3 -I -B tools/upstream-sudo/initial-macho/build.py \
+            --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
+            --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 --generator make \
+            --startup-pipe-streams --regular-file-read --directory-descriptions \
+            --directory-enumeration --path-queries --selected-fork
+          python3 -I -B tools/upstream-sudo/ci-core-handoff.py package \
+            --root "$RUNNER_TEMP/initial-macho-core" --archive "$RUNNER_TEMP/selected-core.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: selected-core-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/selected-core.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+  consumers:
+    needs: build-core
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lane: [selected-core-one, selected-core-two]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: selected-core-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/core-artifact
+      - name: Reconstruct exact production tree and independently check all bytes and links
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/ci-core-handoff.py restore \
+            --root "$RUNNER_TEMP/initial-macho-core" --archive "$RUNNER_TEMP/core-artifact/selected-core.tar.gz"
+          echo 'Source-bound core artifact verified; no guest execution or qualification is claimed.'
