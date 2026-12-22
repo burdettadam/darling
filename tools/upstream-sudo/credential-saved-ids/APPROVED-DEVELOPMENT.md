@@ -256,3 +256,21 @@ Refresh the exact runner and review digests only. This is a diagnostic
 development review, not independent approval, a native observation or
 runtime qualification. Existing acceptance and activation requirements
 remain mandatory.
+
+## Exec baseline and managed stat review, 22 December 2026
+
+For candidate 6a04260f, I compared the three changed component inputs with
+the bytes identified by the previous decision. The Server header factors
+out executable field and policy checks. Planning and locked application now
+reject reserved real, effective or saved IDs. Trusted set-ID plans require
+a set-ID mode bit. Ordinary plans still reject either bit. The paired
+setter, saved-ID assignment and publication ordering are unchanged.
+
+The XNU emulation build adds an opt-in managed stat definition for the
+emulation target. It defaults off and leaves both paired syscall wrappers
+unchanged. The local credential and PAM profile passed 30 checks. Live
+indexed ownership passed copy-up and remount checks. Neither result
+establishes guest credential activation or guest authentication.
+
+This development review updates three component digests and the digest
+of this document. All runtime and independent acceptance requirements remain.

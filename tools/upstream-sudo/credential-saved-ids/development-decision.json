@@ -8,7 +8,7 @@
   "bound_sources": {
     "tools/upstream-sudo/contracts/run-contract.sh": "2dbf0dd4a8448b28b13e6c0e75277c069f036d731186a069f32466ae901c7415",
     "tools/upstream-sudo/credential-entry-metadata.py": "7783a2a84a0fd1054bc9e53de8f93e52eec0d9d8f5ad515669a52f30669b560f",
-    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "08f4aa48d94199d4345824d614b62078c3c0696d18a75b9e669b470d100a345b",
+    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "2161eb99a4154b505c81e530d01b239aab262748cb335521483ba6c7fde85c50",
     "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194",
     "tools/upstream-sudo/credential-saved-ids/README.md": "f88ca962054e5b6a16b99dcb3e570fbf6011ec03f03a27d69e724e8359e8124d",
     "tools/upstream-sudo/credential-saved-ids/credential-saved-ids.c": "1d6dd606ebc9dcfe26818a4a04c64f53f8548809fbacd9ef35fce38398d7fcbe",
@@ -20,15 +20,15 @@
   },
   "component_bound_sources": {
     "src/external/darlingserver": {
-      "duct-tape/include/darlingserver/duct-tape/credentials.h": "bc3649c44b639be2a90b8005c65a6750a91a425eb9616825bb3517ab366fd401",
+      "duct-tape/include/darlingserver/duct-tape/credentials.h": "4d6f687530803df7c0625fa920545dca1dbb4da244e94f3a3f6fdf95c42c0a5c",
       "duct-tape/src/credential-transition.h": "31739a294d277eb01580143ccd054990cada4f09a8249ef6cd45a886e8934ec3",
-      "duct-tape/src/task-credentials.c": "64e124bcb6c80b67b1cdcc2526aa3ad4548d33cef026e31adfde4d6dcb95aa5f",
+      "duct-tape/src/task-credentials.c": "b15cf8dec1f6ba678c5704f030d17461f0f3d50d991c262dc0063098578377d3",
       "include/darlingserver/rpc-supplement.h": "1e28c438957088b01fdfa5ca8da47488254f3dd3a10d565962a18ff42abcfb74",
       "tests/credential-pairs.md": "dc8758fc2cccf9e0268a62fba3dfd26203e2e057ca40d44cebbc48ee0eb9f3d2"
     },
     "src/external/xnu": {
       "bsd/kern/syscalls.master": "b44a5d78fce416232742c4bc43f0ead68b597bff017c40c3c92dd43e4290c82f",
-      "darling/src/libsystem_kernel/emulation/CMakeLists.txt": "46aef2301dba67f8df850331d78f4506380a105c17a814774932f66d8508b68f",
+      "darling/src/libsystem_kernel/emulation/CMakeLists.txt": "ae1a03c29ad1f5c6aec1342a7f79e5cc2c1683cacc03a3086b2975fd2cad1458",
       "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getuid.h": "898a985c5dff925780a288734bd41900737d48305422b6647dbd5aa806163b76",
       "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setregid.h": "a08748c741beace09635594e7daaaaa017e049abf57a651aa65eb36b038dc15e",
       "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setreuid.h": "8c501744ae7b2087eebe622403add066574bf26e47d187bc56823a1c67c95010",
