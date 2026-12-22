@@ -22,7 +22,8 @@ require = contract.require
 MAX_ARCHIVE = contract.MAX_RUNTIME + 3 * contract.MAX_INVENTORY
 MAX_HEADER = 2 * contract.MAX_INVENTORY
 
-def binding():
+def binding(profile):
+    require(profile in ('selected-fork', 'selected-child-exec'), 'invalid handoff profile')
     require(os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and os.getuid() != 0,
             "ordinary hosted runner required")
     def git(*args):
@@ -36,15 +37,17 @@ def binding():
         links[name] = fields[2]
     return {"root_commit": source, "server_commit": links["darlingserver"], "xnu_commit": links["xnu"],
             "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
-            "profile": "selected-fork"}
+            "profile": profile}
 
 def entries(core, manifest, bound):
-    require(all(core.get(key) == bound[key] for key in ("root_commit", "server_commit", "xnu_commit"))
+    require(bound["profile"] in ("selected-fork", "selected-child-exec") and
+            all(core.get(key) == bound[key] for key in ("root_commit", "server_commit", "xnu_commit"))
             and core.get("format") == 1 and core.get("kind") == "darling-initial-macho-core-build"
             and core.get("status") == "completed" and core.get("stubs") is False
             and core.get("macho_guest_executed") is False and core.get("selected_fork") is True
+            and ((core.get("selected_child_exec") is True) == (bound["profile"] == "selected-child-exec"))
             and not any(key in core for key in ("sudo_version", "visudo_parser", "disk_image_generation",
-                                                "selected_child_exec", "ordinary_replacement")),
+                                                "ordinary_replacement")),
             "not an exact fresh selected core receipt")
     contract.validate_manifest(manifest)
     require(contract.reference(contract.encoded(manifest)) == core["runtime_manifest"],
@@ -92,8 +95,11 @@ def verify(root, rows, core, manifest):
                         {key: row[key] for key in ("bytes", "sha256")}, "file bytes differ: " + name)
     require(contract.tree_manifest(root / "runtime") == manifest, "production runtime tree differs")
     inventory = contract.read_core_inventory(root / "core-build-inventory.json")
-    require(inventory.get("selected_fork") is True and inventory["sources"]["repositories"]["."]["commit"] ==
-            core["root_commit"] and inventory["mldr_stages"] == core["mldr_stages"],
+    require(inventory.get("selected_fork") is True and
+            (inventory.get("selected_child_exec") is True) == (core.get("selected_child_exec") is True) and
+            all(inventory["sources"]["repositories"][path]["commit"] == core[key]
+                for path, key in ((".", "root_commit"), ("src/external/darlingserver", "server_commit"),
+                                  ("src/external/xnu", "xnu_commit"))) and inventory["mldr_stages"] == core["mldr_stages"],
             "source or loader inventory differs")
 
 def package(root, archive, bound):
@@ -158,12 +164,13 @@ def restore(archive, root, bound):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=("package", "restore"))
+    p.add_argument("--profile", choices=("selected-fork", "selected-child-exec"), default="selected-fork")
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--archive", type=Path, required=True)
     a = p.parse_args()
     start = time.monotonic()
     (package if a.mode == "package" else restore)(a.root if a.mode == "package" else a.archive,
-             a.archive if a.mode == "package" else a.root, binding())
+             a.archive if a.mode == "package" else a.root, binding(a.profile))
     print(f"CI_CORE_HANDOFF {a.mode}_seconds={time.monotonic()-start:.3f}", flush=True)
 
 if __name__ == "__main__":

@@ -33,7 +33,9 @@ with tempfile.TemporaryDirectory() as directory:
                 stubs=False, macho_guest_executed=False, selected_fork=True,
                 mldr=guest, mldr_stages=stages)
     inventory = {"format": 1, "kind": c.CORE_INVENTORY_KIND, "selected_fork": True,
-                 "sources": {"repositories": {".": {"commit": bound["root_commit"]}}},
+                 "sources": {"repositories": {".": {"commit": bound["root_commit"]},
+                    "src/external/darlingserver": {"commit": bound["server_commit"]},
+                    "src/external/xnu": {"commit": bound["xnu_commit"]}}},
                  "mldr_stages": stages}
     core["core_inventory"] = write("core-build-inventory.json", c.pack_core_inventory(inventory))
     core["runtime_manifest"] = write("runtime-manifest.json", c.encoded(manifest))
@@ -53,6 +55,18 @@ with tempfile.TemporaryDirectory() as directory:
             return
         raise AssertionError("unsafe archive accepted")
     refusal(archive, parent / "wrong-run", {**bound, "run_attempt": "2"})
+    refusal(archive, parent / "wrong-profile", {**bound, "profile": "selected-child-exec"})
+    child = {**core, "selected_child_exec": True}
+    child["images"] = {**core["images"], c.REPLACEMENT_IMAGE: write("images/" + c.REPLACEMENT_IMAGE, b"child", 0o444)}
+    child_inventory = {**inventory, "selected_child_exec": True}
+    (root / "core-build-inventory.json").write_bytes(c.pack_core_inventory(child_inventory))
+    child["core_inventory"] = c.reference((root / "core-build-inventory.json").read_bytes())
+    (root / "core-build-receipt.json").write_bytes(c.encoded(child))
+    child_bound = {**bound, "profile": "selected-child-exec"}
+    child_archive = parent / "child.tar.gz"
+    m.package(root, child_archive, child_bound)
+    m.restore(child_archive, parent / "restored-child", child_bound)
+    refusal(child_archive, parent / "wrong-parent-profile", bound)
     bad = parent / "bad.tar.gz"
     with tarfile.open(archive, "r:gz") as original, tarfile.open(bad, "w:gz") as out:
         for member in original:

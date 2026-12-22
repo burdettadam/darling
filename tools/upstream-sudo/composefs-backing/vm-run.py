@@ -37,6 +37,14 @@ SELECTED_FORK_REF = 'refs/heads/work/selected-ci-profile-20261217'
 SELECTED_MERGE_REF = 'refs/heads/work/selected-upstream-merge-20261217'
 SELECTED_CHILD_EXEC_REF = 'refs/heads/work/selected-child-exec-integration-20261217'
 MANAGED_EXEC_WORKFLOW_SOURCE = '.github/workflows/managed-exec-validation.yaml'
+SELECTED_HANDOFF_REF = 'refs/heads/work/ci-parallel-selected-vm'
+SELECTED_HANDOFF_WORKFLOW = 'Parallel selected VM artifact qualification'
+SELECTED_HANDOFF_SOURCE = '.github/workflows/ci-parallel-selected-vm.yaml'
+SELECTED_HANDOFF_TOOL = 'tools/upstream-sudo/ci-core-handoff.py'
+COMBINED_HANDOFF_REF = 'refs/heads/work/ci-combined-selected-vm'
+COMBINED_HANDOFF_WORKFLOW = 'Combined selected core and Server VM artifact qualification'
+COMBINED_HANDOFF_SOURCE = '.github/workflows/ci-combined-selected-vm.yaml'
+SERVER_HANDOFF_TOOL = 'tools/upstream-sudo/ci-server-handoff.py'
 KVM_READY_HELPER = 'tools/upstream-sudo/ci-kvm-ready.sh'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
@@ -148,7 +156,9 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
                             (DISK_IMAGE_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_FORK_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_MERGE_REF, MANAGED_EXEC_WORKFLOW),
-                            (SELECTED_CHILD_EXEC_REF, MANAGED_EXEC_WORKFLOW)))
+                            (SELECTED_CHILD_EXEC_REF, MANAGED_EXEC_WORKFLOW),
+                            (SELECTED_HANDOFF_REF, SELECTED_HANDOFF_WORKFLOW),
+                            (COMBINED_HANDOFF_REF, COMBINED_HANDOFF_WORKFLOW)))
 
 
 def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_replacement=False,
@@ -197,7 +207,9 @@ def source_names(authority=False, *, server_startup=False, initial_macho=False, 
     require(not retained_memory or initial_macho, 'Retained memory profile requires initial Mach-O')
     if initial_macho:
         return tuple(sorted(set(SERVER_STARTUP_SOURCE_NAMES + initial_macho_api().source_names() +
-                                (MANAGED_EXEC_WORKFLOW_SOURCE, KVM_READY_HELPER) +
+                                (MANAGED_EXEC_WORKFLOW_SOURCE, KVM_READY_HELPER,
+                                 SELECTED_HANDOFF_SOURCE, SELECTED_HANDOFF_TOOL,
+                                 COMBINED_HANDOFF_SOURCE, SERVER_HANDOFF_TOOL) +
                                 (RETAINED_MEMORY_SOURCES if retained_memory else ()))))
     if server_startup:
         return SERVER_STARTUP_SOURCE_NAMES
@@ -1592,6 +1604,17 @@ def run(args):
                 os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
                 approved_workflow,
                 'VM requires the approved fork, branch and workflow')
+        combined_handoff = os.environ.get('GITHUB_REF') == COMBINED_HANDOFF_REF
+        fresh_server_archive = getattr(args, 'fresh_server_archive', None)
+        require((fresh_server_archive is not None) == combined_handoff,
+                'fresh Server archive requires exactly the combined selected handoff cohort')
+        transported_core = combined_handoff or os.environ.get('GITHUB_REF') == SELECTED_HANDOFF_REF
+        if transported_core:
+            require(initial_mode and authority_mode and server_mode and retained_mode and
+                    os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
+                    os.environ.get('MANAGED_EXEC_PROFILE') in ('selected', 'childexec') and
+                    server_origin is None and crate_origin is None and not reuse_initrd and not reuse_helpers,
+                    'transported core requires a fresh independent selected hosted VM')
         disk_profile = (os.environ.get('GITHUB_REF') == DISK_IMAGE_REF or
                         os.environ.get('MANAGED_EXEC_PROFILE') in ('disk-a', 'disk-b'))
         if disk_profile:
@@ -1612,6 +1635,14 @@ def run(args):
         require(parent.is_absolute() and parent.resolve(strict=True) == parent and
                 re.fullmatch('composefs-vm-[0-9]+-[0-9]+', name) and args.work == parent / name,
                 'work directory differs from the fixed invocation')
+        if combined_handoff:
+            require(fresh_server_archive == parent / 'server-artifact/server-proof.tar.gz' and
+                    fresh_server_archive.resolve(strict=True) == fresh_server_archive and
+                    fresh_server_archive.is_file() and fresh_server_archive.stat().st_uid == os.getuid() and
+                    fresh_server_archive.stat().st_nlink == 1 and
+                    getattr(args, 'native_server_jobs', None) is None and
+                    getattr(args, 'native_compiler_cache', None) is None,
+                    'combined handoff requires the exact ordinary same-run archive and no native compiler overrides')
         args.work.mkdir(mode=0o700)
         work, commands = args.work, shared.Commands(args.work)
         if initial_mode:
@@ -1622,6 +1653,13 @@ def run(args):
             require(core_profile.get('root_commit') == commit and
                     ('selected_fork' not in core_profile or selected_fork),
                     'selected native Server build profile differs from its bound core receipt')
+            if transported_core:
+                require(initial_core == parent / 'initial-macho-core' and selected_fork and
+                        (core_profile.get('selected_child_exec') is True) ==
+                        (os.environ['MANAGED_EXEC_PROFILE'] == 'childexec') and
+                        not any(key in core_profile for key in ('sudo_version', 'visudo_parser',
+                                                                'ordinary_replacement', 'disk_image_generation')),
+                        'transported selected core profile differs')
             if disk_profile or 'disk_image_generation' in core_profile:
                 require(disk_profile and core_profile.get('disk_image_generation') == os.environ['MANAGED_EXEC_PROFILE'][-1] and
                         not selected_fork, 'selected disk generation differs from the explicit hosted profile')
@@ -1710,6 +1748,15 @@ def run(args):
                 server_command.append('--initial-macho')
             if selected_fork:
                 server_command.append('--selected-fork')
+            if combined_handoff:
+                # Restore a build-only proof into the fresh invocation work root.
+                # The production verifier repeats all source/tool/system/ELF checks
+                # here, then build_runtime and the post-VM checks run unchanged.
+                transport = load('selected_server_handoff', HERE.parent / 'ci-server-handoff.py')
+                transport.restore(work, fresh_server_archive, transport.identity(work))
+                require(selected_fork, 'combined Server archive requires selected fork')
+                server_command = None
+                report['same_run_server_build_artifact'] = True
             if server_origin is not None:
                 reuse_paired_server(checkout, work, server_origin, server_sources, commit,
                                     primary=reuse_primary, selected_fork=selected_fork)
@@ -1952,6 +1999,8 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--download-cache', type=Path,
                         help='optional read-only archive cache; fresh signer and checksums still required')
+    parser.add_argument('--fresh-server-archive', type=Path,
+                        help='exact same-run selected Server proof in the independent combined cohort')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
     parser.add_argument('--rust-jobs', type=int, choices=(3,))
