@@ -488,7 +488,7 @@ class BackingReceipts(unittest.TestCase):
                                        self.receipt, expected_owner=self.owner)
         with self.assertRaisesRegex(ValueError, 'read-only'):
             select()
-        with mock.patch.object(os, 'statvfs', return_value=mock.Mock(f_flag=os.ST_RDONLY)):
+        with mock.patch.object(os, 'fstatvfs', return_value=mock.Mock(f_flag=os.ST_RDONLY)):
             mode.write_text(' indexed-overlayfs\n')
             with self.assertRaisesRegex(ValueError, 'exact indexed'):
                 select()
@@ -503,6 +503,34 @@ class BackingReceipts(unittest.TestCase):
             stamp.unlink()
         with self.assertRaisesRegex(ValueError, 'read-only'):
             self.verify()
+
+    def test_indexed_overlay_refuses_fixture_on_a_different_mount(self):
+        mode = self.prefix / '.darling-fsmode'
+        mode.write_text('indexed-overlayfs\n')
+        publisher = backing.publisher_module()
+        actual_mount_id = publisher.mount_id
+        fixture_identity = publisher.identity(self.lower.stat())
+        def separate_fixture(fd):
+            actual = actual_mount_id(fd)
+            return actual + 1 if publisher.identity(os.fstat(fd)) == fixture_identity else actual
+        with mock.patch.object(os, 'fstatvfs', return_value=mock.Mock(f_flag=os.ST_RDONLY)), \
+                mock.patch.object(publisher, 'mount_id', side_effect=separate_fixture):
+            with self.assertRaisesRegex(ValueError, 'different lower mount'):
+                backing.check_indexed_lower(self.runtime, self.prefix, self.guest, backing.INDEXED)
+
+    def test_indexed_overlay_refuses_replaced_fixture_during_observation(self):
+        mode = self.prefix / '.darling-fsmode'
+        mode.write_text('indexed-overlayfs\n')
+        publisher = backing.publisher_module()
+        fixture_identity = publisher.identity(self.lower.stat())
+        def replace_on_observe(fd):
+            if publisher.identity(os.fstat(fd)) == fixture_identity and not self.lower.with_suffix('.old').exists():
+                self.lower.rename(self.lower.with_suffix('.old'))
+                self.lower.write_bytes(backing.LOWER)
+            return mock.Mock(f_flag=os.ST_RDONLY)
+        with mock.patch.object(os, 'fstatvfs', side_effect=replace_on_observe):
+            with self.assertRaises(ValueError):
+                backing.check_indexed_lower(self.runtime, self.prefix, self.guest, backing.INDEXED)
 
     def test_indexed_overlay_requires_live_kernel_index_evidence(self):
         mounted = {'mount_id': 44, 'mount_point': str(self.prefix), 'filesystem_type': 'overlay',

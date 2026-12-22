@@ -109,9 +109,43 @@ def check_indexed_lower(runtime, prefix, guest, mode):
 def require_read_only_lower(runtime, guest):
     # The mounted observer reads only the installed lower. Prefix records
     # are checked at the stopped boundaries in check_indexed_lower.
-    for path in (runtime, contained_path(runtime, guest)):
-        if not os.statvfs(path).f_flag & os.ST_RDONLY:
-            raise ValueError('Indexed copy-up requires a read-only installed lower')
+    # Bind the mount flags to the installed lower and the exact fixture, not
+    # to two separately resolved pathnames. A nested mount or replaced leaf
+    # is not evidence of a read-only view of the installation.
+    publisher = publisher_module()
+    target = contained_path(runtime, guest)
+    with publisher.BoundDirectory(Path(runtime).absolute()) as root, \
+            publisher.BoundDirectory(target.parent) as parent:
+        with publisher.opened(target.name, publisher.READ, parent.fd) as fd:
+            before = os.fstat(fd)
+            if not (stat.S_ISREG(before.st_mode) or stat.S_ISDIR(before.st_mode)):
+                raise ValueError('Indexed copy-up requires a regular file or directory fixture')
+            mount = publisher.mount_id(root.fd)
+            def check(*descriptors):
+                for descriptor in descriptors:
+                    if publisher.mount_id(descriptor) != mount:
+                        raise ValueError('Indexed copy-up fixture is on a different lower mount')
+                    if not os.fstatvfs(descriptor).f_flag & os.ST_RDONLY:
+                        raise ValueError('Indexed copy-up requires a read-only installed lower')
+            check(root.fd, parent.fd, fd)
+            root.revalidate()
+            parent.revalidate()
+            publisher.same_named(parent.fd, target.name, fd, before)
+            with publisher.BoundDirectory(Path(runtime).absolute()) as reopened_root, \
+                    publisher.BoundDirectory(target.parent) as reopened_parent:
+                with publisher.opened(target.name, publisher.READ, reopened_parent.fd) as reopened:
+                    check(reopened_root.fd, reopened_parent.fd, reopened)
+                    if any(publisher.identity(os.fstat(original)) != publisher.identity(os.fstat(replacement))
+                           for original, replacement in ((root.fd, reopened_root.fd),
+                                                         (parent.fd, reopened_parent.fd))):
+                        raise ValueError('Indexed copy-up lower directory changed during observation')
+                    if publisher.observation(os.fstat(reopened)) != publisher.observation(before):
+                        raise ValueError('Indexed copy-up fixture changed during lower observation')
+            root.revalidate()
+            parent.revalidate()
+            check(root.fd, parent.fd, fd)
+            publisher.same_named(parent.fd, target.name, fd, before)
+
 
 
 def select_mode(runtime, prefix, guest, recorded, *, expected_owner=(0, 0)):

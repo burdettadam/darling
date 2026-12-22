@@ -570,3 +570,42 @@ per generation, including the authored rejection). The local transcript
 check is not a replay of the entire native receipt or another guest run.
 The existing combined candidate jobs remain in progress; this verifier
 change does not modify runtime behavior or acceptance requirements.
+
+### Combined candidate requalification
+
+[Run 444](https://github.com/burdettadam/darling/actions/runs/50949880680)
+passed both exact selected disk generation jobs at
+`a3e7e00c0985f0f5e01b06f0100d59ec84cf60fc`. Both ran the fixed guest VM
+and the separate parser result verification.
+
+| Generation | Native report SHA-256 | Bytes |
+| --- | --- | ---: |
+| A | `229ce159eaf54538ac68f2da97365a9a3a0b78723b7a3e86d937cb4b45a4daa0` | 258642 |
+| B | `3b0b8c1625d71c345bc64a06558d922a28798887ec5bd963da7971b4207bd60b` | 258531 |
+
+The six current synthetic selected receipt controls pass locally, and
+both actual signed transcripts recovered from the run 444 native log
+excerpts match their independently authored generation declarations.
+This is transcript revalidation, not a replay of the full native
+receipts, and not a VM run on later Server pins.
+
+[Full acceptance 202](https://github.com/burdettadam/darling/actions/runs/50949880661)
+and [203](https://github.com/burdettadam/darling/actions/runs/50950736186)
+failed the independent execution identity, persistent ownership and
+downstream authentication and delivery tests. The explicit indexed
+startup profile and its launcher/receipt controls are subsequent work.
+A default legacy-prefix run does not qualify that profile. The indexed
+lower's stopped-prefix read-only observation now binds both the
+installation and its fixture through held descriptors, refuses a
+different mount or replacement during the observation, and rechecks
+the exact named objects. The 21 focused backing controls and three indexed-startup orchestration controls passed locally;
+this neither enables an indexed prefix by default nor replaces actual
+guest ownership, set-ID, authentication or delivery acceptance.
+
+[Full integration 205](https://github.com/burdettadam/darling/actions/runs/50960030726)
+is exercising the explicit indexed profile from the first primitive-suite
+startup on `05de476b717fd1ea2d7a5ff576441a59795817c7`. Preserve that
+in-progress run; this follow-up does not start another expensive full
+build before its result. The held-descriptor hardening also applies
+to its subsequent mounted-lower checks. Run 205 precedes that hardening,
+so its result must be attributed to its exact candidate.
