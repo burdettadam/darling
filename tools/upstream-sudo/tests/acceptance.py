@@ -164,12 +164,13 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 62)
-        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 186)
-        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 186)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 63)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 187)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 187)
         self.assertIn('darlingserver_exec_retirement', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_credential_transition', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_recorded_stat_projection', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_executable_preparation', ledger.COMPONENT_HOST_CASES)
         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('guest_cctools_metadata', ledger.COMPONENT_HOST_CASES)
@@ -221,7 +222,8 @@ class LedgerControls(unittest.TestCase):
         selected = runner.cases(('credential-pam',), tools, False)
         names = {case['name']: case for case in selected}
         self.assertEqual(len(names), len(selected))
-        self.assertEqual(len(names), 27)
+        self.assertEqual(len(names), 28)
+        self.assertIn("darlingserver_executable_preparation", names)
         self.assertIn("xnu_vchroot_object_metadata", names)
         self.assertIn("darlingserver_recorded_stat_projection", names)
         self.assertIn("darlingserver_credential_transition", names)

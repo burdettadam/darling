@@ -366,6 +366,7 @@ def cases(profiles, tools, sanitize):
         for name, driver, arguments in (
                 ("darlingserver_exec_attempts", "run-exec-attempts.sh", (cxx,)),
                 ("darlingserver_exec_admission", "run-exec-admission.sh", ()),
+                ("darlingserver_executable_preparation", "run-executable-preparation.sh", ()),
                 ("darlingserver_process_exec_startup", "run-process-exec-startup.sh", ())):
             if not any(case["name"] == name for case in selected):
                 add(name, SERVER + "/tests/" + driver, *arguments)
