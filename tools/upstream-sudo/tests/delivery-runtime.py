@@ -341,9 +341,9 @@ class ResultsControls(unittest.TestCase):
         self.assertEqual(second, b'0:0:100600 /private/etc/master.passwd')
         sudo_row = original.splitlines().index(b'0:0:104755 /usr/bin/sudo') + 1
         for data, reason in (
-                (original.replace(first, b'1000:1000:100644 /private/etc/passwd', 1), 'stat row 1 differs in UID, GID'),
+                (original.replace(first, b'1000:1000:100644 /private/etc/passwd', 1), 'stat row 1 differs in UID, GID (account database)'),
                 (original.replace(b'0:0:104755 /usr/bin/sudo', b'0:0:100755 /usr/bin/sudo', 1),
-                 f'stat row {sudo_row} differs in mode'),
+                 f'stat row {sudo_row} differs in mode (other)'),
                 (second + b'\n' + second + b'\n' + rest, 'path differs in stat row 1'),
                 (rest, f'expected {len(original.splitlines())} stat rows, received {len(rest.splitlines())}'),
                 (original[:-1], 'stat output lacks its final newline'),

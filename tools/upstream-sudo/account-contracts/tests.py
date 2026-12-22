@@ -190,7 +190,7 @@ class OpenDirectoryHashComparison(unittest.TestCase):
         # Exercise the real OD comparison wrapper and the selected Libc
         # implementation on synthetic inputs. No account lookup or auth call.
         repo = ROOT.parents[2]
-        source = repo / 'src/frameworks/OpenDirectory/CFOpenDirectory/src/CFOpenDirectoryLocal.c'
+        source = repo / 'src/frameworks/OpenDirectory/CFOpenDirectory/src/od_account_verify.h'
         libc = repo / 'src/external/libc/string/FreeBSD/timingsafe_bcmp.c'
         function = re.search(r'^static bool constantTimeEquals\([^\n]+\)\n\{\n.*?^\}',
                              source.read_text(), re.MULTILINE | re.DOTALL)
