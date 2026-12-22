@@ -516,6 +516,25 @@ started=true
 }
 cat "$work/logs/startup.log"
 observe_initial_ownership_parent after-first-start
+# Observe the ordinary guest's exact view before invoking the credential
+# matrix. The native preflight above already checked these installed modes.
+# A missing or mismatched observation is diagnostic only; independent
+# credential and ownership tests always run with their original expectations.
+if python3 -I -B "$recipe/credential-entry-metadata.py" paths \
+    >"$work/results/credential-entry-paths.txt"; then
+    mapfile -t entry_paths <"$work/results/credential-entry-paths.txt"
+    entry_stat_status=0
+    "$contracts/run-contract.sh" "$launcher" /usr/bin/stat -f '%u:%g:%p %N' \
+        "${entry_paths[@]}" >"$work/logs/credential-entry-stat.log" \
+        2>"$work/logs/credential-entry-stat-stderr.log" || entry_stat_status=$?
+    if python3 -I -B "$recipe/credential-entry-metadata.py" report \
+        --stat-output "$work/logs/credential-entry-stat.log" \
+        --exit-status "$entry_stat_status" >"$work/results/credential-entry-metadata.json"; then
+        cat "$work/results/credential-entry-metadata.json"
+    else
+        printf 'Credential entry metadata diagnostic could not be produced\n'
+    fi
+fi
 # These public-API cases also run on a server that declines shared queues.
 # Record their result independently and continue even if configuration or
 # execution fails, so later filesystem and privilege gaps remain visible.
