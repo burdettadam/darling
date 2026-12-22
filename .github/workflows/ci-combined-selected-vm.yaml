@@ -1,12 +1,16 @@
 name: Combined selected core and Server VM artifact qualification
 on:
+  workflow_call:
   push:
     branches: [work/ci-combined-selected-vm]
 permissions:
   contents: read
 jobs:
   build-core:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      ((github.ref == 'refs/heads/work/ci-combined-selected-vm' && github.workflow == 'Combined selected core and Server VM artifact qualification') ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' && github.workflow == 'Managed exec validation on Linux 7.3'))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 80
@@ -17,6 +21,7 @@ jobs:
       - name: Verify archive boundary tests
         run: |
           python3 -I -B tools/upstream-sudo/tests/core-handoff.py
+          python3 -I -B tools/upstream-sudo/tests/selected-route.py
           python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
       - name: Prepare exact production core source and build dependencies
         run: |
@@ -63,19 +68,36 @@ jobs:
             timeout -s KILL 45 ctest --test-dir "$RUNNER_TEMP/initial-macho-core-build/build" \
               --no-tests=error --output-on-failure --timeout 30 -R "^darlingserver_${topic}$"
           done
-          python3 -I -B tools/upstream-sudo/ci-core-handoff.py package-pair \
+          python3 -I -B tools/upstream-sudo/ci-core-handoff.py package-split \
             --root "$RUNNER_TEMP/initial-macho-core" \
             --child-root "$RUNNER_TEMP/related-profiles/childexec/initial-macho-core" \
-            --archive "$RUNNER_TEMP/selected-pair.tar.gz"
+            --archive "$RUNNER_TEMP/selected-split"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: selected-pair-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/selected-pair.tar.gz
+          name: core-common-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/selected-split/common.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: core-selected-fork-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/selected-split/selected-fork.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: core-selected-child-exec-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/selected-split/selected-child-exec.tar.gz
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
   build-server:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      ((github.ref == 'refs/heads/work/ci-combined-selected-vm' && github.workflow == 'Combined selected core and Server VM artifact qualification') ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' && github.workflow == 'Managed exec validation on Linux 7.3'))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 35
@@ -138,7 +160,10 @@ jobs:
           compression-level: 0
           if-no-files-found: error
   host-contracts:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      ((github.ref == 'refs/heads/work/ci-combined-selected-vm' && github.workflow == 'Combined selected core and Server VM artifact qualification') ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' && github.workflow == 'Managed exec validation on Linux 7.3'))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 40
@@ -489,7 +514,10 @@ jobs:
 
   qualify:
     needs: [build-core, build-server]
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      ((github.ref == 'refs/heads/work/ci-combined-selected-vm' && github.workflow == 'Combined selected core and Server VM artifact qualification') ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' && github.workflow == 'Managed exec validation on Linux 7.3'))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 55
@@ -503,6 +531,7 @@ jobs:
           - profile: childexec
             binding: selected-child-exec
     env:
+      CI_SELECTED_HANDOFF: '1'
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       HANDOFF_BINDING: ${{ matrix.binding }}
     steps:
@@ -511,8 +540,12 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: selected-pair-${{ github.run_id }}-${{ github.run_attempt }}
+          name: core-common-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/core-artifact
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: core-${{ matrix.binding }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/core-overlay
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: selected-server-${{ github.run_id }}-${{ github.run_attempt }}
@@ -521,8 +554,10 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
-          python3 -I -B tools/upstream-sudo/ci-core-handoff.py restore-pair --profile "$HANDOFF_BINDING" \
-            --root "$RUNNER_TEMP/initial-macho-core" --archive "$RUNNER_TEMP/core-artifact/selected-pair.tar.gz"
+          python3 -I -B tools/upstream-sudo/ci-core-handoff.py restore-split --profile "$HANDOFF_BINDING" \
+            --root "$RUNNER_TEMP/initial-macho-core" \
+            --common-archive "$RUNNER_TEMP/core-artifact/common.tar.gz" \
+            --archive "$RUNNER_TEMP/core-overlay/$HANDOFF_BINDING.tar.gz"
           # All guests use independent work roots and fresh signed archive checks.
           source tools/upstream-sudo/ci-host-apt.sh
           ci_host_apt_fetch update
@@ -570,6 +605,53 @@ jobs:
             --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
             --fresh-server-archive "$RUNNER_TEMP/server-artifact/server-proof.tar.gz" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+      - name: Preserve bounded complete profile result
+        if: always()
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import uuid
+          profile = os.environ['MANAGED_EXEC_PROFILE']
+          native_path = Path(os.environ['RUNNER_TEMP']) / (
+              'composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']) / 'guest/native.json'
+          # Preserve this complete bounded result even when its enclosing native
+          # report exceeds the separate head/tail or case-summary read limits.
+          # This is a diagnostic copy, not another acceptance or qualification.
+          if profile in ('returning', 'user', 'parser', 'version', 'selected', 'childexec'):
+              token = uuid.uuid4().hex
+              print('::group::Complete ' + profile + ' initial Mach-O result')
+              print('::stop-commands::' + token)
+              try:
+                  if not native_path.is_file() or native_path.is_symlink():
+                      raise ValueError('native report is unavailable')
+                  with native_path.open('rb') as stream:
+                      raw_native = stream.read(2 * 1024 * 1024 + 1)
+                  if len(raw_native) > 2 * 1024 * 1024:
+                      raise ValueError('native report exceeds 2 MiB producer bound')
+                  initial_report = json.loads(raw_native)['authority']['initial_macho']
+                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != {'returning': 15, 'user': 16, 'parser': 21, 'version': 18, 'selected': 19, 'childexec': 20}[profile]:
+                      raise ValueError(profile + ' initial result format is unavailable')
+                  raw_result = (json.dumps(initial_report, sort_keys=True, separators=(',', ':'),
+                                           allow_nan=False) + '\n').encode()
+                  limit = 48 if profile in ('returning', 'parser') else 32
+                  if len(raw_result) > limit * 1024:
+                      raise ValueError(f'initial result exceeds {limit} KiB export bound')
+                  print(json.dumps({'format': 1, 'scope': 'diagnostic-only',
+                      'json_path': ['authority', 'initial_macho'],
+                      'native_report_bytes': len(raw_native),
+                      'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
+                      'initial_result_bytes': len(raw_result),
+                      'initial_result_sha256': hashlib.sha256(raw_result).hexdigest()}, sort_keys=True))
+                  print(raw_result.decode('utf-8'), end='')
+              except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+                  print(json.dumps({'full_initial_result_unavailable': str(error)[:1024]}))
+              print('::' + token + '::')
+              print('::endgroup::')
+
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:

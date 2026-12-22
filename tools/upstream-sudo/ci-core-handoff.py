@@ -192,7 +192,7 @@ def pair_rows(headers, bound):
             "paired archive exceeds budget")
     return by_profile, members
 
-def package_pair(root, child, archive, bound):
+def pair_inputs(root, child, bound):
     roots = dict(zip(PROFILES, (root, child)))
     headers = {}
     for profile, source in roots.items():
@@ -202,6 +202,10 @@ def package_pair(root, child, archive, bound):
         verify(source, entries(core, manifest, identity), core, manifest)
         headers[profile] = {"binding": identity, "core": core, "runtime": manifest}
     by_profile, members = pair_rows(headers, bound)
+    return roots, headers, by_profile, members
+
+def package_pair(root, child, archive, bound):
+    roots, headers, by_profile, members = pair_inputs(root, child, bound)
     header = contract.encoded({"format": 2, "kind": "paired-selected-core-inputs-only", "profiles": headers})
     require(len(header) <= PAIR_HEADER, "paired header exceeds budget")
     with tarfile.open(archive, "x:gz", compresslevel=1) as tar:
@@ -266,18 +270,99 @@ def restore_pair(archive, root, bound):
     verify(root, rows, h["core"], h["runtime"])
     print(f"CI_CORE_PAIR verified_profile={bound['profile']} verified_entries={len(rows)}", flush=True)
 
+def package_split(root, child, directory, bound):
+    roots, headers, by_profile, members = pair_inputs(root, child, bound)
+    directory.mkdir(mode=0o700)
+    sizes = {}
+    for part in ("common", *PROFILES):
+        archive = directory / (part + ".tar.gz")
+        header = contract.encoded({"format": 3, "kind": "split-selected-core-inputs-only",
+                                   "part": part, "profiles": headers})
+        require(len(header) <= PAIR_HEADER, "split header exceeds budget")
+        with tarfile.open(archive, "x:gz", compresslevel=1) as tar:
+            info = tarfile.TarInfo("handoff.json"); info.mode = 0o444; info.size = len(header)
+            tar.addfile(info, io.BytesIO(header))
+            for member, (name, row, profiles) in sorted(members.items()):
+                if member.startswith(part + "/"):
+                    tar.inodes.clear()
+                    tar.add(roots[profiles[0]] / name, arcname=member, recursive=False)
+        sizes[part] = archive.stat().st_size
+        print(f"CI_CORE_SPLIT part={part} archive_bytes={sizes[part]}", flush=True)
+    print(f"CI_CORE_SPLIT upload_bytes={sum(sizes.values())} "
+          f"deduplicated_entries={sum(map(len, by_profile.values()))-len(members)}", flush=True)
+
+def split_header(tar, part):
+    first = tar.next()
+    require(first is not None and first.name == "handoff.json" and first.isfile()
+            and first.size <= PAIR_HEADER, "missing bounded split header")
+    header = json.loads(tar.extractfile(first).read())
+    require(set(header) == {"format", "kind", "part", "profiles"} and header["format"] == 3
+            and header["kind"] == "split-selected-core-inputs-only" and header["part"] == part,
+            "wrong split format or part")
+    return header["profiles"]
+
+def restore_split(common, overlay, root, bound):
+    profile = bound["profile"]
+    require(profile in PROFILES and common.stat().st_size + overlay.stat().st_size <= PAIR_LIMIT,
+            "invalid split archive or profile")
+    root.mkdir(mode=0o755)
+    with tarfile.open(common, "r:gz") as shared, tarfile.open(overlay, "r:gz") as local:
+        headers = split_header(shared, "common")
+        require(split_header(local, profile) == headers, "split profile receipt differs")
+        by_profile, members = pair_rows(headers, bound)
+        rows = by_profile[profile]
+        for name, row in sorted(rows.items(), key=lambda item: (item[0].count("/"), item[0])):
+            if row["kind"] == "directory":
+                (root / name).mkdir(mode=0o755)
+        for part, tar in (("common", shared), (profile, local)):
+            expected = {key for key in members if key.startswith(part + "/")}
+            seen = set()
+            while (member := tar.next()) is not None:
+                require(member.name in expected and member.name not in seen, "unexpected or duplicate split member")
+                name, row, profiles = members[member.name]
+                require(profile in profiles, "split member is not for selected profile")
+                if row["kind"] == "directory":
+                    require(member.isdir() and member.mode == row["mode"] and member.size == 0, "unsafe directory")
+                elif row["kind"] == "symlink":
+                    require(member.issym() and member.linkname == row["target"] and member.size == 0, "unsafe link")
+                else:
+                    require(member.isfile() and not member.islnk() and member.mode == row["mode"]
+                            and member.size == row["bytes"], "unsafe split file")
+                    with tar.extractfile(member) as source, (root / name).open("xb") as output:
+                        shutil.copyfileobj(source, output, 1024 * 1024)
+                    (root / name).chmod(row["mode"])
+                seen.add(member.name)
+            require(seen == expected, "missing split archive entries")
+        for name, row in rows.items():
+            if row["kind"] == "symlink":
+                (root / name).symlink_to(row["target"])
+        for name, row in sorted(rows.items(), key=lambda item: -item[0].count("/")):
+            if row["kind"] == "directory":
+                (root / name).chmod(row["mode"])
+    h = headers[profile]
+    verify(root, rows, h["core"], h["runtime"])
+    print(f"CI_CORE_SPLIT verified_profile={profile} verified_entries={len(rows)} "
+          f"download_bytes={common.stat().st_size + overlay.stat().st_size}", flush=True)
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("package", "restore", "package-pair", "restore-pair"))
+    p.add_argument("mode", choices=("package", "restore", "package-pair", "restore-pair", "package-split", "restore-split"))
     p.add_argument("--profile", choices=("selected-fork", "selected-child-exec"), default="selected-fork")
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--child-root", type=Path)
+    p.add_argument("--common-archive", type=Path)
     p.add_argument("--archive", type=Path, required=True)
     a = p.parse_args()
     start = time.monotonic()
     identity = binding(a.profile)
-    require((a.child_root is not None) == (a.mode == "package-pair"), "child root requires pair packaging")
-    if a.mode == "package-pair":
+    require((a.child_root is not None) == (a.mode in ("package-pair", "package-split")), "child root requires pair packaging")
+    require((a.common_archive is not None) == (a.mode == "restore-split"), "common archive requires split restoration")
+    if a.mode == "package-split":
+        require(a.profile == PROFILES[0], "split producer must use selected-fork binding")
+        package_split(a.root, a.child_root, a.archive, identity)
+    elif a.mode == "restore-split":
+        restore_split(a.common_archive, a.archive, a.root, identity)
+    elif a.mode == "package-pair":
         require(a.profile == PROFILES[0], "pair producer must use selected-fork binding")
         package_pair(a.root, a.child_root, a.archive, identity)
     elif a.mode == "restore-pair":
