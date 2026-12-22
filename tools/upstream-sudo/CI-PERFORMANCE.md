@@ -65,3 +65,6 @@ separate-runner boot awaits complete verified runtime artifact transport.
 | ICU/libc++/linker component caches | [51131459009](https://github.com/burdettadam/darling/actions/runs/51131459009) actual root CMake target-specific matched uncached/cold/warm rebuilds, exact object-byte parity required. | Pending; no cross-run acceptance cache. |
 
 The message-test cache invalidation check was corrected to use a preprocessing-visible input (an unused macro can legitimately hash identically in preprocessed mode). The normal sudo admission failures are unchanged across both generators and require runtime fixes, not widened or bypassed CI gates.
+
+- libc++ actual root graph in [51131459009](https://github.com/burdettadam/darling/actions/runs/51131459009): 114 objects verified byte-identical in each trial; uncached 33.641s, cold cache 41.018s (6/114 hits), warm cache 8.238s (114/114 hits). This supports warm development reuse, not enabling a slower cold acceptance cache. Timings exclude benchmark-only object reset and hash verification.
+- Additional DarlingServer filesystem-test object candidate [51133353359](https://github.com/burdettadam/darling/actions/runs/51133353359) preserves individual executable and CTest boundaries, including the two cases that include actual implementation bodies. Await all eight tests and matched timing evidence before promotion.
