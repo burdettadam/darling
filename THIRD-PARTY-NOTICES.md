@@ -261,3 +261,11 @@ organisation: `main` is the upstream history, `master` is upstream plus Darling'
   32-bit PowerPC library `/System/Library/Frameworks/Quesa.framework`, which PowerPC programs that import the
   QuickDraw 3D library are bound to (`DARLING_PPC` only). The GLU tessellation sources of Mesa, the samples and
   the other platforms in the Quesa repository are not built.
+
+## LZ4, `src/external/lz4` (submodule)
+
+- Source: <https://github.com/lz4/lz4>, pinned to v1.10.0.
+- Licence: BSD 2-clause for the library sources in `lib/` (Yann Collet); the
+  licence is installed with Darling as `share/doc/darling/LICENSE.lz4`.
+- Use: `libcompression` compiles the LZ4 block codec into the guest library
+  with hidden symbols. The upstream command-line tools are not built.

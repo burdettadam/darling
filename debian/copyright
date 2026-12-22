@@ -14,3 +14,7 @@ The x86_64 emulation shim libdarling-fexcore.so (built with -DWITH_FEXCORE=ON) c
 Copyright (c) 2019 Ryan Houdek, MIT License; it links FEX's bundled cephes (BSD) and Berkeley SoftFloat 3e
 (BSD 3-clause). See THIRD-PARTY-NOTICES.md; the licence texts are installed with the shim under
 usr/share/licenses/darling-fexcore in the Darling prefix.
+
+The LZ4 block codec built into libcompression (src/external/lz4/lib):
+Copyright (c) 2011-2023 Yann Collet, BSD 2-clause. The license text is
+installed as usr/share/doc/darling/LICENSE.lz4.

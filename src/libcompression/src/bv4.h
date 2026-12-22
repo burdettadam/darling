@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Lubos Dolezel
-#ifndef LIBCOMPRESSION_LZ4_H
-#define LIBCOMPRESSION_LZ4_H
+#ifndef LIBCOMPRESSION_BV4_H
+#define LIBCOMPRESSION_BV4_H
 
 #include <stddef.h>
 #include <stdint.h>
