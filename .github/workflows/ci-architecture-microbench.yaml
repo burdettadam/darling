@@ -53,7 +53,7 @@ jobs:
           done
           exit "$status"
   artifact-producer:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/ci-compile-reuse-audit' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci microbench]'))
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/ci-compile-reuse-audit' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci microbench]') || contains(github.event.head_commit.message, '[ci artifact-bench]'))
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
@@ -73,7 +73,11 @@ jobs:
           [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
           base="$RUNNER_TEMP/transport-sample"
           mkdir -p "$base/payload"
-          git archive HEAD tools/upstream-sudo | tar -xf - -C "$base/payload"
+          git archive HEAD CMakeLists.txt debian/control .github/workflows/managed-exec-validation.yaml \
+            tools/upstream-sudo/build-integration.sh tools/upstream-sudo/CI-PERFORMANCE.md \
+            tools/upstream-sudo/initial-macho/build.py tools/upstream-sudo/composefs-backing/vm-run.py \
+            tools/upstream-sudo/tests/acceptance.py tools/upstream-sudo/ownership-persistence/tests.py \
+            tools/upstream-sudo/ci-target-closure.py | tar -xf - -C "$base/payload"
           printf 'transport probe\n' > "$base/payload/reference"
           chmod 751 "$base/payload/reference"
           ln "$base/payload/reference" "$base/payload/hardlink"
@@ -83,6 +87,7 @@ jobs:
           start=$(date +%s%N)
           tar -C "$base" -cf "$base/sample.tar" payload
           printf 'CI_TRANSPORT pack_ns=%s\n' "$(( $(date +%s%N)-start ))"
+          stat -c 'CI_TRANSPORT precompression_bytes=%s' "$base/sample.tar"
           [[ $(stat -c %s "$base/sample.tar") -le 67108864 ]]
           start=$(date +%s%N)
           gzip -1 -n -c "$base/sample.tar" > "$base/sample.tar.gz"
