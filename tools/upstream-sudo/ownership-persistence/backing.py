@@ -282,10 +282,10 @@ def verify_lower_tree(runtime, declarations, owner):
         return rows
 
 
-def lower_declarations(runtime, *, expected_owner):
+def lower_declarations(runtime, *, expected_owner, cmake='cmake'):
     here = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(prefix='ownership-catalog-') as build:
-        subprocess.run(['cmake', '-S', str(here / 'lower'), '-B', build],
+        subprocess.run([cmake, '-S', str(here / 'lower'), '-B', build],
                        check=True, stdout=subprocess.DEVNULL, timeout=30)
         catalog = Path(build) / 'guest-metadata'
         generation = catalog / 'generation.manifest'

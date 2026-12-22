@@ -876,7 +876,8 @@ class AdditionalEvidenceControls(unittest.TestCase):
         fixture_spec.loader.exec_module(fixture)
         with tempfile.TemporaryDirectory() as runtime:
             fixture.create_lower_fixture(Path(runtime) / backing.FIXTURE, backing.LOWER)
-            cls.declarations, _ = backing.lower_declarations(runtime, expected_owner=(os.getuid(), os.getgid()))
+            cls.declarations, _ = backing.lower_declarations(
+                runtime, expected_owner=(os.getuid(), os.getgid()), cmake=os.environ.get('CMAKE', 'cmake'))
 
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='sudo-extra-evidence-')
