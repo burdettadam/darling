@@ -816,7 +816,7 @@ class AdditionalEvidenceControls(unittest.TestCase):
         path.write_text(json.dumps(value, sort_keys=True) if isinstance(value, dict) else value)
         return path
 
-    def ownership(self, **lower_changes):
+    def ownership(self, *, mode='overlayfs', **lower_changes):
         stages = ('build', 'stop-initialized', 'mode-selection', 'mode-startup', 'prepare-persistence',
             'prepare-copy-up', 'stop-prepared', 'backing-prepared', 'restart', 'configure', 'ctest',
             'stop-verified', 'backing-verified', 'links-selection', 'prepare-copy-up-links',
@@ -832,10 +832,10 @@ class AdditionalEvidenceControls(unittest.TestCase):
                 'sha256': hashlib.sha256(b'Darling copy-up lower payload.\n').hexdigest()}}
         before['lower'].update(lower_changes)
         selection = {'format': 1, 'guest': guest, 'prefix': str(self.work / 'privilege-contracts/prefix'),
-            'selected_mode': 'overlayfs', 'upper_absent_before_preparation': True,
+            'selected_mode': mode, 'upper_absent_before_preparation': True,
             'lower_snapshot_sha256': hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest(),
             'guest_ownership_qualified': False}
-        after = {'format': 1, 'filesystem_mode': 'overlayfs', 'guest': guest,
+        after = {'format': 1, 'filesystem_mode': mode, 'guest': guest,
             'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
             'lower_unchanged': True, 'distinct_upper_present': True,
             'upper_identity': {'st_dev': 1, 'st_ino': 3},
@@ -853,13 +853,13 @@ class AdditionalEvidenceControls(unittest.TestCase):
         links_before['root'] = dict(links_before['directory'], st_ino=18, st_mode=0o40755)
         links_before['declarations'] = self.declarations
         links_selection = {'format': 1, 'guest': links_guest, 'prefix': selection['prefix'],
-            'selected_mode': 'overlayfs', 'upper_names_absent_before_preparation': True,
+            'selected_mode': mode, 'upper_names_absent_before_preparation': True,
             'lower_snapshot_sha256': hashlib.sha256(json.dumps(links_before, sort_keys=True).encode()).hexdigest(),
             'mode_selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
             'guest_ownership_qualified': False}
         upper = dict(lower, st_ino=30, st_size=len(b'Darling copy-up modified payload.\n'),
                      sha256=hashlib.sha256(b'Darling copy-up modified payload.\n').hexdigest())
-        links_after = {'format': 1, 'guest': links_guest, 'filesystem_mode': 'overlayfs',
+        links_after = {'format': 1, 'guest': links_guest, 'filesystem_mode': mode,
             'selection_sha256': hashlib.sha256(json.dumps(links_selection, sort_keys=True).encode()).hexdigest(),
             'lower_unchanged': True, 'distinct_upper_pair_present': True,
             'upper': {'source': upper, 'renamed': dict(upper)}, 'guest_ownership_qualified': False}
@@ -1048,6 +1048,24 @@ class AdditionalEvidenceControls(unittest.TestCase):
         self.write(report['log'], report['observation'])
         report['log_sha256'] = hashlib.sha256((self.work / report['log']).read_bytes()).hexdigest()
         self.write('privilege-contracts/results/ownership-mount-' + stage + '.json', report)
+
+    def test_indexed_profile_needs_both_observations_on_each_boot(self):
+        self.ownership(mode='indexed-overlayfs')
+        for stage, report in self.mount_reports.items():
+            report['native_lower_read_only'] = True
+            self.change_mount_options(stage, 'rw,index=on')
+        self.assertEqual(len(self.verify_ownership()), 32)
+        for stage, report in self.mount_reports.items():
+            del report['native_lower_read_only']
+            self.change_mount_options(stage, 'rw,index=on')
+            with self.assertRaisesRegex(ValueError, 'read-only lower'):
+                self.verify_ownership()
+            report['native_lower_read_only'] = True
+            for options in ('rw', 'rw,index=off'):
+                self.change_mount_options(stage, options)
+                with self.assertRaisesRegex(ValueError, 'observed index=on'):
+                    self.verify_ownership()
+            self.change_mount_options(stage, 'rw,index=on')
 
     def test_overlay_profile_across_restart(self):
         self.ownership()

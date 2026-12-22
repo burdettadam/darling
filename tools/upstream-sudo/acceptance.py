@@ -862,7 +862,11 @@ def ownership_evidence(work, source_sha, run_id, receipt_hash):
         'selected_mode': mode, 'upper_absent_before_preparation': True,
         'lower_snapshot_sha256': hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest(),
         'guest_ownership_qualified': False}
-    if selected != wanted_selection or mode not in ('overlayfs', 'fuse-overlayfs'):
+    path = Path(__file__).with_name('ownership-persistence') / 'backing.py'
+    spec = importlib.util.spec_from_file_location('ownership_mounted_results', path)
+    producer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(producer)
+    if selected != wanted_selection or mode not in producer.OVERLAY_MODES:
         raise ValueError('Ownership evidence lacks the exact initial overlay selection and upper absence')
     if identity(verified.get('upper_identity')) != upper_id:
         raise ValueError('Single copy-up upper object changed across restart')
@@ -935,10 +939,6 @@ def ownership_evidence(work, source_sha, run_id, receipt_hash):
         raise ValueError('Single and linked copy-up fixtures share a backing object')
     if upper_pairs[0] != upper_pairs[1]:
         raise ValueError('The observed upper object changed across restart')
-    path = Path(__file__).with_name('ownership-persistence') / 'backing.py'
-    spec = importlib.util.spec_from_file_location('ownership_mounted_results', path)
-    producer = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(producer)
     producer.check_declarations(links_before.get('declarations'))
     checksums.update(producer.verify_mounted(work, source_sha, run_id, receipt_hash, selected))
     return checksums

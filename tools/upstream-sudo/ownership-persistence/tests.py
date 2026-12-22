@@ -479,6 +479,48 @@ class BackingReceipts(unittest.TestCase):
         self.assertTrue(result['upper_absent_before_preparation'])
         self.assertFalse(result['guest_ownership_qualified'])
 
+    def test_indexed_overlay_requires_read_only_lower_through_verification(self):
+        self.upper.unlink()
+        mode = self.prefix / '.darling-fsmode'
+        mode.write_text('indexed-overlayfs\n')
+        def select():
+            return backing.select_mode(self.runtime, self.prefix, self.guest,
+                                       self.receipt, expected_owner=self.owner)
+        with self.assertRaisesRegex(ValueError, 'read-only'):
+            select()
+        with mock.patch.object(os, 'statvfs', return_value=mock.Mock(f_flag=os.ST_RDONLY)):
+            mode.write_text(' indexed-overlayfs\n')
+            with self.assertRaisesRegex(ValueError, 'exact indexed'):
+                select()
+            mode.write_text('indexed-overlayfs\n')
+            self.selection = select()
+            self.upper.write_bytes(backing.CHANGED)
+            self.assertEqual(self.verify()['filesystem_mode'], 'indexed-overlayfs')
+            stamp = self.prefix / '.darling-image-mirror'
+            stamp.touch()
+            with self.assertRaisesRegex(ValueError, 'eager mirror'):
+                self.verify()
+            stamp.unlink()
+        with self.assertRaisesRegex(ValueError, 'read-only'):
+            self.verify()
+
+    def test_indexed_overlay_requires_live_kernel_index_evidence(self):
+        mounted = {'mount_id': 44, 'mount_point': str(self.prefix), 'filesystem_type': 'overlay',
+                   'mount_source': 'overlay', 'mount_options': 'rw', 'super_options': 'rw,index=on'}
+        observation = {'format': 1, 'launcher_mode': 'Root', 'server_pid': 4321,
+                       'native_uid': 1001, 'native_gid': 1002, 'observer_userns': [4, 5],
+                       'server_userns': [4, 5], 'observer_mountns': [4, 6], 'server_mountns': [4, 7],
+                       'mount_owner_matches_userns': True, 'installed_server_matches': True,
+                       'prefix_matches': True, 'filesystem_magic': 0x794c7630, 'mount_info': mounted}
+        def observe():
+            return backing.mounted_observation(json.dumps(observation), self.prefix, 1001, 1002,
+                                               'indexed-overlayfs')
+        self.assertEqual(observe(), observation)
+        for options in ('rw', 'rw,index=off', 'rw,index=on,index=off', 'rw,index=invalid'):
+            mounted['super_options'] = options
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                observe()
+
     def test_mode_selection_rejects_an_eagerly_copied_upper(self):
         with self.assertRaisesRegex(ValueError, 'absent upper'):
             backing.select_mode(self.runtime, self.prefix, self.guest, self.receipt,
