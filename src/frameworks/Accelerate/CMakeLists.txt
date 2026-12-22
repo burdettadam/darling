@@ -5,6 +5,13 @@ set(DYLIB_CURRENT_VERSION "4.0.0")
 
 remove_sdk_framework(Accelerate)
 
+if (DARLING_ACCELERATE_BACKENDS)
+    add_compile_definitions(DARLING_ACCELERATE_BACKENDS=1)
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_SOURCE_DIR}/src/startup/mldr/host-accelerate
+        ${CMAKE_SOURCE_DIR}/src/startup/mldr/elfcalls)
+endif()
+
 add_subdirectory(vecLib)
 add_subdirectory(vImage)
 

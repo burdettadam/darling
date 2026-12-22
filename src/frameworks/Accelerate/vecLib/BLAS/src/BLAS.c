@@ -1943,18 +1943,6 @@ void* caxpy_(void)
     return NULL;
 }
 
-void* cblas_caxpy(void)
-{
-    if (verbose) puts("STUB: cblas_caxpy called");
-    return NULL;
-}
-
-void* cblas_ccopy(void)
-{
-    if (verbose) puts("STUB: cblas_ccopy called");
-    return NULL;
-}
-
 void* cblas_cdotc_sub(void)
 {
     if (verbose) puts("STUB: cblas_cdotc_sub called");
@@ -2063,27 +2051,9 @@ void* cblas_crotg(void)
     return NULL;
 }
 
-void* cblas_cscal(void)
-{
-    if (verbose) puts("STUB: cblas_cscal called");
-    return NULL;
-}
-
 void* cblas_csrot(void)
 {
     if (verbose) puts("STUB: cblas_csrot called");
-    return NULL;
-}
-
-void* cblas_csscal(void)
-{
-    if (verbose) puts("STUB: cblas_csscal called");
-    return NULL;
-}
-
-void* cblas_cswap(void)
-{
-    if (verbose) puts("STUB: cblas_cswap called");
     return NULL;
 }
 
@@ -2153,69 +2123,15 @@ void* cblas_ctrsv(void)
     return NULL;
 }
 
-void* cblas_dasum(void)
-{
-    if (verbose) puts("STUB: cblas_dasum called");
-    return NULL;
-}
-
-void* cblas_daxpy(void)
-{
-    if (verbose) puts("STUB: cblas_daxpy called");
-    return NULL;
-}
-
-void* cblas_dcopy(void)
-{
-    if (verbose) puts("STUB: cblas_dcopy called");
-    return NULL;
-}
-
-void* cblas_ddot(void)
-{
-    if (verbose) puts("STUB: cblas_ddot called");
-    return NULL;
-}
-
 void* cblas_dgbmv(void)
 {
     if (verbose) puts("STUB: cblas_dgbmv called");
     return NULL;
 }
 
-void* cblas_dgemm(void)
-{
-    if (verbose) puts("STUB: cblas_dgemm called");
-    return NULL;
-}
-
-void* cblas_dgemv(void)
-{
-    if (verbose) puts("STUB: cblas_dgemv called");
-    return NULL;
-}
-
 void* cblas_dger(void)
 {
     if (verbose) puts("STUB: cblas_dger called");
-    return NULL;
-}
-
-void* cblas_dnrm2(void)
-{
-    if (verbose) puts("STUB: cblas_dnrm2 called");
-    return NULL;
-}
-
-void* cblas_drot(void)
-{
-    if (verbose) puts("STUB: cblas_drot called");
-    return NULL;
-}
-
-void* cblas_drotg(void)
-{
-    if (verbose) puts("STUB: cblas_drotg called");
     return NULL;
 }
 
@@ -2237,18 +2153,6 @@ void* cblas_dsbmv(void)
     return NULL;
 }
 
-void* cblas_dscal(void)
-{
-    if (verbose) puts("STUB: cblas_dscal called");
-    return NULL;
-}
-
-void* cblas_dsdot(void)
-{
-    if (verbose) puts("STUB: cblas_dsdot called");
-    return NULL;
-}
-
 void* cblas_dspmv(void)
 {
     if (verbose) puts("STUB: cblas_dspmv called");
@@ -2264,12 +2168,6 @@ void* cblas_dspr(void)
 void* cblas_dspr2(void)
 {
     if (verbose) puts("STUB: cblas_dspr2 called");
-    return NULL;
-}
-
-void* cblas_dswap(void)
-{
-    if (verbose) puts("STUB: cblas_dswap called");
     return NULL;
 }
 
@@ -2300,12 +2198,6 @@ void* cblas_dsyr2(void)
 void* cblas_dsyr2k(void)
 {
     if (verbose) puts("STUB: cblas_dsyr2k called");
-    return NULL;
-}
-
-void* cblas_dsyrk(void)
-{
-    if (verbose) puts("STUB: cblas_dsyrk called");
     return NULL;
 }
 
@@ -2357,18 +2249,6 @@ void* cblas_dtrsv(void)
     return NULL;
 }
 
-void* cblas_dzasum(void)
-{
-    if (verbose) puts("STUB: cblas_dzasum called");
-    return NULL;
-}
-
-void* cblas_dznrm2(void)
-{
-    if (verbose) puts("STUB: cblas_dznrm2 called");
-    return NULL;
-}
-
 void* cblas_errprn(void)
 {
     if (verbose) puts("STUB: cblas_errprn called");
@@ -2399,81 +2279,15 @@ void* cblas_izamax(void)
     return NULL;
 }
 
-void* cblas_sasum(void)
-{
-    if (verbose) puts("STUB: cblas_sasum called");
-    return NULL;
-}
-
-void* cblas_saxpy(void)
-{
-    if (verbose) puts("STUB: cblas_saxpy called");
-    return NULL;
-}
-
-void* cblas_scasum(void)
-{
-    if (verbose) puts("STUB: cblas_scasum called");
-    return NULL;
-}
-
-void* cblas_scnrm2(void)
-{
-    if (verbose) puts("STUB: cblas_scnrm2 called");
-    return NULL;
-}
-
-void* cblas_scopy(void)
-{
-    if (verbose) puts("STUB: cblas_scopy called");
-    return NULL;
-}
-
-void* cblas_sdot(void)
-{
-    if (verbose) puts("STUB: cblas_sdot called");
-    return NULL;
-}
-
-void* cblas_sdsdot(void)
-{
-    if (verbose) puts("STUB: cblas_sdsdot called");
-    return NULL;
-}
-
 void* cblas_sgbmv(void)
 {
     if (verbose) puts("STUB: cblas_sgbmv called");
     return NULL;
 }
 
-void* cblas_sgemm(void)
-{
-    if (verbose) puts("STUB: cblas_sgemm called");
-    return NULL;
-}
-
 void* cblas_sger(void)
 {
     if (verbose) puts("STUB: cblas_sger called");
-    return NULL;
-}
-
-void* cblas_snrm2(void)
-{
-    if (verbose) puts("STUB: cblas_snrm2 called");
-    return NULL;
-}
-
-void* cblas_srot(void)
-{
-    if (verbose) puts("STUB: cblas_srot called");
-    return NULL;
-}
-
-void* cblas_srotg(void)
-{
-    if (verbose) puts("STUB: cblas_srotg called");
     return NULL;
 }
 
@@ -2495,12 +2309,6 @@ void* cblas_ssbmv(void)
     return NULL;
 }
 
-void* cblas_sscal(void)
-{
-    if (verbose) puts("STUB: cblas_sscal called");
-    return NULL;
-}
-
 void* cblas_sspmv(void)
 {
     if (verbose) puts("STUB: cblas_sspmv called");
@@ -2516,12 +2324,6 @@ void* cblas_sspr(void)
 void* cblas_sspr2(void)
 {
     if (verbose) puts("STUB: cblas_sspr2 called");
-    return NULL;
-}
-
-void* cblas_sswap(void)
-{
-    if (verbose) puts("STUB: cblas_sswap called");
     return NULL;
 }
 
@@ -2609,18 +2411,6 @@ void* cblas_xerbla(void)
     return NULL;
 }
 
-void* cblas_zaxpy(void)
-{
-    if (verbose) puts("STUB: cblas_zaxpy called");
-    return NULL;
-}
-
-void* cblas_zcopy(void)
-{
-    if (verbose) puts("STUB: cblas_zcopy called");
-    return NULL;
-}
-
 void* cblas_zdotc_sub(void)
 {
     if (verbose) puts("STUB: cblas_zdotc_sub called");
@@ -2636,12 +2426,6 @@ void* cblas_zdotu_sub(void)
 void* cblas_zdrot(void)
 {
     if (verbose) puts("STUB: cblas_zdrot called");
-    return NULL;
-}
-
-void* cblas_zdscal(void)
-{
-    if (verbose) puts("STUB: cblas_zdscal called");
     return NULL;
 }
 
@@ -2738,18 +2522,6 @@ void* cblas_zhpr2(void)
 void* cblas_zrotg(void)
 {
     if (verbose) puts("STUB: cblas_zrotg called");
-    return NULL;
-}
-
-void* cblas_zscal(void)
-{
-    if (verbose) puts("STUB: cblas_zscal called");
-    return NULL;
-}
-
-void* cblas_zswap(void)
-{
-    if (verbose) puts("STUB: cblas_zswap called");
     return NULL;
 }
 

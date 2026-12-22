@@ -20,6 +20,7 @@
 #pragma STDC FP_CONTRACT OFF
 
 #include <vDSP/vDSP.h>
+#include "../pocketfft/pocketfft-adapter.h"
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -863,171 +864,13 @@ void vDSP_fft_zrip(FFTSetup __Setup, const DSPSplitComplex* __C, vDSP_Stride __I
 }
 
 /* Validate Apple-supported DFT length: N = f * 2^n with f in {1, 3, 5, 15}. */
-static int dft_decompose_length(vDSP_Length N, vDSP_Length* out_f, unsigned int* out_log2p)
+static int dft_valid_length(vDSP_Length N)
 {
-	if (N == 0)
-		return 0;
-	unsigned int p = 0;
-	vDSP_Length rem = N;
-	while ((rem & 1) == 0)
-	{
-		rem >>= 1;
-		p++;
-	}
-	if (rem != 1 && rem != 3 && rem != 5 && rem != 15)
-		return 0;
-	*out_f = rem;
-	*out_log2p = p;
-	return 1;
-}
-
-/* General mixed-radix (f * 2^p, f in {1, 3, 5, 15}) complex DFT fallback. */
-static void dft_zop_general(const float* Ir, const float* Ii, float* Or, float* Oi,
-                            vDSP_Length N, vDSP_DFT_Direction dir)
-{
-	vDSP_Length f = 1;
-	unsigned int log2p = 0;
-	if (!dft_decompose_length(N, &f, &log2p))
-		return;
-
-	const size_t P = (size_t) 1 << log2p;
-	float* tr = (float*) malloc(N * sizeof(float));
-	float* ti = (float*) malloc(N * sizeof(float));
-	float* out_r = (float*) malloc(N * sizeof(float));
-	float* out_i = (float*) malloc(N * sizeof(float));
-	if (!tr || !ti || !out_r || !out_i)
-	{
-		free(tr); free(ti); free(out_r); free(out_i);
-		return;
-	}
-
-	const double sign = (dir == vDSP_DFT_FORWARD) ? -2.0 : 2.0;
-
-	/* f independent radix-2 FFTs of size P on stride-f subsequences */
-	for (vDSP_Length r = 0; r < f; r++)
-	{
-		float* sub_r = tr + r * P;
-		float* sub_i = ti + r * P;
-		for (size_t m = 0; m < P; m++)
-		{
-			sub_r[m] = Ir[m * f + r];
-			sub_i[m] = Ii[m * f + r];
-		}
-		if (log2p >= 2 && log2p <= 9)
-		{
-			DSPSplitComplex sc = { sub_r, sub_i };
-			vdsp_fft_zip_exact(&sc, 1, log2p, (int) dir);
-		}
-		else if (log2p > 0)
-		{
-			complexFFT(NULL, NULL, 0, sub_r, sub_i, 1, log2p, (int) dir);
-		}
-	}
-
-	if (f == 1)
-	{
-		memcpy(Or, tr, N * sizeof(float));
-		memcpy(Oi, ti, N * sizeof(float));
-	}
-	else
-	{
-		/* Combine f subsequences with twiddles W_N^(r * k) */
-		for (size_t k = 0; k < N; k++)
-		{
-			size_t k_mod = k & (P - 1);
-			double sr = 0.0, si = 0.0;
-			for (vDSP_Length r = 0; r < f; r++)
-			{
-				double vr = (double) tr[r * P + k_mod];
-				double vi = (double) ti[r * P + k_mod];
-				if (r == 0 || k == 0)
-				{
-					sr += vr;
-					si += vi;
-				}
-				else
-				{
-					double ang = sign * VDSP_PI * (double) ((r * k) % N) / (double) N;
-					double c = cos(ang), s = sin(ang);
-					sr += vr * c - vi * s;
-					si += vr * s + vi * c;
-				}
-			}
-			out_r[k] = (float) sr;
-			out_i[k] = (float) si;
-		}
-		memcpy(Or, out_r, N * sizeof(float));
-		memcpy(Oi, out_i, N * sizeof(float));
-	}
-
-	free(tr); free(ti); free(out_r); free(out_i);
-}
-
-/* General real DFT fallback for arbitrary even N = f * 2^p. */
-static void dft_zrop_general(const float* Ir, const float* Ii, float* Or, float* Oi,
-                             vDSP_Length N, vDSP_DFT_Direction dir)
-{
-	const size_t half = (size_t) (N / 2);
-	float* zr = (float*) malloc(half * sizeof(float));
-	float* zi = (float*) malloc(half * sizeof(float));
-	if (!zr || !zi)
-	{
-		free(zr); free(zi);
-		return;
-	}
-
-	if (dir == vDSP_DFT_FORWARD)
-	{
-		dft_zop_general(Ir, Ii, zr, zi, half, vDSP_DFT_FORWARD);
-		const float z0r = zr[0], z0i = zi[0];
-		Or[0] = 2.0f * (z0r + z0i);
-		Oi[0] = 2.0f * (z0r - z0i);
-
-		for (size_t k = 1; k <= half / 2; k++)
-		{
-			const size_t m = half - k;
-			const double ang = -2.0 * VDSP_PI * (double) k / (double) N;
-			const float wr = (float) cos(ang), wi = (float) sin(ang);
-			const float sumR = zr[k] + zr[m], sumI = zi[k] - zi[m];
-			const float difR = zr[k] - zr[m], difI = zi[k] + zi[m];
-			const float tr = wr * difI + wi * difR;
-			const float ti = wi * difI - wr * difR;
-			Or[k] = sumR + tr;
-			Oi[k] = sumI + ti;
-			if (k != m)
-			{
-				Or[m] = sumR - tr;
-				Oi[m] = ti - sumI;
-			}
-		}
-	}
-	else
-	{
-		const float dc = Ir[0], nyq = Ii[0];
-		zr[0] = dc + nyq;
-		zi[0] = dc - nyq;
-		for (size_t k = 1; k <= half / 2; k++)
-		{
-			const size_t m = half - k;
-			const double ang = 2.0 * VDSP_PI * (double) k / (double) N;
-			const float wr = (float) cos(ang), wi = (float) sin(ang);
-			const float sumR = Ir[k] + Ir[m], sumI = Ii[k] - Ii[m];
-			const float difR = Ir[k] - Ir[m], difI = Ii[k] + Ii[m];
-			const float tr = -(wr * difI + wi * difR);
-			const float ti = wr * difR - wi * difI;
-			zr[k] = sumR + tr;
-			zi[k] = sumI + ti;
-			if (k != m)
-			{
-				zr[m] = sumR - tr;
-				zi[m] = ti - sumI;
-			}
-		}
-		dft_zop_general(zr, zi, Or, Oi, half, vDSP_DFT_INVERSE);
-	}
-
-	free(zr);
-	free(zi);
+    if (N == 0)
+        return 0;
+    while ((N & 1) == 0)
+        N >>= 1;
+    return N == 1 || N == 3 || N == 5 || N == 15;
 }
 
 vDSP_DFT_Setup vDSP_DFT_zop_CreateSetup(vDSP_DFT_Setup __Previous, vDSP_Length __Length, vDSP_DFT_Direction __Direction)
@@ -1035,9 +878,7 @@ vDSP_DFT_Setup vDSP_DFT_zop_CreateSetup(vDSP_DFT_Setup __Previous, vDSP_Length _
 	(void) __Previous;
 	if (__Direction != vDSP_DFT_FORWARD && __Direction != vDSP_DFT_INVERSE)
 		return NULL;
-	vDSP_Length f = 0;
-	unsigned int log2p = 0;
-	if (!dft_decompose_length(__Length, &f, &log2p) || __Length < 4)
+	if (!dft_valid_length(__Length) || __Length < 4)
 		return NULL;
 
 	vDSP_DFT_Setup s = (vDSP_DFT_Setup) malloc(sizeof(*s));
@@ -1054,9 +895,7 @@ vDSP_DFT_Setup vDSP_DFT_zrop_CreateSetup(vDSP_DFT_Setup __Previous, vDSP_Length 
 	(void) __Previous;
 	if (__Direction != vDSP_DFT_FORWARD && __Direction != vDSP_DFT_INVERSE)
 		return NULL;
-	vDSP_Length f = 0;
-	unsigned int log2p = 0;
-	if (!dft_decompose_length(__Length, &f, &log2p) || __Length < 8 || log2p < 1)
+	if (!dft_valid_length(__Length) || __Length < 8 || (__Length & 1))
 		return NULL;
 
 	vDSP_DFT_Setup s = (vDSP_DFT_Setup) malloc(sizeof(*s));
@@ -1088,7 +927,9 @@ void vDSP_DFT_Execute(vDSP_DFT_Setup __Setup, const float* __Ir, const float* __
 			vdsp_dft_zop_exact(__Ir, __Ii, __Or, __Oi, N, (int) dir);
 			return;
 		}
-		dft_zop_general(__Ir, __Ii, __Or, __Oi, N, dir);
+        // Like the old allocation-based fallback, leave output unchanged on
+        // allocation failure. No ELF loading or alternate kernel is needed.
+        (void) da_fft_complex(N, 1, dir == vDSP_DFT_FORWARD, __Ir, __Ii, __Or, __Oi);
 	}
 	else
 	{
@@ -1109,6 +950,8 @@ void vDSP_DFT_Execute(vDSP_DFT_Setup __Setup, const float* __Ir, const float* __
 			memcpy(__Oi, ti, half * sizeof(float));
 			return;
 		}
-		dft_zrop_general(__Ir, __Ii, __Or, __Oi, N, dir);
+        // Like the old allocation-based fallback, leave output unchanged on
+        // allocation failure. No ELF loading or alternate kernel is needed.
+        (void) da_fft_real(N, 1, dir == vDSP_DFT_FORWARD, __Ir, __Ii, __Or, __Oi);
 	}
 }

@@ -14,3 +14,7 @@ The x86_64 emulation shim libdarling-fexcore.so (built with -DWITH_FEXCORE=ON) c
 Copyright (c) 2019 Ryan Houdek, MIT License; it links FEX's bundled cephes (BSD) and Berkeley SoftFloat 3e
 (BSD 3-clause). See THIRD-PARTY-NOTICES.md; the licence texts are installed with the shim under
 usr/share/licenses/darling-fexcore in the Darling prefix.
+
+The vDSP library includes PocketFFT (BSD-3-Clause); copyright 2010-2024 Max-Planck-Society,
+2019-2020 Peter Bell, and other contributors named in the upstream header.
+See usr/share/licenses/darling-pocketfft/NOTICE and LICENSE.md.

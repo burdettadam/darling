@@ -16,6 +16,19 @@ add_darling_library(vDSP SHARED
 	src/fft.c
 	src/vDSP_legacy.c
 )
+# PocketFFT is a bundled, architecture-independent dependency of vDSP.
+# Use the same private static-library/libc++ configuration as ImageIO's ASTC
+# codec; every enabled Mach-O slice gets the same general DFT implementation.
+add_darling_static_library(darling_vdsp_pocketfft FAT SOURCES pocketfft/pocketfft-adapter.cpp)
+target_include_directories(darling_vdsp_pocketfft BEFORE PRIVATE
+    "${CMAKE_SOURCE_DIR}/src/external/libcxx/include")
+target_compile_definitions(darling_vdsp_pocketfft PRIVATE _LIBC_NO_FEATURE_VERIFICATION)
+target_compile_options(darling_vdsp_pocketfft PRIVATE
+    -std=c++14 -fexceptions -O2 -ffp-contract=off -fvisibility=hidden -fvisibility-inlines-hidden)
+target_link_libraries(vDSP darling_vdsp_pocketfft cxx)
+install(FILES pocketfft/vendor/LICENSE.md pocketfft/vendor/NOTICE
+    DESTINATION share/licenses/darling-pocketfft)
+
 # Audio code calls these on realtime threads.
 target_compile_options(vDSP PRIVATE -O2)
 make_fat(vDSP)

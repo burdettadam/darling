@@ -19,6 +19,8 @@
 
 
 #include <Accelerate/vImage.h>
+#include "vImageInternal.h"
+#include "../../accelerate_backend.h"
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -45,12 +47,6 @@ typedef struct {
     float wx;
     float one_minus_wx;
 } vImage_ColumnSample;
-
-static inline uint8_t clamp_u8(float val) {
-    if (val <= 0.0f) return 0;
-    if (val >= 255.0f) return 255;
-    return (uint8_t)(val + 0.5f);
-}
 
 vImage_Error vImageBufferFill_ARGB8888(
     const vImage_Buffer *dest,
@@ -81,6 +77,9 @@ vImage_Error vImageBufferFill_ARGB8888(
     // macOS 26.7 (tier 2). Test: vimage_buffer_fill_argb8888 (unknown flags, "quirk" checks).
     (void)flags;
 
+    if (dest->width <= INT_MAX / 4 && dest->height <= INT_MAX && dest->rowBytes <= INT_MAX &&
+        DA_TRY(fill_argb, dest->data, (int)dest->rowBytes, (int)dest->width, (int)dest->height, color))
+        return kvImageNoError;
     uint8_t* row = (uint8_t*)dest->data;
     for (vImagePixelCount y = 0; y < dest->height; y++, row += dest->rowBytes) {
         for (vImagePixelCount x = 0; x < dest->width; x++) {
@@ -279,7 +278,29 @@ vImage_Error vImagePermuteChannels_ARGB8888(
     const uint8_t permuteMap[4],
     vImage_Flags flags
 ) {
-    // Not implemented. Report that instead of claiming the pixels were permuted.
+#if defined(DARLING_ACCELERATE_BACKENDS) && defined(__x86_64__)
+    if (!src || !dest || !permuteMap) return kvImageNullPointerArgument;
+    if (src->width != dest->width || src->height != dest->height)
+        return kvImageInvalidParameter;
+    if (flags & ~(kvImageDoNotTile)) return kvImageUnsupportedConversion;
+    for (int i = 0; i < 4; ++i)
+        if (permuteMap[i] > 3) return kvImageInvalidParameter;
+    if (!src->width || !src->height) return kvImageNoError;
+    if (!src->data || !dest->data) return kvImageNullPointerArgument;
+    if (src->width > INT_MAX / 4 || src->height > INT_MAX ||
+        src->rowBytes > INT_MAX || dest->rowBytes > INT_MAX ||
+        src->rowBytes < src->width * 4 || dest->rowBytes < dest->width * 4 ||
+        src->rowBytes > SIZE_MAX / src->height || dest->rowBytes > SIZE_MAX / dest->height)
+        return kvImageInvalidRowBytes;
+    // libyuv's in-place/overlap rules are not yet qualified. Refuse overlap.
+    uintptr_t a = (uintptr_t)src->data, b = (uintptr_t)dest->data;
+    size_t an = src->rowBytes * src->height, bn = dest->rowBytes * dest->height;
+    if ((a <= b && b - a < an) || (b < a && a - b < bn))
+        return kvImageUnsupportedConversion;
+    if (DA_TRY(permute_argb, src->data, (int)src->rowBytes, dest->data, (int)dest->rowBytes,
+               (int)src->width, (int)src->height, permuteMap))
+        return kvImageNoError;
+#endif
     return kvImageUnsupportedConversion;
 }
 
@@ -415,10 +436,10 @@ vImage_Error vImageScale_ARGB8888(
                     float w11 = col->wx * wy;
 
                     uint8_t *dst_pixel = dst_row + x * 4;
-                    dst_pixel[0] = clamp_u8(p00[0] * w00 + p10[0] * w10 + p01[0] * w01 + p11[0] * w11);
-                    dst_pixel[1] = clamp_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
-                    dst_pixel[2] = clamp_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
-                    dst_pixel[3] = clamp_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
+                    dst_pixel[0] = clamp_round_u8(p00[0] * w00 + p10[0] * w10 + p01[0] * w01 + p11[0] * w11);
+                    dst_pixel[1] = clamp_round_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
+                    dst_pixel[2] = clamp_round_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
+                    dst_pixel[3] = clamp_round_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
                 }
             }
         } else {
@@ -457,9 +478,9 @@ vImage_Error vImageScale_ARGB8888(
                     float w11 = col->wx * wy;
 
                     uint8_t *dst_pixel = dst_row + x * 4;
-                    dst_pixel[1] = clamp_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
-                    dst_pixel[2] = clamp_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
-                    dst_pixel[3] = clamp_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
+                    dst_pixel[1] = clamp_round_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
+                    dst_pixel[2] = clamp_round_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
+                    dst_pixel[3] = clamp_round_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
                 }
             }
         }
@@ -517,11 +538,11 @@ vImage_Error vImageScale_ARGB8888(
 
                 uint8_t *dst_pixel = dst_row + x * 4;
                 if (!(flags & kvImageLeaveAlphaUnchanged)) {
-                    dst_pixel[0] = clamp_u8(p00[0] * w00 + p10[0] * w10 + p01[0] * w01 + p11[0] * w11);
+                    dst_pixel[0] = clamp_round_u8(p00[0] * w00 + p10[0] * w10 + p01[0] * w01 + p11[0] * w11);
                 }
-                dst_pixel[1] = clamp_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
-                dst_pixel[2] = clamp_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
-                dst_pixel[3] = clamp_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
+                dst_pixel[1] = clamp_round_u8(p00[1] * w00 + p10[1] * w10 + p01[1] * w01 + p11[1] * w11);
+                dst_pixel[2] = clamp_round_u8(p00[2] * w00 + p10[2] * w10 + p01[2] * w01 + p11[2] * w11);
+                dst_pixel[3] = clamp_round_u8(p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11);
             }
         }
     }

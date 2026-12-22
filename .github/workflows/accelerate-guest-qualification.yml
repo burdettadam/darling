@@ -1,0 +1,72 @@
+name: Accelerate managed guest qualification
+on:
+  push:
+    branches: [work/accelerate-consolidation]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: accelerate-guest-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  guest:
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/accelerate-consolidation' &&
+      (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci accelerate-guest]'))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare the disposable CLI runner
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs libheif-dev libpipewire-0.3-dev dbus-daemon libdbus-1-dev libopenblas0-pthread liblapacke libyuv0
+          if (( $(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}') < 80 * 1024 * 1024 )); then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          git lfs install --local
+      - name: Initialize and verify the pinned submodules
+        run: |
+          set -euo pipefail
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --recursive --depth 1 --jobs 4
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          git submodule status --recursive | tee "$RUNNER_TEMP/accelerate-submodules.txt"
+          if grep -E '^[-+U]' "$RUNNER_TEMP/accelerate-submodules.txt"; then exit 1; fi
+      - name: Install project build dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/accelerate-dependencies"
+          cd "$RUNNER_TEMP/accelerate-dependencies"
+          sudo mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          sudo apt-get install -y --no-install-recommends --no-remove binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
+      - name: Configure and build selected Accelerate and guest
+        run: |
+          set -euo pipefail
+          cmake -S . -B "$RUNNER_TEMP/accelerate-build" -G Ninja \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli,gui_frameworks,gui_stubs -DDARLING_ARCHS=x86_64 \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
+            -DDARLING_ACCELERATE_BACKENDS=ON -DSWIFT_TOOLCHAIN=OFF -DENABLE_PIPEWIRE=ON -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+            -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+          # Fail early if target selection omits the native provider companion.
+          cmake --build "$RUNNER_TEMP/accelerate-build" --target darling-accelerate-elf --parallel 4
+          cmake --build "$RUNNER_TEMP/accelerate-build" --parallel 4 -- -k 5 >"$RUNNER_TEMP/build.log" 2>&1 || { grep -E "FAILED:|error:|undefined symbols" "$RUNNER_TEMP/build.log" | tail -50; exit 1; }
+          sudo cmake --install "$RUNNER_TEMP/accelerate-build" --verbose >"$RUNNER_TEMP/install.log" || { tail -50 "$RUNNER_TEMP/install.log"; exit 1; }
+          stat /usr/libexec/darling/lib/libdarling-accelerate.so /usr/libexec/darling/System/Library/Frameworks/Accelerate.framework/Accelerate
+      - name: Compile PocketFFT for the additional Mach-O slices
+        run: python3 tools/accelerate/qualify-slices.py "$RUNNER_TEMP/accelerate-build"
+      - name: Verify actual system numerical backends
+        run: tools/accelerate/qualify-host.sh
+      - name: Run selected guest Accelerate suites
+        run: tools/accelerate/qualify-guest.sh "$RUNNER_TEMP/accelerate-build"
+      - name: Stop the disposable guest
+        if: always()
+        run: |
+          if command -v darling >/dev/null; then timeout -s KILL 30 darling shutdown || true; fi

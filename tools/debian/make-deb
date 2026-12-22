@@ -51,6 +51,7 @@ esac
 # would quietly fall back to the default set instead.
 debuild --preserve-envvar 'CCACHE_*' --preserve-envvar 'DARLING_SUDO_*' \
         --preserve-envvar DARLING_DEB_ARCHS \
+        --preserve-envvar DARLING_ACCELERATE_BACKENDS \
         --preserve-envvar DARLING_BUILD_COMPONENTS \
         --preserve-envvar DARLING_BUILD_TYPE \
         --preserve-envvar DARLING_PREBUILT_TREES \
