@@ -1,0 +1,116 @@
+name: Darling component compiler cache benchmark
+on:
+  push:
+    branches: [work/ci-component-cache-bench]
+permissions:
+  contents: read
+jobs:
+  component-cache:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - component: icu
+            targets: icucore
+          - component: libcxx
+            targets: cxx_obj cxx_static
+          - component: linker
+            targets: x86_64-apple-darwin20-ld
+    runs-on: ubuntu-26.04
+    timeout-minutes: 70
+    env:
+      COMPONENT: ${{ matrix.component }}
+      COMPONENT_TARGETS: ${{ matrix.targets }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Test exact object reset boundaries
+        run: python3 -I -B tools/upstream-sudo/tests/component-cache-objects.py
+      - name: Prepare full parent build dependencies and pinned sources
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends \
+            clang llvm cmake make ninja-build libssl-dev unzip file git-lfs \
+            devscripts equivs debhelper automake xdg-user-dirs ccache
+          git lfs install --local
+          (
+            python3 tools/configure-submodule-remotes.py
+            git submodule update --init --recursive --depth=1 --jobs="$(nproc)"
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+          ) >"$RUNNER_TEMP/parent-sources.log" 2>&1 &
+          source_pid=$!
+          (
+            mkdir "$RUNNER_TEMP/parent-build-deps"
+            cd "$RUNNER_TEMP/parent-build-deps"
+            sudo -n mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+            sudo -n apt-get install -y --no-install-recommends --no-remove \
+              binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev \
+              libboost-thread-dev libboost-regex-dev libboost-program-options-dev \
+              libopenblas0-pthread liblapacke libyuv0
+          ) >"$RUNNER_TEMP/parent-packages.log" 2>&1 &
+          deps_pid=$!
+          source_status=0
+          deps_status=0
+          wait "$source_pid" || source_status=$?
+          wait "$deps_pid" || deps_status=$?
+          tail -n 30 "$RUNNER_TEMP/parent-sources.log"
+          tail -n 30 "$RUNNER_TEMP/parent-packages.log"
+          (( source_status == 0 && deps_status == 0 ))
+          git submodule status --recursive >"$RUNNER_TEMP/parent-gitlinks"
+          python3 - "$RUNNER_TEMP/parent-gitlinks" <<'PY'
+          from pathlib import Path
+          import sys
+          rows = Path(sys.argv[1]).read_text().splitlines()
+          assert rows and all(row.startswith(' ') for row in rows)
+          PY
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Compare uncached, cold and warm compilation of the exact component
+        run: |
+          set -euo pipefail
+          read -ra targets <<< "$COMPONENT_TARGETS"
+          target_list=$(IFS=';'; echo "${targets[*]}")
+          build=$(mktemp -d "$RUNNER_TEMP/component-build.XXXXXX")
+          export CCACHE_DIR="$RUNNER_TEMP/component-ccache-$COMPONENT"
+          export CCACHE_CONFIGPATH="$RUNNER_TEMP/component-ccache-$COMPONENT.conf"
+          mkdir "$CCACHE_DIR"
+          printf '%s\n' 'compiler_check = content' 'direct_mode = false' 'compression = true' \
+            'hard_link = false' 'file_clone = false' 'sloppiness =' 'max_size = 1G' > "$CCACHE_CONFIGPATH"
+          env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
+            cmake -S "$GITHUB_WORKSPACE" -B "$build" -G Ninja \
+              -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
+              -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
+              -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+              -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON -DCMAKE_RULE_MESSAGES=OFF \
+              -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
+              -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DBURDETTIE_CI_CORE_OPT=component-cache \
+              -DBURDETTIE_CI_CORE_CACHE="$CCACHE_CONFIGPATH" \
+              -DBURDETTIE_CI_COMPONENT_CACHE_TARGETS="$target_list"
+          # Populate dependencies once. Never compare a first-ever target closure
+          # to a warm subset. Every measured trial resets exactly the same objects.
+          CCACHE_DISABLE=1 cmake --build "$build" --parallel 4 --target "${targets[@]}"
+          receipt="$RUNNER_TEMP/$COMPONENT-objects.json"
+          for trial in uncached cold warm; do
+            python3 -I -B tools/upstream-sudo/component-cache-objects.py snapshot-reset \
+              --build "$build" --receipt "$receipt" --targets "${targets[@]}"
+            ccache --zero-stats
+            if [[ "$trial" == cold ]]; then ccache --clear; fi
+            start=$(date +%s%N)
+            if [[ "$trial" == uncached ]]; then
+              CCACHE_DISABLE=1 cmake --build "$build" --parallel 4 --target "${targets[@]}"
+            else
+              cmake --build "$build" --parallel 4 --target "${targets[@]}"
+            fi
+            printf 'CI_COMPONENT_CACHE component=%s trial=%s build_ns=%s\n' "$COMPONENT" "$trial" "$(( $(date +%s%N)-start ))"
+            ccache --show-stats
+            python3 -I -B tools/upstream-sudo/component-cache-objects.py verify \
+              --build "$build" --receipt "$receipt" --targets "${targets[@]}"
+          done
+          echo 'Matched target object bytes verified; no installed runtime or guest qualification claimed.'
