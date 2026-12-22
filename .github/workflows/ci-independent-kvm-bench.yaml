@@ -1,0 +1,87 @@
+name: Independent hosted KVM boot benchmark
+on:
+  push:
+    branches: [work/ci-independent-kvm-bench]
+permissions:
+  contents: read
+jobs:
+  boot:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - lane: serial
+            boots: 2
+          - lane: split-a
+            boots: 1
+          - lane: split-b
+            boots: 1
+    env:
+      LANE: ${{ matrix.lane }}
+      BOOTS: ${{ matrix.boots }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare verified pinned kernel and ordinary-user KVM
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          echo "CI_KVM_LANE_START lane=$LANE epoch_ns=$(date +%s%N)"
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends qemu-system-x86 busybox-static cpio acl gnupg gpgv curl
+          bash tools/upstream-sudo/ci-kvm-ready.sh
+          mkdir -m 700 "$RUNNER_TEMP/kvm-bench"
+          python3 -I -B - "$RUNNER_TEMP/kvm-bench" <<'PY'
+          import importlib.util, json, sys
+          from pathlib import Path
+          here = Path.cwd() / 'tools/upstream-sudo/erofs-backing'
+          spec = importlib.util.spec_from_file_location('verified_kernel', here / 'vm-run.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          pins = json.loads((here / 'vm-kernel.json').read_text())
+          # The inert initramfs uses only built-in kernel facilities, not modules.
+          pins['kernel']['artifacts'] = [item for item in pins['kernel']['artifacts']
+                                         if item['name'] == 'kernel-image.deb']
+          assert len(pins['kernel']['artifacts']) == 1
+          work = Path(sys.argv[1])
+          commands = module.Commands(work)
+          result = module.download_families(work, commands, pins, ['kernel'])
+          (work / 'verification.json').write_text(json.dumps(result))
+          (work / 'release').write_text(pins['kernel']['release'])
+          PY
+          work="$RUNNER_TEMP/kvm-bench"
+          dpkg-deb -x "$work/downloads/kernel-image.deb" "$work/extracted"
+          test -s "$work/extracted/boot/vmlinuz-$(cat "$work/release")"
+      - name: Boot fresh independent nonce-bound inert guests
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/kvm-bench"
+          kernel="$work/extracted/boot/vmlinuz-$(cat "$work/release")"
+          for ((i=1; i<=BOOTS; i++)); do
+            start=$(date +%s%N)
+            root=$(mktemp -d "$work/guest.XXXXXX")
+            nonce=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
+            mkdir "$root/dev" "$root/bin"
+            cp /usr/bin/busybox "$root/bin/busybox"
+            sudo -n mknod -m 600 "$root/dev/console" c 5 1
+            printf '#!/bin/busybox sh\nexec >/dev/console 2>&1\n/bin/busybox printf "\\nCI_KVM_GUEST=%s\\n"\n/bin/busybox sleep 1\n/bin/busybox poweroff -f\n' "$nonce" > "$root/init"
+            chmod 755 "$root/init"
+            (cd "$root" && find . -print0 | cpio --null -o --format=newc --owner=0:0) > "$work/initrd-$i"
+            # Hosted device ACL can reset after an earlier QEMU process exits.
+            bash tools/upstream-sudo/ci-kvm-ready.sh
+            timeout -s KILL 90 qemu-system-x86_64 -machine q35,accel=kvm -cpu host -smp 2 -m 1024 \
+              -kernel "$kernel" -initrd "$work/initrd-$i" -append 'console=ttyS0 quiet loglevel=0 rdinit=/init panic=1' \
+              -nic none -display none -monitor none -serial "file:$work/serial-$i" -no-reboot
+            if ! tr -d '\r' < "$work/serial-$i" | grep -Fx "CI_KVM_GUEST=$nonce"; then
+              tail -c 16384 "$work/serial-$i"
+              exit 1
+            fi
+            printf 'CI_KVM_BOOT lane=%s trial=%s ns=%s\n' "$LANE" "$i" "$(( $(date +%s%N)-start ))"
+          done
+          echo "CI_KVM_LANE_END lane=$LANE epoch_ns=$(date +%s%N)"
+          echo 'Independent KVM boot timing only; no Darling runtime qualification claimed.'
