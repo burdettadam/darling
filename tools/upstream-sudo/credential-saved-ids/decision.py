@@ -29,6 +29,7 @@ ROOT_SOURCES = {
     PRODUCER, DIRECTORY + 'inputs.py', DIRECTORY + 'APPROVED-DEVELOPMENT.md', DIRECTORY + 'credential-saved-ids.c',
     DIRECTORY + 'CMakeLists.txt', DIRECTORY + 'README.md',
     'tools/upstream-sudo/run-privilege-contracts.sh', 'tools/upstream-sudo/darling-clang',
+    'tools/upstream-sudo/credential-entry-metadata.py',
     'tools/upstream-sudo/contracts/run-contract.sh', 'tools/upstream-sudo/ordinary-ipc/build.sh',
 }
 EMULATION = 'darling/src/libsystem_kernel/emulation/'

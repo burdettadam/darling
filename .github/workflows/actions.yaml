@@ -108,6 +108,7 @@ jobs:
           # ownership receipt contract before starting the complete build.
           # These tests do not execute Darling or qualify a guest gate.
           timeout -s KILL 90 python3 -I -B tools/upstream-sudo/tests/acceptance.py </dev/null
+          timeout -s KILL 30 python3 -I -B tools/upstream-sudo/tests/credential-entry-metadata.py </dev/null
           timeout -s KILL 60 python3 -I -B tools/upstream-sudo/tests/pam-policy.py </dev/null
           timeout -s KILL 90 python3 -I -B tools/upstream-sudo/pam-contracts/test-inputs.py </dev/null
           # The stopped-prefix transaction now seals a guest declaration catalog.

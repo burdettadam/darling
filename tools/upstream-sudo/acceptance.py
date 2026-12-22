@@ -415,6 +415,11 @@ PHASE_EXTRA_OUTPUTS = {
         "results/credential-fork-boundary.status",
         "privilege-contracts/results/credential-fork-boundary.json",
         "privilege-contracts/results/credential-fork-boundary.xml",
+        # Only a read-only observation; never a substitute for execution.
+        "privilege-contracts/results/credential-entry-paths.txt",
+        "privilege-contracts/logs/credential-entry-stat.log",
+        "privilege-contracts/logs/credential-entry-stat-stderr.log",
+        "privilege-contracts/results/credential-entry-metadata.json",
         "privilege-contracts/logs/credential-fork-boundary.log",
         "privilege-contracts/results/credential-saved-id-review.json",
         "results/credential-saved-id-review.status",
