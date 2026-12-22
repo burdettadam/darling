@@ -8,6 +8,7 @@ ulimit -c 0
 [[ ${GITHUB_REPOSITORY:-} == burdettadam/darling ]]
 case ${GITHUB_REF:-} in
     refs/heads/integration/sudo-replacement|refs/heads/test/sudo-milestones-2-6|refs/heads/work/sudo-managed-exec) ;;
+    refs/heads/work/ci-architecture-bench) [[ ${GITHUB_EVENT_NAME:-} == push || ${GITHUB_EVENT_NAME:-} == workflow_dispatch ]] ;;
     refs/heads/work/sudo-xar-integration) [[ "${GITHUB_EVENT_NAME:-}" == push ]] ;;
     refs/heads/work/credential-consolidation|refs/heads/work/accelerate-consolidation) [[ "${GITHUB_EVENT_NAME:-}" == push || "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]] ;;
     *) printf 'Use an authorized fork integration branch\n' >&2; exit 1 ;;
@@ -17,6 +18,19 @@ esac
 : "${DARLING_SRC:?Set the checked-out integration source}"
 : "${SUDO_DARLING_EXPERIMENT:?Set an isolated runner work directory}"
 [[ $(git -C "$DARLING_SRC" rev-parse HEAD) == "$GITHUB_SHA" ]]
+
+# Candidate profiles are restricted to the explicit benchmark branch.
+profile=${DARLING_INTEGRATION_PROFILE:-make-serial}
+case "$profile" in
+    make-serial) generator='Unix Makefiles'; prefetch=0 ;;
+    ninja-serial) generator=Ninja; prefetch=0 ;;
+    ninja-prefetch) generator=Ninja; prefetch=1 ;;
+    *) printf 'Invalid integration benchmark profile: %s\n' "$profile" >&2; exit 1 ;;
+esac
+if [[ "$profile" != make-serial ]]; then
+    [[ "$GITHUB_REF" == refs/heads/work/ci-architecture-bench ]]
+fi
+printf 'CI_INTEGRATION_PROFILE=%s generator=%s prefetch=%s\n' "$profile" "$generator" "$prefetch"
 
 recipe="$DARLING_SRC/tools/upstream-sudo"
 work=$SUDO_DARLING_EXPERIMENT
@@ -58,10 +72,11 @@ for installed in "$DARLING_LAUNCHER" /usr/bin/darlingserver "$DARLING_ROOT"; do
 done
 
 run_logged() {
-    local label=$1 status=0
+    local label=$1 status=0 start=$SECONDS
     shift
     printf '\nRunning %s\n' "$label"
     "$@" >"$work/logs/$label.log" 2>&1 || status=$?
+    printf 'CI_BUILD_PHASE profile=%s phase=%s seconds=%s status=%s\n' "$profile" "$label" "$((SECONDS - start))" "$status"
     case "$label" in
         saved-id-source-preflight|darling-ctest|sudo-recipe-ctest)
             # Keep every test result visible, including previously failing
@@ -96,6 +111,16 @@ PY_DIAGNOSTICS
     return "$status"
 }
 
+[[ ! -e "$build" && ! -e "$SUDO_SRC" && ! -e "$BUILD_DIR" && ! -e "$STAGE_DIR" ]]
+fetch_sudo_source() (
+    set -e
+    git init "$SUDO_SRC"
+    git -C "$SUDO_SRC" remote add origin https://github.com/sudo-project/sudo.git
+    run_logged sudo-source git -C "$SUDO_SRC" fetch --no-tags --depth=1 origin "$sudo_commit"
+    git -C "$SUDO_SRC" checkout --detach FETCH_HEAD
+    [[ $(git -C "$SUDO_SRC" rev-parse HEAD) == "$sudo_commit" ]]
+)
+
 # Only the source worker writes the checkout. Package tools use the
 # root control file and work outside the source tree. Join both workers
 # before verifying revisions, including when either worker fails.
@@ -121,13 +146,22 @@ install_build_dependencies() (
 )
 install_build_dependencies &
 packages_pid=$!
+sudo_source_pid=
+if (( prefetch )); then
+    fetch_sudo_source &
+    sudo_source_pid=$!
+fi
 
 source_status=0
 package_status=0
 wait "$sources_pid" || source_status=$?
 wait "$packages_pid" || package_status=$?
-printf 'Source checkout status=%s, dependency status=%s\n' "$source_status" "$package_status"
-(( source_status == 0 && package_status == 0 ))
+sudo_source_status=0
+if [[ -n "$sudo_source_pid" ]]; then
+    wait "$sudo_source_pid" || sudo_source_status=$?
+fi
+printf 'Source checkout status=%s, dependency status=%s, sudo prefetch status=%s\n' "$source_status" "$package_status" "$sudo_source_status"
+(( source_status == 0 && package_status == 0 && sudo_source_status == 0 ))
 sudo -n apt-get clean
 git -C "$DARLING_SRC" submodule status --recursive >"$work/results/submodules.txt"
 python3 - "$work/results/submodules.txt" <<'PY'
@@ -151,7 +185,7 @@ run_logged saved-id-source-preflight timeout -s KILL 60 python3 -I -B \
     "$recipe/credential-saved-ids/decision.py" \
     --source-root "$DARLING_SRC" --source-sha "$GITHUB_SHA"
 
-[[ ! -e "$build" && ! -e "$SUDO_SRC" && ! -e "$BUILD_DIR" && ! -e "$STAGE_DIR" ]]
+[[ ! -e "$build" && ! -e "$BUILD_DIR" && ! -e "$STAGE_DIR" ]]
 # The CFM checks compare emitted words with the pinned Darwin assembler.
 # Keep its tools outside the CLI prefix and off the guest build's PATH.
 ppc_tools="$work/ppc-tools"
@@ -159,7 +193,7 @@ run_logged host-assembler env PPC_TC_PREFIX="$ppc_tools" PPC_TC_WORK="$work/ppc-
     PPC_TC_JOBS="$JOBS" bash "$DARLING_SRC/tools/ppc-toolchain/build.sh" cctools
 [[ -x "$ppc_tools/bin/powerpc-apple-darwin8-as" ]]
 run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
-    cmake -S "$DARLING_SRC" -B "$build" -G 'Unix Makefiles' \
+    cmake -S "$DARLING_SRC" -B "$build" -G "$generator" \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DMACFORK_BUILD_REZ=ON \
@@ -186,10 +220,9 @@ run_logged darling-ctest env DARLING_PPC_TOOLCHAIN="$ppc_tools" \
     --output-junit "$work/results/darling-ctest.xml" || core_status=$?
 printf '%s\n' "$core_status" >"$work/results/darling-ctest.status"
 
-git init "$SUDO_SRC"
-git -C "$SUDO_SRC" remote add origin https://github.com/sudo-project/sudo.git
-run_logged sudo-source git -C "$SUDO_SRC" fetch --no-tags --depth=1 origin "$sudo_commit"
-git -C "$SUDO_SRC" checkout --detach FETCH_HEAD
+if (( ! prefetch )); then
+    fetch_sudo_source
+fi
 [[ $(git -C "$SUDO_SRC" rev-parse HEAD) == "$sudo_commit" ]]
 python3 "$recipe/manifest.py" create --darling-source "$DARLING_SRC" \
     --sudo-source "$SUDO_SRC" --prefix "$DARLING_PREFIX" \
