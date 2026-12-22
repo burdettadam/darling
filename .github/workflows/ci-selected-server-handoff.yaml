@@ -1,0 +1,127 @@
+name: Fresh selected Server link proof artifact qualification
+on:
+  push:
+    branches: [work/ci-selected-server-handoff]
+permissions:
+  contents: read
+jobs:
+  producer:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test regular-only archive boundaries
+        run: python3 -I -B tools/upstream-sudo/tests/server-handoff.py
+      - name: Prepare exact native source and identical build toolchain
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          source tools/upstream-sudo/ci-host-apt.sh
+          ci_host_apt_fetch update
+          ci_host_apt_install -y --no-install-recommends install git-lfs
+          (
+            export GIT_LFS_SKIP_SMUDGE=1
+            python3 tools/configure-submodule-remotes.py
+            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+            unset GIT_LFS_SKIP_SMUDGE
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+            pins=$(git submodule status --recursive)
+            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+            git diff --exit-code
+            git diff --cached --exit-code
+          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
+          source_pid=$!
+          (
+            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
+              libjitterentropy3-dev gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
+            dpkg-checkbuilddeps debian/control
+          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
+          deps_pid=$!
+          status=0
+          wait "$source_pid" || status=1
+          wait "$deps_pid" || status=1
+          tail -n 30 "$RUNNER_TEMP/sources.log"
+          tail -n 30 "$RUNNER_TEMP/deps.log"
+          (( status == 0 ))
+      - name: Build actual native Server and retain complete source and link proof
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -m 700 "$work"
+          started=$SECONDS
+          timeout -s KILL 920 python3 -I -B tools/upstream-sudo/server-startup/build.py \
+            --checkout "$GITHUB_WORKSPACE" --work "$work/server-startup-build" \
+            --output "$work/server-startup" --initial-macho --selected-fork
+          echo "CI_SERVER_HANDOFF fresh_build_seconds=$((SECONDS - started))"
+          python3 -I -B tools/upstream-sudo/ci-server-handoff.py package \
+            --work "$work" --archive "$RUNNER_TEMP/server-proof.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: selected-server-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/server-proof.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+  consumer:
+    needs: producer
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lane: [one, two]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: selected-server-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/server-artifact
+      - name: Prepare exact native source and identical build toolchain
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          source tools/upstream-sudo/ci-host-apt.sh
+          ci_host_apt_fetch update
+          ci_host_apt_install -y --no-install-recommends install git-lfs
+          (
+            export GIT_LFS_SKIP_SMUDGE=1
+            python3 tools/configure-submodule-remotes.py
+            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+            unset GIT_LFS_SKIP_SMUDGE
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+            pins=$(git submodule status --recursive)
+            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+            git diff --exit-code
+            git diff --cached --exit-code
+          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
+          source_pid=$!
+          (
+            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
+              libjitterentropy3-dev gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
+            dpkg-checkbuilddeps debian/control
+          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
+          deps_pid=$!
+          status=0
+          wait "$source_pid" || status=1
+          wait "$deps_pid" || status=1
+          tail -n 30 "$RUNNER_TEMP/sources.log"
+          tail -n 30 "$RUNNER_TEMP/deps.log"
+          (( status == 0 ))
+      - name: Repeat production source, tool, system inputs and ELF link inspections
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/ci-server-handoff.py restore \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --archive "$RUNNER_TEMP/server-artifact/server-proof.tar.gz"
+          echo 'Fresh native build verification repeated; no guest acceptance is claimed.'
