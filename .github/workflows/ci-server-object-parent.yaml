@@ -1,0 +1,93 @@
+name: DarlingServer parent build object reuse qualification
+on:
+  push:
+    branches: [work/ci-server-object-integration]
+permissions:
+  contents: read
+jobs:
+  parent-tests:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare full parent build dependencies and pinned sources
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends \
+            clang llvm cmake make ninja-build libssl-dev unzip file git-lfs \
+            devscripts equivs debhelper automake xdg-user-dirs
+          git lfs install --local
+          (
+            python3 tools/configure-submodule-remotes.py
+            git submodule update --init --recursive --depth=1 --jobs="$(nproc)"
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+          ) >"$RUNNER_TEMP/parent-sources.log" 2>&1 &
+          source_pid=$!
+          (
+            mkdir "$RUNNER_TEMP/parent-build-deps"
+            cd "$RUNNER_TEMP/parent-build-deps"
+            sudo -n mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+            sudo -n apt-get install -y --no-install-recommends --no-remove \
+              binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev \
+              libboost-thread-dev libboost-regex-dev libboost-program-options-dev \
+              libopenblas0-pthread liblapacke libyuv0
+          ) >"$RUNNER_TEMP/parent-packages.log" 2>&1 &
+          deps_pid=$!
+          source_status=0
+          deps_status=0
+          wait "$source_pid" || source_status=$?
+          wait "$deps_pid" || deps_status=$?
+          tail -n 30 "$RUNNER_TEMP/parent-sources.log"
+          tail -n 30 "$RUNNER_TEMP/parent-packages.log"
+          (( source_status == 0 && deps_status == 0 ))
+          git submodule status --recursive >"$RUNNER_TEMP/parent-gitlinks"
+          python3 - "$RUNNER_TEMP/parent-gitlinks" <<'PY'
+          from pathlib import Path
+          import sys
+          rows = Path(sys.argv[1]).read_text().splitlines()
+          assert rows and all(row.startswith(' ') for row in rows)
+          PY
+          [[ "$(git -C src/external/darlingserver rev-parse HEAD)" == e553394b36154db945fd48202db2c9472796ab89 ]]
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Qualify actual parent CMake message-test targets under both generators
+        run: |
+          set -euo pipefail
+          topics=(message_recv message_recv_reuse message_send message_send_stall message_direct_send message_credentials)
+          targets=()
+          for topic in "${topics[@]}"; do targets+=(dserver_"$topic"_test); done
+          pattern='^darlingserver_message_(recv|recv_reuse|send|send_stall|direct_send|credentials)$'
+          for generator in 'Unix Makefiles' Ninja; do
+            build=$(mktemp -d "$RUNNER_TEMP/parent-message.XXXXXX")
+            env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
+              cmake -S "$GITHUB_WORKSPACE" -B "$build" -G "$generator" \
+                -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
+                -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
+                -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+                -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON -DCMAKE_RULE_MESSAGES=OFF \
+                -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
+                -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+            grep -Fx 'DSERVER_MESSAGE_TEST_OBJECT_REUSE:BOOL=ON' "$build/CMakeCache.txt"
+            python3 - "$build/compile_commands.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          rows = json.loads(Path(sys.argv[1]).read_text())
+          selected = [row for row in rows if ('dserver_message_test_objects.dir' in row['command'] or
+                      any(f'dserver_{topic}_test.dir' in row['command'] for topic in
+                      ('message_recv','message_recv_reuse','message_send','message_send_stall','message_direct_send','message_credentials')))]
+          assert len(selected) == 8, len(selected)
+          print('Parent compile database: 8 exact compile entries for six message tests')
+          PY
+            start=$(date +%s%N)
+            cmake --build "$build" --parallel 2 --target "${targets[@]}"
+            printf 'CI_PARENT_OBJECTS generator=%s build_ns=%s\n' "$generator" "$(( $(date +%s%N)-start ))"
+            ctest --test-dir "$build" -N -R "$pattern" | grep -E '^Total Tests: 6$'
+            ctest --test-dir "$build" -R "$pattern" --no-tests=error --output-on-failure --timeout 35 -j 2
+          done
