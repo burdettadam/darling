@@ -37,36 +37,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate bounded build diagnostics before the source build
+      - name: Validate independent native preflight controls before dependency setup
+        id: native_before
         run: |
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
-          timeout -s KILL 30 python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py </dev/null
-
-      - name: Validate native fork controller before the source build
-        id: boundary_controls
-        run: |
-          set -euo pipefail
-          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
-          # Actual native fork/socket/ptrace controls; no Darling guest, mock
-          # replacement, global ptrace-policy change, or skipped prerequisite.
-          timeout -s KILL 60 python3 -B tools/upstream-sudo/credential-boundaries/tests.py </dev/null
-
-      - name: Validate lifecycle result controls before the source build
-        id: lifecycle_controls
-        run: |
-          set -euo pipefail
-          timeout -s KILL 60 python3 -B tools/upstream-sudo/lifecycle/tests.py </dev/null
-
-      - name: Validate native package isolation before the source build
-        id: package_isolation_controls
-        run: |
-          set -euo pipefail
-          timeout -s KILL 60 python3 -B tools/upstream-sudo/package-isolation/tests.py </dev/null
-          # Fixed read-only dpkg query in a separate root and PID namespace.
-          # No package install, maintainer script, guest or lifecycle gate runs.
-          timeout -s KILL 180 python3 -B tools/upstream-sudo/package-isolation/run.py \
-            --work "$RUNNER_TEMP/package-isolation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+          python3 -I -B tools/upstream-sudo/tests/native-preflight.py
+          python3 -I -B tools/upstream-sudo/ci-native-preflight.py --phase before --workers 2 \
+            --work "$RUNNER_TEMP/ci-native-before-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --isolation-work "$RUNNER_TEMP/package-isolation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --github-output "$GITHUB_OUTPUT"
 
       - name: Prepare the disposable source-build runner
         run: |
@@ -91,31 +71,14 @@ jobs:
             printf 'DARLING_SRC=%s\n' "$GITHUB_WORKSPACE"
           } >> "$GITHUB_ENV"
 
-      - name: Validate native ownership receipts before the source build
-        id: ownership_controls
+      - name: Validate independent native ownership and acceptance controls after dependency setup
+        id: native_after
         run: |
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
-          # Checks native fixture receipts only; no guest or privilege gate.
-          timeout -s KILL 120 python3 -I -B tools/upstream-sudo/ownership-persistence/tests.py </dev/null
-
-      - name: Validate acceptance ledger and PAM fixtures before the source build
-        id: acceptance_controls
-        run: |
-          set -euo pipefail
-          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
-          # Cross-suite synthetic controls must agree with the current native
-          # ownership receipt contract before starting the complete build.
-          # These tests do not execute Darling or qualify a guest gate.
-          timeout -s KILL 90 python3 -I -B tools/upstream-sudo/tests/acceptance.py </dev/null
-          timeout -s KILL 30 python3 -I -B tools/upstream-sudo/tests/credential-entry-metadata.py </dev/null
-          timeout -s KILL 60 python3 -I -B tools/upstream-sudo/tests/pam-policy.py </dev/null
-          timeout -s KILL 90 python3 -I -B tools/upstream-sudo/pam-contracts/test-inputs.py </dev/null
-          # The stopped-prefix transaction now seals a guest declaration catalog.
-          # Exercise preparation, mutation refusal, exact restore and native-only
-          # receipt scope before compiling; this never qualifies guest PAM.
-          timeout -s KILL 90 python3 -I -B tools/upstream-sudo/pam-contracts/test-install.py </dev/null
-          timeout -s KILL 30 python3 -I -B tools/host-llvm-toolchain/test-qualify-built-archives.py </dev/null
+          python3 -I -B tools/upstream-sudo/ci-native-preflight.py --phase after --workers 2 \
+            --work "$RUNNER_TEMP/ci-native-after-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --github-output "$GITHUB_OUTPUT"
 
       - name: Verify saved-ID development source bindings before the source build
         id: saved_id_preflight
@@ -238,12 +201,12 @@ jobs:
       - name: Report qualification boundaries and retained diagnostics
         if: always()
         env:
-          BOUNDARY_CONTROLS_OUTCOME: ${{ steps.boundary_controls.outcome }}
-          LIFECYCLE_CONTROLS_OUTCOME: ${{ steps.lifecycle_controls.outcome }}
-          OWNERSHIP_CONTROLS_OUTCOME: ${{ steps.ownership_controls.outcome }}
-          ACCEPTANCE_CONTROLS_OUTCOME: ${{ steps.acceptance_controls.outcome }}
+          BOUNDARY_CONTROLS_OUTCOME: ${{ steps.native_before.outputs.boundary || (steps.native_before.outcome == 'failure' && 'failure' || 'skipped') }}
+          LIFECYCLE_CONTROLS_OUTCOME: ${{ steps.native_before.outputs.lifecycle || (steps.native_before.outcome == 'failure' && 'failure' || 'skipped') }}
+          OWNERSHIP_CONTROLS_OUTCOME: ${{ steps.native_after.outputs.ownership || (steps.native_after.outcome == 'failure' && 'failure' || 'skipped') }}
+          ACCEPTANCE_CONTROLS_OUTCOME: ${{ steps.native_after.outputs.acceptance || (steps.native_after.outcome == 'failure' && 'failure' || 'skipped') }}
           SAVED_ID_PREFLIGHT_OUTCOME: ${{ steps.saved_id_preflight.outcome }}
-          PACKAGE_ISOLATION_OUTCOME: ${{ steps.package_isolation_controls.outcome }}
+          PACKAGE_ISOLATION_OUTCOME: ${{ steps.native_before.outputs.package_isolation || (steps.native_before.outcome == 'failure' && 'failure' || 'skipped') }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
           SUDO_OUTCOME: ${{ steps.sudo.outcome }}
