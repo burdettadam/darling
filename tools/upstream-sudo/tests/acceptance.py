@@ -102,6 +102,19 @@ class LedgerControls(unittest.TestCase):
                 self.write_cases(REQUIRED, problem)
                 self.assertEqual(self.gate()["status"], "failed")
 
+    def test_pam_entry_failure_keeps_unrun_transactions_visible(self):
+        names = ("guest-pam.entry", "guest-pam.password-pair", "guest-pam.password-lifecycle")
+        root = ET.Element("testsuite", tests="3", failures="1", skipped="2")
+        ET.SubElement(ET.SubElement(root, "testcase", name=names[0]), "failure")
+        for name in names[1:]:
+            ET.SubElement(ET.SubElement(root, "testcase", name=name, status="notrun"), "skipped")
+        ET.ElementTree(root).write(self.xml)
+        gate = ledger.inspect_gate(self.work, (*GATE[:4], names, 3))
+        self.assertEqual((gate["status"], gate["tests"], gate["skipped"]), ("failed", 3, 2))
+        self.assertIn("| FAILED | 3 | 2 |", ledger.markdown({
+            "source": SOURCE, "conclusion": "NOT_QUALIFIED", "gates": [gate], "publication": "",
+            "receipt": {"status": "passed"}}))
+
     def test_zero_tests_cannot_pass(self):
         self.write_cases(())
         self.assertEqual(self.gate()["status"], "failed")

@@ -677,6 +677,8 @@ def inspect_gate(work, requirement):
         failed.extend(xml_problems)
         names = [case.get("name", "") for case in cases]
         result["tests"] = len(cases)
+        result["skipped"] = sum(case.find("skipped") is not None or
+            case.get("status", "").lower() in ("notrun", "disabled", "skipped") for case in cases)
         result["evidence"][junit] = digest(path)
         if len(cases) < minimum:
             failed.append(f"incomplete suite: {len(cases)} cases, at least {minimum} required")
@@ -1115,11 +1117,11 @@ def markdown(report):
         "Declared target: x86_64 with Root launcher startup and an ordinary guest caller. "
         "Launcher mode needs its own runtime observation; overlay selection does not establish it. "
         "Rootless and NonRoot need separate qualification.", "",
-        "| Milestone | Required evidence | Result | Cases |",
-        "|---|---|---|---:|"]
+        "| Milestone | Required evidence | Result | Cases | Skipped |",
+        "|---|---|---|---:|---:|"]
     for gate in report["gates"]:
         lines.append(f"| {gate['milestone']} | {gate['gate']} | "
-                     f"{gate['status'].upper().replace('_', ' ')} | {gate['tests']} |")
+                     f"{gate['status'].upper().replace('_', ' ')} | {gate['tests']} | {gate.get('skipped', '—')} |")
     if report["receipt"]["status"] != "passed":
         lines += ["", "Source/runtime receipt failed validation."]
     lines += ["", "Missing, skipped, malformed or incomplete results cannot pass. "
