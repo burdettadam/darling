@@ -532,6 +532,35 @@ class BackingReceipts(unittest.TestCase):
             with self.assertRaises(ValueError):
                 backing.check_indexed_lower(self.runtime, self.prefix, self.guest, backing.INDEXED)
 
+    def test_indexed_directory_requires_read_only_root_parent_and_leaf_on_recheck(self):
+        # The persistent hard-link fixture is a directory, unlike the single
+        # copy-up file. Cover every descriptor and a later changed observation
+        # without performing any mounts or privileged filesystem operations.
+        publisher = backing.publisher_module()
+        directory = self.lower.parent
+        guest = '/' + directory.relative_to(self.runtime).as_posix()
+        identities = {publisher.identity(path.stat()) for path in
+                      (self.runtime, directory.parent, directory)}
+        self.assertEqual(len(identities), 3)
+        for target in (None, *identities):
+            for late in (False, True):
+                with self.subTest(target=target, late=late):
+                    visits = {}
+                    def flags(fd):
+                        identity = publisher.identity(os.fstat(fd))
+                        visits[identity] = visits.get(identity, 0) + 1
+                        writable = identity == target and (not late or visits[identity] > 1)
+                        return mock.Mock(f_flag=0 if writable else os.ST_RDONLY)
+                    with mock.patch.object(os, 'fstatvfs', side_effect=flags):
+                        if target is None:
+                            backing.require_read_only_lower(self.runtime, guest)
+                            self.assertEqual(set(visits), identities)
+                            self.assertTrue(all(count >= 2 for count in visits.values()))
+                        else:
+                            with self.assertRaisesRegex(ValueError, 'read-only'):
+                                backing.require_read_only_lower(self.runtime, guest)
+                            self.assertGreaterEqual(visits[target], 2 if late else 1)
+
     def test_indexed_overlay_requires_live_kernel_index_evidence(self):
         mounted = {'mount_id': 44, 'mount_point': str(self.prefix), 'filesystem_type': 'overlay',
                    'mount_source': 'overlay', 'mount_options': 'rw', 'super_options': 'rw,index=on'}
