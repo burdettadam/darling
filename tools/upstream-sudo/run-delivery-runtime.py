@@ -238,8 +238,8 @@ class Runner:
                 self.state('fresh-state-after', 'fresh')
             metadata = output / (profile + '-metadata.txt')
             status = self.guest(name + '-' + profile + '-metadata', prefix,
-                ['/usr/bin/stat', '-f', '%u:%g:%p', *paths], output=metadata, required=False)
-            valid_metadata = status == 0 and metadata.read_text() == expected
+                ['/usr/bin/stat', '-f', '%u:%g:%p %N', *paths], output=metadata, required=False)
+            valid_metadata = status == 0 and metadata.read_bytes() == expected.encode('utf-8')
             if not valid_metadata:
                 self.failures.append(name + '-' + profile + '-guest-metadata')
             if profile == 'base' or valid_metadata:

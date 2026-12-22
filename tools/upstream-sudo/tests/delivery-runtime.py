@@ -307,13 +307,13 @@ class ResultsControls(unittest.TestCase):
 
     def test_policy_directory_requires_guest_ownership_even_with_matching_mode(self):
         paths, rows = producer.metadata_expectations(self.manifest, self.inventory)
-        self.assertEqual(rows.splitlines()[paths.index('/usr/bin/sudo')], '0:0:104755')
+        self.assertEqual(rows.splitlines()[paths.index('/usr/bin/sudo')], '0:0:104755 /usr/bin/sudo')
         index = paths.index('/etc/sudoers.d')
-        self.assertEqual(rows.splitlines()[index], '0:0:40750')
+        self.assertEqual(rows.splitlines()[index], '0:0:40750 /etc/sudoers.d')
         path = self.work / 'delivery-runtime/existing/results/base-metadata.txt'
         original = path.read_bytes()
-        self.assertEqual(original.count(b'0:0:40750\n'), 1)
-        path.write_bytes(original.replace(b'0:0:40750\n', b'1000:1000:40750\n'))
+        self.assertEqual(original.count(b'0:0:40750 /etc/sudoers.d\n'), 1)
+        path.write_bytes(original.replace(b'0:0:40750 /etc/sudoers.d\n', b'1000:1000:40750 /etc/sudoers.d\n'))
         report, unused = self.produce()
         self.assertEqual(report['status'], 'failed')
         self.assertTrue(any('differs in UID, GID' in reason for reason in report['problems']))
@@ -321,10 +321,10 @@ class ResultsControls(unittest.TestCase):
     def test_state_directories_require_installer_modes_and_guest_owners(self):
         paths, rows = producer.metadata_expectations(self.manifest, self.inventory)
         for name, mode in (('/var/db/sudo', '40711'), ('/var/db/sudo/lectured', '40700'), ('/var/run/sudo', '40711')):
-            self.assertEqual(rows.splitlines()[paths.index(name)], '0:0:' + mode)
+            self.assertEqual(rows.splitlines()[paths.index(name)], f'0:0:{mode} {name}')
         path = self.work / 'delivery-runtime/restarted/results/auth-metadata.txt'
         original = path.read_bytes().splitlines(keepends=True)
-        original[paths.index('/var/run/sudo')] = b'1000:1000:40711\n'
+        original[paths.index('/var/run/sudo')] = b'1000:1000:40711 /var/run/sudo\n'
         path.write_bytes(b''.join(original))
         report, unused = self.produce()
         self.assertEqual(report['status'], 'failed')
@@ -337,12 +337,14 @@ class ResultsControls(unittest.TestCase):
         path = self.work / 'delivery-runtime/existing/results/base-metadata.txt'
         original = path.read_bytes()
         first, second, rest = original.split(b'\n', 2)
-        self.assertEqual(first, b'0:0:100644')
-        self.assertEqual(second, b'0:0:100600')
-        sudo_row = original.splitlines().index(b'0:0:104755') + 1
+        self.assertEqual(first, b'0:0:100644 /private/etc/passwd')
+        self.assertEqual(second, b'0:0:100600 /private/etc/master.passwd')
+        sudo_row = original.splitlines().index(b'0:0:104755 /usr/bin/sudo') + 1
         for data, reason in (
-                (b'1000:1000:100644\n' + second + b'\n' + rest, 'stat row 1 differs in UID, GID'),
-                (original.replace(b'0:0:104755\n', b'0:0:100755\n', 1), f'stat row {sudo_row} differs in mode'),
+                (original.replace(first, b'1000:1000:100644 /private/etc/passwd', 1), 'stat row 1 differs in UID, GID'),
+                (original.replace(b'0:0:104755 /usr/bin/sudo', b'0:0:100755 /usr/bin/sudo', 1),
+                 f'stat row {sudo_row} differs in mode'),
+                (second + b'\n' + second + b'\n' + rest, 'path differs in stat row 1'),
                 (rest, f'expected {len(original.splitlines())} stat rows, received {len(rest.splitlines())}'),
                 (original[:-1], 'stat output lacks its final newline'),
                 (b'private\xff\x00\n' + second + b'\n' + rest, 'malformed stat row 1'),

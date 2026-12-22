@@ -58,14 +58,14 @@ def guest_rows(manifest, *, include_sudo_service):
 
 
 def stat_request(entries):
-    return [item[0] for item in entries], ''.join(f'{uid}:{gid}:{mode:o}\n' for unused, uid, gid, mode in entries)
+    return [entry[0] for entry in entries], ''.join(
+        f'{uid}:{gid}:{mode:o} {path}\n' for path, uid, gid, mode in entries)
 
 
 def direct_stat_request(manifest):
     entries = guest_rows(manifest, include_sudo_service=True)
     entries.append(('/opt/sudo-upstream/etc/sudo.conf', 0, 0, stat.S_IFREG | 0o644))
-    return [entry[0] for entry in entries], ''.join(
-        f'{uid}:{gid}:{mode:o} {path}\n' for path, uid, gid, mode in entries)
+    return stat_request(entries)
 
 
 def metadata_difference(expected, observed):
@@ -83,10 +83,11 @@ def metadata_difference(expected, observed):
             continue
         wanted_metadata, _, wanted_path = wanted.partition(b' ')
         actual_metadata, _, actual_path = actual.partition(b' ')
+        if (not re.fullmatch(rb'[0-9]+:[0-9]+:[0-7]+', actual_metadata) or
+                not actual_path or b'\r' in actual_path):
+            return f'malformed stat row {index}'
         if wanted_path != actual_path:
             return f'path differs in stat row {index}'
-        if not re.fullmatch(rb'[0-9]+:[0-9]+:[0-7]+', actual_metadata):
-            return f'malformed stat row {index}'
         fields = [name for name, left, right in zip(
             ('UID', 'GID', 'mode'), wanted_metadata.split(b':'), actual_metadata.split(b':')) if left != right]
         return f'stat row {index} differs in ' + ', '.join(fields)
