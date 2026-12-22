@@ -71,12 +71,22 @@ for installed in "$DARLING_LAUNCHER" /usr/bin/darlingserver "$DARLING_ROOT"; do
     fi
 done
 
+[[ ! -e "$build" && ! -e "$SUDO_SRC" && ! -e "$BUILD_DIR" && ! -e "$STAGE_DIR" ]]
+fetch_sudo_source() (
+    set -e
+    git init "$SUDO_SRC"
+    git -C "$SUDO_SRC" remote add origin https://github.com/sudo-project/sudo.git
+    run_logged sudo-source git -C "$SUDO_SRC" fetch --no-tags --depth=1 origin "$sudo_commit"
+    git -C "$SUDO_SRC" checkout --detach FETCH_HEAD
+    [[ $(git -C "$SUDO_SRC" rev-parse HEAD) == "$sudo_commit" ]]
+)
+
 run_logged() {
     local label=$1 status=0 start=$SECONDS
     shift
     printf '\nRunning %s\n' "$label"
     "$@" >"$work/logs/$label.log" 2>&1 || status=$?
-    printf 'CI_BUILD_PHASE profile=%s phase=%s seconds=%s status=%s\n' "$profile" "$label" "$((SECONDS - start))" "$status"
+    printf 'CI_BUILD_PHASE profile=%s phase=%s seconds=%s status=%s\n' "${profile:-make-serial}" "$label" "$((SECONDS - start))" "$status"
     case "$label" in
         saved-id-source-preflight|darling-ctest|sudo-recipe-ctest)
             # Keep every test result visible, including previously failing
@@ -110,16 +120,6 @@ PY_DIAGNOSTICS
     esac
     return "$status"
 }
-
-[[ ! -e "$build" && ! -e "$SUDO_SRC" && ! -e "$BUILD_DIR" && ! -e "$STAGE_DIR" ]]
-fetch_sudo_source() (
-    set -e
-    git init "$SUDO_SRC"
-    git -C "$SUDO_SRC" remote add origin https://github.com/sudo-project/sudo.git
-    run_logged sudo-source git -C "$SUDO_SRC" fetch --no-tags --depth=1 origin "$sudo_commit"
-    git -C "$SUDO_SRC" checkout --detach FETCH_HEAD
-    [[ $(git -C "$SUDO_SRC" rev-parse HEAD) == "$sudo_commit" ]]
-)
 
 # Only the source worker writes the checkout. Package tools use the
 # root control file and work outside the source tree. Join both workers
