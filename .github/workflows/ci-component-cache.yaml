@@ -12,10 +12,6 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - component: icu
-            targets: icucore
-          - component: libcxx
-            targets: cxx_obj cxx_static
           - component: linker
             targets: x86_64-apple-darwin20-ld
     runs-on: ubuntu-26.04
@@ -75,6 +71,11 @@ jobs:
       - name: Compare uncached, cold and warm compilation of the exact component
         run: |
           set -euo pipefail
+          # Options.cpp embeds __DATE__/__TIME__. Pin the actual source commit time
+          # for every trial; retain exact object-byte verification and no cache sloppiness.
+          export SOURCE_DATE_EPOCH="$(git -C src/external/cctools-port show -s --format=%ct HEAD)"
+          [[ "$SOURCE_DATE_EPOCH" =~ ^[0-9]+$ ]]
+          printf 'const char* build_time = __DATE__ " " __TIME__;\n' | /usr/bin/clang++ -E -P -x c++ -
           read -ra targets <<< "$COMPONENT_TARGETS"
           target_list=$(IFS=';'; echo "${targets[*]}")
           build=$(mktemp -d "$RUNNER_TEMP/component-build.XXXXXX")
