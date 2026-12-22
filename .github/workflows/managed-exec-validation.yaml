@@ -217,6 +217,9 @@ jobs:
             ContractTests.test_hosted_kvm_refresh_runs_inside_lock_before_boot \
             ContractTests.test_prefetched_crates_marker_binds_lock_and_run \
             ContractTests.test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs
+          if [[ "$MANAGED_EXEC_PROFILE" == disk-a || "$MANAGED_EXEC_PROFILE" == disk-b ]]; then
+            python3 -I -B tools/disk-image-consolidation/test-selected-receipt.py
+          fi
 
       - name: Prepare dependencies and recursive sources in parallel
         id: prepare
@@ -913,26 +916,9 @@ jobs:
         if: matrix.profile == 'disk-a' || matrix.profile == 'disk-b'
         run: |
           set -euo pipefail
-          python3 -I -B - <<'PY_RECEIPT'
-          import hashlib, json, os
-          from pathlib import Path
-          root = Path(os.environ['RUNNER_TEMP']) / ('composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
-          report = json.loads((root / 'report.json').read_bytes())
-          generation = os.environ['MANAGED_EXEC_PROFILE'].split('-')[1]
-          assert report['status'] == 'completed' and report['root_commit'] == os.environ['GITHUB_SHA']
-          assert report['macho_initial_execution_qualified'] is True and report['initial_macho_joined'] is True
-          native_bytes = (root / 'guest/native.json').read_bytes()
-          native = json.loads(native_bytes)
-          result = native['authority']['initial_macho']
-          assert result['disk_image_generation'] == generation and result['disk_image_parser_qualified'] is True
-          assert [row['name'] for row in result['cases']] == ['signed', 'unsigned', 'tampered']
-          assert all(row['status'] == 'completed' for row in result['cases'])
-          assert len(result['cases'][0]['disk_output']) == 3
-          assert all(row['disk_output'] is None for row in result['cases'][1:])
-          print(json.dumps({'generation': generation, 'source': os.environ['GITHUB_SHA'],
-                            'selected_disk_parser_qualified': True,
-                            'native_receipt_sha256': hashlib.sha256(native_bytes).hexdigest()}))
-          PY_RECEIPT
+          python3 -I -B tools/disk-image-consolidation/selected-receipt.py \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --source "$GITHUB_SHA" --generation "${MANAGED_EXEC_PROFILE#disk-}"
 
       - name: Record native core compiler cache statistics
         if: ${{ !cancelled() && env.CI_CORE_OPTIMIZATION != '' && env.CI_CORE_OPTIMIZATION != 'icu-pipe' }}

@@ -558,3 +558,15 @@ on the same newer candidate before declaring combined validation complete.
 Neither selected-parser success nor isolated ownership tests substitute for
 the integrated acceptance gate. All qualification remains limited to
 public, standard GitHub-hosted runners.
+
+The final workflow verifier now reuses the independently authored transcript
+validator instead of trusting a qualification flag and the parser row count.
+Six synthetic host controls cover the two exact expected generations,
+missing or false VM joins, incomplete/reordered cases, unexpected refusal
+output, malformed and cross-generation transcripts. Both actual signed
+transcripts retained in run 435's native log excerpts were independently
+revalidated against their respective declarations (three expected outcomes
+per generation, including the authored rejection). The local transcript
+check is not a replay of the entire native receipt or another guest run.
+The existing combined candidate jobs remain in progress; this verifier
+change does not modify runtime behavior or acceptance requirements.
