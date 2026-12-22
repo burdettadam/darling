@@ -112,6 +112,9 @@ exit "$RESULT"
                         files[str(parent)] = dict(kind='directory', mode=(source / parent).stat().st_mode & 0o7777)
             (source / 'usr/bin/sudoedit').symlink_to('sudo')
             files['usr/bin/sudoedit'] = dict(kind='symlink', mode=0o777, target='sudo')
+            alias = 'usr/libexec/sudo/libsudo_util.dylib'
+            (source / alias).symlink_to('libsudo_util.0.dylib')
+            files[alias] = dict(kind='symlink', mode=0o777, target='libsudo_util.0.dylib')
             inputs = {'darling': {'commit': 'a' * 40}, 'sudo': {'commit': 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4'}}
             raw = json.dumps(inputs).encode()
             (work / 'logs').mkdir()
@@ -126,7 +129,16 @@ exit "$RESULT"
             (work / 'runtime-inputs.json').write_bytes(raw)
             with self.assertRaisesRegex(ValueError, 'command metadata'):
                 api['stage_system_command'](work, {**files, 'usr/bin/sudoedit': dict(kind='symlink', mode=0o777, target='/usr/bin/sudo')})
+            (root / alias).parent.mkdir(parents=True)
+            (root / alias).symlink_to('missing')
+            with self.assertRaisesRegex(ValueError, 'occupied utility library link'):
+                install(work)
+            self.assertEqual(os.readlink(root / alias), 'missing')
+            self.assertFalse((root / 'usr/sbin/visudo').exists())
+            (root / alias).unlink()
             installed, digest = install(work)
+            self.assertEqual(os.readlink(root / alias), 'libsudo_util.0.dylib')
+            self.assertEqual((root / alias).read_bytes(), b'usr/libexec/sudo/libsudo_util.0.dylib')
             candidate = work / 'stage/trial/system-command'
             self.assertEqual(digest, files['usr/bin/sudo']['sha256'])
             self.assertEqual((candidate / 'sudo').stat().st_mode & 0o7777, 0o755)
@@ -137,6 +149,7 @@ exit "$RESULT"
             self.assertEqual((root / 'usr/libexec/sudo/sudoers.so').stat().st_mode & 0o7777, 0o644)
             self.assertFalse((root / 'etc').exists())
             self.assertEqual((work / 'stage/trial/system-policy.dist').read_bytes(), b'etc/sudoers.dist')
+            (root / alias).unlink()
             with self.assertRaisesRegex(ValueError, 'occupied destination'):
                 install(work)
 

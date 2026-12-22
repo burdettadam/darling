@@ -28,6 +28,7 @@ from manifest import GUEST_LIBRARIES, SHELLSPAWN_PLIST, STARTUP_LIBRARIES, check
 
 POLICY_PLUGIN = '/usr/libexec/sudo/sudoers.so'
 UTILITY_LIBRARY = '/usr/libexec/sudo/libsudo_util.0.dylib'
+UTILITY_LINK = ('usr/libexec/sudo/libsudo_util.dylib', PurePosixPath(UTILITY_LIBRARY).name)
 ORDINARY_IMAGES = ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/visudo',
                    'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog', UTILITY_LIBRARY[1:])
 # Darwin installs both MH_BUNDLE and MH_DYLIB modules with a .so suffix.
@@ -294,7 +295,7 @@ def inspect(stage, runtime, build, services):
         if name in files and files[name]['mode'] != expected_mode:
             blockers.append(f'Unexpected staged mode for /{name}: {files[name]["mode"]:o}')
     for name, target in (('usr/bin/sudoedit', 'sudo'),
-                         ('usr/libexec/sudo/libsudo_util.dylib', 'libsudo_util.0.dylib'),
+                         UTILITY_LINK,
                          ('usr/share/man/man8/sudoedit.8', 'sudo.8')):
         source = str(PurePosixPath(name).with_name(target))
         if name not in files and source not in files:

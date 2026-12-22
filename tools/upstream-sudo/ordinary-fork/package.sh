@@ -167,14 +167,16 @@ if [ "${2-}" = system ]; then
         /bin/cp -R /opt/system-command "$root/bin"
         mkdir "$root/etc" "$root/sbin" "$root/libexec" "$root/libexec/sudo"
         for file do /bin/cp "/usr/$file" "$root/$file"; done
+        /bin/cp -P /usr/libexec/sudo/libsudo_util.dylib "$root/libexec/sudo/"
+        test -L "$root/libexec/sudo/libsudo_util.dylib"
         /bin/cat "$sample" >"$root/etc/sudoers.dist"
     elif [ "$phase" = upgrade ]; then
         # Replace only the inert sample. Keep v1 archived for rollback.
         printf '# revision 2\n' >"$root/etc/sudoers.dist"
         /bin/cat "$sample" >>"$root/etc/sudoers.dist"
     fi
-    install_payload "$id" "$target" "$(($# + 3))" bin sbin libexec libexec/sudo \
-        bin/sudo bin/sudoedit etc etc/sudoers.dist "$@"
+    install_payload "$id" "$target" "$(($# + 4))" bin sbin libexec libexec/sudo \
+        bin/sudo bin/sudoedit etc etc/sudoers.dist "$@" libexec/sudo/libsudo_util.dylib
     if [ "$phase" != reject ]; then
         /usr/sbin/installer-journal status >"$d/$id/journal"
         printf 'No unresolved installation\n' | /usr/bin/cmp - "$d/$id/journal"

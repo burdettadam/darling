@@ -20,6 +20,11 @@ check_command() (
             "$1/$name" -V || exit 1
     done
 )
+check_utility_link() (
+    dir="$1/libexec/sudo"
+    test "$(readlink "$dir/libsudo_util.dylib")" = libsudo_util.0.dylib
+    cmp /usr/libexec/darling/usr/libexec/sudo/libsudo_util.0.dylib "$dir/libsudo_util.dylib"
+)
 # This guest-created local file is outside the package BOM and active /etc.
 retained_configuration() (
     target="$DPREFIX/opt/system-package"
@@ -70,6 +75,7 @@ check_package() (
             test "$(stat -c '%u:%g:%a' "$target/$file")" = "1000:1000:$mode"
             cmp "/usr/libexec/darling/usr/$file" "$target/$file"
         done
+        check_utility_link "$target"
         check_command /opt/system-package/bin
     fi
     echo "INDEXED_SYSTEM_PACKAGE $action"
@@ -100,6 +106,8 @@ check_phase() {
         esac
         cmp "/usr/libexec/darling/$file" "$DPREFIX/$file"
     done
+    check_utility_link /usr/libexec/darling/usr
+    check_utility_link "$DPREFIX/usr"
     policy=/Volumes/SystemRoot/trial/system-policy.dist
     log="$HOME/system-tools.log"
     guest /usr/sbin/visudo -c -f "$policy" >"$log" 2>&1 &&

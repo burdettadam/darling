@@ -377,6 +377,10 @@ def install_system_tools(work):
     modes = dict.fromkeys(delivery.ORDINARY_IMAGES, 0o755)
     modes.update({path[1:]: 0o644 for path in (delivery.POLICY_PLUGIN, *delivery.PLUGIN_BUNDLES)})
     targets = {name: delivery.target_path(root, name) for name in modes}
+    alias, relative = delivery.UTILITY_LINK
+    link = delivery.target_path(root, alias)
+    require(files.get(alias) == dict(kind='symlink', mode=0o777, target=relative) and
+            not os.path.lexists(link), 'invalid or occupied utility library link')
     modes['etc/sudoers.dist'] = 0o440
     targets['etc/sudoers.dist'] = work / 'stage/trial/system-policy.dist'
     for name, target in targets.items():
@@ -389,6 +393,7 @@ def install_system_tools(work):
             shutil.copyfileobj(src, dst)
         target.chmod(0o444 if name == 'etc/sudoers.dist' else modes[name])
         require(vm.file_digest(target) == files[name]['sha256'], 'system payload changed: ' + name)
+    link.symlink_to(relative)
     return {name: files[name]['sha256'] for name in targets}, stage_system_command(work, files)
 
 
@@ -581,6 +586,7 @@ def main():
             report['stopped_prefix_runtime_before_and_after'] = runtime_inputs
             report['ordinary_cvtsudoers_refresh_after_interruption'] = True
             report['system_tools_after_restart'] = True
+            report['system_utility_link_after_restart'] = True
             report['system_bundle_abi_after_restart'] = True
             report['system_xar_command_refusal_after_restart'] = True
             report['system_package_disposable_target'] = '/opt/system-package'
