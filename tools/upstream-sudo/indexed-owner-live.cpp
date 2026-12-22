@@ -2,6 +2,7 @@
 #include <darlingserver/held-ownership.hpp>
 #include <darlingserver/overlay-owner-index.hpp>
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
 #include <fcntl.h>
 #include <unistd.h>
@@ -39,7 +40,10 @@ static Records::Key identity(const Object& item) {
 	return key;
 }
 
-int main() {
+int main(int argc, char** argv) {
+	check(argc != 2, "test phase");
+	const bool remounted = !strcmp(argv[1], "remounted");
+	check(!remounted && strcmp(argv[1], "initial"), "unknown phase");
 	check(geteuid() == 0, "must run unprivileged");
 	MountDomain reference;
 	check(MountDomain::capture(9, reference), "detached reference");
@@ -47,11 +51,16 @@ int main() {
 	OverlayOwnerIndex index(metadata(*root).mountId);
 	HeldOwnership owners;
 	const char* paths[] = {"dir", "dir/file", "dir/alias", "dir/link"};
+	auto expected = [](const char* path) -> GuestOwner {
+		if (!strcmp(path, "dir")) return {502, 21};
+		if (!strcmp(path, "dir/link")) return {503, 22};
+		return {501, 20};
+	};
 	for (auto path : paths) {
 		auto lower = pin(("lower/" + std::string(path)).c_str());
 		struct stat observed{};
 		check(fstat(lower->descriptor(), &observed), "lower stat");
-		check(owners.add(lower, metadata(*lower).mountId, observed, {501, 20}), "record lower");
+		check(owners.add(lower, metadata(*lower).mountId, observed, expected(path)), "record lower");
 		Object source;
 		check(reference.openAt(reference.root(), path, FinalSymlink::NoFollow, source), path);
 		check(index.add(identity(source), lower), "index lower");
@@ -68,11 +77,13 @@ int main() {
 		check(result, path);
 		GuestOwner owner{};
 		check(owners.lookup(*lower, owner), "owner lookup");
-		check(owner.uid != 501 || owner.gid != 20, path);
+		check(owner.uid != expected(path).uid || owner.gid != expected(path).gid, path);
 	};
 	for (auto path : paths) verify(path);
-	puts("Lower descendants, symlink and aliases passed");
-	std::ofstream("merged/dir/file") << "changed";
+	if (!remounted) {
+		puts("Lower descendants, symlink and aliases passed");
+		std::ofstream("merged/dir/file") << "changed";
+	}
 	auto contents = [](const char* path) {
 		std::string s;
 		std::ifstream(path) >> s;
@@ -81,8 +92,8 @@ int main() {
 	check(contents("lower/dir/file") != "original" || contents("merged/dir/file") != "changed"
 		|| contents("merged/dir/alias") != "changed", "indexed alias copy-up");
 	for (auto path : paths) verify(path);
-	std::ofstream("merged/dir/copy") << std::ifstream("merged/dir/file").rdbuf();
+	if (!remounted) std::ofstream("merged/dir/copy") << std::ifstream("merged/dir/file").rdbuf();
 	check(contents("merged/dir/copy") != "changed", "copy contents");
 	verify("dir/copy", true);
-	puts("Indexed copy-up and independent copy passed");
+	puts(remounted ? "Remounted origins and independent copy passed" : "Indexed copy-up and independent copy passed");
 }

@@ -36,10 +36,14 @@ jobs:
           chown -hR "$1:$2" lower
           mount --bind lower lower
           mount -o remount,bind,ro lower
-          mount -t overlay overlay -o "lowerdir=$PWD/lower,upperdir=$PWD/upper,workdir=$PWD/work,index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on,nodev,nosuid,noexec" merged
-          findmnt -n -o OPTIONS --mountpoint merged | grep -w 'index=on'
-          mount -t overlay overlay -o "ro,nodev,nosuid,noexec,lowerdir=$PWD/lower:$PWD/empty,nfs_export=off,uuid=on,metacopy=off" reference
-          exec 9<reference
-          umount -l reference
-          exec setpriv --reuid "$1" --regid "$2" --clear-groups --no-new-privs "$3"
+          for phase in initial remounted; do
+            mount -t overlay overlay -o "lowerdir=$PWD/lower,upperdir=$PWD/upper,workdir=$PWD/work,index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on,nodev,nosuid,noexec" merged
+            findmnt -n -o OPTIONS --mountpoint merged | grep -w 'index=on'
+            mount -t overlay overlay -o "ro,nodev,nosuid,noexec,lowerdir=$PWD/lower:$PWD/empty,nfs_export=off,uuid=on,metacopy=off" reference
+            exec 9<reference
+            umount -l reference
+            setpriv --reuid "$1" --regid "$2" --clear-groups --no-new-privs "$3" "$phase"
+            exec 9<&-
+            umount merged
+          done
           SETUP
