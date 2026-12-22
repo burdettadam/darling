@@ -156,7 +156,8 @@ jobs:
           # existing conditions even if this candidate comparison fails.
           build="$SUDO_DARLING_EXPERIMENT/darling-build"
           llvm="$(llvm-config --bindir)"
-          retained="$build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin"
+          # This lane checks only the x86_64 CLI triple from architecture.cmake.
+          retained="$build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20"
           timeout -s KILL 240 python3 -I -B tools/host-llvm-toolchain/qualify-built-archives.py \
             --build "$build" --libtool "$llvm/llvm-libtool-darwin" \
             --ar "$llvm/llvm-ar" --nm "$llvm/llvm-nm" \
