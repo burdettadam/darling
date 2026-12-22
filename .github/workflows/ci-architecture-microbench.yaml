@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   native-preflight:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/ci-compile-reuse-audit' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci microbench]'))
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/ci-compile-reuse-audit' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci microbench]') || contains(github.event.head_commit.message, '[ci native-bench]'))
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
