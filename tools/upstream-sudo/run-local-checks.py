@@ -180,6 +180,18 @@ def source_state(profiles):
         if "exec" in profiles:
             scopes[XNU] += ["darling/src/libsystem_kernel/emulation/src/common/user_memory.c",
                             "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/exec_environment.c"]
+    if "credential-pam" in profiles:
+        # Bind the actual native stat converter, resolver, adapters and
+        # test headers used by the ownership projection control.
+        scopes.setdefault(XNU, []).extend([
+            "darling/src/libsystem_kernel/emulation/include",
+            "darling/src/libsystem_kernel/emulation/src/linux_premigration",
+            "darling/src/libsystem_kernel/emulation/src/conversion/errno.c",
+            "darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c",
+            "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat",
+            "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/common_at.c",
+            "darling/tests/vchroot-object", "darling/tests/ownership-inputs/include",
+            "bsd/sys/errno.h"])
     result = {}
     for relative, selected in scopes.items():
         repository = ROOT / relative
@@ -339,6 +351,9 @@ def cases(profiles, tools, sanitize):
     if "packages" in profiles:
         add("upstream_sudo_package_lifecycle", "tools/upstream-sudo/tests/package-lifecycle.py")
     if "credential-pam" in profiles:
+        if not any(case["name"] == "xnu_vchroot_object_metadata" for case in selected):
+            add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
+                "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
         sanitizer = {"SANITIZE": "address,undefined" if sanitize else "undefined"}
         for topic in ("recorded_stat_projection", "credential_transition", "task_credentials",
                       "credential_operations", "credential_pairs",

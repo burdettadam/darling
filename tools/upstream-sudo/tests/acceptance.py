@@ -221,7 +221,8 @@ class LedgerControls(unittest.TestCase):
         selected = runner.cases(('credential-pam',), tools, False)
         names = {case['name']: case for case in selected}
         self.assertEqual(len(names), len(selected))
-        self.assertEqual(len(names), 26)
+        self.assertEqual(len(names), 27)
+        self.assertIn("xnu_vchroot_object_metadata", names)
         self.assertIn("darlingserver_recorded_stat_projection", names)
         self.assertIn("darlingserver_credential_transition", names)
         self.assertEqual(names['upstream_sudo_pam_runner']['command'][-3:],
@@ -237,7 +238,9 @@ class LedgerControls(unittest.TestCase):
         self.assertIn('tools/upstream-sudo', scopes['.']['scopes'])
         self.assertIn('duct-tape/src/task-credentials.c', scopes[runner.SERVER]['scopes'])
         self.assertIn('string/FreeBSD/timingsafe_bcmp.c', scopes['src/external/libc']['scopes'])
-        self.assertNotIn(runner.XNU, scopes)
+        self.assertIn("darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c",
+                      scopes[runner.XNU]["scopes"])
+        self.assertIn("darling/tests/vchroot-object", scopes[runner.XNU]["scopes"])
 
     def test_focused_installation_and_generation_cases_keep_profiles_native_tools_and_sanitizer_selection(self):
         spec = importlib.util.spec_from_file_location('focused_host_runner', Path(ledger.__file__).with_name('run-local-checks.py'))
