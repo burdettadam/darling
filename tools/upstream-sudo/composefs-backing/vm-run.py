@@ -217,7 +217,8 @@ def source_names(authority=False, *, server_startup=False, initial_macho=False, 
                                  SELECTED_HANDOFF_SOURCE, SELECTED_HANDOFF_TOOL,
                                  COMBINED_HANDOFF_SOURCE, SERVER_HANDOFF_TOOL,
                                  SELECTED_ROUTE_TOOL, SELECTED_ROUTE_TEST, PRODUCER_JOIN_TOOL, PRODUCER_JOIN_TEST,
-                                 SELECTED_PREPARE_TOOL, SELECTED_PREPARE_TEST) +
+                                 SELECTED_PREPARE_TOOL, SELECTED_PREPARE_TEST,
+                                 'tools/upstream-sudo/ci-prefetch-vm.py', 'tools/upstream-sudo/ci-prefetch-crates.py') +
                                 (RETAINED_MEMORY_SOURCES if retained_memory else ()))))
     if server_startup:
         return SERVER_STARTUP_SOURCE_NAMES
@@ -1713,7 +1714,7 @@ def run(args):
                     'crate reuse requires the exact preceding same-run primary work')
         if prefetched_crates is not None:
             require(initial_mode and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
-                    os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and server_origin is None,
+                    (os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF or transported_core) and server_origin is None,
                     'archive prefetch requires a fresh managed hosted invocation')
             verify_prefetched_crates(parent, prefetched_crates,
                 checkout / MODULE / 'probe/Cargo.lock', commit)
