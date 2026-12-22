@@ -194,6 +194,7 @@ COMPONENT_HOST_CASES = (
     "darlingserver_kernel_cleanup",
     "darlingserver_thread_registration",
     "darlingserver_credential_pairs",
+    "darlingserver_credential_transition", "darlingserver_exec_retirement",
     "darlingserver_kernel_async",
     "darlingserver_stack_pool",
     "darlingserver_ordinary_lifetime",
@@ -250,6 +251,15 @@ upstream_sudo_delivery
 upstream_sudo_delivery_transaction
 upstream_sudo_delivery_runtime
 upstream_sudo_pam_runner
+upstream_sudo_od_account_backend
+upstream_sudo_pam_control_initialization
+upstream_sudo_pam_control_conversation
+upstream_sudo_pam_control_authentication
+upstream_sudo_pam_control_account
+upstream_sudo_pam_control_credentials
+upstream_sudo_pam_control_session
+upstream_sudo_pam_control_entry
+upstream_sudo_pam_control_inputs
 upstream_sudo_pam_accounts
 upstream_sudo_pam_install
 upstream_sudo_pam_inputs
@@ -353,7 +363,7 @@ REQUIREMENTS = (
         ("account-contracts", "pam-inputs", "direct-runtime"),
         "account-contracts/results/ctest.xml", ACCOUNT_CASES, len(ACCOUNT_CASES)),
     ("Real PAM and account/session", 4, ("pam-contracts", "pam-inputs", "pam-guest-metadata", "direct-runtime"),
-        "pam-contracts/results/ctest.xml", ("guest-pam.password-lifecycle",), 1),
+        "pam-contracts/results/ctest.xml", ("guest-pam.entry", "guest-pam.password-pair", "guest-pam.password-lifecycle"), 3),
     ("Sudo authentication and account rejection", 4, ("sudo-authentication", "pam-inputs", "pam-guest-metadata", "direct-runtime"),
         "pam-contracts/results/sudo-authentication.xml",
         tuple("guest-sudo-auth." + case for case in

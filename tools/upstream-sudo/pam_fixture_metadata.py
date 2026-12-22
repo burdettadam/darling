@@ -96,7 +96,16 @@ def metadata_differences(expected, observed):
         else:
             fields = [name for name, left, right in zip(
                 ('UID', 'GID', 'mode'), wanted_metadata.split(b':'), actual_metadata.split(b':')) if left != right]
-            differences.append(f'stat row {index} differs in ' + ', '.join(fields))
+            # Identify only the expected category, never guest-supplied text or IDs.
+            category = 'other'
+            for prefix, label in ((b'/Users/', 'home'), (b'/private/etc/pam.d/', 'service'),
+                                  (b'/private/etc/', 'account database'),
+                                  (b'/opt/darling-pam-contracts/', 'private fixture'),
+                                  (b'/opt/sudo-upstream/etc/', 'sudo configuration')):
+                if wanted_path.startswith(prefix):
+                    category = label
+                    break
+            differences.append(f'stat row {index} differs in ' + ', '.join(fields) + f' ({category})')
     return tuple(differences) or ('stat output differs in line formatting',)
 
 

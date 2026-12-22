@@ -39,6 +39,19 @@ if(PAM_UTMPX_SESSION)
     set(pam_session_marker "utmpx")
 endif()
 
+option(PAM_DIRECT_DIAGNOSTICS "Run separate entry and password checks in the direct profile" OFF)
+if(BUILD_TESTING AND PAM_DIRECT_DIAGNOSTICS)
+    add_test(NAME guest-pam.entry
+        COMMAND ${GUEST_RUNNER} "${PAM_GUEST_BINARY}" "${PAM_SERVICE}" "${PAM_FIXTURE_USER}" --entry-only)
+    add_test(NAME guest-pam.password-pair
+        COMMAND ${GUEST_RUNNER} "${PAM_GUEST_BINARY}" "${PAM_SERVICE}" "${PAM_FIXTURE_USER}"
+            "${PAM_CORRECT_PASSWORD_FILE}" "${PAM_WRONG_PASSWORD_FILE}" --password-only)
+    set_tests_properties(guest-pam.entry guest-pam.password-pair PROPERTIES
+        LABELS "guest;pam;diagnostic" RUN_SERIAL TRUE TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL:")
+    set_tests_properties(guest-pam.entry PROPERTIES PASS_REGULAR_EXPRESSION "PAM_ENTRY_RESULT failures=0")
+    set_tests_properties(guest-pam.password-pair PROPERTIES
+        PASS_REGULAR_EXPRESSION "PAM_PASSWORD_PAIR_RESULT checks=[1-9][0-9]* failures=0")
+endif()
 if(BUILD_TESTING)
     add_test(NAME guest-pam.password-lifecycle
         COMMAND ${GUEST_RUNNER} "${PAM_GUEST_BINARY}" "${PAM_SERVICE}" "${PAM_FIXTURE_USER}"

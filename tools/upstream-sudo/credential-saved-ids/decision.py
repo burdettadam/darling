@@ -35,7 +35,7 @@ ROOT_SOURCES = {
 EMULATION = 'darling/src/libsystem_kernel/emulation/'
 COMPONENT_SOURCES = {
     'src/external/darlingserver': {
-        'duct-tape/src/task-credentials.c', 'include/darlingserver/rpc-supplement.h',
+        'duct-tape/src/task-credentials.c', 'duct-tape/src/credential-transition.h', 'include/darlingserver/rpc-supplement.h',
         'duct-tape/include/darlingserver/duct-tape/credentials.h',
         'tests/credential-pairs.md',
     },

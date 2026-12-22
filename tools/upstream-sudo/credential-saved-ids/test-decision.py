@@ -168,6 +168,24 @@ class DecisionControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'component input changed: .*credentials.h'):
             self.record()
 
+    def test_pure_credential_transition_remains_source_bound(self):
+        relative = 'src/external/darlingserver'
+        header = 'duct-tape/src/credential-transition.h'
+        original = self.decision()
+        self.assertIn(header, self.record()['component_bound_sources'][relative])
+        changed = json.loads(json.dumps(original))
+        changed['component_bound_sources'][relative].pop(header)
+        self.change_decision(changed)
+        with self.assertRaisesRegex(ValueError, 'component source set changed'):
+            self.record()
+        self.change_decision(original)
+        path = self.root / relative / header
+        path.write_bytes(path.read_bytes() + b'\n/* changed transition input */\n')
+        commit(self.root / relative)
+        self.sha = commit(self.root)
+        with self.assertRaisesRegex(ValueError, 'component input changed: .*credential-transition.h'):
+            self.record()
+
     def test_historical_observation_change_is_not_upgraded(self):
         path = self.root / decision.historical_module().LEDGER
         value = json.loads(path.read_text())

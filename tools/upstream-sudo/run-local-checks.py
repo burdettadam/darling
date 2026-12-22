@@ -135,7 +135,7 @@ def source_state(profiles):
     if {"filesystem", "exec"} & set(profiles):
         scopes[SERVER] = ["CMakeLists.txt", "include", "internal-include", "src", "tests",
                           "scripts/generate-rpc-wrappers.py", "duct-tape/include",
-                          "duct-tape/src/task-credentials.c", "duct-tape/src/task-fork-credentials.c"]
+                          "duct-tape/src/credential-transition.h", "duct-tape/src/task-credentials.c", "duct-tape/src/task-fork-credentials.c"]
         scopes[XNU] = ["darling/src/libsystem_kernel/emulation/CMakeLists.txt",
                        "darling/src/libsystem_kernel/emulation/include",
                        "darling/src/libsystem_kernel/emulation/src/linux_premigration",

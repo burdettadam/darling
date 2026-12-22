@@ -1,13 +1,38 @@
 #!/usr/bin/env python3
 """Check the PAM fixture's error accounting using an explicit stand-in interface."""
 from pathlib import Path
+import argparse
 import os
 import re
 import subprocess
 import tempfile
 
 
-def main():
+GROUPS = (
+    ("success", "start", "requester", "missing-module", "no-prompt", "conversation-error",
+     "deny-all", "accept-wrong", "changed-user", "account", "establish", "open", "close", "delete", "end"),
+    ("same-password", "empty", "embedded-newline", "embedded-nul", "carriage-return",
+     "too-long", "shared-mode", "final-symlink"),
+    ("success", "missing-accounting", "active-after-close", "accept-locked", "accept-unknown",
+     "allow-denied-shell", "no-privilege", "native-root", "tty", "restore-existing", "lose-existing"),
+)
+STAGES = {
+    "initialization": {"start", "requester", "missing-module"},
+    "conversation": {"no-prompt", "conversation-error"},
+    "authentication": {"success", "deny-all", "accept-wrong", "changed-user"},
+    "account": {"account", "accept-locked", "accept-unknown", "allow-denied-shell"},
+    "credentials": {"establish", "delete"},
+    "session": {"open", "close", "end", "missing-accounting", "active-after-close",
+                "tty", "restore-existing", "lose-existing"},
+    "entry": {"no-privilege", "native-root"},
+    "inputs": set(GROUPS[1]),
+}
+
+
+def main(stage):
+    if set.union(*STAGES.values()) != set().union(*GROUPS):
+        raise AssertionError("PAM stage inventory drift")
+
     source = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(prefix="darling-pam-driver-") as directory:
         work = Path(directory)
@@ -25,8 +50,10 @@ def main():
         wrong.write_text("wrong\n")
         correct.chmod(0o600)
         wrong.chmod(0o600)
-        controls = ("success", "start", "requester", "missing-module", "no-prompt", "conversation-error",
-            "deny-all", "accept-wrong", "changed-user", "account", "establish", "open", "close", "delete", "end")
+        controls, malformed, extended = (list(group) for group in GROUPS)
+        if stage:
+            for group in (controls, malformed, extended):
+                group[:] = [case for case in group if case in STAGES[stage]]
         for control in controls:
             completed = subprocess.run([str(program), "sudo-fixture", "darling-sudo-test-driver", str(correct),
                 str(wrong)], capture_output=True, text=True, timeout=5,
@@ -46,8 +73,6 @@ def main():
                 raise AssertionError(f"{control}: wrong-password transaction established credentials")
             print(f"PASS: host PAM-driver control {control}")
 
-        malformed = ("same-password", "empty", "embedded-newline", "embedded-nul", "carriage-return",
-            "too-long", "shared-mode", "final-symlink")
         for control in malformed:
             bad = work / ("bad-" + control)
             content = {"same-password": b"wrong", "empty": b"", "embedded-newline": b"a\nb",
@@ -62,8 +87,6 @@ def main():
             if completed.returncode != 2 or "CONTROL_END" in completed.stdout:
                 raise AssertionError(f"{control}: malformed password fixture reached PAM")
             print(f"PASS: host PAM-driver fixture {control}")
-        extended = ("success", "missing-accounting", "active-after-close", "accept-locked", "accept-unknown",
-            "allow-denied-shell", "no-privilege", "native-root", "tty", "restore-existing", "lose-existing")
         for control in extended:
             completed = subprocess.run([str(program), "sudo-fixture", "darling-sudo-test-driver", str(correct),
                 str(wrong), "--fixture-accounts", "--utmpx-session"], capture_output=True, text=True, timeout=5,
@@ -77,8 +100,36 @@ def main():
             if any(f"CONTROL_OPERATION phase={phase} name=establish" in completed.stdout for phase in range(2, 6)):
                 raise AssertionError("A negative account control established credentials")
             print(f"PASS: host PAM-driver extended control {control}")
-        print(f"PAM_DRIVER_CONTROL_RESULT controls={len(controls) + len(malformed) + len(extended)} failures=0")
+        focused = 0
+        for mode, category, scenarios in (
+                ("--entry-only", "entry", ("success", "no-privilege", "native-root")),
+                ("--password-only", "authentication", ("success", "no-privilege", "native-root",
+                 "start", "deny-all", "accept-wrong", "no-prompt", "conversation-error",
+                 "changed-user", "end", "open"))):
+            if stage and stage != category:
+                continue
+            for scenario in scenarios:
+                args = [str(program), "sudo-fixture", "darling-sudo-test-driver"]
+                if mode == "--password-only":
+                    args.extend([str(correct), str(wrong)])
+                result = subprocess.run(args + [mode], capture_output=True, text=True, timeout=5,
+                    env=dict(os.environ, PAM_DRIVER_CONTROL=scenario))
+                passed = scenario in ("success", "open")
+                if (result.returncode == 0) != passed or "PAM_CONTRACT_RESULT" in result.stdout:
+                    raise AssertionError((mode, scenario, result.stdout))
+                if any("name=" + op in result.stdout for op in ("account", "establish", "open", "close", "delete")):
+                    raise AssertionError("focused test crossed transaction boundary")
+                if mode == "--entry-only" or scenario in ("no-privilege", "native-root"):
+                    if "CONTROL_END" in result.stdout or "PAM_ENTRY_RESULT" not in result.stdout:
+                        raise AssertionError("entry result missing or reached PAM")
+                elif passed and (result.stdout.count("CONTROL_END") != 2 or
+                                 "PAM_PASSWORD_PAIR_RESULT" not in result.stdout):
+                    raise AssertionError("password pair incomplete")
+                focused += 1
+        print(f"PAM_DRIVER_CONTROL_RESULT controls={len(controls) + len(malformed) + len(extended) + focused} failures=0")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stage", choices=STAGES)
+    main(parser.parse_args().stage)
