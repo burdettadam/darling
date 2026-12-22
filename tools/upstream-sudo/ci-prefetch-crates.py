@@ -17,13 +17,17 @@ def load(name, path):
     return module
 
 
-def prefetch(work, checkout, cargo, rustc, api, identity):
+def prefetch(work, checkout, cargo, rustc, api, identity, *, archive_origin=None):
     work.mkdir(mode=0o700)
     commands = api.shared.Commands(work)
     manifest = checkout / api.MODULE / 'probe/Cargo.toml'
     lock = manifest.parent / 'Cargo.lock'
     before = api.file_digest(lock)
     try:
+        if archive_origin is not None:
+            count = api.seed_locked_crates(lock, archive_origin, work / 'cargo-home')
+            api.require(count > 0, 'no locked public archives were restored')
+            print(f'CI_CRATE_CACHE seeded={count}', flush=True)
         directory, _, _ = api.dependency.stage(checkout / api.MODULE, work, commands)
         config = api.dependency.cargo_config(directory, work)
         commands.run('prefetch locked crate archives only',
