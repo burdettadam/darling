@@ -836,14 +836,17 @@ class ContractTests(unittest.TestCase):
         selected = (api.SELECTED_FORK_REF, api.MANAGED_EXEC_WORKFLOW)
         merged = (api.SELECTED_MERGE_REF, api.MANAGED_EXEC_WORKFLOW)
         childexec = (api.SELECTED_CHILD_EXEC_REF, api.MANAGED_EXEC_WORKFLOW)
+        handoff = (api.SELECTED_HANDOFF_REF, api.SELECTED_HANDOFF_WORKFLOW)
         initial = {'authority': True, 'server_startup': True, 'initial_macho': True}
-        for pair in (original, managed, xar, disk_image, selected, merged, childexec):
+        for pair in (original, managed, xar, disk_image, selected, merged, childexec, handoff):
             with self.subTest(pair=pair):
                 self.assertTrue(api.workflow_allowed(*pair, **initial))
         for pair in ((original[0], managed[1]), (managed[0], original[1]),
                      (selected[0], original[1]),
                      (merged[0], original[1]),
                      (childexec[0], original[1]),
+                     (handoff[0], managed[1]), (managed[0], handoff[1]),
+                     (handoff[0] + '-copy', handoff[1]),
                      (api.AUTHORITY_REF, managed[1]), (managed[0], api.AUTHORITY_WORKFLOW),
                      (xar[0], original[1]), (xar[0] + '-copy', managed[1]),
                      (disk_image[0], original[1]), (disk_image[0] + '-copy', managed[1]),
@@ -864,6 +867,7 @@ class ContractTests(unittest.TestCase):
                 self.assertFalse(api.workflow_allowed(*selected, **options))
                 self.assertFalse(api.workflow_allowed(*merged, **options))
                 self.assertFalse(api.workflow_allowed(*childexec, **options))
+                self.assertFalse(api.workflow_allowed(*handoff, **options))
                 self.assertFalse(api.workflow_allowed(*original, **options))
         for options in ({'server_startup': True}, {'initial_macho': True},
                         {'authority': True, 'initial_macho': True}):
