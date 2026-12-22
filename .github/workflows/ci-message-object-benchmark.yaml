@@ -1,0 +1,61 @@
+name: DarlingServer message object reuse benchmark
+on:
+  push:
+    branches: [work/ci-compile-reuse-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  message-objects:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/ci-compile-reuse-audit' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci message-objects]'))
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Fetch exact pinned Server and opt-in object reuse candidate
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          source="$GITHUB_WORKSPACE/src/external/darlingserver"
+          baseline=c996e67c18c418d18409ed4159a2f575318119b5
+          candidate=1c75e2893619dd478c7ba301d28405d39fb459c3
+          git submodule update --init --depth 1 -- src/external/darlingserver
+          [[ "$(git -C "$source" rev-parse HEAD)" == "$baseline" ]]
+          git -C "$source" fetch --no-tags --depth=1 origin "$candidate"
+          git -C "$source" checkout --detach FETCH_HEAD
+          [[ "$(git -C "$source" rev-parse HEAD)" == "$candidate" ]]
+          [[ "$(git -C "$source" diff --name-only "$baseline" "$candidate")" == tests/CMakeLists.txt ]]
+      - name: Build exact six-test CMake fragment with and without object reuse
+        run: |
+          set -euo pipefail
+          source="$GITHUB_WORKSPACE/src/external/darlingserver"
+          fixture=$(mktemp -d "$RUNNER_TEMP/message-cmake.XXXXXX")
+          python3 -I -B - "$source" "$fixture" <<'PY'
+          from pathlib import Path
+          import sys
+          root, fixture = map(Path, sys.argv[1:])
+          code = (root / "tests/CMakeLists.txt").read_text()
+          function = "function(dserver_host_test topic)" + code.split("function(dserver_host_test topic)", 1)[1].split("endfunction()", 1)[0] + "endfunction()\n"
+          section = "option(DSERVER_MESSAGE_TEST_OBJECT_REUSE" + code.split("option(DSERVER_MESSAGE_TEST_OBJECT_REUSE", 1)[1].split("unset(message_test_sources)", 1)[0] + "unset(message_test_sources)\n"
+          header = ('cmake_minimum_required(VERSION 3.13)\nproject(server_message_benchmark CXX)\nenable_testing()\n'
+                    f'set(root "{root}")\nset(host "{root}/tests/host")\n'
+                    f'include_directories("{root}/include" "{root}/internal-include")\n')
+          (fixture / "CMakeLists.txt").write_text(header + function + section)
+          PY
+          trial=0
+          failed=0
+          for mode in OFF ON ON OFF; do
+            trial=$((trial+1))
+            build="$fixture/build-$trial"
+            cmake -S "$fixture" -B "$build" -G Ninja \
+              -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+              -DDSERVER_MESSAGE_TEST_OBJECT_REUSE="$mode"
+            python3 -I -B tools/upstream-sudo/ci-compile-reuse.py "$build/compile_commands.json"
+            start=$(date +%s%N)
+            cmake --build "$build" --parallel 2
+            printf 'CI_MESSAGE_OBJECTS mode=%s trial=%s build_ns=%s\n' "$mode" "$trial" "$(( $(date +%s%N)-start ))"
+            ctest --test-dir "$build" --output-on-failure --no-tests=error --timeout 35 -j 2 || failed=1
+          done
+          exit "$failed"
