@@ -44,3 +44,9 @@ Request a single fresh full acceptance run on the current active branch via the 
 - The independent real-object archive comparison also has seven local generated-command reader controls; these do not constitute a real archive pass. Include the explicit `[ci llvm-archive-target]` marker in the next matched full acceptance push when a new integrated candidate is warranted. The current running #213 predates this comparison. Retain the normal production toolchain, all existing direct credential, ownership, authentication and delivery gates, and the independently failing statuses. Standard public runner only.
 
 Provenance: exact public fork run ledgers and current project source/test contracts. No private Apple code or paid runners used.
+
+### Run #218 source-binding preflight recovery
+
+- [Run #218](https://github.com/burdettadam/darling/actions/runs/50989014561) stopped at the exact-source saved-ID development preflight, before the CLI build. Its host controls passed, but the new observation in the bound privilege runner changed its digest. This is not a new guest ownership, LLVM archive, credential transition, or PAM result; those steps were skipped.
+- The active branch restored the reviewed runner in `57f886c89524778f4e7c9673adb1751565abd1c0`, retaining the proposed observation on a separate review branch. Independently compared all 10 root source SHA-256 values and 15 component source values to the unchanged development decision at the exact component revisions recorded by #218. All 25 match after the revert. The source-binding check and approval scope remain unchanged.
+- The seven host-only real-object archive command-reader controls still pass. Request one matched-source public hosted full acceptance candidate with the existing explicit indexed profile and the independent LLVM archive comparison. Do not treat a restored source digest, synthetic control, or ordinary fork result as successful guest credential entry or authentication.
