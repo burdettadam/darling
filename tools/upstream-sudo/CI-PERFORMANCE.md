@@ -52,3 +52,16 @@ runtime qualification; do not reuse guest roots, qualification receipts or
 unverified build products. Current related-VM lanes already allow overlapping
 preparation with an execution lock because simultaneous KVM boot was rejected;
 separate-runner boot awaits complete verified runtime artifact transport.
+
+### Architecture follow-up
+
+| Experiment | Evidence | Decision |
+|---|---|---|
+| Full CLI Make versus Ninja | [51123644072](https://github.com/burdettadam/darling/actions/runs/51123644072): Make 1121s; Ninja 1414s for compile; both 370/370 Darling CTests and 44/44 sudo-recipe CTests passed. Both runners reported 4 CPUs and 0.032s compiler calibration but different CPU models. Both encountered existing guest credential/ownership/authentication and downstream delivery gate failures. Ninja-prefetch not yet complete. | Retain Make for full integration; no guest qualification claim and no generator promotion. |
+| Native message component cache | [51129503559](https://github.com/burdettadam/darling/actions/runs/51129503559): cold 4.216s (0/8 hits), warm 0.621s (8/8 hits), single-target changed 0.934s (7/8 hits); all 18 CTests passed. | Validate scoped development cache use; no cross-run compiled-object acceptance cache or default change based on this small fixture alone. |
+| Actual cross-runner binary transport | [51132010125](https://github.com/burdettadam/darling/actions/runs/51132010125): 3,812,720 bytes of six binaries, 1,580,201-byte archive, 0.049s pack, 0.226s restore/verify; all six independent tests passed. Compile 2.696s; job/transfer overhead exceeds this small build. | Adopt receipt tooling independently (regular-only, no privileged files); don't split these small tests into separate jobs by default. Full runtime and VM artifact qualification remain pending. |
+| Public Rust archive cache | [51132494484](https://github.com/burdettadam/darling/actions/runs/51132494484): 56 lock-verified archives; cold prefetch 1.874s; restored prefetch 2.595s plus cache restore (~9 MB). | Correctness passed, but retain existing overlapping same-run prefetch/reuse rather than enable slower persistent archive restore. |
+| Parent CMake Server object reuse | [51130679976](https://github.com/burdettadam/darling/actions/runs/51130679976) actual parent Make/Ninja graph, six test targets and eight compile entries. | Pending; gitlink candidate only. |
+| ICU/libc++/linker component caches | [51131459009](https://github.com/burdettadam/darling/actions/runs/51131459009) actual root CMake target-specific matched uncached/cold/warm rebuilds, exact object-byte parity required. | Pending; no cross-run acceptance cache. |
+
+The message-test cache invalidation check was corrected to use a preprocessing-visible input (an unused macro can legitimately hash identically in preprocessed mode). The normal sudo admission failures are unchanged across both generators and require runtime fixes, not widened or bypassed CI gates.
