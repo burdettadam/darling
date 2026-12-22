@@ -497,6 +497,7 @@ int __darling_thread_terminate(void* stackaddr,
 				unsigned long freesize, unsigned long pthobj_size)
 {
 	int checkout_result = 0;
+	const bool main_thread = getpid() == syscall(SYS_gettid);
 
 	// Once checked out, this thread cannot handle signals any more. Block them
 	// all, so that signals sent to the process go to the remaining threads.
@@ -528,13 +529,13 @@ int __darling_thread_terminate(void* stackaddr,
 		// the descriptor number can now be taken by anything else (such as a kqueue channel), which
 		// must never receive server calls meant for this connection: forget it, also as the main
 		// thread's connection that a forked child would fall back to
-		if (__dserver_main_thread_socket_fd == t_server_socket) {
+		if (main_thread && __dserver_main_thread_socket_fd == t_server_socket) {
 			__dserver_main_thread_socket_fd = -1;
 		}
 		t_server_socket = -1;
 	}
 
-	if (getpid() == syscall(SYS_gettid))
+	if (main_thread)
 	{
 		// dispatch_main() calls pthread_exit(NULL) on the main thread,
 		// which turns our process into a zombie on Linux.
