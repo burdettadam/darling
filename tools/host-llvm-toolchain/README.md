@@ -23,8 +23,11 @@
   separate indexed slices, and the same retained linker reads it. This is a
   behavior required by existing multi-architecture static-library build rules.
   Keep the cctools archive tools until those rules and their external submodule
-  consumers create one static library per slice, then join the results with
-  LLVM lipo. Do not add a new custom Mach-O/archive parser to compensate.
+  consumers are qualified. A separate upstream tool, `llvm-libtool-darwin`,
+  already partitions universal input objects into indexed Darwin archives;
+  it is a better candidate for complete-object-list rules than trying to
+  teach `llvm-ar` to emulate the retained incremental archive interface.
+  Do not add a new custom Mach-O/archive parser to compensate.
 - PowerPC-specific toolchain remains independent (`DARLING_PPC_LIPO`);
   LLVM 19's lipo does not support cctools `-remove`. LLD is not selected for
   production linking. The adapters preserve argv[0] for LLVM multicall tools.
@@ -65,6 +68,47 @@ Host tests are not a substitute for a complete Darwin CLI build, packaging and
 sudo acceptance. Do not integrate the selection until the build and its
 acceptance evidence are reviewed. The branch runs only on standard public
 GitHub-hosted runners. No paid runners.
+
+## Remaining consolidation qualification
+
+The four candidate checks run on the active sudo development branch only for
+an explicit `[ci llvm-consolidation]` push or manual host workflow dispatch.
+They run after the retained host configuration, Debian metadata and cache
+checks pass. Each candidate has a separate step; a failed candidate remains
+failed but does not skip the other candidates. The existing integration
+workflow and its guest acceptance gates are unchanged.
+
+- **Static archives:** `archive-qualification.py` tests the released
+  `llvm-libtool-darwin -static` command against real synthetic fat/thin,
+  architecture-specific and nested inputs. It checks member ordering,
+  symbol indices, determinism, retained ld64 extraction and the directory-local
+  CMake complete-static-library rule (including incremental rebuild).
+  `cmake/darling_llvm_static_archives.cmake` is an opt-in function; no production
+  directory selects it yet. Qualify representative full targets, large input
+  lists and external consumers before removing the incremental backend.
+- **Install-name editing:** `qualify-install-name.py` compares the retained
+  editor and an explicit LLVM editor on independent thin and universal copies.
+  It checks install names and rpaths, UUIDs, section layout, link-edit split-info
+  payload, and clean error handling without retrying a mutated input. The
+  retained editor remains required until all cases and the full CLI build pass.
+- **Mach-O LLD:** `qualify-linker.py` compares three architectures against the
+  retained ld64 for archive linking, relocatable output, dependency remapping,
+  re-exports and unresolved-symbol refusal. Its complete per-case report is
+  required; a baseline failure is not evidence for LLD compatibility.
+- **PowerPC:** `qualify-ppc-lipo.py` qualifies adding/replacing a PPC slice with
+  LLVM lipo's documented `-replace` option, including byte-for-byte preservation
+  of other slices and invalid-input refusal. `DARLING_PPC_LIPO_REPLACE` remains
+  off by default. A successful synthetic test still needs full PPC cross-build
+  and slice qualification before default selection.
+
+See [linker and PPC qualification](LINKER-PPC-QUALIFICATION.md) for focused
+invocations. [LLVM libtool documentation](https://releases.llvm.org/19.1.0/docs/CommandGuide/llvm-libtool-darwin.html)
+and [released implementation](https://github.com/llvm/llvm-project/blob/llvmorg-19.1.7/llvm/tools/llvm-libtool-darwin/llvm-libtool-darwin.cpp)
+establish the available universal-archive mechanism. The install-name and
+lipo candidate contracts are established by their public LLVM command guides.
+No private Apple code or binaries were used. The candidate checks do not
+change the guest execution policy, promote authentication or establish sudo
+acceptance.
 
 ## Provenance
 

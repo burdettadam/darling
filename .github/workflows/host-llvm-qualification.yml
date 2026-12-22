@@ -2,7 +2,7 @@ name: Host LLVM toolchain qualification
 
 on:
   push:
-    branches: [work/host-llvm-toolchain-consolidation]
+    branches: [work/host-llvm-toolchain-consolidation, work/sudo-managed-exec]
   workflow_dispatch:
 
 permissions:
@@ -11,9 +11,13 @@ permissions:
 jobs:
   host:
     # Standard runners on this public fork only. No larger or private runners.
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      (github.ref == 'refs/heads/work/host-llvm-toolchain-consolidation' ||
+       (github.ref == 'refs/heads/work/sudo-managed-exec' &&
+        (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci llvm-consolidation]'))))
     runs-on: ubuntu-26.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -38,6 +42,7 @@ jobs:
           llvm-config --version
           clang --version
       - name: Build real host tool selection
+        id: toolchain
         run: |
           set -euo pipefail
           cmake -S tools/host-llvm-toolchain -B "$RUNNER_TEMP/host-llvm" \
@@ -46,13 +51,61 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release
           cmake --build "$RUNNER_TEMP/host-llvm" -j "$(nproc)"
       - name: Verify inspectors, tools, and compatibility boundary
+        id: compatibility
         run: |
           set -euo pipefail
           python3 tools/host-llvm-toolchain/qualify.py \
             --build "$RUNNER_TEMP/host-llvm" --clang "$(command -v clang)" \
             --linker "$RUNNER_TEMP/host-llvm/ld64/x86_64-apple-darwin-ld"
       - name: Qualify Debian dependency metadata and split-build cache
+        id: metadata
         run: |
           set -euo pipefail
           CC=clang CXX=clang++ DARLING_HOST_LLVM_DIR="$(llvm-config --cmakedir)" tools/debian/test-elf-wrapper-deps
           python3 tests/subrepo-ci.py Modes
+      # Each experiment runs independently after the retained toolchain passes.
+      # Candidate failure must remain a failed step; it must neither prevent
+      # the other experiments from running nor switch any production default.
+      - name: Verify candidate qualification observer controls
+        id: controls
+        if: >-
+          always() && github.ref == 'refs/heads/work/sudo-managed-exec' &&
+          steps.toolchain.outcome == 'success' && steps.compatibility.outcome == 'success' &&
+          steps.metadata.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python3 -B tools/host-llvm-toolchain/test-qualify-install-name.py
+          python3 -B tools/host-llvm-toolchain/test-linker-qualification.py
+      - name: Qualify LLVM universal static archives against retained ld64
+        if: always() && steps.controls.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python3 -B tools/host-llvm-toolchain/archive-qualification.py \
+            --build "$RUNNER_TEMP/host-llvm" --clang "$(command -v clang)" \
+            --clangxx "$(command -v clang++)" --libtool "$(llvm-config --bindir)/llvm-libtool-darwin" \
+            --linker "$RUNNER_TEMP/host-llvm/ld64/x86_64-apple-darwin-ld"
+      - name: Qualify LLVM install-name editor without changing its selection
+        if: always() && steps.controls.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python3 -B tools/host-llvm-toolchain/qualify-install-name.py \
+            --build "$RUNNER_TEMP/host-llvm" --clang "$(command -v clang)" \
+            --linker "$RUNNER_TEMP/host-llvm/ld64/x86_64-apple-darwin-ld" \
+            --editor "$(llvm-config --bindir)/llvm-install-name-tool"
+      - name: Qualify Mach-O LLD against retained ld64
+        if: always() && steps.controls.outcome == 'success'
+        run: |
+          set -euo pipefail
+          sudo -n apt-get install --no-install-recommends -y lld
+          "$(llvm-config --bindir)/ld64.lld" --version
+          python3 -B tools/host-llvm-toolchain/qualify-linker.py \
+            --build "$RUNNER_TEMP/host-llvm" --clang "$(command -v clang)" \
+            --linker "$RUNNER_TEMP/host-llvm/ld64/x86_64-apple-darwin-ld" \
+            --lld "$(llvm-config --bindir)/ld64.lld" --nm "$(llvm-config --bindir)/llvm-nm" \
+            --report "$RUNNER_TEMP/host-llvm/linker-qualification.json"
+      - name: Qualify PowerPC slice replacement with LLVM lipo
+        if: always() && steps.controls.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python3 -B tools/host-llvm-toolchain/qualify-ppc-lipo.py \
+            --lipo "$RUNNER_TEMP/host-llvm/misc/lipo" --cmake "$(command -v cmake)"
