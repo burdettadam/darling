@@ -22,7 +22,7 @@ fi
     phase=$SECONDS
     if [[ "$refresh_index" == true ]]; then ci_host_apt_fetch update; fi
     if [[ "$role" == core ]]; then
-        packages=(clang llvm cmake make patchelf bison flex libxml2-dev libssl-dev pkg-config gcc g++ linux-libc-dev)
+        packages=(clang llvm cmake make ninja-build ccache patchelf bison flex libxml2-dev libssl-dev pkg-config gcc g++ linux-libc-dev)
     else
         packages=(dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev
             gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf)

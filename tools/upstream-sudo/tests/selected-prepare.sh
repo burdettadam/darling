@@ -60,6 +60,7 @@ for role in core server host vm; do
     if grep -q 'install git-lfs' "$TRACE"; then exit 1; fi
     if [[ "$role" == vm ]]; then grep -qx kvm "$TRACE"; grep -q '^rustup toolchain install 1.100.1' "$TRACE"; fi
     if [[ "$role" == host ]]; then grep -q 'ccache ninja-build' "$TRACE"; fi
+    if [[ "$role" == core ]]; then grep -q 'ninja-build ccache' "$TRACE"; fi
 done
 : >"$TRACE"
 MISSING_LFS=1 bash tools/upstream-sudo/ci-selected-prepare.sh core

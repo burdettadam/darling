@@ -111,3 +111,7 @@ The message-test cache invalidation check was corrected to use a preprocessing-v
 ### Selected-group default (2026-12-22)
 
 Candidate run [51215712073](https://github.com/burdettadam/darling/actions/runs/51215712073) passed all five jobs in 12m 53s versus the 16m 50s legacy reference (23.5% less wall time). The selected-group route now defaults to the reusable parallel workflow; the explicit legacy route remains available. The active-branch caller is subject to a post-promotion qualification run. Standard hosted runners only.
+
+### Matched selected-group comparison (2026-12-22)
+
+All five functional gates passed in runs 51242566430 (active Make default, approximately 20m under concurrent runner allocation), 51242835738 (prefetch, 867s), 51242845830 (prefetch + Ninja/isolated ccache, 782s), and 51242855159 (additional parallel image conversion, 1212s). The matched batch favored Ninja by 85s versus prefetch alone; it was only 9s slower than the earlier 12m53s record (within runner variance). Default the matched winner; leave parallel image conversion experimental. Report both legacy and fastest qualified reference timings. Rust helper handoff run 51242772004 passed both independent consumers (2.935s and 3.424s restore, 66.714s fresh compile); only the standalone verified transport is merged, not yet activated inside guest qualification. No paid runners.
