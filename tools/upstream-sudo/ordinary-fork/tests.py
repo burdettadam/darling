@@ -321,6 +321,18 @@ entry_probe "$1" launch "$2" || exit $?
         views = validate_indexed(BOOT, complete)
         self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000],
                                            'control/retry/nested': [1000, 1000], 'fresh/links': [0, 0], 'resume/links': [0, 0]})
+        public = complete
+        for after, marker in (
+                (b'INDEXED_ATTACHED_STAT', b'INDEXED_PUBLIC_STAT prepare'),
+                (b'INDEXED_PREPARE_STOPPED', b'INDEXED_PUBLIC_STAT_BACKING prepare'),
+                (b'INDEXED_RESUMED_STAT', b'INDEXED_PUBLIC_STAT verify'),
+                (b'INDEXED_PROBES_DONE', b'INDEXED_PUBLIC_STAT_BACKING verify')):
+            public = public.replace(after + b'\r\n', after + b'\r\n' + marker + b'\r\n')
+        self.assertEqual(validate_indexed(BOOT, public, public_stat=True), views)
+        with self.assertRaises(ValueError):
+            validate_indexed(BOOT, public)
+        with self.assertRaises(ValueError):
+            validate_indexed(BOOT, public.replace(b'INDEXED_PUBLIC_STAT_BACKING verify\r\n', b''), public_stat=True)
         for changed in (complete.replace(lower.encode(), lower.replace(' ro,', ' rw,').encode(), 1),
                         complete.replace(lower.encode(), lower.replace('/lo /mnt/lo', '/wrong /mnt/lo').encode(), 1),
                         complete.replace(lower.encode(), lower.replace('49 2', '50 2').encode(), 1),
@@ -522,19 +534,23 @@ entry_probe "$1" launch "$2" || exit $?
     def test_review_branch_only_accepts_birth_dispatch(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
         self.assertIn('    branches: [work/sudo-managed-exec, work/sudo-xar-integration, work/disk-image-consolidation]\n', workflow)
-        guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
-        guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
+        validate_job = workflow.split('\n  validate:\n', 1)[1]
+        guard = validate_job.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
+        guard = (' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
+                 .replace('!cancelled()', 'not cancelled()').replace('needs.selected-route', 'selected_route'))
         branches = ('refs/heads/work/ordinary-birth-integration-20261217',
                     'refs/heads/work/selected-fork-wiring-candidate-20261217')
         xar = 'refs/heads/work/sudo-xar-integration'
         disk = 'refs/heads/work/disk-image-consolidation'
+        writable_stat = 'refs/heads/test/sudo-writable-public-stat-1223'
         for ref in (*branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec',
-                    xar, xar + '-copy', disk, disk + '-copy'):
+                    xar, xar + '-copy', disk, disk + '-copy', writable_stat, writable_stat + '-copy'):
             for event in ('push', 'workflow_dispatch'):
                 for profile in ('fork', 'birth'):
                     with self.subTest(ref=ref, event=event, profile=profile):
                         expected = ref == 'refs/heads/work/sudo-managed-exec' or (
                             ref in branches and event == 'workflow_dispatch' and profile == 'birth')
+                        expected |= ref == writable_stat and event == 'workflow_dispatch' and profile == 'fork'
                         message = '[ci ordinary-' + profile + ']'
                         if ref == xar and profile == 'fork':
                             message = '[ci managed-exec] [ci xar-qualification]'
@@ -543,10 +559,16 @@ entry_probe "$1" launch "$2" || exit $?
                             event=SimpleNamespace(repository=SimpleNamespace(private=False),
                                 head_commit=SimpleNamespace(message=message)))
                         context = {'__builtins__': {}, 'github': github, 'false': False,
-                                   'inputs': SimpleNamespace(profile=profile),
+                                   'inputs': SimpleNamespace(profile=profile, default_fork=True, indexed_copy_up=True),
+                                   'selected_route': SimpleNamespace(result='skipped'), 'cancelled': lambda: False,
                                    'contains': lambda source, value: value in source}
                         self.assertEqual(eval(guard, context), expected)
                         self.assertEqual(api['admitted'](ref, event, profile), expected)
+                        if ref == writable_stat and expected:
+                            for missing in ('default_fork', 'indexed_copy_up'):
+                                setattr(context['inputs'], missing, False)
+                                self.assertFalse(eval(guard, context))
+                                setattr(context['inputs'], missing, True)
 
     def test_fork_account_fixtures_link_shared_posix_group_reader(self):
         build = (HERE / 'build.sh').read_text()

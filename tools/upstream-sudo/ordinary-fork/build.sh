@@ -50,10 +50,20 @@ esac
 echo "Ordinary CLI generator: $cmake_generator"
 entry_trace=OFF
 attached_stat=OFF
+public_stat=OFF
 if [[ ${INDEXED_COPY_UP:-false} == true ]]; then
     [[ $MANAGED_EXEC_PROFILE == fork && $GITHUB_EVENT_NAME == workflow_dispatch ]]
     attached_stat=ON
 fi
+case "${WRITABLE_PUBLIC_STAT:-false}" in
+    false) ;;
+    true)
+        [[ $GITHUB_REF == refs/heads/test/sudo-writable-public-stat-1223 &&
+            $GITHUB_EVENT_NAME == workflow_dispatch && $MANAGED_EXEC_PROFILE == fork &&
+            ${DEFAULT_FORK:-false} == true && $attached_stat == ON ]]
+        public_stat=ON ;;
+    *) exit 64 ;;
+esac
 if [[ $MANAGED_EXEC_PROFILE == fork ]]; then entry_trace=ON; fi
 started=$SECONDS
 cmake -S . -B "$build" -G "$cmake_generator" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
@@ -62,6 +72,8 @@ cmake -S . -B "$build" -G "$cmake_generator" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPO
     -DDARLING_TEST_SHELLSPAWN_ENTRY:BOOL="$entry_trace" \
     -DDARLING_TEST_READONLY_STAT_PROBE:BOOL="$entry_trace" \
     -DDARLING_TEST_ATTACHED_STAT:BOOL="$attached_stat" \
+    -DDARLING_TEST_WRITABLE_PUBLIC_STAT:BOOL="$public_stat" \
+    -DDARLING_TEST_PATH_STAT_DISPATCH:BOOL="$public_stat" -DDARLING_MANAGED_PATH_STAT:BOOL=OFF \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DDARLING_NO_CCACHE=ON \
     -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF >"$work/build.log" 2>&1
 grep -Fx 'COMPONENTS:STRING=cli' "$build/CMakeCache.txt"
@@ -76,7 +88,9 @@ grep -Fx 'DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_TEST_PUBLIC_PATH_QUERIES:BOOL=OFF' "$build/CMakeCache.txt"
 grep -Fx "DARLING_TEST_READONLY_STAT_PROBE:BOOL=$entry_trace" "$build/CMakeCache.txt"
 grep -Fx "DARLING_TEST_ATTACHED_STAT:BOOL=$attached_stat" "$build/CMakeCache.txt"
-grep -Fx 'DARLING_TEST_PATH_STAT_DISPATCH:BOOL=OFF' "$build/CMakeCache.txt"
+grep -Fx "DARLING_TEST_PATH_STAT_DISPATCH:BOOL=$public_stat" "$build/CMakeCache.txt"
+grep -Fx "DARLING_TEST_WRITABLE_PUBLIC_STAT:BOOL=$public_stat" "$build/CMakeCache.txt"
+grep -Fx 'DARLING_MANAGED_PATH_STAT:BOOL=OFF' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' "$build/CMakeCache.txt"
 grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' "$build/CMakeCache.txt"
 printf 'Ordinary CLI configure seconds: %s\n' "$((SECONDS - started))"

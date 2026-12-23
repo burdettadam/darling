@@ -158,7 +158,7 @@ def parent_views(serial):
     return result
 
 
-def validate_indexed(boot, serial):
+def validate_indexed(boot, serial, *, public_stat=False):
     require(boot['exit_code'] == 0 and boot['process_reaped'] is True,
             'indexed guest QEMU failed or was not reaped')
     lines = serial.decode('utf-8').splitlines()
@@ -167,8 +167,13 @@ def validate_indexed(boot, serial):
                 'INDEXED_LOWER_READONLY initial', 'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_REFRESH_RETRIED', 'INDEXED_ATTACHED_STAT']
     for phase in ('prepare', 'verify'):
         if phase == 'verify':
-            expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_UNMOUNTED prepare', 'INDEXED_LOWER_READONLY prepare',
+            expected.append('INDEXED_PREPARE_STOPPED')
+            if public_stat:
+                expected.append('INDEXED_PUBLIC_STAT_BACKING prepare')
+            expected.extend(['INDEXED_UNMOUNTED prepare', 'INDEXED_LOWER_READONLY prepare',
                              'INDEXED_RESUME_AFTER_COPY_UP', 'INDEXED_LAYER_CHECK prepare', 'INDEXED_RESUMED_STAT'])
+        if public_stat:
+            expected.append('INDEXED_PUBLIC_STAT ' + phase)
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
@@ -182,7 +187,10 @@ def validate_indexed(boot, serial):
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(PARENT_MODES))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
-    expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_UNMOUNTED verify', 'INDEXED_LOWER_READONLY verify',
+    expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE'])
+    if public_stat:
+        expected.append('INDEXED_PUBLIC_STAT_BACKING verify')
+    expected.extend(['INDEXED_UNMOUNTED verify', 'INDEXED_LOWER_READONLY verify',
                      'INDEXED_LAYER_CHECK verify', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                      'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_ORDINARY_EDIT', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
     # Check progress before requiring both sets of parent observations. A guest
@@ -397,18 +405,20 @@ def install_system_tools(work):
     return {name: files[name]['sha256'] for name in targets}, stage_system_command(work, files)
 
 
-def stage_indexed(work, commands):
+def stage_indexed(work, commands, *, public_stat=False):
     disk = work / 'disk'
     with disk.open('wb') as stream:
         stream.truncate(48 * 1024 * 1024)
     commands.run('format disposable indexed ext4 image', ['/usr/sbin/mkfs.ext4', '-F', '-q', disk], 30)
-    commands.run('stage indexed ordinary CLI', ['/bin/bash', HERE / 'stage-indexed.sh', work], 90)
+    commands.run('stage indexed ordinary CLI', ['/bin/bash', HERE / 'stage-indexed.sh', work,
+                                               'public-stat' if public_stat else 'private-stat'], 90)
     return vm.file_digest(work / 'indexed-initrd')
 
 
-def compiled_profile(build, profile, *, default_fork=False, indexed=False):
+def compiled_profile(build, profile, *, default_fork=False, indexed=False, public_stat=False):
     require(not default_fork or profile == 'fork', 'birth requires explicit fork operations')
     require(not indexed or default_fork, 'indexed attachment requires default fork')
+    require(not public_stat or indexed, 'writable public stat requires the indexed fixture')
     # Inspect the CLI objects, excluding host-test and dyld variants of
     # the same sources. A cache option alone cannot establish compilation.
     expected = {'mldr': {'native_fork.c'}, 'darlingserver': {'call.cpp'},
@@ -420,6 +430,9 @@ def compiled_profile(build, profile, *, default_fork=False, indexed=False):
     fixture = 'attached-stat-call.cpp'
     if indexed:
         expected['darlingserver'].add(fixture)
+    if public_stat:
+        expected['darlingserver'].add('process-readonly-filesystem.cpp')
+        expected['emulation'].update(('stat.c', 'lstat.c', 'macho-probe.c'))
     objects = {}
     for row in json.loads((build / 'compile_commands.json').read_bytes()):
         name = Path(row['file']).name
@@ -433,7 +446,9 @@ def compiled_profile(build, profile, *, default_fork=False, indexed=False):
             for option, enabled in (
                     ('DARLING_TEST_SHELLSPAWN_ENTRY', target == 'shellspawn'),
                     ('DARLING_TEST_FORK_BIRTH', profile == 'birth' and target != 'mldr'),
-                    ('DARLING_TEST_ORDINARY_FORK_OPERATIONS', target == 'emulation' and not default_fork)):
+                    ('DARLING_TEST_ORDINARY_FORK_OPERATIONS', target == 'emulation' and not default_fork),
+                    ('DARLING_TEST_PATH_STAT_DISPATCH', public_stat and target == 'emulation'),
+                    ('DSERVER_TEST_WRITABLE_PUBLIC_STAT', public_stat and target == 'darlingserver')):
                 definitions = [flag for flag in flags if flag.split('=')[0] == '-D' + option]
                 require(definitions == (['-D' + option + '=1'] if enabled else []),
                         'unexpected ' + option + ' for ' + name)
@@ -450,7 +465,9 @@ def admitted(ref, event, profile):
             (ref == 'refs/heads/work/ordinary-birth-integration-20261217'
              and event == 'workflow_dispatch' and profile == 'birth') or
             (ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217'
-             and event == 'workflow_dispatch' and profile == 'birth'))
+             and event == 'workflow_dispatch' and profile == 'birth') or
+            (ref == 'refs/heads/test/sudo-writable-public-stat-1223'
+             and event == 'workflow_dispatch' and profile == 'fork'))
 
 
 def main():
@@ -477,8 +494,12 @@ def main():
                 (profile == 'fork' and selection == 'true' and
                  os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch')),
                 'unexpected indexed copy-up selection')
+        public_stat = os.environ.get('WRITABLE_PUBLIC_STAT', 'false')
+        public_ref = os.environ.get('GITHUB_REF') == 'refs/heads/test/sudo-writable-public-stat-1223'
+        require(public_stat == ('true' if public_ref else 'false') and
+                (not public_ref or indexed == 'true'), 'unexpected writable public stat selection')
         report['objects'] = compiled_profile(work / 'build', profile, default_fork=selection == 'true',
-                                             indexed=indexed == 'true')
+                                             indexed=indexed == 'true', public_stat=public_stat == 'true')
         report['fork_implementation'] = 'cli-default' if selection == 'true' else 'operation'
         kernel = kernel_image(work, commands, indexed=indexed == 'true')
         images = stage(work, commands, profile)
@@ -558,7 +579,7 @@ def main():
             require(not list(delivery_api().staged_directory_errors(files)) and
                     policy['kind'] == 'file' and policy['mode'] == 0o440,
                     'invalid initial system state')
-            report['indexed_initrd_sha256'] = stage_indexed(work, commands)
+            report['indexed_initrd_sha256'] = stage_indexed(work, commands, public_stat=public_stat == 'true')
             require(vm.file_digest(work / 'stage/trial/stat-input/data/private/etc/sudoers') == policy['sha256'],
                     'private policy differs from system installation')
             report['private_system_policy_sha256'] = policy['sha256']
@@ -580,7 +601,10 @@ def main():
             require(indexed_serial.is_file(), 'indexed QEMU failed before creating serial output')
             indexed_raw = vm.read_file(indexed_serial, vm.shared.MAX_SERIAL)
             report['indexed_serial_sha256'] = vm.sha256(indexed_raw)
-            report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
+            report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw,
+                                                               public_stat=public_stat == 'true')
+            if public_stat == 'true':
+                report['indexed_public_writable_stat'] = True
             report['indexed_immutable_lower_observed'] = True
             report['indexed_resume_after_copy_up'] = True
             report['stopped_prefix_runtime_before_and_after'] = runtime_inputs

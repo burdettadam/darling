@@ -139,9 +139,18 @@ for phase in prepare verify; do
         count++
         if ($(NF-2) == "overlay" && $NF ~ /(^|,)index=on(,|$)/) indexed++
     } END { exit !(count == 1 && indexed == 1) }' /proc/self/mountinfo
+    if [ -f /trial/public-writable-stat ] && [ "$phase" = prepare ]; then
+        mkdir -m 0700 "$point/writable-stat-fixture"
+        mkdir -m 0700 "$point/writable-stat-fixture/stage" "$point/writable-stat-fixture/store"
+        chown 1000:1000 "$point/writable-stat-fixture" "$point/writable-stat-fixture/stage" "$point/writable-stat-fixture/store"
+    fi
     /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
         env -i HOME=/trial/home USER=ubuntu LOGNAME=ubuntu PATH="$PATH" LC_ALL=C \
         /bin/sh /trial/indexed-check.sh "$phase" </dev/null
+    if [ -f /trial/public-writable-stat ]; then
+        test "$(stat -c '%u:%g:%a:%h' "$point/writable-stat-fixture/data/source")" = 1000:1000:600:2
+        echo "INDEXED_PUBLIC_STAT_BACKING $phase"
+    fi
     umount "$point"
     awk -v target="$point" '$5 == target { found=1 } END { exit found+0 }' /proc/self/mountinfo
     echo "INDEXED_UNMOUNTED $phase"
@@ -158,13 +167,15 @@ test "$(stat -c '%u:%g:%a' /mnt/upper/resume/links)" = 0:0:777
 test ! -e /mnt/lo/resume/links/renamed
 cmp /mnt/lo/lower /mnt/lo/resume/links/source
 echo INDEXED_RESUMED_PARENT
-test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/source)" = 1000:1000:600:2
-test "$(stat -c '%u:%g:%a' /mnt/stat-fixture/data)" = 1000:1000:700
-printf 'fixture' | cmp - /mnt/stat-fixture/data/alias
-test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/sudoers)" = 1000:1000:600:1
-cmp /trial/sudo-upstream/etc/sudoers /mnt/stat-fixture/data/sudoers
+stat_backing=/mnt/stat-fixture/data
+if [ -f /trial/public-writable-stat ]; then stat_backing=/mnt/upper/writable-stat-fixture/data; fi
+test "$(stat -c '%u:%g:%a:%h' "$stat_backing/source")" = 1000:1000:600:2
+test "$(stat -c '%u:%g:%a' "$stat_backing")" = 1000:1000:700
+printf 'fixture' | cmp - "$stat_backing/alias"
+test "$(stat -c '%u:%g:%a:%h' "$stat_backing/sudoers")" = 1000:1000:600:1
+cmp /trial/sudo-upstream/etc/sudoers "$stat_backing/sudoers"
 echo INDEXED_POLICY_BACKING
-private=/mnt/stat-fixture/data/private
+private=$stat_backing/private
 for path in . etc etc/sudoers.d var var/db var/db/sudo var/db/sudo/lectured var/run var/run/sudo; do
     test -d "$private/$path"
     test "$(stat -c '%u:%g:%a' "$private/$path")" = 1000:1000:700
@@ -172,8 +183,8 @@ done
 test "$(stat -c '%u:%g:%a:%h' "$private/etc/sudoers")" = 1000:1000:600:1
 cmp /trial/stat-input/data/private/etc/sudoers "$private/etc/sudoers"
 echo INDEXED_SYSTEM_STATE_BACKING
-test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/ordinary)" = 1000:1000:600:1
+test "$(stat -c '%u:%g:%a:%h' "$stat_backing/ordinary")" = 1000:1000:600:1
 printf 'before' | cmp - /trial/stat-input/data/ordinary
-printf 'after-write' | cmp - /mnt/stat-fixture/data/ordinary
+printf 'after-write' | cmp - "$stat_backing/ordinary"
 echo INDEXED_ORDINARY_EDIT
 echo INDEXED_PRIVATE_BACKING
