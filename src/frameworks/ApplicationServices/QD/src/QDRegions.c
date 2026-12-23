@@ -399,7 +399,128 @@ static int sameSpans(const IRect *band, int32_t bandCount, const int32_t *x, int
 // The result of op on two canonical rectangle lists: a canonical list in
 // *out (malloc'ed, possibly NULL when empty) of *outCount rectangles. False
 // when memory ran out.
+// Cairo is already provided by Darling's GUI ELF wrapper. Use its public
+// region API on little-endian guests; the classic handle format stays here.
+// The PowerPC bridge cannot pass host-endian cairo_rectangle_int_t records.
+#if !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+#include <dlfcn.h>
+#include <limits.h>
+
+typedef struct QDCairoRegion QDCairoRegion;
+typedef struct { int x, y, width, height; } QDCairoRect;
+static struct {
+	QDCairoRegion *(*create)(const QDCairoRect *, int);
+	void (*destroy)(QDCairoRegion *);
+	int (*status)(const QDCairoRegion *);
+	int (*unite)(QDCairoRegion *, const QDCairoRegion *);
+	int (*intersect)(QDCairoRegion *, const QDCairoRegion *);
+	int (*subtract)(QDCairoRegion *, const QDCairoRegion *);
+	int (*xor_region)(QDCairoRegion *, const QDCairoRegion *);
+	int (*count)(const QDCairoRegion *);
+	void (*rectangle)(const QDCairoRegion *, int, QDCairoRect *);
+	int available;
+} cairoRegion;
+static pthread_once_t cairoRegionOnce = PTHREAD_ONCE_INIT;
+
+static void bindCairoRegion(void) {
+	void *lib = dlopen("/usr/lib/native/libcairo.dylib", RTLD_LOCAL | RTLD_NOW);
+	if (!lib)
+		return;
+#define BIND(field, symbol) do { \
+	*(void **) &cairoRegion.field = dlsym(lib, "cairo_region_" symbol); \
+	if (!cairoRegion.field) { dlclose(lib); return; } \
+} while (0)
+	BIND(create, "create_rectangles");
+	BIND(destroy, "destroy");
+	BIND(status, "status");
+	BIND(unite, "union");
+	BIND(intersect, "intersect");
+	BIND(subtract, "subtract");
+	BIND(xor_region, "xor");
+	BIND(count, "num_rectangles");
+	BIND(rectangle, "get_rectangle");
+#undef BIND
+	cairoRegion.available = 1;
+}
+
+// Convert explicitly instead of casting between classic and Cairo layouts.
+static QDCairoRegion *makeCairoRegion(const IRect *r, int32_t n) {
+	if (n < 0 || (size_t)n > SIZE_MAX / sizeof(QDCairoRect))
+		return NULL;
+	QDCairoRect *rects = n ? malloc((size_t)n * sizeof(*rects)) : NULL;
+	if (n && !rects)
+		return NULL;
+	int count = 0;
+	for (int32_t i = 0; i < n; ++i) {
+		int64_t w = (int64_t)r[i].right - r[i].left;
+		int64_t h = (int64_t)r[i].bottom - r[i].top;
+		if (w <= 0 || h <= 0)
+			continue;
+		if (w > INT_MAX || h > INT_MAX) {
+			free(rects);
+			return NULL;
+		}
+		rects[count++] = (QDCairoRect){r[i].left, r[i].top, (int)w, (int)h};
+	}
+	QDCairoRegion *region = cairoRegion.create(rects, count);
+	free(rects);
+	return region;
+}
+
+// -1 means the native backend is unavailable; 0 means the operation failed.
+static int combineCairo(const IRect *a, int32_t na, const IRect *b, int32_t nb,
+		RegionOp op, IRect **out, int32_t *outCount) {
+	pthread_once(&cairoRegionOnce, bindCairoRegion);
+	if (!cairoRegion.available)
+		return -1;
+	*out = NULL;
+	*outCount = 0;
+	QDCairoRegion *ra = makeCairoRegion(a, na), *rb = makeCairoRegion(b, nb);
+	int ok = 0;
+	if (!ra || !rb || cairoRegion.status(ra) || cairoRegion.status(rb))
+		goto done;
+	int status;
+	switch (op) {
+	case OpUnion: status = cairoRegion.unite(ra, rb); break;
+	case OpSect: status = cairoRegion.intersect(ra, rb); break;
+	case OpDiff: status = cairoRegion.subtract(ra, rb); break;
+	case OpXor: status = cairoRegion.xor_region(ra, rb); break;
+	default: goto done;
+	}
+	if (status)
+		goto done;
+	int count = cairoRegion.count(ra);
+	if (count < 0 || (size_t)count > SIZE_MAX / sizeof(IRect))
+		goto done;
+	IRect *result = count ? malloc((size_t)count * sizeof(*result)) : NULL;
+	if (count && !result)
+		goto done;
+	for (int i = 0; i < count; ++i) {
+		QDCairoRect r;
+		cairoRegion.rectangle(ra, i, &r);
+		int64_t right = (int64_t)r.x + r.width, bottom = (int64_t)r.y + r.height;
+		if (right > INT32_MAX || bottom > INT32_MAX) {
+			free(result);
+			goto done;
+		}
+		result[i] = (IRect){r.y, r.x, (int32_t)bottom, (int32_t)right};
+	}
+	*out = result;
+	*outCount = count;
+	ok = 1;
+done:
+	if (ra) cairoRegion.destroy(ra);
+	if (rb) cairoRegion.destroy(rb);
+	return ok;
+}
+#endif
+
 static int combine(const IRect *a, int32_t na, const IRect *b, int32_t nb, RegionOp op, IRect **out, int32_t *outCount) {
+#if !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+	int nativeResult = combineCairo(a, na, b, nb, op, out, outCount);
+	if (nativeResult >= 0)
+		return nativeResult;
+#endif
 	int32_t ny = 0;
 	int32_t *ys = malloc((size_t) (2 * (na + nb) + 1) * sizeof(int32_t));
 	IRect *result = NULL;
