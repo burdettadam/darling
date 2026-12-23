@@ -31,9 +31,16 @@ jobs:
       - name: Build real selected core and package only its fresh verified output
         run: |
           set -euo pipefail
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          cache_root="$RUNNER_TEMP/ci-core-cache"
+          (umask 077; mkdir "$cache_root"; printf '%s\n' "cache_dir = $cache_root/objects" \
+            'max_size = 1G' 'compiler_check = content' 'direct_mode = false' \
+            'hard_link = false' 'file_clone = false' 'sloppiness =' > "$cache_root/ccache.conf")
           timeout -s KILL 3600 python3 -I -B tools/upstream-sudo/initial-macho/build.py \
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
-            --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 --generator make \
+            --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 --generator ninja \
+            --local-dependency-batches --wide-source-batches \
+            --ci-core-optimization cmake-cache --ci-core-cache "$cache_root/ccache.conf" \
             --startup-pipe-streams --regular-file-read --directory-descriptions \
             --directory-enumeration --path-queries --selected-fork \
             --related-profiles-root "$RUNNER_TEMP/related-profiles"
