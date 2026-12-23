@@ -1,10 +1,12 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2019 Lubos Dolezel
  * Exact wide arithmetic extracted from Darling's CMTime implementation.
  * The portable route is exercised on host compilers as well as i386.
  */
 #ifndef DARLING_CMTIME_WIDE_H
 #define DARLING_CMTIME_WIDE_H
 #include <stdint.h>
+#include <stdbool.h>
 
 // Exact arithmetic on 96 bit intermediates is done with this small unsigned
 // type: the i386 slice of the framework has no 128-bit integers.
@@ -85,4 +87,32 @@ static inline int wide_cmp(wide_t a, wide_t b)
 
 #endif
 
+/* Numeric rescaling is independent of the CMTime rounding policy. Keep the
+ * exact quotient and remainder in one checked representation. */
+static inline uint64_t magnitude(int64_t value) {
+	return value < 0 ? 0-(uint64_t)value : (uint64_t)value;
+}
+struct wide_scale_parts {
+	uint64_t magnitude, limit;
+	uint32_t remainder;
+	bool negative;
+};
+static inline bool wide_scale(int64_t value,bool negate,uint32_t mul,uint32_t divisor,
+		struct wide_scale_parts *out) {
+	if (!divisor) return false;
+	struct wide_scale_parts p;
+	p.negative=(value<0)!=negate && value!=0;
+	p.limit=p.negative ? UINT64_C(0x8000000000000000) : UINT64_C(0x7fffffffffffffff);
+	wide_t q=wide_div(wide_mul(magnitude(value),mul),divisor,&p.remainder);
+	if(q.hi || q.lo>p.limit) return false;
+	p.magnitude=q.lo;
+	*out=p;
+	return true;
+}
+static inline bool wide_finish_signed(const struct wide_scale_parts *p,bool bump,int64_t *out) {
+	if(p->magnitude>p->limit || (bump && p->magnitude==p->limit)) return false;
+	uint64_t m=p->magnitude+(bump?1:0);
+	*out=p->negative ? (m==UINT64_C(0x8000000000000000) ? INT64_MIN : -(int64_t)m) : (int64_t)m;
+	return true;
+}
 #endif

@@ -92,6 +92,17 @@ PPC_TC_CCTOOLS_PORT=$tmp/not-git expect_fail "cctools-port that is not a checkou
 PPC_TC_CCTOOLS_PORT=$tmp/wrong-head/empty-submodule-dir expect_fail "uninitialised submodule directory" "not the top of its own git checkout" "$build" cctools
 PPC_TC_CCTOOLS_PORT=$tmp/wrong-head expect_fail "cctools-port at another commit" "the superproject pins" "$build" cctools
 
+expect_fail "assembler-only refuses existing paths" "requires fresh prefix and work paths" "$build" cctools-assembler
+expect_fail "assembler-only cannot be mixed with another stage" "takes no other stage" "$build" cctools-assembler gcc-stage1
+ln -s "$tmp/missing" "$tmp/dangling"
+PPC_TC_PREFIX="$tmp/dangling" PPC_TC_WORK="$tmp/fresh" expect_fail "assembler-only refuses dangling path" "requires fresh prefix and work paths" "$build" cctools-assembler
+CI_FULL_PPC_ASSEMBLER_ONLY=true expect_fail "CI assembler cannot affect ordinary caller" "requires the isolated full integration caller" "$build" cctools
+mkdir "$tmp/ppc-tools"
+CI_FULL_PPC_ASSEMBLER_ONLY=true GITHUB_ACTIONS=true RUNNER_ENVIRONMENT=github-hosted \
+    GITHUB_REPOSITORY=burdettadam/darling GITHUB_REF=refs/heads/work/sudo-managed-exec \
+    SUDO_DARLING_EXPERIMENT="$tmp" PPC_TC_PREFIX="$tmp/ppc-tools" PPC_TC_WORK="$tmp/ppc-work" \
+    expect_fail "authorized CI selector still requires fresh paths" "requires fresh prefix and work paths" "$build" cctools
+CI_FULL_PPC_ASSEMBLER_ONLY=invalid expect_fail "invalid CI assembler selector" "invalid CI_FULL_PPC_ASSEMBLER_ONLY" "$build" cctools
 expect_fail "no stage" "usage" "$build"
 expect_fail "unknown stage" "unknown stage 'bogus'" "$build" fetch bogus
 expect_fail "sysroot-submodules takes no stage" "takes no other argument" "$build" sysroot-submodules fetch

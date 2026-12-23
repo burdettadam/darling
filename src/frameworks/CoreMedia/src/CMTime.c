@@ -24,11 +24,6 @@
 
 #include "CMTimeWide.h"
 
-static uint64_t magnitude(int64_t v)
-{
-	return v < 0 ? 0 - (uint64_t) v : (uint64_t) v;
-}
-
 static uint64_t gcd64(uint64_t a, uint64_t b)
 {
 	while (b != 0) {
@@ -144,22 +139,15 @@ Float64 CMTimeGetSeconds(CMTime time)
 static bool scale_value(int64_t value, bool negate, uint32_t mul, uint32_t div,
 	CMTimeRoundingMethod method, bool upscaling, int64_t* out, bool* inexact)
 {
-	if (!div)
+	struct wide_scale_parts parts;
+	if (!wide_scale(value,negate,mul,div,&parts))
 		return false;
-	bool negative = (value < 0) != negate && value != 0;
-	uint32_t rem;
-	wide_t q = wide_div(wide_mul(magnitude(value), mul), div, &rem);
-
-	*inexact = rem != 0;
-	if (q.hi != 0)
-		return false;
-
-	uint64_t m = q.lo;
-	uint64_t limit = negative ? UINT64_C(0x8000000000000000) : UINT64_C(0x7fffffffffffffff);
-	if (m > limit)
-		return false;
+	uint32_t rem=parts.remainder;
+	bool negative=parts.negative;
+	uint64_t m=parts.magnitude;
+	*inexact=rem!=0;
+	bool bump=false;
 	if (rem != 0) {
-		bool bump = false;
 		switch ((uint32_t) method) {
 			case kCMTimeRoundingMethod_RoundHalfAwayFromZero:
 				bump = (uint64_t) rem * 2 >= div;
@@ -191,18 +179,8 @@ static bool scale_value(int64_t value, bool negate, uint32_t mul, uint32_t div,
 				// Test: test_quirk_convert_scale_unknown_method
 				break;
 		}
-		if (bump) {
-			if (m == limit)
-				return false;
-			m++;
-		}
 	}
-
-	if (negative)
-		*out = (m == UINT64_C(0x8000000000000000)) ? INT64_MIN : -(int64_t)m;
-	else
-		*out = (int64_t)m;
-	return true;
+	return wide_finish_signed(&parts,bump,out);
 }
 
 CMTime CMTimeConvertScale(CMTime time, int32_t newTimescale, CMTimeRoundingMethod method)
