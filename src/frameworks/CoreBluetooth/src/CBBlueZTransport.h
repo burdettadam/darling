@@ -132,7 +132,7 @@ private:
 
     bool call(const std::string &path, const std::string &interface,
               const std::string &method,
-              const std::function<void(DBusMessageIter *)> &appendArguments,
+              const std::function<bool(DBusMessageIter *)> &appendArguments,
               const std::function<bool(DBusMessageIter *)> &readReply,
               std::string *errorName);
     bool getManagedObjects(std::vector<ObjectRecord> *objects);
