@@ -174,6 +174,7 @@ def validate_indexed(boot, serial, *, public_stat=False):
                              'INDEXED_RESUME_AFTER_COPY_UP', 'INDEXED_LAYER_CHECK prepare', 'INDEXED_RESUMED_STAT'])
         if public_stat:
             expected.append('INDEXED_PUBLIC_STAT ' + phase)
+            expected.append('INDEXED_PUBLIC_FSTAT ' + phase)
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
@@ -432,7 +433,7 @@ def compiled_profile(build, profile, *, default_fork=False, indexed=False, publi
         expected['darlingserver'].add(fixture)
     if public_stat:
         expected['darlingserver'].add('process-readonly-filesystem.cpp')
-        expected['emulation'].update(('stat.c', 'lstat.c', 'macho-probe.c'))
+        expected['emulation'].update(('stat.c', 'lstat.c', 'fstat.c', 'macho-probe.c'))
     objects = {}
     for row in json.loads((build / 'compile_commands.json').read_bytes()):
         name = Path(row['file']).name
@@ -448,6 +449,7 @@ def compiled_profile(build, profile, *, default_fork=False, indexed=False, publi
                     ('DARLING_TEST_FORK_BIRTH', profile == 'birth' and target != 'mldr'),
                     ('DARLING_TEST_ORDINARY_FORK_OPERATIONS', target == 'emulation' and not default_fork),
                     ('DARLING_TEST_PATH_STAT_DISPATCH', public_stat and target == 'emulation'),
+                    ('DARLING_TEST_WRITABLE_PUBLIC_STAT', public_stat and target == 'emulation'),
                     ('DSERVER_TEST_WRITABLE_PUBLIC_STAT', public_stat and target == 'darlingserver')):
                 definitions = [flag for flag in flags if flag.split('=')[0] == '-D' + option]
                 require(definitions == (['-D' + option + '=1'] if enabled else []),
@@ -466,7 +468,7 @@ def admitted(ref, event, profile):
              and event == 'workflow_dispatch' and profile == 'birth') or
             (ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217'
              and event == 'workflow_dispatch' and profile == 'birth') or
-            (ref == 'refs/heads/test/sudo-writable-public-stat-1223'
+            (ref == 'refs/heads/test/sudo-writable-fstat-1223'
              and event == 'workflow_dispatch' and profile == 'fork'))
 
 
@@ -495,7 +497,7 @@ def main():
                  os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch')),
                 'unexpected indexed copy-up selection')
         public_stat = os.environ.get('WRITABLE_PUBLIC_STAT', 'false')
-        public_ref = os.environ.get('GITHUB_REF') == 'refs/heads/test/sudo-writable-public-stat-1223'
+        public_ref = os.environ.get('GITHUB_REF') == 'refs/heads/test/sudo-writable-fstat-1223'
         require(public_stat == ('true' if public_ref else 'false') and
                 (not public_ref or indexed == 'true'), 'unexpected writable public stat selection')
         report['objects'] = compiled_profile(work / 'build', profile, default_fork=selection == 'true',
@@ -605,6 +607,7 @@ def main():
                                                                public_stat=public_stat == 'true')
             if public_stat == 'true':
                 report['indexed_public_writable_stat'] = True
+                report['indexed_public_writable_fstat'] = True
             report['indexed_immutable_lower_observed'] = True
             report['indexed_resume_after_copy_up'] = True
             report['stopped_prefix_runtime_before_and_after'] = runtime_inputs

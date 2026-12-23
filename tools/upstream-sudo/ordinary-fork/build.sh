@@ -58,7 +58,7 @@ fi
 case "${WRITABLE_PUBLIC_STAT:-false}" in
     false) ;;
     true)
-        [[ $GITHUB_REF == refs/heads/test/sudo-writable-public-stat-1223 &&
+        [[ $GITHUB_REF == refs/heads/test/sudo-writable-fstat-1223 &&
             $GITHUB_EVENT_NAME == workflow_dispatch && $MANAGED_EXEC_PROFILE == fork &&
             ${DEFAULT_FORK:-false} == true && $attached_stat == ON ]]
         public_stat=ON ;;

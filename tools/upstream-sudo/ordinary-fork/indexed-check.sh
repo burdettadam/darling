@@ -94,7 +94,10 @@ case "$phase" in
     verify) guest /opt/ownership resumed-stat ;;
     *) exit 64 ;;
 esac
-if [ -f /trial/public-writable-stat ]; then echo "INDEXED_PUBLIC_STAT $phase"; fi
+if [ -f /trial/public-writable-stat ]; then
+    echo "INDEXED_PUBLIC_STAT $phase"
+    echo "INDEXED_PUBLIC_FSTAT $phase"
+fi
 check_phase() {
     for file in usr/bin/sudo usr/sbin/visudo usr/bin/cvtsudoers usr/bin/sudoreplay usr/sbin/sudo_logsrvd \
         usr/sbin/sudo_sendlog usr/libexec/sudo/libsudo_util.0.dylib usr/libexec/sudo/sudoers.so \

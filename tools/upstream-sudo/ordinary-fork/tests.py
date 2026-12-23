@@ -328,9 +328,14 @@ entry_probe "$1" launch "$2" || exit $?
                 (b'INDEXED_RESUMED_STAT', b'INDEXED_PUBLIC_STAT verify'),
                 (b'INDEXED_PROBES_DONE', b'INDEXED_PUBLIC_STAT_BACKING verify')):
             public = public.replace(after + b'\r\n', after + b'\r\n' + marker + b'\r\n')
+        for phase in (b'prepare', b'verify'):
+            marker = b'INDEXED_PUBLIC_STAT ' + phase + b'\r\n'
+            public = public.replace(marker, marker + b'INDEXED_PUBLIC_FSTAT ' + phase + b'\r\n')
         self.assertEqual(validate_indexed(BOOT, public, public_stat=True), views)
         with self.assertRaises(ValueError):
             validate_indexed(BOOT, public)
+        with self.assertRaises(ValueError):
+            validate_indexed(BOOT, public.replace(b'INDEXED_PUBLIC_FSTAT verify\r\n', b''), public_stat=True)
         with self.assertRaises(ValueError):
             validate_indexed(BOOT, public.replace(b'INDEXED_PUBLIC_STAT_BACKING verify\r\n', b''), public_stat=True)
         for changed in (complete.replace(lower.encode(), lower.replace(' ro,', ' rw,').encode(), 1),
@@ -542,7 +547,7 @@ entry_probe "$1" launch "$2" || exit $?
                     'refs/heads/work/selected-fork-wiring-candidate-20261217')
         xar = 'refs/heads/work/sudo-xar-integration'
         disk = 'refs/heads/work/disk-image-consolidation'
-        writable_stat = 'refs/heads/test/sudo-writable-public-stat-1223'
+        writable_stat = 'refs/heads/test/sudo-writable-fstat-1223'
         for ref in (*branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec',
                     xar, xar + '-copy', disk, disk + '-copy', writable_stat, writable_stat + '-copy'):
             for event in ('push', 'workflow_dispatch'):
