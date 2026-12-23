@@ -35,6 +35,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <math.h>
+#include "../../../../include/darling/icns_container.h"
 
 // ------------------------------------------------------------------------------------------------- icns elements
 
@@ -43,11 +44,6 @@ struct Element {
 	const uint8_t *data; // after the 8-byte element header
 	uint32_t size;
 };
-
-static uint32_t be32(const uint8_t *p)
-{
-	return ((uint32_t) p[0] << 24) | ((uint32_t) p[1] << 16) | ((uint32_t) p[2] << 8) | p[3];
-}
 
 static OSType fcc(const char *s)
 {
@@ -58,16 +54,10 @@ static OSType fcc(const char *s)
 static int parseFamily(const uint8_t *d, size_t len, struct Element *out, int max)
 {
 	int n = 0;
-	size_t off = 8;
-	while (off + 8 <= len && n < max) {
-		uint32_t size = be32(d + off + 4);
-		if (size < 8 || off + size > len)
-			break;
-		out[n].type = fcc((const char *) d + off);
-		out[n].data = d + off + 8;
-		out[n].size = size - 8;
-		n++;
-		off += size;
+	size_t off = 8, total = darling_icns_family_size(d, len);
+	struct darling_icns_element element;
+	while (total && n < max && darling_icns_next(d, total, &off, &element) == 1) {
+		out[n++] = (struct Element){element.type, element.data, element.size};
 	}
 	return n;
 }
