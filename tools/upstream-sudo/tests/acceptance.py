@@ -128,6 +128,19 @@ class LedgerControls(unittest.TestCase):
                 self.write_cases(REQUIRED, problem)
                 self.assertEqual(self.gate()["status"], "failed")
 
+    def test_pam_entry_failure_keeps_unrun_transactions_visible(self):
+        names = ("guest-pam.entry", "guest-pam.password-pair", "guest-pam.password-lifecycle")
+        root = ET.Element("testsuite", tests="3", failures="1", skipped="2")
+        ET.SubElement(ET.SubElement(root, "testcase", name=names[0]), "failure")
+        for name in names[1:]:
+            ET.SubElement(ET.SubElement(root, "testcase", name=name, status="notrun"), "skipped")
+        ET.ElementTree(root).write(self.xml)
+        gate = ledger.inspect_gate(self.work, (*GATE[:4], names, 3))
+        self.assertEqual((gate["status"], gate["tests"], gate["skipped"]), ("failed", 3, 2))
+        self.assertIn("| FAILED | 3 | 2 |", ledger.markdown({
+            "source": SOURCE, "conclusion": "NOT_QUALIFIED", "gates": [gate], "publication": "",
+            "receipt": {"status": "passed"}}))
+
     def test_zero_tests_cannot_pass(self):
         self.write_cases(())
         self.assertEqual(self.gate()["status"], "failed")
@@ -177,11 +190,13 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 61)
-        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 185)
-        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 185)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 63)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 187)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 187)
         self.assertIn('darlingserver_exec_retirement', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_credential_transition', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_recorded_stat_projection', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_executable_preparation', ledger.COMPONENT_HOST_CASES)
         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('guest_cctools_metadata', ledger.COMPONENT_HOST_CASES)
@@ -223,6 +238,42 @@ class LedgerControls(unittest.TestCase):
                                  + ('unrelated-control',))
                 self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
+    def test_focused_credential_pam_profile_is_host_only_and_independent(self):
+        spec = importlib.util.spec_from_file_location('credential_host_runner',
+            Path(ledger.__file__).with_name('run-local-checks.py'))
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        tools = {'python': {'path': '/native/python'}, 'sh': {'path': '/bin/sh'},
+                 'cmake': {'path': '/native/cmake'}, 'ctest': {'path': '/native/ctest'}}
+        selected = runner.cases(('credential-pam',), tools, False)
+        names = {case['name']: case for case in selected}
+        self.assertEqual(len(names), len(selected))
+        self.assertEqual(len(names), 30)
+        self.assertIn("darlingserver_startup_directories", names)
+        self.assertEqual(names["darlingserver_protected_legacy_config"]["command"][-1], "/native/cmake")
+        self.assertIn("darlingserver_executable_preparation", names)
+        self.assertIn("xnu_vchroot_object_metadata", names)
+        self.assertIn("darlingserver_recorded_stat_projection", names)
+        self.assertIn("darlingserver_credential_transition", names)
+        self.assertEqual(names['upstream_sudo_pam_runner']['command'][-3:],
+                         ['--suite-tools', '/native/cmake', '/native/ctest'])
+        self.assertEqual(names['darlingserver_credential_exec_plans']['environment'],
+                         {'SANITIZE': 'undefined'})
+        self.assertTrue(all(case['command'][0] in ('/native/python', '/bin/sh') for case in selected))
+        self.assertNotIn('credential-pam', runner.DEFAULT_PROFILES)
+        combined = runner.cases(('credential-pam', 'exec'), tools, False)
+        self.assertEqual(len(combined), len({case['name'] for case in combined}))
+        with mock.patch.object(runner, 'git', return_value=b''):
+            scopes = runner.source_state(('credential-pam',))
+        self.assertIn('tools/upstream-sudo', scopes['.']['scopes'])
+        self.assertIn('duct-tape/src/task-credentials.c', scopes[runner.SERVER]['scopes'])
+        self.assertIn("cmake/ProtectedLegacy.cmake", scopes[runner.SERVER]["scopes"])
+        self.assertIn("cmake/protected-legacy.hpp.in", scopes[runner.SERVER]["scopes"])
+        self.assertIn('string/FreeBSD/timingsafe_bcmp.c', scopes['src/external/libc']['scopes'])
+        self.assertIn("darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c",
+                      scopes[runner.XNU]["scopes"])
+        self.assertIn("darling/tests/vchroot-object", scopes[runner.XNU]["scopes"])
+
     def test_focused_installation_and_generation_cases_keep_profiles_native_tools_and_sanitizer_selection(self):
         spec = importlib.util.spec_from_file_location('focused_host_runner', Path(ledger.__file__).with_name('run-local-checks.py'))
         runner = importlib.util.module_from_spec(spec)
@@ -240,7 +291,7 @@ class LedgerControls(unittest.TestCase):
             self.assertIn('darling/src/libsystem_kernel/emulation/src/' + source, scopes)
         for sanitize in (False, True):
             with self.subTest(sanitize=sanitize):
-                cases = runner.cases(runner.PROFILES, tools, sanitize)
+                cases = runner.cases(runner.DEFAULT_PROFILES, tools, sanitize)
                 self.assertEqual(len(cases), 58)
                 self.assertEqual(len({case['name'] for case in cases}), 58)
                 by_name = {case['name']: case for case in cases}
@@ -874,7 +925,8 @@ class AdditionalEvidenceControls(unittest.TestCase):
         fixture_spec.loader.exec_module(fixture)
         with tempfile.TemporaryDirectory() as runtime:
             fixture.create_lower_fixture(Path(runtime) / backing.FIXTURE, backing.LOWER)
-            cls.declarations, _ = backing.lower_declarations(runtime, expected_owner=(os.getuid(), os.getgid()))
+            cls.declarations, _ = backing.lower_declarations(
+                runtime, expected_owner=(os.getuid(), os.getgid()), cmake=os.environ.get('CMAKE', 'cmake'))
 
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='sudo-extra-evidence-')

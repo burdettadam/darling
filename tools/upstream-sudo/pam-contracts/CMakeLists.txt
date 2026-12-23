@@ -48,7 +48,8 @@ if(BUILD_TESTING AND PAM_DIRECT_DIAGNOSTICS)
             "${PAM_CORRECT_PASSWORD_FILE}" "${PAM_WRONG_PASSWORD_FILE}" --password-only)
     set_tests_properties(guest-pam.entry guest-pam.password-pair PROPERTIES
         LABELS "guest;pam;diagnostic" RUN_SERIAL TRUE TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL:")
-    set_tests_properties(guest-pam.entry PROPERTIES PASS_REGULAR_EXPRESSION "PAM_ENTRY_RESULT failures=0")
+    set_tests_properties(guest-pam.entry PROPERTIES FIXTURES_SETUP pam_entry
+        PASS_REGULAR_EXPRESSION "PAM_ENTRY_RESULT failures=0")
     set_tests_properties(guest-pam.password-pair PROPERTIES
         PASS_REGULAR_EXPRESSION "PAM_PASSWORD_PAIR_RESULT checks=[1-9][0-9]* failures=0")
 endif()
@@ -56,6 +57,12 @@ if(BUILD_TESTING)
     add_test(NAME guest-pam.password-lifecycle
         COMMAND ${GUEST_RUNNER} "${PAM_GUEST_BINARY}" "${PAM_SERVICE}" "${PAM_FIXTURE_USER}"
             "${PAM_CORRECT_PASSWORD_FILE}" "${PAM_WRONG_PASSWORD_FILE}" ${pam_options})
+    if(PAM_DIRECT_DIAGNOSTICS)
+        # Report both transactions as unrun on entry failure. Each invocation
+        # still validates its own identity before accessing fixture data.
+        set_tests_properties(guest-pam.password-pair guest-pam.password-lifecycle
+            PROPERTIES FIXTURES_REQUIRED pam_entry)
+    endif()
     set_tests_properties(guest-pam.password-lifecycle PROPERTIES
         LABELS "guest;pam;diagnostic"
         RUN_SERIAL TRUE
