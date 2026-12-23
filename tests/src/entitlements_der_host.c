@@ -8,7 +8,37 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+static void test_length_prefixes(void) {
+	uint8_t bytes[1024]={0};
+	size_t length,used;
+	// Independent reference from the existing definite-length policy:
+	// support leading zero length octets as long as the value fits.
+	for (unsigned tag=0;tag<256;++tag) {
+		for (unsigned trial=0;trial<100;++trial) {
+			bytes[0]=(uint8_t)tag;
+			size_t n=tag<128?0:tag&127;
+			memset(bytes+1,0,sizeof(bytes)-1);
+			if(n && n<=sizeof(size_t)) bytes[n]=(uint8_t)trial;
+			size_t available=1+(trial*17u)%1023;
+			bool expected=tag<128 ? tag<=available-1 :
+				n && n<=sizeof(size_t) && n<available && trial<=available-n-1;
+			size_t expected_length=tag<128?tag:trial;
+			bool result=darling_der_decode_length(bytes,available,&length,&used);
+			assert(result==expected);
+			if(result) assert(used==n+1 && length==expected_length);
+		}
+	}
+	uint8_t encoded[1+sizeof(size_t)];
+	size_t n=darling_der_encode_length(SIZE_MAX,encoded);
+	assert(n==sizeof(encoded) && encoded[0]==(0x80|sizeof(size_t)));
+	for(size_t i=1;i<n;++i) assert(encoded[i]==0xff);
+}
 int main(void) {
+#ifdef DARLING_ENTITLEMENTS_TASN1_PATH
+	pthread_once(&derLibraryOnce,bindDerLibrary);
+	assert(derLengthEncode && derLengthDecode); // reject silent native fallback
+#endif
+	test_length_prefixes();
 	for (size_t n=0;n<65537;n+= (n<256?1:257)) {
 		uint8_t len[1+sizeof(size_t)];
 		size_t prefix=darling_der_encode_length(n,len),decoded=0,used=0;
@@ -35,5 +65,5 @@ int main(void) {
 		assert(ent_der_decode(data,length-1,&out)!=ENT_DER_OK);
 		free(data);
 	}
-	puts("PASS: DER lengths and 2048 entitlement round trips");
+	puts("PASS: 25600 DER prefix cases, extreme lengths and 2048 entitlement round trips");
 }
