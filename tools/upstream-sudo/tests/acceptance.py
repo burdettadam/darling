@@ -640,6 +640,37 @@ class LedgerControls(unittest.TestCase):
             cache.write_text(content)
             self.assertEqual(ledger.server_build_notes(self.work, passed), [])
 
+    def test_server_profile_distinguishes_indexed_overlay_from_protected_legacy(self):
+        keys = ("DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=",
+                "DARLING_LEGACY_GENERATION_ROOT:STRING=",
+                "DARLING_LEGACY_GENERATION_ID:STRING=",
+                "DARLING_LEGACY_MANIFEST_SHA256:STRING=",
+                "DARLING_MANAGED_PATH_STAT:BOOL=")
+        passed = {"status": "passed"}
+        cache = self.work / ledger.SERVER_CACHE
+        cache.parent.mkdir(parents=True)
+
+        def notes(values):
+            cache.write_text("".join(key + value + "\n" for key, value in zip(keys, values)))
+            return ledger.server_build_notes(self.work, passed)
+
+        self.assertIn("protected legacy generation unset", notes(("", "", "", "", "OFF"))[1])
+        selected = ("", "/private/generation", "1" * 32, "2" * 64, "ON")
+        configured = notes(selected)[1]
+        self.assertIn("configured a protected legacy generation", configured)
+        self.assertNotIn("private/generation", configured)
+        self.assertNotIn("1" * 32, configured)
+        self.assertNotIn("2" * 64, configured)
+        for index, invalid in ((0, "/also-composefs"), (1, "/private/../other"),
+                               (2, ""), (3, "0" * 64), (4, "OFF")):
+            values = list(selected)
+            values[index] = invalid
+            self.assertEqual(len(notes(values)), 1)
+        notes(selected)
+        with cache.open("a") as stream:
+            stream.write(keys[1] + "/other\n")
+        self.assertEqual(len(ledger.server_build_notes(self.work, passed)), 1)
+
     def test_build_phase_creates_and_seals_new_runtime_receipt(self):
         receipt = self.make_receipt()
         outputs = {'runtime-inputs.json': receipt.read_text(),
