@@ -1,9 +1,11 @@
 """Fixed inputs and receipt contract for the isolated native publication control."""
 import hashlib
 import json
+import re
 
 REPOSITORY = 'burdettadam/darling'
 REF = 'refs/heads/test/sudo-generation-fid'
+WRITABLE_REF = 'refs/heads/test/sudo-writable-native-1223'
 WORKFLOW = 'Native image generation and identity'
 WORKFLOW_PATH = '.github/workflows/native-generation-fid.yaml'
 MODULE = 'tools/upstream-sudo/image-generation-native'
@@ -11,6 +13,14 @@ PROGRAMS = ('tools/install/publish-image-generation.py',
             'tools/install/complete-image-envelope.py', 'cmake/guest-metadata-payloads.py')
 SOURCES = PROGRAMS + tuple(MODULE + '/' + name for name in
                           ('spec.py', 'native.py', 'run.py', 'tests.py', 'README.md')) + (WORKFLOW_PATH,)
+WRITABLE_AUTHOR = 'tools/upstream-sudo/pam-contracts/publish-writable-fixture.py'
+WRITABLE_DRIVER = 'tools/upstream-sudo/pam-contracts/test-published-writable.py'
+WRITABLE_SOURCES = (WRITABLE_AUTHOR, WRITABLE_DRIVER, 'tools/upstream-sudo/pam-contracts/test-published-writable.cpp',
+                    'tools/upstream-sudo/pam-contracts/check-writable-store.cpp',
+                    'tools/upstream-sudo/pam-contracts/ordinary-observer.hpp')
+WRITABLE_METADATA = ('writable.json', 'generation.manifest', 'payloads.manifest')
+WRITABLE_FEATURES = ('protected_program_copies_match_source', 'writable_protected_publication',
+                     'ordinary_projection_seed', 'ordinary_store_resume', 'projection_unchanged')
 FEATURES = (
     'actual_native_root_context', 'protected_program_copies_match_source',
     'writable_program_refused_before_publication', 'writable_staging_ancestor_refused',
@@ -60,7 +70,7 @@ def catalogs():
     }
 
 
-def validate_native(value, nonce, source_files, uid, gid):
+def validate_native(value, nonce, source_files, uid, gid, *, writable=False):
     """Validate a captured native receipt; this alone does not execute anything."""
     if not isinstance(value, dict) or value.get('kind') != 'darling-native-image-publication-control':
         raise ValueError('Missing native publication control receipt')
@@ -70,8 +80,14 @@ def validate_native(value, nonce, source_files, uid, gid):
         raise ValueError('Native result selected a different ordinary actor')
     if value.get('root_fixture_removed') is not True or value.get('all_children_reaped') is not True:
         raise ValueError('Native cleanup or terminal child observation is incomplete')
-    if set(value.get('features', {})) != set(FEATURES) or any(value['features'][key] is not True for key in FEATURES):
+    features = WRITABLE_FEATURES if writable else FEATURES
+    if set(value.get('features', {})) != set(features) or any(value['features'][key] is not True for key in features):
         raise ValueError('A required native publication observation failed or did not run')
+    if writable:
+        evidence = value.get('writable_metadata_sha256')
+        if (not isinstance(evidence, dict) or set(evidence) != set(WRITABLE_METADATA) or
+                any(not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest) for digest in evidence.values())):
+            raise ValueError('The writable receipt lacks its exact metadata digests')
     if any(value.get(key) is not False for key in UNQUALIFIED):
         raise ValueError('A wider qualification was promoted')
     if value.get('status') != 'passed':

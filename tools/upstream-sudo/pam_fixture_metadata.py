@@ -7,6 +7,19 @@ import stat
 import sys
 
 
+PAM_STAT_ROOT = 'pam-stat-fixture'
+ACCOUNT_SOURCES = ('private/etc/passwd', 'private/etc/master.passwd', 'private/etc/group')
+SERVICE_PROFILE = 'private/etc/pam.d/darling-sudo-test'
+
+
+def fixture_selection(include_sudo_service):
+    user = 'darling-sudo-test-auth'
+    return {'accounts': {'valid': user, 'locked': user + '-locked',
+                         'denied_shell': user + '-shell', 'unknown': user + '-unknown'},
+            'first_uid': 60010, 'gid': 60020, 'unknown_uid': 60013,
+            'include_sudo_service': include_sudo_service}
+
+
 def expectations(manifest, source_names, profile):
     accounts = manifest['accounts']
     uid, gid = manifest.get('first_uid'), manifest.get('gid')
@@ -37,14 +50,11 @@ def check_entry(item, name, expected):
 def guest_rows(manifest, *, include_sudo_service):
     # Both runners request the same accounts. Only the isolated run stages
     # a sudo service alias. Normal delivery must observe the packaged service.
-    user = 'darling-sudo-test-auth'
-    if (manifest.get('accounts') != {'valid': user, 'locked': user + '-locked',
-            'denied_shell': user + '-shell', 'unknown': user + '-unknown'} or
-            manifest.get('first_uid') != 60010 or manifest.get('gid') != 60020 or
+    selection = fixture_selection(include_sudo_service)
+    if (any(manifest.get(key) != selection[key] for key in ('accounts', 'first_uid', 'gid')) or
             manifest.get('include_sudo_service') is not include_sudo_service):
         raise ValueError('Unexpected guest account fixture selection')
-    sources = {'private/etc/' + name for name in ('passwd', 'master.passwd', 'group')}
-    required = expectations(manifest, sources, 'private/etc/pam.d/darling-sudo-test')
+    required = expectations(manifest, ACCOUNT_SOURCES, SERVICE_PROFILE)
     rows = []
     for item in manifest['files']:
         name = item['path']
@@ -64,10 +74,41 @@ def stat_request(entries):
         f'{uid}:{gid}:{mode:o} {path}\n' for path, uid, gid, mode in entries)
 
 
-def direct_stat_request(manifest):
+def direct_stat_rows(manifest):
     entries = guest_rows(manifest, include_sudo_service=True)
     entries.append(('/opt/sudo-upstream/etc/sudo.conf', 0, 0, stat.S_IFREG | 0o644))
-    return stat_request(entries)
+    return entries
+
+
+def direct_stat_request(manifest):
+    return stat_request(direct_stat_rows(manifest))
+
+
+def stat_probe_manifest():
+    """Produce only the isolated stat probe's authored metadata."""
+    manifest = fixture_selection(True)
+    manifest['files'] = [
+        {'path': name, 'kind': kind, 'mode': f'{mode:04o}', 'guest_uid': uid, 'guest_gid': gid}
+        for name, (kind, mode, uid, gid) in expectations(manifest, ACCOUNT_SOURCES, SERVICE_PROFILE).items()
+    ]
+    return manifest
+
+
+def ownership_rows_header(entries, path_prefix):
+    lines = ['static const struct pam_stat_expectation pam_stat_expectations[] = {']
+    for name, uid, gid, mode in entries:
+        lines.append(f'    {{"{path_prefix}{name[1:]}", {uid}, {gid}, 0{mode:o}}},')
+    lines.append('};')
+    return ('\n'.join(lines) + '\n').encode('ascii')
+
+
+def stat_probe_header():
+    return ownership_rows_header(direct_stat_rows(stat_probe_manifest()), f'/{PAM_STAT_ROOT}/')
+
+
+def write_stat_probe_header(path):
+    with path.open('xb') as stream:
+        stream.write(stat_probe_header())
 
 
 def metadata_differences(expected, observed):
@@ -162,9 +203,14 @@ def native_owner_correlation(expected, observed, summary):
 
 def main():
     if len(sys.argv) != 3:
-        print('Usage: pam_fixture_metadata.py EXPECTED OBSERVED', file=sys.stderr)
+        print('Usage: pam_fixture_metadata.py EXPECTED OBSERVED | --write-live-account-header OUTPUT', file=sys.stderr)
         return 2
     try:
+        if sys.argv[1] == '--write-live-account-header':
+            rows = sorted(guest_rows(stat_probe_manifest(), include_sudo_service=True))
+            with Path(sys.argv[2]).open('xb') as stream:
+                stream.write(ownership_rows_header(rows, ''))
+            return 0
         differences = metadata_differences(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]).read_bytes())
     except OSError:
         print('Guest metadata comparison unavailable', file=sys.stderr)

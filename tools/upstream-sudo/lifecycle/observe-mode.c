@@ -9,6 +9,11 @@
 #include <sys/stat.h>
 #include <sys/vfs.h>
 #include <unistd.h>
+#ifdef PAM_BACKING_OBSERVER
+#include <grp.h>
+#include <sys/prctl.h>
+#include <sys/wait.h>
+#endif
 
 #include "launcher-server.h"
 
@@ -177,6 +182,18 @@ static void json_string(const char *value)
 #ifdef PAM_BACKING_OBSERVER
 int inspect_pam_backing(int merged, int upper, int work, int journal, int catalogs, int receipt,
 	const char *source, const char *run, const char *control_path);
+int inspect_pam_writable(int fixturefd, uint64_t mount, uid_t uid, gid_t gid);
+int check_pam_writable_store(int fixturefd, uint64_t mount, uid_t uid, gid_t gid, int resume);
+int check_pam_published_store(int fixturefd, uint64_t mount, uid_t uid, gid_t gid,
+	int catalog, const char *declarations, const char *payloads);
+
+enum ordinary_probe { PROBE_IDENTITY, PROBE_STORE_WRITE, PROBE_STORE_RESUME, PROBE_PUBLISHED_RESUME };
+
+struct writable_projection {
+	int catalog;
+	char declarations[65];
+	char payloads[65];
+};
 
 static int private_child(int directory, const char *name)
 {
@@ -221,6 +238,171 @@ static int observe_pam_backing(int imagefd, int prefixfd, const char *name,
 	puts("Live PAM declaration matched; unlisted and native upper objects were refused.");
 	return 0;
 }
+
+static int open_observer_directory(void)
+{
+	static const char prefix[] = "/tmp/darling-pam-observer.";
+	static const char alphanum[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+	char executable[PATH_MAX];
+	struct stat self, installed;
+	ssize_t length = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
+	if (length != sizeof(prefix) - 1 + 8 + sizeof("/observe") - 1)
+		return -1;
+	executable[length] = 0;
+	if (strncmp(executable, prefix, sizeof(prefix) - 1) ||
+		strspn(executable + sizeof(prefix) - 1, alphanum) != 8 ||
+		strcmp(executable + sizeof(prefix) - 1 + 8, "/observe"))
+		return -1;
+	executable[sizeof(prefix) - 1 + 8] = 0;
+	int temporary = open("/tmp", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+	if (temporary < 0)
+		return -1;
+	int directory = private_child(temporary, executable + sizeof("/tmp/") - 1);
+	close(temporary);
+	if (directory < 0)
+		return -1;
+	if (stat("/proc/self/exe", &self) ||
+		fstatat(directory, "observe", &installed, AT_SYMLINK_NOFOLLOW) ||
+		self.st_dev != installed.st_dev || self.st_ino != installed.st_ino) {
+		close(directory);
+		return -1;
+	}
+	return directory;
+}
+
+static int open_writable_projection(int prefixfd, const char *name, const char *source, const char *run,
+	uid_t uid, gid_t gid, struct writable_projection *output)
+{
+	int directory = open_observer_directory();
+	if (directory < 0)
+		return -1;
+	int catalog = openat(directory, "writable-catalog", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+	int receipt = openat(directory, "writable-observation", O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+	close(directory);
+	int result = -1;
+	struct stat prefix, projection, record;
+	char expected[512], contents[768];
+	if (catalog < 0 || receipt < 0 || fstat(prefixfd, &prefix) || fstat(catalog, &projection) ||
+		fstat(receipt, &record) || projection.st_uid || projection.st_gid ||
+		projection.st_mode != (S_IFDIR | 0555) || record.st_uid || record.st_gid ||
+		record.st_nlink != 1 || record.st_mode != (S_IFREG | 0600) ||
+		record.st_size <= 0 || record.st_size >= (off_t)sizeof(contents))
+		goto out;
+	int count = snprintf(expected, sizeof(expected),
+		"darling-pam-writable-observation 1\n%s\n%s\n%s\n%u\n%u\n%llu\n%llu\n%llu\n%llu\n",
+		source, run, name, (unsigned)uid, (unsigned)gid,
+		(unsigned long long)prefix.st_dev, (unsigned long long)prefix.st_ino,
+		(unsigned long long)projection.st_dev, (unsigned long long)projection.st_ino);
+	if (count < 0 || (size_t)count >= sizeof(expected))
+		goto out;
+	ssize_t length;
+	do {
+		length = pread(receipt, contents, sizeof(contents), 0);
+	} while (length < 0 && errno == EINTR);
+	if (length != record.st_size || length < count || memcmp(expected, contents, count) ||
+		memchr(contents, 0, length))
+		goto out;
+	contents[length] = 0;
+	const char *field = contents + count;
+	const size_t widths[] = {64, 64, 64, 32, 64};
+	for (size_t i = 0; i < sizeof(widths) / sizeof(widths[0]); ++i) {
+		if (strspn(field, "0123456789abcdef") != widths[i] || field[widths[i]] != '\n')
+			goto out;
+		if (i == 0)
+			memcpy(output->declarations, field, 64);
+		if (i == 1)
+			memcpy(output->payloads, field, 64);
+		field += widths[i] + 1;
+	}
+	if (*field)
+		goto out;
+	output->declarations[64] = 0;
+	output->payloads[64] = 0;
+	output->catalog = catalog;
+	result = 0;
+out:
+	if (receipt >= 0)
+		close(receipt);
+	if (catalog >= 0 && result)
+		close(catalog);
+	return result;
+}
+
+static int run_ordinary_probe(int fixture, uint64_t mount, uid_t uid, gid_t gid, enum ordinary_probe phase,
+	const struct writable_projection *projection)
+{
+	const char *label = phase == PROBE_IDENTITY ? "identity" :
+		phase == PROBE_PUBLISHED_RESUME ? "published store resume" :
+		projection ? "published store write" : phase == PROBE_STORE_WRITE ? "store write" : "store resume";
+	pid_t child = fork();
+	if (child == 0) {
+		/* Keep only the selected inert fixture and log streams. Any writable
+		 * authority is opened after the permanent drop. */
+		if (projection) {
+			int held_fixture = fcntl(fixture, F_DUPFD_CLOEXEC, 5);
+			int held_catalog = fcntl(projection->catalog, F_DUPFD_CLOEXEC, 5);
+			if (held_fixture < 0 || held_catalog < 0 ||
+				dup3(held_fixture, 3, O_CLOEXEC) < 0 || dup3(held_catalog, 4, O_CLOEXEC) < 0)
+				_exit(125);
+		} else if (fixture != 3 && dup3(fixture, 3, O_CLOEXEC) < 0) {
+			_exit(125);
+		}
+		if (close_range(projection ? 5 : 4, UINT_MAX, 0) ||
+			setgroups(0, NULL) || setresgid(gid, gid, gid) || setresuid(uid, uid, uid) ||
+			prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0))
+			_exit(125);
+		int result;
+		if (phase == PROBE_IDENTITY) {
+			result = inspect_pam_writable(3, mount, uid, gid);
+		} else {
+			int scope = openat(3, "store-probe", O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+			if (scope < 0)
+				result = -errno;
+			else if (projection)
+				result = check_pam_published_store(scope, mount, uid, gid, 4,
+					projection->declarations, projection->payloads);
+			else
+				result = check_pam_writable_store(scope, mount, uid, gid,
+					phase == PROBE_STORE_RESUME || phase == PROBE_PUBLISHED_RESUME);
+		}
+		if (result)
+			dprintf(STDERR_FILENO, "Ordinary mounted fixture %s: refused (%d)\n", label, -result);
+		_exit(result != 0);
+	}
+	int status;
+	pid_t waited;
+	do {
+		waited = child < 0 ? -1 : waitpid(child, &status, 0);
+	} while (child > 0 && waited < 0 && errno == EINTR);
+	if (waited < 0 || !WIFEXITED(status) || WEXITSTATUS(status) == 125)
+		fprintf(stderr, "Ordinary mounted fixture %s: probe could not run\n", label);
+	else if (!WEXITSTATUS(status)) {
+		printf("Ordinary mounted fixture %s: checked\n", label);
+		fflush(stdout);
+		return 0;
+	}
+	return -1;
+}
+
+static void observe_ordinary_fixture(int imagefd, const char *name, uint64_t mount,
+	uid_t uid, gid_t gid, int store, const struct writable_projection *projection)
+{
+	int fixture = openat(imagefd, name, O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+	struct stat info;
+	if (fixture < 0 || fstat(fixture, &info) || info.st_uid != uid || info.st_gid != gid ||
+		(info.st_mode & 07777) != 0700) {
+		if (fixture >= 0)
+			close(fixture);
+		fputs("Ordinary mounted fixture identity: inert directory unavailable\n", stderr);
+		return;
+	}
+	if (!store)
+		run_ordinary_probe(fixture, mount, uid, gid, PROBE_IDENTITY, NULL);
+	else if (!run_ordinary_probe(fixture, mount, uid, gid, PROBE_IDENTITY, NULL) &&
+		!run_ordinary_probe(fixture, mount, uid, gid, PROBE_STORE_WRITE, projection))
+		run_ordinary_probe(fixture, mount, uid, gid, projection ? PROBE_PUBLISHED_RESUME : PROBE_STORE_RESUME, NULL);
+	close(fixture);
+}
 #endif
 
 int main(int argc, char **argv)
@@ -235,7 +417,9 @@ int main(int argc, char **argv)
 	int with_mount_info = argc == 6 && strcmp(argv[5], "--mount-info") == 0;
 	int with_pam_backing = 0;
 #ifdef PAM_BACKING_OBSERVER
-	with_pam_backing = argc == 9 && strcmp(argv[5], "--pam-backing") == 0;
+	int with_pam_published = argc == 9 && strcmp(argv[5], "--pam-published-store") == 0;
+	int with_pam_store = with_pam_published || (argc == 9 && strcmp(argv[5], "--pam-writable-store") == 0);
+	with_pam_backing = with_pam_store || (argc == 9 && strcmp(argv[5], "--pam-backing") == 0);
 	if (with_pam_backing) {
 		static const char suffix[] = "/direct-contracts/prefix";
 		size_t length = strlen(argv[1]);
@@ -301,11 +485,24 @@ int main(int argc, char **argv)
 	if (with_pam_backing) {
 		if (!observe_mount(processfd, imagefd, argv[1], &mounted))
 			return fail("cannot bind the direct account mount");
+		if (with_pam_store && strcmp(mounted.type, "overlay"))
+			return fail("expected overlay for the ordinary writable store probe");
 		int result = observe_pam_backing(imagefd, prefixfd, argv[6], argv[7], argv[8]);
 		if (!result) {
 			printf("Observed direct account filesystem: ");
 			json_string(mounted.type);
 			putchar('\n');
+			fflush(stdout);
+			struct writable_projection projection;
+			if (with_pam_published && open_writable_projection(prefixfd, argv[6], argv[7], argv[8],
+				(uid_t)uid, (gid_t)gid, &projection)) {
+				result = fail("exact writable publication projection unavailable");
+			} else {
+				observe_ordinary_fixture(imagefd, argv[6], mounted.id, (uid_t)uid, (gid_t)gid,
+					with_pam_store, with_pam_published ? &projection : NULL);
+				if (with_pam_published)
+					close(projection.catalog);
+			}
 		}
 		close(imagefd);
 		close(prefixfd);

@@ -17,6 +17,7 @@ command_dir=/opt/darling-command-contracts
 pam_dir=/opt/darling-pam-contracts
 auth_dir=/opt/darling-sudo-auth
 account_dir=/opt/darling-account-contracts
+ownership_probe=/opt/darling-ownership-probe/ownership-persistence
 sudo_guest=/opt/sudo-upstream/bin/sudo
 active_policy="$DARLING_ROOT/opt/sudo-upstream/etc/sudoers"
 [[ ! -e "$work" && ! -e "$DARLING_ROOT$policy_dir" && ! -e "$DARLING_ROOT$command_dir" ]]
@@ -39,7 +40,13 @@ pam_inputs_recorded=false
 policy_status=1
 pam_observer_directory=
 pam_observer_ready=false
-for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata pam-backing pam-mounted-declaration; do
+pam_catalog_status=not-run
+retain_backing_fixture=false
+pam_publication_status=not-run
+for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata \
+    pam-backing pam-mounted-declaration pam-writable-identity pam-writable-store-write pam-writable-store-resume \
+    pam-writable-stat pam-writable-publication pam-published-store-write pam-published-store-resume \
+    pam-installed-descriptor-metadata pam-mounted-declaration-restart; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -114,6 +121,14 @@ cleanup() {
     local status=$? shutdown=0 survivors=0 restore=0 runtime_status=0
     trap - EXIT
     if [[ ${pam_observer_directory:-} =~ ^/tmp/darling-pam-observer\.[[:alnum:]]{8}$ ]]; then
+        local catalog="$pam_observer_directory/writable-catalog"
+        if sudo -n test -d "$catalog" && sudo -n test ! -L "$catalog"; then
+            sudo -n rm -f -- "$catalog/writable.json" "$catalog/generation.manifest" "$catalog/payloads.manifest" &&
+                sudo -n rmdir -- "$catalog" ||
+                printf 'The disposable writable catalog could not be removed.\n' >&2
+        fi
+        sudo -n rm -f -- "$pam_observer_directory/writable-observation" ||
+            printf 'The disposable writable publication receipt could not be removed.\n' >&2
         sudo -n rm -f -- "$pam_observer_directory/observe" &&
             sudo -n rmdir -- "$pam_observer_directory" ||
             printf 'The disposable observer directory could not be removed.\n' >&2
@@ -127,6 +142,10 @@ cleanup() {
     # preserve a blocked result even when the snapshot succeeded.
     if $pam_inputs_recorded; then pam_inputs_status=blocked; fi
     if (( shutdown == 0 && survivors == 0 )); then
+        if [[ "${retain_backing_fixture:-false}" == true ]] && ! remove_backing_files; then
+            printf 'The stopped-prefix catalog controls could not be removed.\n' >&2
+            status=1
+        fi
         if $pam_inputs_recorded; then
             pam_inputs_status=0
             pam_inputs verify --receipt "$work/results/pam-inputs-before.json" \
@@ -244,12 +263,17 @@ sha256sum "$work/bin/"*
 
 build_pam_mount_observer() {
     local server="$DARLING_SRC/src/external/darlingserver" startup="$DARLING_SRC/src/startup"
+    python3 -I -B "$recipe/pam_fixture_metadata.py" --write-live-account-header \
+        "$work/build/pam-live-account-expectations.h" &&
     cc -std=gnu11 -D_GNU_SOURCE -DPAM_BACKING_OBSERVER -Wall -Wextra -Werror -I"$startup" \
         -c "$recipe/lifecycle/observe-mode.c" -o "$work/build/pam-observe-mode.o" &&
     cc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -Werror -I"$startup" \
         -c "$startup/launcher-server.c" -o "$work/build/pam-observe-server.o" &&
-    c++ -std=c++17 -O1 -Wall -Wextra -Werror -I"$server/internal-include" \
-        "$recipe/pam-contracts/inspect-backing.cpp" "$work/build/pam-observe-mode.o" \
+    c++ -std=c++17 -O1 -Wall -Wextra -Werror -I"$work/build" -I"$server/internal-include" -I"$server/include" -pthread \
+        "$recipe/pam-contracts/inspect-backing.cpp" "$recipe/pam-contracts/inspect-writable.cpp" \
+        "$recipe/pam-contracts/check-writable-store.cpp" "$server/src/filesystem-authority.cpp" \
+        "$server/src/filesystem-path-context.cpp" "$server/src/filesystem-path-resolver.cpp" \
+        "$work/build/pam-observe-mode.o" "$server/src/filesystem-records.cpp" \
         "$work/build/pam-observe-server.o" "$server/src/guest-metadata.cpp" "$server/src/startup-directories.cpp" \
         "$server/src/protected-installation.cpp" "$server/src/filesystem-object.cpp" \
         "$server/src/readable-object.cpp" "$server/src/utility.cpp" -lcrypto -o "$work/bin/pam-mount-observer"
@@ -329,6 +353,58 @@ compare_pam_metadata() {
         (( pam_metadata_status != 0 )) || pam_metadata_status=1
     fi
 }
+matched_ownership_probe() {
+    local installed="$DARLING_ROOT$ownership_probe" built="$root_work/privilege-contracts/bin/ownership-persistence"
+    [[ -f $installed && ! -L $installed &&
+        $(stat -c '%u:%g:%a' "$installed") == 0:0:755 ]] && cmp -s "$built" "$installed"
+}
+check_writable_guest_stat() {
+    local path=$1 log="$work/logs/pam-writable-stat.log" status=1
+    if matched_ownership_probe; then
+        if "$recipe/contracts/run-contract.sh" "$launcher" "$ownership_probe" \
+            verify native-owner /unused "$path" "$host_uid" "$host_gid" "$host_uid" "$host_gid" \
+            >"$log" 2>&1 &&
+            [[ $(grep -Fxc 'OWNERSHIP_PERSISTENCE_RESULT case=native-owner phase=verify checks=13 failures=0' "$log") == 1 ]]; then
+            status=0
+        fi
+    else
+        printf 'The matched ordinary ownership probe is unavailable.\n' >"$log"
+        status=not-run
+    fi
+    cat "$log" || status=1
+    printf 'Direct PAM writable guest stat: %s\n' "$status"
+    printf '%s\n' "$status" >"$root_work/results/pam-writable-stat.status" || :
+}
+observe_installed_pam_metadata() {
+    local log="$work/logs/pam-installed-descriptor-metadata.log" status=not-run
+    if matched_ownership_probe; then
+        status=0
+        "$recipe/contracts/run-contract.sh" "$launcher" "$ownership_probe" \
+            installed-metadata "$host_uid" "$host_gid" "$@" >"$log" 2>&1 || status=$?
+        local summary='^INSTALLED_METADATA_RESULT matched=([0-9]+) refused=([0-9]+) errors=([0-9]+)$' result
+        result=$(grep -E "$summary" "$log") || :
+        if (( status == 0 )) &&
+            ! { [[ $result =~ $summary ]] &&
+                (( BASH_REMATCH[1] > 0 && BASH_REMATCH[1] + BASH_REMATCH[2] == $# && BASH_REMATCH[3] == 0 )); }; then
+            status=1
+        fi
+        grep -E "$summary|^INSTALLED_METADATA row=[0-9]+ result=[a-z-]+$" "$log" || :
+    fi
+    printf 'Direct PAM installed descriptor metadata observation: %s\n' "$status"
+    printf '%s\n' "$status" >"$root_work/results/pam-installed-descriptor-metadata.status" || :
+}
+observe_mounted_account_catalog() {
+    local directory=$1 log=$2 status=0
+    timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \
+        "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-backing "${directory##*/}" \
+        "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" </dev/null >"$log" 2>&1 || status=$?
+    cat "$log" || status=1
+    if (( status == 0 )) &&
+        [[ $(grep -Fxc 'PAM_LIVE_CATALOG rows=10 upper_refusals=10 unlisted_refusals=1' "$log") != 1 ]]; then
+        status=1
+    fi
+    return "$status"
+}
 run_direct_guest() {
     start_guest direct
     if [[ -n $backing_directory ]]; then
@@ -344,15 +420,47 @@ run_direct_guest() {
             test "$after" = after
         ' backing-check "$guest_directory" "$host_uid" "$host_gid" \
             >"$work/logs/pam-backing.log" 2>&1 || backing_status=$?
+        if (( backing_status == 0 )); then
+            check_writable_guest_stat "$guest_directory/object"
+        fi
         if (( backing_status == 0 )) && $pam_observer_ready; then
-            local mounted_status=0
-            timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \
-                "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-backing "${guest_directory#/}" \
-                "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
-                >"$work/logs/pam-mounted-declaration.log" 2>&1 || mounted_status=$?
-            cat "$work/logs/pam-mounted-declaration.log" || mounted_status=1
-            printf 'Direct PAM mounted declaration: %s\n' "$mounted_status"
-            printf '%s\n' "$mounted_status" >"$root_work/results/pam-mounted-declaration.status" || :
+            local identity_status=not-run write_status=not-run resume_status=not-run
+            pam_catalog_status=0
+            observe_mounted_account_catalog "$backing_directory" "$work/logs/pam-mounted-declaration.log" ||
+                pam_catalog_status=$?
+            printf 'Direct PAM mounted declaration: %s\n' "$pam_catalog_status"
+            printf '%s\n' "$pam_catalog_status" >"$root_work/results/pam-mounted-declaration.status" || :
+            if (( pam_catalog_status == 0 )); then
+                identity_status=1
+                if [[ $(grep -Fxc 'Ordinary mounted fixture identity: checked' "$work/logs/pam-mounted-declaration.log") == 1 ]]; then
+                    identity_status=0
+                fi
+            fi
+            printf 'Direct PAM writable identity: %s\n' "$identity_status"
+            printf '%s\n' "$identity_status" >"$root_work/results/pam-writable-identity.status" || :
+            if [[ $identity_status == 0 && $pam_publication_status == 0 ]] &&
+                [[ $(grep -Fxc 'Observed direct account filesystem: "overlay"' "$work/logs/pam-mounted-declaration.log") == 1 ]]; then
+                local store_status=0 store_log="$work/logs/pam-writable-store.log"
+                timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \
+                    "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-published-store "${guest_directory#/}" \
+                    "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" </dev/null >"$store_log" 2>&1 || store_status=$?
+                cat "$store_log" || store_status=1
+                if (( store_status != 0 )); then
+                    printf 'Direct PAM writable store observer exited %s.\n' "$store_status" >&2
+                fi
+                write_status=1
+                if [[ $(grep -Fxc 'Ordinary mounted fixture published store write: checked' "$store_log") == 1 ]]; then
+                    write_status=0
+                    resume_status=1
+                    if (( store_status == 0 )) &&
+                        [[ $(grep -Fxc 'Ordinary mounted fixture published store resume: checked' "$store_log") == 1 ]]; then
+                        resume_status=0
+                    fi
+                fi
+            fi
+            printf 'Direct PAM published store write: %s\nDirect PAM published store resume: %s\n' "$write_status" "$resume_status"
+            printf '%s\n' "$write_status" >"$root_work/results/pam-published-store-write.status" || :
+            printf '%s\n' "$resume_status" >"$root_work/results/pam-published-store-resume.status" || :
         fi
     fi
 
@@ -379,6 +487,7 @@ PY
         cat "$work/logs/pam-metadata.log"
         cat "$work/logs/pam-metadata-stderr.log"
         compare_pam_metadata
+        observe_installed_pam_metadata "${pam_metadata_paths[@]}"
     fi
     printf '%s\n' "$pam_metadata_status" >"$root_work/results/pam-guest-metadata.status"
     # These read-only cases use the ordinary caller and do not depend on the
@@ -423,19 +532,57 @@ PY
 backing_directory=
 prepare_backing_observation() {
     backing_directory=$(mktemp -d "$DPREFIX/.darling-backing.XXXXXXXX") || return
+    backing_directory_identity=$(stat -c '%d:%i:%u:%g:%a' "$backing_directory") || return
     backing_object=$backing_directory/object
     backing_control=$backing_directory/control
     (umask 077; printf 'before\n' >"$backing_object" && printf 'before\n' >"$backing_control") || return
     exec {backing_fd}<"$backing_object" || return
     backing_pin=/proc/$$/fd/$backing_fd
     backing_identity=$(stat -Lc '%d:%i:%u:%g:%a:%h' "$backing_pin") || return
-    backing_control_identity=$(stat -c '%d:%i:%u:%g:%a:%h' "$backing_control")
+    backing_control_identity=$(stat -c '%d:%i:%u:%g:%a:%h' "$backing_control") || return
+    local store_probe="$backing_directory/store-probe"
+    (umask 077; mkdir -- "$store_probe" "$store_probe/root" "$store_probe/stage" "$store_probe/store" &&
+        printf 'before\n' >"$store_probe/root/object" &&
+        printf 'control\n' >"$store_probe/root/control") ||
+        printf 'The stopped-prefix writable store probe could not be staged.\n' >&2
+}
+prepare_writable_publication() {
+    local log="$work/logs/pam-writable-publication.log"
+    pam_publication_status=0
+    timeout -k 5 120 sudo -n /usr/bin/python3 -I -B "$recipe/pam-contracts/stage-writable-projection.py" \
+        --observer-directory "$pam_observer_directory" --prefix "$DPREFIX" \
+        --source "$GITHUB_SHA" --run "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" --fixture "${backing_directory##*/}" \
+        --uid "$host_uid" --gid "$host_gid" </dev/null >"$log" 2>&1 || pam_publication_status=$?
+    cat "$log" || pam_publication_status=1
+    printf 'Direct PAM protected writable publication: %s\n' "$pam_publication_status"
+    printf '%s\n' "$pam_publication_status" >"$root_work/results/pam-writable-publication.status" || :
+}
+remove_backing_files() {
+    [[ -d $backing_directory && ! -L $backing_directory &&
+        -f $backing_object && ! -L $backing_object &&
+        -f $backing_control && ! -L $backing_control ]] &&
+        [[ $(stat -c '%d:%i:%u:%g:%a' "$backing_directory") == "$backing_directory_identity" &&
+            $(stat -c '%d:%i:%u:%g:%a:%h' "$backing_object") == "$backing_identity" &&
+            $(stat -c '%d:%i:%u:%g:%a:%h' "$backing_control") == "$backing_control_identity" ]] &&
+        printf 'after\n' | cmp -s - "$backing_object" &&
+        printf 'before\n' | cmp -s - "$backing_control" &&
+        rm -- "$backing_object" "$backing_control" && rmdir -- "$backing_directory"
+}
+remove_writable_store_probe() {
+    local probe="$backing_directory/store-probe" dir
+    [[ -e $probe || -L $probe ]] || return 0
+    for dir in "$probe" "$probe/root" "$probe/stage" "$probe/store"; do
+        [[ -d $dir && ! -L $dir ]] || return 1
+    done
+    rm -f -- "$probe/root/object" "$probe/root/control" "$probe/store/records" &&
+        rmdir -- "$probe/root" "$probe/stage" "$probe/store" "$probe"
 }
 backing_status=0
 if (( pam_stage_status == 0 )); then
     prepare_backing_observation || backing_status=$?
 fi
 if (( pam_stage_status == 0 && backing_status == 0 )); then
+    if $pam_observer_ready; then prepare_writable_publication {backing_fd}<&-; fi
     run_direct_guest {backing_fd}<&-
     if (( backing_status == 0 )); then
         if [[ -f $backing_object && ! -L $backing_object && -f $backing_control && ! -L $backing_control ]] &&
@@ -445,7 +592,18 @@ if (( pam_stage_status == 0 && backing_status == 0 )); then
             printf 'after\n' | cmp -s - "$backing_pin" &&
             printf 'before\n' | cmp -s - "$backing_control"; then
             printf 'Guest write reached the held native object; the sibling was unchanged.\n'
-            (rm -- "$backing_object" "$backing_control" && rmdir -- "$backing_directory") || backing_status=$?
+            if remove_writable_store_probe; then
+                if [[ $pam_catalog_status == 0 ]] &&
+                    [[ $(grep -Fxc 'Observed direct account filesystem: "overlay"' "$work/logs/pam-mounted-declaration.log") == 1 ]]; then
+                    retain_backing_fixture=true
+                else
+                    remove_backing_files || backing_status=$?
+                fi
+            else
+                printf 'The stopped-prefix writable store probe could not be removed.\n' >&2
+                backing_status=1
+                remove_backing_files || :
+            fi
         else
             printf 'Guest backing observation disagreed with the stopped prefix.\n' >&2
             backing_status=1
@@ -479,7 +637,24 @@ if (( auth_status == 0 )); then
 fi
 if (( auth_status == 0 )); then
     sudo -n install -o 0 -g 0 -m 0440 "$work/auth-policy/sudoers" "$active_policy"
+    pam_restart_catalog_status=not-run
+    if $retain_backing_fixture; then
+        pam_restart_catalog_status=0
+        account_transaction verify >/dev/null 2>"$work/logs/pam-mounted-declaration-restart-native.log" ||
+            pam_restart_catalog_status=$?
+    fi
     start_guest authenticated
+    if [[ $pam_restart_catalog_status == 0 ]]; then
+        restart_catalog_log="$work/logs/pam-mounted-declaration-restart.log"
+        observe_mounted_account_catalog "$backing_directory" "$restart_catalog_log" || pam_restart_catalog_status=$?
+        if (( pam_restart_catalog_status == 0 )) &&
+            [[ $(grep -Fxc 'Observed direct account filesystem: "overlay"' "$restart_catalog_log") != 1 ||
+                $(grep -Fxc 'Ordinary mounted fixture identity: checked' "$restart_catalog_log") != 1 ]]; then
+            pam_restart_catalog_status=1
+        fi
+    fi
+    printf 'Direct PAM mounted declaration after restart: %s\n' "$pam_restart_catalog_status"
+    printf '%s\n' "$pam_restart_catalog_status" >"$root_work/results/pam-mounted-declaration-restart.status" || :
     run_suite sudo-authentication sudo-authentication "$root_work/pam-contracts/results/sudo-authentication.xml" \
         -DSUDO_GUEST_BINARY="$sudo_guest" \
         -DSUDO_AUTH_GUEST_BINARY="$auth_dir/sudo-auth-contract" \

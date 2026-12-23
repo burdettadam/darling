@@ -470,7 +470,21 @@ PHASE_EXTRA_OUTPUTS = {
         "direct-contracts/results/pam-metadata-paths.txt",
         "direct-contracts/results/pam-metadata-expected.txt",
         "direct-contracts/logs/pam-metadata.log",
-        "direct-contracts/logs/pam-metadata-stderr.log"),
+        "direct-contracts/logs/pam-metadata-stderr.log",
+        "results/pam-installed-descriptor-metadata.status",
+        "direct-contracts/logs/pam-installed-descriptor-metadata.log",
+        "results/pam-backing.status", "results/pam-mounted-declaration.status",
+        "results/pam-writable-identity.status",
+        "results/pam-writable-store-write.status", "results/pam-writable-store-resume.status",
+        "results/pam-writable-stat.status", "direct-contracts/logs/pam-writable-stat.log",
+        "results/pam-writable-publication.status", "direct-contracts/logs/pam-writable-publication.log",
+        "results/pam-published-store-write.status", "results/pam-published-store-resume.status",
+        "direct-contracts/logs/pam-backing.log",
+        "direct-contracts/logs/pam-mounted-declaration.log",
+        "results/pam-mounted-declaration-restart.status",
+        "direct-contracts/logs/pam-mounted-declaration-restart-native.log",
+        "direct-contracts/logs/pam-mounted-declaration-restart.log",
+        "direct-contracts/logs/pam-writable-store.log"),
     "active-policy": (),
     "delivery-runtime": ("delivery-runtime/results/prerequisites.json",
         "delivery-runtime/policy-fixtures/manifest.json",
@@ -1199,7 +1213,7 @@ def markdown(report):
         "|---|---|---|---:|---:|"]
     for gate in report["gates"]:
         lines.append(f"| {gate['milestone']} | {gate['gate']} | "
-                     f"{gate['status'].upper().replace('_', ' ')} | {gate['tests']} | {gate.get('skipped', '—')} |")
+                     f"{gate['status'].upper().replace('_', ' ')} | {gate['tests']} | {gate.get('skipped', 'â€”')} |")
     for note in report.get("diagnostics", []):
         lines.extend(["", note])
     if report["receipt"]["status"] != "passed":

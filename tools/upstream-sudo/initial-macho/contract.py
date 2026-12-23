@@ -4,6 +4,7 @@ import base64
 from functools import lru_cache
 import gzip
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -42,6 +43,10 @@ INVALID_PARSER_CASE = 'ordinary-visudo-invalid'
 PARSER_CASES = (INVALID_PARSER_CASE, PARSER_CASE)
 PARSER_DIAGNOSTIC = b'stdin:1:14: syntax error\nroot ALL=(ALL\n             ^\n'
 PARSER_DEFINE = '-DDARLING_POLICY_VISUDO_PARSER=1'
+PAM_STAT_MACRO = '-DDARLING_POLICY_PAM_STAT_FIXTURE'
+PAM_STAT_DEFINE = PAM_STAT_MACRO + '=1'
+PAM_STAT_SOURCE = 'tools/upstream-sudo/pam_fixture_metadata.py'
+MAX_PAM_STAT_HEADER = 8192
 DISK_DEFINE = '-DDARLING_POLICY_DISK_IMAGE_PARSER=1'
 DISK_B_DEFINE = '-DDARLING_POLICY_DISK_GENERATION_B=1'
 DISK_BRIDGE = 'libdarling-dmg-probe.so'
@@ -361,7 +366,7 @@ def source_names():
         'src/startup/mldr/loader.c', 'src/startup/mldr/initial_image.c',
         'src/startup/mldr/initial_image.h', 'src/startup/mldr/CMakeLists.txt',
         'tests/mldr/initial_image.c', 'tests/mldr/exec_image.c',
-        'tests/mldr/run-exec-transition.py', 'tools/upstream-sudo/policy/command.c',
+        'tests/mldr/run-exec-transition.py', 'tools/upstream-sudo/policy/command.c', PAM_STAT_SOURCE,
         'tools/upstream-sudo/policy/legacy-stat.c', 'tools/upstream-sudo/policy/legacy-stat.h',
         'tools/upstream-sudo/policy/runtime-dependencies.h',
         'tools/upstream-sudo/darling-clang',
@@ -469,6 +474,7 @@ def validate_binding(value):
     files = 'regular_file_read' in value
     directories = 'directory_descriptions' in value
     enumeration = 'directory_enumeration' in value
+    pam_stat_fixture = 'pam_stat_fixture' in value
     paths = 'path_queries' in value
     disk = 'disk_image_generation' in value
     replacement = 'ordinary_replacement' in value
@@ -487,6 +493,7 @@ def validate_binding(value):
                 ({'regular_file_read'} if files else set()) |
                 ({'directory_descriptions'} if directories else set()) |
                 ({'directory_enumeration'} if enumeration else set()) | ({'path_queries'} if paths else set()) |
+                ({'pam_stat_fixture'} if pam_stat_fixture else set()) |
                 ({'ordinary_replacement'} if replacement else set()) |
                 ({'ordinary_replacement_closed_stderr'} if closed_stderr else set()) |
                 ({'ordinary_context_lifecycle'} if lifecycle else set()) |
@@ -500,11 +507,13 @@ def validate_binding(value):
                 ({'selected_fork'} if selected else set()) |
                 ({'selected_child_exec'} if selected_child_exec else set()) |
                 ({'disk_image_generation', 'disk_bridge'} if disk else set()) and
-            type(value['format']) is int and value['format'] == (20 if disk else 19 if selected_child_exec else 18 if selected else 17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+            type(value['format']) is int and value['format'] == (21 if pam_stat_fixture else 20 if disk else 19 if selected_child_exec else 18 if selected else 17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
             (not enumeration or (directories and value['directory_enumeration'] is True)) and
+            (not pam_stat_fixture or (enumeration and not paths and not replacement and not disk and
+                                      value['pam_stat_fixture'] is True)) and
             (not paths or (enumeration and value['path_queries'] is True)) and
             (not disk or (paths and not replacement and not selected and value['disk_image_generation'] in ('a', 'b'))) and
             (not replacement or (paths and value['ordinary_replacement'] is True)) and
@@ -658,6 +667,10 @@ def make_binding(core_dir, native_dir):
         require(value['format'] == 6 and core['disk_image_generation'] in ('a', 'b'),
                 'disk parser requires the separate path-query build')
         value.update(format=20, disk_image_generation=core['disk_image_generation'], disk_bridge=core['disk_bridge'])
+    if 'pam_stat_fixture' in core:
+        require(core['pam_stat_fixture'] is True and value['format'] == 5,
+                'PAM stat fixture requires the standalone directory enumeration build')
+        value.update(format=21, pam_stat_fixture=True)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -696,6 +709,7 @@ def validate_core_profile(binding, core, inventory):
     files = binding.get('regular_file_read', False)
     directories = binding.get('directory_descriptions', False)
     enumeration = binding.get('directory_enumeration', False)
+    pam_stat_fixture = binding.get('pam_stat_fixture', False)
     paths = binding.get('path_queries', False)
     disk = binding.get('disk_image_generation')
     replacement = binding.get('ordinary_replacement', False)
@@ -797,6 +811,27 @@ def validate_core_profile(binding, core, inventory):
                 '-DDARLING_TEST_PUBLIC_ENUMERATION=ON' not in configuration and
                 '-DDARLING_POLICY_PUBLIC_ENUMERATION=1' not in defines,
                 'unrequested initial enumeration build')
+    pam_stat_defines = [item for item in defines if isinstance(item, str) and
+                        item.partition('=')[0] == PAM_STAT_MACRO]
+    if pam_stat_fixture:
+        header = core.get('pam_stat_header')
+        validate_reference(header, MAX_PAM_STAT_HEADER)
+        generator = importlib.util.spec_from_file_location(
+            'initial_pam_stat_contract', HERE.parents[2] / PAM_STAT_SOURCE)
+        pam_metadata = importlib.util.module_from_spec(generator)
+        generator.loader.exec_module(pam_metadata)
+        require(enumeration and not paths and not replacement and disk is None and
+                core.get('pam_stat_fixture') is True and inventory.get('pam_stat_fixture') is True and
+                pam_stat_defines == [PAM_STAT_DEFINE] and header['bytes'] > 0 and
+                caller.get('pam_stat_header') == header == reference(pam_metadata.stat_probe_header()) and
+                [item for item in configuration if item.startswith('-DCOMPONENTS=')] == ['-DCOMPONENTS=core'] and
+                [item for item in configuration if item.startswith('-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=')] ==
+                    ['-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF'],
+                'PAM stat fixture caller and generated inventory differ from the core build')
+    else:
+        require('pam_stat_fixture' not in core and 'pam_stat_fixture' not in inventory and
+                'pam_stat_header' not in core and 'pam_stat_header' not in caller and not pam_stat_defines,
+                'unrequested PAM stat fixture build')
     if paths:
         require(enumeration and core.get('path_queries') is True and inventory.get('path_queries') is True and
                 [item for item in configuration if item.startswith('-DDARLING_TEST_PUBLIC_PATH_QUERIES=')] ==

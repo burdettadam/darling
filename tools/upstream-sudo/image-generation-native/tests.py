@@ -79,6 +79,20 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.accepts(value)
 
+    def test_writable_receipt_preserves_separate_scope(self):
+        value = copy.deepcopy(self.valid)
+        value['features'] = {name: True for name in spec.WRITABLE_FEATURES}
+        value['writable_metadata_sha256'] = {
+            name: 'b' * 64 for name in ('writable.json', 'generation.manifest', 'payloads.manifest')
+        }
+        validate = lambda receipt: spec.validate_native(receipt, self.nonce, self.sources, 1001, 1001, writable=True)
+        self.assertTrue(validate(value))
+        with self.assertRaises(ValueError):
+            self.accepts(value)
+        value['writable_metadata_sha256']['payloads.manifest'] = 'bad digest'
+        with self.assertRaises(ValueError):
+            validate(value)
+
     def test_replayed_nonce_refuses(self):
         self.valid['nonce'] = 'c' * 32
         with self.assertRaises(ValueError):

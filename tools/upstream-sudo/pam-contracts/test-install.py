@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Host-only stopped-prefix transaction controls; no guest ownership proof."""
+import hashlib
 import importlib.util
 import json
 import os
@@ -92,6 +93,28 @@ class PrefixInstallation(unittest.TestCase):
         installer.apply_transaction(plan, self.journal)
         self.assertFalse((self.prefix / 'guest-metadata').exists())
         (directory / 'accounts.json').unlink()
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+
+    def test_mount_observation_binds_exact_stopped_object_identities(self):
+        plan = self.plan()
+        state = installer.apply_transaction(plan, self.journal)
+        installer.verify_installed(plan, state, self.prefix, self.journal)
+        installer.seal_mount_observation(plan, state, self.journal)
+        receipt = self.journal / 'mount-observation'
+        fields = receipt.read_text(encoding='ascii').splitlines()
+        self.assertEqual((fields[0], len(fields)), ('darling-pam-mount-observation 2', 8))
+        rows = []
+        for name in sorted(item['path'] for item in self.manifest['files']):
+            info = (self.prefix / name).stat(follow_symlinks=False)
+            rows.append(f'{name}\t{info.st_dev}\t{info.st_ino}\n')
+        self.assertEqual(fields[-1], hashlib.sha256(''.join(rows).encode('ascii')).hexdigest())
+
+        incomplete = dict(state, installed={})
+        with self.assertRaisesRegex(ValueError, 'Incomplete stopped account object identities'):
+            installer.seal_mount_observation(plan, incomplete, self.journal)
+        with self.assertRaises(FileExistsError):
+            installer.seal_mount_observation(plan, state, self.journal)
         installer.restore_transaction(plan, self.journal)
         self.originals_equal()
 
