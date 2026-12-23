@@ -480,3 +480,26 @@ public Darling checkouts: server `b116ade177273bb4edbf8d717cd234a8b87d1191`, XNU
 `8362545bac04032fcf59287cd66e6f4662a3692b` and root
 `285b513a8c7650d8d665d2f9b29ac850c92f36cc`. No Apple binary inspection or restricted
 source is needed for this work.
+
+## Protected legacy lower and indexed acceptance (2026-12-23)
+
+[Integration run 301](https://github.com/burdettadam/darling/actions/runs/51403695049)
+reached guest contracts, but the legacy first start was unindexed and
+unprotected. It lost the hard-link indexed startup evidence from the prior
+qualification. PAM catalogue and home observers passed; protected metadata,
+persistent writable ownership and the restricted execution transition remain
+separate acceptance gates.
+
+The active branch now defaults **acceptance** to indexed first start on public
+hosted runners, for both push and manual dispatch. Legacy startup remains
+selectable by `[ci legacy-startup]` or the manual ownership profile. This does
+not change the production default or claim a protected generation is installed.
+
+The pinned server introduces the independent protected legacy lower projection
+boundary: the private generation remains the metadata authority; a separate
+public runtime lower is admissible only when a native-root mount proof and
+complete graph, content, alias, mode and origin checks agree. See the server
+`tests/legacy-lower-projection.md`. Its native mounted test is separate from
+ordinary startup and sudo-host checks. Complete signed-off publication/selection
+of the matched installed generation, the writable authority store, and
+restricted exec observer/descriptor completion still require qualification.

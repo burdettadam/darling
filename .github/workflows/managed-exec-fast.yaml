@@ -81,3 +81,30 @@ jobs:
           echo "::$token::"
           echo "Native prefix setup and standalone host tests only at $GITHUB_SHA. Guest qualification requires integration." >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+
+  protected-legacy:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[ci protected-legacy]')
+    environment: ci-approval
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      group: protected-legacy-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check the protected legacy lower boundary independently
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git submodule update --init --depth 1 -- src/external/darlingserver
+          sh src/external/darlingserver/tests/run-legacy-projection.sh c++ mounted
+          sh src/external/darlingserver/tests/run-startup-filesystem.sh c++
+          echo "Protected legacy projection and startup host controls only. Full installed protected generation is a separate guest gate." >> "$GITHUB_STEP_SUMMARY"

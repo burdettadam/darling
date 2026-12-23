@@ -57,9 +57,11 @@ PY
 # intact. The read-only view lasts from first start through the final stop.
 indexed_mount_id=
 prepare_indexed_start() {
-    [[ $GITHUB_EVENT_NAME == push ]]
     case $GITHUB_REF in
-        refs/heads/work/sudo-managed-exec|refs/heads/work/credential-consolidation) ;;
+        refs/heads/work/sudo-managed-exec)
+            [[ $GITHUB_EVENT_NAME == push || $GITHUB_EVENT_NAME == workflow_dispatch ]] || return 1 ;;
+        refs/heads/work/credential-consolidation)
+            [[ $GITHUB_EVENT_NAME == push ]] || return 1 ;;
         *) return 1 ;;
     esac
     [[ $launcher == /usr/bin/darling && $ownership_build_status == 0 ]]
@@ -73,9 +75,9 @@ prepare_indexed_start() {
     observed=$(findmnt -nr -M /usr/libexec/darling -o ID)
     [[ $observed =~ ^[1-9][0-9]*$ ]]
     indexed_mount_id=$observed
-    sudo -n /usr/bin/mount -o remount,bind,ro /usr/libexec/darling
-    [[ $(findmnt -nr -M /usr/libexec/darling -O ro -o ID) == "$indexed_mount_id" ]]
-    printf 'Indexed startup lower mount %s observed read-only\n' "$indexed_mount_id"
+    sudo -n /usr/bin/mount -o remount,bind,ro,nosuid,nodev /usr/libexec/darling
+    [[ $(findmnt -nr -M /usr/libexec/darling -O ro,nosuid,nodev -o ID) == "$indexed_mount_id" ]]
+    printf 'Indexed startup lower mount %s observed read-only, nosuid, nodev\n' "$indexed_mount_id"
     # A mode file alone would make an uninitialized prefix nonempty. The
     # normal launcher creates and checks the user-owned layout without booting.
     "$launcher" prefix create --prefix "$DPREFIX" --json
