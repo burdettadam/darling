@@ -686,3 +686,16 @@ Indexed single-object and hard-link ownership persistence passed again on
 run 312; ten guest metadata rows continued to report the wrong native IDs,
 and PAM entry was refused at the protected execution boundary. The successful
 coverage observation does not qualify either guest-private access or activation.
+
+### Independent writable ownership storage
+
+The root-controlled record writer candidate is now a separate least-privilege
+native identity with a private writer-owned directory, explicit namespace pins,
+no capabilities, no supplementary groups, no-new-privileges, and nondumpable
+state. The storage wrapper validates ancestry and retained directory identity
+before and after operations; post-rename failure poisons the open session.
+The existing record format and fault handling are reused. The ordinary guest
+cannot open the writer storage; a disposable public runner tests actual seed
+and reopen under a distinct numeric identity, without creating host accounts.
+This is not a production writer provisioning or authenticated request channel,
+and restricted execution, PAM, and protected guest ownership remain gated.
