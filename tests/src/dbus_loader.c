@@ -9,8 +9,7 @@
 //
 // Build the loader source into the test, with src/libdarlingdbus/include and
 // the dbus-1 headers in the include path:
-//   cc -o t tests/src/dbus_loader.c src/libdarlingdbus/darling_dbus.c \
-//       -Isrc/libdarlingdbus/include $(pkg-config --cflags dbus-1)
+//   See tools/consolidation/run-host-tests.sh for the full command.
 #include "darling_dbus.h"
 #include <pthread.h>
 #include <stdio.h>
