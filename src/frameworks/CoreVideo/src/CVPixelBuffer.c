@@ -107,6 +107,7 @@ struct __CVFormat {
 };
 
 #include "CVFormatTable.h"
+#include "CVPlaneLayout.h"
 
 #define CV_ALLOC_0(type, bytes)
 #define CV_ALLOC_1(type, bytes) { type, 0, { bytes }, { 1 }, { 1 } },
@@ -132,16 +133,11 @@ static const struct __CVFormat* formatForType(OSType type)
 	return NULL;
 }
 
-static size_t alignUp(size_t value, size_t alignment)
-{
-	return (value + alignment - 1) / alignment * alignment;
-}
-
 static Boolean numberFromAttributes(CFDictionaryRef attributes, CFStringRef key, size_t* value)
 {
 	CFTypeRef number = attributes ? CFDictionaryGetValue(attributes, key) : NULL;
 	int64_t read;
-	if (number == NULL || CFGetTypeID(number) != CFNumberGetTypeID() || !CFNumberGetValue(number, kCFNumberSInt64Type, &read) || read <= 0)
+	if (number == NULL || CFGetTypeID(number) != CFNumberGetTypeID() || !CFNumberGetValue(number, kCFNumberSInt64Type, &read) || read <= 0 || (uint64_t)read > SIZE_MAX)
 		return false;
 	*value = (size_t) read;
 	return true;
@@ -242,21 +238,17 @@ CVReturn CVPixelBufferCreate(CFAllocatorRef allocator, size_t width, size_t heig
 	size_t alignment = 64;
 	numberFromAttributes(pixelBufferAttributes, kCVPixelBufferBytesPerRowAlignmentKey, &alignment);
 
-	// Lay out the planes one after the other, each starting on a 64-byte boundary.
+	// Checked generic layout; IOSurface still decides its own backing.
 	size_t planeCount = format->planeCount ? format->planeCount : 1;
 	size_t total = 0;
+	struct darling_cv_plane_layout layout[kMaxPlanes];
 	struct __CVPlane planes[kMaxPlanes] = {{ 0 }};
-	for (size_t i = 0; i < planeCount; i++) {
-		size_t planeWidth = (width + format->horizontalSubsampling[i] - 1) / format->horizontalSubsampling[i];
-		size_t planeHeight = (height + format->verticalSubsampling[i] - 1) / format->verticalSubsampling[i];
-		if (planeWidth > (SIZE_MAX - alignment) / format->bytesPerElement[i])
-			return kCVReturnAllocationFailed;
-		size_t bytesPerRow = alignUp(planeWidth * format->bytesPerElement[i], alignment);
-		if (planeHeight > (SIZE_MAX - total - 64) / bytesPerRow)
-			return kCVReturnAllocationFailed;
-		planes[i] = (struct __CVPlane) { planeWidth, planeHeight, bytesPerRow, alignUp(total, 64) };
-		total = planes[i].offset + bytesPerRow * planeHeight;
-	}
+	if (planeCount > kMaxPlanes ||
+	    !darling_cv_layout(width,height,alignment,planeCount,format->bytesPerElement,
+		format->horizontalSubsampling,format->verticalSubsampling,layout,&total))
+		return kCVReturnAllocationFailed;
+	for (size_t i=0;i<planeCount;i++)
+		planes[i]=(struct __CVPlane){layout[i].width,layout[i].height,layout[i].bytesPerRow,layout[i].offset};
 
 	CVPixelBufferRef buffer = pixelBufferAllocate(allocator, width, height, pixelFormatType);
 	if (buffer == NULL)
