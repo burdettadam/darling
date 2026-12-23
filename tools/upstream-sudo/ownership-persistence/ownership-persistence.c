@@ -482,8 +482,51 @@ static void native_owner(const char *path, uid_t uid, gid_t gid)
     check(close(fd) == 0, "native descriptor closes");
 }
 
+static int observe_installed_metadata(int argc, char **argv)
+{
+    uintmax_t uid, gid;
+    if (argc < 5 || argc > 36 || !number(argv[2], &uid) || !number(argv[3], &gid) ||
+        !uid || !gid || getuid() != (uid_t)uid || geteuid() != (uid_t)uid ||
+        getgid() != (gid_t)gid || getegid() != (gid_t)gid)
+        return 2;
+    for (int index = 4; index < argc; ++index) {
+        if (argv[index][0] != '/')
+            return 2;
+    }
+
+    unsigned matched = 0, refused = 0, errors = 0;
+    for (int index = 4; index < argc; ++index) {
+        struct stat by_path, by_fd;
+        const char *path = argv[index];
+        const char *result = "path-error";
+        if (lstat(path, &by_path) == 0 && (S_ISREG(by_path.st_mode) || S_ISDIR(by_path.st_mode))) {
+            int fd = open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK);
+            if (fd < 0) {
+                result = (errno == EACCES || errno == EPERM) ? "open-refused" : "open-error";
+            } else {
+                result = "descriptor-error";
+                if (fstat(fd, &by_fd) == 0)
+                    result = same_metadata(&by_path, &by_fd) ? "matched" : "mismatch";
+                if (close(fd))
+                    result = "close-error";
+            }
+        }
+        if (!strcmp(result, "matched"))
+            ++matched;
+        else if (!strcmp(result, "open-refused"))
+            ++refused;
+        else
+            ++errors;
+        printf("INSTALLED_METADATA row=%u result=%s\n", (unsigned)(index - 3), result);
+    }
+    printf("INSTALLED_METADATA_RESULT matched=%u refused=%u errors=%u\n", matched, refused, errors);
+    return errors || !matched ? 1 : 0;
+}
+
 int main(int argc, char **argv)
 {
+    if (argc > 1 && !strcmp(argv[1], "installed-metadata"))
+        return observe_installed_metadata(argc, argv);
 #ifdef TEST_UNATTACHED_STAT
     if (argc == 2 && (!strcmp(argv[1], "attached-stat") || !strcmp(argv[1], "resumed-stat"))) {
         int resume = !strcmp(argv[1], "resumed-stat");

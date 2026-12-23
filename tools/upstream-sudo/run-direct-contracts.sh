@@ -43,7 +43,8 @@ pam_observer_ready=false
 pam_publication_status=not-run
 for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata \
     pam-backing pam-mounted-declaration pam-writable-identity pam-writable-store-write pam-writable-store-resume \
-    pam-writable-stat pam-writable-publication pam-published-store-write pam-published-store-resume; do
+    pam-writable-stat pam-writable-publication pam-published-store-write pam-published-store-resume \
+    pam-installed-descriptor-metadata; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -344,13 +345,14 @@ compare_pam_metadata() {
         (( pam_metadata_status != 0 )) || pam_metadata_status=1
     fi
 }
+matched_ownership_probe() {
+    local installed="$DARLING_ROOT$ownership_probe" built="$root_work/privilege-contracts/bin/ownership-persistence"
+    [[ -f $installed && ! -L $installed &&
+        $(stat -c '%u:%g:%a' "$installed") == 0:0:755 ]] && cmp -s "$built" "$installed"
+}
 check_writable_guest_stat() {
     local path=$1 log="$work/logs/pam-writable-stat.log" status=1
-    local installed="$DARLING_ROOT$ownership_probe" built="$root_work/privilege-contracts/bin/ownership-persistence"
-    # Reuse the signed, ordinary ownership fixture staged in the primitives phase.
-    if [[ -f $installed && ! -L $installed &&
-        $(stat -c '%u:%g:%a' "$installed") == 0:0:755 ]] &&
-        cmp -s "$built" "$installed"; then
+    if matched_ownership_probe; then
         if "$recipe/contracts/run-contract.sh" "$launcher" "$ownership_probe" \
             verify native-owner /unused "$path" "$host_uid" "$host_gid" "$host_uid" "$host_gid" \
             >"$log" 2>&1 &&
@@ -364,6 +366,24 @@ check_writable_guest_stat() {
     cat "$log" || status=1
     printf 'Direct PAM writable guest stat: %s\n' "$status"
     printf '%s\n' "$status" >"$root_work/results/pam-writable-stat.status" || :
+}
+observe_installed_pam_metadata() {
+    local log="$work/logs/pam-installed-descriptor-metadata.log" status=not-run
+    if matched_ownership_probe; then
+        status=0
+        "$recipe/contracts/run-contract.sh" "$launcher" "$ownership_probe" \
+            installed-metadata "$host_uid" "$host_gid" "$@" >"$log" 2>&1 || status=$?
+        local summary='^INSTALLED_METADATA_RESULT matched=([0-9]+) refused=([0-9]+) errors=([0-9]+)$' result
+        result=$(grep -E "$summary" "$log") || :
+        if (( status == 0 )) &&
+            ! { [[ $result =~ $summary ]] &&
+                (( BASH_REMATCH[1] > 0 && BASH_REMATCH[1] + BASH_REMATCH[2] == $# && BASH_REMATCH[3] == 0 )); }; then
+            status=1
+        fi
+        grep -E "$summary|^INSTALLED_METADATA row=[0-9]+ result=[a-z-]+$" "$log" || :
+    fi
+    printf 'Direct PAM installed descriptor metadata observation: %s\n' "$status"
+    printf '%s\n' "$status" >"$root_work/results/pam-installed-descriptor-metadata.status" || :
 }
 run_direct_guest() {
     start_guest direct
@@ -449,6 +469,7 @@ PY
         cat "$work/logs/pam-metadata.log"
         cat "$work/logs/pam-metadata-stderr.log"
         compare_pam_metadata
+        observe_installed_pam_metadata "${pam_metadata_paths[@]}"
     fi
     printf '%s\n' "$pam_metadata_status" >"$root_work/results/pam-guest-metadata.status"
     # These read-only cases use the ordinary caller and do not depend on the

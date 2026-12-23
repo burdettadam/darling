@@ -471,6 +471,8 @@ PHASE_EXTRA_OUTPUTS = {
         "direct-contracts/results/pam-metadata-expected.txt",
         "direct-contracts/logs/pam-metadata.log",
         "direct-contracts/logs/pam-metadata-stderr.log",
+        "results/pam-installed-descriptor-metadata.status",
+        "direct-contracts/logs/pam-installed-descriptor-metadata.log",
         "results/pam-backing.status", "results/pam-mounted-declaration.status",
         "results/pam-writable-identity.status",
         "results/pam-writable-store-write.status", "results/pam-writable-store-resume.status",
@@ -1208,7 +1210,7 @@ def markdown(report):
         "|---|---|---|---:|---:|"]
     for gate in report["gates"]:
         lines.append(f"| {gate['milestone']} | {gate['gate']} | "
-                     f"{gate['status'].upper().replace('_', ' ')} | {gate['tests']} | {gate.get('skipped', '—')} |")
+                     f"{gate['status'].upper().replace('_', ' ')} | {gate['tests']} | {gate.get('skipped', 'â€”')} |")
     for note in report.get("diagnostics", []):
         lines.extend(["", note])
     if report["receipt"]["status"] != "passed":
