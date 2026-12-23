@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#include <stdlib.h>
 
 /* Shared container validation for host build tools and guest frameworks.
  * Icon decoding, masks, and Darwin handle ownership remain separate. */
@@ -37,6 +38,49 @@ static inline int darling_icns_next(const uint8_t *data, size_t length,
 	element->data = p + 8;
 	element->size = size - 8;
 	*offset += size;
+	return 1;
+}
+/* The writer owns its allocation. All appends are checked against the
+ * format's uint32_t length limit, and a failed element append is atomic. */
+struct darling_icns_buffer { uint8_t *data; size_t len, cap; };
+static inline int darling_icns_reserve(struct darling_icns_buffer *b, size_t n) {
+	if (b->len > UINT32_MAX || n > UINT32_MAX - b->len) return 0;
+	size_t need = b->len + n;
+	if (need <= b->cap) return 1;
+	size_t cap = b->cap ? b->cap : 256;
+	while (cap < need) {
+		if (cap > UINT32_MAX / 2) { cap = need; break; }
+		cap *= 2;
+	}
+	uint8_t *data = (uint8_t *)realloc(b->data, cap);
+	if (!data) return 0;
+	b->data = data; b->cap = cap;
+	return 1;
+}
+static inline int darling_icns_append(struct darling_icns_buffer *b, const void *p, size_t n) {
+	if ((n && !p) || !darling_icns_reserve(b, n)) return 0;
+	if (n) memcpy(b->data + b->len, p, n);
+	b->len += n;
+	return 1;
+}
+static inline int darling_icns_begin(struct darling_icns_buffer *b) {
+	const uint8_t hdr[8] = {'i','c','n','s',0,0,0,8};
+	return b->len == 0 && darling_icns_append(b, hdr, sizeof(hdr));
+}
+static inline int darling_icns_add(struct darling_icns_buffer *b, uint32_t type,
+		const void *payload, size_t n) {
+	if ((n && !payload) || b->len < 8 || n > UINT32_MAX - 8 ||
+	    !darling_icns_reserve(b, n + 8)) return 0;
+	uint8_t *p = b->data + b->len;
+	darling_icns_write32(p, type);
+	darling_icns_write32(p + 4, (uint32_t)(n + 8));
+	if (n) memcpy(p + 8, payload, n);
+	b->len += n + 8;
+	return 1;
+}
+static inline int darling_icns_finish(struct darling_icns_buffer *b) {
+	if (b->len < 8 || b->len > UINT32_MAX || memcmp(b->data, "icns", 4)) return 0;
+	darling_icns_write32(b->data + 4, (uint32_t)b->len);
 	return 1;
 }
 #endif

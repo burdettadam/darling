@@ -84,10 +84,9 @@ int main(int argc, const char** argv)
 		return 1;
 	}
 
-	unsigned char* out = malloc(8);
-	size_t total = 8;
+	struct darling_icns_buffer out = {0};
 	int found = 0;
-	if (!out) return 1;
+	if (!darling_icns_begin(&out)) return 1;
 
 	for (size_t i = 0; i < sizeof(elements) / sizeof(elements[0]); i++)
 	{
@@ -99,16 +98,12 @@ int main(int argc, const char** argv)
 		if (!png)
 			continue;
 
-		if (total > UINT32_MAX - 8 || length > UINT32_MAX - total - 8) {
-			free(png); free(out); return 1;
+		uint32_t type = darling_icns_read32((const uint8_t *)elements[i].type);
+		if (!darling_icns_add(&out, type, png, length)) {
+			free(png);
+			free(out.data);
+			return 1;
 		}
-		unsigned char* grown = realloc(out, total + 8 + length);
-		if (!grown) { free(png); free(out); return 1; }
-		out = grown;
-		memcpy(out + total, elements[i].type, 4);
-		darling_icns_write32(out + total + 4, 8 + length);
-		memcpy(out + total + 8, png, length);
-		total += 8 + length;
 		found++;
 		free(png);
 	}
@@ -116,20 +111,26 @@ int main(int argc, const char** argv)
 	if (!found)
 	{
 		fprintf(stderr, "%s: no icon images in %s\n", argv[0], argv[1]);
-		free(out);
+		free(out.data);
 		return 1;
 	}
 
-	memcpy(out, "icns", 4);
-	darling_icns_write32(out + 4, total);
-
+	if (!darling_icns_finish(&out)) {
+		free(out.data);
+		return 1;
+	}
 	FILE* f = fopen(argv[2], "wb");
-	if (!f || fwrite(out, 1, total, f) != total || fclose(f) != 0)
-	{
+	int ok = f != NULL;
+	if (f) {
+		if (fwrite(out.data, 1, out.len, f) != out.len) ok = 0;
+		if (fclose(f)) ok = 0;
+	}
+	if (!ok) {
 		perror(argv[2]);
+		free(out.data);
 		return 1;
 	}
 
-	free(out);
+	free(out.data);
 	return 0;
 }

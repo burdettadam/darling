@@ -1294,31 +1294,31 @@ OSErr IconSuiteToIconFamily(IconSuiteRef iconSuite, IconSelectorValue whichIcons
 		'icm#', 'icm4', 'icm8', 'ics#', 'ics4', 'ics8', 'is32', 's8mk', 'ICN#', 'icl4', 'icl8', 'il32', 'l8mk',
 		'ich#', 'ich4', 'ich8', 'ih32', 'h8mk',
 	};
-	long total = 8;
-	for (size_t k = 0; k < sizeof(order) / sizeof(order[0]); k++) {
-		Handle h = NULL;
-		GetIconFromSuite(&h, iconSuite, order[k]);
-		if (h && (selectorOfType(order[k]) & whichIcons))
-			total += 8 + GetHandleSize(h);
-	}
-	Handle fam = NewHandle(total);
-	if (!fam)
+	struct darling_icns_buffer out = {0};
+	if (!darling_icns_begin(&out))
 		return memFullErr;
-	uint8_t *d = (uint8_t *) *fam;
-	darling_icns_write32(d, 'icns');
-	darling_icns_write32(d + 4, (uint32_t) total);
-	long at = 8;
 	for (size_t k = 0; k < sizeof(order) / sizeof(order[0]); k++) {
 		Handle h = NULL;
 		GetIconFromSuite(&h, iconSuite, order[k]);
 		if (!h || !(selectorOfType(order[k]) & whichIcons))
 			continue;
 		long n = GetHandleSize(h);
-		darling_icns_write32(d + at, order[k]);
-		darling_icns_write32(d + at + 4, (uint32_t) (n + 8));
-		memcpy(d + at + 8, *h, (size_t) n);
-		at += n + 8;
+		if (n < 0 || !darling_icns_add(&out, (uint32_t)order[k], *h, (size_t)n)) {
+			free(out.data);
+			return memFullErr;
+		}
 	}
+	if (!darling_icns_finish(&out) || out.len > INT32_MAX) {
+		free(out.data);
+		return memFullErr;
+	}
+	Handle fam = NewHandle((Size)out.len);
+	if (!fam) {
+		free(out.data);
+		return memFullErr;
+	}
+	memcpy(*fam, out.data, out.len);
+	free(out.data);
 	*iconFamily = (IconFamilyHandle) fam;
 	return noErr;
 }

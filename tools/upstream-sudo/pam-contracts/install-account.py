@@ -411,9 +411,21 @@ def public_summary(plan, state):
     return summary
 
 
+def seal_mount_observation(plan, journal):
+    """Record only checked provenance for the read-only direct fixture observer."""
+    digests = plan['guest_metadata_sha256']
+    identity = plan['prefix_identity']
+    fields = ('darling-pam-mount-observation 1', plan['source'], plan['run_id'],
+              str(identity['device']), str(identity['inode']), digests['generation.manifest'],
+              digests['payloads.manifest'])
+    fd = os.open(journal / 'mount-observation', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(('\n'.join(fields) + '\n').encode('ascii'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('apply', 'verify', 'restore'))
+    parser.add_argument('command', choices=('apply', 'verify', 'prepare-observation', 'restore'))
     for name in ('work', 'prefix', 'transaction'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--stage', type=Path)
@@ -435,9 +447,15 @@ def main():
         state = apply_transaction(plan, args.transaction)
     else:
         plan = load_transaction(args.transaction, args.prefix, args.source_sha, args.run_id)
-        if args.command == 'verify':
+        if args.command in ('verify', 'prepare-observation'):
             state = json_file(args.transaction / 'state.json', private=True, owner=0)
             verify_installed(plan, state, args.prefix, args.transaction)
+            if args.command == 'prepare-observation':
+                if (args.prefix != args.work / 'direct-contracts/prefix' or
+                        args.transaction != args.prefix.parent / 'account-transaction' or
+                        transaction.verify_live_sources(args.work, args.source_sha) != plan['runtime_input_sha256']):
+                    raise ValueError('Mounted observation requires the exact direct fixture and runtime receipt')
+                seal_mount_observation(plan, args.transaction)
         else:
             # Source/PAM test failures never prevent restoration of matching objects.
             state = restore_transaction(plan, args.transaction)
