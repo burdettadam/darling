@@ -257,11 +257,13 @@ sha256sum "$work/bin/"*
 
 build_pam_mount_observer() {
     local server="$DARLING_SRC/src/external/darlingserver" startup="$DARLING_SRC/src/startup"
+    python3 -I -B "$recipe/pam_fixture_metadata.py" --write-live-account-header \
+        "$work/build/pam-live-account-expectations.h" &&
     cc -std=gnu11 -D_GNU_SOURCE -DPAM_BACKING_OBSERVER -Wall -Wextra -Werror -I"$startup" \
         -c "$recipe/lifecycle/observe-mode.c" -o "$work/build/pam-observe-mode.o" &&
     cc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -Werror -I"$startup" \
         -c "$startup/launcher-server.c" -o "$work/build/pam-observe-server.o" &&
-    c++ -std=c++17 -O1 -Wall -Wextra -Werror -I"$server/internal-include" -I"$server/include" -pthread \
+    c++ -std=c++17 -O1 -Wall -Wextra -Werror -I"$work/build" -I"$server/internal-include" -I"$server/include" -pthread \
         "$recipe/pam-contracts/inspect-backing.cpp" "$recipe/pam-contracts/inspect-writable.cpp" \
         "$recipe/pam-contracts/check-writable-store.cpp" "$server/src/filesystem-authority.cpp" \
         "$server/src/filesystem-path-context.cpp" "$server/src/filesystem-path-resolver.cpp" \
@@ -410,6 +412,10 @@ run_direct_guest() {
                 "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
                 </dev/null >"$work/logs/pam-mounted-declaration.log" 2>&1 || mounted_status=$?
             cat "$work/logs/pam-mounted-declaration.log" || mounted_status=1
+            if (( mounted_status == 0 )) &&
+                [[ $(grep -Fxc 'PAM_LIVE_CATALOG rows=10 upper_refusals=10 unlisted_refusals=1' "$work/logs/pam-mounted-declaration.log") != 1 ]]; then
+                mounted_status=1
+            fi
             printf 'Direct PAM mounted declaration: %s\n' "$mounted_status"
             printf '%s\n' "$mounted_status" >"$root_work/results/pam-mounted-declaration.status" || :
             if (( mounted_status == 0 )); then
