@@ -714,3 +714,20 @@ Old Mach task rights/exception observers, guest tracer exclusion, authoritative
 native descriptor disposition and credential commit must be qualified separately
 before changing either ordinary-only execution gate. Full run 315 on f061403
 is still running; require full acceptance on this writer-pinned candidate too.
+
+### Authenticated writable authority backend candidate
+
+The independently confined record writer now receives only sequence-checked
+sealed snapshots on a private kernel-credential-enabled channel bound to
+native startup-retained peer pidfds. Same-native-UID processes are not
+interchangeable peers. The existing mutable authority's validated inventory,
+record mutation and clean close use the same internal storage interface for
+the ordinary store and the typed protected writer channel. The production
+activation status remains fail-closed; the normal guest overlay data authority
+and startup selection are not replaced by this fixture join.
+
+Local ordinary record and authority checks passed: 109 record, 2 account,
+1 independent resume, 188 real native authority and 30 path-bound controls.
+The new two-identity native fixture exercises actual writer channel admission,
+stale snapshot refusal and hard-link ownership mutation/restart through that
+same mutable authority. Hosted independent qualification is required.

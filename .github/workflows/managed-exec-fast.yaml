@@ -138,7 +138,7 @@ jobs:
           git submodule update --init --depth 1 -- src/external/darlingserver
           sh src/external/darlingserver/tests/run-filesystem-authority.sh
           bash src/external/darlingserver/tests/run-protected-writer-store.sh
-          echo "Ordinary record authority and separate native writer storage controls. No production writer channel or guest authorization." >> "$GITHUB_STEP_SUMMARY"
+          echo "Ordinary record authority and isolated native writer channel/authority controls. No general production startup or guest authorization." >> "$GITHUB_STEP_SUMMARY"
 
   native-prefix-envelope:
     if: >-
