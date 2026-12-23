@@ -14,11 +14,11 @@ HERE = Path(__file__).resolve().parent
 SERVER = HERE.parents[2] / 'src/external/darlingserver'
 
 
-def compile_probe(target):
+def compile_probe(target, compiler=None):
     sources = ('filesystem-authority', 'filesystem-records', 'filesystem-object', 'readable-object',
                'filesystem-path-context', 'filesystem-path-resolver', 'utility', 'guest-metadata',
                'protected-installation', 'startup-directories')
-    subprocess.run([os.environ.get('CXX', 'c++'), '-std=c++17', '-O1', '-Wall', '-Wextra', '-Werror',
+    subprocess.run([compiler or os.environ.get('CXX', 'c++'), '-std=c++17', '-O1', '-Wall', '-Wextra', '-Werror',
                     '-pthread', '-I', SERVER / 'include', '-I', SERVER / 'internal-include',
                     HERE / 'check-writable-store.cpp', HERE / 'test-published-writable.cpp',
                     *(SERVER / 'src' / (name + '.cpp') for name in sources), '-lcrypto', '-o', target],

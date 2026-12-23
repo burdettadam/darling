@@ -48,14 +48,25 @@ def source_identity(root, commit, writable=False):
                                    text=True, timeout=10).strip()
     require(head == commit, 'checkout differs from requested candidate')
     files = {}
-    for relative in spec.SOURCES + ((spec.WRITABLE_AUTHOR,) if writable else ()):
+    for relative in spec.SOURCES + (spec.WRITABLE_SOURCES if writable else ()):
         path = root / relative
         require(stat.S_ISREG(path.lstat().st_mode), 'bound source is not a regular file: ' + relative)
         committed = subprocess.check_output(['/usr/bin/git', '-C', str(root), 'show', commit + ':' + relative], timeout=10)
         current = path.read_bytes()
         require(current == committed, 'bound source differs from committed bytes: ' + relative)
         files[relative] = spec.digest(current)
-    return {'commit': head, 'files': files}
+    result = {'commit': head, 'files': files}
+    if writable:
+        server = 'src/external/darlingserver'
+        pin = subprocess.check_output(['/usr/bin/git', '-C', root, 'rev-parse', commit + ':' + server],
+                                      text=True, timeout=10).strip()
+        actual = subprocess.check_output(['/usr/bin/git', '-C', root / server, 'rev-parse', 'HEAD'],
+                                         text=True, timeout=10).strip()
+        dirty = subprocess.check_output(['/usr/bin/git', '-C', root / server, 'status', '--porcelain',
+                                        '--untracked-files=no'], timeout=10)
+        require(actual == pin and not dirty, 'writable consumer server source differs from the pinned revision')
+        result['server'] = actual
+    return result
 
 
 def tool_identity():
@@ -65,6 +76,23 @@ def tool_identity():
         target = path.resolve(strict=True)
         result[name] = {'path': str(path), 'target': str(target), 'sha256': file_digest(target)}
     return result
+
+
+def build_writable_consumer(root, work):
+    loader = importlib.util.spec_from_file_location('writable_consumer_build', root / spec.WRITABLE_DRIVER)
+    driver = importlib.util.module_from_spec(loader)
+    loader.loader.exec_module(driver)
+    consumer = work / 'writable-probe'
+    driver.compile_probe(consumer, '/usr/bin/c++')
+    aperture = work / 'aperture'
+    aperture.mkdir(mode=0o700)
+    for name in ('root', 'stage', 'store'):
+        (aperture / name).mkdir(mode=0o700)
+    for name, content in (('object', b'before\n'), ('control', b'control\n')):
+        path = aperture / 'root' / name
+        path.write_bytes(content)
+        path.chmod(0o600)
+    return consumer, aperture
 
 
 def run(arguments):
@@ -103,7 +131,9 @@ def run(arguments):
                    '--actor-uid', str(uids[0]), '--actor-gid', str(gids[0]), '--nonce', nonce,
                    '--source-digest', spec.source_digest(before['files'])]
         if writable:
-            command.append('--writable-fixture')
+            consumer, aperture = build_writable_consumer(root, work)
+            command.extend(['--writable-fixture', '--consumer', str(consumer),
+                            '--consumer-sha256', file_digest(consumer), '--aperture', str(aperture)])
         report['command'] = command
         with (work / 'native.json').open('xb') as output, (work / 'native.stderr').open('xb') as error:
             process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=output, stderr=error,

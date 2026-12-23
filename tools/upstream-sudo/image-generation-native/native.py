@@ -57,7 +57,7 @@ def read_bounded(fd):
 
 def source_files(root, writable=False):
     result = {}
-    for name in spec.SOURCES + ((spec.WRITABLE_AUTHOR,) if writable else ()):
+    for name in spec.SOURCES + (spec.WRITABLE_SOURCES if writable else ()):
         fd = os.open(root / name, READ)
         try:
             require(stat.S_ISREG(os.fstat(fd).st_mode), 'source is not regular: ' + name)
@@ -345,6 +345,105 @@ def cleanup_owned(root, pin):
     require(not root.exists(), 'native fixture remains after cleanup')
 
 
+def project_writable_catalog(program, generation, publication, projection):
+    loader = importlib.util.spec_from_file_location('protected_writable_projection', program)
+    publisher = importlib.util.module_from_spec(loader)
+    loader.loader.exec_module(publisher)
+    projection.mkdir(mode=0o700)
+    digests = publication['metadata_sha256']
+    with publisher.BoundDirectory(generation, trusted=True, private=True) as source:
+        mount = publisher.mount_id(source.fd)
+        manifest = publisher.read_regular(source.fd, 'generation.json', MAX_BYTES, mount, (0, 0))
+        require(spec.digest(manifest) == publication['manifest_sha256'], 'selected generation changed before projection')
+        selected = json.loads(manifest)
+        require(selected['generation_id'] == publication['generation_id'] and selected['metadata_sha256'] == digests and
+                set(digests) == set(spec.WRITABLE_METADATA), 'selected writable catalog scope differs')
+        with publisher.opened('metadata', DIRECTORY, source.fd) as metadata:
+            require(set(os.listdir(metadata)) == set(spec.WRITABLE_METADATA), 'unexpected protected catalog membership')
+            for name in spec.WRITABLE_METADATA:
+                content = publisher.read_regular(metadata, name, MAX_BYTES, mount, (0, 0))
+                require(spec.digest(content) == digests[name], 'selected writable metadata changed before projection')
+                write_new(projection / name, content, 0o444)
+        source.revalidate()
+    projection.chmod(0o555)
+
+
+def observe_writable_projection(fd, digests):
+    folder = os.fstat(fd)
+    require(folder.st_uid == folder.st_gid == 0 and folder.st_mode == (stat.S_IFDIR | 0o555) and
+            set(os.listdir(fd)) == set(spec.WRITABLE_METADATA), 'ordinary catalog projection shape differs')
+    for name in spec.WRITABLE_METADATA:
+        item = os.open(name, READ, dir_fd=fd)
+        try:
+            value = os.fstat(item)
+            require(value.st_uid == value.st_gid == 0 and value.st_mode == (stat.S_IFREG | 0o444) and
+                    value.st_nlink == 1 and spec.digest(read_bounded(item)) == digests[name],
+                    'ordinary catalog projection metadata differs')
+        finally:
+            os.close(item)
+
+
+def run_writable_actor(arguments, projection, digests, features):
+    binary, aperture = arguments.consumer, arguments.aperture
+    require(binary is not None and aperture is not None and binary.is_absolute() and aperture.is_absolute() and
+            binary.resolve(strict=True) == binary and aperture.resolve(strict=True) == aperture and
+            binary.parent == aperture.parent and binary.name == 'writable-probe' and aperture.name == 'aperture',
+            'ordinary writable consumer is outside its selected test scope')
+    def binary_matches():
+        fd = os.open(binary, READ)
+        try:
+            value = os.fstat(fd)
+            return (stat.S_ISREG(value.st_mode) and value.st_uid == arguments.actor_uid and
+                    value.st_gid == arguments.actor_gid and not value.st_mode & 0o7022 and
+                    spec.digest(read_bounded(fd)) == arguments.consumer_sha256)
+        finally:
+            os.close(fd)
+    require(binary_matches(), 'ordinary consumer changed before execution')
+    parent = os.getpid()
+    def child_setup():
+        bind_parent_lifetime(parent)
+        if LIBC.prctl(38, 1, 0, 0, 0) != 0:
+            os._exit(125)
+    def invoke(command, descriptors, expected=0):
+        result = subprocess.run([str(binary), *command], user=arguments.actor_uid, group=arguments.actor_gid,
+                                extra_groups=[], close_fds=True, pass_fds=descriptors, preexec_fn=child_setup,
+                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C'}, timeout=15)
+        require(result.returncode == int(bool(expected)) and result.stdout == f'{-expected}\n'.encode('ascii') and
+                not result.stderr,
+                command[0] + ' did not complete in the ordinary actor (exit ' +
+                str(result.returncode) + ', result ' + repr(result.stdout[:24]) + ')')
+
+    scope = os.open(aperture, DIRECTORY)
+    try:
+        base = os.fstat(scope)
+        require(base.st_uid == arguments.actor_uid and base.st_gid == arguments.actor_gid and
+                base.st_mode == (stat.S_IFDIR | 0o700), 'ordinary aperture is outside its selected owner or mode')
+        catalog = os.open(projection, DIRECTORY)
+        try:
+            observe_writable_projection(catalog, digests)
+            catalog_arguments = ['seed-fd', str(scope), str(catalog), digests['generation.manifest']]
+            payloads = digests['payloads.manifest']
+            wrong = ('0' if payloads[0] != '0' else '1') + payloads[1:]
+            invoke([*catalog_arguments, wrong], (scope, catalog), errno.ESTALE)
+            invoke([*catalog_arguments, payloads], (scope, catalog))
+            features['ordinary_projection_seed'] = True
+            observe_writable_projection(catalog, digests)
+        finally:
+            os.close(catalog)
+        invoke(['resume-fd', str(scope)], (scope,))
+        features['ordinary_store_resume'] = True
+        catalog = os.open(projection, DIRECTORY)
+        try:
+            observe_writable_projection(catalog, digests)
+        finally:
+            os.close(catalog)
+        features['projection_unchanged'] = True
+    finally:
+        os.close(scope)
+    require(binary_matches(), 'ordinary consumer changed during execution')
+
+
 def run(arguments):
     writable = arguments.writable_fixture
     features = spec.WRITABLE_FEATURES if writable else spec.FEATURES
@@ -397,10 +496,13 @@ def run(arguments):
                     publication.get('selected') is False and publication.get('native_root_protection_observed') is True and
                     publication.get('development_untrusted') is False and publication.get('runtime_admitted') is False,
                     'writable fixture lacks an unselected protected publication')
+            result['features']['writable_protected_publication'] = True
+            projection = root / 'catalog-projection'
+            project_writable_catalog(code / spec.PROGRAMS[0], generation, publication, projection)
+            run_writable_actor(arguments, projection, publication['metadata_sha256'], result['features'])
             require(source_files(checkout, writable) == sources and
                     all(spec.digest((code / name).read_bytes()) == sources[name] for name in programs),
                     'writable fixture source changed during execution')
-            result['features']['writable_protected_publication'] = True
             result.update(writable_metadata_sha256=publication['metadata_sha256'],
                           all_children_reaped=True, status='passed')
             return result
@@ -517,6 +619,9 @@ def main():
     parser.add_argument('--nonce', required=True)
     parser.add_argument('--source-digest', required=True)
     parser.add_argument('--writable-fixture', action='store_true')
+    parser.add_argument('--consumer', type=Path)
+    parser.add_argument('--consumer-sha256')
+    parser.add_argument('--aperture', type=Path)
     result = run(parser.parse_args())
     print(json.dumps(result, sort_keys=True))
     return 0 if result['status'] == 'passed' and result['root_fixture_removed'] else 1

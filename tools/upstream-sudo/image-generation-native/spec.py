@@ -14,7 +14,13 @@ PROGRAMS = ('tools/install/publish-image-generation.py',
 SOURCES = PROGRAMS + tuple(MODULE + '/' + name for name in
                           ('spec.py', 'native.py', 'run.py', 'tests.py', 'README.md')) + (WORKFLOW_PATH,)
 WRITABLE_AUTHOR = 'tools/upstream-sudo/pam-contracts/publish-writable-fixture.py'
-WRITABLE_FEATURES = ('protected_program_copies_match_source', 'writable_protected_publication')
+WRITABLE_DRIVER = 'tools/upstream-sudo/pam-contracts/test-published-writable.py'
+WRITABLE_SOURCES = (WRITABLE_AUTHOR, WRITABLE_DRIVER, 'tools/upstream-sudo/pam-contracts/test-published-writable.cpp',
+                    'tools/upstream-sudo/pam-contracts/check-writable-store.cpp',
+                    'tools/upstream-sudo/pam-contracts/ordinary-observer.hpp')
+WRITABLE_METADATA = ('writable.json', 'generation.manifest', 'payloads.manifest')
+WRITABLE_FEATURES = ('protected_program_copies_match_source', 'writable_protected_publication',
+                     'ordinary_projection_seed', 'ordinary_store_resume', 'projection_unchanged')
 FEATURES = (
     'actual_native_root_context', 'protected_program_copies_match_source',
     'writable_program_refused_before_publication', 'writable_staging_ancestor_refused',
@@ -79,7 +85,7 @@ def validate_native(value, nonce, source_files, uid, gid, *, writable=False):
         raise ValueError('A required native publication observation failed or did not run')
     if writable:
         evidence = value.get('writable_metadata_sha256')
-        if (not isinstance(evidence, dict) or set(evidence) != {'writable.json', 'generation.manifest', 'payloads.manifest'} or
+        if (not isinstance(evidence, dict) or set(evidence) != set(WRITABLE_METADATA) or
                 any(not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest) for digest in evidence.values())):
             raise ValueError('The writable receipt lacks its exact metadata digests')
     if any(value.get(key) is not False for key in UNQUALIFIED):

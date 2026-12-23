@@ -22,6 +22,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Prepare the pinned detached store consumer
+        run: |
+          set -euo pipefail
+          git submodule update --init --depth=1 src/external/darlingserver
+          if ! command -v c++ >/dev/null || [[ ! -r /usr/include/openssl/evp.h ]]; then
+            sudo -n apt-get update
+            sudo -n apt-get install -y --no-install-recommends g++ libssl-dev
+          fi
       - name: Validate the writable publication receipt contract
         run: |
           set -euo pipefail
@@ -49,6 +57,7 @@ jobs:
               digest_set = hashlib.sha256(json.dumps(digests, sort_keys=True).encode('ascii')).hexdigest()
               print('Protected writable fixture publication verified.')
               print(f'Validated metadata count={len(digests)} digest-set={digest_set}')
+              print('Ordinary catalog seed and separate store reopen verified.')
               print('Private fixture removed; publication remained unselected.')
           else:
               failure = native.get('cleanup_error') or native.get('error') or report.get('error') or 'No terminal native receipt'
