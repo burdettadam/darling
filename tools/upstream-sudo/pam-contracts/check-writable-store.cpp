@@ -2,6 +2,7 @@
 
 #include <darlingserver/development-copy.hpp>
 #include <darlingserver/filesystem-path-resolver.hpp>
+#include <darlingserver/metadata-parser.hpp>
 
 #include <algorithm>
 #include <cerrno>
@@ -167,13 +168,16 @@ int exercise(FilesystemAuthority& authority, const OperationCredentials& credent
     return checkContents(authority, control, controlBytes);
 }
 
-} // namespace
+struct CatalogSelection {
+    int descriptor;
+    const char* declarations;
+    const char* payloads;
+};
 
-// Standalone component test. The aperture names only the inert fixture and no
-// Process receives an attachment or a guest ownership result.
-extern "C" int check_pam_writable_store(int aperture, uint64_t mount, uid_t uid, gid_t gid, int resume)
+int checkWritableStore(int aperture, uint64_t mount, uid_t uid, gid_t gid, int resume,
+    const CatalogSelection* selection)
 try {
-    if (!mount || !uid || !gid || (resume != 0 && resume != 1))
+    if (!mount || !uid || !gid || (resume != 0 && resume != 1) || (selection && resume))
         return -EINVAL;
     if (int error = DarlingSudoObserver::checkOrdinaryCaller(uid, gid))
         return error;
@@ -215,10 +219,25 @@ try {
     const ComponentVolume volume{id, generation, false, NativeHandleProfile::IdentityOnly, true,
         GuestReportingSelection{INT32_MAX, {GuestStatSource::BackingObservation, 0, 0}}};
     FilesystemAuthority authority;
-    int error = resume ? FilesystemAuthority::resumeDevelopment(root.descriptor(), stage.descriptor(),
-        store.descriptor(), volume, {}, authority, &pins, &expected.seeds) :
-        FilesystemAuthority::seedDevelopment(root.descriptor(), stage.descriptor(), store.descriptor(),
+    int error;
+    if (selection) {
+        expected.subtree = "root";
+        if (!MetadataParsing::decodeDigest(selection->declarations, expected.generation) ||
+            !MetadataParsing::decodeDigest(selection->payloads, expected.payloadGeneration))
+            return -EINVAL;
+        InstallationDeclarations snapshot;
+        if (int failed = InstallationDeclarations::snapshotAt(scope.descriptor(), selection->descriptor, snapshot))
+            return failed;
+        error = seedDeclaredDevelopment(root.descriptor(), stage.descriptor(), store.descriptor(),
+            volume, expected, snapshot, pins, authority);
+    } else if (resume) {
+        // A clean reload validates the revised inventory and bytes independently.
+        error = FilesystemAuthority::resumeDevelopment(root.descriptor(), stage.descriptor(), store.descriptor(),
+            volume, {}, authority, &pins, &expected.seeds);
+    } else {
+        error = FilesystemAuthority::seedDevelopment(root.descriptor(), stage.descriptor(), store.descriptor(),
             volume, expected.seeds, {}, authority, &pins);
+    }
     if (error)
         return error;
 
@@ -235,4 +254,23 @@ try {
 }
 catch (const std::bad_alloc&) {
     return -ENOMEM;
+}
+
+} // namespace
+
+// Detached development controls only. No process receives a guest attachment.
+extern "C" int check_pam_writable_store(int aperture, uint64_t mount, uid_t uid, gid_t gid, int resume)
+{
+    return checkWritableStore(aperture, mount, uid, gid, resume, nullptr);
+}
+
+// The caller supplies the selected publication digests independently of the
+// readable catalog. Catalog bytes can veto the fixture's expected metadata.
+extern "C" int check_pam_published_store(int aperture, uint64_t mount, uid_t uid, gid_t gid,
+    int catalog, const char* declarations, const char* payloads)
+{
+    if (catalog < 0 || !declarations || !payloads)
+        return -EINVAL;
+    const CatalogSelection selection{catalog, declarations, payloads};
+    return checkWritableStore(aperture, mount, uid, gid, 0, &selection);
 }
