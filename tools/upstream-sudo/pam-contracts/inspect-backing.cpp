@@ -1,6 +1,7 @@
 #include <darlingserver/guest-metadata.hpp>
 #include <cerrno>
 #include <cstdio>
+#include <openssl/sha.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -41,7 +42,7 @@ static std::string hex(const DeclarationGeneration& digest)
 }
 
 static int checkReceipt(int receipt, int upper, int work, int journal, int catalogs, const char* source, const char* run,
-    const InstallationDeclarations& mounted)
+    const InstallationDeclarations& mounted, const std::string& upperIdentities)
 {
     NativeMetadata upperInfo{}, receiptInfo{};
     if (int error = metadata(upper, upperInfo))
@@ -66,9 +67,13 @@ static int checkReceipt(int receipt, int upper, int work, int journal, int catal
     struct stat prefix{};
     if (fstat(upper, &prefix))
         return -errno;
-    std::string expected = std::string("darling-pam-mount-observation 1\n") + source + "\n" + run + "\n" +
+    static_assert(DeclarationGeneration{}.size() == SHA256_DIGEST_LENGTH);
+    DeclarationGeneration identities{};
+    if (!SHA256(reinterpret_cast<const unsigned char*>(upperIdentities.data()), upperIdentities.size(), identities.data()))
+        return -EIO;
+    std::string expected = std::string("darling-pam-mount-observation 2\n") + source + "\n" + run + "\n" +
         std::to_string(prefix.st_dev) + "\n" + std::to_string(prefix.st_ino) + "\n" +
-        hex(*declarations) + "\n" + hex(*payloads) + "\n";
+        hex(*declarations) + "\n" + hex(*payloads) + "\n" + hex(identities) + "\n";
     char buffer[512];
     ssize_t size;
     do {
@@ -94,8 +99,6 @@ try
 
     InstallationDeclarations mounted;
     if (int error = InstallationDeclarations::snapshotAt(domain.root().descriptor(), catalogs, mounted))
-        return error;
-    if (int error = checkReceipt(receipt, upper, work, journal, catalogs, source, run, mounted))
         return error;
     InstallationDeclarations native;
     if (int error = InstallationDeclarations::snapshotAt(upper, catalogs, native))
@@ -124,6 +127,7 @@ try
         return -ESTALE;
 
     const auto snapshot = mounted.snapshot();
+    std::string upperIdentities;
     for (const auto& expected : pam_stat_expectations) {
         Object object;
         if (int error = domain.openAt(domain.root(), expected.path, FinalSymlink::NoFollow, object))
@@ -142,10 +146,19 @@ try
         DeclaredObject upperObject, unexpected;
         if (int error = native.bind(expected.path, upperObject))
             return error;
-        const int result = mounted.lookup(upperObject.object().descriptor(), snapshot, unexpected);
+        const int descriptor = upperObject.object().descriptor();
+        struct stat upperObjectInfo{};
+        if (fstat(descriptor, &upperObjectInfo))
+            return -errno;
+        upperIdentities += std::string(expected.path) + "\t" + std::to_string(upperObjectInfo.st_dev) + "\t" +
+            std::to_string(upperObjectInfo.st_ino) + "\n";
+        const int result = mounted.lookup(descriptor, snapshot, unexpected);
         if (result != -ENOENT)
             return result ? result : -ESTALE;
     }
+
+    if (int error = checkReceipt(receipt, upper, work, journal, catalogs, source, run, mounted, upperIdentities))
+        return error;
 
     Object control;
     if (int error = domain.openAt(domain.root(), controlPath, FinalSymlink::NoFollow, control))

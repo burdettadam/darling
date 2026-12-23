@@ -207,7 +207,7 @@ def main():
         return 2
     try:
         if sys.argv[1] == '--write-live-account-header':
-            rows = guest_rows(stat_probe_manifest(), include_sudo_service=True)
+            rows = sorted(guest_rows(stat_probe_manifest(), include_sudo_service=True))
             with Path(sys.argv[2]).open('xb') as stream:
                 stream.write(ownership_rows_header(rows, ''))
             return 0

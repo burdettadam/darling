@@ -111,9 +111,9 @@ def check_stopped_input(prefix, fixture, source, run, uid, gid):
         record = check_root_file(receipt, 0o600, 512)
         raw = os.pread(receipt, record.st_size + 1, 0)
         lines = raw.decode('ascii').splitlines()
-        require(len(raw) == record.st_size and len(lines) == 7 and
+        require(len(raw) == record.st_size and len(lines) == 8 and
                 raw == ('\n'.join(lines) + '\n').encode('ascii') and lines[:5] ==
-                ['darling-pam-mount-observation 1', source, run, str(info.st_dev), str(info.st_ino)] and
+                ['darling-pam-mount-observation 2', source, run, str(info.st_dev), str(info.st_ino)] and
                 all(re.fullmatch(r'[0-9a-f]{64}', item) for item in lines[5:]),
                 'stopped direct mount receipt differs from the requested prefix and run')
         return identity(info)

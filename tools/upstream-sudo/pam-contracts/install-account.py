@@ -9,6 +9,7 @@ uploaded.
 """
 import argparse
 from contextlib import contextmanager, ExitStack
+import hashlib
 import importlib.util
 import json
 import os
@@ -411,13 +412,31 @@ def public_summary(plan, state):
     return summary
 
 
-def seal_mount_observation(plan, journal):
-    """Record only checked provenance for the read-only direct fixture observer."""
+def seal_mount_observation(plan, state, journal):
+    """Bind checked native object identities to the private mount observation."""
     digests = plan['guest_metadata_sha256']
     identity = plan['prefix_identity']
-    fields = ('darling-pam-mount-observation 1', plan['source'], plan['run_id'],
+    files, directories = state['installed'], state['directory_receipts']
+    planned = {item['guest']: item['native'] for item in plan['files'] + plan['directories']}
+    fixture = pam_fixture_metadata.stat_probe_manifest()
+    expected = sorted(pam_fixture_metadata.guest_rows(fixture, include_sudo_service=True))
+    if len(expected) != 10 or files.keys() & directories.keys():
+        raise ValueError('Incomplete stopped account object identities')
+
+    # The transaction also records parent directories outside the account catalog.
+    # Encode just its declared rows in the mounted observer's exact order.
+    rows = []
+    for path, _, _, mode in expected:
+        name = path[1:]
+        receipts = directories if stat.S_ISDIR(mode) else files
+        if planned.get(name) != name or name not in receipts:
+            raise ValueError('Incomplete stopped account object identities')
+        receipt = receipts[name]
+        rows.append(f'{name}\t{receipt["device"]}\t{receipt["inode"]}\n')
+    object_identity = hashlib.sha256(''.join(rows).encode('ascii')).hexdigest()
+    fields = ('darling-pam-mount-observation 2', plan['source'], plan['run_id'],
               str(identity['device']), str(identity['inode']), digests['generation.manifest'],
-              digests['payloads.manifest'])
+              digests['payloads.manifest'], object_identity)
     fd = os.open(journal / 'mount-observation', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, 'wb') as stream:
         stream.write(('\n'.join(fields) + '\n').encode('ascii'))
@@ -455,7 +474,7 @@ def main():
                         args.transaction != args.prefix.parent / 'account-transaction' or
                         transaction.verify_live_sources(args.work, args.source_sha) != plan['runtime_input_sha256']):
                     raise ValueError('Mounted observation requires the exact direct fixture and runtime receipt')
-                seal_mount_observation(plan, args.transaction)
+                seal_mount_observation(plan, state, args.transaction)
         else:
             # Source/PAM test failures never prevent restoration of matching objects.
             state = restore_transaction(plan, args.transaction)
