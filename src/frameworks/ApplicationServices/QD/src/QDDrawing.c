@@ -438,7 +438,7 @@ static Boolean region_as_rect(RgnHandle rgn, Rect *out)
 
 #include "QDRasterBackend.h"
 
-static Boolean fill_native_rows(struct QDPort *p, const Rect *part, const uint8_t pixel[4], unsigned bytes)
+static Boolean fill_checked_rows(struct QDPort *p, const Rect *part, const uint8_t pixel[4], unsigned bytes)
 {
 	if (!qd_raster_fill(p->pixels,p->length,p->rowBytes,bytes,
 			part->left-p->pixMap.bounds.left,part->top-p->pixMap.bounds.top,
@@ -478,22 +478,7 @@ static Boolean fill_solid_rows(struct QDPort *p, const Rect *area, const QDPatte
 		bit = !bit;
 	uint8_t pixel[4];
 	store(p, pixel, 0, bit ? fg : bg);
-	if (fill_native_rows(p, &part, pixel, bytes))
-		return true;
-	int shift;
-	uint8_t *row = pixel_at(p, part.left, part.top, &shift);
-	if (row == NULL)
-		return true;
-	size_t width = (size_t) (part.right - part.left);
-	for (int y = part.top; y < part.bottom; y++, row += p->rowBytes) {
-		uint8_t *at = row;
-		if (bytes == 1)
-			memset(at, pixel[0], width);
-		else
-			for (size_t x = 0; x < width; x++, at += bytes)
-				memcpy(at, pixel, bytes);
-	}
-	return true;
+	return fill_checked_rows(p, &part, pixel, bytes);
 }
 
 static void fill_rect(struct QDPort *p, const Rect *r, const QDPattern *pat, short mode, RGBColor fg, RGBColor bg)

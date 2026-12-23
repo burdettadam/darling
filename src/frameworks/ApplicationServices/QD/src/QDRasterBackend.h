@@ -10,7 +10,7 @@
 #include <limits.h>
 
 #define QD_RASTER_NATIVE 0
-#if !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+#if !defined(QD_RASTER_FORCE_PORTABLE) && !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
 #undef QD_RASTER_NATIVE
 #define QD_RASTER_NATIVE 1
 #include <dlfcn.h>
@@ -44,7 +44,7 @@ static int qd_raster_valid(const void *pixels,size_t len,size_t stride,unsigned 
 }
 static int qd_raster_fill(void *pixels,size_t len,size_t stride,unsigned bytes,
 		int x,int y,int w,int h,const uint8_t value[4]) {
-	if (!qd_raster_valid(pixels,len,stride,bytes,x,y,w,h)) return 0;
+	if (!value || !qd_raster_valid(pixels,len,stride,bytes,x,y,w,h)) return 0;
 #if QD_RASTER_NATIVE
 	if (!((uintptr_t)pixels & 3) && !(stride & 3) && stride / 4 <= INT_MAX) {
 		pthread_once(&qd_pixman_once,qd_bind_pixman);
@@ -53,7 +53,14 @@ static int qd_raster_fill(void *pixels,size_t len,size_t stride,unsigned bytes,
 			return 1;
 	}
 #endif
-	return 0;
+	// Identical semantics for unsupported layouts or missing native libraries.
+	// Bound each row before writing; for one-byte pixels use libc directly.
+	for (int row=0; row<h; ++row) {
+		uint8_t *out=(uint8_t*)pixels+((size_t)y+row)*stride+(size_t)x*bytes;
+		if (bytes == 1) memset(out,value[0],(size_t)w);
+		else for (int col=0; col<w; ++col) memcpy(out+(size_t)col*bytes,value,bytes);
+	}
+	return 1;
 }
 // Copy an unscaled same-format rectangle only if source and destination
 // allocations are disjoint. The caller already handles same-port snapshots.
