@@ -32,5 +32,24 @@ int main() {
 		std::stringstream truncated(data.substr(0,data.size()-1));
 		Resources invalid(truncated);assert(false);
 	} catch (const std::runtime_error&) {}
-	std::cout<<"PASS: resource-fork embedded-stream round trip and all truncations\n";
+	// A reference offset into the fixed type table or past the name
+	// list must not be accepted even when it is within the map bytes.
+	std::string malformed=data;
+	const size_t map=darling_resource_fork::be32(reinterpret_cast<const uint8_t*>(data.data()+4));
+	const size_t types=darling_resource_fork::be16(reinterpret_cast<const uint8_t*>(data.data()+map+24));
+	malformed[map+types+2+6]=0;
+	malformed[map+types+2+7]=0;
+	assert(view.open(reinterpret_cast<const uint8_t*>(malformed.data()),malformed.size()));
+	assert(!view.validate());
+	Resources invalid;
+	invalid.addResource(Resource("DATA",1,"x","",256));
+	std::stringstream rejected;
+	try { invalid.writeFork(rejected); assert(false); }
+	catch (const std::runtime_error&) { assert(rejected.str().empty()); }
+	Resources large;
+	large.addResource(Resource("DATA",1,std::string(0x1000000,'x')));
+	large.addResource(Resource("DATA",2,"y"));
+	try { large.writeFork(rejected); assert(false); }
+	catch (const std::runtime_error&) { assert(rejected.str().empty()); }
+	std::cout<<"PASS: resource-fork embedded-stream round trip and all truncations, malformed reference and writer overflow rejection\n";
 }

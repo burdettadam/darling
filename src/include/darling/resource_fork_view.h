@@ -41,11 +41,11 @@ struct ForkView {
 		candidate.data = mem + dataOffset; candidate.map = mem + mapOffset;
 		candidate.attributes = be16(candidate.map + 22);
 		candidate.typeOffset = be16(candidate.map + 24); candidate.nameOffset = be16(candidate.map + 26);
-		if (!inRange(candidate.typeOffset, 2, candidate.mapLength) || candidate.nameOffset > candidate.mapLength)
+		if (candidate.typeOffset < 28 || !inRange(candidate.typeOffset, 2, candidate.mapLength) || candidate.nameOffset > candidate.mapLength || candidate.nameOffset < candidate.typeOffset+2)
 			return false;
 		size_t field = be16(candidate.map + candidate.typeOffset);
 		candidate.typeCount = field == 0xffff ? 0 : field + 1;
-		if (candidate.typeCount > (candidate.mapLength - candidate.typeOffset - 2) / 8)
+		if (candidate.typeCount > (candidate.nameOffset - candidate.typeOffset - 2) / 8)
 			return false;
 		*this = candidate;
 		return true;
@@ -55,7 +55,7 @@ struct ForkView {
 	// their resource maps. This shares the exact same checks as iteration.
 	bool validate() const {
 		if (!map || !data) return false;
-		size_t referenceBudget=mapLength/12;
+		size_t referenceBudget=(nameOffset-typeOffset-2-typeCount*8)/12;
 		for (size_t i = 0; i < typeCount; ++i) {
 			TypeView t;
 			if (!type(i,t) || t.count>referenceBudget) return false;
@@ -72,14 +72,14 @@ struct ForkView {
 		if (!map || i >= typeCount) return false;
 		const uint8_t* p = map + typeOffset + 2 + i * 8;
 		out = TypeView{be32(p), size_t(be16(p + 4)) + 1, be16(p + 6)};
-		return out.refOffset <= mapLength - typeOffset &&
-		       out.count <= (mapLength - typeOffset - out.refOffset) / 12;
+		return out.refOffset >= 2+8*typeCount && out.refOffset <= nameOffset - typeOffset &&
+		       out.count <= (nameOffset - typeOffset - out.refOffset) / 12;
 	}
 
 	bool resource(const TypeView& t, size_t i, ResourceView& out) const {
 		if (!map || !data || typeOffset > mapLength || nameOffset > mapLength ||
-		    t.refOffset > mapLength - typeOffset ||
-		    t.count > (mapLength - typeOffset - t.refOffset) / 12 || i >= t.count) return false;
+		    nameOffset < typeOffset || t.refOffset < 2+8*typeCount || t.refOffset > nameOffset - typeOffset ||
+		    t.count > (nameOffset - typeOffset - t.refOffset) / 12 || i >= t.count) return false;
 		const uint8_t* ref = map + typeOffset + t.refOffset + i * 12;
 		out = ResourceView{};
 		out.id = static_cast<int16_t>(be16(ref));

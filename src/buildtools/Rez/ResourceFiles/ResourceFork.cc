@@ -5,6 +5,7 @@
 #include <map>
 #include <vector>
 #include <limits>
+#include <algorithm>
 #include <stdexcept>
 #include "../../../include/darling/resource_fork_view.h"
 
@@ -16,7 +17,36 @@ void Resources::addResources(const Resources& res)
 
 void Resources::writeFork(std::ostream& out) const
 {
+    // Preflight the narrow fields already used by this writer before emitting
+    // bytes. Reject overflow instead of silently truncating offsets/counts.
+    uint64_t dataSize=0, namesSize=0, typeCount=0, count=0;
+    ResType previous;
+    for (const auto& entry : resources) {
+        const Resource& r=entry.second;
+        if (!count || int(previous)!=int(r.getType())) {
+            ++typeCount;
+            previous=r.getType();
+        }
+        ++count;
+        if (dataSize > 0xffffffu || r.getData().size() > UINT32_MAX ||
+            r.getAttr() < 0 || r.getAttr() > UINT8_MAX)
+            throw std::runtime_error("Resource fork data offset or attribute out of range");
+        dataSize+=4+uint64_t(r.getData().size());
+        if (!r.getName().empty()) {
+            if (namesSize >= UINT16_MAX)
+                throw std::runtime_error("Resource fork name offset out of range");
+            namesSize+=1+std::min<size_t>(r.getName().size(),255);
+        }
+        if (typeCount>UINT16_MAX || count>UINT16_MAX ||
+            30+8*typeCount+12*count>UINT16_MAX)
+            throw std::runtime_error("Resource fork reference map too large");
+    }
+    const uint64_t mapSize=30+8*typeCount+12*count+namesSize;
+    if (dataSize>UINT32_MAX-0x100u || mapSize>UINT32_MAX)
+        throw std::runtime_error("Resource fork extent too large");
     std::streampos start = out.tellp();
+    if (start==std::streampos(-1))
+        throw std::runtime_error("Resource fork output is not seekable");
     longword(out,0x100);
     longword(out,0);
     longword(out,0);
@@ -31,7 +61,7 @@ void Resources::writeFork(std::ostream& out) const
         const Resource& r = rr.second;
         const std::string& data = r.getData();
         unsigned offset = out.tellp() - datastart;
-        offset = (r.getAttr() << 24) | (offset & 0xFFFFFF);
+        offset = (uint32_t(r.getAttr()) << 24) | offset;
         resourceInfos[ r.getType() ][ r.getID() ] = (int)offset;
         longword(out, data.size());
         out << data;
@@ -65,7 +95,7 @@ void Resources::writeFork(std::ostream& out) const
         if(p->second.size())
         {
             std::streampos pos = out.tellp();
-            out.seekp((int)typelist + 2 + 8 * typeIndex + 6);
+            out.seekp(typelist + std::streamoff(2 + 8 * typeIndex + 6));
             word(out, pos - typelist);
             out.seekp(pos);
             typeIndex++;
@@ -113,6 +143,7 @@ void Resources::writeFork(std::ostream& out) const
     longword(out, dataend - start - std::streampos(0x100));
     longword(out, end - resmap);
     out.seekp(end);
+    if (!out) throw std::runtime_error("Could not write resource fork");
 }
 
 Resources::Resources(std::istream &in)
