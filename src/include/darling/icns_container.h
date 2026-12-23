@@ -40,6 +40,16 @@ static inline int darling_icns_next(const uint8_t *data, size_t length,
 	*offset += size;
 	return 1;
 }
+/* Validate the entire declared element chain before allocating any handles.
+ * Bytes following the declared family length remain outside the family. */
+static inline size_t darling_icns_validate(const void *data, size_t available) {
+	size_t total = darling_icns_family_size(data, available), offset = 8;
+	struct darling_icns_element element;
+	int result;
+	if (!total) return 0;
+	while ((result = darling_icns_next((const uint8_t *)data,total,&offset,&element)) == 1) {}
+	return result == 0 ? total : 0;
+}
 /* The writer owns its allocation. All appends are checked against the
  * format's uint32_t length limit, and a failed element append is atomic. */
 struct darling_icns_buffer { uint8_t *data; size_t len, cap; };
@@ -82,5 +92,64 @@ static inline int darling_icns_finish(struct darling_icns_buffer *b) {
 	if (b->len < 8 || b->len > UINT32_MAX || memcmp(b->data, "icns", 4)) return 0;
 	darling_icns_write32(b->data + 4, (uint32_t)b->len);
 	return 1;
+}
+/* Existing Darling legacy RGB/ARGB plane coding, shared by encode/decode.
+ * Every run must fit both the encoded input and the requested plane. The
+ * caller discards the destination image on error. */
+static inline const uint8_t *darling_icns_unpack_plane(const uint8_t *s,
+		const uint8_t *end, uint8_t *plane, size_t n, size_t stride) {
+	if (!s || !end || s > end || !stride ||
+	    (n && (!plane || n-1 > SIZE_MAX/stride))) return NULL;
+	size_t at = 0;
+	while (at < n) {
+		if (s == end) return NULL;
+		uint8_t control = *s++;
+		size_t count = control < 128 ? control + 1u : control - 125u;
+		if (count > n-at) return NULL;
+		if (control < 128) {
+			if (count > (size_t)(end-s)) return NULL;
+			for (size_t i=0; i<count; ++i) plane[(at+i)*stride] = *s++;
+		} else {
+			if (s == end) return NULL;
+			uint8_t value = *s++;
+			for (size_t i=0; i<count; ++i) plane[(at+i)*stride] = value;
+		}
+		at += count;
+	}
+	return s;
+}
+
+static inline int darling_icns_pack_plane(struct darling_icns_buffer *out,
+		const uint8_t *src, size_t n, size_t stride) {
+	if (!stride || (n && (!src || n-1 > SIZE_MAX/stride))) return 0;
+	size_t start = out->len;
+	for (size_t i=0; i<n;) {
+		size_t run=1;
+		while (run < n-i && run < 130 && src[(i+run)*stride] == src[i*stride]) ++run;
+		if (run >= 3) {
+			uint8_t packet[2] = {(uint8_t)(run+125),src[i*stride]};
+			if (!darling_icns_append(out,packet,sizeof(packet))) goto fail;
+			i += run;
+		} else {
+			uint8_t packet[129];
+			size_t lit=0;
+			while (lit < n-i && lit < 128) {
+				size_t r=1;
+				while (r < n-i-lit && r < 3 &&
+				       src[(i+lit+r)*stride] == src[(i+lit)*stride]) ++r;
+				if (r >= 3) break;
+				packet[lit+1]=src[(i+lit)*stride];
+				++lit;
+			}
+			if (!lit) goto fail; // a run of three was handled above
+			packet[0]=(uint8_t)(lit-1);
+			if (!darling_icns_append(out,packet,lit+1)) goto fail;
+			i += lit;
+		}
+	}
+	return 1;
+fail:
+	out->len=start;
+	return 0;
 }
 #endif

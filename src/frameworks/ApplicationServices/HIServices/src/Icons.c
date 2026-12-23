@@ -1260,7 +1260,7 @@ OSErr IconFamilyToIconSuite(IconFamilyHandle iconFamily, IconSelectorValue which
 	long size = GetHandleSize((Handle) iconFamily);
 	if (size < 8)
 		return paramErr;
-	size_t total = darling_icns_family_size(d, (size_t)size);
+	size_t total = darling_icns_validate(d, (size_t)size);
 	if (!total)
 		return paramErr;
 	OSErr err = NewIconSuite(iconSuite);

@@ -138,7 +138,7 @@ static IconRef typeRef(OSType type)
 // The icns data of at most the size, or NULL when it is not a valid icon family
 static CFDataRef familyData(const void *p, size_t available)
 {
-	size_t total = darling_icns_family_size(p, available);
+	size_t total = darling_icns_validate(p, available);
 	return total ? CFDataCreate(NULL, p, total) : NULL;
 }
 

@@ -140,7 +140,7 @@ jobs:
           timeout -s KILL 180 sh "$server/tests/run-readonly-filesystem-protocol.sh" cc "$server" c++
 
       - name: Calibrate hosted runner for matched full-build timing
-        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]') || contains(github.event.head_commit.message, '[ci full-cache-cold]') || contains(github.event.head_commit.message, '[ci full-cache-warm]'))
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]') || contains(github.event.head_commit.message, '[ci full-cache-cold]') || contains(github.event.head_commit.message, '[ci full-cache-warm]') || contains(github.event.head_commit.message, '[ci full-assembler]'))
         run: python3 -I -B tools/upstream-sudo/ci-critical-path.py --calibrate
 
       - name: Prepare bounded compiler object cache identity
@@ -163,6 +163,8 @@ jobs:
         run: bash tools/upstream-sudo/ci-full-cache.sh verify
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
+        env:
+          CI_FULL_PPC_ASSEMBLER_ONLY: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-assembler]') }}
         run: |
           # The phase wrapper verifies the live runtime after the child exits;
           # exports inside build-integration.sh cannot update its parent.
