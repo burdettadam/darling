@@ -22,6 +22,69 @@ eight-way split was a review plan, not a limit on the number of fixes the
 experiment may uncover. Current execution and remaining work are tracked in the
 recovered continuation; the checkpoints below preserve the earlier history.
 
+## Active development plan for work/sudo-managed-exec
+
+[Run 297](https://github.com/burdettadam/darling/actions/runs/51383967303)
+on `34584ea3` recorded 10 passed, 10 failed and 4 unrun gates. The indexed
+hard-link case passed. In the separate direct prefix, all 11 pathname and
+descriptor observations agreed, yet 10 guest UID/GID pairs differed from the
+declared values. The mounted catalog and home checks passed across restart.
+Credential fixture metadata matched while all three set-ID group cases
+observed ordinary entry. Keep these findings separate when assigning work.
+
+### First changes, in parallel
+
+1. **Profile and lifecycle.** Let the workflow select a named startup profile
+   and the phase runner record requested and observed modes for each prefix.
+   Keep one owner for start, verified stop, cleanup and restoration. Exercise
+   legacy and indexed profiles on the same revision in separate prefixes.
+   Report a missing or mismatched profile explicitly. Compare results only
+   within a profile. Preserve the legacy result and current release defaults.
+2. **Ownership reporting.** Extract a read-only fixture comparison from
+   `run-direct-contracts.sh` using `pam_fixture_metadata.py`. Begin with one
+   inert regular file, one home directory and an unchanged control. Compare
+   the installer expectation, backing observation, guest pathname and held
+   descriptor separately, before and after restart. Include a negative test
+   where both APIs agree on the wrong owner. Expand to all 11 rows once
+   the small case passes. Report refusals separately from matches.
+3. **Execution lifecycle.** Keep process state, execution admission and
+   completion evidence independently testable. Use the existing Server
+   credential, admission and completion controls. Report ordinary entry,
+   rejected replacement and guest transition results separately. Retain the
+   [execution review](EXECUTION-IDENTITY-REVIEW-20261221.md) and
+   [two-case transition requirement](credential-completion/TRANSITION-BOUNDARIES.md).
+   A standalone fork result cannot close the combined gate.
+
+### Ownership of decisions and evidence
+
+| Owner | Sole responsibility | Independent check |
+|---|---|---|
+| Account installer | Declare intended metadata and manage install/restore transactions | Round-trip a stopped fixture and detect replacement |
+| Mounted observer | Relate a declared object to the mounted view | Detect changed or unlisted objects across restart |
+| Guest filesystem reporting | Return metadata through ordinary guest APIs | Check each API against declared values and also against its peer |
+| Credential state | Maintain coherent identity and group observations | Check unchanged state after refusal and child independence |
+| Process lifecycle | Account for preparation, cancellation and completion | Require the existing fork and exec cases on one runtime |
+| PAM and sudo suites | Exercise account, authentication, policy and command behavior | Separate entry failure from a transaction that actually ran |
+| Acceptance collector | Verify phase evidence and compute the existing gate outcomes | Replay a missing, stale or conflicting observation and retain failure |
+
+### Short feedback loop
+
+- Keep shell orchestration responsible for sequencing and child exit status.
+  Move repeated log interpretation into one tested reader per producer.
+  Preserve raw logs. Reject missing, duplicate or malformed observations.
+  Give each observation a source revision, runtime, prefix, phase and case
+  identity. Keep expected metadata independent of observed values.
+- Start with a replay of run 297 and synthetic disagreement cases. Then run
+  the smallest affected native or ordinary guest suite. Focused results are
+  diagnostic only. Report the first unmet prerequisite beside each dependent
+  failure without changing the original gate status or denominator.
+- Rejoin the tracks in a full run after a focused result changes or a shared
+  runtime change requires integration coverage. Require all existing gates
+  on the same candidate, including authentication, commands, rollback and
+  package lifecycle. Use standard free public runners only.
+
+The earlier branch inventory below is retained for historical context.
+
 ## Parallel tracks
 
 | Track | Fork and branch | Scope and dependency |
