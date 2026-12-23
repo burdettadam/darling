@@ -101,6 +101,24 @@ activate a different guest ownership backend or authorize privileged
 entry. The actual runtime transition and persistent ownership qualification
 remain open until a matched integrated candidate passes all gates.
 
+### Production record and execution boundaries
+
+The server pin now selects [the record and execution extraction](https://github.com/burdettadam/darlingserver/commit/42354bdb0ccd621e2b4b5e43b7967a7777094042).
+The record model, codec and native publication code are separate private
+implementations. The original build input remains the aggregation point so
+existing native test drivers and consumers retain their interface. Read-only
+exec admission checks are separated from completion and cancellation in the
+existing Process implementation. Neither extraction changes a credential
+transition, persistent record format or privilege decision.
+
+The independent native driver passed 67 codec/graph and 26 storage controls,
+and the full 93-control record run matched the original output. All 299
+controlled exec attempt checks also matched their original output. Run 256 on
+the earlier root commit passed 42 of 43 host suites. Its one failure was the
+PAM input control extracting a function from its old location. The control
+now sources the actual ownership module and passed all 29 local PAM input
+tests. Free hosted CI must requalify the new pinned candidate.
+
 The earlier branch inventory below is retained for historical context.
 
 ## Parallel tracks
