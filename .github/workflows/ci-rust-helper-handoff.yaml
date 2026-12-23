@@ -1,0 +1,136 @@
+name: Fresh Rust helper build proof transport
+on:
+  push:
+    branches: [work/ci-rust-helper-handoff]
+permissions:
+  contents: read
+jobs:
+  producer:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 40
+    env:
+      MANAGED_EXEC_PROFILE: selected
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test regular-only transport boundaries
+        run: python3 -I -B tools/upstream-sudo/tests/rust-helper-handoff.py
+      - name: Prepare exact native source and Rust build toolchain
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          started=$SECONDS
+          trap 'printf "CI_VM_SETUP profile=%s elapsed_seconds=%s\\n" "$MANAGED_EXEC_PROFILE" "$((SECONDS - started))"' EXIT
+          # All guests use independent work roots and fresh signed archive checks.
+          source tools/upstream-sudo/ci-host-apt.sh
+          ci_host_apt_fetch update
+          ci_host_apt_install -y --no-install-recommends install git-lfs
+          (
+            export GIT_LFS_SKIP_SMUDGE=1
+            python3 tools/configure-submodule-remotes.py
+            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+            unset GIT_LFS_SKIP_SMUDGE
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+            pins=$(git submodule status --recursive)
+            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+            git diff --exit-code
+            git diff --cached --exit-code
+          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
+          source_pid=$!
+          (
+            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
+              libjitterentropy3-dev qemu-system-x86 qemu-utils gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
+            dpkg-checkbuilddeps debian/control
+            rustup toolchain install 1.100.1 --profile minimal
+            bash tools/upstream-sudo/ci-kvm-ready.sh
+          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
+          deps_pid=$!
+          status=0
+          wait "$source_pid" || status=1
+          wait "$deps_pid" || status=1
+          tail -n 30 "$RUNNER_TEMP/sources.log"
+          tail -n 30 "$RUNNER_TEMP/deps.log"
+          (( status == 0 ))
+      - name: Compile real locked Rust probe and static mount helper
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/ci-rust-helper-handoff.py produce \
+            --work "$RUNNER_TEMP/rust-helpers-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --archive "$RUNNER_TEMP/rust-helpers.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rust-helpers-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rust-helpers.tar.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  consumer:
+    needs: producer
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 40
+    env:
+      MANAGED_EXEC_PROFILE: selected
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lane: [one, two]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: rust-helpers-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rust-artifact
+      - name: Prepare exact native source and Rust build toolchain
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          started=$SECONDS
+          trap 'printf "CI_VM_SETUP profile=%s elapsed_seconds=%s\\n" "$MANAGED_EXEC_PROFILE" "$((SECONDS - started))"' EXIT
+          # All guests use independent work roots and fresh signed archive checks.
+          source tools/upstream-sudo/ci-host-apt.sh
+          ci_host_apt_fetch update
+          ci_host_apt_install -y --no-install-recommends install git-lfs
+          (
+            export GIT_LFS_SKIP_SMUDGE=1
+            python3 tools/configure-submodule-remotes.py
+            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+            unset GIT_LFS_SKIP_SMUDGE
+            git lfs pull
+            bash tools/upstream-sudo/pull-submodule-lfs.sh
+            pins=$(git submodule status --recursive)
+            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
+            git diff --exit-code
+            git diff --cached --exit-code
+          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
+          source_pid=$!
+          (
+            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
+              libjitterentropy3-dev qemu-system-x86 qemu-utils gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
+            dpkg-checkbuilddeps debian/control
+            rustup toolchain install 1.100.1 --profile minimal
+            bash tools/upstream-sudo/ci-kvm-ready.sh
+          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
+          deps_pid=$!
+          status=0
+          wait "$source_pid" || status=1
+          wait "$deps_pid" || status=1
+          tail -n 30 "$RUNNER_TEMP/sources.log"
+          tail -n 30 "$RUNNER_TEMP/deps.log"
+          (( status == 0 ))
+      - name: Independently resolve locked source and verify exact Rust helpers
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/ci-rust-helper-handoff.py restore \
+            --work "$RUNNER_TEMP/rust-helpers-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --archive "$RUNNER_TEMP/rust-artifact/rust-helpers.tar.gz"
