@@ -731,3 +731,25 @@ Local ordinary record and authority checks passed: 109 record, 2 account,
 The new two-identity native fixture exercises actual writer channel admission,
 stale snapshot refusal and hard-link ownership mutation/restart through that
 same mutable authority. Hosted independent qualification is required.
+
+[Fast run 273](https://github.com/burdettadam/darling/actions/runs/51447797772)
+passed the actual native channel and mutable authority join on 1587578.
+An authorized chown changed the shared hard-link record, clean close published
+it through the writer, and a newly created native authority/writer pair
+resumed the exact owner without changing the backing native UID. Stale
+sequences, different volume, mismatched pidfd and a distinct same-UID process
+holding an inherited endpoint were refused. Production selection remains
+explicitly gated.
+
+### Restricted replacement observer exclusion
+
+The restricted replacement task candidate now drops all exception send rights
+copied by ipc_task_init (including the guest-privileged ones) before IPC
+enablement or native registry insertion; ordinary replacement keeps its
+existing inheritance, and the candidate retains the previous credential
+baseline and taint. The constructor uses the selected credential plan and
+requires the old task to belong to the same Process and NSID. Local task
+construction controls passed 40/40 and extracted execution-attempt controls
+passed 299/299. This establishes candidate exclusion, not previous-task
+rights retirement, authoritative native std slot disposition, or restricted
+credential activation. Both ordinary-only admission guards remain enforced.

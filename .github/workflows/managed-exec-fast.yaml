@@ -76,6 +76,7 @@ jobs:
           sh src/external/darlingserver/tests/run-filesystem-records.sh
           sh src/external/darlingserver/tests/run-guest-metadata.sh c++ cmake native
           sh src/external/darlingserver/tests/run-exec-attempts.sh
+          bash src/external/darlingserver/tests/run-host.sh task_construction
           build="$RUNNER_TEMP/sudo-host"
           cmake -S tools/upstream-sudo -B "$build" -DUPSTREAM_SUDO_BUILD_TEST=OFF
           token=$(cat /proc/sys/kernel/random/uuid)
