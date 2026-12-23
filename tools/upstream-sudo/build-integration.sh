@@ -97,7 +97,7 @@ PY_DIAGNOSTICS
             ;;
     esac
     printf 'CI_FULL_PHASE mode=%s phase=%s seconds=%s status=%s\n' \
-        "$mode" "$label" "$((SECONDS - started))" "$status"
+        "${mode:-baseline}" "$label" "$((SECONDS - started))" "$status"
     return "$status"
 }
 

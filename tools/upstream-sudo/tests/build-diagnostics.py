@@ -101,8 +101,9 @@ class BuildDiagnostics(unittest.TestCase):
             '\n# Only the source worker', 1)[0]
         logs = self.path.parent / 'logs'
         logs.mkdir()
-        env = dict(os.environ, recipe=str(recipe), work=str(self.path.parent), mode="baseline",
+        env = dict(os.environ, recipe=str(recipe), work=str(self.path.parent),
                    INPUT_LOG=str(self.path))
+        env.pop('mode', None)  # The independently exercised logger must be safe without CI setup.
         body = 'set -euo pipefail\nrun_logged() {' + function + (
             "\nrun_logged darling-build bash -c 'cat \"$INPUT_LOG\"; exit 17'\n")
         outcome = subprocess.run(['bash', '-c', body], env=env,
@@ -128,6 +129,22 @@ class BuildDiagnostics(unittest.TestCase):
         self.assertEqual(failed.returncode, 17)
         self.assertIn(b'Diagnostic rendering failed', failed.stderr)
         self.assertEqual((logs / 'darling-build.log').read_bytes(), raw)
+
+    def test_full_build_phase_reports_each_mode_without_masking_status(self):
+        recipe = ROOT / 'tools/upstream-sudo'
+        script = (recipe / 'build-integration.sh').read_text()
+        function = script.split('run_logged() {', 1)[1].split(
+            '\n# Only the source worker', 1)[0]
+        (self.path.parent / 'logs').mkdir()
+        body = 'set -euo pipefail\nrun_logged() {' + function + (
+            '\nrun_logged setup-probe bash -c "printf fixture; exit 0"\n')
+        for mode in ('baseline', 'prepared', 'lean-debug'):
+            with self.subTest(mode=mode):
+                env = dict(os.environ, recipe=str(recipe), work=str(self.path.parent), mode=mode)
+                result = subprocess.run(['bash', '-c', body], env=env, capture_output=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertRegex(result.stdout.decode(),
+                    rf'CI_FULL_PHASE mode={mode} phase=setup-probe seconds=\d+ status=0')
 
     def test_actual_workflow_prints_error_windows_with_stop_commands(self):
         temporary = Path(self.temporary.name)
