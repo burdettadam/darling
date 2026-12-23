@@ -94,7 +94,7 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_UNATTACHED_STAT_REFUSED', 'FORK_NATIVE_OWNER',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_SUDO_PACKAGE_verify', 'FORK_INSTALLED_COMMAND_STAT',
-            'FORK_INSTALLED_SERVICE_STAT', 'FORK_XAR_CONFIG_ROUNDTRIP',
+            'FORK_INSTALLED_SERVICE_STAT', 'FORK_LAUNCHER_PTY_OUTPUT', 'FORK_XAR_CONFIG_ROUNDTRIP',
             'FORK_DESCRIPTOR_proc-info-listfds', 'FORK_DESCRIPTOR_closefrom_test',
             'FORK_TIME_proc-start-cpu-time', 'FORK_TIME_check_starttime',
             'FORK_DARWIN_posix-spawn-exec-complete', 'FORK_DARWIN_mincore-unaligned',
@@ -260,7 +260,7 @@ def stage(work, commands, profile):
     binaries = [root / 'bin/darlingserver', root / 'libexec/darling/bin/mldr',
                 Path('/usr/bin/setpriv'), Path('/usr/bin/timeout')]
     if profile == 'fork':
-        binaries.append(root / 'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld')
+        binaries.extend([root / 'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld', Path('/usr/bin/script')])
     runtime, _ = vm.pack_runtime(root / 'bin/darling', work, commands, binaries)
     commands.run('stage ordinary CLI', ['/bin/bash', HERE / 'stage.sh', work, profile], 180)
     if profile == 'fork':
@@ -510,6 +510,7 @@ def main():
                           sparse_descriptor_list_and_alias_flags=True, upstream_closefrom_test=True,
                           proc_start_and_task_cpu_mach_time=True, upstream_check_starttime=True,
                           spawn_exec_checkin=True, mincore_unaligned=True, upstream_check_ttyname=True,
+                          installed_launcher_pty_output=True,
                           testsudoers_argument_matches=['allowed', 'denied', 'unmatched'],
                           ordinary_pty_accounting=True, authentication_qualified=False,
                           package_receipt_after_restart=True,

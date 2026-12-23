@@ -46,6 +46,40 @@ entry_probe() (
     fi
     sed -n "/^ENTRY_/ { s/^ENTRY_PROGRAM /ENTRY_$route /; p; }" "$log"
 )
+check_launcher_pty() (
+    log="$HOME/launcher-pty.log"
+    command=$(cat <<'EOF'
+exec /usr/bin/darling shell /bin/sh -ec '
+    test -t 0 && test -t 1 && test -t 2 || exit 1
+    i=1
+    while [ "$i" -le 4096 ]; do
+        printf "LAUNCHER_PTY_ROW %s\n" "$i"
+        i=$((i + 1))
+    done
+    printf "LAUNCHER_PTY_END\n"
+    exit 37
+'
+EOF
+    )
+    status=0
+    SHELL=/bin/sh /usr/bin/timeout -k 5 40 /usr/bin/script -q -e -c "$command" /dev/null \
+        </dev/null >"$log" 2>&1 || status=$?
+    if [ "$status" != 37 ] || ! awk '
+        { sub(/\r+$/, "") }
+        $1 == "LAUNCHER_PTY_ROW" {
+            if (done || $0 != ("LAUNCHER_PTY_ROW " ++rows)) bad = 1
+        }
+        $0 == "LAUNCHER_PTY_END" {
+            if (++done != 1 || rows != 4096) bad = 1
+        }
+        END { exit bad || rows != 4096 || done != 1 }
+    ' "$log"; then
+        printf 'FAIL: installed launcher PTY output or exit status (%s)\n' "$status"
+        tail -n 12 "$log"
+        exit 1
+    fi
+    echo FORK_LAUNCHER_PTY_OUTPUT
+)
 check_file_views() (
     log="$HOME/$1.log"
     guest /opt/ownership verify native-owner /unused "$2" 1000 1000 "$3" "$4" >"$log" 2>&1 &&
@@ -151,6 +185,7 @@ for phase in prepare verify; do
         echo FORK_INSTALLED_COMMAND_STAT
         check_file_views installed-service /private/etc/pam.d/sudo 1000 1000 || exit 1
         echo FORK_INSTALLED_SERVICE_STAT
+        check_launcher_pty
         cmp /trial/command-probe "$DPREFIX/opt/command-probe"
         cmp /trial/ordinary-editor.sh "$DPREFIX/opt/ordinary-editor.sh"
         guest /bin/sh /Volumes/SystemRoot/trial/commands.sh
