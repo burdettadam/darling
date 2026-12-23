@@ -150,6 +150,10 @@ for phase in prepare verify; do
     if [ -f /trial/public-writable-stat ]; then
         test "$(stat -c '%u:%g:%a:%h' "$point/writable-stat-fixture/data/source")" = 1000:1000:600:2
         echo "INDEXED_PUBLIC_STAT_BACKING $phase"
+        test "$(stat -c '%u:%g:%a' "$point/writable-stat-fixture/data")" = 1000:1000:700
+        native_links=$(stat -c '%h' "$point/writable-stat-fixture/data")
+        test "$native_links" -gt 0
+        echo "INDEXED_HELD_DIRECTORY_BACKING $phase native_links=$native_links"
     fi
     umount "$point"
     awk -v target="$point" '$5 == target { found=1 } END { exit found+0 }' /proc/self/mountinfo

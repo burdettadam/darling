@@ -331,6 +331,8 @@ entry_probe "$1" launch "$2" || exit $?
         for phase in (b'prepare', b'verify'):
             marker = b'INDEXED_PUBLIC_STAT ' + phase + b'\r\n'
             public = public.replace(marker, marker + b'INDEXED_PUBLIC_FSTAT ' + phase + b'\r\n')
+            backing = b'INDEXED_PUBLIC_STAT_BACKING ' + phase + b'\r\n'
+            public = public.replace(backing, backing + b'INDEXED_HELD_DIRECTORY_BACKING ' + phase + b' native_links=2\r\n')
         self.assertEqual(validate_indexed(BOOT, public, public_stat=True), views)
         with self.assertRaises(ValueError):
             validate_indexed(BOOT, public)
@@ -338,6 +340,10 @@ entry_probe "$1" launch "$2" || exit $?
             validate_indexed(BOOT, public.replace(b'INDEXED_PUBLIC_FSTAT verify\r\n', b''), public_stat=True)
         with self.assertRaises(ValueError):
             validate_indexed(BOOT, public.replace(b'INDEXED_PUBLIC_STAT_BACKING verify\r\n', b''), public_stat=True)
+        with self.assertRaises(ValueError):
+            validate_indexed(BOOT, public.replace(b'INDEXED_HELD_DIRECTORY_BACKING verify native_links=2\r\n', b''), public_stat=True)
+        with self.assertRaises(ValueError):
+            validate_indexed(BOOT, public.replace(b'native_links=2\r\n', b'native_links=0\r\n'), public_stat=True)
         for changed in (complete.replace(lower.encode(), lower.replace(' ro,', ' rw,').encode(), 1),
                         complete.replace(lower.encode(), lower.replace('/lo /mnt/lo', '/wrong /mnt/lo').encode(), 1),
                         complete.replace(lower.encode(), lower.replace('49 2', '50 2').encode(), 1),
@@ -547,7 +553,7 @@ entry_probe "$1" launch "$2" || exit $?
                     'refs/heads/work/selected-fork-wiring-candidate-20261217')
         xar = 'refs/heads/work/sudo-xar-integration'
         disk = 'refs/heads/work/disk-image-consolidation'
-        writable_stat = 'refs/heads/test/sudo-writable-fstat-1223'
+        writable_stat = 'refs/heads/test/sudo-writable-directory-status-1223'
         for ref in (*branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec',
                     xar, xar + '-copy', disk, disk + '-copy', writable_stat, writable_stat + '-copy'):
             for event in ('push', 'workflow_dispatch'):
