@@ -785,3 +785,39 @@ The teardown now detaches the registry before freeing the simulated objects.
 The 40 task construction checks pass locally with address and undefined
 behavior sanitizers enabled (local leak sanitizer is unavailable under
 ptrace); require hosted sanitizer qualification without disabling leaks.
+
+### Native startup writer and root-private writable backing
+
+[Fast run 276](https://github.com/burdettadam/darling/actions/runs/51450823282)
+passed both host and protected publication qualification.
+[Full run 322](https://github.com/burdettadam/darling/actions/runs/51450823363)
+passed all 375 host tests, unchanged sudo recipe and actual CLI native
+publication (12,696 authored entries). The generation remains unselected;
+the build configuration left protected legacy startup unset. Indexed
+ownership persists, but ten guest metadata rows have incorrect UID/GID
+and guest credential and sudo/PAM contracts fail.
+
+Native startup now has a reusable writer handoff that creates the actual
+private authenticated channel in the parent after the guest clone,
+isolates the writer's descriptor table, permanently drops the separate
+native writer identity and confirms peer/store readiness before returning.
+Only the same confined parent can adopt the handoff, once.
+
+The root-captured private writable backing owner verifies an inaccessible
+root-only physical parent and exact data/stage siblings. The typed
+authority join replaces the ordinary ancestry traversal only with that
+root-captured sibling proof, rechecks it during operations and publication,
+and keeps the existing independently validated graph and protected record
+channel. It does not provide a multi-volume mount registry, grant guest
+routing or select an already-mounted legacy overlay. The actual private
+native storage test drives the same startup writer, inaccessible backing,
+hard-link chown and restart. Local host execution controls passed 303/303;
+ordinary filesystem authority and path controls passed. Native root
+qualification remains required.
+
+Restricted replacement now retires the exact predecessor task's IPC
+space through existing task-death retirement outside native Process and
+Thread locks, before setting replacement readiness. Its attempt-local
+receipt is a necessary completion condition. Outstanding observers and
+native standard descriptor disposition are not yet independently proven,
+so the existing ordinary-only admission guards remain intact.
