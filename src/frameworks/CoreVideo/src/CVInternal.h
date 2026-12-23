@@ -32,12 +32,8 @@
 // the attachment functions.
 #define kMaxPlanes 3
 
-struct __CVPlane {
-	size_t width;
-	size_t height;
-	size_t bytesPerRow;
-	size_t offset; // from the start of the memory (or of the IOSurface) to the plane's first row
-};
+#include "CVPlaneLayout.h"
+
 
 struct __CVBuffer {
 	CFRuntimeBase runtimeBase;
