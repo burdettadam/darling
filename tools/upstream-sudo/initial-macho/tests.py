@@ -1760,6 +1760,75 @@ class PayloadControls(unittest.TestCase):
         c.validate_binding(old)
         with self.assertRaises(ValueError): c.validate_core_profile(old, self.core_receipt, self.core_inventory)
 
+    def test_pam_stat_fixture_binds_only_the_standalone_enumeration_caller(self):
+        builder = load('initial_pam_stat_builder_controls', HERE / 'build.py')
+        options = dict(regular_file_read=True, directory_descriptions=True, directory_enumeration=True)
+        configuration, mode, defines = builder.build_profile(True, **options, pam_stat_fixture=True)
+        old_configuration, old_mode, old_defines = builder.build_profile(True, **options)
+        self.assertEqual((configuration, mode), (old_configuration, old_mode))
+        self.assertEqual(defines, (*old_defines, c.PAM_STAT_DEFINE))
+        self.assertIn(c.PAM_STAT_SOURCE, c.source_names())
+        for change in (dict(directory_descriptions=False), dict(directory_enumeration=False),
+                       dict(path_queries=True), dict(path_queries=True, ordinary_replacement=True),
+                       dict(path_queries=True, disk_image_generation='a'), dict(pam_stat_fixture=1)):
+            with self.subTest(selection=change), self.assertRaises(ValueError):
+                builder.build_profile(True, **{'pam_stat_fixture': True, **options, **change})
+
+        old_binding = self.streams_binding(**options)
+        pam_metadata = load('initial_pam_stat_controls', HERE.parent / 'pam_fixture_metadata.py')
+        header = c.reference(pam_metadata.stat_probe_header())
+        self.core_inventory.update(pam_stat_fixture=True)
+        self.core_inventory['policy_caller'].update(defines=list(defines), pam_stat_header=header)
+        raw = c.pack_core_inventory(self.core_inventory)
+        (self.core / 'core-build-inventory.json').write_bytes(raw)
+        self.core_receipt.update(pam_stat_fixture=True, pam_stat_header=header, core_inventory=c.reference(raw))
+        self.write(self.core, 'core-build-receipt.json', self.core_receipt)
+        self.binding = c.make_binding(self.core, self.native)
+        self.assertEqual((self.binding['format'], self.binding['pam_stat_fixture']), (21, True))
+        c.verify_payload(self.binding, self.stage())
+        for change in (dict(format=5), dict(pam_stat_fixture=False), dict(pam_stat_fixture=1),
+                       dict(path_queries=True), dict(directory_enumeration=False)):
+            with self.subTest(binding=change), self.assertRaises(ValueError):
+                c.validate_binding({**self.binding, **change})
+        with self.assertRaises(ValueError):
+            c.validate_core_profile(old_binding, self.core_receipt, self.core_inventory)
+        for change in ('header', 'matched-wrong-header', 'define', 'bare-define', 'profile', 'scope'):
+            core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+            if change in ('header', 'matched-wrong-header'):
+                inventory['policy_caller']['pam_stat_header'] = c.reference(b'other header')
+                if change == 'matched-wrong-header':
+                    core['pam_stat_header'] = inventory['policy_caller']['pam_stat_header']
+            elif change == 'define':
+                inventory['policy_caller']['defines'].remove(c.PAM_STAT_DEFINE)
+            elif change == 'bare-define':
+                inventory['policy_caller']['defines'].append(c.PAM_STAT_MACRO)
+            elif change == 'profile':
+                inventory['pam_stat_fixture'] = False
+            else:
+                inventory['configuration'].append('-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON')
+            with self.subTest(profile=change), self.assertRaisesRegex(ValueError, 'PAM stat fixture'):
+                c.validate_core_profile(self.binding, core, inventory)
+
+    def test_pam_stat_result_binds_signed_output_and_each_refused_case(self):
+        binding = dict(self.streams_binding(regular_file_read=True, directory_descriptions=True,
+                                            directory_enumeration=True), format=21, pam_stat_fixture=True)
+        result = PamStatReceiptControls.result(binding)
+        f.validate_result(result, binding)
+        for change in ('version', 'observed', 'missing-marker', 'refused-marker', 'old-stream'):
+            altered = copy.deepcopy(result)
+            if change == 'version':
+                altered['format'] = 6
+            elif change == 'observed':
+                altered['pam_stat_fixture_observed'] = False
+            elif change == 'missing-marker':
+                altered['cases'][0]['pam_stat_output'] = None
+            elif change == 'refused-marker':
+                altered['cases'][1]['pam_stat_output'] = f.PAM_STAT_INVENTORY
+            else:
+                altered['cases'][0]['native'] = EnumerationReceiptControls.native()
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                f.validate_result(altered, binding)
+
     def test_enumeration_receipt_requires_all_markers_and_bound_profile(self):
         self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True)
         result = EnumerationReceiptControls.result(self.binding)
@@ -3262,6 +3331,48 @@ class EnumerationReceiptControls(unittest.TestCase):
             with self.assertRaises(ValueError):
                 f.validate_native(self.native(name), name, *outputs,
                     **{**options, 'enumeration_output': None if yes else f.ENUMERATION})
+
+
+class PamStatReceiptControls(unittest.TestCase):
+    """Model only the source-bound stat inventory receipt."""
+    @staticmethod
+    def native(name='signed'):
+        value = EnumerationReceiptControls.native(name)
+        if name == 'signed':
+            lines = (f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES, f.DIRECTORIES, f.ENUMERATION,
+                     f.PAM_STAT_INVENTORY)
+            stdout = ('\n'.join(lines) + '\n').encode()
+            value['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        return value
+
+    def test_pam_stat_marker_is_ordered_and_requires_the_signed_case(self):
+        def receive(lines, selected=True):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join(lines) + '\n').encode()); actor.records = []
+            return actor.receive_execution(startup_streams=True, regular_file_read=True,
+                                           directory_descriptions=True, directory_enumeration=True,
+                                           pam_stat_fixture=selected)
+
+        prior = [f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES, f.DIRECTORIES, f.ENUMERATION]
+        final = json.dumps(self.native())
+        lines = [*prior, f.PAM_STAT_INVENTORY, final]
+        self.assertEqual(receive(lines), (self.native(), *lines[:-1]))
+        for altered in ([*prior, final], [*prior[:-1], f.PAM_STAT_INVENTORY, f.ENUMERATION, final],
+                        [*prior, f.PAM_STAT_INVENTORY, f.PAM_STAT_INVENTORY, final],
+                        [f.PAM_STAT_INVENTORY, json.dumps(self.native('unsigned'))]):
+            with self.subTest(lines=altered), self.assertRaises(ValueError):
+                receive(altered)
+        with self.assertRaises(ValueError):
+            receive(lines, selected=False)
+
+    @classmethod
+    def result(cls, binding):
+        value = EnumerationReceiptControls.result(binding)
+        value.update(format=23, pam_stat_fixture_observed=True)
+        for row in value['cases']:
+            row['native'] = cls.native(row['name'])
+            row['pam_stat_output'] = f.PAM_STAT_INVENTORY if row['name'] == 'signed' else None
+        return value
 
 
 class PathQueryReceiptControls(unittest.TestCase):

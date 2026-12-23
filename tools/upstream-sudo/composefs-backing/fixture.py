@@ -105,9 +105,36 @@ def ordinary_account():
         yield [shared.spec.entry('private/etc/' + name, 'file', 0, 0, '0644')], raw
 
 
+def pam_stat_inputs(manifest, catalogs, contents, expected):
+    """Author only the metadata of the direct fixture inside an inert subtree."""
+    metadata = load('selected_pam_fixture_metadata', HERE.parent / 'pam_fixture_metadata.py')
+    rows = {}
+    for name, uid, gid, mode in metadata.direct_stat_rows(manifest):
+        relative = metadata.PAM_STAT_ROOT + name
+        kind = 'directory' if stat.S_ISDIR(mode) else 'file'
+        rows[relative] = (kind, uid, gid, f'{stat.S_IMODE(mode):04o}')
+    require(not (set(rows) & expected.keys()), 'PAM stat fixture collides with an existing object')
+    for name in tuple(rows):
+        for parent in Path(name).parents:
+            if parent == Path('.'):
+                break
+            rows.setdefault(parent.as_posix(), ('directory', 0, 0, '0755'))
+    for name, (kind, uid, gid, mode) in sorted(rows.items()):
+        require(name not in expected, 'PAM stat fixture parent collides with an existing object')
+        catalogs['core'].append(shared.spec.entry(name, kind, uid, gid, mode))
+        expected[name] = {'type': kind, 'guest_uid': uid, 'guest_gid': gid, 'guest_mode': mode,
+                          'native_mode': '0555' if kind == 'directory' else '0444'}
+        if kind == 'file':
+            # No source payload, password, service or executable is copied.
+            raw = b'Darling stat fixture\n'
+            contents[name] = raw
+            expected[name].update(size=len(raw), sha256=sha256(raw), sample_reads=erofs.samples(raw))
+
+
 def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False,
              path_queries=False, replacement_image=None, installed_library=None, installed_config=None,
-             installed_policy=None, visudo_parser=False, sudo_version=False, disk_image_parser=False):
+             installed_policy=None, visudo_parser=False, sudo_version=False, disk_image_parser=False,
+             pam_stat_manifest=None):
     require(generation in ('a', 'b'), 'unknown authored generation')
     require(type(regular_file_read) is bool and (not regular_file_read or authority),
             'regular-file witness requires its selected authority profile')
@@ -121,6 +148,9 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
     require(type(disk_image_parser) is bool and (not disk_image_parser or
             (authority and regular_file_read and path_queries and replacement_image is None)),
             'disk parser fixture requires the selected read-only path profile')
+    require(pam_stat_manifest is None or (authority and regular_file_read and directory_enumeration and
+            replacement_image is None and not disk_image_parser),
+            'PAM stat fixture requires the isolated read-only directory profile')
     catalogs, contents, expected = erofs.authored_inputs(payload, shared.spec, authority=authority)
     # Incompressible deterministic inputs keep the comparison about shared
     # content. Plain EROFS and the CAS both receive these exact bytes.
@@ -201,6 +231,8 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
             expected[name] = {'type': 'file', 'guest_uid': 124, 'guest_gid': 457,
                               'guest_mode': '0444', 'native_mode': '0444', 'size': len(raw),
                               'sha256': sha256(raw), 'sample_reads': erofs.samples(raw)}
+    if pam_stat_manifest is not None:
+        pam_stat_inputs(pam_stat_manifest, catalogs, contents, expected)
     if generation == 'b':
         # Equal readable native bytes can carry a different authored guest
         # owner. No mount metadata is consulted to derive this declaration.

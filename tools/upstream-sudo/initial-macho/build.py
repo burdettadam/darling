@@ -61,7 +61,8 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                   ordinary_replacement_closed_stderr=False, ordinary_context_lifecycle=False,
                   ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
                   ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False, sudo_version=False,
-                  selected_fork=False, selected_child_exec=False, disk_image_generation=None):
+                  selected_fork=False, selected_child_exec=False, disk_image_generation=None,
+                  pam_stat_fixture=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
@@ -95,6 +96,10 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
     require(disk_image_generation is None or (disk_image_generation in ('a', 'b') and path_queries and
             not ordinary_replacement and not selected_fork and not selected_child_exec),
             'disk parser requires its separate path-query profile')
+    require(type(pam_stat_fixture) is bool and (not pam_stat_fixture or
+            (directory_descriptions and directory_enumeration and not path_queries and
+             not ordinary_replacement and disk_image_generation is None)),
+            'PAM stat fixture requires the standalone directory enumeration profile')
     if ordinary_replacement:
         configuration, mode, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration,
@@ -131,7 +136,8 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
         configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
                                                   directory_descriptions=directory_descriptions)
         return (configuration + ('-DDARLING_TEST_PUBLIC_ENUMERATION=ON',), 'caller-enumeration',
-                defines + ('-DDARLING_POLICY_PUBLIC_ENUMERATION=1',))
+                defines + ('-DDARLING_POLICY_PUBLIC_ENUMERATION=1',) +
+                ((contract.PAM_STAT_DEFINE,) if pam_stat_fixture else ()))
     if directory_descriptions:
         configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read)
         return (configuration + ('-DDARLING_TEST_PUBLIC_DIRECTORY=ON',), 'caller-directories',
@@ -914,6 +920,8 @@ def main():
                         help='compose retained directory operations with the regular-file profile')
     parser.add_argument('--directory-enumeration', action='store_true',
                         help='compose libc enumeration and volume metadata with the directory profile')
+    parser.add_argument('--pam-stat-fixture', action='store_true',
+                        help='check the inert PAM metadata inventory in the selected directory profile')
     parser.add_argument('--path-queries', action='store_true',
                         help='compose literal-link and access queries with the enumeration profile')
     parser.add_argument('--disk-image-generation', choices=('a', 'b'),
@@ -982,6 +990,7 @@ def main():
 def build(args, *, shared=None):
     source = args.visudo_source or args.sudo_version_source
     version = args.sudo_version_source is not None
+    pam_stat_fixture = getattr(args, 'pam_stat_fixture', False)
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
         regular_file_read=args.regular_file_read, directory_descriptions=args.directory_descriptions,
         directory_enumeration=args.directory_enumeration, path_queries=args.path_queries,
@@ -993,7 +1002,7 @@ def build(args, *, shared=None):
         ordinary_returning_exec=args.ordinary_returning_exec, ordinary_user_exec=args.ordinary_user_exec,
         visudo_parser=args.visudo_source is not None, sudo_version=version,
         selected_fork=args.selected_fork, selected_child_exec=args.selected_child_exec,
-        disk_image_generation=getattr(args, 'disk_image_generation', None))
+        disk_image_generation=getattr(args, 'disk_image_generation', None), pam_stat_fixture=pam_stat_fixture)
     disk_generation = getattr(args, 'disk_image_generation', None)
     if args.generator == 'ninja':
         configuration = tuple('Ninja' if value == 'Unix Makefiles' else value for value in configuration)
@@ -1036,6 +1045,8 @@ def build(args, *, shared=None):
         report['directory_descriptions'] = True
     if args.directory_enumeration:
         report['directory_enumeration'] = True
+    if pam_stat_fixture:
+        report['pam_stat_fixture'] = True
     if args.path_queries:
         report['path_queries'] = True
     if disk_generation is not None:
@@ -1130,16 +1141,30 @@ def build(args, *, shared=None):
         probe_environment = {**ENVIRONMENT, 'DARLING_SRC': str(checkout), 'DARLING_PREFIX': str(stage / 'usr'),
                              'BUILD_DIR': str(probe), 'HOST_CLANG': '/usr/bin/clang'}
         unsigned = output / 'images/unsigned'
+        caller_includes = []
+        if pam_stat_fixture:
+            generated = probe / 'pam-stat-include'
+            generated.mkdir(mode=0o700)
+            header = generated / 'pam-stat-inventory.inc'
+            pam_metadata = load('initial_macho_pam_metadata', checkout / contract.PAM_STAT_SOURCE)
+            pam_metadata.write_stat_probe_header(header)
+            raw_header = contract.read_regular(header, contract.MAX_PAM_STAT_HEADER)
+            require(raw_header, 'empty generated PAM stat inventory')
+            report['pam_stat_header'] = reference(raw_header)
+            caller_includes = ['-I', generated]
         if disk_generation is not None:
             commands.run('policy-caller', ['cmake', '--build', build, '--target', 'guest-dmg-selected-caller',
                          '--parallel', args.jobs, *build_options], timeout=900)
             shutil.copyfile(build / 'src/guest-dmg-selected-caller', unsigned)
         else:
             commands.run('policy-caller', [checkout / 'tools/upstream-sudo/darling-clang', '-Wall', '-Wextra', '-Werror',
-                *caller_defines,
+                *caller_defines, *caller_includes,
                 checkout / 'tools/upstream-sudo/policy/command.c', '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
-                *([checkout / 'tools/upstream-sudo/policy/legacy-stat.c', '-lpam'] if version else []), '-o', unsigned],
-                environment=probe_environment, timeout=120)
+                *([checkout / 'tools/upstream-sudo/policy/legacy-stat.c'] if version or pam_stat_fixture else []),
+                *(['-lpam'] if version else []), '-o', unsigned], environment=probe_environment, timeout=120)
+        if pam_stat_fixture:
+            require(reference(contract.read_regular(header, contract.MAX_PAM_STAT_HEADER)) == report['pam_stat_header'],
+                    'generated PAM stat inventory changed during caller compilation')
         raw = contract.read_regular(unsigned)
         require(macho_sections(raw)[0] is None, 'unsigned control unexpectedly carries a code signature')
         signed = output / 'images/signed'; shutil.copyfile(unsigned, signed)
@@ -1223,6 +1248,9 @@ def build(args, *, shared=None):
             inventory['directory_descriptions'] = True
         if args.directory_enumeration:
             inventory['directory_enumeration'] = True
+        if pam_stat_fixture:
+            inventory['pam_stat_fixture'] = True
+            inventory['policy_caller']['pam_stat_header'] = report['pam_stat_header']
         if args.path_queries:
             inventory['path_queries'] = True
         if disk_generation is not None:

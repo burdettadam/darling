@@ -34,6 +34,12 @@ extern int darling_selected_disk_parser(void);
 #error "Enumeration acceptance requires the selected directory profile"
 #endif
 
+#if defined(DARLING_POLICY_PAM_STAT_FIXTURE) && \
+    (!defined(DARLING_POLICY_PUBLIC_ENUMERATION) || defined(DARLING_POLICY_PUBLIC_PATH_QUERIES) || \
+     defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET))
+#error "PAM metadata acceptance requires the isolated read-only initial caller"
+#endif
+
 #if defined(DARLING_POLICY_PUBLIC_PATH_QUERIES) && !defined(DARLING_POLICY_PUBLIC_ENUMERATION)
 #error "Path-query acceptance requires the selected enumeration profile"
 #endif
@@ -711,6 +717,47 @@ static int same_selected_stat(const struct stat *left, const struct stat *right)
         left->st_gid == right->st_gid && left->st_nlink == right->st_nlink &&
         left->st_size == right->st_size;
 }
+
+#ifdef DARLING_POLICY_PAM_STAT_FIXTURE
+#include "legacy-stat.h"
+
+struct pam_stat_expectation {
+    const char *path;
+    uid_t uid;
+    gid_t gid;
+    mode_t mode;
+};
+
+#include "pam-stat-inventory.inc"
+
+static int pam_stat_command(void)
+{
+    const size_t count = sizeof(pam_stat_expectations) / sizeof(pam_stat_expectations[0]);
+    for (size_t index = 0; index < count; ++index) {
+        const struct pam_stat_expectation *wanted = &pam_stat_expectations[index];
+        struct stat named, held;
+        int flags = O_RDONLY | O_CLOEXEC | O_NOFOLLOW;
+        if (S_ISDIR(wanted->mode))
+            flags |= O_DIRECTORY;
+        int fd = open(wanted->path, flags);
+        if (fd < 0) {
+            fprintf(stderr, "PAM stat fixture could not open row %zu\n", index + 1);
+            return 1;
+        }
+        int matched = !stat(wanted->path, &named) && !fstat(fd, &held) && named.st_ino != 0 &&
+            named.st_uid == wanted->uid && named.st_gid == wanted->gid && named.st_mode == wanted->mode &&
+            same_selected_stat(&named, &held) &&
+            legacy_stat_matches(wanted->path, fd, named.st_dev, wanted->uid, wanted->gid,
+                                wanted->mode, named.st_nlink, named.st_size);
+        if (close(fd) || !matched) {
+            fprintf(stderr, "PAM stat fixture metadata differed at row %zu\n", index + 1);
+            return 1;
+        }
+    }
+    printf("MACH_PAM_STAT_INVENTORY rows=%zu\n", count);
+    return 0;
+}
+#endif
 
 /* Darwin sys/attr.h packs fixed attributes in bit order on four-byte
  * boundaries. The 64-bit file ID follows five 32-bit words, then the
@@ -2564,6 +2611,9 @@ int main(int argc, char **argv)
 #endif
 #ifdef DARLING_POLICY_PUBLIC_ENUMERATION
         if (!result && enumeration) result = enumeration_command();
+#endif
+#ifdef DARLING_POLICY_PAM_STAT_FIXTURE
+        if (!result && enumeration) result = pam_stat_command();
 #endif
 #ifdef DARLING_POLICY_PUBLIC_PATH_QUERIES
         if (!result && path_queries) result = path_query_command();
