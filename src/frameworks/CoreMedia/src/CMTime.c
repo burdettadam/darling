@@ -29,6 +29,39 @@ typedef struct {
 	uint64_t lo;
 } wide_t;
 
+// On targets with a native wide integer, let the compiler/runtime own
+// multiplication, division and comparison. Keep the portable implementation
+// for i386 and any compiler without this type; no FFmpeg dependency is needed
+// just to express integer arithmetic.
+#if defined(__SIZEOF_INT128__)
+static __uint128_t as_native(wide_t n)
+{
+	return ((__uint128_t)n.hi << 64) | n.lo;
+}
+
+static wide_t from_native(__uint128_t n)
+{
+	return (wide_t){ (uint64_t)(n >> 64), (uint64_t)n };
+}
+
+static wide_t wide_mul(uint64_t a, uint32_t b)
+{
+	return from_native((__uint128_t)a * b);
+}
+
+static wide_t wide_div(wide_t n, uint32_t d, uint32_t* rem)
+{
+	__uint128_t value = as_native(n);
+	*rem = (uint32_t)(value % d);
+	return from_native(value / d);
+}
+
+static int wide_cmp(wide_t a, wide_t b)
+{
+	__uint128_t l = as_native(a), r = as_native(b);
+	return (l > r) - (l < r);
+}
+#else
 static wide_t wide_mul(uint64_t a, uint32_t b)
 {
 	uint64_t p0 = (a & 0xffffffffu) * b;
@@ -65,6 +98,8 @@ static int wide_cmp(wide_t a, wide_t b)
 		return a.lo < b.lo ? -1 : 1;
 	return 0;
 }
+
+#endif
 
 static uint64_t magnitude(int64_t v)
 {
