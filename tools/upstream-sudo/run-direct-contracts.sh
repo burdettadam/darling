@@ -142,7 +142,7 @@ cleanup() {
     # preserve a blocked result even when the snapshot succeeded.
     if $pam_inputs_recorded; then pam_inputs_status=blocked; fi
     if (( shutdown == 0 && survivors == 0 )); then
-        if $retain_backing_fixture && ! remove_backing_files; then
+        if [[ "${retain_backing_fixture:-false}" == true ]] && ! remove_backing_files; then
             printf 'The stopped-prefix catalog controls could not be removed.\n' >&2
             status=1
         fi
