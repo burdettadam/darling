@@ -569,3 +569,27 @@ jobs:
           path: ${{ runner.temp }}/composefs-vm-${{ github.run_id }}-${{ github.run_attempt }}/report.json
           retention-days: 1
           if-no-files-found: warn
+
+  performance-report:
+    needs: [build-core, build-server, host-contracts, qualify]
+    if: >-
+      ${{ !cancelled() && needs.build-core.result == 'success' && needs.build-server.result == 'success' &&
+          needs.host-contracts.result == 'success' && needs.qualify.result == 'success' &&
+          github.repository == 'burdettadam/darling' && github.event.repository.private == false }}
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Report comparable qualified critical-path time
+        env:
+          CI_ACTIONS_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/tests/performance-report.py
+          python3 -I -B tools/upstream-sudo/ci-performance-report.py
