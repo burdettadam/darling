@@ -39,7 +39,8 @@ pam_inputs_recorded=false
 policy_status=1
 pam_observer_directory=
 pam_observer_ready=false
-for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata pam-backing pam-mounted-declaration pam-writable-identity; do
+for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata \
+    pam-backing pam-mounted-declaration pam-writable-identity pam-writable-store-write pam-writable-store-resume; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -248,8 +249,10 @@ build_pam_mount_observer() {
         -c "$recipe/lifecycle/observe-mode.c" -o "$work/build/pam-observe-mode.o" &&
     cc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -Werror -I"$startup" \
         -c "$startup/launcher-server.c" -o "$work/build/pam-observe-server.o" &&
-    c++ -std=c++17 -O1 -Wall -Wextra -Werror -I"$server/internal-include" \
+    c++ -std=c++17 -O1 -Wall -Wextra -Werror -I"$server/internal-include" -I"$server/include" -pthread \
         "$recipe/pam-contracts/inspect-backing.cpp" "$recipe/pam-contracts/inspect-writable.cpp" \
+        "$recipe/pam-contracts/check-writable-store.cpp" "$server/src/filesystem-authority.cpp" \
+        "$server/src/filesystem-path-context.cpp" "$server/src/filesystem-path-resolver.cpp" \
         "$work/build/pam-observe-mode.o" "$server/src/filesystem-records.cpp" \
         "$work/build/pam-observe-server.o" "$server/src/guest-metadata.cpp" "$server/src/startup-directories.cpp" \
         "$server/src/protected-installation.cpp" "$server/src/filesystem-object.cpp" \
@@ -346,7 +349,7 @@ run_direct_guest() {
         ' backing-check "$guest_directory" "$host_uid" "$host_gid" \
             >"$work/logs/pam-backing.log" 2>&1 || backing_status=$?
         if (( backing_status == 0 )) && $pam_observer_ready; then
-            local mounted_status=0 identity_status=not-run
+            local mounted_status=0 identity_status=not-run write_status=not-run resume_status=not-run
             timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \
                 "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-backing "${guest_directory#/}" \
                 "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
@@ -362,6 +365,29 @@ run_direct_guest() {
             fi
             printf 'Direct PAM writable identity: %s\n' "$identity_status"
             printf '%s\n' "$identity_status" >"$root_work/results/pam-writable-identity.status" || :
+            if [[ $identity_status == 0 ]] &&
+                [[ $(grep -Fxc 'Observed direct account filesystem: "overlay"' "$work/logs/pam-mounted-declaration.log") == 1 ]]; then
+                local store_status=0 store_log="$work/logs/pam-writable-store.log"
+                timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \
+                    "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-writable-store "${guest_directory#/}" \
+                    "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" </dev/null >"$store_log" 2>&1 || store_status=$?
+                cat "$store_log" || store_status=1
+                if (( store_status != 0 )); then
+                    printf 'Direct PAM writable store observer exited %s.\n' "$store_status" >&2
+                fi
+                write_status=1
+                if [[ $(grep -Fxc 'Ordinary mounted fixture store write: checked' "$store_log") == 1 ]]; then
+                    write_status=0
+                    resume_status=1
+                    if (( store_status == 0 )) &&
+                        [[ $(grep -Fxc 'Ordinary mounted fixture store resume: checked' "$store_log") == 1 ]]; then
+                        resume_status=0
+                    fi
+                fi
+            fi
+            printf 'Direct PAM writable store write: %s\nDirect PAM writable store resume: %s\n' "$write_status" "$resume_status"
+            printf '%s\n' "$write_status" >"$root_work/results/pam-writable-store-write.status" || :
+            printf '%s\n' "$resume_status" >"$root_work/results/pam-writable-store-resume.status" || :
         fi
     fi
 
@@ -438,7 +464,21 @@ prepare_backing_observation() {
     exec {backing_fd}<"$backing_object" || return
     backing_pin=/proc/$$/fd/$backing_fd
     backing_identity=$(stat -Lc '%d:%i:%u:%g:%a:%h' "$backing_pin") || return
-    backing_control_identity=$(stat -c '%d:%i:%u:%g:%a:%h' "$backing_control")
+    backing_control_identity=$(stat -c '%d:%i:%u:%g:%a:%h' "$backing_control") || return
+    local store_probe="$backing_directory/store-probe"
+    (umask 077; mkdir -- "$store_probe" "$store_probe/root" "$store_probe/stage" "$store_probe/store" &&
+        printf 'before\n' >"$store_probe/root/object" &&
+        printf 'control\n' >"$store_probe/root/control") ||
+        printf 'The stopped-prefix writable store probe could not be staged.\n' >&2
+}
+remove_writable_store_probe() {
+    local probe="$backing_directory/store-probe" dir
+    [[ -e $probe || -L $probe ]] || return 0
+    for dir in "$probe" "$probe/root" "$probe/stage" "$probe/store"; do
+        [[ -d $dir && ! -L $dir ]] || return 1
+    done
+    rm -f -- "$probe/root/object" "$probe/root/control" "$probe/store/records" &&
+        rmdir -- "$probe/root" "$probe/stage" "$probe/store" "$probe"
 }
 backing_status=0
 if (( pam_stage_status == 0 )); then
@@ -454,7 +494,12 @@ if (( pam_stage_status == 0 && backing_status == 0 )); then
             printf 'after\n' | cmp -s - "$backing_pin" &&
             printf 'before\n' | cmp -s - "$backing_control"; then
             printf 'Guest write reached the held native object; the sibling was unchanged.\n'
-            (rm -- "$backing_object" "$backing_control" && rmdir -- "$backing_directory") || backing_status=$?
+            rm -- "$backing_object" "$backing_control" || backing_status=$?
+            if remove_writable_store_probe; then
+                rmdir -- "$backing_directory" || backing_status=$?
+            else
+                printf 'The stopped-prefix writable store probe could not be removed.\n' >&2
+            fi
         else
             printf 'Guest backing observation disagreed with the stopped prefix.\n' >&2
             backing_status=1
