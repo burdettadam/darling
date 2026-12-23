@@ -171,8 +171,94 @@ static void test_typed_messages(const struct darling_dbus* api)
 	api->message_unref(message);
 }
 
+
+/* Fail each encoder operation in turn. The caller must discard the
+ * message on FALSE; each successfully opened, still-live iterator must
+ * be closed or abandoned exactly once. No live D-Bus service is needed. */
+static unsigned fault_at, fault_step, live_containers, abandoned;
+
+static dbus_bool_t fault_operation(void)
+{
+	return ++fault_step != fault_at;
+}
+
+static dbus_bool_t fault_open(DBusMessageIter* parent, int type,
+	const char* signature, DBusMessageIter* child)
+{
+	(void)parent; (void)type; (void)signature; (void)child;
+	if (!fault_operation()) return FALSE;
+	++live_containers;
+	return TRUE;
+}
+
+static dbus_bool_t fault_append(DBusMessageIter* iter, int type, const void* value)
+{
+	(void)iter; (void)type; (void)value;
+	return fault_operation();
+}
+
+static dbus_bool_t fault_append_array(DBusMessageIter* iter, int type,
+	const void* value, int count)
+{
+	(void)count;
+	return fault_append(iter, type, value);
+}
+
+static dbus_bool_t fault_close(DBusMessageIter* parent, DBusMessageIter* child)
+{
+	(void)parent; (void)child;
+	CHECK(live_containers > 0);
+	--live_containers;
+	/* Closing invalidates the child even on failure. */
+	return fault_operation();
+}
+
+static void fault_abandon(DBusMessageIter* parent, DBusMessageIter* child)
+{
+	(void)parent; (void)child;
+	CHECK(live_containers > 0);
+	--live_containers;
+	++abandoned;
+}
+
+static void test_encoder_failures(void)
+{
+	const struct darling_dbus api = {
+		.message_iter_open_container = fault_open,
+		.message_iter_append_basic = fault_append,
+		.message_iter_append_fixed_array = fault_append_array,
+		.message_iter_close_container = fault_close,
+		.message_iter_abandon_container = fault_abandon,
+	};
+	DBusMessageIter iter;
+	dbus_uint32_t value = 42;
+	const unsigned char bytes[] = {0, 127, 255};
+	const unsigned expected_variant_abandons[] = {0, 0, 1, 1, 2, 1, 0};
+	for (fault_at = 0; fault_at <= 6; ++fault_at) {
+		fault_step = live_containers = abandoned = 0;
+		CHECK(!!darling_dbus_append_basic_variant(&api, &iter, "count",
+			DBUS_TYPE_UINT32, &value) == (fault_at == 0));
+		CHECK(live_containers == 0);
+		CHECK(abandoned == expected_variant_abandons[fault_at]);
+	}
+	const unsigned expected_array_abandons[] = {0, 0, 1, 0};
+	for (fault_at = 0; fault_at <= 3; ++fault_at) {
+		fault_step = live_containers = abandoned = 0;
+		CHECK(!!darling_dbus_append_bytes(&api, &iter, bytes, 3) == (fault_at == 0));
+		CHECK(live_containers == 0);
+		CHECK(abandoned == expected_array_abandons[fault_at]);
+	}
+	fault_at = fault_step = live_containers = abandoned = 0;
+	CHECK(!darling_dbus_append_bytes(&api, &iter, NULL, 1));
+	CHECK(!darling_dbus_append_bytes(&api, &iter, bytes, -1));
+	CHECK(!darling_dbus_append_basic_variant(&api, &iter, "count",
+		DBUS_TYPE_ARRAY, &value));
+	CHECK(fault_step == 0);
+}
+
 int main(void)
 {
+	test_encoder_failures();
 	test_failures();
 	test_shared_table();
 	if (g_seen[0] != NULL)
