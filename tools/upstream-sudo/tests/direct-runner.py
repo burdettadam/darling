@@ -262,6 +262,80 @@ run_direct_authentication_contracts
     print("DIRECT_SUITE_CONTROL_RESULT controls=4 failures=0 guest_executed=false")
 
 
+
+def check_restart_boundaries(bash, runner, root):
+    """Authentication setup failure must not erase independent ownership evidence."""
+    root.mkdir()
+    (root / "results").mkdir()
+    (root / "logs").mkdir()
+    script = r"""
+set -euo pipefail
+root_work=$1
+work=$root_work
+recipe=$2
+source "$recipe/direct-lifecycle.sh"
+source "$recipe/direct-ownership.sh"
+trace="$work/trace"
+retain_backing_fixture=false
+pam_stage_status=0
+start_status=0
+start_guest() { printf 'start:%s\n' "$1" >>"$trace"; return "$start_status"; }
+# Double the I/O boundaries, not ownership restart eligibility or sequencing.
+prepare_direct_restart_ownership() { printf 'prepare\n' >>"$trace"; }
+observe_direct_restart_ownership() { printf 'observe\n' >>"$trace"; }
+run_direct_authentication_contracts() {
+    printf 'authenticate\n' >>"$trace"
+    auth_status=17
+    printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
+}
+reset() { : >"$trace"; rm -f "$root_work/results/sudo-authentication.status"; }
+# A healthy auth setup retains the established authenticated startup.
+auth_status=0
+reset
+run_direct_restart
+[[ $(cat "$trace") == $'prepare\nstart:authenticated\nobserve\nauthenticate' ]]
+[[ $(cat "$root_work/results/sudo-authentication.status") == 17 ]]
+# Missing account fixture: never start a new guest just to cover a blocked suite.
+auth_status=29
+reset
+run_direct_restart
+[[ ! -s "$trace" && $(cat "$root_work/results/sudo-authentication.status") == 29 ]]
+# Staged ownership evidence is independent of the failed auth build.
+printf '/fixture\n' >"$work/results/pam-metadata-paths.txt"
+printf 'declared metadata\n' >"$work/results/pam-metadata-expected.txt"
+reset
+run_direct_restart
+[[ $(cat "$trace") == $'prepare\nstart:ownership-restart\nobserve' ]]
+[[ $(cat "$root_work/results/sudo-authentication.status") == 29 ]]
+# The file pair cannot authorize a restart after failed staging.
+pam_stage_status=31
+reset
+run_direct_restart
+[[ ! -s "$trace" && $(cat "$root_work/results/sudo-authentication.status") == 29 ]]
+# A failed startup must propagate without running the observer or auth.
+pam_stage_status=0
+start_status=23
+reset
+code=0
+run_direct_restart || code=$?
+[[ $code == 23 && $(cat "$trace") == $'prepare\nstart:ownership-restart' ]]
+[[ ! -e "$root_work/results/sudo-authentication.status" ]]
+# A retained mounted fixture is independent of the pathname receipt.
+start_status=0
+retain_backing_fixture=true
+rm "$work/results/pam-metadata-paths.txt" "$work/results/pam-metadata-expected.txt"
+reset
+run_direct_restart
+[[ $(cat "$trace") == $'prepare\nstart:ownership-restart\nobserve' ]]
+[[ $(cat "$root_work/results/sudo-authentication.status") == 29 ]]
+"""
+    result = subprocess.run([bash, "-c", script, "restart-control", str(root),
+                             str(runner.resolve().parent)], capture_output=True, text=True, timeout=10)
+    if result.returncode:
+        raise AssertionError("Direct restart control failed: " + result.stdout + result.stderr)
+    print("DIRECT_RESTART_CONTROL_RESULT controls=6 failures=0 guest_executed=false")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runner-script", type=Path,
@@ -296,6 +370,7 @@ def main():
         for case, expected in cases.items():
             check_case(bash, functions, root, case, expected)
         check_suite_boundaries(bash, args.runner_script, root / "suite-boundaries")
+        check_restart_boundaries(bash, args.runner_script, root / "restart-boundaries")
     print(f"DIRECT_RUNNER_CONTROL_RESULT controls={len(cases)} failures=0 guest_executed=false")
 
 

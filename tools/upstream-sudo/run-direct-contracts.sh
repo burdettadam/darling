@@ -419,33 +419,6 @@ if (( auth_status == 0 )); then
 fi
 if (( auth_status == 0 )); then
     sudo -n install -o 0 -g 0 -m 0440 "$work/auth-policy/sudoers" "$active_policy"
-    pam_restart_catalog_status=not-run
-    if $retain_backing_fixture; then
-        pam_restart_catalog_status=0
-        account_transaction verify >/dev/null 2>"$work/logs/pam-mounted-declaration-restart-native.log" ||
-            pam_restart_catalog_status=$?
-    fi
-    start_guest authenticated
-    # Reuse the exact independent fixture expectation after the verified stop
-    # and restart. This observation does not depend on the PAM result.
-    if [[ -f "$work/results/pam-metadata-paths.txt" && -f "$work/results/pam-metadata-expected.txt" ]]; then
-        mapfile -t pam_metadata_paths <"$work/results/pam-metadata-paths.txt"
-        observe_installed_pam_metadata restart "${pam_metadata_paths[@]}"
-    fi
-    if [[ $pam_restart_catalog_status == 0 ]]; then
-        restart_catalog_log="$work/logs/pam-mounted-declaration-restart.log"
-        observe_mounted_account_catalog "$backing_directory" "$restart_catalog_log" || pam_restart_catalog_status=$?
-        if (( pam_restart_catalog_status == 0 )) &&
-            [[ $(grep -Fxc 'Observed direct account filesystem: "overlay"' "$restart_catalog_log") != 1 ||
-                $(grep -Fxc 'Ordinary mounted fixture identity: checked' "$restart_catalog_log") != 1 ]]; then
-            pam_restart_catalog_status=1
-        fi
-    fi
-    printf 'Direct PAM mounted declaration after restart: %s\n' "$pam_restart_catalog_status"
-    report_mounted_home_scope restart "$work/logs/pam-mounted-declaration-restart.log" "$pam_restart_catalog_status"
-    printf '%s\n' "$pam_restart_catalog_status" >"$root_work/results/pam-mounted-declaration-restart.status" || :
-    run_direct_authentication_contracts
-else
-    printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
 fi
+run_direct_restart
 (( policy_status == 0 && command_status == 0 && pam_status == 0 && auth_status == 0 && account_status == 0 && pam_metadata_status == 0 )) && [[ $pam_inputs_status == 0 ]]

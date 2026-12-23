@@ -125,3 +125,27 @@ cleanup() {
     fi
     exit "$status"
 }
+
+
+# Called only after the prior direct profile has stopped. Restart observation
+# has its own prerequisites and never supplies a successful auth result.
+run_direct_restart() {
+    local label
+    if (( auth_status == 0 )); then
+        label=authenticated
+    elif direct_restart_ownership_available; then
+        label=ownership-restart
+    else
+        printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
+        return
+    fi
+
+    prepare_direct_restart_ownership
+    start_guest "$label" || return
+    observe_direct_restart_ownership
+    if (( auth_status == 0 )); then
+        run_direct_authentication_contracts
+    else
+        printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
+    fi
+}

@@ -146,6 +146,17 @@ changing any prerequisite or acceptance decision. Local controls passed
 The new candidate needs its own hosted and integrated qualification; the
 earlier full run cannot qualify the newer pin.
 
+[Host run 258](https://github.com/burdettadam/darling/actions/runs/51405718272)
+on `d3cb17a2` passed the new server controls and all 43 recipe suites.
+An additional restart extraction lets a valid staged ownership fixture take
+an ownership-only restart if authentication preparation fails. It keeps the
+authentication failure unchanged, does not start if account staging failed
+or no ownership evidence is available, and does not run either observer
+after a rejected startup. Six local orchestration controls exercise these
+boundaries; the actual guest restart remains an integration requirement.
+The restart's status and startup log are sealed separately from the
+authenticated startup.
+
 Persistent guest ownership and actual privileged entry remain unresolved.
 Use the separate evidence to identify the first divergent production
 boundary rather than weakening a prerequisite or counting diagnostic

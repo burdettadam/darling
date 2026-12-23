@@ -444,6 +444,8 @@ PHASE_EXTRA_OUTPUTS = {
         "results/account-fixture-build.status",
         "results/direct-startup-initialize.status", "results/direct-startup-unmodified.status",
         "results/direct-startup-direct.status", "results/direct-startup-authenticated.status",
+        "results/direct-startup-ownership-restart.status",
+        "direct-contracts/logs/ownership-restart-startup.log",
         "direct-contracts/logs/pam-account-native-metadata.json",
         "direct-contracts/results/pam-inputs-before.json",
         "direct-contracts/results/pam-inputs-after.json",
