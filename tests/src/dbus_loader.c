@@ -129,10 +129,54 @@ static void test_method_call(const struct darling_dbus* api, const char* address
 	api->error_free(&error);
 }
 
+static void test_typed_messages(const struct darling_dbus* api)
+{
+	DBusMessage* message = api->message_new_method_call("org.freedesktop.DBus",
+		"/org/freedesktop/DBus", "org.freedesktop.DBus", "ListNames");
+	CHECK(message != NULL);
+	if (!message) return;
+	DBusMessageIter args, dict;
+	const unsigned char sample[] = {0, 127, 255};
+	const char* text = "hello";
+	dbus_bool_t flag = TRUE;
+	dbus_uint32_t count = 42;
+	api->message_iter_init_append(message, &args);
+	if (!api->message_iter_open_container(&args, DBUS_TYPE_ARRAY, "{sv}", &dict)) {
+		CHECK(0); api->message_unref(message); return;
+	}
+	if (!darling_dbus_append_basic_variant(api, &dict, "text", DBUS_TYPE_STRING, &text) ||
+	    !darling_dbus_append_basic_variant(api, &dict, "flag", DBUS_TYPE_BOOLEAN, &flag) ||
+	    !darling_dbus_append_basic_variant(api, &dict, "count", DBUS_TYPE_UINT32, &count)) {
+		CHECK(0); api->message_iter_abandon_container(&args, &dict);
+		api->message_unref(message); return;
+	}
+	if (!api->message_iter_close_container(&args, &dict) ||
+	    !darling_dbus_append_bytes(api, &args, sample, sizeof(sample)) ||
+	    !darling_dbus_append_bytes(api, &args, NULL, 0)) {
+		CHECK(0); api->message_unref(message); return;
+	}
+	CHECK(strcmp(api->message_get_signature(message), "a{sv}ayay") == 0);
+	DBusMessageIter read;
+	if (api->message_iter_init(message, &read)) {
+		const unsigned char* bytes = NULL;
+		int size = -1;
+		CHECK(!darling_dbus_read_bytes(api, &read, &bytes, &size));
+		CHECK(api->message_iter_next(&read));
+		CHECK(darling_dbus_read_bytes(api, &read, &bytes, &size));
+		CHECK(size == sizeof(sample) && bytes && memcmp(bytes, sample, sizeof(sample)) == 0);
+		CHECK(api->message_iter_next(&read));
+		CHECK(darling_dbus_read_bytes(api, &read, &bytes, &size));
+		CHECK(size == 0);
+	} else CHECK(0);
+	api->message_unref(message);
+}
+
 int main(void)
 {
 	test_failures();
 	test_shared_table();
+	if (g_seen[0] != NULL)
+		test_typed_messages(g_seen[0]);
 
 	const char* bus = getenv("DBUS_LOADER_TEST_BUS");
 	if (bus != NULL && g_seen[0] != NULL)
