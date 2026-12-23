@@ -48,6 +48,7 @@ jobs:
         mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-cold]') && '["cache-cold"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-warm]') && '["cache-warm"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["lean-debug"]') || '["baseline"]') }}
     env:
       CI_FULL_SPEED_MODE: ${{ matrix.mode }}
+      CI_FULL_SUDO_CACHE_REQUEST: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-cache]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -79,9 +80,9 @@ jobs:
           trap 'printf "CI_FULL_SETUP mode=%s seconds=%s\\n" "$CI_FULL_SPEED_MODE" "$((SECONDS - started))"' EXIT
           packages=(clang llvm cmake make ninja-build libssl-dev unzip file git-lfs
                     devscripts equivs debhelper automake xdg-user-dirs)
-          case "$CI_FULL_SPEED_MODE" in
-            cache-cold|cache-warm) packages+=(ccache) ;;
-          esac
+          if [[ "$CI_FULL_SPEED_MODE" == cache-cold || "$CI_FULL_SPEED_MODE" == cache-warm || "$CI_FULL_SUDO_CACHE_REQUEST" == true ]]; then
+            packages+=(ccache)
+          fi
           case "$CI_FULL_SPEED_MODE" in
             baseline)
               sudo -n apt-get update
@@ -142,6 +143,10 @@ jobs:
       - name: Calibrate hosted runner for matched full-build timing
         if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]') || contains(github.event.head_commit.message, '[ci full-cache-cold]') || contains(github.event.head_commit.message, '[ci full-cache-warm]') || contains(github.event.head_commit.message, '[ci full-assembler]'))
         run: python3 -I -B tools/upstream-sudo/ci-critical-path.py --calibrate
+
+      - name: Verify same-run sudo compiler cache authorization
+        if: env.CI_FULL_SUDO_CACHE_REQUEST == 'true'
+        run: bash tools/upstream-sudo/tests/sudo-cache.sh
 
       - name: Prepare bounded compiler object cache identity
         if: matrix.mode == 'cache-cold' || matrix.mode == 'cache-warm'
@@ -216,6 +221,21 @@ jobs:
             --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
             bash tools/upstream-sudo/build-system-layout.sh
+
+      - name: Report independent sudo make timings and optional compiler cache counters
+        if: always() && steps.system.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          for layout in isolated system; do
+            case "$layout" in isolated) dir=sudo-build ;; system) dir=sudo-system-build ;; esac
+            timing="$SUDO_DARLING_EXPERIMENT/$dir/ci-make-timing.txt"
+            if [[ -f "$timing" ]]; then cat "$timing"; fi
+            if [[ "$CI_FULL_SUDO_CACHE_REQUEST" == true ]]; then
+              cat "$SUDO_DARLING_EXPERIMENT/results/sudo-cache-$layout.timing"
+              awk '$1 ~ /^(cache_miss|direct_cache_hit|preprocessed_cache_hit|cache_size_kib|cleanups_performed)$/ && $2 ~ /^[0-9]+$/ { print }' \
+                "$SUDO_DARLING_EXPERIMENT/results/sudo-cache-$layout.stats"
+            fi
+          done
 
       - name: Run IPC, file, group, set-ID and access contracts in a fresh prefix
         id: privileges

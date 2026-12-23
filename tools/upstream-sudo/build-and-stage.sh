@@ -52,7 +52,13 @@ for name in ('HAVE_SETRESUID', 'HAVE_SETREUID', 'HAVE_SETEUID',
     print('\n'.join(matches) if matches else name + ': not present in config.h')
 PY
 cat "$BUILD_DIR/credential-config.txt"
-make -C "$BUILD_DIR" -j"${JOBS:-4}" >"$BUILD_DIR/build-output.log" 2>&1
+started=$(date +%s)
+case "${CI_FULL_SUDO_CACHE:-false}" in
+    true) bash "$recipe/ci-sudo-cache.sh" >"$BUILD_DIR/build-output.log" 2>&1 ;;
+    false) make -C "$BUILD_DIR" -j"${JOBS:-4}" >"$BUILD_DIR/build-output.log" 2>&1 ;;
+    *) echo 'Invalid sudo compiler cache selector.' >&2; exit 64 ;;
+esac
+printf 'SUDO_MAKE layout=%s seconds=%s\n' "$SUDO_LAYOUT" "$(($(date +%s) - started))" >"$BUILD_DIR/ci-make-timing.txt"
 make -C "$BUILD_DIR" install INSTALL_OWNER= DESTDIR="$STAGE_DIR" >"$BUILD_DIR/install-output.log" 2>&1
 if [ "$SUDO_LAYOUT" = system ]; then
     python3 "$recipe/pam_policy.py" stage --stage "$STAGE_DIR" \

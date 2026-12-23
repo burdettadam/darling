@@ -1,0 +1,6 @@
+#!/bin/sh
+# Only the scoped fresh-layout make invocation selects this HOST_CLANG.
+set -eu
+[ "${CI_FULL_SUDO_CACHE_ACTIVE:-}" = true ] &&
+    [ -n "${CCACHE_CONFIGPATH:-}" ] || exit 64
+exec /usr/bin/ccache /usr/bin/clang "$@"

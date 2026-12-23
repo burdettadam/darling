@@ -112,6 +112,10 @@ if(NOT SUDO_LAYOUT STREQUAL "isolated" AND NOT SUDO_LAYOUT STREQUAL "system")
 	message(FATAL_ERROR "SUDO_LAYOUT must be isolated or system")
 endif()
 if(UPSTREAM_SUDO_BUILD_TEST)
+	set(sudo_cache_request false)
+	if("$ENV{CI_FULL_SUDO_CACHE_REQUEST}" STREQUAL "true")
+		set(sudo_cache_request true)
+	endif()
 	foreach(input DARLING_SRC DARLING_PREFIX SUDO_SRC INPUT_MANIFEST SIGNER)
 		set(${input} "" CACHE PATH "Explicit input for the upstream sudo recipe")
 		if(NOT IS_ABSOLUTE "${${input}}" OR NOT EXISTS "${${input}}")
@@ -131,6 +135,7 @@ if(UPSTREAM_SUDO_BUILD_TEST)
 			"SUDO_SRC=${SUDO_SRC}" "INPUT_MANIFEST=${INPUT_MANIFEST}"
 			"SIGNER=${SIGNER}" "BUILD_DIR=${SUDO_BUILD_DIR}" "STAGE_DIR=${SUDO_STAGE_DIR}"
 			"SUDO_LAYOUT=${SUDO_LAYOUT}"
+			"CI_FULL_SUDO_CACHE=${sudo_cache_request}"
 			${SH_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/build-and-stage.sh)
 	set_tests_properties(upstream_sudo_build PROPERTIES
 		# The build launches its own parallel Make and writes the live stage.
