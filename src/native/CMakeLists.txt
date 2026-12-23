@@ -59,6 +59,8 @@ if (COMPONENT_gui)
 	endif()
 
 	wrap_elf(cairo libcairo.so)
+	# Optional direct raster backend; Cairo already depends on the host Pixman runtime.
+	wrap_elf(qd_pixman libpixman-1.so.0 OPTIONAL darling_pixman_available)
 	# The host's libGL, behind OpenGL.framework: not at the public path of libGL.dylib,
 	# which is a thin library re-exporting the framework (src/frameworks/OpenGL), so that
 	# a caller that looks GL functions up there gets the framework's own entry points.
