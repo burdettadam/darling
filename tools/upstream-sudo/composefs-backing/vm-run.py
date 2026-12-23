@@ -1574,7 +1574,10 @@ def run(args):
         if rust_jobs or parallel_artifacts:
             require(initial_mode and server_mode and authority_mode and
                     os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
-                    os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
+                    (os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF or
+                     (parallel_artifacts and not rust_jobs and
+                      (os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW')) ==
+                      (COMBINED_HANDOFF_REF, COMBINED_HANDOFF_WORKFLOW))) and
                     os.environ.get('MANAGED_EXEC_PROFILE') in ('selected', 'childexec'),
                     'critical path experiment requires selected hosted qualification')
         require(not rust_jobs or server_origin is None, 'Cargo budget requires a fresh producer')
@@ -1592,7 +1595,10 @@ def run(args):
         initrd_fast = getattr(args, 'initrd_fast_benchmark', False)
         if convert_jobs is not None or package_experiment or packed_metadata or initrd_fast:
             require(initial_mode and authority_mode and server_mode and
-                    os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
+                    (os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF or
+                     (convert_jobs in (2, 4) and not package_experiment and not packed_metadata and not initrd_fast and
+                      (os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW')) ==
+                      (COMBINED_HANDOFF_REF, COMBINED_HANDOFF_WORKFLOW))) and
                     os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
                     os.environ.get('MANAGED_EXEC_PROFILE') in ('selected', 'childexec'),
                     'VM preparation benchmarks require grouped selected hosted qualification')

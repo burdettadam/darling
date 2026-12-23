@@ -520,6 +520,7 @@ jobs:
           timeout -s KILL 1740 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
+            --parallel-image-verification --vm-convert-jobs 2 \
             --fresh-server-archive "$RUNNER_TEMP/server-artifact/server-proof.tar.gz" "${archive_options[@]}" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
       - name: Preserve bounded complete profile result
