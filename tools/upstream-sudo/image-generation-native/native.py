@@ -55,9 +55,9 @@ def read_bounded(fd):
         require(len(data) <= MAX_BYTES, 'fixed native fixture input exceeds bound')
 
 
-def source_files(root):
+def source_files(root, writable=False):
     result = {}
-    for name in spec.SOURCES:
+    for name in spec.SOURCES + ((spec.WRITABLE_AUTHOR,) if writable else ()):
         fd = os.open(root / name, READ)
         try:
             require(stat.S_ISREG(os.fstat(fd).st_mode), 'source is not regular: ' + name)
@@ -346,9 +346,11 @@ def cleanup_owned(root, pin):
 
 
 def run(arguments):
+    writable = arguments.writable_fixture
+    features = spec.WRITABLE_FEATURES if writable else spec.FEATURES
     result = {'kind': 'darling-native-image-publication-control', 'nonce': arguments.nonce,
               'status': 'failed', 'actor_uid': arguments.actor_uid, 'actor_gid': arguments.actor_gid,
-              'features': {name: None for name in spec.FEATURES}, 'commands': [],
+              'features': {name: None for name in features}, 'commands': [],
               'root_fixture_removed': False, 'all_children_reaped': False, **spec.UNQUALIFIED}
     root, pin = None, None
     try:
@@ -360,7 +362,7 @@ def run(arguments):
         checkout = arguments.checkout
         require(checkout.is_absolute() and checkout.resolve(strict=True) == checkout and
                 HERE == checkout / spec.MODULE, 'native fixture is outside its exact checkout')
-        sources = source_files(checkout)
+        sources = source_files(checkout, writable)
         require(spec.source_digest(sources) == arguments.source_digest, 'source changed before native execution')
         result['source_files'] = sources
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
@@ -369,7 +371,8 @@ def run(arguments):
         result['fixture_root'] = str(root)
         code = root / 'code'
         code.mkdir(mode=0o700)
-        for name in spec.PROGRAMS:
+        programs = spec.PROGRAMS + ((spec.WRITABLE_AUTHOR,) if writable else ())
+        for name in programs:
             path = code / name
             path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             fd = os.open(checkout / name, READ)
@@ -381,6 +384,26 @@ def run(arguments):
             write_new(path, raw, 0o644)
             require(spec.digest(path.read_bytes()) == sources[name], 'protected program copy differs')
         result['features']['protected_program_copies_match_source'] = True
+        if writable:
+            fixture = root / 'writable-fixture'
+            fixture.mkdir(mode=0o700)
+            publication = cli(code / spec.WRITABLE_AUTHOR,
+                              ['--work', str(fixture), '--uid', str(arguments.actor_uid),
+                               '--gid', str(arguments.actor_gid)], 0, result['commands'], 'protected-writable-publication')
+            generation = Path(publication['generation_path'])
+            require(generation.parent == fixture / 'generations' and
+                    re.fullmatch('generation-[0-9a-f]{32}', generation.name) and
+                    publication.get('status') == 'published-unselected' and publication.get('published') is True and
+                    publication.get('selected') is False and publication.get('native_root_protection_observed') is True and
+                    publication.get('development_untrusted') is False and publication.get('runtime_admitted') is False,
+                    'writable fixture lacks an unselected protected publication')
+            require(source_files(checkout, writable) == sources and
+                    all(spec.digest((code / name).read_bytes()) == sources[name] for name in programs),
+                    'writable fixture source changed during execution')
+            result['features']['writable_protected_publication'] = True
+            result.update(writable_metadata_sha256=publication['metadata_sha256'],
+                          all_children_reaped=True, status='passed')
+            return result
         publisher = code / spec.PROGRAMS[0]
         producer = code / spec.PROGRAMS[1]
         stage, policy = stage_fixture(root, 'stage-one', spec.FIRST)
@@ -493,6 +516,7 @@ def main():
     parser.add_argument('--actor-gid', type=int, required=True)
     parser.add_argument('--nonce', required=True)
     parser.add_argument('--source-digest', required=True)
+    parser.add_argument('--writable-fixture', action='store_true')
     result = run(parser.parse_args())
     print(json.dumps(result, sort_keys=True))
     return 0 if result['status'] == 'passed' and result['root_fixture_removed'] else 1

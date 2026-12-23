@@ -2,7 +2,7 @@ name: Native image generation and identity
 
 on:
   push:
-    branches: [test/sudo-generation-fid, test/sudo-native-capture]
+    branches: [test/sudo-generation-fid, test/sudo-native-capture, test/sudo-writable-native-1223]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +13,56 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  writable_publisher:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-writable-native-1223'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validate the writable publication receipt contract
+        run: |
+          set -euo pipefail
+          timeout -s KILL 60 python3 -I -B tools/upstream-sudo/image-generation-native/tests.py </dev/null
+      - name: Observe protected publication of the writable fixture
+        run: |
+          set -euo pipefail
+          export PATH=/usr/bin:/bin
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          work="$RUNNER_TEMP/native-image-generation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          status=0
+          timeout -s KILL 140 python3 -I -B tools/upstream-sudo/image-generation-native/run.py \
+            --work "$work" --writable-fixture </dev/null >"$work.controller.log" || status=$?
+          python3 -I -B - "$work" "$status" <<'PY'
+          import hashlib, json, pathlib, sys
+          work = pathlib.Path(sys.argv[1])
+          def load(name):
+              try:
+                  return json.loads((work / name).read_bytes())
+              except (OSError, ValueError):
+                  return {}
+          report, native = load('report.json'), load('native.json')
+          if sys.argv[2] == '0' and report.get('native_publication_observed') is True:
+              digests = native['writable_metadata_sha256']
+              digest_set = hashlib.sha256(json.dumps(digests, sort_keys=True).encode('ascii')).hexdigest()
+              print('Protected writable fixture publication verified.')
+              print(f'Validated metadata count={len(digests)} digest-set={digest_set}')
+              print('Private fixture removed; publication remained unselected.')
+          else:
+              failure = native.get('cleanup_error') or native.get('error') or report.get('error') or 'No terminal native receipt'
+              print('Protected writable fixture observation failed: ' + repr(str(failure)[:280]))
+              for command in native.get('commands', [])[:1]:
+                  try:
+                      reason = json.loads(command['stdout']).get('error')
+                  except (KeyError, TypeError, ValueError):
+                      reason = None
+                  if reason:
+                      print('Publication diagnostic: ' + repr(str(reason)[:240]))
+              raise SystemExit(1)
+          PY
+
   publisher:
     if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-generation-fid'
     runs-on: ubuntu-26.04
