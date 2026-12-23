@@ -138,7 +138,7 @@ class BuildDiagnostics(unittest.TestCase):
         (self.path.parent / 'logs').mkdir()
         body = 'set -euo pipefail\nrun_logged() {' + function + (
             '\nrun_logged setup-probe bash -c "printf fixture; exit 0"\n')
-        for mode in ('baseline', 'prepared', 'lean-debug'):
+        for mode in ('baseline', 'prepared', 'lean-debug', 'cache-cold', 'cache-warm'):
             with self.subTest(mode=mode):
                 env = dict(os.environ, recipe=str(recipe), work=str(self.path.parent), mode=mode)
                 result = subprocess.run(['bash', '-c', body], env=env, capture_output=True, timeout=15)
@@ -166,7 +166,7 @@ class BuildDiagnostics(unittest.TestCase):
         (recipe / 'ci-host-apt.sh').write_text(
             'ci_host_apt_fetch() { test "$*" = update; printf "fetch %s\\n" "$*" >>"$TRACE"; }\n'
             'ci_host_apt_install() { test "$3" = install; printf "install %s\\n" "$*" >>"$TRACE"; }\n')
-        for mode in ('baseline', 'prepared', 'lean-debug'):
+        for mode in ('baseline', 'prepared', 'lean-debug', 'cache-cold', 'cache-warm'):
             with self.subTest(mode=mode):
                 trace = work / 'trace'
                 trace.write_text('')
@@ -180,6 +180,12 @@ class BuildDiagnostics(unittest.TestCase):
                     'install -y --no-install-recommends install clang')
                 self.assertIn(expected, trace.read_text())
                 self.assertIn(f'CI_FULL_SETUP mode={mode}', result.stdout.decode())
+                if mode.startswith('cache-'):
+                    self.assertIn('ccache', trace.read_text())
+                    cache_work = work / 'sudo-replacement-cache'
+                    (cache_work / 'logs').rmdir()
+                    (cache_work / 'results').rmdir()
+                    cache_work.rmdir()
 
     def test_prepared_full_build_uses_exact_control_and_host_packages(self):
         work = self.path.parent
@@ -199,7 +205,7 @@ class BuildDiagnostics(unittest.TestCase):
                 'sudo() { printf "%s\\n" "$*" >>"$TRACE"; }\n'
                 'dpkg-checkbuilddeps() { test "$1" = "$DARLING_SRC/debian/control"; printf "verified %s\\n" "$1" >>"$TRACE"; }\n'
                 'install_build_dependencies() (' + function + '\ninstall_build_dependencies\n')
-        for mode in ('baseline', 'prepared', 'lean-debug'):
+        for mode in ('baseline', 'prepared', 'lean-debug', 'cache-cold', 'cache-warm'):
             with self.subTest(mode=mode):
                 trace = work / 'trace'
                 trace.write_text('')

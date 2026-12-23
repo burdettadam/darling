@@ -35,7 +35,7 @@ export CROSS_AR=llvm-ar CROSS_RANLIB=llvm-ranlib CROSS_NM=llvm-nm
 export JOBS
 JOBS=$(nproc)
 mode=${CI_FULL_SPEED_MODE:-baseline}
-case "$mode" in baseline|prepared|lean-debug) ;; *) exit 64 ;; esac
+case "$mode" in baseline|prepared|lean-debug|cache-cold|cache-warm) ;; *) exit 64 ;; esac
 printf 'CI_FULL_CONFIG mode=%s jobs=%s\n' "$mode" "$JOBS"
 unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD GIT_LFS_SKIP_SMUDGE
 mkdir -p "$work/logs" "$work/results" "$work/dependencies"
@@ -66,7 +66,7 @@ run_logged() {
     printf '\nRunning %s\n' "$label"
     "$@" >"$work/logs/$label.log" 2>&1 || status=$?
     case "$label" in
-        saved-id-source-preflight|darling-ctest|sudo-recipe-ctest)
+        saved-id-source-preflight|darling-ctest|sudo-recipe-ctest|full-cli-cache-stats|full-cli-cache-counters|isolated-sudo-cache-stats)
             # Keep every test result visible, including previously failing
             # gates after they pass, and the bounded source-preflight result.
             # A final tail can omit their early rows.
@@ -183,21 +183,34 @@ run_logged host-assembler env PPC_TC_PREFIX="$ppc_tools" PPC_TC_WORK="$work/ppc-
 # The candidate reduces only debug metadata, not optimization, assertions,
 # target membership, install contents, test membership, or guest gates.
 debug_options=()
-if [[ "$mode" == lean-debug ]]; then
+if [[ "$mode" == lean-debug || "$mode" == cache-cold || "$mode" == cache-warm ]]; then
     for language in C CXX OBJC OBJCXX; do
         debug_options+=("-DCMAKE_${language}_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG")
     done
+fi
+cache_flag=ON
+if [[ "$mode" == cache-cold || "$mode" == cache-warm ]]; then
+    # Cache only compiler objects. Fresh CMake, linkage, installation, signing,
+    # source/run receipts and every host/guest gate remain mandatory.
+    source "$recipe/ci-full-cache.sh"
+    full_cache_environment
+    cache_flag=OFF
 fi
 run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
     cmake -S "$DARLING_SRC" -B "$build" -G 'Unix Makefiles' \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DMACFORK_BUILD_REZ=ON \
-        -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+        -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE="$cache_flag" \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
         -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
         "${debug_options[@]}"
 run_logged darling-build cmake --build "$build" --parallel "$JOBS"
+if [[ "$cache_flag" == OFF ]]; then
+    run_logged full-cli-cache-stats /usr/bin/ccache --show-stats
+    run_logged full-cli-cache-counters /usr/bin/ccache --print-stats
+    unset CCACHE_CONFIGPATH
+fi
 # A normal complete install qualifies the matched server, libraries and dyld.
 # There is deliberately no short timeout around installation.
 run_logged darling-install sudo -n cmake --install "$build"
@@ -229,6 +242,10 @@ cat "$INPUT_MANIFEST"
 sha256sum "$INPUT_MANIFEST" >"$work/results/runtime-inputs.sha256"
 printf 'runtime_ready=true\n' >>"$GITHUB_OUTPUT"
 
+if [[ "$mode" == cache-cold || "$mode" == cache-warm ]]; then
+    bash "$recipe/ci-full-cache.sh" prepare-sudo
+    export CI_FULL_SUDO_CACHE_CONFIG="$RUNNER_TEMP/full-sudo-ccache/ccache.conf"
+fi
 run_logged sudo-recipe-configure cmake -S "$recipe" -B "$work/recipe-ctest" \
     -DUPSTREAM_SUDO_BUILD_TEST=ON -DDARLING_SRC="$DARLING_SRC" \
     -DDARLING_PREFIX="$DARLING_PREFIX" -DSUDO_SRC="$SUDO_SRC" \
@@ -239,6 +256,9 @@ run_logged sudo-recipe-ctest ctest --test-dir "$work/recipe-ctest" --parallel 4 
     --output-on-failure --no-tests=error \
     --output-junit "$work/results/sudo-recipe-ctest.xml" || recipe_status=$?
 printf '%s\n' "$recipe_status" >"$work/results/sudo-recipe-ctest.status"
+if [[ "$mode" == cache-cold || "$mode" == cache-warm ]]; then
+    run_logged isolated-sudo-cache-stats bash "$recipe/ci-full-cache.sh" sudo-stats
+fi
 if (( recipe_status == 0 )); then
     "$recipe/darling-clang" -Wall -Wextra -Werror "$recipe/credentials.c" \
         -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/credentials"

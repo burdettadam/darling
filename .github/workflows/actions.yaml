@@ -40,12 +40,12 @@ jobs:
     timeout-minutes: 120
     # The ordinary full gate remains one job. Only an explicit benchmark
     # request fans out to matched fresh full-source trials on standard runners.
-    name: ${{ (matrix.mode == 'baseline' || !(github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]')))) && 'integration' || format('integration ({0})', matrix.mode) }}
+    name: ${{ (matrix.mode == 'baseline' || !(github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]') || contains(github.event.head_commit.message, '[ci full-cache-cold]') || contains(github.event.head_commit.message, '[ci full-cache-warm]')))) && 'integration' || format('integration ({0})', matrix.mode) }}
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["lean-debug"]') || '["baseline"]') }}
+        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-cold]') && '["cache-cold"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-warm]') && '["cache-warm"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["lean-debug"]') || '["baseline"]') }}
     env:
       CI_FULL_SPEED_MODE: ${{ matrix.mode }}
     steps:
@@ -80,17 +80,27 @@ jobs:
           packages=(clang llvm cmake make ninja-build libssl-dev unzip file git-lfs
                     devscripts equivs debhelper automake xdg-user-dirs)
           case "$CI_FULL_SPEED_MODE" in
+            cache-cold|cache-warm) packages+=(ccache) ;;
+          esac
+          case "$CI_FULL_SPEED_MODE" in
             baseline)
               sudo -n apt-get update
               sudo -n apt-get install -y --no-install-recommends "${packages[@]}" ;;
-            prepared|lean-debug)
+            prepared|lean-debug|cache-cold|cache-warm)
               source tools/upstream-sudo/ci-host-apt.sh
               ci_host_apt_fetch update
               ci_host_apt_install -y --no-install-recommends install "${packages[@]}" ;;
             *) exit 64 ;;
           esac
           git lfs install --local
-          work=$(mktemp -d "$RUNNER_TEMP/sudo-replacement.XXXXXX")
+          case "$CI_FULL_SPEED_MODE" in
+            cache-cold|cache-warm)
+              # Fresh directories on disposable runners; absolute build paths
+              # must match for compiler debug-data cache identity.
+              work="$RUNNER_TEMP/sudo-replacement-cache"
+              mkdir -m 0700 "$work" ;;
+            *) work=$(mktemp -d "$RUNNER_TEMP/sudo-replacement.XXXXXX") ;;
+          esac
           mkdir -p "$work/logs" "$work/results"
           {
             printf 'SUDO_DARLING_EXPERIMENT=%s\n' "$work"
@@ -133,6 +143,24 @@ jobs:
         if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]'))
         run: python3 -I -B tools/upstream-sudo/ci-critical-path.py --calibrate
 
+      - name: Prepare bounded compiler object cache identity
+        if: matrix.mode == 'cache-cold' || matrix.mode == 'cache-warm'
+        id: full_cache
+        run: |
+          bash tools/upstream-sudo/tests/full-cache.sh
+          bash tools/upstream-sudo/ci-full-cache.sh prepare
+      - name: Restore only matching compiler objects
+        if: matrix.mode == 'cache-warm'
+        uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        id: full_cache_restore
+        with:
+          path: ${{ runner.temp }}/full-cli-ccache/objects
+          key: ${{ steps.full_cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.full_cache.outputs.prefix }}
+          fail-on-cache-miss: true
+      - name: Check ordinary cache contents and reset measurement counters
+        if: matrix.mode == 'cache-cold' || matrix.mode == 'cache-warm'
+        run: bash tools/upstream-sudo/ci-full-cache.sh verify
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
         run: |
@@ -145,6 +173,17 @@ jobs:
             --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
             bash tools/upstream-sudo/build-integration.sh
+
+      - name: Check bounded cache objects after the complete fresh CLI and sudo build
+        if: matrix.mode == 'cache-cold' && steps.build.outcome == 'success' && steps.build.outputs.sudo_ready == 'true'
+        id: full_cache_save_check
+        run: bash tools/upstream-sudo/ci-full-cache.sh publish-check
+      - name: Save bounded compiler objects only
+        if: matrix.mode == 'cache-cold' && steps.full_cache_save_check.outcome == 'success'
+        uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/full-cli-ccache/objects
+          key: ${{ steps.full_cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Compare actual CLI static archive targets with candidate LLVM libtool
         if: >-
@@ -175,6 +214,10 @@ jobs:
             --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
             bash tools/upstream-sudo/build-system-layout.sh
+
+      - name: Record compilation reuse across separately configured sudo layouts
+        if: always() && (matrix.mode == 'cache-cold' || matrix.mode == 'cache-warm') && steps.system.outcome != 'skipped' && steps.build.outputs.sudo_ready == 'true'
+        run: bash tools/upstream-sudo/ci-full-cache.sh sudo-stats
 
       - name: Run IPC, file, group, set-ID and access contracts in a fresh prefix
         id: privileges
