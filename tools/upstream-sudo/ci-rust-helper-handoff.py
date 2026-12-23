@@ -38,7 +38,32 @@ def tools():
     cargo, rustc = (Path(subprocess.check_output(
         [str(Path.home() / ".cargo/bin/rustup"), "which", "--toolchain", api.RUST_VERSION, name],
         text=True).strip()).resolve(strict=True) for name in ("cargo", "rustc"))
-    return api.tool_inventory(cargo, rustc, authority=True)
+    inventory = api.tool_inventory(cargo, rustc, authority=True)
+    # A native compile receipt is not a host VM receipt. In particular uname
+    # includes the ephemeral runner hostname; QEMU and guest utilities are
+    # independently qualified where they are used, not by Rust artifact reuse.
+    result = {name: inventory[name] for name in
+              ("rust", "gcc", "cc", "ar", "pkg-config", "ldd", "authority_compilers")}
+    for name in ("ld", "as"):
+        path = Path("/usr/bin/" + name).resolve(strict=True)
+        result[name] = {"path": str(path), "sha256": api.file_digest(path)}
+    # Capture installed compiler, linker, headers and native-library versions;
+    # static OpenSSL archive bytes are additionally checked by link_inputs.
+    result["build_packages"] = subprocess.check_output(
+        ["/usr/bin/dpkg-query", "-W", "-f=${binary:Package}\\t${Version}\\n",
+         "gcc", "g++", "binutils", "libc6", "libc6-dev", "linux-libc-dev",
+         "libssl-dev", "libjitterentropy3-dev", "pkg-config"],
+        text=True, timeout=15)
+    sysroot = Path(subprocess.check_output([str(rustc), "--print", "sysroot"], text=True).strip())
+    result["rust_libraries"] = {str(path.relative_to(sysroot)): api.file_digest(path)
+        for path in sorted((sysroot / "lib").rglob("*"))
+        if path.is_file() and path.suffix in (".rlib", ".rmeta", ".so", ".a")}
+    require(bool(result["rust_libraries"]), "missing Rust sysroot libraries")
+    return result
+
+def different_fields(expected, actual):
+    return sorted(key for key in set(expected) | set(actual)
+                  if expected.get(key) != actual.get(key))
 
 def link_inputs(commands):
     link = api.openssl_static_link(commands)
@@ -110,10 +135,23 @@ def produce(work, archive, bound):
 def restore(work, archive, bound):
     header, raw = unpack(archive, bound)
     before, toolset = sources(), tools()
-    require(header["sources"] == before and header["tools"] == toolset, "helper sources or tools differ")
+    require(header["sources"] == before,
+            "helper source fields differ: " + ", ".join(different_fields(header["sources"], before)))
+    mismatch = different_fields(header["tools"], toolset)
+    if mismatch:
+        # Never use bytes compiled with a different relevant toolchain. Build
+        # locally, report this separately from a successful reuse benchmark.
+        print("CI_RUST_HELPER fresh_fallback=tool_mismatch fields=" + ",".join(mismatch), flush=True)
+        commands = api.shared.Commands(work)
+        start = time.monotonic()
+        api.compile_probe(ROOT, work, commands, toolset, work / "authority-consumer")
+        require(sources() == before and tools() == toolset, "fallback inputs changed")
+        print(f"CI_RUST_HELPER fallback_build_seconds={time.monotonic()-start:.3f}", flush=True)
+        return
     commands = api.shared.Commands(work)
     link, static = link_inputs(commands)
-    require(header["static_inputs"] == static, "static system archive bytes differ")
+    require(header["static_inputs"] == static,
+            "static system archive fields differ: " + ", ".join(different_fields(header["static_inputs"], static)))
     build = header["build"]
     manifest = ROOT / api.MODULE / "probe/Cargo.toml"
     directory, patch, receipt = api.dependency.stage(HERE / "composefs-backing", work, commands)
