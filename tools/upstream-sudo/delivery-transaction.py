@@ -38,11 +38,16 @@ def save(path, value):
 def object_receipt(path):
     result = delivery.entry(path)
     info = path.lstat()
+    return receipt_metadata(result, info, path, follow_symlinks=False)
+
+
+def receipt_metadata(result, info, source, *, follow_symlinks=True):
+    """Add the native fields shared by path and descriptor receipts."""
     result.update(uid=info.st_uid, gid=info.st_gid, device=info.st_dev,
                   inode=info.st_ino, links=info.st_nlink, mtime_ns=info.st_mtime_ns)
     attributes = hashlib.sha256()
-    for name in sorted(os.listxattr(path, follow_symlinks=False)):
-        value = os.getxattr(path, name, follow_symlinks=False)
+    for name in sorted(os.listxattr(source, follow_symlinks=follow_symlinks)):
+        value = os.getxattr(source, name, follow_symlinks=follow_symlinks)
         attributes.update(len(os.fsencode(name)).to_bytes(8, 'big'))
         attributes.update(os.fsencode(name))
         attributes.update(len(value).to_bytes(8, 'big'))
