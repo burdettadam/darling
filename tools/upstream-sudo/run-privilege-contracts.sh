@@ -59,7 +59,7 @@ indexed_mount_id=
 prepare_indexed_start() {
     [[ $GITHUB_EVENT_NAME == push ]]
     case $GITHUB_REF in
-        refs/heads/work/sudo-managed-exec|refs/heads/work/credential-consolidation) ;;
+        refs/heads/work/sudo-managed-exec|refs/heads/work/credential-consolidation|refs/heads/work/consolidation-integration) ;;
         *) return 1 ;;
     esac
     [[ $launcher == /usr/bin/darling && $ownership_build_status == 0 ]]
