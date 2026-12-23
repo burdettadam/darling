@@ -6,6 +6,12 @@ scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 export RUNNER_TEMP="$scratch"
 root="$RUNNER_TEMP/full-cli-ccache"
+# Guard checks must reject even when the caller handles the exit status.
+if RUNNER_ENVIRONMENT=github-hosted GITHUB_REPOSITORY=burdettadam/darling \
+    GITHUB_REF=refs/heads/other CI_FULL_SPEED_MODE=cache-cold full_cache_environment; then
+    echo "unauthorized compiler cache environment accepted" >&2
+    exit 1
+fi
 mkdir -p "$root/objects"
 printf 'object-data' > "$root/objects/entry"
 full_cache_objects

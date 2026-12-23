@@ -61,7 +61,7 @@ struct handle_context
 	char handle[MAX_HANDLE_LENGTH];
 };
 
-typedef void (*append_options_fn)(const struct darling_portal_api* api,
+typedef dbus_bool_t (*append_options_fn)(const struct darling_portal_api* api,
 	DBusConnection* connection, DBusMessageIter* args, const char* token, void* user_data);
 
 static struct darling_portal_api screencast_api(const struct darling_screencast_portal_api* api)
@@ -167,23 +167,26 @@ done:
 	return result;
 }
 
-static void append_create_options(const struct darling_portal_api* api,
+static dbus_bool_t append_create_options(const struct darling_portal_api* api,
 	DBusConnection* connection, DBusMessageIter* args, const char* token, void* user_data)
 {
 	DBusMessageIter options;
 	char session_token[96];
 
 	(void) connection; (void) user_data;
-	/* CreateSession documents session_handle_token as the name the portal gives the
-	 * session; without it the portal frontend has no session name to create. */
 	snprintf(session_token, sizeof(session_token), "%s_session", token);
-	darling_portal_options_begin(api, args, &options);
-	darling_portal_options_add_string(api, &options, "handle_token", token);
-	darling_portal_options_add_string(api, &options, "session_handle_token", session_token);
-	darling_portal_options_end(api, args, &options);
+	if (!darling_portal_options_begin(api, args, &options))
+		return FALSE;
+	if (!darling_portal_options_add_string(api, &options, "handle_token", token) ||
+	    !darling_portal_options_add_string(api, &options, "session_handle_token", session_token))
+	{
+		api->dbus->message_iter_abandon_container(args, &options);
+		return FALSE;
+	}
+	return darling_portal_options_end(api, args, &options);
 }
 
-static void append_select_options(const struct darling_portal_api* api,
+static dbus_bool_t append_select_options(const struct darling_portal_api* api,
 	DBusConnection* connection, DBusMessageIter* args, const char* token, void* user_data)
 {
 	const struct darling_screencast_config* config = user_data;
@@ -191,35 +194,25 @@ static void append_select_options(const struct darling_portal_api* api,
 	dbus_bool_t multiple = config->multiple != 0;
 
 	(void) connection;
-	darling_portal_options_begin(api, args, &options);
-	darling_portal_options_add_string(api, &options, "handle_token", token);
-	darling_portal_options_add_uint32(api, &options, "types",
-		config->source_types ? config->source_types : DARLING_SCREENCAST_SOURCE_MONITOR);
-	if (config->cursor_mode)
-		darling_portal_options_add_uint32(api, &options, "cursor_mode", config->cursor_mode);
-	darling_portal_options_add_bool(api, &options, "multiple", multiple);
-	if (config->persist_mode)
-		darling_portal_options_add_uint32(api, &options, "persist_mode", config->persist_mode);
-	if (config->restore_token && config->restore_token[0] != '\0')
-		darling_portal_options_add_string(api, &options, "restore_token", config->restore_token);
-	darling_portal_options_end(api, args, &options);
+	if (!darling_portal_options_begin(api, args, &options))
+		return FALSE;
+	if (!darling_portal_options_add_string(api, &options, "handle_token", token) ||
+	    !darling_portal_options_add_uint32(api, &options, "types",
+		config->source_types ? config->source_types : DARLING_SCREENCAST_SOURCE_MONITOR) ||
+	    (config->cursor_mode && !darling_portal_options_add_uint32(api, &options, "cursor_mode", config->cursor_mode)) ||
+	    !darling_portal_options_add_bool(api, &options, "multiple", multiple) ||
+	    (config->persist_mode && !darling_portal_options_add_uint32(api, &options, "persist_mode", config->persist_mode)) ||
+	    (config->restore_token && config->restore_token[0] != '\0' &&
+	     !darling_portal_options_add_string(api, &options, "restore_token", config->restore_token)))
+	{
+		api->dbus->message_iter_abandon_container(args, &options);
+		return FALSE;
+	}
+	return darling_portal_options_end(api, args, &options);
 }
 
-static void append_start_options(const struct darling_portal_api* api,
-	DBusConnection* connection, DBusMessageIter* args, const char* token, void* user_data)
-{
-	DBusMessageIter options;
-	char session_token[96];
-
-	(void) connection; (void) user_data;
-	/* CreateSession documents session_handle_token as the name the portal gives the
-	 * session; without it the portal frontend has no session name to create. */
-	snprintf(session_token, sizeof(session_token), "%s_session", token);
-	darling_portal_options_begin(api, args, &options);
-	darling_portal_options_add_string(api, &options, "handle_token", token);
-	darling_portal_options_add_string(api, &options, "session_handle_token", session_token);
-	darling_portal_options_end(api, args, &options);
-}
+/* Preserve the current Start option payload while sharing its encoder. */
+#define append_start_options append_create_options
 
 /* SelectSources and Start take the session handle before their options dict. */
 struct method_context
@@ -230,17 +223,19 @@ struct method_context
 	int append_parent_window;
 };
 
-static void append_session_options(const struct darling_portal_api* api,
+static dbus_bool_t append_session_options(const struct darling_portal_api* api,
 	DBusConnection* connection, DBusMessageIter* args, const char* token, void* user_data)
 {
 	struct method_context* context = user_data;
 	const char* empty = "";
 
-	if (context->session_handle)
-		api->dbus->message_iter_append_basic(args, DBUS_TYPE_OBJECT_PATH, &context->session_handle);
-	if (context->append_parent_window)
-		api->dbus->message_iter_append_basic(args, DBUS_TYPE_STRING, &empty);
-	context->append(api, connection, args, token, context->user_data);
+	if (context->session_handle &&
+	    !api->dbus->message_iter_append_basic(args, DBUS_TYPE_OBJECT_PATH, &context->session_handle))
+		return FALSE;
+	if (context->append_parent_window &&
+	    !api->dbus->message_iter_append_basic(args, DBUS_TYPE_STRING, &empty))
+		return FALSE;
+	return context->append(api, connection, args, token, context->user_data);
 }
 
 static int run_request(const struct darling_portal_api* api, DBusConnection* connection,
@@ -275,7 +270,12 @@ static int run_request(const struct darling_portal_api* api, DBusConnection* con
 		return DARLING_SCREENCAST_FAILED;
 	}
 	dbus->message_iter_init_append(call, &args);
-	append_session_options(api, connection, &args, token, &context);
+	if (!append_session_options(api, connection, &args, token, &context))
+	{
+		dbus->message_unref(call);
+		dbus->error_free(&error);
+		return DARLING_SCREENCAST_FAILED;
+	}
 	reply = dbus->connection_send_with_reply_and_block(connection, call,
 		darling_portal_timeout_ms(api), &error);
 	dbus->message_unref(call);

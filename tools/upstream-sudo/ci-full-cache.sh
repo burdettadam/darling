@@ -7,10 +7,10 @@ full_cache_environment() {
        "${GITHUB_REF:-}" == refs/heads/work/sudo-managed-exec &&
        "${CI_FULL_SPEED_MODE:-}" =~ ^cache-(cold|warm)$ &&
        "$(id -u)" != 0 &&
-       "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" == "$GITHUB_SHA" ]]
+       "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" == "$GITHUB_SHA" ]] || return 1
     local root="$RUNNER_TEMP/full-cli-ccache"
     [[ "$RUNNER_TEMP" == "$(realpath -e -- "$RUNNER_TEMP")" &&
-       "$root" == "$(realpath -m -- "$root")" ]]
+       "$root" == "$(realpath -m -- "$root")" ]] || return 1
     # No caller-supplied ccache overrides: the explicit private configuration
     # is the only cache policy. Do not normalize compiler inputs or flags.
     local name
