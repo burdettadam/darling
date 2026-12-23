@@ -31,6 +31,12 @@ static int compareInt(const void *a, const void *b) {
 	return x < y ? -1 : (x > y);
 }
 
+static int compareSpan(const void *a, const void *b) {
+	const int32_t *x = a, *y = b;
+	int order = compareInt(x,y);
+	return order ? order : compareInt(x+1,y+1);
+}
+
 // The merged horizontal spans of the rectangles covering the band [y0, y1).
 static void spansForBand(const IRect *rects, int32_t count, int32_t y0, int32_t y1, Spans *out) {
 	int32_t *pairs = malloc((size_t) (count > 0 ? count : 1) * 2 * sizeof(int32_t));
@@ -41,17 +47,12 @@ static void spansForBand(const IRect *rects, int32_t count, int32_t y0, int32_t 
 		return;
 	for (int32_t i = 0; i < count; i++) {
 		if (rects[i].top <= y0 && rects[i].bottom >= y1 && rects[i].right > rects[i].left) {
-			// insertion sort by start
-			int32_t j = n++;
-			while (j > 0 && pairs[2 * (j - 1)] > rects[i].left) {
-				pairs[2 * j] = pairs[2 * (j - 1)];
-				pairs[2 * j + 1] = pairs[2 * (j - 1) + 1];
-				j--;
-			}
-			pairs[2 * j] = rects[i].left;
-			pairs[2 * j + 1] = rects[i].right;
+			pairs[2*n] = rects[i].left;
+			pairs[2*n+1] = rects[i].right;
+			++n;
 		}
 	}
+	qsort(pairs,(size_t)n,2*sizeof(*pairs),compareSpan);
 	int32_t merged = 0;
 	for (int32_t i = 0; i < n; i++) {
 		if (merged > 0 && pairs[2 * i] <= pairs[2 * (merged - 1) + 1]) {
@@ -100,7 +101,7 @@ static int sameSpans(const IRect *band, int32_t bandCount, const int32_t *x, int
 // Cairo is already provided by Darling's GUI ELF wrapper. Use its public
 // region API on little-endian guests; the classic handle format stays here.
 // The PowerPC bridge cannot pass host-endian cairo_rectangle_int_t records.
-#if !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+#if !defined(QD_REGION_FORCE_PORTABLE) && !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
 #include <dlfcn.h>
 #include <limits.h>
 #ifndef QD_REGION_CAIRO_PATH
@@ -222,7 +223,8 @@ static int combinePortable(const IRect *a, int32_t na, const IRect *b, int32_t n
 	*outCount = 0;
 	if (na < 0 || nb < 0 || (na && !a) || (nb && !b) ||
 	    (int64_t)na + nb > (INT32_MAX - 1) / 2 ||
-	    (size_t)((int64_t)na + nb) > (SIZE_MAX / sizeof(int32_t) - 1) / 2)
+	    (size_t)((int64_t)na + nb) > SIZE_MAX / sizeof(int32_t) / 2 - 1 ||
+	    op < OpUnion || op > OpXor)
 		return 0;
 	int32_t ny = 0;
 	int32_t *ys = malloc((size_t) (2 * (na + nb) + 1) * sizeof(int32_t));
@@ -287,9 +289,18 @@ static int combinePortable(const IRect *a, int32_t na, const IRect *b, int32_t n
 						prev[i].bottom = y1;
 					prevBottom = y1;
 				} else {
-					if (count + nspans > capacity) {
-						int32_t newCapacity = capacity ? capacity * 2 : 16;
-						while (newCapacity < count + nspans) newCapacity *= 2;
+					if (nspans > INT32_MAX-count || (size_t)count+nspans > SIZE_MAX/sizeof(IRect)) {
+						ok=0;
+					} else if (count+nspans > capacity) {
+						int32_t need=count+nspans;
+						int32_t newCapacity = capacity ? capacity : 16;
+						while (newCapacity < need) {
+							if (newCapacity > INT32_MAX/2 || (size_t)newCapacity > SIZE_MAX/sizeof(IRect)/2) {
+								newCapacity=need;
+								break;
+							}
+							newCapacity*=2;
+						}
 						IRect *grown = realloc(result, (size_t) newCapacity * sizeof(IRect));
 						if (grown == NULL) {
 							ok = 0;
@@ -334,9 +345,9 @@ static int combine(const IRect *a, int32_t na, const IRect *b, int32_t nb, Regio
 
 	*out = NULL;
 	*outCount = 0;
-	if (na < 0 || nb < 0 || (na && !a) || (nb && !b))
+	if (na < 0 || nb < 0 || (na && !a) || (nb && !b) || op < OpUnion || op > OpXor)
 		return 0;
-#if !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+#if !defined(QD_REGION_FORCE_PORTABLE) && !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
 	// The Cairo API uses signed int widths and heights, including extents.
 	// Fall back when the union's bounding box cannot be represented.
 	int64_t left = INT32_MAX, top = INT32_MAX, right = INT32_MIN, bottom = INT32_MIN;
