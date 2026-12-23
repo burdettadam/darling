@@ -607,3 +607,19 @@ guest fixtures. It refuses missing or incomplete coverage rather than
 inferring guest metadata. A successful unselected publication is an
 independent milestone only; it neither activates protected legacy stat
 nor qualifies writable ownership, guest set-ID, PAM or delivery.
+
+
+[Integration run 310](https://github.com/burdettadam/darling/actions/runs/51419444504)
+generated the actual six-catalog CLI plan successfully. Of 12,696 physical
+entries, 12,694 were declared; the two gaps were the newly selected native
+Accelerate and DMG probe libraries in `lib/`. No missing declared path,
+ancestor, type, symlink target, external hard link, alias partition or native
+staging writable blocker was observed. Indexed single-object, copied-up and
+hard-linked persistence passed again; account metadata and restricted PAM
+entry remained unqualified. This checkpoint authors both native ELF adapter
+files in the same `core_native` component as their install rules, with explicit
+guest 0:0/0644 and matching native install mode. Independent CMake packaging
+controls exercise both together, each alone, component filtering and standalone
+builds without a metadata catalog. The actual CLI must still be staged and
+published. Its private account database and non-public/partial-execute
+metadata must not be made public to satisfy the legacy projection gate.

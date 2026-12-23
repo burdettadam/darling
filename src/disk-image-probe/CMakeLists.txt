@@ -14,4 +14,13 @@ target_link_libraries(darling-dmg-probe-elf PRIVATE PkgConfig::DMG_BLKID)
 set(snapshot_map "${dmg_source}/PartitionSnapshot.map")
 set_property(TARGET darling-dmg-probe-elf APPEND PROPERTY LINK_DEPENDS "${snapshot_map}")
 target_link_options(darling-dmg-probe-elf PRIVATE -Wl,--no-undefined "-Wl,--version-script=${snapshot_map}")
-install(TARGETS darling-dmg-probe-elf DESTINATION libexec/darling/lib)
+# Native ELF adapters are mapped by the Linux loader, not guest executable
+# entry points. Author the same read-only-for-nonowners data mode explicitly.
+# Standalone backend qualification builds do not generate guest catalogs.
+if(COMMAND darling_declare_guest_metadata)
+    darling_declare_guest_metadata(PATH lib/libdarling-dmg-probe.so TYPE file
+        UID 0 GID 0 MODE 0644 COMPONENT core_native)
+endif()
+install(TARGETS darling-dmg-probe-elf LIBRARY DESTINATION libexec/darling/lib
+    PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
+    COMPONENT core_native)
