@@ -176,6 +176,7 @@ def validate_indexed(boot, serial, *, public_stat=False):
         if public_stat:
             expected.append('INDEXED_PUBLIC_STAT ' + phase)
             expected.append('INDEXED_PUBLIC_FSTAT ' + phase)
+            expected.append('INDEXED_PUBLIC_DIRECTORY_FSTAT ' + phase)
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
@@ -469,7 +470,7 @@ def admitted(ref, event, profile):
              and event == 'workflow_dispatch' and profile == 'birth') or
             (ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217'
              and event == 'workflow_dispatch' and profile == 'birth') or
-            (ref == 'refs/heads/test/sudo-writable-directory-status-1223'
+            (ref == 'refs/heads/test/sudo-writable-directory-fstat-1223'
              and event == 'workflow_dispatch' and profile == 'fork'))
 
 
@@ -498,7 +499,7 @@ def main():
                  os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch')),
                 'unexpected indexed copy-up selection')
         public_stat = os.environ.get('WRITABLE_PUBLIC_STAT', 'false')
-        public_ref = os.environ.get('GITHUB_REF') == 'refs/heads/test/sudo-writable-directory-status-1223'
+        public_ref = os.environ.get('GITHUB_REF') == 'refs/heads/test/sudo-writable-directory-fstat-1223'
         require(public_stat == ('true' if public_ref else 'false') and
                 (not public_ref or indexed == 'true'), 'unexpected writable public stat selection')
         report['objects'] = compiled_profile(work / 'build', profile, default_fork=selection == 'true',
@@ -609,6 +610,7 @@ def main():
             if public_stat == 'true':
                 report['indexed_public_writable_stat'] = True
                 report['indexed_public_writable_fstat'] = True
+                report['indexed_public_writable_directory_fstat'] = True
                 report['indexed_held_directory_status'] = {
                     phase.decode(): int(links) for phase, links in re.findall(
                         rb'^INDEXED_HELD_DIRECTORY_BACKING (prepare|verify) native_links=([1-9][0-9]*)\r?$', indexed_raw, re.M)

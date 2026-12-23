@@ -97,6 +97,7 @@ esac
 if [ -f /trial/public-writable-stat ]; then
     echo "INDEXED_PUBLIC_STAT $phase"
     echo "INDEXED_PUBLIC_FSTAT $phase"
+    echo "INDEXED_PUBLIC_DIRECTORY_FSTAT $phase"
 fi
 check_phase() {
     for file in usr/bin/sudo usr/sbin/visudo usr/bin/cvtsudoers usr/bin/sudoreplay usr/sbin/sudo_logsrvd \
