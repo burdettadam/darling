@@ -34,7 +34,7 @@ policy_replaced=false
 runtime_ready=false
 runtime_failed=false
 account_restored=false
-pam_inputs_status=1
+pam_inputs_status=not-run
 pam_inputs_recorded=false
 policy_status=1
 for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata; do
@@ -116,8 +116,12 @@ cleanup() {
         cat "$work/logs/shutdown.log"
     fi
     assert_stopped || survivors=$?
+    # A snapshot is only half the check. If cleanup cannot verify it,
+    # preserve a blocked result even when the snapshot succeeded.
+    if $pam_inputs_recorded; then pam_inputs_status=blocked; fi
     if (( shutdown == 0 && survivors == 0 )); then
         if $pam_inputs_recorded; then
+            pam_inputs_status=0
             pam_inputs verify --receipt "$work/results/pam-inputs-before.json" \
                 >"$work/results/pam-inputs-after.json" 2>"$work/logs/pam-inputs-after.log" || pam_inputs_status=$?
             cat "$work/logs/pam-inputs-after.log"
@@ -132,7 +136,7 @@ cleanup() {
     fi
     (( shutdown == 0 && survivors == 0 && restore == 0 )) || status=1
     if $runtime_failed; then status=1; fi
-    (( pam_inputs_status == 0 )) || status=1
+    [[ $pam_inputs_status == 0 ]] || status=1
     if ! $runtime_ready || $runtime_failed || (( shutdown != 0 || survivors != 0 || restore != 0 )); then
         runtime_status=1
     fi
@@ -140,7 +144,7 @@ cleanup() {
     # A failing PAM or command case does not erase a complete policy result.
     printf '%s\n' "$runtime_status" >"$root_work/results/direct-runtime.status"
     printf '%s\n' "$pam_inputs_status" >"$root_work/results/pam-inputs.status"
-    if (( policy_status == 0 && runtime_status == 0 && pam_inputs_status == 0 )); then
+    if (( policy_status == 0 && runtime_status == 0 )) && [[ $pam_inputs_status == 0 ]]; then
         printf 'policy_passed=true\n' >>"$GITHUB_OUTPUT"
     fi
     exit "$status"
@@ -366,4 +370,4 @@ if (( auth_status == 0 )); then
 else
     printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
 fi
-(( policy_status == 0 && command_status == 0 && pam_status == 0 && auth_status == 0 && account_status == 0 && pam_metadata_status == 0 && pam_inputs_status == 0 ))
+(( policy_status == 0 && command_status == 0 && pam_status == 0 && auth_status == 0 && account_status == 0 && pam_metadata_status == 0 )) && [[ $pam_inputs_status == 0 ]]

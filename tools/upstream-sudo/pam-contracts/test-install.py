@@ -373,6 +373,51 @@ class PrefixInstallation(unittest.TestCase):
         self.assertNotIn('xattrs_sha256', output)
         self.assertNotIn('inode', output)
 
+    def test_guest_owner_mismatch_can_be_reproduced_from_native_install_receipt(self):
+        # Reproduce the observed owner projection failure without starting a
+        # guest or changing the fixture's ownership.
+        metadata = installer.pam_fixture_metadata
+        paths, expected = metadata.direct_stat_request(self.manifest)
+        rows = expected.encode().splitlines()
+        installed = {}
+        observed = []
+        for path, row in zip(paths, rows):
+            ids, name = row.split(b' ', 1)
+            mode = ids.split(b':')[2]
+            if path == '/opt/sudo-upstream/etc/sudo.conf':
+                observed.append(row)
+                continue
+            installed[path[1:]] = {'uid': 1001, 'gid': 1001}
+            observed.append(b'1001:1001:' + mode + b' ' + name)
+        summary = {'status': 'installed', 'guest_ownership_qualified': False,
+                   'authentication_qualified': False, 'installed_native_metadata': installed}
+        raw = b'\n'.join(observed) + b'\n'
+        self.assertEqual(metadata.native_owner_correlation(expected.encode(), raw, summary), (10, 10))
+        self.assertEqual(len(metadata.metadata_differences(expected.encode(), raw)), 10)
+        self.assertEqual(metadata.native_owner_correlation(expected.encode(),
+            raw.replace(b'1001:1001:', b'1002:1001:', 1), summary), (10, 9))
+        self.assertIsNone(metadata.native_owner_correlation(expected.encode(), raw[:-1], summary))
+        self.assertIsNone(metadata.native_owner_correlation(expected.encode(), raw,
+            dict(summary, guest_ownership_qualified=True)))
+        self.assertIsNone(metadata.native_owner_correlation(expected.encode(),
+            raw.replace(b' /private/etc/passwd', b' /wrong', 1), summary))
+        spec = importlib.util.spec_from_file_location('pam_receipt_ledger', HERE.parent / 'acceptance.py')
+        ledger = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ledger)
+        for name, data in (
+                ('account-stage/manifest.json', json.dumps(self.manifest).encode()),
+                ('results/pam-metadata-paths.txt', ('\n'.join(paths) + '\n').encode()),
+                ('results/pam-metadata-expected.txt', expected.encode()),
+                ('logs/pam-metadata.log', raw),
+                ('logs/pam-account-native-metadata.json', json.dumps(summary).encode())):
+            path = self.work / 'direct-contracts' / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        with self.assertRaisesRegex(ValueError, '10/10 guest owner mismatches match installed native owners'):
+            ledger.guest_stat_evidence(self.work)
+        (self.work / 'direct-contracts/logs/pam-metadata.log').write_bytes(expected.encode())
+        self.assertEqual(len(ledger.guest_stat_evidence(self.work)), 4)
+
     def test_scope_requires_overall_work_and_disjoint_plain_paths(self):
         with mock.patch.dict(os.environ, {'SUDO_DARLING_EXPERIMENT': str(self.work),
                                         'SUDO_UID': str(os.getuid()),

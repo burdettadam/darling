@@ -68,6 +68,32 @@ class LedgerControls(unittest.TestCase):
         (self.work / "results/runtime-inputs.sha256").write_text(ledger.digest(path) + "  receipt\n")
         return path
 
+    def test_entry_diagnostics_require_matching_sealed_observations(self):
+        groups = {"status": "failed", "phase_seal_sha256": "a" * 64}
+        gates = {"Supplementary groups": groups,
+                 "Credential fork and exec transition boundaries": dict(groups, status="not_run")}
+        results = self.work / "privilege-contracts/results"
+        results.mkdir(parents=True)
+        metadata = results / "credential-entry-metadata.json"
+        metadata.write_text(json.dumps(dict(complete_match=True, qualifies_credential_entry=False)))
+        root = ET.Element("testsuite")
+        for lane, uid, gid in (("normal", 9, 8), ("setuid", 0, 8), ("setgid", 9, 0), ("setid", 0, 0)):
+            case = ET.SubElement(root, "testcase", name="guest-groups." + lane)
+            output = ET.SubElement(case, "system-out")
+            output.text = f"Group lane: expected=9:{uid}/8:{gid} observed=9:9/8:8"
+        xml = results / "groups.xml"
+        ET.ElementTree(root).write(xml)
+        self.assertEqual(len(ledger.entry_diagnostics(self.work, gates)), 1)
+        output.text = output.text.replace("observed=9:9/8:8", "observed=9:0/8:0")
+        ET.ElementTree(root).write(xml)
+        self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
+        metadata.write_text("bad")
+        for suffix, value in (("-build", "0"), ("", "1")):
+            (self.work / f"results/credential-fork-boundary{suffix}.status").write_text(value)
+        self.assertIn("separate fork probe failed", ledger.entry_diagnostics(self.work, gates)[0])
+        del gates["Credential fork and exec transition boundaries"]["phase_seal_sha256"]
+        self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
+
     def test_complete_gate_passes(self):
         self.assertEqual(self.gate()["status"], "passed")
         self.assertEqual(self.gate()["tests"], 2)
