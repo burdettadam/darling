@@ -341,3 +341,19 @@ CMAKE=/absolute/native/cmake python3 -I -B tests/complete-image-envelope.py
 These are installer-input and ordinary native-file controls. They make no claim
 about a complete normal image, a native-root publication, a mount, an installed
 package transaction, or guest execution.
+
+## Qualify the actual installed CLI on the active fork
+
+The explicit full integration marker `[ci native-legacy-plan]` alongside
+`[ci full-acceptance]` enables the existing CLI declaration generator in
+the matched fresh build. If configuration cannot author the complete plan,
+the candidate fails without silently selecting an ordinary substitute.
+After installation, before guest fixtures modify the installed tree,
+`tools/upstream-sudo/qualify-native-cli-image.sh` observes actual coverage,
+copies the committed tools and the generated plan into a private root
+directory, and runs the production envelope and publisher. It retains
+the coverage, completion and publication receipts in the workflow logs.
+The generation is deliberately unselected and removed with the disposable
+test directory; a subsequent runtime gate must qualify a separately retained
+generation, public lower projection and exact startup binding before
+activating protected legacy ownership. The normal guest gates are unchanged.

@@ -196,15 +196,33 @@ if [[ "$mode" == cache-cold || "$mode" == cache-warm ]]; then
     full_cache_environment
     cache_flag=OFF
 fi
+# The real CLI plan is an independent, explicit qualification.  A plan
+# generator failure must stop that candidate rather than silently configure
+# an ordinary build and claim protected image coverage.
+image_plan=OFF
+case "${CI_NATIVE_LEGACY_PLAN:-false}" in
+    false) ;;
+    true)
+        [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]]
+        image_plan=ON ;;
+    *) exit 64 ;;
+esac
 run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
     cmake -S "$DARLING_SRC" -B "$build" -G 'Unix Makefiles' \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
+        -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS="$image_plan" \
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DMACFORK_BUILD_REZ=ON \
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE="$cache_flag" \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
         -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
         "${debug_options[@]}"
+if [[ "$image_plan" == ON ]]; then
+    plan="$build/guest-image/declarations.json"
+    [[ -f "$plan" && ! -L "$plan" ]]
+    sha256sum "$plan" >"$work/results/native-cli-plan.sha256"
+    cat "$work/results/native-cli-plan.sha256"
+fi
 run_logged darling-build cmake --build "$build" --parallel "$JOBS"
 if [[ "$cache_flag" == OFF ]]; then
     run_logged full-cli-cache-stats /usr/bin/ccache --show-stats
@@ -263,3 +281,4 @@ if (( recipe_status == 0 )); then
     printf 'sudo_ready=true\n' >>"$GITHUB_OUTPUT"
 fi
 (( core_status == 0 && recipe_status == 0 ))
+

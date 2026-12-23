@@ -597,3 +597,13 @@ refusals, and invokes the actual production publisher on the complete stage.
 This is not the full installed CLI, a selected generation, or a credential
 grant. The updated installed coverage diagnostic separates sticky empty
 staging leaves from public projection mismatches and other writable blockers.
+
+### Actual CLI protected image publication qualification
+
+The public fork's explicit `[ci full-acceptance] [ci native-legacy-plan]`
+full-build lane generates the matched CLI plan and checks the installed
+namespace, then runs root-protected native staging and publication before
+guest fixtures. It refuses missing or incomplete coverage rather than
+inferring guest metadata. A successful unselected publication is an
+independent milestone only; it neither activates protected legacy stat
+nor qualifies writable ownership, guest set-ID, PAM or delivery.

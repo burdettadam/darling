@@ -54,6 +54,7 @@ jobs:
     env:
       CI_FULL_SPEED_MODE: ${{ matrix.mode }}
       CI_FULL_CACHE_AUTO: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && matrix.mode == 'cache-warm' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[ci full-cache-auto]') || !contains(github.event.head_commit.message, '[ci full-cache-warm]')) }}
+      CI_NATIVE_LEGACY_PLAN: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-legacy-plan]') }}
       CI_FULL_SUDO_CACHE_REQUEST: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-cache]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -220,6 +221,11 @@ jobs:
           status=0
           timeout -s KILL 120 python3 -I -B tools/install/image-coverage.py --prefix /usr "${options[@]}" || status=$?
           printf 'Installed image coverage observation status=%s; no generation selected or authorized\n' "$status"
+
+      - name: Validate actual installed CLI through protected native publication
+        id: native_cli_publication
+        if: always() && steps.build.outputs.runtime_ready == 'true' && env.CI_NATIVE_LEGACY_PLAN == 'true'
+        run: bash tools/upstream-sudo/qualify-native-cli-image.sh
 
       - name: Compare actual CLI static archive targets with candidate LLVM libtool
         if: >-
