@@ -184,6 +184,50 @@ class PrefixInstallation(unittest.TestCase):
             installer.apply_transaction(plan, self.journal)
         self.originals_equal()
 
+    def test_detached_home_catalog_publishes_one_bound_scope(self):
+        plan = self.plan()
+        state = installer.apply_transaction(plan, self.journal)
+        scope = installer.verify_installed(plan, state, self.prefix, self.journal, home_scope=True)
+        installer.seal_home_scope(self.journal, scope)
+        artifact = self.journal / 'home-catalog-input'
+        seal = self.journal / 'stopped-home-scope'
+        seal.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, 'seal must be a private regular file'):
+            installer.prepare_home_catalog(plan, state, self.prefix, self.journal, mock.Mock())
+        seal.chmod(0o600)
+        original = seal.read_bytes()
+        seal.write_bytes(original.replace(b'60010', b'60011'))
+        with self.assertRaisesRegex(ValueError, 'differs from its checked receipt'):
+            installer.prepare_home_catalog(plan, state, self.prefix, self.journal, mock.Mock())
+        seal.write_bytes(original)
+
+        stopped = mock.Mock(side_effect=ValueError('guest running'))
+        with self.assertRaisesRegex(ValueError, 'guest running'):
+            installer.prepare_home_catalog(plan, state, self.prefix, self.journal, stopped)
+        self.assertFalse(artifact.exists())
+        self.assertFalse(list(self.journal.glob('.home-catalog-*')))
+
+        stopped = mock.Mock()
+        installer.prepare_home_catalog(plan, state, self.prefix, self.journal, stopped)
+        stopped.assert_called_once_with()
+        metadata = artifact / 'metadata'
+        catalog = json.loads((metadata / 'accounts.json').read_bytes())
+        self.assertEqual(catalog['entries'], [scope['root']])
+        payloads = json.loads((metadata / 'payloads.manifest').read_bytes())
+        self.assertEqual(payloads['files'], [])
+        receipt = (artifact / 'receipt.json').read_bytes()
+        result = json.loads(receipt)
+        self.assertIs(result['runtime_admitted'], False)
+        self.assertEqual(result['metadata_sha256'], installer.catalog_receipt(metadata))
+        self.assertEqual(result['stopped_scope_sha256'],
+                         hashlib.sha256((self.journal / 'stopped-home-scope').read_bytes()).hexdigest())
+        with self.assertRaises(FileExistsError):
+            installer.prepare_home_catalog(plan, state, self.prefix, self.journal, stopped)
+        self.assertFalse(list(self.journal.glob('.home-catalog-*')))
+        self.assertEqual((artifact / 'receipt.json').read_bytes(), receipt)
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+
     def test_plan_retains_each_validated_original_native_owner(self):
         # Simulate distinct source owners without chowning to unrelated host
         # IDs. The separate apply/restore control uses actual native metadata.
