@@ -248,7 +248,7 @@ class LedgerControls(unittest.TestCase):
         selected = runner.cases(('credential-pam',), tools, False)
         names = {case['name']: case for case in selected}
         self.assertEqual(len(names), len(selected))
-        self.assertEqual(len(names), 30)
+        self.assertEqual(len(names), 31)
         self.assertIn("darlingserver_startup_directories", names)
         self.assertEqual(names["darlingserver_protected_legacy_config"]["command"][-1], "/native/cmake")
         self.assertIn("darlingserver_executable_preparation", names)
@@ -338,7 +338,7 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 44)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 45)
         self.assertIn('upstream_sudo_od_account_backend', ledger.SUDO_RECIPE_CASES)
         for stage in ('initialization', 'conversation', 'authentication', 'account',
                       'credentials', 'session', 'entry', 'inputs'):
@@ -351,6 +351,7 @@ class LedgerControls(unittest.TestCase):
                      'account_contracts', 'saved_id_review', 'saved_id_decision', 'saved_id_fixture'):
             self.assertIn('upstream_sudo_' + name, ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_direct_runner', ledger.SUDO_RECIPE_CASES)
+        self.assertIn('upstream_sudo_ownership_observations', ledger.SUDO_RECIPE_CASES)
         labels = ('Unchanged sudo build', 'System layout build', 'Package inventory and file rehearsal')
         for label in labels:
             with self.subTest(label=label):

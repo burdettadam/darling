@@ -83,6 +83,24 @@ observed ordinary entry. Keep these findings separate when assigning work.
   on the same candidate, including authentication, commands, rollback and
   package lifecycle. Use standard free public runners only.
 
+### First implementation checkpoint
+
+The direct runner now sources separate lifecycle and ownership functions.
+The acceptance entry point delegates to eight read-only evidence modules
+under `sudo_evidence/` while retaining the existing public ledger interface.
+The installed-metadata probe records each pathname and descriptor observation
+independently. Its reader checks the complete row inventory and compares
+each value with the independent fixture expectations. An API agreement can
+therefore be reported alongside incorrect ownership without passing the
+guest metadata gate. Refusals and unavailable values remain distinct.
+The report is sealed with the direct phase. The native negative controls
+use ordinary files and directories, with no ownership or credential changes.
+
+This is the first diagnostic and orchestration extraction. It does not
+activate a different guest ownership backend or authorize privileged
+entry. The actual runtime transition and persistent ownership qualification
+remain open until a matched integrated candidate passes all gates.
+
 The earlier branch inventory below is retained for historical context.
 
 ## Parallel tracks

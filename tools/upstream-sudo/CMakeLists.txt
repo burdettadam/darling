@@ -72,6 +72,8 @@ add_test(NAME upstream_sudo_credential_completion
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/credential-completion/tests.py)
 add_test(NAME upstream_sudo_credential_boundaries
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/credential-boundaries/tests.py)
+add_test(NAME upstream_sudo_ownership_observations
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/ownership-observations.py)
 add_test(NAME upstream_sudo_direct_runner
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/direct-runner.py)
 add_test(NAME upstream_sudo_ownership_persistence
@@ -97,7 +99,7 @@ set_tests_properties(upstream_sudo_acceptance_ledger upstream_sudo_policy_runner
 	upstream_sudo_pam_accounts upstream_sudo_pam_install upstream_sudo_authenticated_policy
 	upstream_sudo_pam_inputs upstream_sudo_authentication
 	upstream_sudo_command_runner upstream_sudo_credential_completion upstream_sudo_credential_boundaries
-	upstream_sudo_direct_runner upstream_sudo_ownership_persistence
+	upstream_sudo_direct_runner upstream_sudo_ownership_persistence upstream_sudo_ownership_observations
 	upstream_sudo_saved_id_review upstream_sudo_saved_id_decision upstream_sudo_saved_id_fixture
 	upstream_sudo_lifecycle PROPERTIES TIMEOUT 60)
 foreach(script darling-clang configure-sudo.sh build-and-stage.sh prepare-libressl-prefix.sh)

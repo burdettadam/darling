@@ -117,13 +117,9 @@ if [[ $CONTROL_CASE == failed-startup || $CONTROL_CASE == failed-initialize ]]; 
 
 def functions_from(script):
     source = script.read_text(encoding="utf-8")
-    start = re.search(r"^assert_stopped\(\) \{", source, re.MULTILINE)
-    if start is None:
-        raise ValueError("The direct runner's assert_stopped function boundary was not found")
-    end = source.find("\ntrap cleanup EXIT\n", start.start())
-    if end == -1:
-        raise ValueError("The direct runner's cleanup trap boundary was not found")
-    functions = source[start.start():end] + "\n"
+    if 'source "$recipe/direct-lifecycle.sh"\ntrap cleanup EXIT' not in source:
+        raise ValueError("The direct runner does not install the shared lifecycle cleanup")
+    functions = script.with_name("direct-lifecycle.sh").read_text(encoding="utf-8")
     for name in ("restore_accounts", "start_guest", "stop_guest", "cleanup"):
         if re.search(r"^" + name + r"\(\) \{", functions, re.MULTILINE) is None:
             raise ValueError("The direct runner function region is missing " + name)
