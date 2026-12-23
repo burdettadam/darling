@@ -64,10 +64,14 @@ def stat_request(entries):
         f'{uid}:{gid}:{mode:o} {path}\n' for path, uid, gid, mode in entries)
 
 
-def direct_stat_request(manifest):
+def direct_stat_rows(manifest):
     entries = guest_rows(manifest, include_sudo_service=True)
     entries.append(('/opt/sudo-upstream/etc/sudo.conf', 0, 0, stat.S_IFREG | 0o644))
-    return stat_request(entries)
+    return entries
+
+
+def direct_stat_request(manifest):
+    return stat_request(direct_stat_rows(manifest))
 
 
 def metadata_differences(expected, observed):
