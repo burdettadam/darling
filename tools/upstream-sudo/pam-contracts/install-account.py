@@ -442,6 +442,15 @@ def write_private_receipt(path, data):
         stream.write(data)
 
 
+def seal_home_scope(journal, scope):
+    root, prefix = scope['root'], scope['prefix']
+    fields = ('darling-pam-stopped-home 1', scope['source'], scope['run_id'],
+              str(prefix['device']), str(prefix['inode']), scope['declarations_sha256'],
+              root['path'], str(root['uid']), str(root['gid']), root['mode'],
+              str(scope['device']), str(scope['inode']))
+    write_private_receipt(journal / 'stopped-home-scope', ('\n'.join(fields) + '\n').encode('ascii'))
+
+
 def seal_mount_observation(plan, state, journal):
     """Bind checked native object identities to the private mount observation."""
     digests = plan['guest_metadata_sha256']
@@ -507,8 +516,7 @@ def main():
                 seal_mount_observation(plan, state, args.transaction)
             elif args.command == 'prepare-home-scope':
                 transaction.check_runner(args.work, Path('/usr/libexec/darling'), Path('/usr/bin/darling'))
-                receipt = (json.dumps(scope, sort_keys=True) + '\n').encode('ascii')
-                write_private_receipt(args.transaction / 'stopped-home-scope.json', receipt)
+                seal_home_scope(args.transaction, scope)
         else:
             # Source/PAM test failures never prevent restoration of matching objects.
             state = restore_transaction(plan, args.transaction)

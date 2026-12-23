@@ -46,7 +46,7 @@ pam_publication_status=not-run
 for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata \
     pam-backing pam-mounted-declaration pam-writable-identity pam-writable-store-write pam-writable-store-resume \
     pam-writable-stat pam-writable-publication pam-published-store-write pam-published-store-resume \
-    pam-installed-descriptor-metadata pam-mounted-declaration-restart; do
+    pam-installed-descriptor-metadata pam-mounted-declaration-restart pam-stopped-home-scope +    pam-mounted-home-scope-initial pam-mounted-home-scope-restart; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -325,6 +325,12 @@ fi
 if (( pam_observer_status == 0 )) && $pam_inputs_recorded; then
     if account_transaction prepare-observation >/dev/null 2>"$work/logs/pam-mounted-declaration-prepare.log"; then
         pam_observer_ready=true
+        pam_home_scope_status=0
+        account_transaction prepare-home-scope >/dev/null 2>"$work/logs/pam-stopped-home-prepare.log" ||
+            pam_home_scope_status=$?
+        printf 'Direct PAM stopped home preparation: %s\n' "$pam_home_scope_status"
+        printf '%s\n' "$pam_home_scope_status" >"$root_work/results/pam-stopped-home-scope.status" || :
+        if (( pam_home_scope_status != 0 )); then cat "$work/logs/pam-stopped-home-prepare.log" || :; fi
     else
         pam_observer_status=$?
         cat "$work/logs/pam-mounted-declaration-prepare.log" || :
@@ -405,6 +411,18 @@ observe_mounted_account_catalog() {
     fi
     return "$status"
 }
+report_mounted_home_scope() {
+    local phase=$1 log=$2 catalog_status=$3 status=not-run
+    if [[ $catalog_status == 0 ]]; then
+        status=1
+        if [[ $(grep -Fxc 'PAM_LIVE_HOME status=0' "$log") == 1 &&
+              $(grep -Fxc 'Observed direct account filesystem: "overlay"' "$log") == 1 ]]; then
+            status=0
+        fi
+    fi
+    printf 'Direct PAM mounted home scope %s: %s\n' "$phase" "$status"
+    printf '%s\n' "$status" >"$root_work/results/pam-mounted-home-scope-$phase.status" || :
+}
 run_direct_guest() {
     start_guest direct
     if [[ -n $backing_directory ]]; then
@@ -428,6 +446,7 @@ run_direct_guest() {
             pam_catalog_status=0
             observe_mounted_account_catalog "$backing_directory" "$work/logs/pam-mounted-declaration.log" ||
                 pam_catalog_status=$?
+            report_mounted_home_scope initial "$work/logs/pam-mounted-declaration.log" "$pam_catalog_status"
             printf 'Direct PAM mounted declaration: %s\n' "$pam_catalog_status"
             printf '%s\n' "$pam_catalog_status" >"$root_work/results/pam-mounted-declaration.status" || :
             if (( pam_catalog_status == 0 )); then
@@ -654,6 +673,7 @@ if (( auth_status == 0 )); then
         fi
     fi
     printf 'Direct PAM mounted declaration after restart: %s\n' "$pam_restart_catalog_status"
+    report_mounted_home_scope restart "$work/logs/pam-mounted-declaration-restart.log" "$pam_restart_catalog_status"
     printf '%s\n' "$pam_restart_catalog_status" >"$root_work/results/pam-mounted-declaration-restart.status" || :
     run_suite sudo-authentication sudo-authentication "$root_work/pam-contracts/results/sudo-authentication.xml" \
         -DSUDO_GUEST_BINARY="$sudo_guest" \

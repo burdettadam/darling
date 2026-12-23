@@ -131,12 +131,17 @@ class PrefixInstallation(unittest.TestCase):
         self.assertEqual(scope['children'], [])
         self.assertEqual((scope['device'], scope['inode']), (home.stat().st_dev, home.stat().st_ino))
         self.assertEqual(scope['declarations_sha256'], plan['guest_metadata_sha256']['generation.manifest'])
-        receipt = self.journal / 'stopped-home-scope.json'
-        installer.write_private_receipt(receipt, json.dumps(scope).encode('ascii'))
+        receipt = self.journal / 'stopped-home-scope'
+        installer.seal_home_scope(self.journal, scope)
         with self.assertRaises(FileExistsError):
-            installer.write_private_receipt(receipt, b'replaced')
+            installer.seal_home_scope(self.journal, scope)
         self.assertEqual(receipt.stat().st_mode & 0o777, 0o600)
-        self.assertEqual(json.loads(receipt.read_bytes()), scope)
+        self.assertEqual(receipt.read_text(encoding='ascii').splitlines(), [
+            'darling-pam-stopped-home 1', plan['source'], plan['run_id'],
+            str(self.prefix.stat().st_dev), str(self.prefix.stat().st_ino),
+            scope['declarations_sha256'], scope['root']['path'], '60010', '60020', '0700',
+            str(home.stat().st_dev), str(home.stat().st_ino),
+        ])
         child = home / '.unexpected'
         child.symlink_to('/private/etc')
         # A nonempty home cannot describe a complete root-only scope. The

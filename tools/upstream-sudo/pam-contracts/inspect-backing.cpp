@@ -1,6 +1,9 @@
 #include <darlingserver/guest-metadata.hpp>
 #include <cerrno>
 #include <cstdio>
+#include <dirent.h>
+#include <fcntl.h>
+#include <memory>
 #include <openssl/sha.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -41,10 +44,29 @@ static std::string hex(const DeclarationGeneration& digest)
     return result;
 }
 
+static int matchReceipt(int receipt, uint64_t mount, std::string_view expected)
+{
+    NativeMetadata info{};
+    if (int error = metadata(receipt, info))
+        return error;
+    if (info.mountId != mount)
+        return -EXDEV;
+    if (info.mode != (S_IFREG | 0600) || info.owner || info.group || info.links != 1)
+        return -EPERM;
+    char buffer[512];
+    ssize_t size;
+    do {
+        size = pread(receipt, buffer, sizeof(buffer), 0);
+    } while (size < 0 && errno == EINTR);
+    if (size < 0)
+        return -errno;
+    return std::string_view(buffer, size) == expected ? 0 : -ESTALE;
+}
+
 static int checkReceipt(int receipt, int upper, int work, int journal, int catalogs, const char* source, const char* run,
     const InstallationDeclarations& mounted, const std::string& upperIdentities)
 {
-    NativeMetadata upperInfo{}, receiptInfo{};
+    NativeMetadata upperInfo{};
     if (int error = metadata(upper, upperInfo))
         return error;
     for (int directory : {work, journal, catalogs}) {
@@ -54,12 +76,6 @@ static int checkReceipt(int receipt, int upper, int work, int journal, int catal
         if (info.mountId != upperInfo.mountId)
             return -EXDEV;
     }
-    if (int error = metadata(receipt, receiptInfo))
-        return error;
-    if (upperInfo.mountId != receiptInfo.mountId)
-        return -EXDEV;
-    if (receiptInfo.mode != (S_IFREG | 0600) || receiptInfo.owner || receiptInfo.group || receiptInfo.links != 1)
-        return -EPERM;
     const auto* declarations = mounted.generation();
     const auto* payloads = mounted.payloadGeneration();
     if (!declarations || !payloads)
@@ -74,19 +90,99 @@ static int checkReceipt(int receipt, int upper, int work, int journal, int catal
     std::string expected = std::string("darling-pam-mount-observation 2\n") + source + "\n" + run + "\n" +
         std::to_string(prefix.st_dev) + "\n" + std::to_string(prefix.st_ino) + "\n" +
         hex(*declarations) + "\n" + hex(*payloads) + "\n" + hex(identities) + "\n";
-    char buffer[512];
-    ssize_t size;
-    do {
-        size = pread(receipt, buffer, sizeof(buffer), 0);
-    } while (size < 0 && errno == EINTR);
-    if (size < 0)
+    return matchReceipt(receipt, upperInfo.mountId, expected);
+}
+
+static int checkEmptyDirectory(const Object& object)
+{
+    int fd = openat(object.descriptor(), ".", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (fd < 0)
         return -errno;
-    return std::string_view(buffer, size) == expected ? 0 : -ESTALE;
+    std::unique_ptr<DIR, int(*)(DIR*)> listing(fdopendir(fd), closedir);
+    if (!listing) {
+        const int error = -errno;
+        close(fd);
+        return error;
+    }
+    for (;;) {
+        errno = 0;
+        const dirent* entry = readdir(listing.get());
+        if (!entry)
+            return -errno;
+        const std::string_view name(entry->d_name);
+        if (name != "." && name != "..")
+            return -ENOTEMPTY;
+    }
+}
+
+static int checkDirectoryUnchanged(const Object& object, const struct stat& before)
+{
+    struct stat after{};
+    if (fstat(object.descriptor(), &after))
+        return -errno;
+    return before.st_dev == after.st_dev && before.st_ino == after.st_ino &&
+           before.st_mode == after.st_mode && before.st_uid == after.st_uid && before.st_gid == after.st_gid &&
+           before.st_nlink == after.st_nlink &&
+           before.st_mtim.tv_sec == after.st_mtim.tv_sec && before.st_mtim.tv_nsec == after.st_mtim.tv_nsec &&
+           before.st_ctim.tv_sec == after.st_ctim.tv_sec && before.st_ctim.tv_nsec == after.st_ctim.tv_nsec
+        ? 0 : -ESTALE;
+}
+
+static int inspectHome(int receipt, int upper, int catalogs, uint64_t upperMount, const char* source, const char* run,
+    const MountDomain& domain, const InstallationDeclarations& mounted, const InstallationDeclarations& native)
+{
+    if (receipt < 0)
+        return -ENODATA;
+    DeclaredObject liveHome, upperHome;
+    if (int error = mounted.bind(pam_valid_home, liveHome))
+        return error;
+    if (int error = native.bind(pam_valid_home, upperHome))
+        return error;
+    const auto& value = liveHome.declaration();
+    struct stat prefix{}, directory{}, live{};
+    if (fstat(upper, &prefix) || fstat(upperHome.object().descriptor(), &directory) ||
+        fstat(liveHome.object().descriptor(), &live))
+        return -errno;
+    char mode[5];
+    if (std::snprintf(mode, sizeof(mode), "%04o", static_cast<unsigned>(value.mode)) != 4)
+        return -ESTALE;
+    const std::string expected = std::string("darling-pam-stopped-home 1\n") + source + "\n" + run + "\n" +
+        std::to_string(prefix.st_dev) + "\n" + std::to_string(prefix.st_ino) + "\n" +
+        hex(*mounted.generation()) + "\n" + pam_valid_home + "\n" + std::to_string(value.uid) + "\n" +
+        std::to_string(value.gid) + "\n" + mode + "\n" + std::to_string(directory.st_dev) + "\n" +
+        std::to_string(directory.st_ino) + "\n";
+    if (int error = matchReceipt(receipt, upperMount, expected))
+        return error;
+    if (int error = checkEmptyDirectory(upperHome.object()))
+        return error;
+    if (int error = checkEmptyDirectory(liveHome.object()))
+        return error;
+    Object current;
+    if (int error = domain.openAt(domain.root(), pam_valid_home, FinalSymlink::NoFollow, current))
+        return error;
+    bool same = false;
+    if (int error = liveHome.matches(current.descriptor(), same))
+        return error;
+    if (!same)
+        return -ESTALE;
+    InstallationDeclarations currentUpper;
+    if (int error = InstallationDeclarations::snapshotAt(upper, catalogs, currentUpper))
+        return error;
+    DeclaredObject currentUpperHome;
+    if (int error = currentUpper.bind(pam_valid_home, currentUpperHome))
+        return error;
+    if (int error = upperHome.matches(currentUpperHome.object().descriptor(), same))
+        return error;
+    if (!same || !currentUpper.generation() || *currentUpper.generation() != *native.generation())
+        return -ESTALE;
+    if (int error = checkDirectoryUnchanged(upperHome.object(), directory))
+        return error;
+    return checkDirectoryUnchanged(liveHome.object(), live);
 }
 
 // Read-only control for the direct PAM fixture. The caller supplies already
 // checked roots and retains them until this call finishes.
-extern "C" int inspect_pam_backing(int merged, int upper, int work, int journal, int catalogs, int receipt,
+extern "C" int inspect_pam_backing(int merged, int upper, int work, int journal, int catalogs, int receipt, int homeReceipt,
     const char* source, const char* run, const char* controlPath)
 try
 {
@@ -168,6 +264,8 @@ try
     if (result != -ENOENT)
         return result ? result : -ESTALE;
     std::printf("PAM_LIVE_CATALOG rows=%zu upper_refusals=%zu unlisted_refusals=1\n", expectedCount, expectedCount);
+    const int home = inspectHome(homeReceipt, upper, catalogs, upperInfo.mountId, source, run, domain, mounted, native);
+    std::printf("PAM_LIVE_HOME status=%d\n", home);
     return 0;
 }
 catch (const std::bad_alloc&)
