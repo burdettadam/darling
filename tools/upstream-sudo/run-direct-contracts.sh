@@ -17,6 +17,7 @@ command_dir=/opt/darling-command-contracts
 pam_dir=/opt/darling-pam-contracts
 auth_dir=/opt/darling-sudo-auth
 account_dir=/opt/darling-account-contracts
+ownership_probe=/opt/darling-ownership-probe/ownership-persistence
 sudo_guest=/opt/sudo-upstream/bin/sudo
 active_policy="$DARLING_ROOT/opt/sudo-upstream/etc/sudoers"
 [[ ! -e "$work" && ! -e "$DARLING_ROOT$policy_dir" && ! -e "$DARLING_ROOT$command_dir" ]]
@@ -40,7 +41,8 @@ policy_status=1
 pam_observer_directory=
 pam_observer_ready=false
 for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata \
-    pam-backing pam-mounted-declaration pam-writable-identity pam-writable-store-write pam-writable-store-resume; do
+    pam-backing pam-mounted-declaration pam-writable-identity pam-writable-store-write pam-writable-store-resume \
+    pam-writable-stat; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -333,6 +335,27 @@ compare_pam_metadata() {
         (( pam_metadata_status != 0 )) || pam_metadata_status=1
     fi
 }
+check_writable_guest_stat() {
+    local path=$1 log="$work/logs/pam-writable-stat.log" status=1
+    local installed="$DARLING_ROOT$ownership_probe" built="$root_work/privilege-contracts/bin/ownership-persistence"
+    # Reuse the signed, ordinary ownership fixture staged in the primitives phase.
+    if [[ -f $installed && ! -L $installed &&
+        $(stat -c '%u:%g:%a' "$installed") == 0:0:755 ]] &&
+        cmp -s "$built" "$installed"; then
+        if "$recipe/contracts/run-contract.sh" "$launcher" "$ownership_probe" \
+            verify native-owner /unused "$path" "$host_uid" "$host_gid" "$host_uid" "$host_gid" \
+            >"$log" 2>&1 &&
+            [[ $(grep -Fxc 'OWNERSHIP_PERSISTENCE_RESULT case=native-owner phase=verify checks=13 failures=0' "$log") == 1 ]]; then
+            status=0
+        fi
+    else
+        printf 'The matched ordinary ownership probe is unavailable.\n' >"$log"
+        status=not-run
+    fi
+    cat "$log" || status=1
+    printf 'Direct PAM writable guest stat: %s\n' "$status"
+    printf '%s\n' "$status" >"$root_work/results/pam-writable-stat.status" || :
+}
 run_direct_guest() {
     start_guest direct
     if [[ -n $backing_directory ]]; then
@@ -348,6 +371,9 @@ run_direct_guest() {
             test "$after" = after
         ' backing-check "$guest_directory" "$host_uid" "$host_gid" \
             >"$work/logs/pam-backing.log" 2>&1 || backing_status=$?
+        if (( backing_status == 0 )); then
+            check_writable_guest_stat "$guest_directory/object"
+        fi
         if (( backing_status == 0 )) && $pam_observer_ready; then
             local mounted_status=0 identity_status=not-run write_status=not-run resume_status=not-run
             timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \

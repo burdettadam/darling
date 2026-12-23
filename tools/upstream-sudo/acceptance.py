@@ -474,6 +474,7 @@ PHASE_EXTRA_OUTPUTS = {
         "results/pam-backing.status", "results/pam-mounted-declaration.status",
         "results/pam-writable-identity.status",
         "results/pam-writable-store-write.status", "results/pam-writable-store-resume.status",
+        "results/pam-writable-stat.status", "direct-contracts/logs/pam-writable-stat.log",
         "direct-contracts/logs/pam-backing.log",
         "direct-contracts/logs/pam-mounted-declaration.log",
         "direct-contracts/logs/pam-writable-store.log"),

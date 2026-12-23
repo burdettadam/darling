@@ -437,8 +437,8 @@ static bool number(const char *value, uintmax_t *result)
     return true;
 }
 
-/* Inspect an immutable initrd file from an ordinary guest process. The
- * initrd archive records ownership 0:0 independently of the guest caller. */
+/* Compare pathname and descriptor metadata with the expected ownership supplied
+ * by the fixture, which may come from an initrd or a native writable file. */
 static void native_owner(const char *path, uid_t uid, gid_t gid)
 {
 #ifdef TEST_UNATTACHED_STAT
