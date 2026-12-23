@@ -1,5 +1,6 @@
 #include <darlingserver/guest-metadata.hpp>
 #include <cerrno>
+#include <cstdio>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -11,6 +12,14 @@ using DarlingServer::Filesystem::InstallationDeclarations;
 using DarlingServer::Filesystem::MountDomain;
 using DarlingServer::Filesystem::NativeMetadata;
 using DarlingServer::Filesystem::Object;
+
+struct pam_stat_expectation {
+    const char* path;
+    uid_t uid;
+    gid_t gid;
+    mode_t mode;
+};
+#include "pam-live-account-expectations.h"
 
 static int metadata(int fd, NativeMetadata& output)
 {
@@ -108,31 +117,45 @@ try
     if (liveInfo.mountId == upperInfo.mountId)
         return -EXDEV;
 
-    constexpr auto servicePath = "private/etc/pam.d/darling-sudo-test";
-    Object service;
-    if (int error = domain.openAt(domain.root(), servicePath, FinalSymlink::NoFollow, service))
-        return error;
-    DeclaredObject declared;
-    if (int error = mounted.lookup(service.descriptor(), mounted.snapshot(), declared))
-        return error;
-    const auto& value = declared.declaration();
-    if (declared.protectedInput() || value.path != servicePath || value.component != "accounts" ||
-        value.kind != GuestMetadataDeclaration::Kind::File || value.uid || value.gid || value.mode != 0644)
+    constexpr size_t expectedCount = sizeof(pam_stat_expectations) / sizeof(pam_stat_expectations[0]);
+    static_assert(expectedCount == 10, "the direct PAM observer must cover all ten account declarations");
+    if (mounted.catalogCount() != 1 || native.catalogCount() != 1 ||
+        mounted.size() != expectedCount || native.size() != expectedCount)
         return -ESTALE;
+
+    const auto snapshot = mounted.snapshot();
+    for (const auto& expected : pam_stat_expectations) {
+        Object object;
+        if (int error = domain.openAt(domain.root(), expected.path, FinalSymlink::NoFollow, object))
+            return error;
+        DeclaredObject declared;
+        if (int error = mounted.lookup(object.descriptor(), snapshot, declared))
+            return error;
+        const auto& value = declared.declaration();
+        const auto kind = S_ISDIR(expected.mode) ? GuestMetadataDeclaration::Kind::Directory
+                                               : GuestMetadataDeclaration::Kind::File;
+        if (declared.protectedInput() || value.path != expected.path || value.component != "accounts" ||
+            value.kind != kind || value.uid != expected.uid || value.gid != expected.gid ||
+            value.mode != (expected.mode & 07777))
+            return -ESTALE;
+
+        DeclaredObject upperObject, unexpected;
+        if (int error = native.bind(expected.path, upperObject))
+            return error;
+        const int result = mounted.lookup(upperObject.object().descriptor(), snapshot, unexpected);
+        if (result != -ENOENT)
+            return result ? result : -ESTALE;
+    }
 
     Object control;
     if (int error = domain.openAt(domain.root(), controlPath, FinalSymlink::NoFollow, control))
         return error;
     DeclaredObject unused;
-    int result = mounted.lookup(control.descriptor(), mounted.snapshot(), unused);
+    const int result = mounted.lookup(control.descriptor(), snapshot, unused);
     if (result != -ENOENT)
         return result ? result : -ESTALE;
-
-    DeclaredObject upperObject;
-    if (int error = native.bind(servicePath, upperObject))
-        return error;
-    result = mounted.lookup(upperObject.object().descriptor(), mounted.snapshot(), unused);
-    return result == -ENOENT ? 0 : result ? result : -ESTALE;
+    std::printf("PAM_LIVE_CATALOG rows=%zu upper_refusals=%zu unlisted_refusals=1\n", expectedCount, expectedCount);
+    return 0;
 }
 catch (const std::bad_alloc&)
 {

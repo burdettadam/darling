@@ -94,13 +94,16 @@ def stat_probe_manifest():
     return manifest
 
 
-def stat_probe_header():
-    entries = direct_stat_rows(stat_probe_manifest())
+def ownership_rows_header(entries, path_prefix):
     lines = ['static const struct pam_stat_expectation pam_stat_expectations[] = {']
     for name, uid, gid, mode in entries:
-        lines.append(f'    {{"/{PAM_STAT_ROOT}{name}", {uid}, {gid}, 0{mode:o}}},')
+        lines.append(f'    {{"{path_prefix}{name[1:]}", {uid}, {gid}, 0{mode:o}}},')
     lines.append('};')
     return ('\n'.join(lines) + '\n').encode('ascii')
+
+
+def stat_probe_header():
+    return ownership_rows_header(direct_stat_rows(stat_probe_manifest()), f'/{PAM_STAT_ROOT}/')
 
 
 def write_stat_probe_header(path):
@@ -200,9 +203,14 @@ def native_owner_correlation(expected, observed, summary):
 
 def main():
     if len(sys.argv) != 3:
-        print('Usage: pam_fixture_metadata.py EXPECTED OBSERVED', file=sys.stderr)
+        print('Usage: pam_fixture_metadata.py EXPECTED OBSERVED | --write-live-account-header OUTPUT', file=sys.stderr)
         return 2
     try:
+        if sys.argv[1] == '--write-live-account-header':
+            rows = guest_rows(stat_probe_manifest(), include_sudo_service=True)
+            with Path(sys.argv[2]).open('xb') as stream:
+                stream.write(ownership_rows_header(rows, ''))
+            return 0
         differences = metadata_differences(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]).read_bytes())
     except OSError:
         print('Guest metadata comparison unavailable', file=sys.stderr)
