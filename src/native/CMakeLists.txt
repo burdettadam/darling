@@ -22,6 +22,17 @@ if (TARGET darling-m68k-elf AND DARLING_PPC)
 	wrap_elf(darling-m68k $<TARGET_FILE:darling-m68k-elf>)
 endif()
 
+# Code signing tools can delegate generic ASN.1 lengths to the host library.
+# The codec remains standalone for hosts without libtasn1 or non-LP64 guests.
+if (COMPONENT_cli)
+	find_library(ENTITLEMENTS_TASN1_LIBRARY NAMES tasn1 libtasn1.so.6)
+	if (ENTITLEMENTS_TASN1_LIBRARY)
+		set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli")
+		wrap_elf(entitlements_tasn1 "${ENTITLEMENTS_TASN1_LIBRARY}" OPTIONAL darling_entitlements_tasn1_available)
+		set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "core")
+	endif ()
+endif ()
+
 if (COMPONENT_gui)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "gui")
 
