@@ -3,7 +3,9 @@
  * cc -O2 -std=c11 tests/src/qd_region_math_host.c -ldl -pthread -o /tmp/qd-region-math
  * /tmp/qd-region-math
  */
+#if !defined(__APPLE__)
 #define QD_REGION_CAIRO_PATH "libcairo.so.2"
+#endif
 #include "../../src/frameworks/ApplicationServices/QD/src/QDRegionMath.h"
 #include <assert.h>
 #include <string.h>

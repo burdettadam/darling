@@ -1,7 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
  * cc -O2 -std=c11 tests/src/qd_raster_host.c -ldl -pthread -o /tmp/qd-raster
  */
+#if !defined(__APPLE__)
 #define QD_RASTER_PIXMAN_PATH "libpixman-1.so.0"
+#endif
 #include "../../src/frameworks/ApplicationServices/QD/src/QDRasterBackend.h"
 #include <assert.h>
 #include <stdio.h>
@@ -12,6 +14,13 @@ int main(void) {
 #if QD_RASTER_NATIVE
 	pthread_once(&qd_pixman_once,qd_bind_pixman);
 	assert(qd_pixman_fill && qd_pixman_blt); // do not silently qualify a fallback
+	// Check that the installed direct ABI accepts an aligned native fill and blit,
+	// rather than merely returning non-null function pointers.
+	uint32_t native_src[4] = {0}, native_dst[4] = {0};
+	assert(qd_pixman_fill(native_src, 2, 32, 0, 0, 2, 2, 0x11223344));
+	for (size_t i=0;i<4;++i) assert(native_src[i]==0x11223344);
+	assert(qd_pixman_blt(native_src,native_dst,2,2,32,32,0,0,0,0,2,2));
+	assert(!memcmp(native_src,native_dst,sizeof(native_src)));
 #endif
 	uint32_t source[512], dst[512], expected[512];
 	for (unsigned bytes=1;bytes<=4;bytes*=2) {

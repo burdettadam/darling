@@ -1057,21 +1057,42 @@ def server_build_notes(work, build_phase):
         return []
     try:
         # Only the digest is sealed. Never copy cache values into the report.
-        entries = [line for line in (work / SERVER_CACHE).read_bytes().splitlines()
-                   if line.startswith(b"DARLING_COMPOSEFS_INSTALLATION_ROOT:")]
+        entries = (work / SERVER_CACHE).read_bytes().splitlines()
     except OSError:
         return []
-    key = b"DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH="
-    if len(entries) != 1 or not entries[0].startswith(key):
-        return []
-    value = entries[0][len(key):]
-    if not value:
-        return ["The CLI build left the Composefs installation root unset. "
-                "Indexed overlay ownership checks do not exercise Composefs startup."]
-    if value.startswith(b"/"):
-        return ["The CLI build configured a Composefs installation root. "
-                "Runtime selection still requires independent evidence."]
-    return []
+
+    def cache_value(name, kind):
+        prefix = name + b":"
+        key = prefix + kind + b"="
+        matches = [line for line in entries if line.startswith(prefix)]
+        if len(matches) == 1 and matches[0].startswith(key):
+            return matches[0][len(key):]
+        return None
+
+    notes = []
+    composefs = cache_value(b"DARLING_COMPOSEFS_INSTALLATION_ROOT", b"PATH")
+    if composefs == b"":
+        notes.append("The CLI build left the Composefs installation root unset. "
+                     "Indexed overlay ownership checks do not exercise Composefs startup.")
+    elif composefs and composefs.startswith(b"/"):
+        notes.append("The CLI build configured a Composefs installation root. "
+                     "Runtime selection still requires independent evidence.")
+
+    root = cache_value(b"DARLING_LEGACY_GENERATION_ROOT", b"STRING")
+    generation = cache_value(b"DARLING_LEGACY_GENERATION_ID", b"STRING")
+    manifest = cache_value(b"DARLING_LEGACY_MANIFEST_SHA256", b"STRING")
+    managed_stat = cache_value(b"DARLING_MANAGED_PATH_STAT", b"BOOL")
+    if root == generation == manifest == b"":
+        notes.append("The CLI build left the protected legacy generation unset. "
+                     "Indexed overlay ownership checks do not exercise protected legacy guest stat.")
+    elif (composefs == b"" and managed_stat == b"ON" and root and
+          re.fullmatch(rb"/[-A-Za-z0-9_./+]+", root) and
+          all(part not in (b"", b".", b"..") for part in root[1:].split(b"/")) and
+          generation and re.fullmatch(rb"[0-9a-f]{32}", generation) and
+          manifest and re.fullmatch(rb"[0-9a-f]{64}", manifest) and manifest != b"0" * 64):
+        notes.append("The CLI build configured a protected legacy generation with managed stat. "
+                     "Runtime selection still requires independent evidence.")
+    return notes
 
 
 def entry_diagnostics(work, gates):
