@@ -373,6 +373,24 @@ class PrefixInstallation(unittest.TestCase):
         self.assertNotIn('xattrs_sha256', output)
         self.assertNotIn('inode', output)
 
+    def test_shutdown_verification_keeps_installer_stdout_json_only(self):
+        # Run a harmless stand-in child using the real check_runner stream routing.
+        probe = self.work / 'runtime-stopped.py'
+        probe.write_text('print("Verified Darling shutdown")\n')
+        with mock.patch.dict(os.environ, {'GITHUB_ACTIONS': 'true', 'RUNNER_ENVIRONMENT': 'github-hosted',
+                'GITHUB_REPOSITORY': 'burdettadam/darling', 'RUNNER_TEMP': str(self.work.parent)}), \
+                mock.patch.object(os, 'geteuid', return_value=0), \
+                mock.patch.object(engine, '__file__', str(self.work / 'delivery-transaction.py')), \
+                (self.work / 'diagnostic').open('w+') as diagnostic, \
+                mock.patch.object(sys, 'stderr', diagnostic):
+            args = (self.work, Path('/usr/libexec/darling'), Path('/usr/bin/darling'))
+            engine.check_runner(*args)
+            diagnostic.seek(0)
+            self.assertEqual(diagnostic.read(), 'Verified Darling shutdown\n')
+            probe.write_text('raise SystemExit(1)\n')
+            with self.assertRaises(subprocess.CalledProcessError):
+                engine.check_runner(*args)
+
     def test_guest_owner_mismatch_can_be_reproduced_from_native_install_receipt(self):
         # Reproduce the observed owner projection failure without starting a
         # guest or changing the fixture's ownership.

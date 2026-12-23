@@ -39,6 +39,7 @@ timeout() {
     [[ $# == 5 && $1 == -s && $2 == KILL && $3 == 30 && $4 == "$launcher" && $5 == shutdown ]] || return 96
     shutdown_calls=$((shutdown_calls + 1))
     printf 'shutdown:%s\n' "$shutdown_calls" >>"$CONTROL_TRACE"
+    if [[ $CONTROL_CASE == cleanup-stop-failure ]]; then return 17; fi
     if [[ $CONTROL_CASE == failed-stop-retry && $shutdown_calls == 1 ]]; then return 17; fi
 }
 assert_stopped() {
@@ -174,7 +175,9 @@ def check_case(bash, functions, root, case, changes):
     assert events.count("startup") == 1, (diagnostic, events)
     assert sum(event.startswith("shutdown:") for event in events) == expected["shutdowns"], (diagnostic, events)
     assert sum(event.startswith("stopped-check:") for event in events) == expected["stopped_checks"], (diagnostic, events)
-    if case == "failed-initialize":
+    if case == "cleanup-stop-failure":
+        assert events[-2:] == ["shutdown:1", "stopped-check:1"] and "pam-verify" not in events, events
+    elif case == "failed-initialize":
         assert "pam-verify" not in events and events[-2:] == ["account-restore", "policy-restore"], events
     else:
         assert events[-3:] == ["pam-verify", "account-restore", "policy-restore"], (diagnostic, events)
@@ -196,6 +199,9 @@ def main():
     functions = functions_from(args.runner_script)
     cases = {
         "success": {},
+        "cleanup-stop-failure": {"exit": 1, "runtime": "1", "pam": "blocked",
+            "accounts_restored": False, "policy_restored": False,
+            "stopped_output": False, "policy_output": False},
         "failed-stop-retry": {"exit": 1, "runtime": "1", "shutdowns": 2, "stop_status": "17",
             "stopped_output": False, "policy_output": False},
         "failed-survivor-retry": {"exit": 1, "runtime": "1", "shutdowns": 2, "stopped_checks": 2,

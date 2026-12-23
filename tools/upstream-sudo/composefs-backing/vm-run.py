@@ -47,6 +47,8 @@ COMBINED_HANDOFF_SOURCE = '.github/workflows/ci-combined-selected-vm.yaml'
 SERVER_HANDOFF_TOOL = 'tools/upstream-sudo/ci-server-handoff.py'
 SELECTED_ROUTE_TOOL = 'tools/upstream-sudo/ci-selected-route.py'
 SELECTED_ROUTE_TEST = 'tools/upstream-sudo/tests/selected-route.py'
+PRODUCER_JOIN_TOOL = 'tools/upstream-sudo/ci-wait-producers.py'
+PRODUCER_JOIN_TEST = 'tools/upstream-sudo/tests/wait-producers.py'
 KVM_READY_HELPER = 'tools/upstream-sudo/ci-kvm-ready.sh'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
@@ -212,7 +214,7 @@ def source_names(authority=False, *, server_startup=False, initial_macho=False, 
                                 (MANAGED_EXEC_WORKFLOW_SOURCE, KVM_READY_HELPER,
                                  SELECTED_HANDOFF_SOURCE, SELECTED_HANDOFF_TOOL,
                                  COMBINED_HANDOFF_SOURCE, SERVER_HANDOFF_TOOL,
-                                 SELECTED_ROUTE_TOOL, SELECTED_ROUTE_TEST) +
+                                 SELECTED_ROUTE_TOOL, SELECTED_ROUTE_TEST, PRODUCER_JOIN_TOOL, PRODUCER_JOIN_TEST) +
                                 (RETAINED_MEMORY_SOURCES if retained_memory else ()))))
     if server_startup:
         return SERVER_STARTUP_SOURCE_NAMES

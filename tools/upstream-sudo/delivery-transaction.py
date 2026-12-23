@@ -429,8 +429,9 @@ def check_runner(work, runtime, launcher):
     temporary = Path(os.environ.get('RUNNER_TEMP', '/nonexistent')).resolve()
     if temporary not in work.parents:
         raise ValueError('The experiment must be inside RUNNER_TEMP')
+    # Callers capture stdout as a single JSON receipt, including PAM installation.
     subprocess.run([sys.executable, str(Path(__file__).with_name('runtime-stopped.py')),
-                    str(runtime), str(launcher)], check=True)
+                    str(runtime), str(launcher)], check=True, stdout=sys.stderr)
 
 
 def main():

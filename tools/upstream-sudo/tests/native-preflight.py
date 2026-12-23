@@ -29,7 +29,7 @@ class Preflight(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
             self.assertEqual(sum(map(len, preflight.groups("before", root).values())), 5)
-            self.assertEqual(sum(map(len, preflight.groups("after", root).values())), 7)
+            self.assertEqual(sum(map(len, preflight.groups("after", root).values())), 8)
             self.assertEqual(preflight.groups("before", root)["package-isolation"][1][-1],
                              str(root.with_name(root.name + "-isolation")))
 
@@ -45,6 +45,22 @@ class Preflight(unittest.TestCase):
             }, 2, root / "work", root, output)
             self.assertFalse(passed)
             self.assertEqual(set(output.read_text().splitlines()), {"package_isolation=failure", "boundary=success"})
+
+    def test_after_phase_isolates_failures_and_preserves_workflow_summary(self):
+        for failure in ("ledger", "ownership", "direct-runner", "pam-install", None):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as scratch:
+                root = Path(scratch)
+                groups = preflight.groups("after", root)
+                self.assertEqual(groups["direct-runner"][0][-1], "tools/upstream-sudo/tests/direct-runner.py")
+                selected = {name: [[sys.executable, "-c", "raise SystemExit(7)" if name == failure
+                                    else "pass"]] for name in groups}
+                output = root / "results"
+                _, passed = preflight.run_batch(selected, 2, root / "work", root, output)
+                self.assertEqual(passed, failure is None)
+                results = {name.replace("-", "_"): "failure" if name == failure else "success"
+                           for name in groups}
+                results["acceptance"] = "success" if failure in (None, "ownership") else "failure"
+                self.assertEqual(dict(line.split("=") for line in output.read_text().splitlines()), results)
 
     def test_success(self):
         with tempfile.TemporaryDirectory() as scratch:

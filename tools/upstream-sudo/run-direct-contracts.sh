@@ -116,8 +116,12 @@ cleanup() {
         cat "$work/logs/shutdown.log"
     fi
     assert_stopped || survivors=$?
+    # A snapshot is only half the check. If cleanup cannot verify it,
+    # preserve a blocked result even when the snapshot succeeded.
+    if $pam_inputs_recorded; then pam_inputs_status=blocked; fi
     if (( shutdown == 0 && survivors == 0 )); then
         if $pam_inputs_recorded; then
+            pam_inputs_status=0
             pam_inputs verify --receipt "$work/results/pam-inputs-before.json" \
                 >"$work/results/pam-inputs-after.json" 2>"$work/logs/pam-inputs-after.log" || pam_inputs_status=$?
             cat "$work/logs/pam-inputs-after.log"

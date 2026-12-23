@@ -29,12 +29,14 @@ def groups(phase, work, isolation_work=None):
     if phase == "after":
         return {
             "ownership": [command(120, root + "ownership-persistence/tests.py")],
-            "acceptance": [command(90, root + "tests/acceptance.py"),
-                           command(30, root + "tests/credential-entry-metadata.py"),
-                           command(60, root + "tests/pam-policy.py"),
-                           command(90, root + "pam-contracts/test-inputs.py"),
-                           command(90, root + "pam-contracts/test-install.py"),
-                           command(30, "tools/host-llvm-toolchain/test-qualify-built-archives.py")],
+            # Independent suites get separate results even if the ledger fails.
+            "ledger": [command(90, root + "tests/acceptance.py")],
+            "entry": [command(30, root + "tests/credential-entry-metadata.py")],
+            "direct-runner": [command(30, root + "tests/direct-runner.py")],
+            "pam-policy": [command(60, root + "tests/pam-policy.py")],
+            "pam-inputs": [command(90, root + "pam-contracts/test-inputs.py")],
+            "pam-install": [command(90, root + "pam-contracts/test-install.py")],
+            "llvm-archives": [command(30, "tools/host-llvm-toolchain/test-qualify-built-archives.py")],
         }
     raise ValueError("unknown phase")
 
@@ -75,6 +77,11 @@ def run_batch(selected, workers, work, cwd, output_path=None):
                 print(log.read_bytes()[-32768:].decode("utf-8", errors="replace"), flush=True)
             finally:
                 print(f"::{token}::", flush=True)
+    # Preserve the workflow's aggregate. Ownership has its own result.
+    if output_path is not None and "ledger" in selected:
+        accepted = all(status == 0 for name, status, _, _ in results if name != "ownership")
+        with output_path.open("a") as outputs:
+            print("acceptance=" + ("success" if accepted else "failure"), file=outputs)
     print(f"CI_NATIVE_BATCH workers={workers} seconds={elapsed:.3f} "
           f"passed={sum(status == 0 for _,status,_,_ in results)}/{len(results)}", flush=True)
     return elapsed, all(status == 0 for _, status, _, _ in results)

@@ -68,6 +68,32 @@ class LedgerControls(unittest.TestCase):
         (self.work / "results/runtime-inputs.sha256").write_text(ledger.digest(path) + "  receipt\n")
         return path
 
+    def test_entry_diagnostics_require_matching_sealed_observations(self):
+        groups = {"status": "failed", "phase_seal_sha256": "a" * 64}
+        gates = {"Supplementary groups": groups,
+                 "Credential fork and exec transition boundaries": dict(groups, status="not_run")}
+        results = self.work / "privilege-contracts/results"
+        results.mkdir(parents=True)
+        metadata = results / "credential-entry-metadata.json"
+        metadata.write_text(json.dumps(dict(complete_match=True, qualifies_credential_entry=False)))
+        root = ET.Element("testsuite")
+        for lane, uid, gid in (("normal", 9, 8), ("setuid", 0, 8), ("setgid", 9, 0), ("setid", 0, 0)):
+            case = ET.SubElement(root, "testcase", name="guest-groups." + lane)
+            output = ET.SubElement(case, "system-out")
+            output.text = f"Group lane: expected=9:{uid}/8:{gid} observed=9:9/8:8"
+        xml = results / "groups.xml"
+        ET.ElementTree(root).write(xml)
+        self.assertEqual(len(ledger.entry_diagnostics(self.work, gates)), 1)
+        output.text = output.text.replace("observed=9:9/8:8", "observed=9:0/8:0")
+        ET.ElementTree(root).write(xml)
+        self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
+        metadata.write_text("bad")
+        for suffix, value in (("-build", "0"), ("", "1")):
+            (self.work / f"results/credential-fork-boundary{suffix}.status").write_text(value)
+        self.assertIn("separate fork probe failed", ledger.entry_diagnostics(self.work, gates)[0])
+        del gates["Credential fork and exec transition boundaries"]["phase_seal_sha256"]
+        self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
+
     def test_complete_gate_passes(self):
         self.assertEqual(self.gate()["status"], "passed")
         self.assertEqual(self.gate()["tests"], 2)
@@ -590,6 +616,29 @@ class LedgerControls(unittest.TestCase):
         gate = next(row for row in report['gates'] if row['gate'] == 'Direct sudo and policy')
         self.assertEqual(gate['status'], 'passed', gate)
         self.assertEqual(report['conclusion'], 'NOT_QUALIFIED')
+
+    def test_server_profile_requires_sealed_unambiguous_build_cache(self):
+        receipt = self.make_receipt()
+        key = 'DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH='
+        outputs = {'runtime-inputs.json': receipt.read_text(),
+                   'results/runtime-inputs.sha256': (self.work / 'results/runtime-inputs.sha256').read_text(),
+                   ledger.SERVER_CACHE: key + '\n'}
+        receipt.unlink()
+        (self.work / 'results/runtime-inputs.sha256').unlink()
+        result = self.run_phase(phase='build', outputs=outputs)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("unset", ledger.server_build_notes(self.work, self.phase("build"))[0])
+        cache = self.work / ledger.SERVER_CACHE
+        cache.write_text(key + "/private/build-path\n")
+        self.assertEqual(self.phase("build")["status"], "failed")
+        self.assertEqual(ledger.server_build_notes(self.work, self.phase("build")), [])
+        passed = {"status": "passed"}
+        notes = ledger.server_build_notes(self.work, passed)
+        self.assertIn("configured", notes[0])
+        self.assertNotIn("build-path", notes[0])
+        for content in ("", key + "relative", key + "\n" + key, key.replace(":PATH", ":STRING")):
+            cache.write_text(content)
+            self.assertEqual(ledger.server_build_notes(self.work, passed), [])
 
     def test_build_phase_creates_and_seals_new_runtime_receipt(self):
         receipt = self.make_receipt()

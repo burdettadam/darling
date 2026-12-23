@@ -405,8 +405,9 @@ PHASE_FOR_STATUS = {
     "delivery-runtime": "delivery-runtime", "delivery-restoration": "delivery-runtime",
     "package-lifecycle": "packages",
 }
+SERVER_CACHE = "darling-build/CMakeCache.txt"
 PHASE_EXTRA_OUTPUTS = {
-    "build": ("runtime-inputs.json", "results/runtime-inputs.sha256",
+    "build": (SERVER_CACHE, "runtime-inputs.json", "results/runtime-inputs.sha256",
         "sudo-build/build-configuration.json", "sudo-build/input-manifest.json",
         "sudo-build/config.h", "sudo-build/signing-manifest.json"),
     "system": ("logs/delivery-inventory.json", "logs/delivery-files.json",
@@ -838,7 +839,7 @@ def guest_stat_evidence(work):
         try:
             native = json.loads((work / 'direct-contracts/logs/pam-account-native-metadata.json').read_text())
             correlation = metadata.native_owner_correlation(wanted, actual, native)
-            if correlation is not None:
+            if correlation is not None and correlation[0]:
                 mismatched, matched = correlation
                 message += f'; {matched}/{mismatched} guest owner mismatches match installed native owners'
         except (OSError, ValueError, TypeError):
@@ -1036,6 +1037,69 @@ def lifecycle_evidence(work, source_sha, run_id, receipt_hash):
     return checksums
 
 
+def server_build_notes(work, build_phase):
+    """The indexed overlay receipt alone cannot identify the executable startup path."""
+    if build_phase.get("status") != "passed":
+        return []
+    try:
+        # Only the digest is sealed. Never copy cache values into the report.
+        entries = [line for line in (work / SERVER_CACHE).read_bytes().splitlines()
+                   if line.startswith(b"DARLING_COMPOSEFS_INSTALLATION_ROOT:")]
+    except OSError:
+        return []
+    key = b"DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH="
+    if len(entries) != 1 or not entries[0].startswith(key):
+        return []
+    value = entries[0][len(key):]
+    if not value:
+        return ["The CLI build left the Composefs installation root unset. "
+                "Indexed overlay ownership checks do not exercise Composefs startup."]
+    if value.startswith(b"/"):
+        return ["The CLI build configured a Composefs installation root. "
+                "Runtime selection still requires independent evidence."]
+    return []
+
+
+def entry_diagnostics(work, gates):
+    """Summarize sealed observations without changing any gate or printing guest text."""
+    notes = []
+    groups = gates["Supplementary groups"]
+    if groups["status"] == "failed" and groups.get("phase_seal_sha256"):
+        results = work / "privilege-contracts/results"
+        try:
+            metadata = json.loads((results / "credential-entry-metadata.json").read_text())
+            cases, _ = junit_cases(ET.parse(results / "groups.xml").getroot())
+            rows = {}
+            for case in cases:
+                matches = re.findall(r"^Group lane: expected=(\d+:\d+/\d+:\d+) observed=(\d+:\d+/\d+:\d+)$",
+                                     case.findtext("system-out") or "", re.MULTILINE)
+                if len(matches) == 1:
+                    rows[case.get("name")] = matches[0]
+            baseline, actual = rows["guest-groups.normal"]
+            uid, gid = baseline.split("/")
+            real_uid, real_gid = uid.split(":")[0], gid.split(":")[0]
+            targets = (f"{real_uid}:0/{gid}", f"{uid}/{real_gid}:0", f"{real_uid}:0/{real_gid}:0")
+            if (metadata["complete_match"] is True and metadata["qualifies_credential_entry"] is False
+                    and len(cases) == 4 and actual == baseline == f"{real_uid}:{real_uid}/{real_gid}:{real_gid}"
+                    and int(real_uid) and int(real_gid)
+                    and all(rows["guest-groups." + lane] == (target, baseline)
+                            for lane, target in zip(("setuid", "setgid", "setid"), targets))):
+                notes.append("Guest stat matched the credential fixtures. All three set-ID group tests "
+                             "observed the ordinary caller's IDs at entry.")
+        except (OSError, ValueError, TypeError, KeyError, ET.ParseError):
+            pass
+    boundary = gates["Credential fork and exec transition boundaries"]
+    if boundary["status"] == "not_run" and boundary.get("phase_seal_sha256"):
+        try:
+            status = (work / "results/credential-fork-boundary.status").read_text().strip()
+            built = (work / "results/credential-fork-boundary-build.status").read_text().strip()
+            if built == "0" and re.fullmatch("[1-9][0-9]{0,2}", status):
+                notes.append("The separate fork probe failed. The combined fork and exec suite has no result.")
+        except (OSError, ValueError):
+            pass
+    return notes
+
+
 def collect(work, source_sha, run_id):
     receipt = source_receipt(work, source_sha)
     phases = {phase: inspect_phase(work, phase, source_sha, run_id, receipt.get("sha256"))
@@ -1117,6 +1181,7 @@ def collect(work, source_sha, run_id):
             normal['problems'].append(str(error))
     complete = receipt["status"] == "passed" and all(g["status"] == "passed" for g in gates)
     return {"format": 1, "source": source_sha, "run_id": run_id, "sudo_source": SUDO_COMMIT,
+            "diagnostics": server_build_notes(work, phases["build"]) + entry_diagnostics(work, by_name),
             "declared_scope": {"guest_architecture": "x86_64", "launcher_mode_target": "Root",
                 "other_launcher_modes": "not_evaluated_by_this_workflow"},
             "receipt": receipt, "phases": phases, "gates": gates,
@@ -1135,6 +1200,8 @@ def markdown(report):
     for gate in report["gates"]:
         lines.append(f"| {gate['milestone']} | {gate['gate']} | "
                      f"{gate['status'].upper().replace('_', ' ')} | {gate['tests']} | {gate.get('skipped', '—')} |")
+    for note in report.get("diagnostics", []):
+        lines.extend(["", note])
     if report["receipt"]["status"] != "passed":
         lines += ["", "Source/runtime receipt failed validation."]
     lines += ["", "Missing, skipped, malformed or incomplete results cannot pass. "
