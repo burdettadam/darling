@@ -4,6 +4,9 @@
 #include <iostream>
 #include <map>
 #include <vector>
+#include <iterator>
+#include <stdexcept>
+#include "../../../include/darling/resource_fork_view.h"
 
 void Resources::addResources(const Resources& res)
 {
@@ -114,49 +117,26 @@ void Resources::writeFork(std::ostream& out) const
 
 Resources::Resources(std::istream &in)
 {
-    std::streampos start = in.tellg();
-    int resdataOffset = longword(in);
-    int resmapOffset = longword(in);
-
-    in.seekg(start + std::streampos(resmapOffset + 16 + 4 + 2 + 2));
-    int typeListOffset = word(in);
-    int nameListOffset = word(in);
-    int nTypes = (word(in) + 1) & 0xFFFF;
-
-    for(int i = 0; i < nTypes; i++)
+    std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    darling_resource_fork::ForkView fork;
+    if (!fork.open(bytes.data(), bytes.size()))
+        throw std::runtime_error("Invalid resource fork header");
+    for (size_t i = 0; i < fork.typeCount; ++i)
     {
-        in.seekg(start + std::streampos(resmapOffset + typeListOffset + 2 + i * 8));
-        std::string type = ostype(in);
-        int nRes = (word(in) + 1) & 0xFFFF;
-        int refListOffset = word(in);
-
-        for(int j = 0; j < nRes; j++)
+        darling_resource_fork::TypeView type;
+        if (!fork.type(i, type))
+            throw std::runtime_error("Invalid resource fork type");
+        char code[4] = { char(type.type >> 24), char(type.type >> 16), char(type.type >> 8), char(type.type) };
+        for (size_t j = 0; j < type.count; ++j)
         {
-            in.seekg(start + std::streampos(resmapOffset + typeListOffset + refListOffset + j * 12));
-            int id = (short) word(in);
-            int nameOffset = word(in);
-            int attr = byte(in);
-            int off1 = byte(in);
-            int off2 = byte(in);
-            int off3 = byte(in);
-            int offset = (off1 << 16) | (off2 << 8) | off3;
+            darling_resource_fork::ResourceView res;
+            if (!fork.resource(type, j, res))
+                throw std::runtime_error("Invalid resource fork reference");
             std::string name;
-            if(nameOffset != 0xFFFF)
-            {
-                in.seekg(start + std::streampos(resmapOffset + nameListOffset + nameOffset));
-                int nameLen = byte(in);
-                char buf[256];
-                in.read(buf, nameLen);
-                name = std::string(buf, nameLen);
-            }
-
-            in.seekg(start + std::streampos(resdataOffset + offset));
-            int size = longword(in);
-            std::vector<char> tmp(size);
-            in.read(tmp.data(), size);
-            std::string data(tmp.data(), size);
-
-            addResource(Resource(type, id, data, name, attr));
+            if (res.name)
+                name.assign(reinterpret_cast<const char*>(res.name), res.nameLength);
+            std::string data(reinterpret_cast<const char*>(res.data), res.dataLength);
+            addResource(Resource(std::string(code, 4), res.id, data, name, res.attributes));
         }
     }
 }
