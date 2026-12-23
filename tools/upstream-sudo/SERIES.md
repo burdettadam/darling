@@ -570,3 +570,30 @@ and production guest registration are not yet enabled.
 The complete local native component driver also passed 103 record checks,
 2 account, 1 separate resume, 188 actual-native authority and 30 accumulated
 path-bound controls without changing the authority implementation.
+
+[Host run 264](https://github.com/burdettadam/darling/actions/runs/51415505816)
+passed both the ordinary sudo-host lane and the separate writable ownership
+authority lane (103 record, 2 account, 1 resume, 188 actual-native authority and
+30 accumulated path controls).
+
+### Native installed-prefix envelope bridge
+
+The ordinary envelope producer could copy only an ordinary-UID installation,
+while the native publisher requires a root-controlled complete stage. The new
+explicit native-installed-prefix copy validates actual native root context,
+protected code, source, author/plan and stage ancestry, same-owner/mount
+objects, and whole authored graph, payload and alias checks. It copies
+independent private objects and never publishes or selects the generation.
+Native writable source data/parents fail before traversal. The only exception
+is a root-owned mode-1777 explicitly authored sticky empty leaf with no
+declared descendants and no observed children (no child is opened); it is
+copied as a private directory. This covers the existing authored temporary
+directory leaves while retaining the stricter public runtime projection.
+
+Four ordinary controls and eight installed-image coverage controls passed
+locally. The public hosted native fixture copies the protected installed
+prefix, checks writable backing/plan, nonempty sticky leaf and changed payload
+refusals, and invokes the actual production publisher on the complete stage.
+This is not the full installed CLI, a selected generation, or a credential
+grant. The updated installed coverage diagnostic separates sticky empty
+staging leaves from public projection mismatches and other writable blockers.

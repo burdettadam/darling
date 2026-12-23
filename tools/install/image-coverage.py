@@ -90,6 +90,18 @@ def compare(entries, rows, plan, manifest_digest, components):
              'missing_declared_ancestors': summary(missing_parents),
              'type_mismatch': summary(wrong_type), 'link_target_mismatch': summary(wrong_target),
              'external_regular_links': summary(external_links)}
+    # Private native staging and a public runtime projection are distinct.
+    # Only an explicitly authored empty sticky leaf can be copied as a
+    # private directory without traversing writable native contents.
+    authored_empty = envelope.authored_empty_sticky_leaves(entries)
+    physical_parents = {p.rsplit('/', 1)[0] for p in paths if '/' in p}
+    native_writable = {p for p in paths if rows[p]['type'] != 'symlink' and rows[p]['native'][2] & 0o022}
+    isolated_sticky_leaves = {p for p in native_writable & authored_empty
+                              if rows[p]['type'] == 'directory' and stat.S_IMODE(rows[p]['native'][2]) == 0o1777
+                              and p not in physical_parents}
+    native_stage_blockers = native_writable - isolated_sticky_leaves
+    if rows['']['native'][2] & 0o022:
+        native_stage_blockers.add('.')
     protected_only = {p for p, entry in entries.items() if not public_mode(entry)}
     native_mismatch = {p for p in common - wrong_type if not native_projection_mode(entries[p], rows[p])}
     root_projection_mode = (plan is not None and
@@ -109,6 +121,8 @@ def compare(entries, rows, plan, manifest_digest, components):
             'largest_private_subtrees': by_tree(sorted(protected_only)),
             'private_or_partial_execute_declarations': summary(protected_only),
             'native_public_mode_mismatches': summary(native_mismatch),
+            'native_stage_writable_blockers': summary(native_stage_blockers),
+            'native_stage_empty_sticky_leaves': summary(isolated_sticky_leaves),
             'root_public_mode_candidate': root_projection_mode,
             'structural_candidate_only': structural,
             'public_projection_structural_candidate_only': (structural and root_projection_mode and

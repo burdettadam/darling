@@ -389,6 +389,9 @@ if (Python3_Interpreter_FOUND)
 	add_test(NAME cli_image_coverage
 		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/image-coverage.py)
 	set_tests_properties(cli_image_coverage PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME native_prefix_envelope_control
+		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/native-prefix-envelope.py)
+	set_tests_properties(native_prefix_envelope_control PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME native_image_publication_control
 		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tools/upstream-sudo/image-generation-native/tests.py)
 	set_tests_properties(native_image_publication_control PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")

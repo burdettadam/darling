@@ -116,6 +116,21 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'digest mismatch'):
             self.inspect()
 
+    def test_native_stage_and_public_projection_have_different_sticky_leaf_requirements(self):
+        sticky = self.tree / 'tmp'
+        sticky.mkdir(mode=0o755)
+        sticky.chmod(0o1777)
+        self.entries.append(entry('tmp', 'directory', '1777'))
+        self.write_catalog()
+        report = self.inspect()
+        self.assertEqual(report['native_stage_empty_sticky_leaves']['sample'], ['tmp'])
+        self.assertEqual(report['native_stage_writable_blockers']['count'], 0)
+        self.assertFalse(report['public_projection_structural_candidate_only'])
+        (sticky / 'unknown').write_bytes(b'extra')
+        report = self.inspect()
+        self.assertEqual(report['native_stage_writable_blockers']['sample'], ['tmp'])
+        self.assertEqual(report['native_stage_empty_sticky_leaves']['count'], 0)
+
     def test_plan_must_bind_observed_catalog(self):
         self.write_catalog()
         self.plan['declarations_sha256'] = '0' * 64

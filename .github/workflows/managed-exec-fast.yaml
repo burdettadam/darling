@@ -69,6 +69,7 @@ jobs:
           bash src/external/darlingserver/tests/run-host.sh prefix_setup
           sh src/external/darlingserver/tests/run-startup-directories.sh
           python3 -I -B tests/image-coverage.py
+          python3 -I -B tests/native-prefix-envelope.py
           # Independent persistent-record and execution-lifecycle host controls.
           sh src/external/darlingserver/tests/run-filesystem-records.sh
           sh src/external/darlingserver/tests/run-guest-metadata.sh c++ cmake native
@@ -135,3 +136,37 @@ jobs:
           git submodule update --init --depth 1 -- src/external/darlingserver
           sh src/external/darlingserver/tests/run-filesystem-authority.sh
           echo "Ordinary native record and authority tests. No protected writer or guest authorization." >> "$GITHUB_STEP_SUMMARY"
+
+  native-prefix-envelope:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[ci native-prefix-envelope]')
+    environment: ci-approval
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      group: native-prefix-envelope-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Exercise actual protected native installation staging and publication
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I -B tests/native-prefix-envelope.py
+          native=$(sudo -n mktemp -d /root/darling-native-prefix.XXXXXXXX)
+          case "$native" in /root/darling-native-prefix.????????) ;; *) exit 1 ;; esac
+          trap 'sudo -n rm -rf -- "$native"' EXIT
+          sudo -n install -d -o 0 -g 0 -m 0700 "$native/fixture" "$native/program"
+          for relative in tools/install/complete-image-envelope.py tools/install/publish-image-generation.py cmake/guest-metadata-payloads.py tests/native-prefix-envelope.py; do
+            sudo -n install -D -o 0 -g 0 -m 0444 "$relative" "$native/program/$relative"
+            git show "$GITHUB_SHA:$relative" | sudo -n cmp - "$native/program/$relative"
+          done
+          sudo -n timeout -s KILL 120 /usr/bin/python3 -I -B "$native/program/tests/native-prefix-envelope.py" --native-fixture "$native/fixture"
+          echo "Root-protected native installation fixture through publication. No real CLI image, startup selection or guest qualification." >> "$GITHUB_STEP_SUMMARY"
