@@ -101,7 +101,7 @@ class BuildDiagnostics(unittest.TestCase):
             '\n# Only the source worker', 1)[0]
         logs = self.path.parent / 'logs'
         logs.mkdir()
-        env = dict(os.environ, recipe=str(recipe), work=str(self.path.parent),
+        env = dict(os.environ, recipe=str(recipe), work=str(self.path.parent), mode="baseline",
                    INPUT_LOG=str(self.path))
         body = 'set -euo pipefail\nrun_logged() {' + function + (
             "\nrun_logged darling-build bash -c 'cat \"$INPUT_LOG\"; exit 17'\n")
@@ -110,6 +110,7 @@ class BuildDiagnostics(unittest.TestCase):
         self.assertEqual(outcome.returncode, 17, outcome.stderr)
         stdout = outcome.stdout.decode()
         self.assertIn('real middle failure', stdout)
+        self.assertRegex(stdout, r'CI_FULL_PHASE mode=baseline phase=darling-build seconds=\d+ status=17')
         self.assertEqual((logs / 'darling-build.log').read_bytes(), raw)
         lines = stdout.splitlines()
         start = next(i for i, line in enumerate(lines) if line.startswith('::stop-commands::'))
