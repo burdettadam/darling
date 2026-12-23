@@ -18,6 +18,7 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 
 sys.dont_write_bytecode = True
 RECIPE = Path(__file__).resolve().parents[1]
@@ -212,13 +213,10 @@ def catalog_receipt(directory):
     return result
 
 
-def stage_catalog(directory, stage, manifest):
+def write_catalog(directory, stage, entries, expected):
     """Record validated guest declarations privately, without admitting them at runtime."""
     payloads = publisher_contract().producer()
     directory.mkdir(mode=0o700)
-    entries = [{'path': item['path'], 'type': item.get('kind', 'file'), 'mode': item['mode'],
-                'uid': item['guest_uid'], 'gid': item['guest_gid']}
-               for item in sorted(manifest['files'], key=lambda item: item['path'])]
     catalog = directory / 'accounts.json'
     transaction.save(catalog, {'format': 1, 'kind': 'darling-guest-metadata-declarations',
                                'component': 'accounts', 'coverage': 'partial',
@@ -232,12 +230,19 @@ def stage_catalog(directory, stage, manifest):
     record = directory / 'payloads.manifest'
     record.chmod(0o600)
     receipt = catalog_receipt(directory)
-    expected = {item['path']: item['sha256'] for item in manifest['files']
-                if item.get('kind', 'file') == 'file'}
     actual = {item['path']: item['sha256'] for item in json_file(record, private=True)['files']}
     if count != len(expected) or actual != expected or receipt[record.name] != digest:
         raise ValueError('Account catalog does not match validated stage')
     return receipt
+
+
+def stage_catalog(directory, stage, manifest):
+    entries = [{'path': item['path'], 'type': item.get('kind', 'file'), 'mode': item['mode'],
+                'uid': item['guest_uid'], 'gid': item['guest_gid']}
+               for item in sorted(manifest['files'], key=lambda item: item['path'])]
+    expected = {item['path']: item['sha256'] for item in manifest['files']
+                if item.get('kind', 'file') == 'file'}
+    return write_catalog(directory, stage, entries, expected)
 
 
 def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_digest):
@@ -313,7 +318,7 @@ def installed_objects(prefix, plan, contract):
                 contract.same_named(parent, leaf, descriptor, before)
 
 
-def verify_installed(plan, state, prefix, journal):
+def verify_installed(plan, state, prefix, journal, *, home_scope=False):
     """Check the stopped native prefix only. Overlay identities are a separate domain."""
     if (state.get('status') != 'installed' or directory_identity(prefix) != plan['prefix_identity'] or
             native_prefix_owner(prefix) != tuple(plan['native_owner'])):
@@ -325,6 +330,7 @@ def verify_installed(plan, state, prefix, journal):
         raise ValueError('Unexpected preserved account payload')
     contract = publisher_contract()
     entries = plan['directories'] + plan['files']
+    scope = None
     with installed_objects(prefix, plan, contract) as objects:
         for item in entries:
             name = item['guest']
@@ -348,6 +354,29 @@ def verify_installed(plan, state, prefix, journal):
                         transaction.stable_directory(actual) != transaction.stable_directory(recorded)):
                     raise ValueError('Installed account directory changed: ' + name)
 
+        if home_scope:
+            fixture = pam_fixture_metadata.fixture_selection(include_sudo_service=True)
+            name = 'Users/' + fixture['accounts']['valid']
+            authored = {'path': name, 'type': 'directory', 'mode': '0700',
+                        'uid': fixture['first_uid'], 'gid': fixture['gid']}
+            catalog = json_file(journal / 'guest-metadata' / 'accounts.json', private=True)
+            declared = [row for row in catalog['entries'] if row['path'] == name]
+            if (not plan['include_sudo_service'] or declared != [authored] or
+                    name not in state['directory_receipts'] or name not in objects):
+                raise ValueError('Expected the exact newly installed direct PAM home')
+            descriptor, before = objects[name]
+            if contract.bounded_names(descriptor, 1):
+                raise ValueError('Installed direct PAM home is not empty')
+            scope = {
+                'format': 1, 'kind': 'darling-stopped-pam-home-scope', 'runtime_admitted': False,
+                'source': plan['source'], 'run_id': plan['run_id'], 'prefix': plan['prefix_identity'],
+                'declarations_sha256': plan['guest_metadata_sha256']['generation.manifest'],
+                'root': authored, 'device': before.st_dev, 'inode': before.st_ino,
+                'children': [],
+            }
+    # installed_objects rechecks the same descriptors and their names after
+    # enumeration. This inventory describes only the stopped fixture.
+    return scope
 
 def apply_transaction(plan, journal):
     output, prefix = Path(plan['stage']).parent, Path(plan['runtime_root'])
@@ -412,6 +441,66 @@ def public_summary(plan, state):
     return summary
 
 
+def write_private_receipt(path, data):
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(data)
+
+
+def home_scope_seal(scope):
+    root, prefix = scope['root'], scope['prefix']
+    fields = ('darling-pam-stopped-home 1', scope['source'], scope['run_id'],
+              str(prefix['device']), str(prefix['inode']), scope['declarations_sha256'],
+              root['path'], str(root['uid']), str(root['gid']), root['mode'],
+              str(scope['device']), str(scope['inode']))
+    return ('\n'.join(fields) + '\n').encode('ascii')
+
+
+def seal_home_scope(journal, scope):
+    write_private_receipt(journal / 'stopped-home-scope', home_scope_seal(scope))
+
+
+def prepare_home_catalog(plan, state, prefix, journal, check_stopped):
+    """Create a private single-home input for a detached authority rehearsal."""
+    contract = publisher_contract()
+    scope = verify_installed(plan, state, prefix, journal, home_scope=True)
+    seal = home_scope_seal(scope)
+    with contract.BoundDirectory(journal, private=True) as held:
+        mount = contract.mount_id(held.fd)
+
+        def read_seal():
+            owner = os.geteuid(), os.getegid()
+            name = 'stopped-home-scope'
+            with contract.opened(name, contract.READ, held.fd) as descriptor:
+                before = os.fstat(descriptor)
+                if before.st_mode != (stat.S_IFREG | 0o600):
+                    raise ValueError('Stopped home scope seal must be a private regular file')
+                data = contract.read_regular(held.fd, name, len(seal), mount, owner)
+                contract.same_named(held.fd, name, descriptor, before)
+                return data
+
+        if read_seal() != seal:
+            raise ValueError('Stopped home scope differs from its checked receipt')
+        # Operate relative to the held private journal even if its pathname is
+        # renamed. Complete inputs become visible together, without replacing
+        # an input from another attempt.
+        directory = Path('/proc/self/fd') / str(held.fd)
+        with tempfile.TemporaryDirectory(prefix='.home-catalog-', dir=directory) as pending:
+            bundle = Path(pending) / 'input'
+            bundle.mkdir(mode=0o700)
+            digests = write_catalog(bundle / 'metadata', prefix, [scope['root']], {})
+            write_private_receipt(bundle / 'receipt.json', contract.encoded({
+                'format': 1, 'kind': 'darling-detached-home-catalog-input',
+                'runtime_admitted': False, 'stopped_scope_sha256': contract.digest(seal),
+                'metadata_sha256': digests,
+            }))
+            if verify_installed(plan, state, prefix, journal, home_scope=True) != scope or read_seal() != seal:
+                raise ValueError('Stopped home scope changed while preparing the catalog')
+            check_stopped()
+            held.revalidate()
+            contract.rename_no_replace(held.fd, Path(pending).name + '/input', 'home-catalog-input')
+
+
 def seal_mount_observation(plan, state, journal):
     """Bind checked native object identities to the private mount observation."""
     digests = plan['guest_metadata_sha256']
@@ -437,14 +526,13 @@ def seal_mount_observation(plan, state, journal):
     fields = ('darling-pam-mount-observation 2', plan['source'], plan['run_id'],
               str(identity['device']), str(identity['inode']), digests['generation.manifest'],
               digests['payloads.manifest'], object_identity)
-    fd = os.open(journal / 'mount-observation', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
-    with os.fdopen(fd, 'wb') as stream:
-        stream.write(('\n'.join(fields) + '\n').encode('ascii'))
+    write_private_receipt(journal / 'mount-observation', ('\n'.join(fields) + '\n').encode('ascii'))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('apply', 'verify', 'prepare-observation', 'restore'))
+    parser.add_argument('command', choices=('apply', 'verify', 'prepare-observation', 'prepare-home-scope',
+                                            'prepare-home-catalog', 'restore'))
     for name in ('work', 'prefix', 'transaction'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--stage', type=Path)
@@ -466,15 +554,25 @@ def main():
         state = apply_transaction(plan, args.transaction)
     else:
         plan = load_transaction(args.transaction, args.prefix, args.source_sha, args.run_id)
-        if args.command in ('verify', 'prepare-observation'):
+        if args.command in ('verify', 'prepare-observation', 'prepare-home-scope', 'prepare-home-catalog'):
             state = json_file(args.transaction / 'state.json', private=True, owner=0)
-            verify_installed(plan, state, args.prefix, args.transaction)
-            if args.command == 'prepare-observation':
+            if args.command != 'verify':
                 if (args.prefix != args.work / 'direct-contracts/prefix' or
                         args.transaction != args.prefix.parent / 'account-transaction' or
                         transaction.verify_live_sources(args.work, args.source_sha) != plan['runtime_input_sha256']):
-                    raise ValueError('Mounted observation requires the exact direct fixture and runtime receipt')
+                    raise ValueError('Direct fixture preparation requires the exact prefix and runtime receipt')
+            if args.command == 'prepare-home-catalog':
+                def verify_stopped():
+                    transaction.check_runner(args.work, Path('/usr/libexec/darling'), Path('/usr/bin/darling'))
+                prepare_home_catalog(plan, state, args.prefix, args.transaction, verify_stopped)
+            else:
+                scope = verify_installed(plan, state, args.prefix, args.transaction,
+                                         home_scope=args.command == 'prepare-home-scope')
+            if args.command == 'prepare-observation':
                 seal_mount_observation(plan, state, args.transaction)
+            elif args.command == 'prepare-home-scope':
+                transaction.check_runner(args.work, Path('/usr/libexec/darling'), Path('/usr/bin/darling'))
+                seal_home_scope(args.transaction, scope)
         else:
             # Source/PAM test failures never prevent restoration of matching objects.
             state = restore_transaction(plan, args.transaction)

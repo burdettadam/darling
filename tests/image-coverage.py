@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Independent tests for installed coverage diagnostics, not authority."""
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+
+
+SOURCE = Path(__file__).resolve().parents[1] / 'tools/install/image-coverage.py'
+spec = importlib.util.spec_from_file_location('image_coverage', SOURCE)
+coverage = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(coverage)
+
+
+def entry(path, kind='file', mode='0644', **fields):
+    return dict(path=path, type=kind, uid=0, gid=0, mode=mode, **fields)
+
+
+class Coverage(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.prefix = Path(self.tmp.name)
+        self.tree = self.prefix / 'libexec/darling'
+        self.tree.mkdir(mode=0o755, parents=True)
+        self.metadata = self.prefix / 'share/darling/guest-metadata'
+        self.metadata.mkdir(mode=0o755, parents=True)
+        self.dir = self.tree / 'dir'
+        self.dir.mkdir(mode=0o755)
+        self.file = self.dir / 'file'
+        self.file.write_bytes(b'payload')
+        self.file.chmod(0o644)
+        self.link = self.dir / 'link'
+        self.link.symlink_to('file')
+        self.entries = [entry('dir', 'directory', '0755'), entry('dir/file'),
+                        entry('dir/link', 'symlink', '0777', target='file')]
+        self.plan_path = self.prefix / 'plan.json'
+
+    def write_catalog(self, aliases=()):
+        data = json.dumps(dict(format=1, kind='darling-guest-metadata-declarations',
+                               component='cli', coverage='partial', runtime_admitted=False,
+                               entries=self.entries)).encode()
+        (self.metadata / 'cli.json').write_bytes(data)
+        raw = ('darling-guest-metadata-generation 1\n' + hashlib.sha256(data).hexdigest() +
+               ' cli.json\n').encode()
+        (self.metadata / 'generation.manifest').write_bytes(raw)
+        self.plan = dict(format=1, kind='darling-complete-image-declarations', coverage='unverified',
+                         installation_complete=False, runtime_admitted=False,
+                         root=dict(uid=0, gid=0, mode='0755'), components=['cli'],
+                         declarations_sha256=hashlib.sha256(raw).hexdigest(),
+                         regular_aliases=list(aliases))
+        self.plan_path.write_text(json.dumps(self.plan))
+
+    def inspect(self, plan=True):
+        return coverage.inspect(self.prefix, self.plan_path if plan else None,
+                                owner=(os.getuid(), os.getgid()))
+
+    def test_complete_graph_is_not_publication_or_runtime_authority(self):
+        self.write_catalog()
+        report = self.inspect()
+        self.assertTrue(report['public_projection_structural_candidate_only'])
+        for key in ('payload_bytes_verified', 'generation_published', 'runtime_admitted'):
+            self.assertFalse(report[key])
+        self.assertFalse(self.inspect(False)['structural_candidate_only'])
+
+    def test_missing_and_extra_names_and_ancestors_are_separate(self):
+        self.entries = [entry('dir/file'), entry('missing')]
+        self.write_catalog()
+        graph = self.inspect()['graph']
+        self.assertEqual(graph['unlisted_physical']['sample'], ['dir', 'dir/link'])
+        self.assertEqual(graph['missing_declared_ancestors']['sample'], ['dir'])
+        self.assertEqual(graph['declared_missing']['sample'], ['missing'])
+
+    def test_aliases_must_be_authored_instead_of_inferred(self):
+        os.link(self.file, self.dir / 'alias')
+        self.entries.append(entry('dir/alias'))
+        self.write_catalog()
+        report = self.inspect()
+        self.assertEqual(report['observed_alias_groups'], 1)
+        self.assertFalse(report['authored_aliases_match_observation'])
+        self.write_catalog([['dir/alias', 'dir/file']])
+        self.assertTrue(self.inspect()['public_projection_structural_candidate_only'])
+        os.link(self.file, self.prefix / 'outside')
+        self.assertEqual(self.inspect()['graph']['external_regular_links']['count'], 2)
+
+    def test_private_mode_does_not_qualify_public_projection(self):
+        self.entries[1]['mode'] = '0440'
+        self.write_catalog()
+        report = self.inspect()
+        self.assertTrue(report['structural_candidate_only'])
+        self.assertFalse(report['public_projection_structural_candidate_only'])
+        self.assertEqual(report['private_or_partial_execute_declarations']['sample'], ['dir/file'])
+
+    def test_native_write_and_symlink_mismatch_detected_without_following(self):
+        self.file.chmod(0o666)
+        self.link.unlink()
+        self.link.symlink_to('/etc/shadow')
+        self.write_catalog()
+        report = self.inspect()
+        self.assertEqual(report['graph']['link_target_mismatch']['sample'], ['dir/link'])
+        self.assertEqual(report['native_public_mode_mismatches']['sample'], ['dir/file'])
+        self.assertFalse(report['public_projection_structural_candidate_only'])
+
+    def test_changed_catalog_or_tree_type_does_not_succeed(self):
+        self.write_catalog()
+        self.file.unlink()
+        self.file.mkdir()
+        report = self.inspect()
+        self.assertEqual(report['graph']['type_mismatch']['sample'], ['dir/file'])
+        self.assertFalse(report['structural_candidate_only'])
+        (self.metadata / 'cli.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'digest mismatch'):
+            self.inspect()
+
+    def test_native_stage_and_public_projection_have_different_sticky_leaf_requirements(self):
+        sticky = self.tree / 'tmp'
+        sticky.mkdir(mode=0o755)
+        sticky.chmod(0o1777)
+        self.entries.append(entry('tmp', 'directory', '1777'))
+        self.write_catalog()
+        report = self.inspect()
+        self.assertEqual(report['native_stage_empty_sticky_leaves']['sample'], ['tmp'])
+        self.assertEqual(report['native_stage_writable_blockers']['count'], 0)
+        self.assertFalse(report['public_projection_structural_candidate_only'])
+        (sticky / 'unknown').write_bytes(b'extra')
+        report = self.inspect()
+        self.assertEqual(report['native_stage_writable_blockers']['sample'], ['tmp'])
+        self.assertEqual(report['native_stage_empty_sticky_leaves']['count'], 0)
+
+    def test_plan_must_bind_observed_catalog(self):
+        self.write_catalog()
+        self.plan['declarations_sha256'] = '0' * 64
+        self.plan_path.write_text(json.dumps(self.plan))
+        self.assertFalse(self.inspect()['authored_plan_matches_catalogs'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -130,7 +130,7 @@ def source_state(profiles):
             "CMakeLists.txt", "package_lifecycle.py", "prepare-package-lifecycle.py",
             "tests/package-lifecycle.py", "tests/package-artifacts.py", "tests/package-baseline.py",
             "run-package-artifacts.py", "package_artifacts.py", "package_baseline.py",
-            "package_candidate.py", "package_producer.py", "acceptance.py", "manifest.py",
+            "package_candidate.py", "package_producer.py", "acceptance.py", "sudo_evidence", "manifest.py",
             "delivery.py", "tests/delivery.py", "delivery-transaction.py", "pam_policy.py",
             "package-baseline/official-20260608.json")]
     if "credential-pam" in profiles:
@@ -384,6 +384,7 @@ def cases(profiles, tools, sanitize):
                 ("upstream_sudo_pam_inputs", "pam-contracts/test-inputs.py", ()),
                 ("upstream_sudo_account_contracts", "account-contracts/tests.py", (cmake, ctest)),
                 ("upstream_sudo_direct_runner", "tests/direct-runner.py", ()),
+                ("upstream_sudo_ownership_observations", "tests/ownership-observations.py", ()),
                 ("upstream_sudo_acceptance_ledger", "tests/acceptance.py", ()),
                 ("upstream_sudo_saved_id_fixture", "credential-saved-ids/tests.py", (cmake, ctest))):
             if not any(case["name"] == name for case in selected):

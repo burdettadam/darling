@@ -19,6 +19,7 @@ ln -s usr/lib lib
 ln -s ../usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 lib64/
 find usr -type f -perm /6000 -exec chmod ug-s {} +
 if [[ $2 == fork ]]; then
+    install -m755 /usr/bin/script usr/bin/
     app=../sudo-stage/opt/sudo-upstream
     for tool in bin/{sudo,cvtsudoers,sudoreplay} sbin/{visudo,sudo_logsrvd,sudo_sendlog}; do
         install -Dm755 "$app/$tool" "trial/sudo-upstream/$tool"
@@ -43,6 +44,7 @@ if [[ $2 == fork ]]; then
 fi
 sha256sum usr/bin/{darling,darlingserver} usr/libexec/darling/{bin/{mldr,bash},sbin/launchd,usr/libexec/{darling/mldr,shellspawn},usr/lib/system/libsystem_kernel.dylib,usr/bin/{true,id}} trial/*.sh >trial/expected.sha256
 if [[ $2 == fork ]]; then
+    sha256sum usr/bin/script >>trial/expected.sha256
     sha256sum usr/libexec/darling/{usr/bin/{installer,mkbom},Library/Developer/DarlingCLT/usr/bin/{ld,xcrun}} \
         trial/program.o >>trial/expected.sha256
     sha256sum trial/testsudoers trial/closefrom_test trial/proc-info-listfds trial/check_starttime trial/proc-start-cpu-time trial/posix-spawn-exec-complete trial/mincore-unaligned trial/check_ttyname trial/account-contract trial/mach-{ipc-contract,portsets,ool-descriptors} >>trial/expected.sha256

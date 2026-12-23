@@ -22,6 +22,168 @@ eight-way split was a review plan, not a limit on the number of fixes the
 experiment may uncover. Current execution and remaining work are tracked in the
 recovered continuation; the checkpoints below preserve the earlier history.
 
+## Active development plan for work/sudo-managed-exec
+
+[Run 297](https://github.com/burdettadam/darling/actions/runs/51383967303)
+on `34584ea3` recorded 10 passed, 10 failed and 4 unrun gates. The indexed
+hard-link case passed. In the separate direct prefix, all 11 pathname and
+descriptor observations agreed, yet 10 guest UID/GID pairs differed from the
+declared values. The mounted catalog and home checks passed across restart.
+Credential fixture metadata matched while all three set-ID group cases
+observed ordinary entry. Keep these findings separate when assigning work.
+
+### First changes, in parallel
+
+1. **Profile and lifecycle.** Let the workflow select a named startup profile
+   and the phase runner record requested and observed modes for each prefix.
+   Keep one owner for start, verified stop, cleanup and restoration. Exercise
+   legacy and indexed profiles on the same revision in separate prefixes.
+   Report a missing or mismatched profile explicitly. Compare results only
+   within a profile. Preserve the legacy result and current release defaults.
+2. **Ownership reporting.** Extract a read-only fixture comparison from
+   `run-direct-contracts.sh` using `pam_fixture_metadata.py`. Begin with one
+   inert regular file, one home directory and an unchanged control. Compare
+   the installer expectation, backing observation, guest pathname and held
+   descriptor separately, before and after restart. Include a negative test
+   where both APIs agree on the wrong owner. Expand to all 11 rows once
+   the small case passes. Report refusals separately from matches.
+3. **Execution lifecycle.** Keep process state, execution admission and
+   completion evidence independently testable. Use the existing Server
+   credential, admission and completion controls. Report ordinary entry,
+   rejected replacement and guest transition results separately. Retain the
+   [execution review](EXECUTION-IDENTITY-REVIEW-20261221.md) and
+   [two-case transition requirement](credential-completion/TRANSITION-BOUNDARIES.md).
+   A standalone fork result cannot close the combined gate.
+
+### Ownership of decisions and evidence
+
+| Owner | Sole responsibility | Independent check |
+|---|---|---|
+| Account installer | Declare intended metadata and manage install/restore transactions | Round-trip a stopped fixture and detect replacement |
+| Mounted observer | Relate a declared object to the mounted view | Detect changed or unlisted objects across restart |
+| Guest filesystem reporting | Return metadata through ordinary guest APIs | Check each API against declared values and also against its peer |
+| Credential state | Maintain coherent identity and group observations | Check unchanged state after refusal and child independence |
+| Process lifecycle | Account for preparation, cancellation and completion | Require the existing fork and exec cases on one runtime |
+| PAM and sudo suites | Exercise account, authentication, policy and command behavior | Separate entry failure from a transaction that actually ran |
+| Acceptance collector | Verify phase evidence and compute the existing gate outcomes | Replay a missing, stale or conflicting observation and retain failure |
+
+### Short feedback loop
+
+- Keep shell orchestration responsible for sequencing and child exit status.
+  Move repeated log interpretation into one tested reader per producer.
+  Preserve raw logs. Reject missing, duplicate or malformed observations.
+  Give each observation a source revision, runtime, prefix, phase and case
+  identity. Keep expected metadata independent of observed values.
+- Start with a replay of run 297 and synthetic disagreement cases. Then run
+  the smallest affected native or ordinary guest suite. Focused results are
+  diagnostic only. Report the first unmet prerequisite beside each dependent
+  failure without changing the original gate status or denominator.
+- Rejoin the tracks in a full run after a focused result changes or a shared
+  runtime change requires integration coverage. Require all existing gates
+  on the same candidate, including authentication, commands, rollback and
+  package lifecycle. Use standard free public runners only.
+
+### First implementation checkpoint
+
+The direct runner now sources separate lifecycle and ownership functions.
+The acceptance entry point delegates to eight read-only evidence modules
+under `sudo_evidence/` while retaining the existing public ledger interface.
+The installed-metadata probe records each pathname and descriptor observation
+independently. Its reader checks the complete row inventory and compares
+each value with the independent fixture expectations. An API agreement can
+therefore be reported alongside incorrect ownership without passing the
+guest metadata gate. Refusals and unavailable values remain distinct.
+The report is sealed with the direct phase. The native negative controls
+use ordinary files and directories, with no ownership or credential changes.
+
+This is the first diagnostic and orchestration extraction. It does not
+activate a different guest ownership backend or authorize privileged
+entry. The actual runtime transition and persistent ownership qualification
+remain open until a matched integrated candidate passes all gates.
+
+### Production record and execution boundaries
+
+The server pin now selects [the record and execution extraction](https://github.com/burdettadam/darlingserver/commit/42354bdb0ccd621e2b4b5e43b7967a7777094042).
+The record model, codec and native publication code are separate private
+implementations. The original build input remains the aggregation point so
+existing native test drivers and consumers retain their interface. Read-only
+exec admission checks are separated from completion and cancellation in the
+existing Process implementation. Neither extraction changes a credential
+transition, persistent record format or privilege decision.
+
+The independent native driver passed 67 codec/graph and 26 storage controls,
+and the full 93-control record run matched the original output. All 299
+controlled exec attempt checks also matched their original output. Run 256 on
+the earlier root commit passed 42 of 43 host suites. Its one failure was the
+PAM input control extracting a function from its old location. The control
+now sources the actual ownership module and passed all 29 local PAM input
+tests. Free hosted CI must requalify the new pinned candidate.
+
+### Independent metadata binding and guest suite sequencing
+
+[Host run 257](https://github.com/burdettadam/darling/actions/runs/51403695011)
+on `f9fefb61` passed all 43 standalone recipe suites and the server's
+67 codec/graph, 26 storage, 299 exec attempt and 129 startup checks.
+[Full run 301](https://github.com/burdettadam/darling/actions/runs/51403695049)
+on that same candidate passed preflight and is building the matched runtime
+as of this checkpoint.
+
+The next [server revision](https://github.com/burdettadam/darlingserver/commit/5dae48e1ff127cef100a7467aa2a8c5bb041e1a6)
+separates the guest metadata declaration schema from binding and native I/O.
+Its native driver now runs schema and binding controls separately: 105 and
+134 assertions, respectively. The combined native output is unchanged.
+The CMake producer/protected installation environment remains a separate
+integration check. Declaration semantics and production authority are unchanged.
+
+The direct runner now owns sequencing while a shared suite module owns
+configuration, CTest execution and individual result files. Independent
+local controls exercise configuration and test failures, account staging
+and authentication outcome propagation. The ownership observer also records
+a separately sealed restart snapshot when the existing restart lifecycle is
+reached. The reader distinguishes initial and restart observations without
+changing any prerequisite or acceptance decision. Local controls passed
+54 ledger, 29 PAM input, 14 runner and 9 ownership observation assertions.
+The new candidate needs its own hosted and integrated qualification; the
+earlier full run cannot qualify the newer pin.
+
+[Host run 258](https://github.com/burdettadam/darling/actions/runs/51405718272)
+on `d3cb17a2` passed the new server controls and all 43 recipe suites.
+An additional restart extraction lets a valid staged ownership fixture take
+an ownership-only restart if authentication preparation fails. It keeps the
+authentication failure unchanged, does not start if account staging failed
+or no ownership evidence is available, and does not run either observer
+after a rejected startup. Six local orchestration controls exercise these
+boundaries; the actual guest restart remains an integration requirement.
+The restart's status and startup log are sealed separately from the
+authenticated startup.
+
+[Host run 259](https://github.com/burdettadam/darling/actions/runs/51406691004)
+on `d8ff7694` passed all 43 standalone recipe suites, 129 startup,
+67 record codec/graph, 26 record storage, 105 schema, 132 binding
+and 299 exec attempt controls. Two environment-specific binding assertions
+ran locally but not on the hosted environment; neither run supplied a full
+protected root-installed fixture. The next full acceptance is requested
+with this same code and the recorded server pin. No earlier run substitutes
+for this candidate.
+
+The next production qualification must distinguish the protected generation
+publication, startup selection and mounted query from writable account
+metadata publication and guest descriptor/stat dispatch. The repository's
+native image-generation publisher and capture fixture provide bounded
+component controls, not a complete installed CLI image. A protected legacy
+candidate needs a validated generation identity/digest, a matching mounted
+lower, and a matched installed server receipt before invoking guest
+contracts. Writable-account metadata needs its own authority and restart
+check even when that lower is correctly selected. Only then can set-ID
+entry and actual PAM authentication close their independent gates.
+
+Persistent guest ownership and actual privileged entry remain unresolved.
+Use the separate evidence to identify the first divergent production
+boundary rather than weakening a prerequisite or counting diagnostic
+agreement as a successful transition.
+
+The earlier branch inventory below is retained for historical context.
+
 ## Parallel tracks
 
 | Track | Fork and branch | Scope and dependency |
@@ -318,3 +480,130 @@ public Darling checkouts: server `b116ade177273bb4edbf8d717cd234a8b87d1191`, XNU
 `8362545bac04032fcf59287cd66e6f4662a3692b` and root
 `285b513a8c7650d8d665d2f9b29ac850c92f36cc`. No Apple binary inspection or restricted
 source is needed for this work.
+
+## Protected legacy lower and indexed acceptance (2026-12-23)
+
+[Integration run 301](https://github.com/burdettadam/darling/actions/runs/51403695049)
+reached guest contracts, but the legacy first start was unindexed and
+unprotected. It lost the hard-link indexed startup evidence from the prior
+qualification. PAM catalogue and home observers passed; protected metadata,
+persistent writable ownership and the restricted execution transition remain
+separate acceptance gates.
+
+The active branch now defaults **acceptance** to indexed first start on public
+hosted runners, for both push and manual dispatch. Legacy startup remains
+selectable by `[ci legacy-startup]` or the manual ownership profile. This does
+not change the production default or claim a protected generation is installed.
+
+The pinned server introduces the independent protected legacy lower projection
+boundary: the private generation remains the metadata authority; a separate
+public runtime lower is admissible only when a native-root mount proof and
+complete graph, content, alias, mode and origin checks agree. See the server
+`tests/legacy-lower-projection.md`. Its native mounted test is separate from
+ordinary startup and sudo-host checks. Complete signed-off publication/selection
+of the matched installed generation, the writable authority store, and
+restricted exec observer/descriptor completion still require qualification.
+
+[Full run 304](https://github.com/burdettadam/darling/actions/runs/51407146379)
+on `ecdad7a9` finished with the matched CLI built and installed, but repeated
+the unindexed lower's hard-link failure and the missing real set-ID entry.
+Single-object persistence/copy-up passed; 10 of 11 guest metadata rows agreed
+between path and descriptor but were wrong. PAM catalogue/home observers
+passed before and after restart, but the extended PAM entry failed at the
+ordinary-to-root transition. Delivery and package gates remain blocked.
+
+[Fast run 261](https://github.com/burdettadam/darling/actions/runs/51411235339)
+qualified the protected lower on native hosted Linux: 17 ordinary projection,
+3 real mounted projection and 19 actual startup filesystem checks passed.
+The parallel host lane passed 41/43 suites; the two failing controls were the
+expected mount log text and the saved-ID development source binding. This
+checkpoint updates the tests to require all three mount flags and tests
+manual dispatch scope. It refreshes only the hash of the changed acceptance
+orchestration; the approved saved-ID rules, prior observations, review
+scope and false runtime/native qualification flags are unchanged.
+
+[Host run 262](https://github.com/burdettadam/darling/actions/runs/51413229788)
+passed the corrected host suite. [Full run 306](https://github.com/burdettadam/darling/actions/runs/51413229735)
+uses the corrected indexed acceptance default; it is a separate cohort.
+
+### Installed-image coverage diagnostic
+
+The protected public-lower projection has a verified native fixture, but
+the CLI installer still emits **partial** catalogs during the ordinary
+build. The complete-image option requires explicit ancestor, payload and
+alias declarations; seeing an installed inode is not a guest ownership
+declaration. The new read-only image-coverage module uses the same bounded
+catalog parser and physical namespace inventory as generation publication.
+It separates unlisted names, missing declarations, missing declared
+ancestors, types, targets, external hard links, alias partition, projected
+native mode and private/partial-execute guest declarations. The report is
+bounded and ranks unlisted subtrees for repair. The normal CLI installation
+is observed before guest fixtures change it; if a separately authored plan
+is available, the report compares it without modifying or selecting it.
+
+Seven independent real-file tests cover matching structure without
+admission, missing/extra entries, alias partition and external links,
+private modes, literal symlink changes and mode mismatches, type/catalog
+changes, and the plan's catalog digest. CTest and the host lane both run
+these controls. The observation cannot validate payload bytes or authorize
+ownership, privileges, or authentication. The next full run must report
+the actual installed CLI coverage, then explicitly repair the authored
+installation graph and qualify private objects using managed access.
+
+[Host run 263](https://github.com/burdettadam/darling/actions/runs/51414197099)
+passed the coverage module fixtures and existing host suite.
+
+### Writable store continuity
+
+The server pin now keeps the private record directory's identity/owner/group
+and verifies the mode and exact membership on each read and publication.
+The retained active record cannot silently be replaced by another inode,
+even with identical bytes. The native publication path checks the pending
+and active objects immediately before rename and the final named record
+after directory sync. Pre-rename refusal and indeterminate-after-rename
+outcomes remain distinct; recovery is never implicit. Local tests passed 67
+codec/graph and 36 storage controls, including ten new lifetime/refusal
+controls. The separate ownership-store CI job exercises the full native
+authority component, not the guest. Ordinary native ownership is still not
+a security boundary against the owning account: protected writer isolation
+and production guest registration are not yet enabled.
+The complete local native component driver also passed 103 record checks,
+2 account, 1 separate resume, 188 actual-native authority and 30 accumulated
+path-bound controls without changing the authority implementation.
+
+[Host run 264](https://github.com/burdettadam/darling/actions/runs/51415505816)
+passed both the ordinary sudo-host lane and the separate writable ownership
+authority lane (103 record, 2 account, 1 resume, 188 actual-native authority and
+30 accumulated path controls).
+
+### Native installed-prefix envelope bridge
+
+The ordinary envelope producer could copy only an ordinary-UID installation,
+while the native publisher requires a root-controlled complete stage. The new
+explicit native-installed-prefix copy validates actual native root context,
+protected code, source, author/plan and stage ancestry, same-owner/mount
+objects, and whole authored graph, payload and alias checks. It copies
+independent private objects and never publishes or selects the generation.
+Native writable source data/parents fail before traversal. The only exception
+is a root-owned mode-1777 explicitly authored sticky empty leaf with no
+declared descendants and no observed children (no child is opened); it is
+copied as a private directory. This covers the existing authored temporary
+directory leaves while retaining the stricter public runtime projection.
+
+Four ordinary controls and eight installed-image coverage controls passed
+locally. The public hosted native fixture copies the protected installed
+prefix, checks writable backing/plan, nonempty sticky leaf and changed payload
+refusals, and invokes the actual production publisher on the complete stage.
+This is not the full installed CLI, a selected generation, or a credential
+grant. The updated installed coverage diagnostic separates sticky empty
+staging leaves from public projection mismatches and other writable blockers.
+
+### Actual CLI protected image publication qualification
+
+The public fork's explicit `[ci full-acceptance] [ci native-legacy-plan]`
+full-build lane generates the matched CLI plan and checks the installed
+namespace, then runs root-protected native staging and publication before
+guest fixtures. It refuses missing or incomplete coverage rather than
+inferring guest metadata. A successful unselected publication is an
+independent milestone only; it neither activates protected legacy stat
+nor qualifies writable ownership, guest set-ID, PAM or delivery.

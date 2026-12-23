@@ -180,7 +180,7 @@ static void json_string(const char *value)
 }
 
 #ifdef PAM_BACKING_OBSERVER
-int inspect_pam_backing(int merged, int upper, int work, int journal, int catalogs, int receipt,
+int inspect_pam_backing(int merged, int upper, int work, int journal, int catalogs, int receipt, int home_receipt,
 	const char *source, const char *run, const char *control_path);
 int inspect_pam_writable(int fixturefd, uint64_t mount, uid_t uid, gid_t gid);
 int check_pam_writable_store(int fixturefd, uint64_t mount, uid_t uid, gid_t gid, int resume);
@@ -226,7 +226,11 @@ static int observe_pam_backing(int imagefd, int prefixfd, const char *name,
 		O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
 	if (catalogs < 0 || receipt < 0)
 		return fail("private account declarations unavailable");
-	int result = inspect_pam_backing(imagefd, prefixfd, work, journal, catalogs, receipt, source, run, control);
+	int home_receipt = openat(journal, "stopped-home-scope", O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
+	int result = inspect_pam_backing(imagefd, prefixfd, work, journal, catalogs, receipt, home_receipt,
+		source, run, control);
+	if (home_receipt >= 0)
+		close(home_receipt);
 	close(receipt);
 	close(catalogs);
 	close(journal);

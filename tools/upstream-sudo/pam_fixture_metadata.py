@@ -209,7 +209,9 @@ def main():
         if sys.argv[1] == '--write-live-account-header':
             rows = sorted(guest_rows(stat_probe_manifest(), include_sudo_service=True))
             with Path(sys.argv[2]).open('xb') as stream:
-                stream.write(ownership_rows_header(rows, ''))
+                home = fixture_selection(True)['accounts']['valid']
+                stream.write(ownership_rows_header(rows, '') +
+                             f'static constexpr char pam_valid_home[] = "Users/{home}";\n'.encode('ascii'))
             return 0
         differences = metadata_differences(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]).read_bytes())
     except OSError:

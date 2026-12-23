@@ -118,6 +118,55 @@ class PrefixInstallation(unittest.TestCase):
         installer.restore_transaction(plan, self.journal)
         self.originals_equal()
 
+    def test_stopped_home_scope_requires_complete_pinned_directory(self):
+        plan = self.plan()
+        state = installer.apply_transaction(plan, self.journal)
+        home = self.prefix / 'Users/darling-sudo-test-auth'
+        scope = installer.verify_installed(plan, state, self.prefix, self.journal, home_scope=True)
+        self.assertEqual(scope['root'], {
+            'path': 'Users/darling-sudo-test-auth', 'type': 'directory',
+            'mode': '0700', 'uid': 60010, 'gid': 60020,
+        })
+        self.assertIs(scope['runtime_admitted'], False)
+        self.assertEqual(scope['children'], [])
+        self.assertEqual((scope['device'], scope['inode']), (home.stat().st_dev, home.stat().st_ino))
+        self.assertEqual(scope['declarations_sha256'], plan['guest_metadata_sha256']['generation.manifest'])
+        receipt = self.journal / 'stopped-home-scope'
+        installer.seal_home_scope(self.journal, scope)
+        with self.assertRaises(FileExistsError):
+            installer.seal_home_scope(self.journal, scope)
+        self.assertEqual(receipt.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(receipt.read_text(encoding='ascii').splitlines(), [
+            'darling-pam-stopped-home 1', plan['source'], plan['run_id'],
+            str(self.prefix.stat().st_dev), str(self.prefix.stat().st_ino),
+            scope['declarations_sha256'], scope['root']['path'], '60010', '60020', '0700',
+            str(home.stat().st_dev), str(home.stat().st_ino),
+        ])
+        child = home / '.unexpected'
+        child.symlink_to('/private/etc')
+        # A nonempty home cannot describe a complete root-only scope. The
+        # existing stopped verification still accepts legitimate contents.
+        installer.verify_installed(plan, state, self.prefix, self.journal)
+        with self.assertRaisesRegex(ValueError, 'home is not empty'):
+            installer.verify_installed(plan, state, self.prefix, self.journal, home_scope=True)
+        child.unlink()
+
+        contract = installer.publisher_contract()
+        scan = contract.bounded_names
+
+        def add_child_after_scan(descriptor, limit):
+            observed = scan(descriptor, limit)
+            child.touch()
+            return observed
+
+        with mock.patch.object(installer, 'publisher_contract', return_value=contract), \
+                mock.patch.object(contract, 'bounded_names', side_effect=add_child_after_scan):
+            with self.assertRaisesRegex(ValueError, 'Installed account object changed'):
+                installer.verify_installed(plan, state, self.prefix, self.journal, home_scope=True)
+        child.unlink()
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+
     def test_catalog_changes_prevent_mutation(self):
         plan = self.plan()
         directory = self.journal / 'guest-metadata'
@@ -133,6 +182,50 @@ class PrefixInstallation(unittest.TestCase):
         (directory / 'extra.json').touch()
         with self.assertRaisesRegex(ValueError, 'catalog directory'):
             installer.apply_transaction(plan, self.journal)
+        self.originals_equal()
+
+    def test_detached_home_catalog_publishes_one_bound_scope(self):
+        plan = self.plan()
+        state = installer.apply_transaction(plan, self.journal)
+        scope = installer.verify_installed(plan, state, self.prefix, self.journal, home_scope=True)
+        installer.seal_home_scope(self.journal, scope)
+        artifact = self.journal / 'home-catalog-input'
+        seal = self.journal / 'stopped-home-scope'
+        seal.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, 'seal must be a private regular file'):
+            installer.prepare_home_catalog(plan, state, self.prefix, self.journal, mock.Mock())
+        seal.chmod(0o600)
+        original = seal.read_bytes()
+        seal.write_bytes(original.replace(b'60010', b'60011'))
+        with self.assertRaisesRegex(ValueError, 'differs from its checked receipt'):
+            installer.prepare_home_catalog(plan, state, self.prefix, self.journal, mock.Mock())
+        seal.write_bytes(original)
+
+        stopped = mock.Mock(side_effect=ValueError('guest running'))
+        with self.assertRaisesRegex(ValueError, 'guest running'):
+            installer.prepare_home_catalog(plan, state, self.prefix, self.journal, stopped)
+        self.assertFalse(artifact.exists())
+        self.assertFalse(list(self.journal.glob('.home-catalog-*')))
+
+        stopped = mock.Mock()
+        installer.prepare_home_catalog(plan, state, self.prefix, self.journal, stopped)
+        stopped.assert_called_once_with()
+        metadata = artifact / 'metadata'
+        catalog = json.loads((metadata / 'accounts.json').read_bytes())
+        self.assertEqual(catalog['entries'], [scope['root']])
+        payloads = json.loads((metadata / 'payloads.manifest').read_bytes())
+        self.assertEqual(payloads['files'], [])
+        receipt = (artifact / 'receipt.json').read_bytes()
+        result = json.loads(receipt)
+        self.assertIs(result['runtime_admitted'], False)
+        self.assertEqual(result['metadata_sha256'], installer.catalog_receipt(metadata))
+        self.assertEqual(result['stopped_scope_sha256'],
+                         hashlib.sha256((self.journal / 'stopped-home-scope').read_bytes()).hexdigest())
+        with self.assertRaises(FileExistsError):
+            installer.prepare_home_catalog(plan, state, self.prefix, self.journal, stopped)
+        self.assertFalse(list(self.journal.glob('.home-catalog-*')))
+        self.assertEqual((artifact / 'receipt.json').read_bytes(), receipt)
+        installer.restore_transaction(plan, self.journal)
         self.originals_equal()
 
     def test_plan_retains_each_validated_original_native_owner(self):

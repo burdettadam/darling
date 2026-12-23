@@ -117,13 +117,9 @@ if [[ $CONTROL_CASE == failed-startup || $CONTROL_CASE == failed-initialize ]]; 
 
 def functions_from(script):
     source = script.read_text(encoding="utf-8")
-    start = re.search(r"^assert_stopped\(\) \{", source, re.MULTILINE)
-    if start is None:
-        raise ValueError("The direct runner's assert_stopped function boundary was not found")
-    end = source.find("\ntrap cleanup EXIT\n", start.start())
-    if end == -1:
-        raise ValueError("The direct runner's cleanup trap boundary was not found")
-    functions = source[start.start():end] + "\n"
+    if 'source "$recipe/direct-lifecycle.sh"\ntrap cleanup EXIT' not in source:
+        raise ValueError("The direct runner does not install the shared lifecycle cleanup")
+    functions = script.with_name("direct-lifecycle.sh").read_text(encoding="utf-8")
     for name in ("restore_accounts", "start_guest", "stop_guest", "cleanup"):
         if re.search(r"^" + name + r"\(\) \{", functions, re.MULTILINE) is None:
             raise ValueError("The direct runner function region is missing " + name)
@@ -188,6 +184,158 @@ def check_case(bash, functions, root, case, changes):
     print(f"PASS: direct runner control {case} exit={completed.returncode} runtime={expected['runtime']} pam_inputs={expected['pam']}")
 
 
+def check_suite_boundaries(bash, runner, root):
+    """Exercise the extracted sequencing without executing any guest program."""
+    source = runner.read_text()
+    if 'source "$recipe/direct-suites.sh"' not in source:
+        raise ValueError("The direct runner does not source the suite owner")
+    root.mkdir()
+    (root / "results").mkdir()
+    (root / "logs").mkdir()
+    script = r"""
+set -euo pipefail
+root_work=$1
+work=$root_work
+recipe=$2
+source "$recipe/direct-suites.sh"
+launcher=ordinary-launcher
+trace="$work/trace"
+configure_status=7
+test_status=8
+cmake() { printf 'configure\n' >>"$trace"; return "$configure_status"; }
+ctest() { printf 'test\n' >>"$trace"; return "$test_status"; }
+code=0
+run_suite configured fake "$work/unused.xml" || code=$?
+[[ $code == 7 && $(cat "$work/results/configured.status") == 7 && $(cat "$trace") == configure ]]
+configure_status=0
+code=0
+run_suite tested fake "$work/unused.xml" || code=$?
+[[ $code == 8 && $(cat "$work/results/tested.status") == 8 ]]
+[[ $(grep -c '^test$' "$trace") == 1 ]]
+# Only the ordinary-account/PAM suites depend on account staging.
+run_suite() {
+    printf '%s\n' "$1" >>"$trace"
+    case "$1" in
+        account-contracts) code=19 ;;
+        pam-contracts) code=0 ;;
+        direct-policy) code=41 ;;
+        command-contracts) code=0 ;;
+        sudo-authentication) code=29 ;;
+        *) return 97 ;;
+    esac
+    printf '%s\n' "$code" >"$root_work/results/$1.status"
+    return "$code"
+}
+account_build_status=0
+pam_build_status=0
+pam_stage_status=11
+account_dir=/account
+pam_dir=/pam
+auth_dir=/auth
+command_dir=/command
+sudo_guest=/sudo
+host_uid=1000
+host_gid=1000
+auth_status=0
+: >"$trace"
+run_direct_account_contracts
+run_direct_pam_contracts
+run_direct_policy_contracts
+run_direct_command_contracts
+[[ $account_status == 11 && $pam_status == 11 && $policy_status == 41 && $command_status == 0 ]]
+[[ $(cat "$trace") == $'direct-policy\ncommand-contracts' ]]
+[[ $(cat "$root_work/results/account-contracts.status") == 11 && $(cat "$root_work/results/pam-contracts.status") == 11 ]]
+pam_stage_status=0
+: >"$trace"
+run_direct_account_contracts
+run_direct_pam_contracts
+run_direct_policy_contracts
+run_direct_command_contracts
+run_direct_authentication_contracts
+[[ $account_status == 19 && $pam_status == 0 && $policy_status == 41 && $command_status == 0 && $auth_status == 29 ]]
+[[ $(cat "$trace") == $'account-contracts\npam-contracts\ndirect-policy\ncommand-contracts\nsudo-authentication' ]]
+"""
+    result = subprocess.run([bash, "-c", script, "suite-control", str(root),
+                             str(runner.resolve().parent)], capture_output=True, text=True, timeout=10)
+    if result.returncode:
+        raise AssertionError("Direct suite control failed: " + result.stdout + result.stderr)
+    print("DIRECT_SUITE_CONTROL_RESULT controls=4 failures=0 guest_executed=false")
+
+
+
+def check_restart_boundaries(bash, runner, root):
+    """Authentication setup failure must not erase independent ownership evidence."""
+    root.mkdir()
+    (root / "results").mkdir()
+    (root / "logs").mkdir()
+    script = r"""
+set -euo pipefail
+root_work=$1
+work=$root_work
+recipe=$2
+source "$recipe/direct-lifecycle.sh"
+source "$recipe/direct-ownership.sh"
+trace="$work/trace"
+retain_backing_fixture=false
+pam_stage_status=0
+start_status=0
+start_guest() { printf 'start:%s\n' "$1" >>"$trace"; return "$start_status"; }
+# Double the I/O boundaries, not ownership restart eligibility or sequencing.
+prepare_direct_restart_ownership() { printf 'prepare\n' >>"$trace"; }
+observe_direct_restart_ownership() { printf 'observe\n' >>"$trace"; }
+run_direct_authentication_contracts() {
+    printf 'authenticate\n' >>"$trace"
+    auth_status=17
+    printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
+}
+reset() { : >"$trace"; rm -f "$root_work/results/sudo-authentication.status"; }
+# A healthy auth setup retains the established authenticated startup.
+auth_status=0
+reset
+run_direct_restart
+[[ $(cat "$trace") == $'prepare\nstart:authenticated\nobserve\nauthenticate' ]]
+[[ $(cat "$root_work/results/sudo-authentication.status") == 17 ]]
+# Missing account fixture: never start a new guest just to cover a blocked suite.
+auth_status=29
+reset
+run_direct_restart
+[[ ! -s "$trace" && $(cat "$root_work/results/sudo-authentication.status") == 29 ]]
+# Staged ownership evidence is independent of the failed auth build.
+printf '/fixture\n' >"$work/results/pam-metadata-paths.txt"
+printf 'declared metadata\n' >"$work/results/pam-metadata-expected.txt"
+reset
+run_direct_restart
+[[ $(cat "$trace") == $'prepare\nstart:ownership-restart\nobserve' ]]
+[[ $(cat "$root_work/results/sudo-authentication.status") == 29 ]]
+# The file pair cannot authorize a restart after failed staging.
+pam_stage_status=31
+reset
+run_direct_restart
+[[ ! -s "$trace" && $(cat "$root_work/results/sudo-authentication.status") == 29 ]]
+# A failed startup must propagate without running the observer or auth.
+pam_stage_status=0
+start_status=23
+reset
+code=0
+run_direct_restart || code=$?
+[[ $code == 23 && $(cat "$trace") == $'prepare\nstart:ownership-restart' ]]
+[[ ! -e "$root_work/results/sudo-authentication.status" ]]
+# A retained mounted fixture is independent of the pathname receipt.
+start_status=0
+retain_backing_fixture=true
+rm "$work/results/pam-metadata-paths.txt" "$work/results/pam-metadata-expected.txt"
+reset
+run_direct_restart
+[[ $(cat "$trace") == $'prepare\nstart:ownership-restart\nobserve' ]]
+[[ $(cat "$root_work/results/sudo-authentication.status") == 29 ]]
+"""
+    result = subprocess.run([bash, "-c", script, "restart-control", str(root),
+                             str(runner.resolve().parent)], capture_output=True, text=True, timeout=10)
+    if result.returncode:
+        raise AssertionError("Direct restart control failed: " + result.stdout + result.stderr)
+    print("DIRECT_RESTART_CONTROL_RESULT controls=6 failures=0 guest_executed=false")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runner-script", type=Path,
@@ -221,6 +369,8 @@ def main():
         root = Path(directory)
         for case, expected in cases.items():
             check_case(bash, functions, root, case, expected)
+        check_suite_boundaries(bash, args.runner_script, root / "suite-boundaries")
+        check_restart_boundaries(bash, args.runner_script, root / "restart-boundaries")
     print(f"DIRECT_RUNNER_CONTROL_RESULT controls={len(cases)} failures=0 guest_executed=false")
 
 

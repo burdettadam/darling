@@ -25,6 +25,11 @@ DNSSD_PRODUCER = ('external/mDNSResponder' if re.search(
     else 'lib/system/dnssd')
 DNSSD_SOURCE = Path(os.environ.get('DARLING_DNSSD_SOURCE_ROOT',
                                  SOURCE_ROOT / 'src' / DNSSD_PRODUCER)).resolve()
+# Archived predecessors lack the optional producer. The fixture selects its
+# discovery result explicitly instead of depending on the test host's libtasn1.
+HAS_TASN1_PRODUCER = 'wrap_elf(entitlements_tasn1 ' in (
+    SOURCE_ROOT / 'src/native/CMakeLists.txt').read_text()
+TASN1_PATH = 'usr/lib/native/libentitlements_tasn1.dylib'
 
 
 def load(name, path):
@@ -181,7 +186,7 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 'set_target_properties(wrapgen PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/src/libelfloader/wrapgen")\n'
                 'add_library(system INTERFACE)\n')
 
-    def composition(self, *, cli=True, x86=True, macho=True):
+    def composition(self, *, cli=True, x86=True, macho=True, tasn1=True):
         body = (self.wrapper_prelude()
                 + 'set(DARLING_BUILD_MACHO ' + ('ON' if macho else 'OFF') + ')\n'
                 'set(TARGET_x86_64 ' + ('TRUE' if x86 else 'FALSE') + ')\n'
@@ -252,6 +257,12 @@ class InstalledLibraryMetadata(unittest.TestCase):
             # just the call hid a missing core wrapper from this fixture.
             start = native.index('# libdbus ')
             end = native.index('if (COMPONENT_gui)', start)
+            # The test wrapgen deliberately ignores the host ELF input. A
+            # preselected absolute path exercises the actual CMake producer
+            # deterministically; an empty defined variable suppresses discovery.
+            if HAS_TASN1_PRODUCER:
+                value = '/fixture/libtasn1.so.6' if tasn1 else ''
+                body += 'set(ENTITLEMENTS_TASN1_LIBRARY ' + literal(value) + ')\n'
             body += native[start:end] + '\n'
         # An intermediate/library-only build target must not acquire a declaration.
         body += 'add_darling_library(uninstalled_firstpass)\n'
@@ -264,6 +275,9 @@ class InstalledLibraryMetadata(unittest.TestCase):
             result[component][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
         path = 'usr/lib/native/libdbus.dylib'
         result['core'][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
+        if HAS_TASN1_PRODUCER:
+            result['cli'][TASN1_PATH] = {'path': TASN1_PATH, 'type': 'file',
+                                        'uid': 0, 'gid': 0, 'mode': '0755'}
         for component, (path, target) in ALIASES.items():
             result[component][path] = {'path': path, 'type': 'symlink', 'uid': 0, 'gid': 0,
                                        'mode': '0777', 'target': target}
@@ -317,7 +331,7 @@ class InstalledLibraryMetadata(unittest.TestCase):
                             self.assertTrue(stat.S_ISDIR(observed.st_mode))
                 metadata = destination / 'share/darling/guest-metadata'
                 self.assertEqual({p.stem for p in metadata.glob('*.json')}, selected)
-                counts = {'core': 60, 'cli': 5, 'cli_gui_common': 10}
+                counts = {'core': 60, 'cli': 5 + int(HAS_TASN1_PRODUCER), 'cli_gui_common': 10}
                 for owner in selected:
                     entries = self.fixture.catalog(destination, owner, installed=True)
                     self.assertEqual(len(entries), counts[owner])
@@ -511,13 +525,25 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 all_entries = {}
                 for catalog in (project.build / 'guest-metadata').glob('*.json'):
                     all_entries.update(self.fixture.catalog(project.build, catalog.stem))
-                self.assertEqual(len(all_entries), count)
+                self.assertEqual(len(all_entries), count + int(HAS_TASN1_PRODUCER and cli and macho))
                 self.assertEqual('usr/lib/darling/libxtrace.dylib' in all_entries, cli and x86 and macho)
                 self.assertEqual('usr/lib/native/libdbus.dylib' in all_entries, macho)
+                self.assertEqual(TASN1_PATH in all_entries, HAS_TASN1_PRODUCER and cli and macho)
                 if macho and not cli:
                     self.fixture.build(project)
                     destination = self.fixture.install(project, 'core')
                     self.assertTrue((destination / 'libexec/darling/usr/lib/native/libdbus.dylib').is_file())
+
+    def test_missing_optional_tasn1_does_not_install_or_declare_a_wrapper(self):
+        if not HAS_TASN1_PRODUCER:
+            self.skipTest('archived predecessor has no optional libtasn1 producer')
+        project = self.configure(self.composition(tasn1=False))
+        self.fixture.build(project)
+        destination = self.fixture.install(project)
+        self.assertFalse((destination / 'libexec/darling' / TASN1_PATH).exists())
+        self.assertFalse((project.build / 'entitlements_tasn1.c').exists())
+        self.assertNotIn(TASN1_PATH, self.fixture.catalog(destination, 'cli', installed=True))
+        self.assertEqual(len(self.fixture.catalog(destination, 'cli', installed=True)), 5)
 
     def test_runtime_declarations_follow_installing_units(self):
         source = (ROOT / 'src/CMakeLists.txt').read_text()
@@ -971,7 +997,8 @@ class InstalledLibraryMetadata(unittest.TestCase):
         positive = stage('complete-libraries')
         receipt = envelope.complete(positive, declaration_path, '1' * 32)
         self.assertTrue(receipt['completed'])
-        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (75, 27))
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']),
+                         (75 + int(HAS_TASN1_PRODUCER), 27 + int(HAS_TASN1_PRODUCER)))
         self.assertFalse(receipt['native_root_protection_observed'])
         for flag in envelope.contract.FALSE_QUALIFICATIONS:
             self.assertIs(receipt[flag], False)

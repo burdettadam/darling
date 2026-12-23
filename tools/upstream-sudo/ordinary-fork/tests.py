@@ -415,7 +415,7 @@ entry_probe "$1" launch "$2" || exit $?
             'FORK_UNATTACHED_STAT_REFUSED', 'FORK_NATIVE_OWNER',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_SUDO_PACKAGE_verify', 'FORK_INSTALLED_COMMAND_STAT',
-            'FORK_INSTALLED_SERVICE_STAT', 'FORK_XAR_CONFIG_ROUNDTRIP',
+            'FORK_INSTALLED_SERVICE_STAT', 'FORK_LAUNCHER_PTY_OUTPUT', 'FORK_XAR_CONFIG_ROUNDTRIP',
             'FORK_DESCRIPTOR_proc-info-listfds', 'FORK_DESCRIPTOR_closefrom_test',
             'FORK_TIME_proc-start-cpu-time', 'FORK_TIME_check_starttime',
             'FORK_DARWIN_posix-spawn-exec-complete', 'FORK_DARWIN_mincore-unaligned',
@@ -522,8 +522,10 @@ entry_probe "$1" launch "$2" || exit $?
     def test_review_branch_only_accepts_birth_dispatch(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
         self.assertIn('    branches: [work/sudo-managed-exec, work/sudo-xar-integration, work/disk-image-consolidation]\n', workflow)
-        guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
-        guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
+        validate_job = workflow.split('\n  validate:\n', 1)[1]
+        guard = validate_job.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
+        guard = (' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
+                 .replace('!cancelled()', 'not cancelled()').replace('needs.selected-route', 'needs.selected_route'))
         branches = ('refs/heads/work/ordinary-birth-integration-20261217',
                     'refs/heads/work/selected-fork-wiring-candidate-20261217')
         xar = 'refs/heads/work/sudo-xar-integration'
@@ -544,6 +546,8 @@ entry_probe "$1" launch "$2" || exit $?
                                 head_commit=SimpleNamespace(message=message)))
                         context = {'__builtins__': {}, 'github': github, 'false': False,
                                    'inputs': SimpleNamespace(profile=profile),
+                                   'cancelled': lambda: False,
+                                   'needs': SimpleNamespace(selected_route=SimpleNamespace(result='skipped')),
                                    'contains': lambda source, value: value in source}
                         self.assertEqual(eval(guard, context), expected)
                         self.assertEqual(api['admitted'](ref, event, profile), expected)

@@ -46,135 +46,12 @@ pam_publication_status=not-run
 for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata \
     pam-backing pam-mounted-declaration pam-writable-identity pam-writable-store-write pam-writable-store-resume \
     pam-writable-stat pam-writable-publication pam-published-store-write pam-published-store-resume \
-    pam-installed-descriptor-metadata pam-mounted-declaration-restart; do
+    pam-installed-descriptor-metadata pam-installed-descriptor-metadata-restart pam-mounted-declaration-restart pam-stopped-home-scope \
+    pam-mounted-home-scope-initial pam-mounted-home-scope-restart; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
-assert_stopped() { sudo -n python3 "$recipe/runtime-stopped.py" "$DARLING_ROOT" "$launcher"; }
-account_transaction() {
-    local operation=$1
-    local -a stage_arguments=()
-    [[ $operation != apply ]] || stage_arguments=(--stage "$work/account-stage")
-    sudo -n env GITHUB_ACTIONS="$GITHUB_ACTIONS" RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" \
-        GITHUB_REPOSITORY="$GITHUB_REPOSITORY" RUNNER_TEMP="$RUNNER_TEMP" \
-        DARLING_SRC="$DARLING_SRC" SUDO_SRC="$SUDO_SRC" DARLING_PREFIX="$DARLING_PREFIX" \
-        INPUT_MANIFEST="$INPUT_MANIFEST" SUDO_DARLING_EXPERIMENT="$root_work" \
-        python3 "$recipe/pam-contracts/install-account.py" "$operation" \
-        --work "$root_work" --prefix "$DPREFIX" "${stage_arguments[@]}" \
-        --transaction "$work/account-transaction" --source-sha "$GITHUB_SHA" \
-        --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
-}
-pam_inputs() {
-    # Tie the before/after content receipts to the exact installer objects.
-    account_transaction verify >/dev/null || return
-    local -a image_arguments=(--image "$policy_dir/command" --image "$policy_dir/denied-command"
-        --image "$command_dir/command-contract" --image "$command_dir/command-probe")
-    (( pam_build_status != 0 )) || image_arguments+=(--image "$pam_dir/pam-contract")
-    (( auth_build_status != 0 )) || image_arguments+=(--image "$auth_dir/sudo-auth-contract" --image "$auth_dir/session-probe")
-    (( account_build_status != 0 )) || image_arguments+=(--image "$account_dir/account-contract")
-    sudo -n python3 "$recipe/pam-contracts/inputs.py" "$@" \
-        --work "$root_work" --stage "$work/account-stage" --prefix "$DPREFIX" \
-        --runtime-root "$DARLING_ROOT" --source-sha "$GITHUB_SHA" \
-        --sudo-build "$BUILD_DIR" "${image_arguments[@]}"
-}
-restore_accounts() {
-    if ! $account_restored && sudo -n test -f "$work/account-transaction/state.json"; then
-        account_transaction restore >"$work/logs/pam-account-restore.log" 2>&1 || {
-            local status=$?
-            cat "$work/logs/pam-account-restore.log"
-            return "$status"
-        }
-        cat "$work/logs/pam-account-restore.log"
-        account_restored=true
-    fi
-}
-start_guest() {
-    local label=$1 status=0
-    runtime_ready=false
-    started=true
-    "$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/id \
-        >"$work/logs/$label-startup.log" 2>&1 || status=$?
-    cat "$work/logs/$label-startup.log"
-    printf '%s\n' "$status" >"$root_work/results/direct-startup-$label.status"
-    if (( status != 0 )); then
-        runtime_failed=true
-        return "$status"
-    fi
-    runtime_ready=true
-}
-stop_guest() {
-    local label=$1 status=0
-    timeout -s KILL 30 "$launcher" shutdown </dev/null \
-        >"$work/logs/$label-shutdown.log" 2>&1 || status=$?
-    cat "$work/logs/$label-shutdown.log"
-    if (( status != 0 )); then
-        runtime_failed=true
-        return "$status"
-    fi
-    if ! assert_stopped; then
-        runtime_failed=true
-        return 1
-    fi
-    started=false
-}
-cleanup() {
-    local status=$? shutdown=0 survivors=0 restore=0 runtime_status=0
-    trap - EXIT
-    if [[ ${pam_observer_directory:-} =~ ^/tmp/darling-pam-observer\.[[:alnum:]]{8}$ ]]; then
-        local catalog="$pam_observer_directory/writable-catalog"
-        if sudo -n test -d "$catalog" && sudo -n test ! -L "$catalog"; then
-            sudo -n rm -f -- "$catalog/writable.json" "$catalog/generation.manifest" "$catalog/payloads.manifest" &&
-                sudo -n rmdir -- "$catalog" ||
-                printf 'The disposable writable catalog could not be removed.\n' >&2
-        fi
-        sudo -n rm -f -- "$pam_observer_directory/writable-observation" ||
-            printf 'The disposable writable publication receipt could not be removed.\n' >&2
-        sudo -n rm -f -- "$pam_observer_directory/observe" &&
-            sudo -n rmdir -- "$pam_observer_directory" ||
-            printf 'The disposable observer directory could not be removed.\n' >&2
-    fi
-    if $started; then
-        timeout -s KILL 30 "$launcher" shutdown </dev/null >"$work/logs/shutdown.log" 2>&1 || shutdown=$?
-        cat "$work/logs/shutdown.log"
-    fi
-    assert_stopped || survivors=$?
-    # A snapshot is only half the check. If cleanup cannot verify it,
-    # preserve a blocked result even when the snapshot succeeded.
-    if $pam_inputs_recorded; then pam_inputs_status=blocked; fi
-    if (( shutdown == 0 && survivors == 0 )); then
-        if [[ "${retain_backing_fixture:-false}" == true ]] && ! remove_backing_files; then
-            printf 'The stopped-prefix catalog controls could not be removed.\n' >&2
-            status=1
-        fi
-        if $pam_inputs_recorded; then
-            pam_inputs_status=0
-            pam_inputs verify --receipt "$work/results/pam-inputs-before.json" \
-                >"$work/results/pam-inputs-after.json" 2>"$work/logs/pam-inputs-after.log" || pam_inputs_status=$?
-            cat "$work/logs/pam-inputs-after.log"
-        fi
-        restore_accounts || restore=$?
-        if $policy_replaced; then
-            sudo -n cp -a "$work/original-sudoers" "$active_policy" || restore=$?
-        fi
-        if (( restore == 0 )) && ! $runtime_failed; then
-            printf 'runtime_stopped=true\n' >>"$GITHUB_OUTPUT"
-        fi
-    fi
-    (( shutdown == 0 && survivors == 0 && restore == 0 )) || status=1
-    if $runtime_failed; then status=1; fi
-    [[ $pam_inputs_status == 0 ]] || status=1
-    if ! $runtime_ready || $runtime_failed || (( shutdown != 0 || survivors != 0 || restore != 0 )); then
-        runtime_status=1
-    fi
-    # Lifecycle/preparation integrity is independent of a suite's assertions.
-    # A failing PAM or command case does not erase a complete policy result.
-    printf '%s\n' "$runtime_status" >"$root_work/results/direct-runtime.status"
-    printf '%s\n' "$pam_inputs_status" >"$root_work/results/pam-inputs.status"
-    if (( policy_status == 0 && runtime_status == 0 )) && [[ $pam_inputs_status == 0 ]]; then
-        printf 'policy_passed=true\n' >>"$GITHUB_OUTPUT"
-    fi
-    exit "$status"
-}
+source "$recipe/direct-lifecycle.sh"
 trap cleanup EXIT
 assert_stopped
 [[ -f "$active_policy" ]]
@@ -325,86 +202,20 @@ fi
 if (( pam_observer_status == 0 )) && $pam_inputs_recorded; then
     if account_transaction prepare-observation >/dev/null 2>"$work/logs/pam-mounted-declaration-prepare.log"; then
         pam_observer_ready=true
+        pam_home_scope_status=0
+        account_transaction prepare-home-scope >/dev/null 2>"$work/logs/pam-stopped-home-prepare.log" ||
+            pam_home_scope_status=$?
+        printf 'Direct PAM stopped home preparation: %s\n' "$pam_home_scope_status"
+        printf '%s\n' "$pam_home_scope_status" >"$root_work/results/pam-stopped-home-scope.status" || :
+        if (( pam_home_scope_status != 0 )); then cat "$work/logs/pam-stopped-home-prepare.log" || :; fi
     else
         pam_observer_status=$?
         cat "$work/logs/pam-mounted-declaration-prepare.log" || :
         printf '%s\n' "$pam_observer_status" >"$root_work/results/pam-mounted-declaration.status" || :
     fi
 fi
-run_suite() {
-    local name=$1 project=$2 result_file=$3 status=0
-    shift 3
-    cmake -S "$recipe/$project" -B "$work/$name-ctest" \
-        -DGUEST_RUNNER="$recipe/contracts/run-contract.sh;$launcher" "$@" \
-        >"$work/logs/$name-configure.log" 2>&1 || status=$?
-    cat "$work/logs/$name-configure.log"
-    if (( status == 0 )); then
-        ctest --test-dir "$work/$name-ctest" --verbose --output-on-failure --no-tests=error \
-            --output-junit "$result_file" \
-            >"$work/logs/$name-ctest.log" 2>&1 || status=$?
-        cat "$work/logs/$name-ctest.log"
-    fi
-    printf '%s\n' "$status" >"$root_work/results/$name.status"
-    return "$status"
-}
-compare_pam_metadata() {
-    if ! python3 -IB "$recipe/pam_fixture_metadata.py" \
-        "$work/results/pam-metadata-expected.txt" "$work/logs/pam-metadata.log"; then
-        (( pam_metadata_status != 0 )) || pam_metadata_status=1
-    fi
-}
-matched_ownership_probe() {
-    local installed="$DARLING_ROOT$ownership_probe" built="$root_work/privilege-contracts/bin/ownership-persistence"
-    [[ -f $installed && ! -L $installed &&
-        $(stat -c '%u:%g:%a' "$installed") == 0:0:755 ]] && cmp -s "$built" "$installed"
-}
-check_writable_guest_stat() {
-    local path=$1 log="$work/logs/pam-writable-stat.log" status=1
-    if matched_ownership_probe; then
-        if "$recipe/contracts/run-contract.sh" "$launcher" "$ownership_probe" \
-            verify native-owner /unused "$path" "$host_uid" "$host_gid" "$host_uid" "$host_gid" \
-            >"$log" 2>&1 &&
-            [[ $(grep -Fxc 'OWNERSHIP_PERSISTENCE_RESULT case=native-owner phase=verify checks=13 failures=0' "$log") == 1 ]]; then
-            status=0
-        fi
-    else
-        printf 'The matched ordinary ownership probe is unavailable.\n' >"$log"
-        status=not-run
-    fi
-    cat "$log" || status=1
-    printf 'Direct PAM writable guest stat: %s\n' "$status"
-    printf '%s\n' "$status" >"$root_work/results/pam-writable-stat.status" || :
-}
-observe_installed_pam_metadata() {
-    local log="$work/logs/pam-installed-descriptor-metadata.log" status=not-run
-    if matched_ownership_probe; then
-        status=0
-        "$recipe/contracts/run-contract.sh" "$launcher" "$ownership_probe" \
-            installed-metadata "$host_uid" "$host_gid" "$@" >"$log" 2>&1 || status=$?
-        local summary='^INSTALLED_METADATA_RESULT matched=([0-9]+) refused=([0-9]+) errors=([0-9]+)$' result
-        result=$(grep -E "$summary" "$log") || :
-        if (( status == 0 )) &&
-            ! { [[ $result =~ $summary ]] &&
-                (( BASH_REMATCH[1] > 0 && BASH_REMATCH[1] + BASH_REMATCH[2] == $# && BASH_REMATCH[3] == 0 )); }; then
-            status=1
-        fi
-        grep -E "$summary|^INSTALLED_METADATA row=[0-9]+ result=[a-z-]+$" "$log" || :
-    fi
-    printf 'Direct PAM installed descriptor metadata observation: %s\n' "$status"
-    printf '%s\n' "$status" >"$root_work/results/pam-installed-descriptor-metadata.status" || :
-}
-observe_mounted_account_catalog() {
-    local directory=$1 log=$2 status=0
-    timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \
-        "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-backing "${directory##*/}" \
-        "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" </dev/null >"$log" 2>&1 || status=$?
-    cat "$log" || status=1
-    if (( status == 0 )) &&
-        [[ $(grep -Fxc 'PAM_LIVE_CATALOG rows=10 upper_refusals=10 unlisted_refusals=1' "$log") != 1 ]]; then
-        status=1
-    fi
-    return "$status"
-}
+source "$recipe/direct-suites.sh"
+source "$recipe/direct-ownership.sh"
 run_direct_guest() {
     start_guest direct
     if [[ -n $backing_directory ]]; then
@@ -428,6 +239,7 @@ run_direct_guest() {
             pam_catalog_status=0
             observe_mounted_account_catalog "$backing_directory" "$work/logs/pam-mounted-declaration.log" ||
                 pam_catalog_status=$?
+            report_mounted_home_scope initial "$work/logs/pam-mounted-declaration.log" "$pam_catalog_status"
             printf 'Direct PAM mounted declaration: %s\n' "$pam_catalog_status"
             printf '%s\n' "$pam_catalog_status" >"$root_work/results/pam-mounted-declaration.status" || :
             if (( pam_catalog_status == 0 )); then
@@ -487,43 +299,13 @@ PY
         cat "$work/logs/pam-metadata.log"
         cat "$work/logs/pam-metadata-stderr.log"
         compare_pam_metadata
-        observe_installed_pam_metadata "${pam_metadata_paths[@]}"
+        observe_installed_pam_metadata initial "${pam_metadata_paths[@]}"
     fi
     printf '%s\n' "$pam_metadata_status" >"$root_work/results/pam-guest-metadata.status"
-    # These read-only cases use the ordinary caller and do not depend on the
-    # independently failing privileged-entry or guest-ownership metadata gates.
-    account_status=$account_build_status
-    (( pam_stage_status == 0 )) || account_status=$pam_stage_status
-    if (( account_status == 0 )); then
-        run_suite account-contracts account-contracts "$root_work/account-contracts/results/ctest.xml" \
-            -DACCOUNT_GUEST_BINARY="$account_dir/account-contract" \
-            -DACCOUNT_CALLER_UID="$host_uid" -DACCOUNT_CALLER_GID="$host_gid" \
-            -DACCOUNT_FIXTURE_USER=darling-sudo-test-auth -DACCOUNT_FIXTURE_UID=60010 \
-            -DACCOUNT_FIXTURE_GID=60020 -DACCOUNT_UNKNOWN_UID=60013 \
-            -DPAM_SERVICE=darling-sudo-test || account_status=$?
-    else
-        printf '%s\n' "$account_status" >"$root_work/results/account-contracts.status"
-    fi
-    pam_status=$pam_build_status
-    (( pam_stage_status == 0 )) || pam_status=$pam_stage_status
-    if (( pam_status == 0 )); then
-        run_suite pam-contracts pam-contracts "$root_work/pam-contracts/results/ctest.xml" \
-            -DPAM_GUEST_BINARY="$pam_dir/pam-contract" -DPAM_SERVICE=darling-sudo-test \
-            -DPAM_FIXTURE_USER=darling-sudo-test-auth \
-            -DPAM_CORRECT_PASSWORD_FILE="$pam_dir/correct-password" \
-            -DPAM_WRONG_PASSWORD_FILE="$pam_dir/wrong-password" \
-            -DPAM_DIRECT_DIAGNOSTICS=ON -DPAM_FIXTURE_ACCOUNTS=ON -DPAM_UTMPX_SESSION=ON || pam_status=$?
-    else
-        printf '%s\n' "$pam_status" >"$root_work/results/pam-contracts.status"
-    fi
-    policy_status=0
-    run_suite direct-policy policy "$root_work/policy-contracts/results/ctest.xml" \
-        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" || policy_status=$?
-    command_status=0
-    run_suite command-contracts command-contracts "$root_work/command-contracts/results/ctest.xml" \
-        -DSUDO_GUEST_BINARY="$sudo_guest" \
-        -DCOMMAND_CONTRACT_GUEST_BINARY="$command_dir/command-contract" \
-        -DCOMMAND_PROBE_GUEST_BINARY="$command_dir/command-probe" || command_status=$?
+    run_direct_account_contracts
+    run_direct_pam_contracts
+    run_direct_policy_contracts
+    run_direct_command_contracts
     stop_guest direct
 }
 
@@ -637,32 +419,6 @@ if (( auth_status == 0 )); then
 fi
 if (( auth_status == 0 )); then
     sudo -n install -o 0 -g 0 -m 0440 "$work/auth-policy/sudoers" "$active_policy"
-    pam_restart_catalog_status=not-run
-    if $retain_backing_fixture; then
-        pam_restart_catalog_status=0
-        account_transaction verify >/dev/null 2>"$work/logs/pam-mounted-declaration-restart-native.log" ||
-            pam_restart_catalog_status=$?
-    fi
-    start_guest authenticated
-    if [[ $pam_restart_catalog_status == 0 ]]; then
-        restart_catalog_log="$work/logs/pam-mounted-declaration-restart.log"
-        observe_mounted_account_catalog "$backing_directory" "$restart_catalog_log" || pam_restart_catalog_status=$?
-        if (( pam_restart_catalog_status == 0 )) &&
-            [[ $(grep -Fxc 'Observed direct account filesystem: "overlay"' "$restart_catalog_log") != 1 ||
-                $(grep -Fxc 'Ordinary mounted fixture identity: checked' "$restart_catalog_log") != 1 ]]; then
-            pam_restart_catalog_status=1
-        fi
-    fi
-    printf 'Direct PAM mounted declaration after restart: %s\n' "$pam_restart_catalog_status"
-    printf '%s\n' "$pam_restart_catalog_status" >"$root_work/results/pam-mounted-declaration-restart.status" || :
-    run_suite sudo-authentication sudo-authentication "$root_work/pam-contracts/results/sudo-authentication.xml" \
-        -DSUDO_GUEST_BINARY="$sudo_guest" \
-        -DSUDO_AUTH_GUEST_BINARY="$auth_dir/sudo-auth-contract" \
-        -DSUDO_AUTH_PROBE_GUEST_BINARY="$auth_dir/session-probe" \
-        -DPAM_FIXTURE_USER=darling-sudo-test-auth -DPAM_FIXTURE_UID=60010 -DPAM_FIXTURE_GID=60020 \
-        -DPAM_UNKNOWN_UID=60013 -DPAM_CORRECT_PASSWORD_FILE="$pam_dir/correct-password" \
-        -DPAM_WRONG_PASSWORD_FILE="$pam_dir/wrong-password" || auth_status=$?
-else
-    printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
 fi
+run_direct_restart
 (( policy_status == 0 && command_status == 0 && pam_status == 0 && auth_status == 0 && account_status == 0 && pam_metadata_status == 0 )) && [[ $pam_inputs_status == 0 ]]

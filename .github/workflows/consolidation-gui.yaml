@@ -44,7 +44,7 @@ jobs:
           cd "$RUNNER_TEMP/consolidation-gui-dependencies"
           sudo mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
           sudo apt-get install -y --no-install-recommends --no-remove binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
-      - name: Configure and build both guest architectures
+      - name: Configure both guest architectures
         run: |
           set -euo pipefail
           cmake -S . -B "$RUNNER_TEMP/consolidation-gui-build" -G Ninja \
@@ -56,6 +56,21 @@ jobs:
             '-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG' \
             '-DCMAKE_OBJC_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG' \
             '-DCMAKE_OBJCXX_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG'
+      - name: Preflight all guest source headers
+        run: |
+          set -euo pipefail
+          bash tools/consolidation/run-guest-tests.sh "$RUNNER_TEMP/consolidation-gui-build" --syntax-only
+      - name: Verify exact optional native library installation metadata
+        run: |
+          set -euo pipefail
+          python3 tests/installed-library-metadata.py \
+            InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy \
+            InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries \
+            InstalledLibraryMetadata.test_complete_private_library_fixture_requires_exact_namespace \
+            InstalledLibraryMetadata.test_missing_optional_tasn1_does_not_install_or_declare_a_wrapper
+      - name: Build and install both guest architectures
+        run: |
+          set -euo pipefail
           cmake --build "$RUNNER_TEMP/consolidation-gui-build" --parallel 4 -- -k 5 >"$RUNNER_TEMP/build.log" 2>&1 || { grep -E "FAILED:|error:|undefined symbols" "$RUNNER_TEMP/build.log" | tail -50; exit 1; }
           sudo cmake --install "$RUNNER_TEMP/consolidation-gui-build" --verbose >"$RUNNER_TEMP/install.log" || { tail -50 "$RUNNER_TEMP/install.log"; exit 1; }
       - name: Run actual guest framework and D-Bus contracts

@@ -451,11 +451,33 @@ def hash_descriptor(fd, limit):
     return size, value.hexdigest()
 
 
-def inventory(root, owner, expected_mount, *, contents=False, limit=None, depth_limit=None, path_limit=None):
+def inventory(root, owner, expected_mount, *, contents=False, limit=None, depth_limit=None,
+              path_limit=None, protected_source=False, protected_empty_directories=()):
     limit = MAX_ENTRIES if limit is None else limit
     depth_limit = MAX_DEPTH if depth_limit is None else depth_limit
     path_limit = MAX_PATH if path_limit is None else path_limit
     result, directories, total = {}, set(), [0]
+    if protected_source:
+        require(owner == (0, 0), 'protected installed inventory requires root-owned backing')
+    empty = frozenset(protected_empty_directories)
+    require(protected_source or not empty, 'protected empty-directory rules require protected source inspection')
+
+    def protected_node(state, relative):
+        # Unlike an isolated private stage, a native installed tree may be
+        # traversable by ordinary accounts. Refuse mutable native children
+        # before opening any data or descending through a directory.
+        if protected_source and not stat.S_ISLNK(state.st_mode):
+            if not state.st_mode & 0o022:
+                return False
+            # A root-owned sticky, explicitly authored empty leaf (e.g. a
+            # temporary directory) may be copied as a private directory only.
+            # Its contents must never be traversed or opened by the root
+            # staging process. Any observed child aborts the whole copy.
+            require(stat.S_ISDIR(state.st_mode) and relative in empty and relative and
+                    stat.S_IMODE(state.st_mode) == 0o1777,
+                    'native installed backing is group/other writable: ' + (relative or '.'))
+            return True
+        return False
 
     def visit(directory, prefix, depth):
         require(depth <= depth_limit and len(result) <= limit, 'image depth or entry bound exceeded')
@@ -464,7 +486,13 @@ def inventory(root, owner, expected_mount, *, contents=False, limit=None, depth_
                 'image traversal crossed a mount or revisited a directory')
         directories.add(identity(before))
         require((before.st_uid, before.st_gid) == owner, 'image source has an unexpected native owner')
+        empty_leaf = protected_node(before, prefix)
         result[prefix] = {'type': 'directory', 'native': observation(before), 'mount_id': expected_mount}
+        if empty_leaf:
+            require(not bounded_names(directory, 1), 'protected sticky leaf is not empty: ' + prefix)
+            require(observation(os.fstat(directory)) == observation(before),
+                    'protected sticky leaf changed during observation: ' + prefix)
+            return
         for name in bounded_names(directory, limit + 1):
             path = prefix + '/' + name if prefix else name
             require(0 < len(path) <= path_limit and all(32 <= ord(c) <= 126 for c in path) and
@@ -473,7 +501,8 @@ def inventory(root, owner, expected_mount, *, contents=False, limit=None, depth_
                 state = os.fstat(pin)
                 entry_kind = kind(state)
                 require(mount_id(pin) == expected_mount and (state.st_uid, state.st_gid) == owner,
-                        'image entry crosses a mount or has an unexpected native owner')
+                        'image entry crosses a mount or has an unexpected native owner: ' + path)
+                protected_node(state, path)
                 if entry_kind == 'directory':
                     with opened(name, DIRECTORY, directory) as child:
                         require(observation(os.fstat(child)) == observation(state), 'directory changed while opening')

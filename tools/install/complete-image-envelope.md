@@ -42,6 +42,39 @@ modes remain in the catalogs. A component install cannot supply full payload
 receipts. On failure, retain the partial stage for inspection and start any
 retry in a new empty directory. No source file is moved or replaced.
 
+## Stage a protected native installation
+
+`--native-installed-prefix` is a separate production-input copy path, not an
+ordinary-mode trust override. It requires actual equal real/effective/saved
+root IDs, native filesystem IDs, the initial identity-mapped user namespace,
+and root-controlled copies of the envelope, publisher and declaration parser.
+Run the installed programs with `python3 -I -B` from a protected hierarchy.
+The prefix, plan and private empty stage must have root-protected ancestry and
+the selected installation must be quiescent:
+
+```sh
+sudo /usr/bin/python3 -I -B "$protected_tools/tools/install/complete-image-envelope.py" \
+  --native-installed-prefix /usr --staging "$private_stage" \
+  --declarations "$protected_plan" --staging-id "$staging_id"
+```
+
+The source walk refuses any non-root-owned or cross-mount input and writable
+native files or directories before opening their data or descending. The only
+exception is a root-owned native mode-1777 directory that is explicitly
+authored as an empty guest mode-1777 leaf: no declared descendants, no
+observed children, and no child opened. This copies the directory into the
+private stage without treating its writable contents as trusted. Any
+unexpected child refuses the input. It handles the explicitly authored
+temporary-directory leaves without relaxing the public runtime-lower
+projection, which still requires protected native modes.
+
+The full existing manifest, payload and alias checks remain mandatory.
+The result records `native_installed_prefix_checked` independently of
+`native_root_protection_observed` (which remains false for the input
+producer), publication, selection and runtime admission. A separate call to
+the production publisher must verify the completed stage again. Failure
+retains any copied stage for inspection; do not retry into it.
+
 For an already prepared stage, omit `--from-prefix`. Its `tree` and
 `metadata` directories correspond to the contents of `libexec/darling` and
 `share/darling/guest-metadata` under the installed prefix.
@@ -308,3 +341,19 @@ CMAKE=/absolute/native/cmake python3 -I -B tests/complete-image-envelope.py
 These are installer-input and ordinary native-file controls. They make no claim
 about a complete normal image, a native-root publication, a mount, an installed
 package transaction, or guest execution.
+
+## Qualify the actual installed CLI on the active fork
+
+The explicit full integration marker `[ci native-legacy-plan]` alongside
+`[ci full-acceptance]` enables the existing CLI declaration generator in
+the matched fresh build. If configuration cannot author the complete plan,
+the candidate fails without silently selecting an ordinary substitute.
+After installation, before guest fixtures modify the installed tree,
+`tools/upstream-sudo/qualify-native-cli-image.sh` observes actual coverage,
+copies the committed tools and the generated plan into a private root
+directory, and runs the production envelope and publisher. It retains
+the coverage, completion and publication receipts in the workflow logs.
+The generation is deliberately unselected and removed with the disposable
+test directory; a subsequent runtime gate must qualify a separately retained
+generation, public lower projection and exact startup binding before
+activating protected legacy ownership. The normal guest gates are unchanged.

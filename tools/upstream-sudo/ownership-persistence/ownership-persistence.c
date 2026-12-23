@@ -499,14 +499,18 @@ static int observe_installed_metadata(int argc, char **argv)
         struct stat by_path, by_fd;
         const char *path = argv[index];
         const char *result = "path-error";
+        bool path_observed = false, descriptor_observed = false;
         if (lstat(path, &by_path) == 0 && (S_ISREG(by_path.st_mode) || S_ISDIR(by_path.st_mode))) {
+            path_observed = true;
             int fd = open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK);
             if (fd < 0) {
                 result = (errno == EACCES || errno == EPERM) ? "open-refused" : "open-error";
             } else {
                 result = "descriptor-error";
-                if (fstat(fd, &by_fd) == 0)
+                if (fstat(fd, &by_fd) == 0) {
+                    descriptor_observed = true;
                     result = same_metadata(&by_path, &by_fd) ? "matched" : "mismatch";
+                }
                 if (close(fd))
                     result = "close-error";
             }
@@ -518,6 +522,19 @@ static int observe_installed_metadata(int argc, char **argv)
         else
             ++errors;
         printf("INSTALLED_METADATA row=%u result=%s\n", (unsigned)(index - 3), result);
+        /* These observations are diagnostic only. The independent installer
+         * manifest is compared by the host reader, not inferred from either API. */
+        printf("INSTALLED_METADATA_VALUES row=%u path=", (unsigned)(index - 3));
+        if (path_observed)
+            printf("%ju:%ju:%o", (uintmax_t)by_path.st_uid, (uintmax_t)by_path.st_gid, (unsigned)by_path.st_mode);
+        else
+            printf("-");
+        printf(" descriptor=");
+        if (descriptor_observed)
+            printf("%ju:%ju:%o", (uintmax_t)by_fd.st_uid, (uintmax_t)by_fd.st_gid, (unsigned)by_fd.st_mode);
+        else
+            printf("-");
+        putchar('\n');
     }
     printf("INSTALLED_METADATA_RESULT matched=%u refused=%u errors=%u\n", matched, refused, errors);
     return errors || !matched ? 1 : 0;

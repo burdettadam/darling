@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Verify a completed authored stage and add its unadmitted image envelope.
 
-This installer input producer does not publish a generation or establish native
-root protection. The existing publisher independently applies its own rules.
+This installer input producer does not publish or select a generation. The
+optional native installed-prefix copy verifies protected source access, and
+the existing publisher independently applies its own rules to the stage.
 """
 import argparse
 from contextlib import closing
@@ -119,15 +120,27 @@ def private_directory(descriptor, owner, mount):
                      contract.mount_id(descriptor) == mount, 'stage directories must be private, same-mount and owned by the installer')
 
 
-def stage_install(prefix, stage, owner, plan, parser, point):
-    """Copy a quiescent, ordinary install without changing its links or metadata."""
-    contract.require(min(owner) > 0 and os.getresuid() == (owner[0],) * 3 and
-                     os.getresgid() == (owner[1],) * 3, 'prefix staging requires ordinary native IDs')
+def authored_empty_sticky_leaves(entries):
+    """Only explicitly authored sticky directories without declared children."""
+    parents = {path.rsplit('/', 1)[0] for path in entries if '/' in path}
+    return frozenset(path for path, entry in entries.items()
+                     if entry['type'] == 'directory' and entry['mode'] == '1777' and path not in parents)
+
+
+def stage_install(prefix, stage, owner, plan, parser, point, *, native=False):
+    """Copy a quiescent install without changing its links or metadata."""
+    if native:
+        contract.native_context()
+        contract.require(owner == (0, 0) and stage.trusted,
+                         'native prefix staging requires a root-protected private stage')
+    else:
+        contract.require(min(owner) > 0 and os.getresuid() == (owner[0],) * 3 and
+                         os.getresgid() == (owner[1],) * 3, 'prefix staging requires ordinary native IDs')
     with os.scandir(stage.fd) as names:
         contract.require(next(names, None) is None, 'prefix staging needs an empty private stage')
-    with contract.BoundDirectory(prefix) as base, \
-            contract.BoundDirectory(Path(prefix) / 'libexec/darling') as tree, \
-            contract.BoundDirectory(Path(prefix) / 'share/darling/guest-metadata') as metadata:
+    with contract.BoundDirectory(prefix, trusted=native) as base, \
+            contract.BoundDirectory(Path(prefix) / 'libexec/darling', trusted=native) as tree, \
+            contract.BoundDirectory(Path(prefix) / 'share/darling/guest-metadata', trusted=native) as metadata:
         for source in (base, tree, metadata):
             contract.require(source.pins[-1][0] not in [pin[0] for pin in stage.pins] and
                              stage.pins[-1][0] not in [pin[0] for pin in source.pins],
@@ -136,7 +149,9 @@ def stage_install(prefix, stage, owner, plan, parser, point):
         mount = contract.mount_id(base.fd)
         contract.require(contract.mount_id(metadata.fd) == mount, 'installed metadata crosses a mount')
         bundle = metadata_bundle(metadata.fd, owner, mount, plan, parser)
-        rows = contract.inventory(tree.fd, owner, mount, contents=True)
+        empty = authored_empty_sticky_leaves(bundle['entries']) if native else ()
+        rows = contract.inventory(tree.fd, owner, mount, contents=True, protected_source=native,
+                                  protected_empty_directories=empty)
         contract.check_inventory(rows, bundle, owner)
         point('installation-checked')
 
@@ -169,7 +184,8 @@ def stage_install(prefix, stage, owner, plan, parser, point):
                             link.remember('tree/' + path, output.pins['tree/' + path])
                             link.link('tree/' + path, 'tree/' + alias)
         point('installation-copied')
-        contract.require(contract.inventory(tree.fd, owner, mount, contents=True) == rows and
+        contract.require(contract.inventory(tree.fd, owner, mount, contents=True, protected_source=native,
+                                                    protected_empty_directories=empty) == rows and
                          metadata_bundle(metadata.fd, owner, mount, plan, parser) == bundle,
                          'installation changed during staging')
         for source in (base, tree, metadata, stage):
@@ -177,7 +193,7 @@ def stage_install(prefix, stage, owner, plan, parser, point):
         return bundle['metadata'], {row['native'][:2] for row in rows.values()}
 
 
-def complete(stage_path, declaration_path, staging_id, *, from_prefix=None, fault=None):
+def complete(stage_path, declaration_path, staging_id, *, from_prefix=None, native_prefix=None, fault=None):
     """Complete one fixed-layout stage; fault is a per-invocation test hook.
 
     There is no trust/mode switch. Native fields only bind observed objects and
@@ -186,11 +202,22 @@ def complete(stage_path, declaration_path, staging_id, *, from_prefix=None, faul
     receipt = {'format': 1, 'kind': 'darling-complete-image-envelope-result', 'status': 'failed',
                'completed': False, 'publication_attempted': False, 'envelope_written': False,
                'pending_cleanup': 'not-created', 'native_root_protection_observed': False,
+               'native_installed_prefix_checked': False,
                'selected': False, **contract.FALSE_QUALIFICATIONS}
     def point(name):
         if fault is not None:
             fault(name)
     try:
+        contract.require(from_prefix is None or native_prefix is None, 'prefix sources are mutually exclusive')
+        native = native_prefix is not None
+        if native:
+            # No ordinary or test-supplied trust switch. Verify actual root IDs,
+            # namespace, supported native mounts and every installed code copy
+            # before opening any caller-selected source, stage or plan.
+            contract.native_context()
+            for program in (Path(__file__).resolve(), contract.HERE, contract.PRODUCER):
+                contract.protected_program(program)
+        source_prefix = native_prefix if native else from_prefix
         contract.require(os.getuid() == os.geteuid() and os.getgid() == os.getegid(), 'installer IDs must be equal')
         contract.require(isinstance(staging_id, str) and contract.ID.fullmatch(staging_id), 'explicit staging ID must be 32 lowercase hexadecimal digits')
         owner = os.geteuid(), os.getegid()
@@ -200,7 +227,8 @@ def complete(stage_path, declaration_path, staging_id, *, from_prefix=None, faul
                          len(declaration_path) <= contract.MAX_PATH, 'authored declaration path must be canonical and absolute')
         plan_parent, plan_leaf = os.path.split(declaration_path)
         contract.require(plan_leaf not in ('', '.', '..'), 'authored declaration leaf is required')
-        with contract.BoundDirectory(stage_path, private=True) as stage, contract.BoundDirectory(plan_parent) as author:
+        with contract.BoundDirectory(stage_path, trusted=native, private=True) as stage, \
+                contract.BoundDirectory(plan_parent, trusted=native) as author:
             fcntl.flock(stage.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
             mount = contract.mount_id(stage.fd)
             with contract.opened(plan_leaf, contract.READ, author.fd) as plan_fd:
@@ -209,8 +237,10 @@ def complete(stage_path, declaration_path, staging_id, *, from_prefix=None, faul
                 contract.same_named(author.fd, plan_leaf, plan_fd, plan_state)
                 plan = authored(plan_bytes, parser)
                 receipt.update(staging_id=staging_id, authored_declarations_sha256=contract.digest(plan_bytes))
-                if from_prefix is not None:
-                    installed, identities = stage_install(from_prefix, stage, owner, plan, parser, point)
+                if source_prefix is not None:
+                    installed, identities = stage_install(source_prefix, stage, owner, plan, parser,
+                                                          point, native=native)
+                    receipt['native_installed_prefix_checked'] = native
                 contract.require(contract.bounded_names(stage.fd, 3) == ['metadata', 'tree'],
                                  'fresh stage must contain exactly metadata and tree, without an old envelope or residue')
                 with contract.opened('metadata', contract.DIRECTORY, stage.fd) as metadata, contract.opened('tree', contract.DIRECTORY, stage.fd) as tree:
@@ -221,7 +251,7 @@ def complete(stage_path, declaration_path, staging_id, *, from_prefix=None, faul
                     bundle = metadata_bundle(metadata, owner, mount, plan, parser)
                     before = contract.inventory(tree, owner, mount, contents=True)
                     contract.check_inventory(before, bundle, owner)
-                    if from_prefix is not None:
+                    if source_prefix is not None:
                         contract.require(bundle['metadata'] == installed and
                                          all(row['native'][:2] not in identities for row in before.values()),
                                          'staged inputs differ or share installed objects')
@@ -322,7 +352,9 @@ def complete(stage_path, declaration_path, staging_id, *, from_prefix=None, faul
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--staging', required=True)
-    parser.add_argument('--from-prefix', help='copy a finished ordinary install into an empty private stage')
+    prefix = parser.add_mutually_exclusive_group()
+    prefix.add_argument('--from-prefix', help='copy a finished ordinary install into an empty private stage')
+    prefix.add_argument('--native-installed-prefix', help='copy a finished, root-protected native installation into a private root stage')
     parser.add_argument('--declarations', required=True)
     parser.add_argument('--staging-id', required=True)
     args = parser.parse_args()
@@ -330,7 +362,8 @@ def main():
         print(contract.encoded({'status': 'blocked', 'completed': False, 'reason': 'invoke with python3 -I -B'}).decode('ascii'), end='')
         return 2
     try:
-        receipt = complete(args.staging, args.declarations, args.staging_id, from_prefix=args.from_prefix)
+        receipt = complete(args.staging, args.declarations, args.staging_id,
+                           from_prefix=args.from_prefix, native_prefix=args.native_installed_prefix)
     except EnvelopeError as error:
         print(contract.encoded(error.receipt).decode('ascii'), end='')
         return 2 if error.receipt['status'] == 'blocked' else 1
