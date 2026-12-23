@@ -313,7 +313,7 @@ def installed_objects(prefix, plan, contract):
                 contract.same_named(parent, leaf, descriptor, before)
 
 
-def verify_installed(plan, state, prefix, journal):
+def verify_installed(plan, state, prefix, journal, *, home_scope=False):
     """Check the stopped native prefix only. Overlay identities are a separate domain."""
     if (state.get('status') != 'installed' or directory_identity(prefix) != plan['prefix_identity'] or
             native_prefix_owner(prefix) != tuple(plan['native_owner'])):
@@ -325,6 +325,7 @@ def verify_installed(plan, state, prefix, journal):
         raise ValueError('Unexpected preserved account payload')
     contract = publisher_contract()
     entries = plan['directories'] + plan['files']
+    scope = None
     with installed_objects(prefix, plan, contract) as objects:
         for item in entries:
             name = item['guest']
@@ -348,6 +349,29 @@ def verify_installed(plan, state, prefix, journal):
                         transaction.stable_directory(actual) != transaction.stable_directory(recorded)):
                     raise ValueError('Installed account directory changed: ' + name)
 
+        if home_scope:
+            fixture = pam_fixture_metadata.fixture_selection(include_sudo_service=True)
+            name = 'Users/' + fixture['accounts']['valid']
+            authored = {'path': name, 'type': 'directory', 'mode': '0700',
+                        'uid': fixture['first_uid'], 'gid': fixture['gid']}
+            catalog = json_file(journal / 'guest-metadata' / 'accounts.json', private=True)
+            declared = [row for row in catalog['entries'] if row['path'] == name]
+            if (not plan['include_sudo_service'] or declared != [authored] or
+                    name not in state['directory_receipts'] or name not in objects):
+                raise ValueError('Expected the exact newly installed direct PAM home')
+            descriptor, before = objects[name]
+            if contract.bounded_names(descriptor, 1):
+                raise ValueError('Installed direct PAM home is not empty')
+            scope = {
+                'format': 1, 'kind': 'darling-stopped-pam-home-scope', 'runtime_admitted': False,
+                'source': plan['source'], 'run_id': plan['run_id'], 'prefix': plan['prefix_identity'],
+                'declarations_sha256': plan['guest_metadata_sha256']['generation.manifest'],
+                'root': authored, 'device': before.st_dev, 'inode': before.st_ino,
+                'children': [],
+            }
+    # installed_objects rechecks the same descriptors and their names after
+    # enumeration. This inventory describes only the stopped fixture.
+    return scope
 
 def apply_transaction(plan, journal):
     output, prefix = Path(plan['stage']).parent, Path(plan['runtime_root'])
@@ -412,6 +436,12 @@ def public_summary(plan, state):
     return summary
 
 
+def write_private_receipt(path, data):
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(data)
+
+
 def seal_mount_observation(plan, state, journal):
     """Bind checked native object identities to the private mount observation."""
     digests = plan['guest_metadata_sha256']
@@ -437,14 +467,12 @@ def seal_mount_observation(plan, state, journal):
     fields = ('darling-pam-mount-observation 2', plan['source'], plan['run_id'],
               str(identity['device']), str(identity['inode']), digests['generation.manifest'],
               digests['payloads.manifest'], object_identity)
-    fd = os.open(journal / 'mount-observation', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
-    with os.fdopen(fd, 'wb') as stream:
-        stream.write(('\n'.join(fields) + '\n').encode('ascii'))
+    write_private_receipt(journal / 'mount-observation', ('\n'.join(fields) + '\n').encode('ascii'))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('apply', 'verify', 'prepare-observation', 'restore'))
+    parser.add_argument('command', choices=('apply', 'verify', 'prepare-observation', 'prepare-home-scope', 'restore'))
     for name in ('work', 'prefix', 'transaction'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--stage', type=Path)
@@ -466,15 +494,21 @@ def main():
         state = apply_transaction(plan, args.transaction)
     else:
         plan = load_transaction(args.transaction, args.prefix, args.source_sha, args.run_id)
-        if args.command in ('verify', 'prepare-observation'):
+        if args.command in ('verify', 'prepare-observation', 'prepare-home-scope'):
             state = json_file(args.transaction / 'state.json', private=True, owner=0)
-            verify_installed(plan, state, args.prefix, args.transaction)
-            if args.command == 'prepare-observation':
+            if args.command != 'verify':
                 if (args.prefix != args.work / 'direct-contracts/prefix' or
                         args.transaction != args.prefix.parent / 'account-transaction' or
                         transaction.verify_live_sources(args.work, args.source_sha) != plan['runtime_input_sha256']):
-                    raise ValueError('Mounted observation requires the exact direct fixture and runtime receipt')
+                    raise ValueError('Direct fixture preparation requires the exact prefix and runtime receipt')
+            scope = verify_installed(plan, state, args.prefix, args.transaction,
+                                     home_scope=args.command == 'prepare-home-scope')
+            if args.command == 'prepare-observation':
                 seal_mount_observation(plan, state, args.transaction)
+            elif args.command == 'prepare-home-scope':
+                transaction.check_runner(args.work, Path('/usr/libexec/darling'), Path('/usr/bin/darling'))
+                receipt = (json.dumps(scope, sort_keys=True) + '\n').encode('ascii')
+                write_private_receipt(args.transaction / 'stopped-home-scope.json', receipt)
         else:
             # Source/PAM test failures never prevent restoration of matching objects.
             state = restore_transaction(plan, args.transaction)

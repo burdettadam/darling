@@ -118,6 +118,50 @@ class PrefixInstallation(unittest.TestCase):
         installer.restore_transaction(plan, self.journal)
         self.originals_equal()
 
+    def test_stopped_home_scope_requires_complete_pinned_directory(self):
+        plan = self.plan()
+        state = installer.apply_transaction(plan, self.journal)
+        home = self.prefix / 'Users/darling-sudo-test-auth'
+        scope = installer.verify_installed(plan, state, self.prefix, self.journal, home_scope=True)
+        self.assertEqual(scope['root'], {
+            'path': 'Users/darling-sudo-test-auth', 'type': 'directory',
+            'mode': '0700', 'uid': 60010, 'gid': 60020,
+        })
+        self.assertIs(scope['runtime_admitted'], False)
+        self.assertEqual(scope['children'], [])
+        self.assertEqual((scope['device'], scope['inode']), (home.stat().st_dev, home.stat().st_ino))
+        self.assertEqual(scope['declarations_sha256'], plan['guest_metadata_sha256']['generation.manifest'])
+        receipt = self.journal / 'stopped-home-scope.json'
+        installer.write_private_receipt(receipt, json.dumps(scope).encode('ascii'))
+        with self.assertRaises(FileExistsError):
+            installer.write_private_receipt(receipt, b'replaced')
+        self.assertEqual(receipt.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(json.loads(receipt.read_bytes()), scope)
+        child = home / '.unexpected'
+        child.symlink_to('/private/etc')
+        # A nonempty home cannot describe a complete root-only scope. The
+        # existing stopped verification still accepts legitimate contents.
+        installer.verify_installed(plan, state, self.prefix, self.journal)
+        with self.assertRaisesRegex(ValueError, 'home is not empty'):
+            installer.verify_installed(plan, state, self.prefix, self.journal, home_scope=True)
+        child.unlink()
+
+        contract = installer.publisher_contract()
+        scan = contract.bounded_names
+
+        def add_child_after_scan(descriptor, limit):
+            observed = scan(descriptor, limit)
+            child.touch()
+            return observed
+
+        with mock.patch.object(installer, 'publisher_contract', return_value=contract), \
+                mock.patch.object(contract, 'bounded_names', side_effect=add_child_after_scan):
+            with self.assertRaisesRegex(ValueError, 'Installed account object changed'):
+                installer.verify_installed(plan, state, self.prefix, self.journal, home_scope=True)
+        child.unlink()
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+
     def test_catalog_changes_prevent_mutation(self):
         plan = self.plan()
         directory = self.journal / 'guest-metadata'
