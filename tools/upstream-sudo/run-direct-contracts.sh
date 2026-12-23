@@ -37,7 +37,9 @@ account_restored=false
 pam_inputs_status=not-run
 pam_inputs_recorded=false
 policy_status=1
-for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata pam-backing; do
+pam_observer_directory=
+pam_observer_ready=false
+for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata pam-backing pam-mounted-declaration; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -111,6 +113,11 @@ stop_guest() {
 cleanup() {
     local status=$? shutdown=0 survivors=0 restore=0 runtime_status=0
     trap - EXIT
+    if [[ ${pam_observer_directory:-} =~ ^/tmp/darling-pam-observer\.[[:alnum:]]{8}$ ]]; then
+        sudo -n rm -f -- "$pam_observer_directory/observe" &&
+            sudo -n rmdir -- "$pam_observer_directory" ||
+            printf 'The disposable observer directory could not be removed.\n' >&2
+    fi
     if $started; then
         timeout -s KILL 30 "$launcher" shutdown </dev/null >"$work/logs/shutdown.log" 2>&1 || shutdown=$?
         cat "$work/logs/shutdown.log"
@@ -235,6 +242,32 @@ done <"$work/fixture-install.tsv"
 cat "$work/policy-fixtures/manifest.json"
 sha256sum "$work/bin/"*
 
+build_pam_mount_observer() {
+    local server="$DARLING_SRC/src/external/darlingserver" startup="$DARLING_SRC/src/startup"
+    cc -std=gnu11 -D_GNU_SOURCE -DPAM_BACKING_OBSERVER -Wall -Wextra -Werror -I"$startup" \
+        -c "$recipe/lifecycle/observe-mode.c" -o "$work/build/pam-observe-mode.o" &&
+    cc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -Werror -I"$startup" \
+        -c "$startup/launcher-server.c" -o "$work/build/pam-observe-server.o" &&
+    c++ -std=c++17 -O1 -Wall -Wextra -Werror -I"$server/internal-include" \
+        "$recipe/pam-contracts/inspect-backing.cpp" "$work/build/pam-observe-mode.o" \
+        "$work/build/pam-observe-server.o" "$server/src/guest-metadata.cpp" "$server/src/startup-directories.cpp" \
+        "$server/src/protected-installation.cpp" "$server/src/filesystem-object.cpp" \
+        "$server/src/readable-object.cpp" "$server/src/utility.cpp" -lcrypto -o "$work/bin/pam-mount-observer"
+}
+stage_pam_mount_observer() {
+    build_pam_mount_observer || return
+    pam_observer_directory=$(sudo -n mktemp -d /tmp/darling-pam-observer.XXXXXXXX) || return
+    [[ $pam_observer_directory =~ ^/tmp/darling-pam-observer\.[[:alnum:]]{8}$ ]] || return 1
+    sudo -n install -o 0 -g 0 -m 0500 "$work/bin/pam-mount-observer" "$pam_observer_directory/observe" &&
+        sudo -n cmp "$work/bin/pam-mount-observer" "$pam_observer_directory/observe"
+}
+pam_observer_status=0
+stage_pam_mount_observer >"$work/logs/pam-mounted-declaration-build.log" 2>&1 || pam_observer_status=$?
+if (( pam_observer_status != 0 )); then
+    cat "$work/logs/pam-mounted-declaration-build.log" || :
+    printf '%s\n' "$pam_observer_status" >"$root_work/results/pam-mounted-declaration.status" || :
+fi
+
 # Startup creates the original guest account files. All subsequent preparation
 # and policy changes happen only after verified shutdown.
 start_guest initialize
@@ -264,6 +297,15 @@ if (( pam_stage_status == 0 )); then
         2>"$work/logs/pam-inputs-before.log" || pam_inputs_status=$?
     cat "$work/logs/pam-inputs-before.log"
     (( pam_inputs_status != 0 )) || pam_inputs_recorded=true
+fi
+if (( pam_observer_status == 0 )) && $pam_inputs_recorded; then
+    if account_transaction prepare-observation >/dev/null 2>"$work/logs/pam-mounted-declaration-prepare.log"; then
+        pam_observer_ready=true
+    else
+        pam_observer_status=$?
+        cat "$work/logs/pam-mounted-declaration-prepare.log" || :
+        printf '%s\n' "$pam_observer_status" >"$root_work/results/pam-mounted-declaration.status" || :
+    fi
 fi
 run_suite() {
     local name=$1 project=$2 result_file=$3 status=0
@@ -302,6 +344,16 @@ run_direct_guest() {
             test "$after" = after
         ' backing-check "$guest_directory" "$host_uid" "$host_gid" \
             >"$work/logs/pam-backing.log" 2>&1 || backing_status=$?
+        if (( backing_status == 0 )) && $pam_observer_ready; then
+            local mounted_status=0
+            timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \
+                "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-backing "${guest_directory#/}" \
+                "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
+                >"$work/logs/pam-mounted-declaration.log" 2>&1 || mounted_status=$?
+            cat "$work/logs/pam-mounted-declaration.log" || mounted_status=1
+            printf 'Direct PAM mounted declaration: %s\n' "$mounted_status"
+            printf '%s\n' "$mounted_status" >"$root_work/results/pam-mounted-declaration.status" || :
+        fi
     fi
 
     # The installer records native metadata only. Query the ordinary guest's view

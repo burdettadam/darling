@@ -5,31 +5,7 @@
 #include <string.h>
 #include <limits.h>
 
-// Only generic ASN.1 length encoding is delegated. Entitlement tags,
-// ordering, and policy stay in Darling's existing implementation.
-#if defined(__APPLE__) && defined(__LP64__) && !defined(DARLING_ENTITLEMENTS_TASN1_PATH)
-#define DARLING_ENTITLEMENTS_TASN1_PATH "/usr/lib/native/libentitlements_tasn1.dylib"
-#endif
-#ifdef DARLING_ENTITLEMENTS_TASN1_PATH
-#include <dlfcn.h>
-#include <pthread.h>
-static pthread_once_t derLibraryOnce = PTHREAD_ONCE_INIT;
-static void (*derLengthEncode)(unsigned long, unsigned char*, int*);
-static long (*derLengthDecode)(const unsigned char*, int, int*);
-static void bindDerLibrary(void) {
-	void* lib = dlopen(DARLING_ENTITLEMENTS_TASN1_PATH, RTLD_LOCAL | RTLD_NOW);
-	if (!lib) return;
-#ifdef __APPLE__
-	int (*available)(void) = (int (*)(void))dlsym(lib, "darling_entitlements_tasn1_available");
-	if (!available || !available()) { dlclose(lib); return; }
-#endif
-	*(void**)&derLengthEncode = dlsym(lib, "asn1_length_der");
-	*(void**)&derLengthDecode = dlsym(lib, "asn1_get_length_der");
-	if (!derLengthEncode || !derLengthDecode) {
-		derLengthEncode = NULL; derLengthDecode = NULL; dlclose(lib);
-	}
-}
-#endif
+#include "der-length.h"
 
 #define TAG_BOOLEAN      0x01
 #define TAG_INTEGER      0x02
@@ -82,34 +58,13 @@ static int append(struct buffer* buffer, const void* data, size_t length, const 
 /* a tag, the definite length (short form up to 127, else the fewest bytes) and the content */
 static int append_tlv(struct buffer* out, uint8_t tag, const void* content, size_t length, const char** error) {
 	uint8_t header[2 + sizeof(size_t)];
-	size_t header_length = 0;
-
-	header[header_length++] = tag;
-#ifdef DARLING_ENTITLEMENTS_TASN1_PATH
-	pthread_once(&derLibraryOnce, bindDerLibrary);
-	if (derLengthEncode && length <= INT_MAX) {
-		int encoded = 0;
-		derLengthEncode((unsigned long)length, header + header_length, &encoded);
-		if (encoded <= 0 || (size_t)encoded > sizeof(header) - header_length) {
-			*error = "invalid DER length encoding";
-			return -1;
-		}
-		header_length += (size_t)encoded;
-	} else
-#endif
-	if (length < 0x80) {
-		header[header_length++] = (uint8_t)length;
-	} else {
-		uint8_t digits[sizeof(size_t)];
-		size_t count = 0;
-		for (size_t rest = length; rest; rest >>= 8) {
-			digits[count++] = (uint8_t)rest;
-		}
-		header[header_length++] = (uint8_t)(0x80 | count);
-		while (count) {
-			header[header_length++] = digits[--count];
-		}
+	header[0]=tag;
+	size_t encoded=darling_der_encode_length(length,header+1);
+	if (!encoded) {
+		*error="invalid DER length encoding";
+		return -1;
 	}
+	size_t header_length=1+encoded;
 	return (append(out, header, header_length, error) || append(out, content, length, error)) ? -1 : 0;
 }
 
@@ -280,37 +235,10 @@ static bool read_tlv(struct der_input* input, uint8_t* tag, struct der_input* bo
 	}
 
 	const uint8_t* bytes = input->bytes;
-	size_t header_size = 2;
-	size_t length = bytes[1];
-#ifdef DARLING_ENTITLEMENTS_TASN1_PATH
-	pthread_once(&derLibraryOnce, bindDerLibrary);
-	if (derLengthDecode && input->length - 1 <= INT_MAX) {
-		if ((bytes[1] & 0x80) &&
-		    (!(bytes[1] & 0x7f) || (bytes[1] & 0x7f) > sizeof(size_t) ||
-		     (bytes[1] & 0x7f) > input->length - 2))
-			return false;
-		int consumed = 0;
-		long decoded = derLengthDecode(bytes + 1, (int)(input->length - 1), &consumed);
-		if (decoded < 0 || consumed <= 0 || (size_t)consumed >= input->length)
-			return false;
-		length = (size_t)decoded;
-		header_size = 1 + (size_t)consumed;
-	} else
-#endif
-	if (length & 0x80) {
-		size_t digits = length & 0x7f;
-		if (!digits || digits > sizeof(size_t) || digits > input->length - header_size) {
-			return false;
-		}
-		length = 0;
-		while (digits--) {
-			length = (length << 8) | bytes[header_size++];
-		}
-	}
-	if (length > input->length - header_size) {
+	size_t length, consumed;
+	if (!darling_der_decode_length(bytes+1,input->length-1,&length,&consumed))
 		return false;
-	}
-
+	size_t header_size=1+consumed;
 	*tag = bytes[0];
 	*body = (struct der_input){ bytes + header_size, length };
 	input->bytes += header_size + length;
