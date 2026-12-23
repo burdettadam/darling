@@ -70,22 +70,6 @@ full_cache_main() {
             /usr/bin/ccache --zero-stats
             /usr/bin/ccache --show-config
             ;;
-        prepare-sudo)
-            full_cache_environment
-            root="$RUNNER_TEMP/full-sudo-ccache"
-            (umask 077; mkdir "$root"; mkdir "$root/objects"
-                printf '%s\n' "cache_dir = $root/objects" 'max_size = 128M' \
-                    'compiler_check = content' 'direct_mode = false' 'hard_link = false' \
-                    'file_clone = false' 'sloppiness =' 'hash_dir = true' >"$root/ccache.conf")
-            printf 'CI_FULL_SUDO_CACHE_CONFIG=%s\n' "$root/ccache.conf" >>"$GITHUB_ENV"
-            ;;
-        sudo-stats)
-            full_cache_environment
-            export CCACHE_CONFIGPATH="$RUNNER_TEMP/full-sudo-ccache/ccache.conf"
-            [[ -f "$CCACHE_CONFIGPATH" && ! -L "$CCACHE_CONFIGPATH" && -O "$CCACHE_CONFIGPATH" ]]
-            printf 'CI_FULL_SUDO_CACHE counters (cumulative)\n'
-            /usr/bin/ccache --print-stats
-            ;;
         publish-check)
             [[ "$CI_FULL_SPEED_MODE" == cache-cold ]]
             full_cache_environment

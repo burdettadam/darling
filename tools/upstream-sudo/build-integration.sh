@@ -66,7 +66,7 @@ run_logged() {
     printf '\nRunning %s\n' "$label"
     "$@" >"$work/logs/$label.log" 2>&1 || status=$?
     case "$label" in
-        saved-id-source-preflight|darling-ctest|sudo-recipe-ctest|full-cli-cache-stats|full-cli-cache-counters|isolated-sudo-cache-stats)
+        saved-id-source-preflight|darling-ctest|sudo-recipe-ctest|full-cli-cache-stats|full-cli-cache-counters)
             # Keep every test result visible, including previously failing
             # gates after they pass, and the bounded source-preflight result.
             # A final tail can omit their early rows.
@@ -242,10 +242,6 @@ cat "$INPUT_MANIFEST"
 sha256sum "$INPUT_MANIFEST" >"$work/results/runtime-inputs.sha256"
 printf 'runtime_ready=true\n' >>"$GITHUB_OUTPUT"
 
-if [[ "$mode" == cache-cold || "$mode" == cache-warm ]]; then
-    bash "$recipe/ci-full-cache.sh" prepare-sudo
-    export CI_FULL_SUDO_CACHE_CONFIG="$RUNNER_TEMP/full-sudo-ccache/ccache.conf"
-fi
 run_logged sudo-recipe-configure cmake -S "$recipe" -B "$work/recipe-ctest" \
     -DUPSTREAM_SUDO_BUILD_TEST=ON -DDARLING_SRC="$DARLING_SRC" \
     -DDARLING_PREFIX="$DARLING_PREFIX" -DSUDO_SRC="$SUDO_SRC" \
@@ -256,9 +252,6 @@ run_logged sudo-recipe-ctest ctest --test-dir "$work/recipe-ctest" --parallel 4 
     --output-on-failure --no-tests=error \
     --output-junit "$work/results/sudo-recipe-ctest.xml" || recipe_status=$?
 printf '%s\n' "$recipe_status" >"$work/results/sudo-recipe-ctest.status"
-if [[ "$mode" == cache-cold || "$mode" == cache-warm ]]; then
-    run_logged isolated-sudo-cache-stats bash "$recipe/ci-full-cache.sh" sudo-stats
-fi
 if (( recipe_status == 0 )); then
     "$recipe/darling-clang" -Wall -Wextra -Werror "$recipe/credentials.c" \
         -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/credentials"

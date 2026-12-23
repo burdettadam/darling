@@ -3,31 +3,6 @@ set -eu
 : "${DARLING_SRC:?Set the source checkout matching the installed runtime}"
 : "${DARLING_PREFIX:?Set the installed Darling prefix}"
 : "${BUILD_DIR:?Set an out-of-source sudo build directory}"
-# Only the explicit full-integration experiment may reuse compiler objects.
-# The two independent configure trees, links, installation and signing remain
-# fresh; links and every non-recipe caller use the original compiler path.
-cache_compile=false
-for arg in "$@"; do
-    [ "$arg" != -c ] || cache_compile=true
-done
-if [ -n "${CI_FULL_SUDO_CACHE_CONFIG:-}" ] && [ "$cache_compile" = true ]; then
-    case "$BUILD_DIR" in
-        "$SUDO_DARLING_EXPERIMENT/sudo-build"|"$SUDO_DARLING_EXPERIMENT/sudo-system-build")
-            [ "${GITHUB_ACTIONS:-}" = true ] && [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ] &&
-            [ "${GITHUB_REPOSITORY:-}" = burdettadam/darling ] &&
-            [ "${GITHUB_REF:-}" = refs/heads/work/sudo-managed-exec ] &&
-            [ "$(id -u)" != 0 ] &&
-            [ "${HOST_CLANG:-}" = /usr/bin/clang ] &&
-            [ "$CI_FULL_SUDO_CACHE_CONFIG" = "$RUNNER_TEMP/full-sudo-ccache/ccache.conf" ] &&
-            [ -f "$CI_FULL_SUDO_CACHE_CONFIG" ] && [ ! -L "$CI_FULL_SUDO_CACHE_CONFIG" ] || exit 64
-            case "${CI_FULL_SPEED_MODE:-}" in cache-cold|cache-warm) ;; *) exit 64 ;; esac
-            exec env CCACHE_CONFIGPATH="$CI_FULL_SUDO_CACHE_CONFIG" /usr/bin/ccache /usr/bin/clang \
-                -target x86_64-apple-macos10.15 \
-                -isysroot "$DARLING_SRC/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk" \
-                -D__DARWIN_ONLY_UNIX_CONFORMANCE=1 -B"$BUILD_DIR/toolchain" "$@"
-            ;;
-    esac
-fi
 exec "${HOST_CLANG:-clang}" \
     -target x86_64-apple-macos10.15 \
     -isysroot "$DARLING_SRC/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk" \

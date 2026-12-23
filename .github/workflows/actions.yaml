@@ -215,10 +215,6 @@ jobs:
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
             bash tools/upstream-sudo/build-system-layout.sh
 
-      - name: Record compilation reuse across separately configured sudo layouts
-        if: always() && (matrix.mode == 'cache-cold' || matrix.mode == 'cache-warm') && steps.system.outcome != 'skipped' && steps.build.outputs.sudo_ready == 'true'
-        run: bash tools/upstream-sudo/ci-full-cache.sh sudo-stats
-
       - name: Run IPC, file, group, set-ID and access contracts in a fresh prefix
         id: privileges
         env:
