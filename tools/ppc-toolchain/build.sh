@@ -2,6 +2,7 @@
 # Build the powerpc-apple-darwin8 cross toolchain that DARLING_PPC needs (see README.md).
 #
 #   build.sh STAGE...      stages run in the order given: fetch cctools gcc-stage1 sysroot gcc-final normalise
+#   build.sh cctools-assembler  # standalone, fresh prefix for host CFM tests
 #   build.sh sysroot-submodules
 #                          prints the submodules the SDK headers link into, which the sysroot stage needs
 #
@@ -69,6 +70,7 @@ check_cctools_pin() {
 }
 
 stage_cctools() {
+	local scope=${1:-full}
 	need_tools git awk make clang clang++
 	need_resources cctools 1000
 	check_cctools_pin
@@ -78,6 +80,15 @@ stage_cctools() {
 	# cctools-port configure accepts only clang.
 	CC=clang CXX=clang++ CFLAGS=$HOST_FLAGS CXXFLAGS=$HOST_FLAGS "$src/configure" --prefix="$PREFIX" --target="$TARGET" \
 		--disable-lto-support --disable-xar-support --disable-tapi-support
+	# The assembler dispatcher and architecture backends depend on libstuff.
+	# Keep the full cross-toolchain path unchanged for every normal invocation.
+	if [[ $scope == assembler ]]; then
+		make -C libstuff -j"$JOBS"
+		make -C as -j"$JOBS"
+		make -C as install
+		[[ -x $PREFIX/bin/$TARGET-as ]] || die "assembler installation missing"
+		return
+	fi
 	# libobjc2 is otool's Objective-C runtime on a non-Darwin host.
 	for dir in libobjc2 libstuff libmacho ar as misc otool ld64; do
 		make -C "$dir" -j"$JOBS"
@@ -85,6 +96,12 @@ stage_cctools() {
 	for dir in libobjc2 ar as misc otool ld64; do
 		make -C "$dir" install
 	done
+}
+
+stage_cctools_assembler() {
+	# This deliberately cannot masquerade as a complete GCC cross toolchain.
+	[[ ! -e $PREFIX && ! -L $PREFIX && ! -e $WORK && ! -L $WORK ]] || die "assembler-only stage requires fresh prefix and work paths"
+	stage_cctools assembler
 }
 
 # Unpacks the verified tarball once; the stages share the tree because none of them builds in it.
@@ -301,6 +318,12 @@ stages=(fetch cctools gcc-stage1 sysroot gcc-final normalise)
 main() {
 	local stage known
 	[[ $# -gt 0 ]] || die "usage: build.sh STAGE... (stages: ${stages[*]}) or build.sh sysroot-submodules"
+	if [[ $1 == cctools-assembler ]]; then
+		[[ $# -eq 1 ]] || die "cctools-assembler takes no other stage"
+		check_settings
+		stage_cctools_assembler
+		return
+	fi
 	if [[ $1 == sysroot-submodules ]]; then
 		[[ $# -eq 1 ]] || die "sysroot-submodules takes no other argument"
 		sysroot_submodules

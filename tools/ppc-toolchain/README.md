@@ -23,6 +23,8 @@ tools/ppc-toolchain/smoke.sh
 | `gcc-final`  | builds GCC for C, C++, Objective-C and Objective-C++ with the shared `libgcc_s.1.1.dylib` and `libstdc++.6.dylib` (`all-gcc all-target-libgcc all-target-libstdc++-v3`, no libobjc: Darling has objc4) |
 | `normalise`  | sets the install names to `@executable_path/<name>`, strips the host binaries, writes `$PREFIX/manifest.txt` |
 
+`build.sh cctools-assembler` is an experimental standalone host-test stage. It requires fresh work and prefix paths and builds the pinned assembler dispatcher and its architecture backends, not the full cross toolchain. Do not use it for GCC or normalisation. The fork benchmark compares independently emitted PowerPC object bytes and invalid-input rejection before any full-integration adoption.
+
 `build.sh sysroot-submodules` prints the submodules that the sysroot stage needs checked out (the SDK headers are
 symlinks into them: xnu, libc, icu, objc4, libpthread and about 65 more, found from the links themselves; check them
 out with `--recursive`, as some of their files are links into submodules of their own).
