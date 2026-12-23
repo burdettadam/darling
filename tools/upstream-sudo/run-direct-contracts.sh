@@ -281,6 +281,12 @@ run_suite() {
     printf '%s\n' "$status" >"$root_work/results/$name.status"
     return "$status"
 }
+compare_pam_metadata() {
+    if ! python3 -IB "$recipe/pam_fixture_metadata.py" \
+        "$work/results/pam-metadata-expected.txt" "$work/logs/pam-metadata.log"; then
+        (( pam_metadata_status != 0 )) || pam_metadata_status=1
+    fi
+}
 run_direct_guest() {
     start_guest direct
     if [[ -n $backing_directory ]]; then
@@ -320,10 +326,7 @@ PY
             2>"$work/logs/pam-metadata-stderr.log" || pam_metadata_status=$?
         cat "$work/logs/pam-metadata.log"
         cat "$work/logs/pam-metadata-stderr.log"
-        if ! python3 -IB "$recipe/pam_fixture_metadata.py" \
-            "$work/results/pam-metadata-expected.txt" "$work/logs/pam-metadata.log"; then
-            (( pam_metadata_status != 0 )) || pam_metadata_status=1
-        fi
+        compare_pam_metadata
     fi
     printf '%s\n' "$pam_metadata_status" >"$root_work/results/pam-guest-metadata.status"
     # These read-only cases use the ordinary caller and do not depend on the
