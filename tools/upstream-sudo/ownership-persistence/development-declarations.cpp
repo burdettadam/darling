@@ -63,8 +63,91 @@ static void checkNames(FilesystemAuthority& authority, const RecordedReference& 
 	}
 }
 
+static int checkInstalledHome(const char* declarations, const char* payloads) {
+	const auto owner = credentials(60010, 60020);
+	const auto other = credentials(60011, 60020);
+	const auto home = metadata(Kind::Directory, 60010, 60020, 0700);
+	DevelopmentDeclarations expected{};
+	expected.subtree = "Users/darling-sudo-test-auth";
+	expected.seeds = {{"", home}};
+	require(MetadataParsing::decodeDigest(declarations, expected.generation) &&
+		MetadataParsing::decodeDigest(payloads, expected.payloadGeneration), "detached home digests");
+	auto source = directory("prefix"), catalog = directory("transaction/home-catalog-input/metadata");
+	auto parent = directory("private/Users"), stage = directory("private/stage"), store = directory("private/store");
+	InstallationDeclarations installed;
+	okay(InstallationDeclarations::snapshotAt(source.fd(), catalog.fd(), installed), "capture installed home declaration");
+	DeclaredObject origin;
+	okay(installed.bind(expected.subtree, origin), "pin the installed home");
+	auto original = std::make_shared<Object>();
+	okay(Object::pin(origin.object().descriptor(), *original), "retain source home");
+	WritableObjectPins sourcePins{{"", original}}, pins;
+	auto config = volume();
+	config.handleProfile = NativeHandleProfile::IdentityOnly;
+	config.writableFileNumbers = true;
+	config.writableReporting = GuestReportingSelection{INT32_MAX, {GuestStatSource::BackingObservation, 0, 0}};
+	okay(copyDeclaredDevelopment(parent.fd(), "darling-sudo-test-auth", config, expected, installed, sourcePins, pins),
+		"copy the checked home into disposable backing");
+	auto tree = directory("private"), root = directory(("private/" + expected.subtree).c_str());
+	InstallationDeclarations copied;
+	okay(InstallationDeclarations::snapshotAt(tree.fd(), catalog.fd(), copied), "capture detached catalog");
+	bool same = false;
+	okay(origin.matches(root.fd(), same), "compare detached and source root");
+	require(!same, "detached root must not alias the installed home");
+	FilesystemAuthority authority;
+	okay(seedDeclaredDevelopment(root.fd(), stage.fd(), store.fd(), config, expected, copied, pins, authority),
+		"seed detached home from matched pins and catalog");
+	auto checkHome = [&](const PathResolver& paths) {
+		RecordedReference held;
+		RecordedStatus named{};
+		okay(authority.root(held), "hold home root");
+		okay(paths.status("/", owner, PathFinalSymlink::Reject, named), "observe named home");
+		const auto retained = status(authority, held);
+		check(named.metadata == home && retained.metadata == home && named.key == retained.key &&
+			named.writableFileNumber && named.writableFileNumber == retained.writableFileNumber,
+			"the named and held home preserve its authored identity and metadata");
+		return named.key;
+	};
+	Key homeKey{};
+	{
+		PathContext context;
+		okay(PathContext::create(authority, context), "resolve paths in detached home");
+		PathResolver paths(std::move(context));
+		homeKey = checkHome(paths);
+		RecordedReference marker;
+		check(paths.create("/probe", other, Kind::Regular, 0600, {}, DataAccess::ReadWrite, marker) == -EACCES && !marker,
+			"non-owner cannot create in the private home");
+		okay(paths.create("/probe", owner, Kind::Regular, 0600, {}, DataAccess::ReadWrite, marker),
+			"owner can create a file in the detached home");
+		okay(authority.write(marker, owner, 0, bytes("detached\n")), "write detached file");
+		okay(authority.syncFile(marker), "sync detached file");
+	}
+	okay(authority.close(), "checkpoint detached home");
+	check(authority.closeStatus() == CloseStatus::Confirmed, "detached store closed cleanly");
+	pins.clear();
+	auto probe = metadata(Kind::Regular, 60010, 60020, 0600);
+	probe.contentRevision = 2;
+	expected.seeds.push_back({"probe", probe});
+	okay(pinPrivateDevelopment(root.fd(), expected, pins), "pin revised detached inventory");
+	okay(FilesystemAuthority::resumeDevelopment(root.fd(), stage.fd(), store.fd(), config, {}, authority,
+		&pins, &expected.seeds), "reopen the revised detached store");
+	{
+		PathContext context;
+		okay(PathContext::create(authority, context), "resolve paths after reopen");
+		PathResolver paths(std::move(context));
+		check(checkHome(paths) == homeKey, "home identity survives reopen");
+		RecordedReference marker;
+		okay(paths.open("/probe", owner, DataAccess::Read, PathFinalSymlink::Reject, marker), "reopen detached file");
+		check(status(authority, marker).metadata == probe && read(authority, marker) == "detached\n",
+			"file ownership and bytes survive reopen");
+	}
+	okay(authority.close(), "close reopened detached home store");
+	return finish("detached installed home");
+}
+
 int main(int argc, char** argv) {
 	if (!getuid() || !getgid()) return 2;
+	if (argc == 4 && std::string(argv[1]) == "--installed-home")
+		return checkInstalledHome(argv[2], argv[3]);
 	const bool seed = argc == 4 && std::string(argv[1]) == "--mounted-seed";
 	const bool resume = argc == 3 && std::string(argv[1]) == "--mounted-resume";
 	if (!seed && argc != 3) return 2;
