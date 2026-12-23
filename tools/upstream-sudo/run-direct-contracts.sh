@@ -39,7 +39,7 @@ pam_inputs_recorded=false
 policy_status=1
 pam_observer_directory=
 pam_observer_ready=false
-for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata pam-backing pam-mounted-declaration; do
+for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata pam-backing pam-mounted-declaration pam-writable-identity; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -249,7 +249,8 @@ build_pam_mount_observer() {
     cc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -Werror -I"$startup" \
         -c "$startup/launcher-server.c" -o "$work/build/pam-observe-server.o" &&
     c++ -std=c++17 -O1 -Wall -Wextra -Werror -I"$server/internal-include" \
-        "$recipe/pam-contracts/inspect-backing.cpp" "$work/build/pam-observe-mode.o" \
+        "$recipe/pam-contracts/inspect-backing.cpp" "$recipe/pam-contracts/inspect-writable.cpp" \
+        "$work/build/pam-observe-mode.o" "$server/src/filesystem-records.cpp" \
         "$work/build/pam-observe-server.o" "$server/src/guest-metadata.cpp" "$server/src/startup-directories.cpp" \
         "$server/src/protected-installation.cpp" "$server/src/filesystem-object.cpp" \
         "$server/src/readable-object.cpp" "$server/src/utility.cpp" -lcrypto -o "$work/bin/pam-mount-observer"
@@ -345,14 +346,22 @@ run_direct_guest() {
         ' backing-check "$guest_directory" "$host_uid" "$host_gid" \
             >"$work/logs/pam-backing.log" 2>&1 || backing_status=$?
         if (( backing_status == 0 )) && $pam_observer_ready; then
-            local mounted_status=0
+            local mounted_status=0 identity_status=not-run
             timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \
                 "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-backing "${guest_directory#/}" \
                 "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
-                >"$work/logs/pam-mounted-declaration.log" 2>&1 || mounted_status=$?
+                </dev/null >"$work/logs/pam-mounted-declaration.log" 2>&1 || mounted_status=$?
             cat "$work/logs/pam-mounted-declaration.log" || mounted_status=1
             printf 'Direct PAM mounted declaration: %s\n' "$mounted_status"
             printf '%s\n' "$mounted_status" >"$root_work/results/pam-mounted-declaration.status" || :
+            if (( mounted_status == 0 )); then
+                identity_status=1
+                if [[ $(grep -Fxc 'Ordinary mounted fixture identity: checked' "$work/logs/pam-mounted-declaration.log") == 1 ]]; then
+                    identity_status=0
+                fi
+            fi
+            printf 'Direct PAM writable identity: %s\n' "$identity_status"
+            printf '%s\n' "$identity_status" >"$root_work/results/pam-writable-identity.status" || :
         fi
     fi
 

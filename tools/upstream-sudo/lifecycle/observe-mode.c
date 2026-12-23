@@ -9,6 +9,11 @@
 #include <sys/stat.h>
 #include <sys/vfs.h>
 #include <unistd.h>
+#ifdef PAM_BACKING_OBSERVER
+#include <grp.h>
+#include <sys/prctl.h>
+#include <sys/wait.h>
+#endif
 
 #include "launcher-server.h"
 
@@ -177,6 +182,7 @@ static void json_string(const char *value)
 #ifdef PAM_BACKING_OBSERVER
 int inspect_pam_backing(int merged, int upper, int work, int journal, int catalogs, int receipt,
 	const char *source, const char *run, const char *control_path);
+int inspect_pam_writable(int fixturefd, uint64_t mount, uid_t uid, gid_t gid);
 
 static int private_child(int directory, const char *name)
 {
@@ -220,6 +226,43 @@ static int observe_pam_backing(int imagefd, int prefixfd, const char *name,
 	}
 	puts("Live PAM declaration matched; unlisted and native upper objects were refused.");
 	return 0;
+}
+
+static void observe_ordinary_key(int imagefd, const char *name, uint64_t mount, uid_t uid, gid_t gid)
+{
+	int fixture = openat(imagefd, name, O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+	struct stat info;
+	if (fixture < 0 || fstat(fixture, &info) || info.st_uid != uid || info.st_gid != gid ||
+		(info.st_mode & 07777) != 0700) {
+		if (fixture >= 0)
+			close(fixture);
+		fputs("Ordinary mounted fixture identity: inert directory unavailable\n", stderr);
+		return;
+	}
+	pid_t child = fork();
+	if (child == 0) {
+		/* The ordinary checker keeps only the independently selected inert
+		 * directory and log streams. It never enters a writable authority. */
+		if ((fixture != 3 && dup3(fixture, 3, O_CLOEXEC) < 0) ||
+			close_range(4, UINT_MAX, 0) ||
+			setgroups(0, NULL) || setresgid(gid, gid, gid) || setresuid(uid, uid, uid) ||
+			prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0))
+			_exit(125);
+		int result = inspect_pam_writable(3, mount, uid, gid);
+		if (result)
+			dprintf(STDERR_FILENO, "Ordinary mounted fixture identity: refused (%d)\n", -result);
+		_exit(result != 0);
+	}
+	close(fixture);
+	int status;
+	pid_t waited;
+	do {
+		waited = child < 0 ? -1 : waitpid(child, &status, 0);
+	} while (child > 0 && waited < 0 && errno == EINTR);
+	if (waited < 0 || !WIFEXITED(status) || WEXITSTATUS(status) == 125)
+		fputs("Ordinary mounted fixture identity: probe could not run\n", stderr);
+	else if (!WEXITSTATUS(status))
+		puts("Ordinary mounted fixture identity: checked");
 }
 #endif
 
@@ -306,6 +349,8 @@ int main(int argc, char **argv)
 			printf("Observed direct account filesystem: ");
 			json_string(mounted.type);
 			putchar('\n');
+			fflush(stdout);
+			observe_ordinary_key(imagefd, argv[6], mounted.id, (uid_t)uid, (gid_t)gid);
 		}
 		close(imagefd);
 		close(prefixfd);
