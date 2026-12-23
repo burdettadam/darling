@@ -645,3 +645,22 @@ public candidates by authored/native mode and object type. This is a diagnostic
 for designing separate private-data mediation; it does not authorize a partial
 public lower, expose private account records or relax the current complete
 projection verifier. The actual full CLI must requalify these changes.
+
+Fast run 268 confirmed 13 framework resource/mode checks, 12 coverage checks,
+all three native-adapter install tests, the native envelope controls and all
+43 standalone recipe tests.
+
+### Record-store exact byte continuity
+
+The server record component now retains the validated active native stamp and
+canonical checksum for the open session, verifies exact active bytes before
+replacing them, verifies the authored candidate bytes before rename and after
+directory sync, and withholds the active observation on indeterminate
+post-rename failure until explicit reopen. A valid alternate checksum in the
+same inode, or in the pending object before its first metadata observation,
+cannot silently replace the retained expected record. The record encoding and
+ownership model are unchanged. Local independent controls passed 109/109
+record, 2/2 account, 1/1 resume, 188/188 actual-native authority and 30/30
+path-bound checks. This is bounded continuity, not protection from the same
+ordinary native owner after reopen. The root-isolated writer, authenticated
+request ownership and production connection remain separate prerequisites.
