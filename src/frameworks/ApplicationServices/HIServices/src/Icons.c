@@ -1250,8 +1250,7 @@ Boolean RectInIconMethod(const Rect *testRect, const Rect *iconRect, IconAlignme
 
 // An icon family is a sequence of elements, each of a type, the size of the element (with these eight bytes) and the data,
 // in big endian order, after a header of the type 'icns' and the size of the family.
-static uint32_t be32(const uint8_t *p) { return ((uint32_t) p[0] << 24) | ((uint32_t) p[1] << 16) | ((uint32_t) p[2] << 8) | p[3]; }
-static void putbe32(uint8_t *p, uint32_t v) { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = v; }
+#include "../../../../include/darling/icns_container.h"
 
 OSErr IconFamilyToIconSuite(IconFamilyHandle iconFamily, IconSelectorValue whichIcons, IconSuiteRef *iconSuite)
 {
@@ -1261,26 +1260,24 @@ OSErr IconFamilyToIconSuite(IconFamilyHandle iconFamily, IconSelectorValue which
 	long size = GetHandleSize((Handle) iconFamily);
 	if (size < 8)
 		return paramErr;
-	long total = (long) be32(d + 4);
-	if (total > size)
-		total = size;
+	size_t total = darling_icns_family_size(d, (size_t)size);
+	if (!total)
+		return paramErr;
 	OSErr err = NewIconSuite(iconSuite);
 	if (err != noErr)
 		return err;
-	for (long at = 8; at + 8 <= total;) {
-		long n = (long) be32(d + at + 4);
-		if (n < 8 || at + n > total)
-			break;
-		ResType type = (ResType) be32(d + at);
+	size_t at = 8;
+	struct darling_icns_element element;
+	while (darling_icns_next(d, total, &at, &element) == 1) {
+		ResType type = (ResType)element.type;
 		IconSelectorValue sel = selectorOfType(type);
 		if (sel & whichIcons) {
-			Handle h = NewHandle(n - 8);
+			Handle h = NewHandle(element.size);
 			if (h) {
-				memcpy(*h, d + at + 8, (size_t) (n - 8));
+				memcpy(*h, element.data, element.size);
 				AddIconToSuite(h, *iconSuite, type);
 			}
 		}
-		at += n;
 	}
 	return noErr;
 }
@@ -1308,8 +1305,8 @@ OSErr IconSuiteToIconFamily(IconSuiteRef iconSuite, IconSelectorValue whichIcons
 	if (!fam)
 		return memFullErr;
 	uint8_t *d = (uint8_t *) *fam;
-	putbe32(d, 'icns');
-	putbe32(d + 4, (uint32_t) total);
+	darling_icns_write32(d, 'icns');
+	darling_icns_write32(d + 4, (uint32_t) total);
 	long at = 8;
 	for (size_t k = 0; k < sizeof(order) / sizeof(order[0]); k++) {
 		Handle h = NULL;
@@ -1317,8 +1314,8 @@ OSErr IconSuiteToIconFamily(IconSuiteRef iconSuite, IconSelectorValue whichIcons
 		if (!h || !(selectorOfType(order[k]) & whichIcons))
 			continue;
 		long n = GetHandleSize(h);
-		putbe32(d + at, order[k]);
-		putbe32(d + at + 4, (uint32_t) (n + 8));
+		darling_icns_write32(d + at, order[k]);
+		darling_icns_write32(d + at + 4, (uint32_t) (n + 8));
 		memcpy(d + at + 8, *h, (size_t) n);
 		at += n + 8;
 	}
