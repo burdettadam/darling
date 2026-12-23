@@ -5,6 +5,12 @@ on:
   push:
     branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/credential-consolidation, work/accelerate-consolidation]
   workflow_dispatch:
+    inputs:
+      full_build_mode:
+        description: Full build configuration (auto uses validated branch default)
+        type: choice
+        options: [auto, baseline, prepared, lean-debug]
+        default: auto
 
 permissions:
   contents: read
@@ -34,12 +40,12 @@ jobs:
     timeout-minutes: 120
     # The ordinary full gate remains one job. Only an explicit benchmark
     # request fans out to matched fresh full-source trials on standard runners.
-    name: ${{ matrix.mode == 'baseline' && 'integration' || format('integration ({0})', matrix.mode) }}
+    name: ${{ (matrix.mode == 'baseline' || !(github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]')))) && 'integration' || format('integration ({0})', matrix.mode) }}
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || '["baseline"]') }}
+        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["lean-debug"]') || '["baseline"]') }}
     env:
       CI_FULL_SPEED_MODE: ${{ matrix.mode }}
     steps:
