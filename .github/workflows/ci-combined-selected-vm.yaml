@@ -457,6 +457,18 @@ jobs:
       - name: Prepare fresh native VM dependencies while producers compile
         timeout-minutes: 20
         run: bash tools/upstream-sudo/ci-selected-prepare.sh vm
+      - name: Prefetch signed public VM inputs and lock-verified Rust archives during producer build
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          started=$SECONDS
+          timeout -k 5s 180s python3 -I -B tools/upstream-sudo/ci-prefetch-vm.py &
+          archive_pid=$!
+          timeout -k 5s 360s python3 -I -B tools/upstream-sudo/ci-prefetch-crates.py &
+          crate_pid=$!
+          if ! wait "$archive_pid"; then echo 'Optional signed archive prefetch failed; fresh VM downloads remain required'; fi
+          if ! wait "$crate_pid"; then echo 'Optional locked crate prefetch failed; fresh Cargo downloads remain required'; fi
+          printf 'CI_VM_PREFETCH elapsed_seconds=%s\n' "$((SECONDS - started))"
       - name: Join both successful same-attempt native producers
         timeout-minutes: 46
         env:
@@ -489,12 +501,19 @@ jobs:
           cargo="$(rustup which --toolchain 1.100.1 cargo)"
           rustc="$(rustup which --toolchain 1.100.1 rustc)"
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          archive_options=()
+          if [[ -f "$RUNNER_TEMP/cli-vm-prefetch/complete" ]]; then
+            archive_options+=(--download-cache "$RUNNER_TEMP/cli-vm-prefetch/downloads")
+          fi
+          if [[ -f "$RUNNER_TEMP/cli-crate-prefetch/complete.json" ]]; then
+            archive_options+=(--prefetched-crates "$RUNNER_TEMP/cli-crate-prefetch")
+          fi
           started=$SECONDS
           trap 'printf "CI_INDEPENDENT_VM profile=%s elapsed_seconds=%s\n" "$MANAGED_EXEC_PROFILE" "$((SECONDS - started))"' EXIT
           timeout -s KILL 1740 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
-            --fresh-server-archive "$RUNNER_TEMP/server-artifact/server-proof.tar.gz" \
+            --fresh-server-archive "$RUNNER_TEMP/server-artifact/server-proof.tar.gz" "${archive_options[@]}" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
       - name: Preserve bounded complete profile result
         if: always()
@@ -550,3 +569,27 @@ jobs:
           path: ${{ runner.temp }}/composefs-vm-${{ github.run_id }}-${{ github.run_attempt }}/report.json
           retention-days: 1
           if-no-files-found: warn
+
+  performance-report:
+    needs: [build-core, build-server, host-contracts, qualify]
+    if: >-
+      ${{ !cancelled() && needs.build-core.result == 'success' && needs.build-server.result == 'success' &&
+          needs.host-contracts.result == 'success' && needs.qualify.result == 'success' &&
+          github.repository == 'burdettadam/darling' && github.event.repository.private == false }}
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Report comparable qualified critical-path time
+        env:
+          CI_ACTIONS_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/tests/performance-report.py
+          python3 -I -B tools/upstream-sudo/ci-performance-report.py
