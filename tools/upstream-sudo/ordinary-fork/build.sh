@@ -65,6 +65,11 @@ case "${WRITABLE_PUBLIC_STAT:-false}" in
     *) exit 64 ;;
 esac
 if [[ $MANAGED_EXEC_PROFILE == fork ]]; then entry_trace=ON; fi
+if [[ $attached_stat == ON ]]; then
+    # The isolated system recipe also checks this reviewed source before staging.
+    python3 -I -B tools/upstream-sudo/credential-saved-ids/decision.py \
+        --source-root "$GITHUB_WORKSPACE" --source-sha "$GITHUB_SHA" >>"$work/build.log" 2>&1
+fi
 started=$SECONDS
 cmake -S . -B "$build" -G "$cmake_generator" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
     -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON \
@@ -75,7 +80,7 @@ cmake -S . -B "$build" -G "$cmake_generator" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPO
     -DDARLING_TEST_WRITABLE_PUBLIC_STAT:BOOL="$public_stat" \
     -DDARLING_TEST_PATH_STAT_DISPATCH:BOOL="$public_stat" -DDARLING_MANAGED_PATH_STAT:BOOL=OFF \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DDARLING_NO_CCACHE=ON \
-    -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF >"$work/build.log" 2>&1
+    -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF >>"$work/build.log" 2>&1
 grep -Fx 'COMPONENTS:STRING=cli' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_ARCHS:STRING=x86_64' "$build/CMakeCache.txt"
 if [[ ${DEFAULT_FORK:-false} == true ]]; then

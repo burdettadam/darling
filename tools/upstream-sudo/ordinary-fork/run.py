@@ -449,7 +449,6 @@ def compiled_profile(build, profile, *, default_fork=False, indexed=False, publi
                     ('DARLING_TEST_FORK_BIRTH', profile == 'birth' and target != 'mldr'),
                     ('DARLING_TEST_ORDINARY_FORK_OPERATIONS', target == 'emulation' and not default_fork),
                     ('DARLING_TEST_PATH_STAT_DISPATCH', public_stat and target == 'emulation'),
-                    ('DARLING_TEST_WRITABLE_PUBLIC_STAT', public_stat and target == 'emulation'),
                     ('DSERVER_TEST_WRITABLE_PUBLIC_STAT', public_stat and target == 'darlingserver')):
                 definitions = [flag for flag in flags if flag.split('=')[0] == '-D' + option]
                 require(definitions == (['-D' + option + '=1'] if enabled else []),
