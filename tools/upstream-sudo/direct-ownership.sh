@@ -29,7 +29,14 @@ check_writable_guest_stat() {
     printf '%s\n' "$status" >"$root_work/results/pam-writable-stat.status" || :
 }
 observe_installed_pam_metadata() {
-    local log="$work/logs/pam-installed-descriptor-metadata.log" status=not-run
+    local phase=$1 suffix= status=not-run
+    shift
+    case "$phase" in
+        initial) ;;
+        restart) suffix=-restart ;;
+        *) return 2 ;;
+    esac
+    local log="$work/logs/pam-installed-descriptor-metadata$suffix.log"
     if matched_ownership_probe; then
         status=0
         "$recipe/contracts/run-contract.sh" "$launcher" "$ownership_probe" \
@@ -39,12 +46,12 @@ observe_installed_pam_metadata() {
         local reader_status=0
         python3 -IB "$recipe/ownership_observations.py" \
             "$work/results/pam-metadata-expected.txt" "$log" \
-            "$work/results/pam-installed-descriptor-comparison.json" || reader_status=$?
+            "$work/results/pam-installed-descriptor-comparison$suffix.json" || reader_status=$?
         if (( status == 0 && reader_status != 0 )); then status=$reader_status; fi
         cat "$log" || { (( status != 0 )) || status=1; }
     fi
-    printf 'Direct PAM installed descriptor metadata observation: %s\n' "$status"
-    printf '%s\n' "$status" >"$root_work/results/pam-installed-descriptor-metadata.status" || :
+    printf 'Direct PAM installed descriptor metadata observation (%s): %s\n' "$phase" "$status"
+    printf '%s\n' "$status" >"$root_work/results/pam-installed-descriptor-metadata$suffix.status" || :
 }
 observe_mounted_account_catalog() {
     local directory=$1 log=$2 status=0

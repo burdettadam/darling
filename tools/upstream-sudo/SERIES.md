@@ -119,6 +119,38 @@ PAM input control extracting a function from its old location. The control
 now sources the actual ownership module and passed all 29 local PAM input
 tests. Free hosted CI must requalify the new pinned candidate.
 
+### Independent metadata binding and guest suite sequencing
+
+[Host run 257](https://github.com/burdettadam/darling/actions/runs/51403695011)
+on `f9fefb61` passed all 43 standalone recipe suites and the server's
+67 codec/graph, 26 storage, 299 exec attempt and 129 startup checks.
+[Full run 301](https://github.com/burdettadam/darling/actions/runs/51403695049)
+on that same candidate passed preflight and is building the matched runtime
+as of this checkpoint.
+
+The next [server revision](https://github.com/burdettadam/darlingserver/commit/5dae48e1ff127cef100a7467aa2a8c5bb041e1a6)
+separates the guest metadata declaration schema from binding and native I/O.
+Its native driver now runs schema and binding controls separately: 105 and
+134 assertions, respectively. The combined native output is unchanged.
+The CMake producer/protected installation environment remains a separate
+integration check. Declaration semantics and production authority are unchanged.
+
+The direct runner now owns sequencing while a shared suite module owns
+configuration, CTest execution and individual result files. Independent
+local controls exercise configuration and test failures, account staging
+and authentication outcome propagation. The ownership observer also records
+a separately sealed restart snapshot when the existing restart lifecycle is
+reached. The reader distinguishes initial and restart observations without
+changing any prerequisite or acceptance decision. Local controls passed
+54 ledger, 29 PAM input, 14 runner and 9 ownership observation assertions.
+The new candidate needs its own hosted and integrated qualification; the
+earlier full run cannot qualify the newer pin.
+
+Persistent guest ownership and actual privileged entry remain unresolved.
+Use the separate evidence to identify the first divergent production
+boundary rather than weakening a prerequisite or counting diagnostic
+agreement as a successful transition.
+
 The earlier branch inventory below is retained for historical context.
 
 ## Parallel tracks

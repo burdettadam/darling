@@ -108,6 +108,50 @@ class ObservationControls(unittest.TestCase):
             record.write_text('{}')
             self.assertEqual(ownership_diagnostics(work, {'status': 'passed'}), [])
 
+    def test_initial_and_restart_reports_keep_independent_results(self):
+        # Exercise the actual shell observation owner with synthetic producer
+        # logs. The reader is real, and no guest or privileged command runs.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            recipe, work = root / 'recipe', root / 'work'
+            (recipe / 'contracts').mkdir(parents=True)
+            (work / 'logs').mkdir(parents=True)
+            (work / 'results').mkdir()
+            (root / 'results').mkdir()
+            probe = recipe / 'contracts/run-contract.sh'
+            probe.write_text('#!/bin/sh\ncat "$PROBE_LOG"\n')
+            probe.chmod(0o700)
+            shutil.copyfile(RECIPE / 'ownership_observations.py', recipe / 'ownership_observations.py')
+            (work / 'results/pam-metadata-expected.txt').write_bytes(self.expected)
+            first = root / 'initial.log'
+            first.write_bytes(log(self.rows))
+            second = root / 'restart.log'
+            second.write_bytes(log([('matched', '1000:1000:100644', '1000:1000:100644'),
+                                    self.rows[1], self.rows[2]]))
+            shell = """
+set -euo pipefail
+root_work=$1; recipe=$2; work=$3
+launcher=synthetic; ownership_probe=synthetic
+host_uid=1000; host_gid=1000
+source "$4"
+matched_ownership_probe() { return 0; }
+export PROBE_LOG=$5
+observe_installed_pam_metadata initial /fixture /home /control
+export PROBE_LOG=$6
+observe_installed_pam_metadata restart /fixture /home /control
+"""
+            result = subprocess.run(['bash', '-c', shell, 'ownership-shell', str(root), str(recipe),
+                                     str(work), str(RECIPE / 'direct-ownership.sh'), str(first),
+                                     str(second)], capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            initial = json.loads((work / 'results/pam-installed-descriptor-comparison.json').read_text())
+            restart = json.loads((work / 'results/pam-installed-descriptor-comparison-restart.json').read_text())
+            self.assertTrue(initial['all_expected_metadata_observed'])
+            self.assertFalse(restart['all_expected_metadata_observed'])
+            self.assertEqual(restart['agree_but_wrong_rows'], [1])
+            for name in ('pam-installed-descriptor-metadata', 'pam-installed-descriptor-metadata-restart'):
+                self.assertEqual((root / 'results' / (name + '.status')).read_text(), '0\n')
+
     def test_native_producer(self):
         self.assertNotEqual(os.getuid(), 0, 'The native fixture must run as an ordinary caller')
         self.assertNotEqual(os.getgid(), 0, 'The native fixture must have an ordinary group')

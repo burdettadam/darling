@@ -96,17 +96,19 @@ def ownership_diagnostics(work, direct_phase):
         return []
     from ownership_observations import compare
     root = work / 'direct-contracts'
-    try:
-        expected = (root / 'results/pam-metadata-expected.txt').read_bytes()
-        observed = (root / 'logs/pam-installed-descriptor-metadata.log').read_bytes()
-        recorded = json.loads((root / 'results/pam-installed-descriptor-comparison.json').read_text())
-        report = compare(expected, observed)
-        if recorded != report:
-            return []
-        wrong = len(report['agree_but_wrong_rows'])
-        if wrong:
-            return [f"Pathname and descriptor metadata agreed on {wrong}/{report['rows']} "
-                    "fixture rows whose independently declared metadata differed."]
-    except (OSError, ValueError, TypeError):
-        pass
-    return []
+    notes = []
+    for label, suffix in (('initial', ''), ('restart', '-restart')):
+        try:
+            expected = (root / 'results/pam-metadata-expected.txt').read_bytes()
+            observed = (root / f'logs/pam-installed-descriptor-metadata{suffix}.log').read_bytes()
+            recorded = json.loads((root / f'results/pam-installed-descriptor-comparison{suffix}.json').read_text())
+            report = compare(expected, observed)
+            if recorded != report:
+                continue
+            wrong = len(report['agree_but_wrong_rows'])
+            if wrong:
+                notes.append(f"At {label}, pathname and descriptor metadata agreed on {wrong}/{report['rows']} "
+                             "fixture rows whose independently declared metadata differed.")
+        except (OSError, ValueError, TypeError):
+            continue
+    return notes

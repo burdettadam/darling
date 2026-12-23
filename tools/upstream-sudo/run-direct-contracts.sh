@@ -46,7 +46,7 @@ pam_publication_status=not-run
 for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata \
     pam-backing pam-mounted-declaration pam-writable-identity pam-writable-store-write pam-writable-store-resume \
     pam-writable-stat pam-writable-publication pam-published-store-write pam-published-store-resume \
-    pam-installed-descriptor-metadata pam-mounted-declaration-restart pam-stopped-home-scope \
+    pam-installed-descriptor-metadata pam-installed-descriptor-metadata-restart pam-mounted-declaration-restart pam-stopped-home-scope \
     pam-mounted-home-scope-initial pam-mounted-home-scope-restart; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
@@ -214,22 +214,7 @@ if (( pam_observer_status == 0 )) && $pam_inputs_recorded; then
         printf '%s\n' "$pam_observer_status" >"$root_work/results/pam-mounted-declaration.status" || :
     fi
 fi
-run_suite() {
-    local name=$1 project=$2 result_file=$3 status=0
-    shift 3
-    cmake -S "$recipe/$project" -B "$work/$name-ctest" \
-        -DGUEST_RUNNER="$recipe/contracts/run-contract.sh;$launcher" "$@" \
-        >"$work/logs/$name-configure.log" 2>&1 || status=$?
-    cat "$work/logs/$name-configure.log"
-    if (( status == 0 )); then
-        ctest --test-dir "$work/$name-ctest" --verbose --output-on-failure --no-tests=error \
-            --output-junit "$result_file" \
-            >"$work/logs/$name-ctest.log" 2>&1 || status=$?
-        cat "$work/logs/$name-ctest.log"
-    fi
-    printf '%s\n' "$status" >"$root_work/results/$name.status"
-    return "$status"
-}
+source "$recipe/direct-suites.sh"
 source "$recipe/direct-ownership.sh"
 run_direct_guest() {
     start_guest direct
@@ -314,43 +299,13 @@ PY
         cat "$work/logs/pam-metadata.log"
         cat "$work/logs/pam-metadata-stderr.log"
         compare_pam_metadata
-        observe_installed_pam_metadata "${pam_metadata_paths[@]}"
+        observe_installed_pam_metadata initial "${pam_metadata_paths[@]}"
     fi
     printf '%s\n' "$pam_metadata_status" >"$root_work/results/pam-guest-metadata.status"
-    # These read-only cases use the ordinary caller and do not depend on the
-    # independently failing privileged-entry or guest-ownership metadata gates.
-    account_status=$account_build_status
-    (( pam_stage_status == 0 )) || account_status=$pam_stage_status
-    if (( account_status == 0 )); then
-        run_suite account-contracts account-contracts "$root_work/account-contracts/results/ctest.xml" \
-            -DACCOUNT_GUEST_BINARY="$account_dir/account-contract" \
-            -DACCOUNT_CALLER_UID="$host_uid" -DACCOUNT_CALLER_GID="$host_gid" \
-            -DACCOUNT_FIXTURE_USER=darling-sudo-test-auth -DACCOUNT_FIXTURE_UID=60010 \
-            -DACCOUNT_FIXTURE_GID=60020 -DACCOUNT_UNKNOWN_UID=60013 \
-            -DPAM_SERVICE=darling-sudo-test || account_status=$?
-    else
-        printf '%s\n' "$account_status" >"$root_work/results/account-contracts.status"
-    fi
-    pam_status=$pam_build_status
-    (( pam_stage_status == 0 )) || pam_status=$pam_stage_status
-    if (( pam_status == 0 )); then
-        run_suite pam-contracts pam-contracts "$root_work/pam-contracts/results/ctest.xml" \
-            -DPAM_GUEST_BINARY="$pam_dir/pam-contract" -DPAM_SERVICE=darling-sudo-test \
-            -DPAM_FIXTURE_USER=darling-sudo-test-auth \
-            -DPAM_CORRECT_PASSWORD_FILE="$pam_dir/correct-password" \
-            -DPAM_WRONG_PASSWORD_FILE="$pam_dir/wrong-password" \
-            -DPAM_DIRECT_DIAGNOSTICS=ON -DPAM_FIXTURE_ACCOUNTS=ON -DPAM_UTMPX_SESSION=ON || pam_status=$?
-    else
-        printf '%s\n' "$pam_status" >"$root_work/results/pam-contracts.status"
-    fi
-    policy_status=0
-    run_suite direct-policy policy "$root_work/policy-contracts/results/ctest.xml" \
-        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" || policy_status=$?
-    command_status=0
-    run_suite command-contracts command-contracts "$root_work/command-contracts/results/ctest.xml" \
-        -DSUDO_GUEST_BINARY="$sudo_guest" \
-        -DCOMMAND_CONTRACT_GUEST_BINARY="$command_dir/command-contract" \
-        -DCOMMAND_PROBE_GUEST_BINARY="$command_dir/command-probe" || command_status=$?
+    run_direct_account_contracts
+    run_direct_pam_contracts
+    run_direct_policy_contracts
+    run_direct_command_contracts
     stop_guest direct
 }
 
@@ -471,6 +426,12 @@ if (( auth_status == 0 )); then
             pam_restart_catalog_status=$?
     fi
     start_guest authenticated
+    # Reuse the exact independent fixture expectation after the verified stop
+    # and restart. This observation does not depend on the PAM result.
+    if [[ -f "$work/results/pam-metadata-paths.txt" && -f "$work/results/pam-metadata-expected.txt" ]]; then
+        mapfile -t pam_metadata_paths <"$work/results/pam-metadata-paths.txt"
+        observe_installed_pam_metadata restart "${pam_metadata_paths[@]}"
+    fi
     if [[ $pam_restart_catalog_status == 0 ]]; then
         restart_catalog_log="$work/logs/pam-mounted-declaration-restart.log"
         observe_mounted_account_catalog "$backing_directory" "$restart_catalog_log" || pam_restart_catalog_status=$?
@@ -483,13 +444,7 @@ if (( auth_status == 0 )); then
     printf 'Direct PAM mounted declaration after restart: %s\n' "$pam_restart_catalog_status"
     report_mounted_home_scope restart "$work/logs/pam-mounted-declaration-restart.log" "$pam_restart_catalog_status"
     printf '%s\n' "$pam_restart_catalog_status" >"$root_work/results/pam-mounted-declaration-restart.status" || :
-    run_suite sudo-authentication sudo-authentication "$root_work/pam-contracts/results/sudo-authentication.xml" \
-        -DSUDO_GUEST_BINARY="$sudo_guest" \
-        -DSUDO_AUTH_GUEST_BINARY="$auth_dir/sudo-auth-contract" \
-        -DSUDO_AUTH_PROBE_GUEST_BINARY="$auth_dir/session-probe" \
-        -DPAM_FIXTURE_USER=darling-sudo-test-auth -DPAM_FIXTURE_UID=60010 -DPAM_FIXTURE_GID=60020 \
-        -DPAM_UNKNOWN_UID=60013 -DPAM_CORRECT_PASSWORD_FILE="$pam_dir/correct-password" \
-        -DPAM_WRONG_PASSWORD_FILE="$pam_dir/wrong-password" || auth_status=$?
+    run_direct_authentication_contracts
 else
     printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
 fi
