@@ -549,3 +549,24 @@ these controls. The observation cannot validate payload bytes or authorize
 ownership, privileges, or authentication. The next full run must report
 the actual installed CLI coverage, then explicitly repair the authored
 installation graph and qualify private objects using managed access.
+
+[Host run 263](https://github.com/burdettadam/darling/actions/runs/51414197099)
+passed the coverage module fixtures and existing host suite.
+
+### Writable store continuity
+
+The server pin now keeps the private record directory's identity/owner/group
+and verifies the mode and exact membership on each read and publication.
+The retained active record cannot silently be replaced by another inode,
+even with identical bytes. The native publication path checks the pending
+and active objects immediately before rename and the final named record
+after directory sync. Pre-rename refusal and indeterminate-after-rename
+outcomes remain distinct; recovery is never implicit. Local tests passed 67
+codec/graph and 36 storage controls, including ten new lifetime/refusal
+controls. The separate ownership-store CI job exercises the full native
+authority component, not the guest. Ordinary native ownership is still not
+a security boundary against the owning account: protected writer isolation
+and production guest registration are not yet enabled.
+The complete local native component driver also passed 103 record checks,
+2 account, 1 separate resume, 188 actual-native authority and 30 accumulated
+path-bound controls without changing the authority implementation.

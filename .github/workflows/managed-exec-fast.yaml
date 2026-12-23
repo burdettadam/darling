@@ -109,3 +109,29 @@ jobs:
           sh src/external/darlingserver/tests/run-legacy-projection.sh c++ mounted
           sh src/external/darlingserver/tests/run-startup-filesystem.sh c++
           echo "Protected legacy projection and startup host controls only. Full installed protected generation is a separate guest gate." >> "$GITHUB_STEP_SUMMARY"
+
+  ownership-store:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[ci ownership-store]')
+    environment: ci-approval
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      group: ownership-store-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Qualify writable record continuity and authority operations independently
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git submodule update --init --depth 1 -- src/external/darlingserver
+          sh src/external/darlingserver/tests/run-filesystem-authority.sh
+          echo "Ordinary native record and authority tests. No protected writer or guest authorization." >> "$GITHUB_STEP_SUMMARY"
