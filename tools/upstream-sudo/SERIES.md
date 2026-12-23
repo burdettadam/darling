@@ -777,3 +777,11 @@ publication. This is not production selection or protected writable startup.
 Run 318 still failed the guest privileged set-ID, direct sudo, and PAM
 contracts; ordinary direct sudo reports effective UID not zero. No admission
 guard or runtime activation claim has changed.
+
+Fast run 274 exposed a fixture-only AddressSanitizer use-after-free: the
+native task construction fixture discarded its allocated proc records but
+kept the previous registry head across independent server-lifetime cases.
+The teardown now detaches the registry before freeing the simulated objects.
+The 40 task construction checks pass locally with address and undefined
+behavior sanitizers enabled (local leak sanitizer is unavailable under
+ptrace); require hosted sanitizer qualification without disabling leaks.
