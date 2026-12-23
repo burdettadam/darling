@@ -151,3 +151,19 @@ Opt-in `[ci sudo-cache]` on the active public fork, alongside a full acceptance 
 ### Combined candidate and cache-miss handling (2026-12-23)
 
 The explicit combined trial uses `[ci full-cache-auto] [ci full-assembler] [ci sudo-cache]` with the full acceptance marker. Auto chooses a matching compiler seed when available, otherwise verifies an empty private object directory and changes the actual build mode to cache-cold; only that fresh successful source/host build can publish a seed. A prefix match is distinguished from a real miss using the pinned restore action's matched-key output, not its exact-key boolean. Invalid keys or a partial restore cannot be relabeled cold. Strict cold and warm trials remain unchanged. All three candidates remain opt-in until the independent and combined qualification results establish parity, and the existing CLI cache identity is unchanged.
+
+### Promote validated full integration defaults (2026-12-23)
+
+All four completed runs independently passed 372/372 Darling host tests, 44/44 upstream sudo recipe CTests and the system-layout build. Each had exactly the same 24 named gate outcomes (10 passed, 10 failed, 4 not run). The existing credential/PAM/runtime blockers remain; no acceptance requirement is removed.
+
+| Run | CLI build seconds | PPC assembler seconds | CLI cache hits | Total elapsed from job logs |
+| --- | ---: | ---: | ---: | ---: |
+| [#277 cold cache](https://github.com/burdettadam/darling/actions/runs/51270894273) | 1390 | 60 | 326/16563 | about 31m |
+| [#280 warm](https://github.com/burdettadam/darling/actions/runs/51276581853) | 698 | 80 | 16556/16563 | 22m56s |
+| [#281 minimal assembler](https://github.com/burdettadam/darling/actions/runs/51276896554) | 994 | 21 | disabled | 24m38s |
+| [#282 warm plus sudo reuse](https://github.com/burdettadam/darling/actions/runs/51278506330) | 660 | 80 | 16556/16563 | 22m56s |
+| [#284 combined](https://github.com/burdettadam/darling/actions/runs/51280128254) | 785 | 25 | 16556/16563 | 25m29s |
+
+The independent PPC comparison proves 61s versus 14s, and both integrated minimal variants passed the full source/host qualification. Warm CLI cache saved 49.8–52.5% relative to the cold cache compilation on these variable runners; the combined run is not the fastest observed wall-clock result. The same-run sudo cache had 0/283 hits in the separately configured system layout in both #282 and #284 (and 0/283 in isolated); no reason to enable it. Leave it explicitly experimental, not a default.
+
+The active development branch now defaults to auto cache resolution (warm on a matching prefix; cold and publish only on a genuinely empty cache miss) and the validated minimal PPC assembler. Manual baseline, prepared and lean-debug configurations still use the full assembler; strict cold/warm benchmark markers remain available and unchanged unless an explicit assembler marker is supplied. Other branches keep prior defaults. The post-promotion run uses the ordinary full-acceptance marker, not an experiment marker. No paid runner or larger cache provisioned.

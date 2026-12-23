@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       full_build_mode:
-        description: Full build configuration (auto uses validated branch default)
+        description: Full build configuration (auto uses compiler cache and minimal assembler on active branch)
         type: choice
         options: [auto, baseline, prepared, lean-debug]
         default: auto
@@ -45,10 +45,10 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-cold]') && '["cache-cold"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-cache-warm]') || contains(github.event.head_commit.message, '[ci full-cache-auto]')) && '["cache-warm"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["lean-debug"]') || '["baseline"]') }}
+        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-cold]') && '["cache-cold"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-cache-warm]') || contains(github.event.head_commit.message, '[ci full-cache-auto]')) && '["cache-warm"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["cache-warm"]') || '["baseline"]') }}
     env:
       CI_FULL_SPEED_MODE: ${{ matrix.mode }}
-      CI_FULL_CACHE_AUTO: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-auto]') }}
+      CI_FULL_CACHE_AUTO: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && matrix.mode == 'cache-warm' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[ci full-cache-auto]') || !contains(github.event.head_commit.message, '[ci full-cache-warm]')) }}
       CI_FULL_SUDO_CACHE_REQUEST: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-cache]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -179,7 +179,7 @@ jobs:
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
         env:
-          CI_FULL_PPC_ASSEMBLER_ONLY: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-assembler]') }}
+          CI_FULL_PPC_ASSEMBLER_ONLY: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && (env.CI_FULL_CACHE_AUTO == 'true' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-assembler]'))) }}
         run: |
           # The phase wrapper verifies the live runtime after the child exits;
           # exports inside build-integration.sh cannot update its parent.
