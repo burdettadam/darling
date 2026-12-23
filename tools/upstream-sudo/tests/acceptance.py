@@ -566,6 +566,29 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(gate['status'], 'passed', gate)
         self.assertEqual(report['conclusion'], 'NOT_QUALIFIED')
 
+    def test_server_profile_requires_sealed_unambiguous_build_cache(self):
+        receipt = self.make_receipt()
+        key = 'DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH='
+        outputs = {'runtime-inputs.json': receipt.read_text(),
+                   'results/runtime-inputs.sha256': (self.work / 'results/runtime-inputs.sha256').read_text(),
+                   ledger.SERVER_CACHE: key + '\n'}
+        receipt.unlink()
+        (self.work / 'results/runtime-inputs.sha256').unlink()
+        result = self.run_phase(phase='build', outputs=outputs)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("unset", ledger.server_build_notes(self.work, self.phase("build"))[0])
+        cache = self.work / ledger.SERVER_CACHE
+        cache.write_text(key + "/private/build-path\n")
+        self.assertEqual(self.phase("build")["status"], "failed")
+        self.assertEqual(ledger.server_build_notes(self.work, self.phase("build")), [])
+        passed = {"status": "passed"}
+        notes = ledger.server_build_notes(self.work, passed)
+        self.assertIn("configured", notes[0])
+        self.assertNotIn("build-path", notes[0])
+        for content in ("", key + "relative", key + "\n" + key, key.replace(":PATH", ":STRING")):
+            cache.write_text(content)
+            self.assertEqual(ledger.server_build_notes(self.work, passed), [])
+
     def test_build_phase_creates_and_seals_new_runtime_receipt(self):
         receipt = self.make_receipt()
         outputs = {'runtime-inputs.json': receipt.read_text(),
