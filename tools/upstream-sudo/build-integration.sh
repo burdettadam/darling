@@ -34,6 +34,9 @@ export HOST_CLANG=/usr/bin/clang
 export CROSS_AR=llvm-ar CROSS_RANLIB=llvm-ranlib CROSS_NM=llvm-nm
 export JOBS
 JOBS=$(nproc)
+mode=${CI_FULL_SPEED_MODE:-baseline}
+case "$mode" in baseline|prepared|lean-debug) ;; *) exit 64 ;; esac
+printf 'CI_FULL_CONFIG mode=%s jobs=%s\n' "$mode" "$JOBS"
 unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD GIT_LFS_SKIP_SMUDGE
 mkdir -p "$work/logs" "$work/results" "$work/dependencies"
 
@@ -58,7 +61,7 @@ for installed in "$DARLING_LAUNCHER" /usr/bin/darlingserver "$DARLING_ROOT"; do
 done
 
 run_logged() {
-    local label=$1 status=0
+    local label=$1 status=0 started=$SECONDS
     shift
     printf '\nRunning %s\n' "$label"
     "$@" >"$work/logs/$label.log" 2>&1 || status=$?
@@ -93,6 +96,8 @@ PY_DIAGNOSTICS
             fi
             ;;
     esac
+    printf 'CI_FULL_PHASE mode=%s phase=%s seconds=%s status=%s\n' \
+        "$mode" "$label" "$((SECONDS - started))" "$status"
     return "$status"
 }
 
@@ -102,7 +107,13 @@ PY_DIAGNOSTICS
 (
     cd "$DARLING_SRC"
     run_logged submodule-remotes python3 tools/configure-submodule-remotes.py
-    run_logged submodules git submodule update --init --recursive --depth=1 --jobs="$JOBS"
+    if [[ "$mode" == baseline ]]; then
+        run_logged submodules git submodule update --init --recursive --depth=1 --jobs="$JOBS"
+    else
+        export GIT_LFS_SKIP_SMUDGE=1 CI_SOURCE_WORKERS=6 CI_SOURCE_FIRST_TIMEOUT=55
+        run_logged submodules timeout -k 5s 20m bash "$recipe/ci-checkout-submodules.sh" 6
+        unset GIT_LFS_SKIP_SMUDGE
+    fi
     run_logged source-lfs git lfs pull
     run_logged submodule-lfs bash "$recipe/pull-submodule-lfs.sh"
 ) &
@@ -112,12 +123,22 @@ sources_pid=$!
 # .changes/.buildinfo files cannot contaminate the source receipt.
 install_build_dependencies() (
     cd "$work/dependencies"
-    run_logged project-build-dependencies sudo -n mk-build-deps -i -r \
-        -t 'apt-get --no-install-recommends -y' "$DARLING_SRC/debian/control"
-    run_logged host-test-dependencies sudo -n apt-get install -y --no-install-recommends --no-remove \
-        binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev \
-        libboost-thread-dev libboost-regex-dev libboost-program-options-dev \
-        libopenblas0-pthread liblapacke libyuv0
+    host_packages=(binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev
+                   libboost-thread-dev libboost-regex-dev libboost-program-options-dev
+                   libopenblas0-pthread liblapacke libyuv0)
+    if [[ "$mode" == baseline ]]; then
+        run_logged project-build-dependencies sudo -n mk-build-deps -i -r \
+            -t 'apt-get --no-install-recommends -y' "$DARLING_SRC/debian/control"
+        run_logged host-test-dependencies sudo -n apt-get install -y --no-install-recommends --no-remove \
+            "${host_packages[@]}"
+    else
+        source "$recipe/ci-host-apt.sh"
+        run_logged project-build-dependencies ci_host_apt_install -y --no-install-recommends --no-remove \
+            build-dep "$DARLING_SRC/"
+        dpkg-checkbuilddeps "$DARLING_SRC/debian/control"
+        run_logged host-test-dependencies ci_host_apt_install -y --no-install-recommends --no-remove install \
+            "${host_packages[@]}"
+    fi
 )
 install_build_dependencies &
 packages_pid=$!
@@ -158,6 +179,15 @@ ppc_tools="$work/ppc-tools"
 run_logged host-assembler env PPC_TC_PREFIX="$ppc_tools" PPC_TC_WORK="$work/ppc-work" \
     PPC_TC_JOBS="$JOBS" bash "$DARLING_SRC/tools/ppc-toolchain/build.sh" cctools
 [[ -x "$ppc_tools/bin/powerpc-apple-darwin8-as" ]]
+# Keep Make and the exact optimized-with-debug-information configuration.
+# The candidate reduces only debug metadata, not optimization, assertions,
+# target membership, install contents, test membership, or guest gates.
+debug_options=()
+if [[ "$mode" == lean-debug ]]; then
+    for language in C CXX OBJC OBJCXX; do
+        debug_options+=("-DCMAKE_${language}_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG")
+    done
+fi
 run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
     cmake -S "$DARLING_SRC" -B "$build" -G 'Unix Makefiles' \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
@@ -165,7 +195,8 @@ run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXF
         -DMACFORK_BUILD_REZ=ON \
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
-        -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+        -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
+        "${debug_options[@]}"
 run_logged darling-build cmake --build "$build" --parallel "$JOBS"
 # A normal complete install qualifies the matched server, libraries and dyld.
 # There is deliberately no short timeout around installation.

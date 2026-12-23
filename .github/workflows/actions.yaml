@@ -32,6 +32,16 @@ jobs:
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 120
+    # The ordinary full gate remains one job. Only an explicit benchmark
+    # request fans out to matched fresh full-source trials on standard runners.
+    name: ${{ matrix.mode == 'baseline' && 'integration' || format('integration ({0})', matrix.mode) }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || '["baseline"]') }}
+    env:
+      CI_FULL_SPEED_MODE: ${{ matrix.mode }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -59,10 +69,20 @@ jobs:
           if (( free_kib < 80 * 1024 * 1024 )); then
             sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
           fi
-          sudo -n apt-get update
-          sudo -n apt-get install -y --no-install-recommends \
-            clang llvm cmake make ninja-build libssl-dev unzip file git-lfs \
-            devscripts equivs debhelper automake xdg-user-dirs
+          started=$SECONDS
+          trap 'printf "CI_FULL_SETUP mode=%s seconds=%s\\n" "$CI_FULL_SPEED_MODE" "$((SECONDS - started))"' EXIT
+          packages=(clang llvm cmake make ninja-build libssl-dev unzip file git-lfs
+                    devscripts equivs debhelper automake xdg-user-dirs)
+          case "$CI_FULL_SPEED_MODE" in
+            baseline)
+              sudo -n apt-get update
+              sudo -n apt-get install -y --no-install-recommends "${packages[@]}" ;;
+            prepared|lean-debug)
+              source tools/upstream-sudo/ci-host-apt.sh
+              ci_host_apt_fetch update
+              ci_host_apt_install -y --no-install-recommends "${packages[@]}" ;;
+            *) exit 64 ;;
+          esac
           git lfs install --local
           work=$(mktemp -d "$RUNNER_TEMP/sudo-replacement.XXXXXX")
           mkdir -p "$work/logs" "$work/results"
@@ -102,6 +122,10 @@ jobs:
           timeout -s KILL 60 sh "$server/tests/run-startup-protected-generation.sh" c++
           timeout -s KILL 60 sh src/external/xnu/darling/tests/ownership-inputs/run-host.sh "$server" cc
           timeout -s KILL 180 sh "$server/tests/run-readonly-filesystem-protocol.sh" cc "$server" c++
+
+      - name: Calibrate hosted runner for matched full-build timing
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]')
+        run: python3 -I -B tools/upstream-sudo/ci-critical-path.py --calibrate
 
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
