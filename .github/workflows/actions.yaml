@@ -39,7 +39,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || '["baseline"]') }}
+        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || '["baseline"]') }}
     env:
       CI_FULL_SPEED_MODE: ${{ matrix.mode }}
     steps:
@@ -80,7 +80,7 @@ jobs:
             prepared|lean-debug)
               source tools/upstream-sudo/ci-host-apt.sh
               ci_host_apt_fetch update
-              ci_host_apt_install -y --no-install-recommends "${packages[@]}" ;;
+              ci_host_apt_install -y --no-install-recommends install "${packages[@]}" ;;
             *) exit 64 ;;
           esac
           git lfs install --local
@@ -124,7 +124,7 @@ jobs:
           timeout -s KILL 180 sh "$server/tests/run-readonly-filesystem-protocol.sh" cc "$server" c++
 
       - name: Calibrate hosted runner for matched full-build timing
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]')
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]'))
         run: python3 -I -B tools/upstream-sudo/ci-critical-path.py --calibrate
 
       - name: Build and install the complete matched CLI, then unchanged upstream sudo

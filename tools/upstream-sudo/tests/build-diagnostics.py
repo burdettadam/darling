@@ -146,6 +146,78 @@ class BuildDiagnostics(unittest.TestCase):
                 self.assertRegex(result.stdout.decode(),
                     rf'CI_FULL_PHASE mode={mode} phase=setup-probe seconds=\d+ status=0')
 
+    def test_full_setup_uses_an_explicit_apt_operation(self):
+        work = self.path.parent
+        workflow = (ROOT / '.github/workflows/actions.yaml').read_text()
+        step = workflow.split('      - name: Prepare the disposable source-build runner', 1)[1]
+        body = textwrap.dedent(step.split('        run: |\n', 1)[1].split('\n      - name:', 1)[0])
+        bindir = work / 'bin'
+        bindir.mkdir()
+        recipe = work / 'tools/upstream-sudo'
+        recipe.mkdir(parents=True)
+        for name, content in {
+            'df': 'printf "Filesystem 1024-blocks Used Available Capacity Mounted on\\nrunner 200000000 1 150000000 1%% /\\n"',
+            'sudo': 'printf "%s\\n" "$*" >>"$TRACE"',
+            'git': 'test "$*" = "lfs install --local"',
+        }.items():
+            path = bindir / name
+            path.write_text('#!/bin/bash\nset -euo pipefail\n' + content + '\n')
+            path.chmod(0o700)
+        (recipe / 'ci-host-apt.sh').write_text(
+            'ci_host_apt_fetch() { test "$*" = update; printf "fetch %s\\n" "$*" >>"$TRACE"; }\n'
+            'ci_host_apt_install() { test "$3" = install; printf "install %s\\n" "$*" >>"$TRACE"; }\n')
+        for mode in ('baseline', 'prepared', 'lean-debug'):
+            with self.subTest(mode=mode):
+                trace = work / 'trace'
+                trace.write_text('')
+                env = dict(os.environ, PATH=str(bindir) + ':' + os.environ['PATH'],
+                    CI_FULL_SPEED_MODE=mode, RUNNER_TEMP=str(work), GITHUB_WORKSPACE=str(work),
+                    GITHUB_ENV=str(work / 'env'), TRACE=str(trace))
+                result = subprocess.run(['bash', '-c', body], env=env, cwd=work,
+                                        capture_output=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                expected = '-n apt-get install -y --no-install-recommends clang' if mode == 'baseline' else (
+                    'install -y --no-install-recommends install clang')
+                self.assertIn(expected, trace.read_text())
+                self.assertIn(f'CI_FULL_SETUP mode={mode}', result.stdout.decode())
+
+    def test_prepared_full_build_uses_exact_control_and_host_packages(self):
+        work = self.path.parent
+        (work / 'dependencies').mkdir()
+        recipe = work / 'recipe'
+        recipe.mkdir()
+        source = work / 'source'
+        (source / 'debian').mkdir(parents=True)
+        (source / 'debian/control').write_text('fixture')
+        (recipe / 'ci-host-apt.sh').write_text(
+            'ci_host_apt_install() { printf "%s\\n" "$*" >>"$TRACE"; }\n')
+        script = (ROOT / 'tools/upstream-sudo/build-integration.sh').read_text()
+        function = script.split('install_build_dependencies() (', 1)[1].split(
+            '\ninstall_build_dependencies &', 1)[0]
+        body = ('set -euo pipefail\n'
+                'run_logged() { shift; "$@"; }\n'
+                'sudo() { printf "%s\\n" "$*" >>"$TRACE"; }\n'
+                'dpkg-checkbuilddeps() { test "$1" = "$DARLING_SRC/debian/control"; printf "verified %s\\n" "$1" >>"$TRACE"; }\n'
+                'install_build_dependencies() (' + function + '\ninstall_build_dependencies\n')
+        for mode in ('baseline', 'prepared', 'lean-debug'):
+            with self.subTest(mode=mode):
+                trace = work / 'trace'
+                trace.write_text('')
+                env = dict(os.environ, work=str(work), recipe=str(recipe),
+                    DARLING_SRC=str(source), mode=mode, TRACE=str(trace))
+                result = subprocess.run(['bash', '-c', body], env=env, capture_output=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                content = trace.read_text()
+                self.assertIn('install -y --no-install-recommends --no-remove', content if mode == 'baseline' else
+                              content.replace('-y --no-install-recommends --no-remove install', 'install -y --no-install-recommends --no-remove'))
+                if mode != 'baseline':
+                    self.assertIn(f'build-dep {source}/', content)
+                    self.assertIn(f'verified {source}/debian/control', content)
+                    self.assertIn('-y --no-install-recommends --no-remove install binutils-m68k-linux-gnu', content)
+                else:
+                    self.assertIn('mk-build-deps -i -r', content)
+                self.assertIn('libopenblas0-pthread liblapacke libyuv0', content)
+
     def test_actual_workflow_prints_error_windows_with_stop_commands(self):
         temporary = Path(self.temporary.name)
         core = temporary / 'initial-macho-core-build'
