@@ -40,9 +40,10 @@ pam_inputs_recorded=false
 policy_status=1
 pam_observer_directory=
 pam_observer_ready=false
+pam_publication_status=not-run
 for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata \
     pam-backing pam-mounted-declaration pam-writable-identity pam-writable-store-write pam-writable-store-resume \
-    pam-writable-stat; do
+    pam-writable-stat pam-writable-publication pam-published-store-write pam-published-store-resume; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -117,6 +118,14 @@ cleanup() {
     local status=$? shutdown=0 survivors=0 restore=0 runtime_status=0
     trap - EXIT
     if [[ ${pam_observer_directory:-} =~ ^/tmp/darling-pam-observer\.[[:alnum:]]{8}$ ]]; then
+        local catalog="$pam_observer_directory/writable-catalog"
+        if sudo -n test -d "$catalog" && sudo -n test ! -L "$catalog"; then
+            sudo -n rm -f -- "$catalog/writable.json" "$catalog/generation.manifest" "$catalog/payloads.manifest" &&
+                sudo -n rmdir -- "$catalog" ||
+                printf 'The disposable writable catalog could not be removed.\n' >&2
+        fi
+        sudo -n rm -f -- "$pam_observer_directory/writable-observation" ||
+            printf 'The disposable writable publication receipt could not be removed.\n' >&2
         sudo -n rm -f -- "$pam_observer_directory/observe" &&
             sudo -n rmdir -- "$pam_observer_directory" ||
             printf 'The disposable observer directory could not be removed.\n' >&2
@@ -391,29 +400,29 @@ run_direct_guest() {
             fi
             printf 'Direct PAM writable identity: %s\n' "$identity_status"
             printf '%s\n' "$identity_status" >"$root_work/results/pam-writable-identity.status" || :
-            if [[ $identity_status == 0 ]] &&
+            if [[ $identity_status == 0 && $pam_publication_status == 0 ]] &&
                 [[ $(grep -Fxc 'Observed direct account filesystem: "overlay"' "$work/logs/pam-mounted-declaration.log") == 1 ]]; then
                 local store_status=0 store_log="$work/logs/pam-writable-store.log"
                 timeout -s KILL 30 sudo -n "$pam_observer_directory/observe" \
-                    "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-writable-store "${guest_directory#/}" \
+                    "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-published-store "${guest_directory#/}" \
                     "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" </dev/null >"$store_log" 2>&1 || store_status=$?
                 cat "$store_log" || store_status=1
                 if (( store_status != 0 )); then
                     printf 'Direct PAM writable store observer exited %s.\n' "$store_status" >&2
                 fi
                 write_status=1
-                if [[ $(grep -Fxc 'Ordinary mounted fixture store write: checked' "$store_log") == 1 ]]; then
+                if [[ $(grep -Fxc 'Ordinary mounted fixture published store write: checked' "$store_log") == 1 ]]; then
                     write_status=0
                     resume_status=1
                     if (( store_status == 0 )) &&
-                        [[ $(grep -Fxc 'Ordinary mounted fixture store resume: checked' "$store_log") == 1 ]]; then
+                        [[ $(grep -Fxc 'Ordinary mounted fixture published store resume: checked' "$store_log") == 1 ]]; then
                         resume_status=0
                     fi
                 fi
             fi
-            printf 'Direct PAM writable store write: %s\nDirect PAM writable store resume: %s\n' "$write_status" "$resume_status"
-            printf '%s\n' "$write_status" >"$root_work/results/pam-writable-store-write.status" || :
-            printf '%s\n' "$resume_status" >"$root_work/results/pam-writable-store-resume.status" || :
+            printf 'Direct PAM published store write: %s\nDirect PAM published store resume: %s\n' "$write_status" "$resume_status"
+            printf '%s\n' "$write_status" >"$root_work/results/pam-published-store-write.status" || :
+            printf '%s\n' "$resume_status" >"$root_work/results/pam-published-store-resume.status" || :
         fi
     fi
 
@@ -497,6 +506,17 @@ prepare_backing_observation() {
         printf 'control\n' >"$store_probe/root/control") ||
         printf 'The stopped-prefix writable store probe could not be staged.\n' >&2
 }
+prepare_writable_publication() {
+    local log="$work/logs/pam-writable-publication.log"
+    pam_publication_status=0
+    timeout -k 5 120 sudo -n /usr/bin/python3 -I -B "$recipe/pam-contracts/stage-writable-projection.py" \
+        --observer-directory "$pam_observer_directory" --prefix "$DPREFIX" \
+        --source "$GITHUB_SHA" --run "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" --fixture "${backing_directory##*/}" \
+        --uid "$host_uid" --gid "$host_gid" </dev/null >"$log" 2>&1 || pam_publication_status=$?
+    cat "$log" || pam_publication_status=1
+    printf 'Direct PAM protected writable publication: %s\n' "$pam_publication_status"
+    printf '%s\n' "$pam_publication_status" >"$root_work/results/pam-writable-publication.status" || :
+}
 remove_writable_store_probe() {
     local probe="$backing_directory/store-probe" dir
     [[ -e $probe || -L $probe ]] || return 0
@@ -511,6 +531,7 @@ if (( pam_stage_status == 0 )); then
     prepare_backing_observation || backing_status=$?
 fi
 if (( pam_stage_status == 0 && backing_status == 0 )); then
+    if $pam_observer_ready; then prepare_writable_publication {backing_fd}<&-; fi
     run_direct_guest {backing_fd}<&-
     if (( backing_status == 0 )); then
         if [[ -f $backing_object && ! -L $backing_object && -f $backing_control && ! -L $backing_control ]] &&
