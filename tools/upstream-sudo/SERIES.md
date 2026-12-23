@@ -157,6 +157,26 @@ boundaries; the actual guest restart remains an integration requirement.
 The restart's status and startup log are sealed separately from the
 authenticated startup.
 
+[Host run 259](https://github.com/burdettadam/darling/actions/runs/51406691004)
+on `d8ff7694` passed all 43 standalone recipe suites, 129 startup,
+67 record codec/graph, 26 record storage, 105 schema, 132 binding
+and 299 exec attempt controls. Two environment-specific binding assertions
+ran locally but not on the hosted environment; neither run supplied a full
+protected root-installed fixture. The next full acceptance is requested
+with this same code and the recorded server pin. No earlier run substitutes
+for this candidate.
+
+The next production qualification must distinguish the protected generation
+publication, startup selection and mounted query from writable account
+metadata publication and guest descriptor/stat dispatch. The repository's
+native image-generation publisher and capture fixture provide bounded
+component controls, not a complete installed CLI image. A protected legacy
+candidate needs a validated generation identity/digest, a matching mounted
+lower, and a matched installed server receipt before invoking guest
+contracts. Writable-account metadata needs its own authority and restart
+check even when that lower is correctly selected. Only then can set-ID
+entry and actual PAM authentication close their independent gates.
+
 Persistent guest ownership and actual privileged entry remain unresolved.
 Use the separate evidence to identify the first divergent production
 boundary rather than weakening a prerequisite or counting diagnostic
