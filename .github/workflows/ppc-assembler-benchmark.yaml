@@ -1,0 +1,61 @@
+name: PPC host assembler benchmark
+on:
+  push:
+    branches: [work/sudo-managed-exec]
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      contains(github.event.head_commit.message, '[ci ppc-assembler-benchmark]')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    environment: ci-approval
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare pinned cctools source and signed system dependencies
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          git submodule update --init --depth 1 -- src/external/cctools-port
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends build-essential clang llvm-dev automake libtool libbsd-dev uuid-dev libssl-dev zlib1g-dev libxml2-dev
+          bash tools/ppc-toolchain/test-guards.sh
+      - name: Build full and assembler-only variants and compare emitted objects
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/ppc-benchmark.XXXXXX")
+          trap 'rm -rf "$work"' EXIT
+          export PPC_TC_JOBS=4
+          python3 -I -B tools/upstream-sudo/ci-critical-path.py --calibrate
+          cat > "$work/sample.s" <<'ASM'
+          .text
+          .globl _example
+          _example:
+            mflr r0
+            addi r3,r3,1
+            mtlr r0
+            blr
+          ASM
+          for stage in cctools cctools-assembler; do
+            start=$SECONDS
+            PPC_TC_PREFIX="$work/$stage-prefix" PPC_TC_WORK="$work/$stage-work" \
+              bash tools/ppc-toolchain/build.sh "$stage"
+            duration=$((SECONDS - start))
+            printf 'PPC_ASSEMBLER_BENCH stage=%s seconds=%s\n' "$stage" "$duration"
+            assembler="$work/$stage-prefix/bin/powerpc-apple-darwin8-as"
+            "$assembler" -arch ppc -o "$work/$stage.o" "$work/sample.s"
+            file "$work/$stage.o"
+            sha256sum "$work/$stage.o"
+            printf '.text\nnot_a_real_instruction\n' > "$work/invalid.s"
+            if "$assembler" -arch ppc -o "$work/$stage-invalid.o" "$work/invalid.s"; then
+              echo "Invalid input was accepted" >&2
+              exit 1
+            fi
+          done
+          cmp "$work/cctools.o" "$work/cctools-assembler.o"
+          echo 'PPC_ASSEMBLER_BENCH object_parity=pass invalid_input=pass'

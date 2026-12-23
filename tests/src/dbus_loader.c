@@ -19,6 +19,7 @@
 #include <unistd.h>
 
 static int g_failures = 0;
+static unsigned int g_flags;
 
 #define CHECK(cond) do { if (!(cond)) { printf("FAIL %d: %s\n", __LINE__, #cond); g_failures++; } } while (0)
 
@@ -26,7 +27,7 @@ static const struct darling_dbus* g_seen[8];
 
 static void* get_thread(void* arg)
 {
-	g_seen[(long) arg] = darling_dbus_get(0);
+	g_seen[(long) arg] = darling_dbus_get(g_flags);
 	return NULL;
 }
 
@@ -45,12 +46,17 @@ static void test_failures(void)
 	CHECK(table_is_empty(&table));
 
 	// a library that loads but has no libdbus functions
-	CHECK(darling_dbus_load("/usr/lib/libSystem.B.dylib", 0, &table) == -2);
+	CHECK(darling_dbus_load(g_flags ? "libc.so.6" : "/usr/lib/libSystem.B.dylib", 0, &table) == -2);
 	CHECK(table_is_empty(&table));
 
 	// the host fallback only adds library names: inside the prefix none of them loads
-	CHECK(darling_dbus_load("/nonexistent/libdbus.dylib", DARLING_DBUS_HOST_FALLBACK, &table) == -1);
-	CHECK(table_is_empty(&table));
+	if (g_flags) {
+		CHECK(darling_dbus_load("/nonexistent/libdbus.dylib", DARLING_DBUS_HOST_FALLBACK, &table) == 0);
+		CHECK(!table_is_empty(&table));
+	} else {
+		CHECK(darling_dbus_load("/nonexistent/libdbus.dylib", DARLING_DBUS_HOST_FALLBACK, &table) == -1);
+		CHECK(table_is_empty(&table));
+	}
 }
 
 static void test_shared_table(void)
@@ -60,7 +66,8 @@ static void test_shared_table(void)
 	int usable;
 
 	memset(&direct, 0, sizeof(direct));
-	usable = darling_dbus_load(NULL, 0, &direct) == 0;
+	usable = darling_dbus_load(NULL, g_flags, &direct) == 0;
+	if (g_flags) CHECK(usable);
 
 	for (long i = 0; i < 8; i++)
 		CHECK(pthread_create(&threads[i], NULL, get_thread, (void*) i) == 0);
@@ -69,11 +76,12 @@ static void test_shared_table(void)
 
 	for (int i = 1; i < 8; i++)
 		CHECK(g_seen[i] == g_seen[0]);
-	CHECK(darling_dbus_get(0) == g_seen[0]);
+	CHECK(darling_dbus_get(g_flags) == g_seen[0]);
+	if (g_flags) CHECK(darling_dbus_get(0) == NULL); // host fallback is opt-in
 	CHECK(darling_dbus_get(DARLING_DBUS_HOST_FALLBACK) == g_seen[0]);
 	// the shared loader finds the wrapper exactly when a direct load of it succeeds
 	CHECK((g_seen[0] != NULL) == usable);
-	printf("wrapper %s\n", usable ? "usable" : "not usable");
+	printf("%s %s\n", g_flags ? "host fallback" : "wrapper", usable ? "usable" : "not usable");
 
 	if (g_seen[0] == NULL)
 		return;
@@ -163,7 +171,7 @@ static void test_typed_messages(const struct darling_dbus* api)
 		CHECK(!darling_dbus_read_bytes(api, &read, &bytes, &size));
 		CHECK(api->message_iter_next(&read));
 		CHECK(darling_dbus_read_bytes(api, &read, &bytes, &size));
-		CHECK(size == sizeof(sample) && bytes && memcmp(bytes, sample, sizeof(sample)) == 0);
+		CHECK(size == (int)sizeof(sample) && bytes && memcmp(bytes, sample, sizeof(sample)) == 0);
 		CHECK(api->message_iter_next(&read));
 		CHECK(darling_dbus_read_bytes(api, &read, &bytes, &size));
 		CHECK(size == 0);
@@ -258,6 +266,7 @@ static void test_encoder_failures(void)
 
 int main(void)
 {
+	g_flags = getenv("DBUS_LOADER_TEST_HOST") ? DARLING_DBUS_HOST_FALLBACK : 0;
 	test_encoder_failures();
 	test_failures();
 	test_shared_table();
@@ -265,6 +274,7 @@ int main(void)
 		test_typed_messages(g_seen[0]);
 
 	const char* bus = getenv("DBUS_LOADER_TEST_BUS");
+	if (g_flags) CHECK(bus != NULL && g_seen[0] != NULL);
 	if (bus != NULL && g_seen[0] != NULL)
 		test_method_call(g_seen[0], bus);
 

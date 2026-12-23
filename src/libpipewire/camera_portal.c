@@ -49,6 +49,8 @@ static int bool_reply(const struct darling_camera_portal_api* api, DBusMessage* 
 	if (dbus->message_iter_get_arg_type(&args) == DBUS_TYPE_VARIANT)
 	{
 		dbus->message_iter_recurse(&args, &variant);
+		if (dbus->message_iter_get_arg_type(&variant) != DBUS_TYPE_BOOLEAN)
+			return -1;
 		dbus->message_iter_get_basic(&variant, &value);
 		return value != 0;
 	}
