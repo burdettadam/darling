@@ -176,7 +176,7 @@ void Resources::loadResources(const uint8_t* mem, size_t length)
 	m_handleMap.clear();
 	m_attributes = 0;
 	darling_resource_fork::ForkView fork;
-	if (!fork.open(mem, length))
+	if (!fork.open(mem, length) || !fork.validate())
 		throw OSErr(eofErr);
 	m_attributes = static_cast<ResFileAttributes>(fork.attributes);
 	for (size_t i = 0; i < fork.typeCount; ++i)

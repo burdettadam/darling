@@ -140,7 +140,7 @@ jobs:
           timeout -s KILL 180 sh "$server/tests/run-readonly-filesystem-protocol.sh" cc "$server" c++
 
       - name: Calibrate hosted runner for matched full-build timing
-        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]'))
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-speed-benchmark]') || contains(github.event.head_commit.message, '[ci full-speed-retry]') || contains(github.event.head_commit.message, '[ci full-cache-cold]') || contains(github.event.head_commit.message, '[ci full-cache-warm]'))
         run: python3 -I -B tools/upstream-sudo/ci-critical-path.py --calibrate
 
       - name: Prepare bounded compiler object cache identity

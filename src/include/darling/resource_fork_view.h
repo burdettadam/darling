@@ -29,24 +29,47 @@ struct ForkView {
 	size_t dataLength = 0, mapLength = 0, typeOffset = 0, nameOffset = 0, typeCount = 0;
 	uint16_t attributes = 0;
 
+	// Publish a view only after the header and type table are in bounds.
 	bool open(const uint8_t* mem, size_t length) {
 		*this = ForkView();
 		if (!mem || !inRange(0, 16, length)) return false;
+		ForkView candidate;
 		size_t dataOffset = be32(mem), mapOffset = be32(mem + 4);
-		dataLength = be32(mem + 8); mapLength = be32(mem + 12);
-		if (!inRange(dataOffset, dataLength, length) ||
-		    !inRange(mapOffset, mapLength, length) || mapLength < 30) return false;
-		data = mem + dataOffset; map = mem + mapOffset;
-		attributes = be16(map + 22);
-		typeOffset = be16(map + 24); nameOffset = be16(map + 26);
-		if (!inRange(typeOffset, 2, mapLength) || nameOffset > mapLength) return false;
-		size_t field = be16(map + typeOffset);
-		typeCount = field == 0xffff ? 0 : field + 1;
-		return typeCount <= (mapLength - typeOffset - 2) / 8;
+		candidate.dataLength = be32(mem + 8); candidate.mapLength = be32(mem + 12);
+		if (!inRange(dataOffset, candidate.dataLength, length) ||
+		    !inRange(mapOffset, candidate.mapLength, length) || candidate.mapLength < 30) return false;
+		candidate.data = mem + dataOffset; candidate.map = mem + mapOffset;
+		candidate.attributes = be16(candidate.map + 22);
+		candidate.typeOffset = be16(candidate.map + 24); candidate.nameOffset = be16(candidate.map + 26);
+		if (!inRange(candidate.typeOffset, 2, candidate.mapLength) || candidate.nameOffset > candidate.mapLength)
+			return false;
+		size_t field = be16(candidate.map + candidate.typeOffset);
+		candidate.typeCount = field == 0xffff ? 0 : field + 1;
+		if (candidate.typeCount > (candidate.mapLength - candidate.typeOffset - 2) / 8)
+			return false;
+		*this = candidate;
+		return true;
+	}
+
+	// Validate every entry before clients allocate resource handles or mutate
+	// their resource maps. This shares the exact same checks as iteration.
+	bool validate() const {
+		if (!map || !data) return false;
+		size_t referenceBudget=mapLength/12;
+		for (size_t i = 0; i < typeCount; ++i) {
+			TypeView t;
+			if (!type(i,t) || t.count>referenceBudget) return false;
+			referenceBudget-=t.count;
+			for (size_t j = 0; j < t.count; ++j) {
+				ResourceView r;
+				if (!resource(t,j,r)) return false;
+			}
+		}
+		return true;
 	}
 
 	bool type(size_t i, TypeView& out) const {
-		if (i >= typeCount) return false;
+		if (!map || i >= typeCount) return false;
 		const uint8_t* p = map + typeOffset + 2 + i * 8;
 		out = TypeView{be32(p), size_t(be16(p + 4)) + 1, be16(p + 6)};
 		return out.refOffset <= mapLength - typeOffset &&
@@ -54,7 +77,8 @@ struct ForkView {
 	}
 
 	bool resource(const TypeView& t, size_t i, ResourceView& out) const {
-		if (t.refOffset > mapLength - typeOffset ||
+		if (!map || !data || typeOffset > mapLength || nameOffset > mapLength ||
+		    t.refOffset > mapLength - typeOffset ||
 		    t.count > (mapLength - typeOffset - t.refOffset) / 12 || i >= t.count) return false;
 		const uint8_t* ref = map + typeOffset + t.refOffset + i * 12;
 		out = ResourceView{};

@@ -4,7 +4,7 @@
 #include <iostream>
 #include <map>
 #include <vector>
-#include <iterator>
+#include <limits>
 #include <stdexcept>
 #include "../../../include/darling/resource_fork_view.h"
 
@@ -117,9 +117,30 @@ void Resources::writeFork(std::ostream& out) const
 
 Resources::Resources(std::istream &in)
 {
-    std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+
+    // The fork can start inside a larger container. Read only its declared
+    // data/map extent, not every remaining byte in that container.
+    const std::streampos start = in.tellg();
+    uint8_t header[16];
+    if (start == std::streampos(-1) ||
+        !in.read(reinterpret_cast<char*>(header), sizeof(header)))
+        throw std::runtime_error("Truncated resource fork header");
+    using darling_resource_fork::be32;
+    uint64_t dataEnd = uint64_t(be32(header)) + be32(header+8);
+    uint64_t mapEnd = uint64_t(be32(header+4)) + be32(header+12);
+    uint64_t length = dataEnd > mapEnd ? dataEnd : mapEnd;
+    in.seekg(0, std::ios::end);
+    const std::streampos end = in.tellg();
+    if (end < start || length < sizeof(header) ||
+        length > uint64_t(end-start) || length > std::numeric_limits<size_t>::max() ||
+        length > uint64_t(std::numeric_limits<std::streamsize>::max()))
+        throw std::runtime_error("Invalid resource fork extent");
+    std::vector<uint8_t> bytes(static_cast<size_t>(length));
+    in.seekg(start);
+    if (!in.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(bytes.size())))
+        throw std::runtime_error("Truncated resource fork");
     darling_resource_fork::ForkView fork;
-    if (!fork.open(bytes.data(), bytes.size()))
+    if (!fork.open(bytes.data(), bytes.size()) || !fork.validate())
         throw std::runtime_error("Invalid resource fork header");
     for (size_t i = 0; i < fork.typeCount; ++i)
     {
