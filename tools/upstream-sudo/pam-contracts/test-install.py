@@ -316,6 +316,48 @@ class PrefixInstallation(unittest.TestCase):
         installer.restore_transaction(plan, self.journal)
         self.originals_equal()
 
+    def test_installed_batch_retains_original_file_and_rejects_renamed_binding(self):
+        plan = self.plan()
+        installer.apply_transaction(plan, self.journal)
+        path = self.prefix / 'private/etc/group'
+        held = self.work / 'installed-group'
+        with self.assertRaisesRegex(ValueError, 'Installed account object changed'):
+            with installer.installed_objects(self.prefix, plan, installer.publisher_contract()) as objects:
+                descriptor, original = objects['private/etc/group']
+                descriptors = [fd for fd, unused_info in objects.values()]
+                self.assertEqual(original.st_mode & 0o7777, 0o644)
+                path.rename(held)
+                shutil.copy2(held, path)
+                self.assertEqual(os.fstat(descriptor).st_ino, held.stat().st_ino)
+                self.assertNotEqual(os.fstat(descriptor).st_ino, path.stat().st_ino)
+        for fd in descriptors:
+            with self.assertRaises(OSError):
+                os.fstat(fd)
+        held.replace(path)
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+
+    def test_installed_batch_rejects_mount_change_and_closes_open_objects(self):
+        plan = self.plan()
+        installer.apply_transaction(plan, self.journal)
+        contract = installer.publisher_contract()
+        mount_id = contract.mount_id
+        directory = self.prefix / 'private/etc'
+        inode = directory.stat().st_ino
+        before = len(os.listdir('/proc/self/fd'))
+
+        def foreign_mount(descriptor):
+            actual = mount_id(descriptor)
+            return actual + int(os.fstat(descriptor).st_ino == inode)
+
+        with mock.patch.object(contract, 'mount_id', side_effect=foreign_mount):
+            with self.assertRaisesRegex(ValueError, 'crosses the stopped prefix mount'):
+                with installer.installed_objects(self.prefix, plan, contract):
+                    self.fail('Foreign mount was accepted')
+        self.assertEqual(len(os.listdir('/proc/self/fd')), before)
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+
     def test_replaced_home_symlink_blocks_restore_before_file_changes(self):
         plan = self.plan()
         installer.apply_transaction(plan, self.journal)

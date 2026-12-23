@@ -176,7 +176,7 @@ def parse_declarations(contents):
 
 
 @contextmanager
-def physical_parent(lower, path):
+def physical_parent(lower, path, *, check_directory=None):
     # Resolve physical installation names, never guest aliases. Each next
     # directory is opened relative to the previous held directory. Native
     # permissions remain in force; no ownership/mode value is inferred here.
@@ -187,6 +187,8 @@ def physical_parent(lower, path):
             next_descriptor = os.open(part, PATH_FLAGS, dir_fd=current)
             os.close(current)
             current = next_descriptor
+            if check_directory is not None:
+                check_directory(current)
         yield current, parts[-1]
     finally:
         os.close(current)

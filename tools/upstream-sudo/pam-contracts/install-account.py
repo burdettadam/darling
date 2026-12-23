@@ -8,6 +8,7 @@ Private journals contain credential-file hashes and must not be printed or
 uploaded.
 """
 import argparse
+from contextlib import contextmanager, ExitStack
 import importlib.util
 import json
 import os
@@ -27,6 +28,14 @@ spec.loader.exec_module(transaction)
 spec = importlib.util.spec_from_file_location('prepare_account', Path(__file__).with_name('prepare-account.py'))
 preparation = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(preparation)
+
+
+def publisher_contract():
+    path = RECIPE.parents[1] / 'tools/install/publish-image-generation.py'
+    specification = importlib.util.spec_from_file_location('pam_installation_contract', path)
+    module = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(module)
+    return module
 
 
 def relative_path(value):
@@ -204,10 +213,7 @@ def catalog_receipt(directory):
 
 def stage_catalog(directory, stage, manifest):
     """Record validated guest declarations privately, without admitting them at runtime."""
-    spec = importlib.util.spec_from_file_location(
-        'guest_metadata_payloads', RECIPE.parents[1] / 'cmake/guest-metadata-payloads.py')
-    payloads = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(payloads)
+    payloads = publisher_contract().producer()
     directory.mkdir(mode=0o700)
     entries = [{'path': item['path'], 'type': item.get('kind', 'file'), 'mode': item['mode'],
                 'uid': item['guest_uid'], 'gid': item['guest_gid']}
@@ -255,6 +261,57 @@ def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_dig
     return plan
 
 
+@contextmanager
+def installed_objects(prefix, plan, contract):
+    """Hold candidate stopped installer objects for the caller to validate."""
+    physical_parent = contract.producer().physical_parent
+    with ExitStack() as stack:
+        root = stack.enter_context(contract.opened(prefix, contract.DIRECTORY))
+        initial_root = os.fstat(root)
+        if (plan['prefix_identity'] != {'device': initial_root.st_dev, 'inode': initial_root.st_ino} or
+                tuple(plan['native_owner']) != (initial_root.st_uid, initial_root.st_gid)):
+            raise ValueError('Opened account prefix does not match the installation')
+        mount = contract.mount_id(root)
+
+        def check_mount(descriptor):
+            if contract.mount_id(descriptor) != mount:
+                raise ValueError('Installed account path crosses the stopped prefix mount')
+
+        objects = {}
+        for item in plan['directories'] + plan['files']:
+            name = item['guest']
+            if str(relative_path(name)) != item['native'] or name in objects:
+                raise ValueError('Account destination moved or was duplicated')
+            with physical_parent(root, name, check_directory=check_mount) as (parent, leaf):
+                with contract.opened(leaf, contract.PIN, parent) as pin:
+                    check_mount(pin)
+                    before = os.fstat(pin)
+                    is_file = 'installed' in item
+                    if not (stat.S_ISREG(before.st_mode) if is_file else stat.S_ISDIR(before.st_mode)):
+                        kind = 'file' if is_file else 'directory'
+                        raise ValueError('Installed account ' + kind + ' changed: ' + name)
+                    # Reopen the held object only after validating its type.
+                    # The proc descriptor name cannot select a substituted leaf.
+                    flags = os.O_RDONLY | os.O_CLOEXEC | os.O_NONBLOCK
+                    descriptor = stack.enter_context(contract.opened('/proc/self/fd/' + str(pin), flags))
+                    check_mount(descriptor)
+                    contract.same_named(parent, leaf, descriptor, before)
+                    objects[name] = (descriptor, before)
+
+        yield objects
+
+        with contract.opened(prefix, contract.PIN) as named_root:
+            check_mount(named_root)
+            contract.same_named(None, prefix, named_root, initial_root)
+        for name, (descriptor, before) in objects.items():
+            with physical_parent(root, name, check_directory=check_mount) as (parent, leaf):
+                with contract.opened(leaf, contract.PIN, parent) as named:
+                    check_mount(named)
+                    if contract.observation(os.fstat(named)) != contract.observation(before):
+                        raise ValueError('Installed account object changed: ' + name)
+                contract.same_named(parent, leaf, descriptor, before)
+
+
 def verify_installed(plan, state, prefix, journal):
     """Check the stopped native prefix only. Overlay identities are a separate domain."""
     if (state.get('status') != 'installed' or directory_identity(prefix) != plan['prefix_identity'] or
@@ -265,21 +322,30 @@ def verify_installed(plan, state, prefix, journal):
     transaction.existing_directory_receipts(plan, prefix)
     if plan['preserved']:
         raise ValueError('Unexpected preserved account payload')
-    for item in plan['directories'] + plan['files']:
-        name = item['guest']
-        if name != item['native']:
-            raise ValueError('Account destination moved')
-        actual = transaction.object_receipt(plain_path(prefix, name))
-        if 'installed' in item:
-            if (actual != state['installed'].get(name) or
-                    transaction.payload_metadata(actual) != item['installed']):
-                raise ValueError('Installed account file changed: ' + name)
-        else:
-            recorded = state['directory_receipts'].get(name)
-            if (not recorded or actual['kind'] != 'directory' or actual['mode'] != item['mode'] or
-                    [actual['uid'], actual['gid']] != item['native_owner'] or
-                    transaction.stable_directory(actual) != transaction.stable_directory(recorded)):
-                raise ValueError('Installed account directory changed: ' + name)
+    contract = publisher_contract()
+    entries = plan['directories'] + plan['files']
+    with installed_objects(prefix, plan, contract) as objects:
+        for item in entries:
+            name = item['guest']
+            descriptor, before = objects[name]
+            is_file = 'installed' in item
+            kind = 'file' if is_file else 'directory'
+            result = {'kind': kind, 'mode': stat.S_IMODE(before.st_mode)}
+            if is_file:
+                size, result['sha256'] = contract.hash_descriptor(descriptor, min(before.st_size, contract.MAX_FILE))
+                if size != before.st_size:
+                    raise ValueError('Installed account file size changed: ' + name)
+            actual = transaction.receipt_metadata(result, before, descriptor)
+            if is_file:
+                if (actual != state['installed'].get(name) or
+                        transaction.payload_metadata(actual) != item['installed']):
+                    raise ValueError('Installed account file changed: ' + name)
+            else:
+                recorded = state['directory_receipts'].get(name)
+                if (not recorded or actual['mode'] != item['mode'] or
+                        [actual['uid'], actual['gid']] != item['native_owner'] or
+                        transaction.stable_directory(actual) != transaction.stable_directory(recorded)):
+                    raise ValueError('Installed account directory changed: ' + name)
 
 
 def apply_transaction(plan, journal):

@@ -37,7 +37,7 @@ account_restored=false
 pam_inputs_status=not-run
 pam_inputs_recorded=false
 policy_status=1
-for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata; do
+for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata pam-backing; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -265,36 +265,6 @@ if (( pam_stage_status == 0 )); then
     cat "$work/logs/pam-inputs-before.log"
     (( pam_inputs_status != 0 )) || pam_inputs_recorded=true
 fi
-start_guest direct
-
-# The installer records native metadata only. Query the ordinary guest's view
-# before any PAM result is allowed to qualify these account fixtures.
-pam_metadata_status=$pam_stage_status
-if (( pam_metadata_status == 0 )); then
-    python3 -IB - "$work/account-stage/manifest.json" "$work/results" "$recipe" <<'PY'
-import json
-from pathlib import Path
-import sys
-sys.path.insert(0, sys.argv[3])
-from pam_fixture_metadata import direct_stat_request
-manifest = json.loads(Path(sys.argv[1]).read_text())
-results = Path(sys.argv[2])
-paths, expected = direct_stat_request(manifest)
-(results / 'pam-metadata-paths.txt').write_text('\n'.join(paths) + '\n')
-(results / 'pam-metadata-expected.txt').write_text(expected)
-PY
-    mapfile -t pam_metadata_paths <"$work/results/pam-metadata-paths.txt"
-    "$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/stat -f '%u:%g:%p %N' \
-        "${pam_metadata_paths[@]}" >"$work/logs/pam-metadata.log" \
-        2>"$work/logs/pam-metadata-stderr.log" || pam_metadata_status=$?
-    cat "$work/logs/pam-metadata.log"
-    cat "$work/logs/pam-metadata-stderr.log"
-    if ! python3 -IB "$recipe/pam_fixture_metadata.py" \
-        "$work/results/pam-metadata-expected.txt" "$work/logs/pam-metadata.log"; then
-        (( pam_metadata_status != 0 )) || pam_metadata_status=1
-    fi
-fi
-printf '%s\n' "$pam_metadata_status" >"$root_work/results/pam-guest-metadata.status"
 run_suite() {
     local name=$1 project=$2 result_file=$3 status=0
     shift 3
@@ -311,44 +281,142 @@ run_suite() {
     printf '%s\n' "$status" >"$root_work/results/$name.status"
     return "$status"
 }
-# These read-only cases use the ordinary caller and do not depend on the
-# independently failing privileged-entry or guest-ownership metadata gates.
-account_status=$account_build_status
-(( pam_stage_status == 0 )) || account_status=$pam_stage_status
-if (( account_status == 0 )); then
-    run_suite account-contracts account-contracts "$root_work/account-contracts/results/ctest.xml" \
-        -DACCOUNT_GUEST_BINARY="$account_dir/account-contract" \
-        -DACCOUNT_CALLER_UID="$host_uid" -DACCOUNT_CALLER_GID="$host_gid" \
-        -DACCOUNT_FIXTURE_USER=darling-sudo-test-auth -DACCOUNT_FIXTURE_UID=60010 \
-        -DACCOUNT_FIXTURE_GID=60020 -DACCOUNT_UNKNOWN_UID=60013 \
-        -DPAM_SERVICE=darling-sudo-test || account_status=$?
-else
-    printf '%s\n' "$account_status" >"$root_work/results/account-contracts.status"
+compare_pam_metadata() {
+    if ! python3 -IB "$recipe/pam_fixture_metadata.py" \
+        "$work/results/pam-metadata-expected.txt" "$work/logs/pam-metadata.log"; then
+        (( pam_metadata_status != 0 )) || pam_metadata_status=1
+    fi
+}
+run_direct_guest() {
+    start_guest direct
+    if [[ -n $backing_directory ]]; then
+        local guest_directory="/${backing_directory##*/}"
+        "$recipe/contracts/run-contract.sh" "$launcher" /bin/sh -ec '
+            test "$(/usr/bin/id -u)" = "$2" && test "$(/usr/bin/id -ur)" = "$2" &&
+                test "$(/usr/bin/id -g)" = "$3" && test "$(/usr/bin/id -gr)" = "$3" || exit 1
+            IFS= read -r before <"$1/object"
+            IFS= read -r control <"$1/control"
+            test "$before" = before && test "$control" = before || exit 1
+            printf "after\n" >"$1/object"
+            IFS= read -r after <"$1/object"
+            test "$after" = after
+        ' backing-check "$guest_directory" "$host_uid" "$host_gid" \
+            >"$work/logs/pam-backing.log" 2>&1 || backing_status=$?
+    fi
+
+    # The installer records native metadata only. Query the ordinary guest's view
+    # before any PAM result is allowed to qualify these account fixtures.
+    pam_metadata_status=$pam_stage_status
+    if (( pam_metadata_status == 0 )); then
+        python3 -IB - "$work/account-stage/manifest.json" "$work/results" "$recipe" <<'PY'
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0, sys.argv[3])
+from pam_fixture_metadata import direct_stat_request
+manifest = json.loads(Path(sys.argv[1]).read_text())
+results = Path(sys.argv[2])
+paths, expected = direct_stat_request(manifest)
+(results / 'pam-metadata-paths.txt').write_text('\n'.join(paths) + '\n')
+(results / 'pam-metadata-expected.txt').write_text(expected)
+PY
+        mapfile -t pam_metadata_paths <"$work/results/pam-metadata-paths.txt"
+        "$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/stat -f '%u:%g:%p %N' \
+            "${pam_metadata_paths[@]}" >"$work/logs/pam-metadata.log" \
+            2>"$work/logs/pam-metadata-stderr.log" || pam_metadata_status=$?
+        cat "$work/logs/pam-metadata.log"
+        cat "$work/logs/pam-metadata-stderr.log"
+        compare_pam_metadata
+    fi
+    printf '%s\n' "$pam_metadata_status" >"$root_work/results/pam-guest-metadata.status"
+    # These read-only cases use the ordinary caller and do not depend on the
+    # independently failing privileged-entry or guest-ownership metadata gates.
+    account_status=$account_build_status
+    (( pam_stage_status == 0 )) || account_status=$pam_stage_status
+    if (( account_status == 0 )); then
+        run_suite account-contracts account-contracts "$root_work/account-contracts/results/ctest.xml" \
+            -DACCOUNT_GUEST_BINARY="$account_dir/account-contract" \
+            -DACCOUNT_CALLER_UID="$host_uid" -DACCOUNT_CALLER_GID="$host_gid" \
+            -DACCOUNT_FIXTURE_USER=darling-sudo-test-auth -DACCOUNT_FIXTURE_UID=60010 \
+            -DACCOUNT_FIXTURE_GID=60020 -DACCOUNT_UNKNOWN_UID=60013 \
+            -DPAM_SERVICE=darling-sudo-test || account_status=$?
+    else
+        printf '%s\n' "$account_status" >"$root_work/results/account-contracts.status"
+    fi
+    pam_status=$pam_build_status
+    (( pam_stage_status == 0 )) || pam_status=$pam_stage_status
+    if (( pam_status == 0 )); then
+        run_suite pam-contracts pam-contracts "$root_work/pam-contracts/results/ctest.xml" \
+            -DPAM_GUEST_BINARY="$pam_dir/pam-contract" -DPAM_SERVICE=darling-sudo-test \
+            -DPAM_FIXTURE_USER=darling-sudo-test-auth \
+            -DPAM_CORRECT_PASSWORD_FILE="$pam_dir/correct-password" \
+            -DPAM_WRONG_PASSWORD_FILE="$pam_dir/wrong-password" \
+            -DPAM_DIRECT_DIAGNOSTICS=ON -DPAM_FIXTURE_ACCOUNTS=ON -DPAM_UTMPX_SESSION=ON || pam_status=$?
+    else
+        printf '%s\n' "$pam_status" >"$root_work/results/pam-contracts.status"
+    fi
+    policy_status=0
+    run_suite direct-policy policy "$root_work/policy-contracts/results/ctest.xml" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" || policy_status=$?
+    command_status=0
+    run_suite command-contracts command-contracts "$root_work/command-contracts/results/ctest.xml" \
+        -DSUDO_GUEST_BINARY="$sudo_guest" \
+        -DCOMMAND_CONTRACT_GUEST_BINARY="$command_dir/command-contract" \
+        -DCOMMAND_PROBE_GUEST_BINARY="$command_dir/command-probe" || command_status=$?
+    stop_guest direct
+}
+
+# Observe backing continuity independently of PAM, using disposable non-account files.
+# Acquire the native descriptor while stopped and keep it out of the guest runner.
+backing_directory=
+prepare_backing_observation() {
+    backing_directory=$(mktemp -d "$DPREFIX/.darling-backing.XXXXXXXX") || return
+    backing_object=$backing_directory/object
+    backing_control=$backing_directory/control
+    (umask 077; printf 'before\n' >"$backing_object" && printf 'before\n' >"$backing_control") || return
+    exec {backing_fd}<"$backing_object" || return
+    backing_pin=/proc/$$/fd/$backing_fd
+    backing_identity=$(stat -Lc '%d:%i:%u:%g:%a:%h' "$backing_pin") || return
+    backing_control_identity=$(stat -c '%d:%i:%u:%g:%a:%h' "$backing_control")
+}
+backing_status=0
+if (( pam_stage_status == 0 )); then
+    prepare_backing_observation || backing_status=$?
 fi
-pam_status=$pam_build_status
-(( pam_stage_status == 0 )) || pam_status=$pam_stage_status
-if (( pam_status == 0 )); then
-    run_suite pam-contracts pam-contracts "$root_work/pam-contracts/results/ctest.xml" \
-        -DPAM_GUEST_BINARY="$pam_dir/pam-contract" -DPAM_SERVICE=darling-sudo-test \
-        -DPAM_FIXTURE_USER=darling-sudo-test-auth \
-        -DPAM_CORRECT_PASSWORD_FILE="$pam_dir/correct-password" \
-        -DPAM_WRONG_PASSWORD_FILE="$pam_dir/wrong-password" \
-        -DPAM_DIRECT_DIAGNOSTICS=ON -DPAM_FIXTURE_ACCOUNTS=ON -DPAM_UTMPX_SESSION=ON || pam_status=$?
+if (( pam_stage_status == 0 && backing_status == 0 )); then
+    run_direct_guest {backing_fd}<&-
+    if (( backing_status == 0 )); then
+        if [[ -f $backing_object && ! -L $backing_object && -f $backing_control && ! -L $backing_control ]] &&
+            [[ $backing_identity != "$backing_control_identity" ]] &&
+            [[ $(stat -c '%d:%i:%u:%g:%a:%h' "$backing_object") == "$backing_identity" ]] &&
+            [[ $(stat -c '%d:%i:%u:%g:%a:%h' "$backing_control") == "$backing_control_identity" ]] &&
+            printf 'after\n' | cmp -s - "$backing_pin" &&
+            printf 'before\n' | cmp -s - "$backing_control"; then
+            printf 'Guest write reached the held native object; the sibling was unchanged.\n'
+            (rm -- "$backing_object" "$backing_control" && rmdir -- "$backing_directory") || backing_status=$?
+        else
+            printf 'Guest backing observation disagreed with the stopped prefix.\n' >&2
+            backing_status=1
+        fi
+    fi
+    exec {backing_fd}<&-
+    if ! cat "$work/logs/pam-backing.log"; then backing_status=1; fi
+    printf 'Direct PAM backing observation on Linux %s: %s\n' "$(uname -r)" "$backing_status"
 else
-    printf '%s\n' "$pam_status" >"$root_work/results/pam-contracts.status"
+    if (( backing_status != 0 )); then
+        if [[ -n ${backing_fd:-} ]]; then exec {backing_fd}<&-; fi
+        printf 'The stopped-prefix backing observation could not be staged.\n' >&2
+    fi
+    backing_directory=
+    run_direct_guest
 fi
-policy_status=0
-run_suite direct-policy policy "$root_work/policy-contracts/results/ctest.xml" \
-    -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" || policy_status=$?
-command_status=0
-run_suite command-contracts command-contracts "$root_work/command-contracts/results/ctest.xml" \
-    -DSUDO_GUEST_BINARY="$sudo_guest" \
-    -DCOMMAND_CONTRACT_GUEST_BINARY="$command_dir/command-contract" \
-    -DCOMMAND_PROBE_GUEST_BINARY="$command_dir/command-probe" || command_status=$?
+if (( pam_stage_status == 0 )); then
+    printf '%s\n' "$backing_status" >"$root_work/results/pam-backing.status" ||
+        printf 'The backing observation status could not be saved.\n' >&2
+fi
 # A separately generated authenticated policy is installed only after the
 # policy/command profile has stopped. These cases directly invoke unchanged
 # upstream sudo after the driver permanently drops its child caller identity.
-stop_guest direct
 auth_status=$auth_build_status
 (( pam_stage_status == 0 )) || auth_status=$pam_stage_status
 if (( auth_status == 0 )); then

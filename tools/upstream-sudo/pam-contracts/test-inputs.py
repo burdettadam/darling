@@ -284,8 +284,8 @@ class Inputs(unittest.TestCase):
 
         # Replay the guest comparison independently of the launcher.
         source = (RECIPE / "run-direct-contracts.sh").read_text()
-        start = source.index('    if ! python3 -IB "$recipe/pam_fixture_metadata.py"')
-        comparison = source[start:source.index("\nfi\n", start)]
+        start = source.index("compare_pam_metadata() {\n")
+        comparison = source[start:source.index("\n}\n", start) + 2]
         (work / "logs").mkdir()
         observed = work / "logs/pam-metadata.log"
 
@@ -296,7 +296,8 @@ class Inputs(unittest.TestCase):
                 observed.write_bytes(data)
             result = subprocess.run(["bash", "-eu", "-c",
                 'work=$1; pam_metadata_status=$2; recipe=$3\n'
-                + comparison + '\nexit "$pam_metadata_status"', "comparison", str(work), str(status), str(RECIPE)],
+                + comparison + '\ncompare_pam_metadata\nexit "$pam_metadata_status"',
+                "comparison", str(work), str(status), str(RECIPE)],
                 text=True, capture_output=True, timeout=5)
             if data is None:
                 self.assertIn("Guest metadata comparison unavailable", result.stderr)
