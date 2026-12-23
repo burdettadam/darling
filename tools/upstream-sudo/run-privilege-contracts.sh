@@ -57,7 +57,11 @@ PY
 # intact. The read-only view lasts from first start through the final stop.
 indexed_mount_id=
 prepare_indexed_start() {
-    [[ $GITHUB_REF == refs/heads/work/sudo-managed-exec && $GITHUB_EVENT_NAME == push ]]
+    [[ $GITHUB_EVENT_NAME == push ]]
+    case $GITHUB_REF in
+        refs/heads/work/sudo-managed-exec|refs/heads/work/credential-consolidation) ;;
+        *) return 1 ;;
+    esac
     [[ $launcher == /usr/bin/darling && $ownership_build_status == 0 ]]
     [[ ! -e $DPREFIX && ! -L $DPREFIX && ! -e $DPREFIX.workdir && ! -L $DPREFIX.workdir ]]
     [[ $(realpath -e "$DARLING_ROOT") == /usr/libexec/darling ]]

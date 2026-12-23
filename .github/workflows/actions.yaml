@@ -149,7 +149,7 @@ jobs:
       - name: Run IPC, file, group, set-ID and access contracts in a fresh prefix
         id: privileges
         env:
-          INDEXED_FIRST_START: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci indexed-startup]') }}
+          INDEXED_FIRST_START: ${{ (github.ref == 'refs/heads/work/sudo-managed-exec' || github.ref == 'refs/heads/work/credential-consolidation') && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci indexed-startup]') }}
         if: always() && steps.build.outputs.runtime_ready == 'true'
         run: |
           python3 tools/upstream-sudo/run-phase.py --phase primitives \
