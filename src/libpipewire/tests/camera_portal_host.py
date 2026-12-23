@@ -31,7 +31,7 @@ PROBE = r"""
 #include <sys/wait.h>
 #include <unistd.h>
 
-enum { PORTAL_PRESENT, PORTAL_ABSENT, PORTAL_DENY, PORTAL_CANCEL, PORTAL_SILENT, PORTAL_ERROR };
+enum { PORTAL_PRESENT, PORTAL_ABSENT, PORTAL_DENY, PORTAL_CANCEL, PORTAL_SILENT, PORTAL_ERROR, PORTAL_WRONG_TYPE };
 
 static const char *bus_address;
 static char record_path[4096];
@@ -138,8 +138,14 @@ static void serve_portal(int mode, int ready_fd)
 				{
 					reply = dbus_message_new_method_return(message);
 					dbus_message_iter_init_append(reply, &args);
-					dbus_message_iter_open_container(&args, DBUS_TYPE_VARIANT, "b", &variant);
-					dbus_message_iter_append_basic(&variant, DBUS_TYPE_BOOLEAN, &present);
+					if (mode == PORTAL_WRONG_TYPE) {
+						const char *wrong = "not a boolean";
+						dbus_message_iter_open_container(&args, DBUS_TYPE_VARIANT, "s", &variant);
+						dbus_message_iter_append_basic(&variant, DBUS_TYPE_STRING, &wrong);
+					} else {
+						dbus_message_iter_open_container(&args, DBUS_TYPE_VARIANT, "b", &variant);
+						dbus_message_iter_append_basic(&variant, DBUS_TYPE_BOOLEAN, &present);
+					}
 					dbus_message_iter_close_container(&args, &variant);
 				}
 				else
@@ -334,6 +340,12 @@ int main(int argc, char **argv)
 
 	reset();
 	portal = start_portal(PORTAL_ERROR);
+	CHECK(portal > 0);
+	CHECK(darling_camera_portal_is_present(&api) == DARLING_CAMERA_PORTAL_FAILED);
+	stop_portal(portal);
+
+	reset();
+	portal = start_portal(PORTAL_WRONG_TYPE);
 	CHECK(portal > 0);
 	CHECK(darling_camera_portal_is_present(&api) == DARLING_CAMERA_PORTAL_FAILED);
 	stop_portal(portal);

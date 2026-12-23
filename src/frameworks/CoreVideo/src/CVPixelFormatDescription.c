@@ -23,6 +23,7 @@
 #include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "CVFormatTable.h"
 
 static pthread_mutex_t gRegistryMutex = PTHREAD_MUTEX_INITIALIZER;
 static CFMutableDictionaryRef gPixelFormatRegistry = NULL;
@@ -158,46 +159,23 @@ static void ensureRegistryInitializedLocked(void)
 	if (gPixelFormatRegistry == NULL)
 		return;
 
+#define CV_PACKED(type, alloc, bytes, bits, component, width, rgb, alpha, gray, yuv, range) \
+	{ type, bits, component, width, rgb, alpha, gray, yuv, range },
 	static const struct PackedFormatSpec packedSpecs[] = {
-		{ kCVPixelFormatType_8Indexed,            8,  8, 1, false, false, false, false, NULL },
-		{ kCVPixelFormatType_32ARGB,             32,  8, 1, true,  true,  false, false, NULL },
-		{ kCVPixelFormatType_32BGRA,             32,  8, 1, true,  true,  false, false, NULL },
-		{ kCVPixelFormatType_32ABGR,             32,  8, 1, true,  true,  false, false, NULL },
-		{ kCVPixelFormatType_32RGBA,             32,  8, 1, true,  true,  false, false, NULL },
-		{ kCVPixelFormatType_24RGB,              24,  8, 1, true,  false, false, false, NULL },
-		{ kCVPixelFormatType_24BGR,              24,  8, 1, true,  false, false, false, NULL },
-		{ kCVPixelFormatType_64RGBAHalf,         64, 16, 1, true,  true,  false, false, NULL },
-		{ kCVPixelFormatType_128RGBAFloat,      128, 32, 1, true,  true,  false, false, NULL },
-		{ kCVPixelFormatType_OneComponent8,       8,  8, 1, false, false, true,  false, NULL },
-		{ kCVPixelFormatType_OneComponent16Half, 16, 16, 1, false, false, true,  false, NULL },
-		{ kCVPixelFormatType_OneComponent32Float,32, 32, 1, false, false, true,  false, NULL },
-		{ kCVPixelFormatType_TwoComponent8,      16,  8, 1, false, false, false, false, NULL },
-		{ kCVPixelFormatType_422YpCbCr8,         32,  8, 2, false, false, false, true,  &kCVPixelFormatComponentRange_VideoRange },
-		{ kCVPixelFormatType_422YpCbCr8_yuvs,    32,  8, 2, false, false, false, true,  &kCVPixelFormatComponentRange_VideoRange },
+		DARLING_CV_PACKED_FORMATS(CV_PACKED)
 	};
-
+#undef CV_PACKED
 	for (size_t i = 0; i < sizeof(packedSpecs) / sizeof(packedSpecs[0]); i++)
 		addPackedFormatLocked(&packedSpecs[i]);
 
-	static const struct PlaneSpec planar420[] = {
-		{ 8, 8, 1, 1 },
-		{ 8, 8, 2, 2 },
-		{ 8, 8, 2, 2 },
-	};
-	static const struct PlaneSpec biPlanar420[] = {
-		{  8, 8, 1, 1 },
-		{ 16, 8, 2, 2 },
-	};
-	static const struct PlaneSpec biPlanar422[] = {
-		{  8, 8, 1, 1 },
-		{ 16, 8, 2, 1 },
-	};
-
-	addPlanarFormatLocked(kCVPixelFormatType_420YpCbCr8Planar, 3, planar420, kCVPixelFormatComponentRange_VideoRange);
-	addPlanarFormatLocked(kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange, 2, biPlanar420, kCVPixelFormatComponentRange_VideoRange);
-	addPlanarFormatLocked(kCVPixelFormatType_420YpCbCr8BiPlanarFullRange, 2, biPlanar420, kCVPixelFormatComponentRange_FullRange);
-	addPlanarFormatLocked(kCVPixelFormatType_422YpCbCr8BiPlanarVideoRange, 2, biPlanar422, kCVPixelFormatComponentRange_VideoRange);
-	addPlanarFormatLocked(kCVPixelFormatType_422YpCbCr8BiPlanarFullRange, 2, biPlanar422, kCVPixelFormatComponentRange_FullRange);
+#define CV_PLANAR(type, count, range, b0,b1,b2, h0,h1,h2, v0,v1,v2) do { \
+	const struct PlaneSpec planes[] = { \
+		{ (b0)*8, 8, h0, v0 }, { (b1)*8, 8, h1, v1 }, { (b2)*8, 8, h2, v2 } \
+	}; \
+	addPlanarFormatLocked(type, count, planes, range); \
+} while (0);
+	DARLING_CV_PLANAR_FORMATS(CV_PLANAR)
+#undef CV_PLANAR
 }
 
 CFDictionaryRef CVPixelFormatDescriptionCreateWithPixelFormatType(CFAllocatorRef allocator, OSType pixelFormat)

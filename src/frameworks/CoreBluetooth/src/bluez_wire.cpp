@@ -136,17 +136,16 @@ bool ReadValue(const struct darling_dbus *api, DBusMessageIter *iter, Value *out
     {
         DBusMessageIter items;
         api->message_iter_recurse(iter, &items);
-        const int itemType = api->message_iter_get_arg_type(&items);
+        const int itemType = api->message_iter_get_element_type(iter);
         if (itemType == DBUS_TYPE_BYTE)
         {
+            const unsigned char *bytes = nullptr;
+            int count = 0;
+            if (!darling_dbus_read_bytes(api, iter, &bytes, &count))
+                return false;
             out->type = Value::Type::Bytes;
-            while (api->message_iter_get_arg_type(&items) == DBUS_TYPE_BYTE)
-            {
-                unsigned char byte = 0;
-                api->message_iter_get_basic(&items, &byte);
-                out->bytes.push_back(byte);
-                api->message_iter_next(&items);
-            }
+            if (count > 0)
+                out->bytes.assign(bytes, bytes + count);
             return true;
         }
         if (itemType == DBUS_TYPE_STRING || itemType == DBUS_TYPE_OBJECT_PATH)

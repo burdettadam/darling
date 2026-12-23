@@ -35,6 +35,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <math.h>
+#include "../../../../include/darling/icns_container.h"
 
 // ------------------------------------------------------------------------------------------------- icns elements
 
@@ -43,11 +44,6 @@ struct Element {
 	const uint8_t *data; // after the 8-byte element header
 	uint32_t size;
 };
-
-static uint32_t be32(const uint8_t *p)
-{
-	return ((uint32_t) p[0] << 24) | ((uint32_t) p[1] << 16) | ((uint32_t) p[2] << 8) | p[3];
-}
 
 static OSType fcc(const char *s)
 {
@@ -58,16 +54,10 @@ static OSType fcc(const char *s)
 static int parseFamily(const uint8_t *d, size_t len, struct Element *out, int max)
 {
 	int n = 0;
-	size_t off = 8;
-	while (off + 8 <= len && n < max) {
-		uint32_t size = be32(d + off + 4);
-		if (size < 8 || off + size > len)
-			break;
-		out[n].type = fcc((const char *) d + off);
-		out[n].data = d + off + 8;
-		out[n].size = size - 8;
-		n++;
-		off += size;
+	size_t off = 8, total = darling_icns_validate(d, len);
+	struct darling_icns_element element;
+	while (total && n < max && darling_icns_next(d, total, &off, &element) == 1) {
+		out[n++] = (struct Element){element.type, element.data, element.size};
 	}
 	return n;
 }
@@ -128,28 +118,6 @@ static void palette4(int i, uint8_t *r, uint8_t *g, uint8_t *b)
 	*b = t[i & 15][2];
 }
 
-// Decodes the run-length coding of the 32-bit icon colors and of the ARGB icons: one plane of n bytes
-static const uint8_t *unpackPlane(const uint8_t *s, const uint8_t *end, uint8_t *plane, int n, int stride)
-{
-	int at = 0;
-	while (at < n && s < end) {
-		uint8_t c = *s++;
-		if (c < 128) {
-			int count = c + 1;
-			for (int i = 0; i < count && at < n && s < end; i++)
-				plane[(at++) * stride] = *s++;
-		} else {
-			int count = c - 125;
-			if (s >= end)
-				break;
-			uint8_t v = *s++;
-			for (int i = 0; i < count && at < n; i++)
-				plane[(at++) * stride] = v;
-		}
-	}
-	return s;
-}
-
 static int allocPixels(struct Pixels *p, int w, int h)
 {
 	p->w = w;
@@ -201,8 +169,10 @@ static int decodeRGB32(const struct Element *img, int w, int h, const struct Ele
 	if (img->size >= 4 && w >= 128 && memcmp(s, "\0\0\0\0", 4) == 0)
 		s += 4;
 	int n = w * h;
-	for (int c = 1; c <= 3; c++)
-		s = unpackPlane(s, end, out->argb + c, n, 4);
+	for (int c = 1; c <= 3; c++) {
+		s = darling_icns_unpack_plane(s, end, out->argb + c, n, 4);
+		if (!s) { freePixels(out); return 0; }
+	}
 	for (int i = 0; i < n; i++)
 		out->argb[i * 4] = (mask8 && mask8->size >= (size_t) n) ? mask8->data[i] : 255;
 	return 1;
@@ -213,8 +183,10 @@ static int decodeARGB(const struct Element *img, int w, int h, struct Pixels *ou
 	if (img->size < 4 || memcmp(img->data, "ARGB", 4) != 0 || !allocPixels(out, w, h))
 		return 0;
 	const uint8_t *s = img->data + 4, *end = img->data + img->size;
-	for (int c = 0; c < 4; c++)
-		s = unpackPlane(s, end, out->argb + c, w * h, 4);
+	for (int c = 0; c < 4; c++) {
+		s = darling_icns_unpack_plane(s, end, out->argb + c, w * h, 4);
+		if (!s) { freePixels(out); return 0; }
+	}
 	return 1;
 }
 
@@ -729,81 +701,7 @@ Boolean CGRectInIconRef(const CGRect *testRect, const CGRect *iconRect, SInt16 a
 
 // ------------------------------------------------------------------------------------------------- conversion to a family
 
-struct Out {
-	uint8_t *data;
-	size_t len, cap;
-};
-
-static int outAppend(struct Out *o, const void *p, size_t n)
-{
-	if (o->len + n > o->cap) {
-		size_t cap = o->cap ? o->cap : 4096;
-		while (cap < o->len + n)
-			cap *= 2;
-		uint8_t *d = (uint8_t *) realloc(o->data, cap);
-		if (!d)
-			return 0;
-		o->data = d;
-		o->cap = cap;
-	}
-	memcpy(o->data + o->len, p, n);
-	o->len += n;
-	return 1;
-}
-
-static void put32(uint8_t *p, uint32_t v)
-{
-	p[0] = (uint8_t) (v >> 24);
-	p[1] = (uint8_t) (v >> 16);
-	p[2] = (uint8_t) (v >> 8);
-	p[3] = (uint8_t) v;
-}
-
-static int outElement(struct Out *o, const char *type, const uint8_t *payload, size_t n)
-{
-	uint8_t hdr[8];
-	memcpy(hdr, type, 4);
-	put32(hdr + 4, (uint32_t) (n + 8));
-	return outAppend(o, hdr, 8) && outAppend(o, payload, n);
-}
-
 // One plane in the run-length coding of the ARGB icons
-static int packPlane(struct Out *o, const uint8_t *src, int n, int stride)
-{
-	int i = 0;
-	while (i < n) {
-		int run = 1;
-		while (i + run < n && run < 130 && src[(i + run) * stride] == src[i * stride])
-			run++;
-		if (run >= 3) {
-			uint8_t hdr[2] = { (uint8_t) (run + 125), src[i * stride] };
-			if (!outAppend(o, hdr, 2))
-				return 0;
-			i += run;
-		} else {
-			int lit = 0;
-			while (i + lit < n && lit < 128) {
-				int r2 = 1;
-				while (i + lit + r2 < n && r2 < 3 && src[(i + lit + r2) * stride] == src[(i + lit) * stride])
-					r2++;
-				if (r2 >= 3)
-					break;
-				lit++;
-			}
-			if (lit == 0)
-				lit = 1;
-			uint8_t hdr = (uint8_t) (lit - 1);
-			if (!outAppend(o, &hdr, 1))
-				return 0;
-			for (int k = 0; k < lit; k++)
-				if (!outAppend(o, src + (i + k) * stride, 1))
-					return 0;
-			i += lit;
-		}
-	}
-	return 1;
-}
-
 static CFDataRef pngOfRender(const uint8_t *premult, int px)
 {
 	CFDataRef data = CFDataCreate(NULL, premult, (CFIndex) ((size_t) px * px * 4));
@@ -829,7 +727,7 @@ static CFDataRef pngOfRender(const uint8_t *premult, int px)
 	return out;
 }
 
-static int emitARGB(struct Out *o, const char *type, IconRef icon, int px)
+static int emitARGB(struct darling_icns_buffer *o, const char *type, IconRef icon, int px)
 {
 	uint8_t *buf = (uint8_t *) malloc((size_t) px * px * 4);
 	if (!buf)
@@ -848,18 +746,18 @@ static int emitARGB(struct Out *o, const char *type, IconRef icon, int px)
 				p[k] = (uint8_t) (v > 255 ? 255 : v);
 			}
 	}
-	struct Out body = { NULL, 0, 0 };
-	int ok = outAppend(&body, "ARGB", 4);
+	struct darling_icns_buffer body = { NULL, 0, 0 };
+	int ok = darling_icns_append(&body, "ARGB", 4);
 	for (int c = 0; c < 4 && ok; c++)
-		ok = packPlane(&body, buf + c, n, 4);
+		ok = darling_icns_pack_plane(&body, buf + c, n, 4);
 	if (ok)
-		ok = outElement(o, type, body.data, body.len);
+		ok = darling_icns_add(o, fcc(type), body.data, body.len);
 	free(body.data);
 	free(buf);
 	return ok;
 }
 
-static int emitPNG(struct Out *o, const char *type, IconRef icon, int px)
+static int emitPNG(struct darling_icns_buffer *o, const char *type, IconRef icon, int px)
 {
 	uint8_t *buf = (uint8_t *) malloc((size_t) px * px * 4);
 	if (!buf)
@@ -868,7 +766,7 @@ static int emitPNG(struct Out *o, const char *type, IconRef icon, int px)
 	if (_HIIconRefRender(icon, px, px, 0, buf)) {
 		CFDataRef png = pngOfRender(buf, px);
 		if (png) {
-			ok = outElement(o, type, CFDataGetBytePtr(png), (size_t) CFDataGetLength(png));
+			ok = darling_icns_add(o, fcc(type), CFDataGetBytePtr(png), (size_t) CFDataGetLength(png));
 			CFRelease(png);
 		}
 	}
@@ -922,9 +820,8 @@ OSErr IconRefToIconFamily(IconRef theIconRef, IconSelectorValue whichIcons, Icon
 	if (whichIcons & (0x0700u | 0x070000u)) wantSmall = iconHas(theIconRef, 16, 0, &s);
 	if (!wantSmall && (whichIcons & 0x1800u)) wantSmall = iconHas(theIconRef, 16, 1, &s);
 	iconHas(theIconRef, 32, 0, &scalable);
-	struct Out o = { NULL, 0, 0 };
-	uint8_t hdr[8] = { 'i', 'c', 'n', 's', 0, 0, 0, 8 };
-	int ok = outAppend(&o, hdr, 8);
+	struct darling_icns_buffer o = { NULL, 0, 0 };
+	int ok = darling_icns_begin(&o);
 	int count = 0;
 	if (ok && wantLarge) { ok = emitARGB(&o, "ic05", theIconRef, 32); count += ok; }
 	if (ok && wantSmall) { ok = emitARGB(&o, "ic04", theIconRef, 16); count += ok; }
@@ -944,7 +841,10 @@ OSErr IconRefToIconFamily(IconRef theIconRef, IconSelectorValue whichIcons, Icon
 		free(o.data);
 		return noIconDataAvailableErr;
 	}
-	put32(o.data + 4, (uint32_t) o.len);
+	if (!darling_icns_finish(&o) || o.len > INT32_MAX) {
+		free(o.data);
+		return memFullErr;
+	}
 	IconFamilyHandle h = (IconFamilyHandle) NewHandle((Size) o.len);
 	if (!h) {
 		free(o.data);

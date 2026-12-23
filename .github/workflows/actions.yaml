@@ -3,7 +3,7 @@ name: Sudo replacement integration
 
 on:
   push:
-    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/credential-consolidation, work/accelerate-consolidation]
+    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/credential-consolidation, work/accelerate-consolidation, work/consolidation-integration]
   workflow_dispatch:
     inputs:
       full_build_mode:
@@ -33,6 +33,9 @@ jobs:
       (github.ref != 'refs/heads/work/accelerate-consolidation' ||
        github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-acceptance]'))) &&
+      (github.ref != 'refs/heads/work/consolidation-integration' ||
+       github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-acceptance]'))) &&
       (github.ref != 'refs/heads/work/sudo-xar-integration' ||
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]')))
     runs-on: ubuntu-26.04
@@ -45,7 +48,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-cold]') && '["cache-cold"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-warm]') && '["cache-warm"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["lean-debug"]') || '["baseline"]') }}
+        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-cold]') && '["cache-cold"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-warm]') && '["cache-warm"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || ((github.ref == 'refs/heads/work/sudo-managed-exec' || github.ref == 'refs/heads/work/consolidation-integration') && '["lean-debug"]') || '["baseline"]') }}
     env:
       CI_FULL_SPEED_MODE: ${{ matrix.mode }}
       CI_FULL_SUDO_CACHE_REQUEST: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-cache]') }}
@@ -240,7 +243,7 @@ jobs:
       - name: Run IPC, file, group, set-ID and access contracts in a fresh prefix
         id: privileges
         env:
-          INDEXED_FIRST_START: ${{ (github.ref == 'refs/heads/work/sudo-managed-exec' || github.ref == 'refs/heads/work/credential-consolidation') && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci indexed-startup]') }}
+          INDEXED_FIRST_START: ${{ (github.ref == 'refs/heads/work/sudo-managed-exec' || github.ref == 'refs/heads/work/credential-consolidation' || github.ref == 'refs/heads/work/consolidation-integration') && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci indexed-startup]') }}
         if: always() && steps.build.outputs.runtime_ready == 'true'
         run: |
           python3 tools/upstream-sudo/run-phase.py --phase primitives \

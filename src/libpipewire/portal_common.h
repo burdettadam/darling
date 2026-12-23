@@ -56,25 +56,25 @@ void darling_portal_make_token(const struct darling_portal_api* api,
 	DBusConnection* connection, const char* prefix, char* token, size_t size);
 void darling_portal_add_request_match(const struct darling_portal_api* api,
 	DBusConnection* connection, DBusError* error);
-void darling_portal_options_begin(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_begin(const struct darling_portal_api* api,
 	DBusMessageIter* args, DBusMessageIter* options);
-void darling_portal_options_end(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_end(const struct darling_portal_api* api,
 	DBusMessageIter* args, DBusMessageIter* options);
-void darling_portal_options_add_string(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_add_string(const struct darling_portal_api* api,
 	DBusMessageIter* options, const char* key, const char* value);
-void darling_portal_options_add_uint32(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_add_uint32(const struct darling_portal_api* api,
 	DBusMessageIter* options, const char* key, dbus_uint32_t value);
-void darling_portal_options_add_bool(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_add_bool(const struct darling_portal_api* api,
 	DBusMessageIter* options, const char* key, dbus_bool_t value);
-void darling_portal_append_empty_options(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_append_empty_options(const struct darling_portal_api* api,
 	DBusMessageIter* args);
-void darling_portal_append_handle_token(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_append_handle_token(const struct darling_portal_api* api,
 	DBusMessageIter* args, const char* token);
-void darling_portal_append_string_option(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_append_string_option(const struct darling_portal_api* api,
 	DBusMessageIter* args, const char* key, const char* value);
-void darling_portal_append_uint32_option(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_append_uint32_option(const struct darling_portal_api* api,
 	DBusMessageIter* args, const char* key, dbus_uint32_t value);
-void darling_portal_append_bool_option(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_append_bool_option(const struct darling_portal_api* api,
 	DBusMessageIter* args, const char* key, dbus_bool_t value);
 
 /* Waits for the Request.Response matching handle. The callback receives the

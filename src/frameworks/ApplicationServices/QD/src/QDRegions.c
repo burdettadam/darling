@@ -18,9 +18,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct {
-	int32_t top, left, bottom, right;
-} IRect;
+#include "QDRegionMath.h"
 
 #pragma pack(push, 2)
 typedef struct {
@@ -37,12 +35,7 @@ typedef struct {
 	IRect rects[];
 } RegionBlock;
 
-typedef enum {
-	OpUnion,
-	OpSect,
-	OpDiff,
-	OpXor
-} RegionOp;
+
 
 static short clampShort(int32_t v) {
 	return v > 32767 ? 32767 : (v < -32768 ? -32768 : (short) v);
@@ -322,187 +315,6 @@ void OffsetRgn(RgnHandle rgn, short dh, short dv) {
 }
 
 #pragma mark - Set operations on rectangle lists
-
-typedef struct {
-	int32_t *x; // pairs: start, end
-	int32_t n;  // number of spans
-} Spans;
-
-static int compareInt(const void *a, const void *b) {
-	int32_t x = *(const int32_t *) a, y = *(const int32_t *) b;
-	return x < y ? -1 : (x > y);
-}
-
-// The merged horizontal spans of the rectangles covering the band [y0, y1).
-static void spansForBand(const IRect *rects, int32_t count, int32_t y0, int32_t y1, Spans *out) {
-	int32_t *pairs = malloc((size_t) (count > 0 ? count : 1) * 2 * sizeof(int32_t));
-	int32_t n = 0;
-	out->x = pairs;
-	out->n = 0;
-	if (pairs == NULL)
-		return;
-	for (int32_t i = 0; i < count; i++) {
-		if (rects[i].top <= y0 && rects[i].bottom >= y1 && rects[i].right > rects[i].left) {
-			// insertion sort by start
-			int32_t j = n++;
-			while (j > 0 && pairs[2 * (j - 1)] > rects[i].left) {
-				pairs[2 * j] = pairs[2 * (j - 1)];
-				pairs[2 * j + 1] = pairs[2 * (j - 1) + 1];
-				j--;
-			}
-			pairs[2 * j] = rects[i].left;
-			pairs[2 * j + 1] = rects[i].right;
-		}
-	}
-	int32_t merged = 0;
-	for (int32_t i = 0; i < n; i++) {
-		if (merged > 0 && pairs[2 * i] <= pairs[2 * (merged - 1) + 1]) {
-			if (pairs[2 * i + 1] > pairs[2 * (merged - 1) + 1])
-				pairs[2 * (merged - 1) + 1] = pairs[2 * i + 1];
-		} else {
-			pairs[2 * merged] = pairs[2 * i];
-			pairs[2 * merged + 1] = pairs[2 * i + 1];
-			merged++;
-		}
-	}
-	out->n = merged;
-}
-
-static int inSpans(const Spans *s, int32_t x) {
-	for (int32_t i = 0; i < s->n; i++) {
-		if (x >= s->x[2 * i] && x < s->x[2 * i + 1])
-			return 1;
-	}
-	return 0;
-}
-
-static int wanted(RegionOp op, int inA, int inB) {
-	switch (op) {
-	case OpUnion: return inA || inB;
-	case OpSect: return inA && inB;
-	case OpDiff: return inA && !inB;
-	case OpXor: return inA != inB;
-	}
-	return 0;
-}
-
-static int sameSpans(const IRect *band, int32_t bandCount, const int32_t *x, int32_t n) {
-	if (bandCount != n)
-		return 0;
-	for (int32_t i = 0; i < n; i++) {
-		if (band[i].left != x[2 * i] || band[i].right != x[2 * i + 1])
-			return 0;
-	}
-	return 1;
-}
-
-// The result of op on two canonical rectangle lists: a canonical list in
-// *out (malloc'ed, possibly NULL when empty) of *outCount rectangles. False
-// when memory ran out.
-static int combine(const IRect *a, int32_t na, const IRect *b, int32_t nb, RegionOp op, IRect **out, int32_t *outCount) {
-	int32_t ny = 0;
-	int32_t *ys = malloc((size_t) (2 * (na + nb) + 1) * sizeof(int32_t));
-	IRect *result = NULL;
-	int32_t count = 0, capacity = 0;
-	*out = NULL;
-	*outCount = 0;
-	if (ys == NULL)
-		return 0;
-	for (int32_t i = 0; i < na; i++) {
-		ys[ny++] = a[i].top;
-		ys[ny++] = a[i].bottom;
-	}
-	for (int32_t i = 0; i < nb; i++) {
-		ys[ny++] = b[i].top;
-		ys[ny++] = b[i].bottom;
-	}
-	qsort(ys, (size_t) ny, sizeof(int32_t), compareInt);
-
-	int32_t prevStart = 0, prevCount = 0, prevBottom = 0;
-	int ok = 1;
-	for (int32_t k = 0; ok && k + 1 < ny; k++) {
-		int32_t y0 = ys[k], y1 = ys[k + 1];
-		if (y1 <= y0)
-			continue;
-		Spans sa, sb;
-		spansForBand(a, na, y0, y1, &sa);
-		spansForBand(b, nb, y0, y1, &sb);
-		int32_t np = 2 * (sa.n + sb.n) + 1;
-		int32_t *pts = malloc((size_t) np * sizeof(int32_t));
-		int32_t *spans = malloc((size_t) (sa.n + sb.n + 1) * 2 * sizeof(int32_t));
-		if (sa.x == NULL || sb.x == NULL || pts == NULL || spans == NULL) {
-			ok = 0;
-		} else {
-			int32_t npts = 0, nspans = 0;
-			for (int32_t i = 0; i < 2 * sa.n; i++) pts[npts++] = sa.x[i];
-			for (int32_t i = 0; i < 2 * sb.n; i++) pts[npts++] = sb.x[i];
-			qsort(pts, (size_t) npts, sizeof(int32_t), compareInt);
-			// Each segment between neighbouring end points is wholly in or
-			// out of each input; consecutive wanted segments make one span.
-			for (int32_t i = 0; i + 1 < npts; i++) {
-				if (pts[i + 1] == pts[i])
-					continue;
-				if (!wanted(op, inSpans(&sa, pts[i]), inSpans(&sb, pts[i])))
-					continue;
-				if (nspans > 0 && spans[2 * (nspans - 1) + 1] == pts[i]) {
-					spans[2 * (nspans - 1) + 1] = pts[i + 1];
-				} else {
-					spans[2 * nspans] = pts[i];
-					spans[2 * nspans + 1] = pts[i + 1];
-					nspans++;
-				}
-			}
-
-			if (nspans == 0) {
-				prevCount = 0;
-			} else {
-				// A touching band with the same spans extends the previous one.
-				IRect *prev = prevCount > 0 ? &result[prevStart] : NULL;
-				if (prev != NULL && prevBottom == y0 && sameSpans(prev, prevCount, spans, nspans)) {
-					for (int32_t i = 0; i < prevCount; i++)
-						prev[i].bottom = y1;
-					prevBottom = y1;
-				} else {
-					if (count + nspans > capacity) {
-						int32_t newCapacity = capacity ? capacity * 2 : 16;
-						while (newCapacity < count + nspans) newCapacity *= 2;
-						IRect *grown = realloc(result, (size_t) newCapacity * sizeof(IRect));
-						if (grown == NULL) {
-							ok = 0;
-						} else {
-							result = grown;
-							capacity = newCapacity;
-						}
-					}
-					if (ok) {
-						prevStart = count;
-						prevCount = nspans;
-						prevBottom = y1;
-						for (int32_t i = 0; i < nspans; i++) {
-							result[count].top = y0;
-							result[count].bottom = y1;
-							result[count].left = spans[2 * i];
-							result[count].right = spans[2 * i + 1];
-							count++;
-						}
-					}
-				}
-			}
-		}
-		free(sa.x);
-		free(sb.x);
-		free(pts);
-		free(spans);
-	}
-	free(ys);
-	if (!ok) {
-		free(result);
-		return 0;
-	}
-	*out = result;
-	*outCount = count;
-	return 1;
-}
 
 static void operate(RgnHandle srcA, RgnHandle srcB, RgnHandle dst, RegionOp op) {
 	if (srcA == NULL || srcB == NULL || dst == NULL)

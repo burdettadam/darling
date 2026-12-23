@@ -436,6 +436,18 @@ static Boolean region_as_rect(RgnHandle rgn, Rect *out)
 	return true;
 }
 
+#include "QDRasterBackend.h"
+
+static Boolean fill_checked_rows(struct QDPort *p, const Rect *part, const uint8_t pixel[4], unsigned bytes)
+{
+	if (!qd_raster_fill(p->pixels,p->length,p->rowBytes,bytes,
+			part->left-p->pixMap.bounds.left,part->top-p->pixMap.bounds.top,
+			part->right-part->left,part->bottom-part->top,pixel))
+		return false;
+	p->changed = true;
+	return true;
+}
+
 // A fill with a solid pattern (every row all ones or all zeros) that copies the pattern, in a port whose pixels are whole bytes and whose
 // visible and clip regions are rectangles: the pixel value is worked out once and written along each row. The same pixels as the
 // per-pixel path below gives (that path is also the one for patterns, other modes, pixel patterns and regions of several rectangles).
@@ -466,20 +478,7 @@ static Boolean fill_solid_rows(struct QDPort *p, const Rect *area, const QDPatte
 		bit = !bit;
 	uint8_t pixel[4];
 	store(p, pixel, 0, bit ? fg : bg);
-	int shift;
-	uint8_t *row = pixel_at(p, part.left, part.top, &shift);
-	if (row == NULL)
-		return true;
-	size_t width = (size_t) (part.right - part.left);
-	for (int y = part.top; y < part.bottom; y++, row += p->rowBytes) {
-		uint8_t *at = row;
-		if (bytes == 1)
-			memset(at, pixel[0], width);
-		else
-			for (size_t x = 0; x < width; x++, at += bytes)
-				memcpy(at, pixel, bytes);
-	}
-	return true;
+	return fill_checked_rows(p, &part, pixel, bytes);
 }
 
 static void fill_rect(struct QDPort *p, const Rect *r, const QDPattern *pat, short mode, RGBColor fg, RGBColor bg)
@@ -1260,6 +1259,26 @@ static void copy_core(const BitMap *srcBits, const BitMap *dstBits, const Rect *
 	if (tmp) { snap = *s; snap.pixels = (Ptr) tmp; rs = &snap; }
 	Boolean bitwise = m_ >= kSrcOr && m_ <= kNotSrcBic && m_ != kNotSrcCopy && !m && direct_boolean_modes(s, d, ss.plain || ds.plain, fg, bg);
 	Boolean raw = !m && m_ == kSrcCopy && !ss.plain && same_indexes(s, d);
+	// Same-size, same-layout copies can use row operations rather than
+	// round-tripping each pixel through RGBColor. Preserve clip/mask paths.
+	Boolean direct32 = !m && m_ == kSrcCopy && !ss.plain && !ds.plain &&
+		s->pixMap.pixelSize == 32 && d->pixMap.pixelSize == 32 &&
+		s->pixMap.pixelFormat == d->pixMap.pixelFormat;
+	if ((raw || direct32) && !useClip && !maskRgn && sw == dw && sh == dh &&
+	    srcRect->left >= rs->pixMap.bounds.left && srcRect->top >= rs->pixMap.bounds.top &&
+	    srcRect->right <= rs->pixMap.bounds.right && srcRect->bottom <= rs->pixMap.bounds.bottom &&
+	    dstRect->left >= d->pixMap.bounds.left && dstRect->top >= d->pixMap.bounds.top &&
+	    dstRect->right <= d->pixMap.bounds.right && dstRect->bottom <= d->pixMap.bounds.bottom &&
+	    qd_raster_copy(d->pixels,d->length,d->rowBytes,
+		dstRect->left-d->pixMap.bounds.left,dstRect->top-d->pixMap.bounds.top,
+		rs->pixels,rs->length,rs->rowBytes,
+		srcRect->left-rs->pixMap.bounds.left,srcRect->top-rs->pixMap.bounds.top,
+		raw ? 1 : 4,sw,sh)) {
+		rs->changed = true;
+		d->changed = true;
+		free(tmp);
+		return;
+	}
 	for (int y = 0; y < dh; y++)
 		for (int x = 0; x < dw; x++) {
 			int dx = dstRect->left + x, dy = dstRect->top + y;
