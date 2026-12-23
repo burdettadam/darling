@@ -31,19 +31,40 @@ case "$native" in /root/darling-native-cli.????????) ;; *) exit 1 ;; esac
 # This disposable qualification intentionally removes the unselected generation
 # after retaining receipts. Never put a pointer to this temporary store.
 trap 'sudo -n rm -rf -- "$native"' EXIT
-sudo -n install -d -o 0 -g 0 -m 0700 "$native/program" "$native/stage" "$native/store"
+sudo -n install -d -o 0 -g 0 -m 0700 "$native/program" "$native/stage" "$native/store" "$native/installed"
 for relative in tools/install/complete-image-envelope.py tools/install/publish-image-generation.py cmake/guest-metadata-payloads.py; do
     sudo -n install -D -o 0 -g 0 -m 0444 "$relative" "$native/program/$relative"
     git show "$GITHUB_SHA:$relative" | sudo -n cmp - "$native/program/$relative"
 done
 sudo -n install -o 0 -g 0 -m 0400 "$plan" "$native/plan.json"
 sudo -n cmp "$plan" "$native/plan.json"
+# Do not promote the shared hosted /usr ancestry to a trusted hierarchy.
+# Reinstall the same completed build into a newly created private root-owned
+# DESTDIR; CMake still uses /usr as its configured logical install prefix.
+# No source files are copied from the unprotected live installation.
+if ! sudo -n timeout -s KILL 300 /bin/bash -c \
+    'umask 022; exec env DESTDIR="$1" CMAKE_INSTALL_MODE=COPY /usr/bin/cmake --install "$2"' \
+    _ "$native/installed" "$work/darling-build" >"$work/logs/native-cli-install.log" 2>&1; then
+    tail -n 90 "$work/logs/native-cli-install.log"
+    exit 1
+fi
+prefix="$native/installed/usr"
+# Cross-check the complete catalogs and recorded payloads against the matched
+# ordinary integration install. These observations are consistency checks, not
+# trust inputs: the production envelope separately verifies every installed
+# byte and protected ancestor of the independent installation.
+for manifest in generation.manifest payloads.manifest; do
+    direct=$(sha256sum "/usr/share/darling/guest-metadata/$manifest")
+    staged=$(sudo -n sha256sum "$prefix/share/darling/guest-metadata/$manifest")
+    [[ "${direct%% *}" == "${staged%% *}" ]]
+    printf 'Matched native CLI %s sha256=%s\n' "$manifest" "${direct%% *}"
+done
 staging_id=$(python3 -I -B -c 'import secrets; print(secrets.token_hex(16))')
 envelope="$work/logs/native-cli-envelope.json"
 status=0
 sudo -n timeout -s KILL 900 /usr/bin/python3 -I -B \
     "$native/program/tools/install/complete-image-envelope.py" \
-    --native-installed-prefix /usr --staging "$native/stage" \
+    --native-installed-prefix "$prefix" --staging "$native/stage" \
     --declarations "$native/plan.json" --staging-id "$staging_id" >"$envelope" || status=$?
 cat "$envelope"
 [[ "$status" == 0 ]]

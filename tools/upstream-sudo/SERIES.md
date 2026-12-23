@@ -607,3 +607,95 @@ guest fixtures. It refuses missing or incomplete coverage rather than
 inferring guest metadata. A successful unselected publication is an
 independent milestone only; it neither activates protected legacy stat
 nor qualifies writable ownership, guest set-ID, PAM or delivery.
+
+
+[Integration run 310](https://github.com/burdettadam/darling/actions/runs/51419444504)
+generated the actual six-catalog CLI plan successfully. Of 12,696 physical
+entries, 12,694 were declared; the two gaps were the newly selected native
+Accelerate and DMG probe libraries in `lib/`. No missing declared path,
+ancestor, type, symlink target, external hard link, alias partition or native
+staging writable blocker was observed. Indexed single-object, copied-up and
+hard-linked persistence passed again; account metadata and restricted PAM
+entry remained unqualified. This checkpoint authors both native ELF adapter
+files in the same `core_native` component as their install rules, with explicit
+guest 0:0/0644 and matching native install mode. Independent CMake packaging
+controls exercise both together, each alone, component filtering and standalone
+builds without a metadata catalog. The actual CLI must still be staged and
+published. Its private account database and non-public/partial-execute
+metadata must not be made public to satisfy the legacy projection gate.
+
+Fast run 267 passed all 43 standalone recipe tests, the three native-adapter
+packaging controls (both selected, independently selected, standalone), and the
+previous native envelope and coverage controls. Full run 312 independently
+qualifies the two-adapter fix against an actual CLI installation.
+
+### Public projection compatibility and private partition investigation
+
+The installed-image observation in run 310 reported 275 native public-mode
+mismatches, with many framework binaries in its sample. Both framework install
+helpers now explicitly install the binary as 0755, matching the pre-existing
+guest declaration while leaving data resources, private declarations, and
+ownership intact. The actual component fixture checks both native modes and
+authored modes for regular and separated framework binaries.
+
+The coverage report now distinguishes direct non-public declarations from their
+lexically protected descendants, identifies topmost restricted roots and any
+cross-partition authored alias group, and groups mismatches of the remaining
+public candidates by authored/native mode and object type. This is a diagnostic
+for designing separate private-data mediation; it does not authorize a partial
+public lower, expose private account records or relax the current complete
+projection verifier. The actual full CLI must requalify these changes.
+
+Fast run 268 confirmed 13 framework resource/mode checks, 12 coverage checks,
+all three native-adapter install tests, the native envelope controls and all
+43 standalone recipe tests.
+
+### Record-store exact byte continuity
+
+The server record component now retains the validated active native stamp and
+canonical checksum for the open session, verifies exact active bytes before
+replacing them, verifies the authored candidate bytes before rename and after
+directory sync, and withholds the active observation on indeterminate
+post-rename failure until explicit reopen. A valid alternate checksum in the
+same inode, or in the pending object before its first metadata observation,
+cannot silently replace the retained expected record. The record encoding and
+ownership model are unchanged. Local independent controls passed 109/109
+record, 2/2 account, 1/1 resume, 188/188 actual-native authority and 30/30
+path-bound checks. This is bounded continuity, not protection from the same
+ordinary native owner after reopen. The root-isolated writer, authenticated
+request ownership and production connection remain separate prerequisites.
+
+### Matched private native installation
+
+[Full run 312](https://github.com/burdettadam/darling/actions/runs/51432155644)
+confirmed exact complete authored namespace coverage: 12,696/12,696 paths,
+no graph/alias differences and no writable staging object other than the
+explicitly permitted empty sticky leaves. Native publication refused an
+unprotected ancestor in the shared hosted installation. The private native
+publication gate now independently installs the exact same completed CLI
+build under a fresh native-root-owned DESTDIR, using its existing logical /usr
+prefix and a controlled umask. It compares both generation and payload manifest
+hashes with the live integration install, then rechecks the entire independent
+installation and its protected ancestry through the existing envelope and
+publisher. It never chmods/chowns shared /usr or promotes a copy from the
+unprotected install. Directory refusals identify the offending physical
+ancestor and mode. The protected root fixture includes a writable-ancestor
+negative control. This still requires a real hosted full run.
+
+Indexed single-object and hard-link ownership persistence passed again on
+run 312; ten guest metadata rows continued to report the wrong native IDs,
+and PAM entry was refused at the protected execution boundary. The successful
+coverage observation does not qualify either guest-private access or activation.
+
+### Independent writable ownership storage
+
+The root-controlled record writer candidate is now a separate least-privilege
+native identity with a private writer-owned directory, explicit namespace pins,
+no capabilities, no supplementary groups, no-new-privileges, and nondumpable
+state. The storage wrapper validates ancestry and retained directory identity
+before and after operations; post-rename failure poisons the open session.
+The existing record format and fault handling are reused. The ordinary guest
+cannot open the writer storage; a disposable public runner tests actual seed
+and reopen under a distinct numeric identity, without creating host accounts.
+This is not a production writer provisioning or authenticated request channel,
+and restricted execution, PAM, and protected guest ownership remain gated.

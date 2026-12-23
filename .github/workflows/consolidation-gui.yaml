@@ -69,19 +69,29 @@ jobs:
             InstalledLibraryMetadata.test_complete_private_library_fixture_requires_exact_namespace \
             InstalledLibraryMetadata.test_missing_optional_tasn1_does_not_install_or_declare_a_wrapper
       - name: Build and install both guest architectures
+        id: guest_build
         run: |
           set -euo pipefail
           cmake --build "$RUNNER_TEMP/consolidation-gui-build" --parallel 4 -- -k 5 >"$RUNNER_TEMP/build.log" 2>&1 || { grep -E "FAILED:|error:|undefined symbols" "$RUNNER_TEMP/build.log" | tail -50; exit 1; }
           sudo cmake --install "$RUNNER_TEMP/consolidation-gui-build" --verbose >"$RUNNER_TEMP/install.log" || { tail -50 "$RUNNER_TEMP/install.log"; exit 1; }
-      - name: Run actual guest framework and D-Bus contracts
+      - name: Qualify x86_64 graphical, media, native adapters and D-Bus
         env:
-          DPREFIX: ${{ runner.temp }}/consolidation-gui-prefix
+          DPREFIX: ${{ runner.temp }}/consolidation-gui-prefix-x86_64
         run: |
           set -euo pipefail
-          xvfb-run -a -s "-screen 0 1280x1024x24" bash tools/consolidation/run-guest-tests.sh "$RUNNER_TEMP/consolidation-gui-build"
-      - name: Stop the disposable guest
-        if: always()
+          xvfb-run -a -s "-screen 0 1280x1024x24" bash tools/consolidation/run-guest-tests.sh "$RUNNER_TEMP/consolidation-gui-build" runtime x86_64
+      - name: Qualify i386 ordinary admission and classic APIs
+        if: always() && steps.guest_build.outcome == 'success'
         env:
-          DPREFIX: ${{ runner.temp }}/consolidation-gui-prefix
+          DPREFIX: ${{ runner.temp }}/consolidation-gui-prefix-i386
         run: |
-          if command -v darling >/dev/null; then timeout -s KILL 30 darling shutdown || true; fi
+          set -euo pipefail
+          xvfb-run -a -s "-screen 0 1280x1024x24" bash tools/consolidation/run-guest-tests.sh "$RUNNER_TEMP/consolidation-gui-build" runtime i386
+      - name: Stop both disposable guests
+        if: always()
+        run: |
+          if command -v darling >/dev/null; then
+            for arch in x86_64 i386; do
+              DPREFIX="$RUNNER_TEMP/consolidation-gui-prefix-$arch" timeout -s KILL 30 darling shutdown || true
+            done
+          fi

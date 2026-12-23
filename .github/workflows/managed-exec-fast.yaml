@@ -70,6 +70,8 @@ jobs:
           sh src/external/darlingserver/tests/run-startup-directories.sh
           python3 -I -B tests/image-coverage.py
           python3 -I -B tests/native-prefix-envelope.py
+          python3 -I -B tests/native-backend-declarations.py
+          python3 -I -B tests/framework-resource-metadata.py
           # Independent persistent-record and execution-lifecycle host controls.
           sh src/external/darlingserver/tests/run-filesystem-records.sh
           sh src/external/darlingserver/tests/run-guest-metadata.sh c++ cmake native
@@ -135,7 +137,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git submodule update --init --depth 1 -- src/external/darlingserver
           sh src/external/darlingserver/tests/run-filesystem-authority.sh
-          echo "Ordinary native record and authority tests. No protected writer or guest authorization." >> "$GITHUB_STEP_SUMMARY"
+          bash src/external/darlingserver/tests/run-protected-writer-store.sh
+          echo "Ordinary record authority and separate native writer storage controls. No production writer channel or guest authorization." >> "$GITHUB_STEP_SUMMARY"
 
   native-prefix-envelope:
     if: >-
