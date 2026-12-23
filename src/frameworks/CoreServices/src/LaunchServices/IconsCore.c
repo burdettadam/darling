@@ -34,6 +34,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#include "../../../../include/darling/icns_container.h"
 
 struct OpaqueIconRef {
 	SInt32 owners;
@@ -137,15 +138,8 @@ static IconRef typeRef(OSType type)
 // The icns data of at most the size, or NULL when it is not a valid icon family
 static CFDataRef familyData(const void *p, size_t available)
 {
-	if (!p || available < 8)
-		return NULL;
-	const uint8_t *b = (const uint8_t *) p;
-	if (memcmp(b, "icns", 4) != 0)
-		return NULL;
-	uint32_t total = ((uint32_t) b[4] << 24) | ((uint32_t) b[5] << 16) | ((uint32_t) b[6] << 8) | b[7];
-	if (total < 8 || total > available)
-		return NULL;
-	return CFDataCreate(NULL, b, total);
+	size_t total = darling_icns_family_size(p, available);
+	return total ? CFDataCreate(NULL, p, total) : NULL;
 }
 
 static CFDataRef familyOfHandle(IconFamilyHandle h)
