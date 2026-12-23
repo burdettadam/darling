@@ -318,6 +318,26 @@ stages=(fetch cctools gcc-stage1 sysroot gcc-final normalise)
 main() {
 	local stage known
 	[[ $# -gt 0 ]] || die "usage: build.sh STAGE... (stages: ${stages[*]}) or build.sh sysroot-submodules"
+	# The full integration caller needs only the host assembler for its CFM
+	# contracts. Explicitly scope this opt-in to that disposable CI build;
+	# the ordinary cross-toolchain stages must never be silently shortened.
+	case "${CI_FULL_PPC_ASSEMBLER_ONLY:-false}" in
+		false) ;;
+		true)
+			[[ $# -eq 1 && $1 == cctools &&
+			   ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted &&
+			   ${GITHUB_REPOSITORY:-} == burdettadam/darling &&
+			   ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec &&
+			   -n ${SUDO_DARLING_EXPERIMENT:-} &&
+			   $PREFIX == "$SUDO_DARLING_EXPERIMENT/ppc-tools" &&
+			   $WORK == "$SUDO_DARLING_EXPERIMENT/ppc-work" ]] ||
+				die "assembler-only CI selector requires the isolated full integration caller"
+			check_settings
+			echo "CI_FULL_PPC_ASSEMBLER_ONLY=true"
+			stage_cctools_assembler
+			return ;;
+		*) die "invalid CI_FULL_PPC_ASSEMBLER_ONLY selector" ;;
+	esac
 	if [[ $1 == cctools-assembler ]]; then
 		[[ $# -eq 1 ]] || die "cctools-assembler takes no other stage"
 		check_settings
