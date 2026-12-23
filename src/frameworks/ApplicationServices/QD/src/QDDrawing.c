@@ -436,6 +436,48 @@ static Boolean region_as_rect(RgnHandle rgn, Rect *out)
 	return true;
 }
 
+// pixman_fill operates on native 8/16/32-bit pixel words. Only use it
+// for aligned, whole-byte rows on little-endian guests; all legacy pattern
+// and unsupported-layout semantics stay on the existing path.
+#if !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+#include <dlfcn.h>
+#include <pthread.h>
+#include <limits.h>
+static pthread_once_t fillPixmanOnce = PTHREAD_ONCE_INIT;
+static int (*fillPixman)(uint32_t*, int, int, int, int, int, int, uint32_t);
+static void bindFillPixman(void)
+{
+	void *lib = dlopen("/usr/lib/native/libqd_pixman.dylib", RTLD_LOCAL | RTLD_NOW);
+	if (!lib) return;
+	int (*available)(void) = (int (*)(void))dlsym(lib, "darling_pixman_available");
+	if (!available || !available()) { dlclose(lib); return; }
+	*(void **)&fillPixman = dlsym(lib, "pixman_fill");
+	if (!fillPixman) dlclose(lib);
+}
+
+static Boolean fill_native_rows(struct QDPort *p, const Rect *part, const uint8_t pixel[4], unsigned bytes)
+{
+	if ((bytes != 1 && bytes != 2 && bytes != 4) ||
+	    ((uintptr_t)p->pixels & 3) || !p->rowBytes || (p->rowBytes & 3) ||
+	    p->rowBytes / 4 > INT_MAX)
+		return false;
+	int x = part->left - p->pixMap.bounds.left, y = part->top - p->pixMap.bounds.top;
+	int w = part->right - part->left, h = part->bottom - part->top;
+	if (x < 0 || y < 0 || w <= 0 || h <= 0 ||
+	    (size_t)(x + w) * bytes > p->rowBytes ||
+	    (size_t)(y + h) > p->length / p->rowBytes)
+		return false;
+	pthread_once(&fillPixmanOnce, bindFillPixman);
+	if (!fillPixman) return false;
+	uint32_t word = 0;
+	memcpy(&word, pixel, bytes);
+	if (!fillPixman((uint32_t*)p->pixels, (int)(p->rowBytes / 4), bytes * 8, x, y, w, h, word))
+		return false;
+	p->changed = true;
+	return true;
+}
+#endif
+
 // A fill with a solid pattern (every row all ones or all zeros) that copies the pattern, in a port whose pixels are whole bytes and whose
 // visible and clip regions are rectangles: the pixel value is worked out once and written along each row. The same pixels as the
 // per-pixel path below gives (that path is also the one for patterns, other modes, pixel patterns and regions of several rectangles).
@@ -466,6 +508,10 @@ static Boolean fill_solid_rows(struct QDPort *p, const Rect *area, const QDPatte
 		bit = !bit;
 	uint8_t pixel[4];
 	store(p, pixel, 0, bit ? fg : bg);
+#if !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+	if (fill_native_rows(p, &part, pixel, bytes))
+		return true;
+#endif
 	int shift;
 	uint8_t *row = pixel_at(p, part.left, part.top, &shift);
 	if (row == NULL)
