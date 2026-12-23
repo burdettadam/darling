@@ -664,3 +664,25 @@ record, 2/2 account, 1/1 resume, 188/188 actual-native authority and 30/30
 path-bound checks. This is bounded continuity, not protection from the same
 ordinary native owner after reopen. The root-isolated writer, authenticated
 request ownership and production connection remain separate prerequisites.
+
+### Matched private native installation
+
+[Full run 312](https://github.com/burdettadam/darling/actions/runs/51432155644)
+confirmed exact complete authored namespace coverage: 12,696/12,696 paths,
+no graph/alias differences and no writable staging object other than the
+explicitly permitted empty sticky leaves. Native publication refused an
+unprotected ancestor in the shared hosted installation. The private native
+publication gate now independently installs the exact same completed CLI
+build under a fresh native-root-owned DESTDIR, using its existing logical /usr
+prefix and a controlled umask. It compares both generation and payload manifest
+hashes with the live integration install, then rechecks the entire independent
+installation and its protected ancestry through the existing envelope and
+publisher. It never chmods/chowns shared /usr or promotes a copy from the
+unprotected install. Directory refusals identify the offending physical
+ancestor and mode. The protected root fixture includes a writable-ancestor
+negative control. This still requires a real hosted full run.
+
+Indexed single-object and hard-link ownership persistence passed again on
+run 312; ten guest metadata rows continued to report the wrong native IDs,
+and PAM entry was refused at the protected execution boundary. The successful
+coverage observation does not qualify either guest-private access or activation.

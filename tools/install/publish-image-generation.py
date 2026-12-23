@@ -259,10 +259,13 @@ class BoundDirectory:
         return self.descriptors[-1]
 
     def protect(self):
-        for fd in self.descriptors:
+        for index, fd in enumerate(self.descriptors):
             value = os.fstat(fd)
+            component = '/' + '/'.join(self.parts[:index])
             require(value.st_uid == 0 and value.st_gid == 0 and not value.st_mode & 0o022,
-                    'native-root directory hierarchy is not protected')
+                    'native-root directory hierarchy is not protected: ' + repr(component) +
+                    ' (uid=%d gid=%d mode=%04o)' %
+                    (value.st_uid, value.st_gid, stat.S_IMODE(value.st_mode)))
             if native_mount(fd)['filesystem_magic'] != 0xef53:
                 raise Unavailable('native-root protection is scoped to non-ID-mapped ext-family filesystems')
 

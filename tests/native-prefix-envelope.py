@@ -153,6 +153,16 @@ def native_fixture(work):
     with contract.BoundDirectory(work, trusted=True, private=True) as checked:
         require(not os.listdir(checked.fd), 'new empty protected fixture root')
     fixture = Fixture(work)
+    ancestor = fixture.prefix / 'libexec'
+    original = stat.S_IMODE(ancestor.stat().st_mode)
+    ancestor.chmod(0o775)
+    rejected = fixture.new_stage('writable-ancestor')
+    code, result = fixture.run_envelope(rejected, native=True)
+    require(code != 0 and 'directory hierarchy is not protected' in result.get('reason', '') and
+            str(ancestor) in result['reason'] and 'mode=0775' in result['reason'] and
+            not result['native_installed_prefix_checked'] and not list(rejected.iterdir()),
+            'writable native ancestor identified and refused before staging')
+    ancestor.chmod(original)
     for name, target in [('writable-directory', fixture.tree / 'bin'), ('writable-file', fixture.tool)]:
         original = stat.S_IMODE(target.stat().st_mode)
         target.chmod(original | 0o022)
