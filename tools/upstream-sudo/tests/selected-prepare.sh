@@ -59,6 +59,7 @@ for role in core server host vm; do
     [[ $(grep -c '^fetch update$' "$TRACE") == 1 ]]
     if grep -q 'install git-lfs' "$TRACE"; then exit 1; fi
     if [[ "$role" == vm ]]; then grep -qx kvm "$TRACE"; grep -q '^rustup toolchain install 1.100.1' "$TRACE"; fi
+    if [[ "$role" == server ]]; then grep -q "^rustup toolchain install 1.100.1" "$TRACE"; grep -q "qemu-system-x86 qemu-utils" "$TRACE"; fi
     if [[ "$role" == host ]]; then grep -q 'ccache ninja-build' "$TRACE"; fi
     if [[ "$role" == core ]]; then grep -q 'ninja-build ccache' "$TRACE"; fi
 done

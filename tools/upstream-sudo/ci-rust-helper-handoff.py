@@ -20,14 +20,19 @@ require = api.require
 NAMES = ("composefs-probe", api.MOUNT_HELPER)
 HEADER_MAX = 2 * 1024 * 1024
 
-def identity(work):
+def identity(work, *, vm_work=False):
     require(os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and os.getuid() != 0 and
             os.environ.get("GITHUB_REPOSITORY") == api.REPOSITORY, "ordinary hosted runner required")
     sha = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     run, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
     require(sha == os.environ["GITHUB_SHA"] and re.fullmatch("[0-9]+", run) and
             re.fullmatch("[0-9]+", attempt), "source/attempt differs")
-    require(work == Path(os.environ["RUNNER_TEMP"]) / f"rust-helpers-{run}-{attempt}" and
+    if vm_work:
+        require((os.environ.get("GITHUB_REF"), os.environ.get("GITHUB_WORKFLOW")) in
+                ((api.COMBINED_HANDOFF_REF, api.COMBINED_HANDOFF_WORKFLOW),
+                 (api.MANAGED_EXEC_REF, api.MANAGED_EXEC_WORKFLOW)), "invalid selected helper cohort")
+    prefix = "composefs-vm" if vm_work else "rust-helpers"
+    require(work == Path(os.environ["RUNNER_TEMP"]) / f"{prefix}-{run}-{attempt}" and
             work.resolve() == work, "invalid helper work root")
     return {"sha": sha, "run": run, "attempt": attempt, "work": str(work)}
 
@@ -132,26 +137,33 @@ def produce(work, archive, bound):
     pack(work, archive, header, raw)
     print(f"CI_RUST_HELPER archive_bytes={archive.stat().st_size}", flush=True)
 
-def restore(work, archive, bound):
+def restore(work, archive, bound, *, commands=None, crate_origin=None, expected_compilers=None):
+    start_restore = time.monotonic()
     header, raw = unpack(archive, bound)
     before, toolset = sources(), tools()
     require(header["sources"] == before,
             "helper source fields differ: " + ", ".join(different_fields(header["sources"], before)))
+    require(expected_compilers is None or expected_compilers == toolset["rust"], "VM compiler identity differs")
+    commands = commands if commands is not None else api.shared.Commands(work)
     mismatch = different_fields(header["tools"], toolset)
     if mismatch:
         # Never use bytes compiled with a different relevant toolchain. Build
         # locally, report this separately from a successful reuse benchmark.
         print("CI_RUST_HELPER fresh_fallback=tool_mismatch fields=" + ",".join(mismatch), flush=True)
-        commands = api.shared.Commands(work)
         start = time.monotonic()
-        api.compile_probe(ROOT, work, commands, toolset, work / "authority-consumer")
+        build, digest = api.compile_probe(ROOT, work, commands, toolset, work / "authority-consumer",
+                                         crate_origin=crate_origin)
         require(sources() == before and tools() == toolset, "fallback inputs changed")
         print(f"CI_RUST_HELPER fallback_build_seconds={time.monotonic()-start:.3f}", flush=True)
-        return
-    commands = api.shared.Commands(work)
+        return build, digest, False
     link, static = link_inputs(commands)
-    require(header["static_inputs"] == static,
-            "static system archive fields differ: " + ", ".join(different_fields(header["static_inputs"], static)))
+    if header["static_inputs"] != static:
+        print("CI_RUST_HELPER fresh_fallback=static_mismatch fields=" +
+              ",".join(different_fields(header["static_inputs"], static)), flush=True)
+        build, digest = api.compile_probe(ROOT, work, commands, toolset, work / "authority-consumer",
+                                         crate_origin=crate_origin)
+        require(sources() == before and tools() == toolset, "fallback inputs changed")
+        return build, digest, False
     build = header["build"]
     manifest = ROOT / api.MODULE / "probe/Cargo.toml"
     directory, patch, receipt = api.dependency.stage(HERE / "composefs-backing", work, commands)
@@ -159,6 +171,8 @@ def restore(work, archive, bound):
     cargo, rustc = (toolset["rust"][name]["path"] for name in ("cargo", "rustc"))
     environment = ["/usr/bin/env", "CARGO_HOME=" + str(work / "cargo-home"),
                    "CARGO_TARGET_DIR=" + str(work / "cargo-target"), "RUSTC=" + rustc]
+    if crate_origin is not None:
+        api.seed_locked_crates(manifest.parent / "Cargo.lock", crate_origin, work / "cargo-home")
     _, metadata, _ = commands.run("independently resolve locked Rust dependency graph", environment +
         [cargo, "metadata", "--locked", "--format-version", "1", "--manifest-path", str(manifest),
          "--config", str(config)], 180)
@@ -178,15 +192,22 @@ def restore(work, archive, bound):
             output.write(data)
         (work / name).chmod(0o555)
     print("CI_RUST_HELPER source/tool/lock/static-link/ELF proof passed", flush=True)
+    print(f"CI_RUST_HELPER verified_restore_seconds={time.monotonic()-start_restore:.3f}", flush=True)
+    return build, api.sha256(raw[NAMES[0]]), True
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("produce", "restore"))
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--vm-work", action="store_true")
     a = parser.parse_args()
-    bound = identity(a.work)
-    a.work.mkdir(mode=0o700)
+    bound = identity(a.work, vm_work=a.vm_work)
+    if a.vm_work:
+        require(a.mode == "produce" and a.work.is_dir() and
+                a.work.stat().st_uid == os.getuid(), "VM work must be the existing ordinary producer root")
+    else:
+        a.work.mkdir(mode=0o700)
     start = time.monotonic()
     (produce if a.mode == "produce" else restore)(a.work, a.archive, bound)
     print(f"CI_RUST_HELPER {a.mode}_seconds={time.monotonic()-start:.3f}", flush=True)
