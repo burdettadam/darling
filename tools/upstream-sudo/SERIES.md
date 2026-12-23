@@ -699,3 +699,29 @@ cannot open the writer storage; a disposable public runner tests actual seed
 and reopen under a distinct numeric identity, without creating host accounts.
 This is not a production writer provisioning or authenticated request channel,
 and restricted execution, PAM, and protected guest ownership remain gated.
+
+[Fast run 270](https://github.com/burdettadam/darling/actions/runs/51444132583)
+passed native-prefix envelope and sudo host qualification on f061403.
+[Fast run 271](https://github.com/burdettadam/darling/actions/runs/51445319106)
+passed the isolated native writer and ordinary record authority controls on
+2e22f65: an independent writer process reloaded the persisted owner, published
+a new sequence, denied a competing writer, and the guest native UID had no
+read or modify access. That qualifies the independent backing boundary only.
+The next production work is to provision the dedicated writer from trusted
+startup, authenticate requests against a retained supervisor process lifetime,
+and connect validated graph operations without giving the guest a writer FD.
+Old Mach task rights/exception observers, guest tracer exclusion, authoritative
+native descriptor disposition and credential commit must be qualified separately
+before changing either ordinary-only execution gate. Full run 315 on f061403
+is still running; require full acceptance on this writer-pinned candidate too.
+
+### Consolidation staging: selected replacement capture preflight
+
+Selected startup replacement now rejects a non-native-x86_64 target, missing
+capture authority, or invalid retained lifetime descriptor under both lock
+acquisitions, before publishing the attempt or retiring the predecessor image.
+The capture admission matrix passed 16 cases in a standalone C++17 UBSan host
+run. This is a prerequisite and not a new supported managed architecture;
+legacy credential policy, selected startup validation, and the existing late
+capture checks remain intact. The managed i386 and restricted credentials
+remain blocked pending real guest qualification.
