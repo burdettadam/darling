@@ -753,3 +753,27 @@ construction controls passed 40/40 and extracted execution-attempt controls
 passed 299/299. This establishes candidate exclusion, not previous-task
 rights retirement, authoritative native std slot disposition, or restricted
 credential activation. Both ordinary-only admission guards remain enforced.
+
+
+### Actual CLI envelope receipt and host regression
+
+[Full run 318](https://github.com/burdettadam/darling/actions/runs/51445679459)
+built and installed the complete CLI and passed the unchanged upstream sudo
+recipe. Host CTest passed 374/375; the sole failing declaration test still
+expected the obsolete native separated-framework mode 0644. The corrected
+fixture checks actual native 0755, explicitly changes only its disposable
+fixture to 0644, and verifies the authored guest mode is still 0755.
+
+The independent protected DESTDIR installation again matched both manifest
+digests and the complete 12,696-entry catalog. The envelope was successfully
+written and atomically renamed into staging, with no generation selected or
+runtime admission. Its receipt was rejected because qualification incorrectly
+required publication_attempted=false even on successful staging rename. The
+shared receipt checker now requires the completed staging state, exact
+staging ID, manifest digests and count, then independently checks the root
+generation publisher receipt. Ordinary fixtures exercise positive and
+negative receipt controls; the root fixture separately qualifies actual
+publication. This is not production selection or protected writable startup.
+Run 318 still failed the guest privileged set-ID, direct sudo, and PAM
+contracts; ordinary direct sudo reports effective UID not zero. No admission
+guard or runtime activation claim has changed.

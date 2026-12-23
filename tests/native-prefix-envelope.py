@@ -19,6 +19,9 @@ spec = importlib.util.spec_from_file_location('prefix_envelope', ENVELOPE)
 envelope = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(envelope)
 contract = envelope.contract
+validator_spec = importlib.util.spec_from_file_location('native_cli_receipt', ROOT / 'tools/install/native-cli-receipt.py')
+validator = importlib.util.module_from_spec(validator_spec)
+validator_spec.loader.exec_module(validator)
 STAGING_ID = 'ab' * 16
 
 
@@ -116,6 +119,20 @@ class Ordinary(unittest.TestCase):
             self.assertEqual(result['status'], 'completed-unadmitted')
             self.assertFalse(result['native_installed_prefix_checked'] or result['native_root_protection_observed'])
             self.assertFalse(result['runtime_admitted'])
+            self.assertTrue(result['publication_attempted'] and result['envelope_written'])
+            # Ordinary staging is never a native input. The real receipt
+            # also exercises the staging rename field that run 315 rejected.
+            args = (STAGING_ID, digest((fixture.metadata / 'generation.manifest').read_bytes()),
+                    digest((fixture.metadata / 'payloads.manifest').read_bytes()), 5)
+            with self.assertRaises(ValueError):
+                validator.validate_envelope(result, *args)
+            synthetic = dict(result, native_installed_prefix_checked=True)
+            validator.validate_envelope(synthetic, *args)
+            for field, invalid in [('publication_attempted', False), ('envelope_written', False),
+                                   ('runtime_admitted', True), ('native_root_protection_observed', True),
+                                   ('staging_id', '00' * 16), ('entry_count', 6)]:
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    validator.validate_envelope(dict(synthetic, **{field: invalid}), *args)
             tool = stage / 'tree/bin/tool'
             self.assertNotEqual(tool.stat().st_ino, fixture.tool.stat().st_ino)
             self.assertEqual(tool.stat().st_ino, (stage / 'tree/bin/alias').stat().st_ino)
@@ -200,8 +217,11 @@ def native_fixture(work):
     code, result = fixture.run_envelope(stage, native=True)
     require(code == 0 and result['completed'] and result['native_installed_prefix_checked'],
             'real protected installed prefix copied into complete stage')
+    validator.validate_envelope(result, STAGING_ID,
+                                digest((fixture.metadata / 'generation.manifest').read_bytes()),
+                                digest((fixture.metadata / 'payloads.manifest').read_bytes()), 5)
     require(not result['runtime_admitted'] and not result['selected'] and not result['native_root_protection_observed'],
-            'completed input is not publication, selection or guest authority')
+            'completed input is not generation publication, selection or guest authority')
     tool = stage / 'tree/bin/tool'
     require(tool.stat().st_ino != fixture.tool.stat().st_ino and
             tool.stat().st_ino == (stage / 'tree/bin/alias').stat().st_ino and
@@ -214,6 +234,7 @@ def native_fixture(work):
     require(code == 0 and published['published'] and published['native_root_protection_observed'] and
             not published['runtime_admitted'] and not published['selected'],
             'unchanged production publisher accepts the native stage without activation')
+    validator.validate_publication(published, STAGING_ID, 5)
     generation = store / published['generation_name']
     data = generation / 'tree/bin/tool'
     require(data.read_bytes() == original_bytes and stat.S_IMODE(data.stat().st_mode) == 0o600 and

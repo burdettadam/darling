@@ -164,11 +164,12 @@ jobs:
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 -I -B tests/native-prefix-envelope.py
+          python3 -I -B tests/guest-metadata-declarations.py GuestMetadataDeclarations.test_separated_framework_uses_explicit_guest_mode_independent_of_native_file_mode
           native=$(sudo -n mktemp -d /root/darling-native-prefix.XXXXXXXX)
           case "$native" in /root/darling-native-prefix.????????) ;; *) exit 1 ;; esac
           trap 'sudo -n rm -rf -- "$native"' EXIT
           sudo -n install -d -o 0 -g 0 -m 0700 "$native/fixture" "$native/program"
-          for relative in tools/install/complete-image-envelope.py tools/install/publish-image-generation.py cmake/guest-metadata-payloads.py tests/native-prefix-envelope.py; do
+          for relative in tools/install/complete-image-envelope.py tools/install/publish-image-generation.py tools/install/native-cli-receipt.py cmake/guest-metadata-payloads.py tests/native-prefix-envelope.py; do
             sudo -n install -D -o 0 -g 0 -m 0444 "$relative" "$native/program/$relative"
             git show "$GITHUB_SHA:$relative" | sudo -n cmp - "$native/program/$relative"
           done
