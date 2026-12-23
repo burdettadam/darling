@@ -623,3 +623,25 @@ controls exercise both together, each alone, component filtering and standalone
 builds without a metadata catalog. The actual CLI must still be staged and
 published. Its private account database and non-public/partial-execute
 metadata must not be made public to satisfy the legacy projection gate.
+
+Fast run 267 passed all 43 standalone recipe tests, the three native-adapter
+packaging controls (both selected, independently selected, standalone), and the
+previous native envelope and coverage controls. Full run 312 independently
+qualifies the two-adapter fix against an actual CLI installation.
+
+### Public projection compatibility and private partition investigation
+
+The installed-image observation in run 310 reported 275 native public-mode
+mismatches, with many framework binaries in its sample. Both framework install
+helpers now explicitly install the binary as 0755, matching the pre-existing
+guest declaration while leaving data resources, private declarations, and
+ownership intact. The actual component fixture checks both native modes and
+authored modes for regular and separated framework binaries.
+
+The coverage report now distinguishes direct non-public declarations from their
+lexically protected descendants, identifies topmost restricted roots and any
+cross-partition authored alias group, and groups mismatches of the remaining
+public candidates by authored/native mode and object type. This is a diagnostic
+for designing separate private-data mediation; it does not authorize a partial
+public lower, expose private account records or relax the current complete
+projection verifier. The actual full CLI must requalify these changes.

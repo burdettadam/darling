@@ -78,6 +78,9 @@ class FrameworkResourceMetadata(unittest.TestCase):
                 destination = self.fixture.install(project, component)
                 entries = self.fixture.assert_declared_objects(destination, component)
                 base = f'System/Library/{area}/{framework}.framework/Versions/{version}/Resources'
+                binary = base.rsplit('/', 1)[0] + '/' + framework
+                self.entry(entries, binary, 'file', '0755')
+                self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / binary).stat().st_mode), 0o755)
                 for suffix in ('shared', 'shared/deep'):
                     self.entry(entries, base + '/' + suffix, 'directory', '0755')
                     native = (destination / 'libexec/darling' / base / suffix).lstat()
@@ -158,6 +161,7 @@ class FrameworkResourceMetadata(unittest.TestCase):
         base = 'System/iOSSupport/System/Library/PrivateFrameworks/Older.framework'
         self.assertEqual(len(entries), 6)
         self.entry(entries, base + '/Versions/C/Older_C', 'file', '0755')
+        self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / base / 'Versions/C/Older_C').stat().st_mode), 0o755)
         self.entry(entries, base + '/Versions/C/Resources/nested', 'directory', '0755')
         self.entry(entries, base + '/Versions/C/Resources/nested/data', 'file', '0644')
         self.entry(entries, base + '/Versions/C/Resources/nested/link', 'symlink', '0777', target='../literal')
@@ -321,3 +325,4 @@ class FrameworkResourceMetadata(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

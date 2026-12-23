@@ -71,6 +71,7 @@ jobs:
           python3 -I -B tests/image-coverage.py
           python3 -I -B tests/native-prefix-envelope.py
           python3 -I -B tests/native-backend-declarations.py
+          python3 -I -B tests/framework-resource-metadata.py
           # Independent persistent-record and execution-lifecycle host controls.
           sh src/external/darlingserver/tests/run-filesystem-records.sh
           sh src/external/darlingserver/tests/run-guest-metadata.sh c++ cmake native

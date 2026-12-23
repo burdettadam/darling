@@ -216,7 +216,11 @@ function(add_framework name)
 
 	add_swift_dylib_map(${my_name})
 
-	install(TARGETS ${my_name} DESTINATION "libexec/darling${root_dir}/${name}.framework/Versions/${FRAMEWORK_VERSION}/" ${EXCLUDE_FROM_ALL_ARG})
+	# Framework binaries already author 0755. Match that policy at the
+	# install boundary rather than inheriting CMake's shared-library mode.
+	install(TARGETS ${my_name} DESTINATION "libexec/darling${root_dir}/${name}.framework/Versions/${FRAMEWORK_VERSION}/"
+		PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+		${EXCLUDE_FROM_ALL_ARG})
 	if(NOT FRAMEWORK_NO_INSTALL)
 		string(REGEX REPLACE "^/" "" guest_framework_root "${root_dir}")
 		_darling_framework_install_component(guest_framework_component)
@@ -342,7 +346,8 @@ function(add_separated_framework name)
 		OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${my_name}
 		SLICES ${slice_targets})
 
-	install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${my_name} DESTINATION "libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/${FRAMEWORK_VERSION}/")
+	install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${my_name} DESTINATION "libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/${FRAMEWORK_VERSION}/"
+		PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
 	_darling_framework_install_component(guest_framework_component)
 	_darling_declare_framework_metadata("${sys_library_dir}/${dir_name}" "${name}" "${FRAMEWORK_VERSION}" "${my_name}"
 		"${guest_framework_component}" "${FRAMEWORK_CURRENT_VERSION}" ${FRAMEWORK_RESOURCES})
@@ -368,3 +373,4 @@ function(add_separated_framework name)
 		InstallSymlink("Versions/Current/${name}" "${CMAKE_INSTALL_PREFIX}/libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/${name}")
 	endif (FRAMEWORK_CURRENT_VERSION)
 endfunction(add_separated_framework)
+

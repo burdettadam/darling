@@ -95,6 +95,44 @@ class Coverage(unittest.TestCase):
         self.assertFalse(report['public_projection_structural_candidate_only'])
         self.assertEqual(report['private_or_partial_execute_declarations']['sample'], ['dir/file'])
 
+    def test_private_ancestor_keeps_public_mode_descendants_out_of_public_partition(self):
+        self.entries[0]['mode'] = '0700'
+        self.write_catalog()
+        features = self.inspect()['projection_privacy_partition']
+        self.assertEqual(features['restricted_roots']['sample'], ['dir'])
+        self.assertEqual(features['restricted_paths_including_descendants']['sample'],
+                         ['dir', 'dir/file', 'dir/link'])
+        self.assertFalse(features['runtime_partition_admitted'])
+
+    def test_private_authored_root_covers_every_path(self):
+        self.write_catalog()
+        self.plan['root']['mode'] = '0700'
+        self.plan_path.write_text(json.dumps(self.plan))
+        features = self.inspect()['projection_privacy_partition']
+        self.assertEqual(features['restricted_roots']['sample'], ['.'])
+        self.assertEqual(features['restricted_paths_including_descendants']['count'], 3)
+        self.assertFalse(features['runtime_partition_admitted'])
+
+    def test_projected_native_mode_pairs_report_only_public_candidates(self):
+        self.entries[1]['mode'] = '0755'
+        self.write_catalog()
+        features = self.inspect()['projection_privacy_partition']
+        self.assertEqual(features['public_path_native_mode_pairs'],
+                         [dict(type='file', authored_mode='0755', native_mode='0644',
+                               count=1, sample=['dir/file'])])
+        self.entries[0]['mode'] = '0700'
+        self.write_catalog()
+        self.assertEqual(self.inspect()['projection_privacy_partition']['public_path_native_mode_pairs'], [])
+
+    def test_diagnostic_flags_alias_group_crossing_private_ancestor(self):
+        (self.tree / 'public').mkdir(mode=0o755)
+        os.link(self.file, self.tree / 'public/alias')
+        self.entries += [entry('public', 'directory', '0755'), entry('public/alias')]
+        self.entries[0]['mode'] = '0700'
+        self.write_catalog([['dir/file', 'public/alias']])
+        alias = self.inspect()['projection_privacy_partition']['cross_partition_authored_alias_groups']
+        self.assertEqual(alias, {'count': 1, 'sample': [{'count': 2, 'sample': ['dir/file', 'public/alias']}]})
+
     def test_native_write_and_symlink_mismatch_detected_without_following(self):
         self.file.chmod(0o666)
         self.link.unlink()

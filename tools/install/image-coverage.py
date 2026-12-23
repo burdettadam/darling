@@ -60,6 +60,47 @@ def native_projection_mode(entry, row):
     return observed in (public, public | 0o200)
 
 
+def projection_partition(entries, plan):
+    """Describe required private paths, including descendants of private dirs.
+
+    This is only a lexical authoring diagnosis. In particular, no part of this
+    result authorizes projecting the rest or opening a private object.
+    """
+    restricted = set()
+    roots = set()
+    root_private = plan is not None and not public_mode(dict(plan['root'], type='directory'))
+    if root_private:
+        roots.add('.')
+    # Lexical parent names sort before descendants, even with arbitrary text.
+    for path in sorted(entries):
+        parent = path.rpartition('/')[0]
+        inherited = root_private
+        while parent and not inherited:
+            inherited = parent in restricted
+            parent = parent.rpartition('/')[0]
+        private = not public_mode(entries[path])
+        if private or inherited:
+            restricted.add(path)
+            if not inherited:
+                roots.add(path)
+    crossing = None if plan is None else [
+        group for group in plan['regular_aliases']
+        if any(path in restricted for path in group) and any(path not in restricted for path in group)
+    ]
+    return restricted, roots, crossing
+
+
+def projection_mode_pairs(entries, rows, paths):
+    """Group observable mismatches by explicit kind and both permission modes."""
+    counts = collections.defaultdict(list)
+    for path in sorted(paths):
+        entry = entries[path]
+        observed = format(stat.S_IMODE(rows[path]['native'][2]), '04o')
+        counts[(entry['type'], entry['mode'], observed)].append(path)
+    return [{'type': kind, 'authored_mode': mode, 'native_mode': native, **summary(names)}
+            for (kind, mode, native), names in sorted(counts.items(), key=lambda item: (-len(item[1]), item[0]))[:SAMPLE_LIMIT]]
+
+
 def compare(entries, rows, plan, manifest_digest, components):
     paths = set(rows) - {''}
     authored_paths = set(entries)
@@ -104,6 +145,8 @@ def compare(entries, rows, plan, manifest_digest, components):
         native_stage_blockers.add('.')
     protected_only = {p for p, entry in entries.items() if not public_mode(entry)}
     native_mismatch = {p for p in common - wrong_type if not native_projection_mode(entries[p], rows[p])}
+    restricted, restricted_roots, crossing = projection_partition(entries, plan)
+    public_native_mismatch = native_mismatch - restricted
     root_projection_mode = (plan is not None and
                             public_mode(dict(plan['root'], type='directory')) and
                             native_projection_mode(dict(plan['root'], type='directory'), rows['']))
@@ -121,6 +164,15 @@ def compare(entries, rows, plan, manifest_digest, components):
             'largest_private_subtrees': by_tree(sorted(protected_only)),
             'private_or_partial_execute_declarations': summary(protected_only),
             'native_public_mode_mismatches': summary(native_mismatch),
+            'projection_privacy_partition': {
+                'restricted_roots': summary(restricted_roots),
+                'restricted_paths_including_descendants': summary(restricted),
+                'cross_partition_authored_alias_groups': None if crossing is None else
+                    {'count': len(crossing), 'sample': [summary(group) for group in crossing[:SAMPLE_LIMIT]]},
+                'public_path_native_mode_mismatches': summary(public_native_mismatch),
+                'public_path_native_mode_pairs': projection_mode_pairs(entries, rows, public_native_mismatch),
+                'runtime_partition_admitted': False,
+            },
             'native_stage_writable_blockers': summary(native_stage_blockers),
             'native_stage_empty_sticky_leaves': summary(isolated_sticky_leaves),
             'root_public_mode_candidate': root_projection_mode,
