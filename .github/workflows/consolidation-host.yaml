@@ -11,6 +11,7 @@ on:
       - work/resource-fork-consolidation
       - work/coremedia-time-consolidation
       - work/consolidation-integration
+      - work/consolidation-next
 permissions:
   contents: read
 concurrency:
@@ -31,7 +32,7 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           case "$GITHUB_REF_NAME" in
-            work/consolidation-integration) packages=(libdbus-1-dev dbus dbus-daemon libcairo2 libpixman-1-0 libtasn1-6 libavutil-dev gcc-powerpc-linux-gnu libc6-dev-powerpc-cross qemu-user) ;;
+            work/consolidation-integration|work/consolidation-next) packages=(cmake libdbus-1-dev dbus dbus-daemon libcairo2 libpixman-1-0 libtasn1-6 libavutil-dev gcc-powerpc-linux-gnu libc6-dev-powerpc-cross qemu-user) ;;
             work/dbus-message-consolidation) packages=(libdbus-1-dev dbus dbus-daemon) ;;
             work/quickdraw-region-consolidation) packages=(libcairo2) ;;
             work/quickdraw-raster-consolidation) packages=(libpixman-1-0) ;;
@@ -44,4 +45,21 @@ jobs:
             sudo apt-get install -y --no-install-recommends "${packages[@]}"
           fi
       - name: Compile and exercise the branch-specific native and portable contracts
-        run: bash tools/consolidation/run-host-tests.sh "$GITHUB_REF_NAME"
+        run: |
+          branch="$GITHUB_REF_NAME"
+          if [[ "$branch" == work/consolidation-next ]]; then branch=work/consolidation-integration; fi
+          bash tools/consolidation/run-host-tests.sh "$branch"
+      - name: Check framework mode and selected replacement refusal on the pinned sources
+        if: github.ref_name == 'work/consolidation-integration' || github.ref_name == 'work/consolidation-next'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/guest-metadata-declarations.py GuestMetadataDeclarations.test_separated_framework_uses_explicit_guest_mode_independent_of_native_file_mode
+          git submodule update --init src/external/darlingserver
+          [[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]]
+          sh src/external/darlingserver/tests/run-exec-attempts.sh c++
+          c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=undefined \
+            -Isrc/external/darlingserver/internal-include \
+            src/external/darlingserver/tests/host/exec_replacement_admission_test.cpp \
+            -o "$RUNNER_TEMP/exec-replacement-admission"
+          "$RUNNER_TEMP/exec-replacement-admission"

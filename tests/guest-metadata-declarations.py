@@ -471,12 +471,17 @@ class GuestMetadataDeclarations(unittest.TestCase):
         project = self.configure(body)
         self.build(project)
         destination = self.install(project, 'cli_gui_common')
-        entries = self.assert_declared_objects(destination, 'cli_gui_common')
         binary = 'System/Library/PrivateFrameworks/Split.framework/Versions/A/Split'
+        installed = destination / 'libexec/darling' / binary
+        # The native install now explicitly preserves loader access. Verify it,
+        # then perturb only the fixture to exercise independent guest metadata.
+        self.assertEqual(stat.S_IMODE(installed.stat().st_mode), 0o755)
+        installed.chmod(0o644)
+        entries = self.assert_declared_objects(destination, 'cli_gui_common')
         self.assertEqual(len(entries), 9)
         self.assertEqual(entries[binary]['mode'], '0755')
-        self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / binary).stat().st_mode), 0o644)
-        self.assertEqual((destination / 'libexec/darling' / binary).read_text(), 'stand-in universal artifact\n')
+        self.assertEqual(stat.S_IMODE(installed.stat().st_mode), 0o644)
+        self.assertEqual(installed.read_text(), 'stand-in universal artifact\n')
 
     def test_separated_noncurrent_install_block_declares_actual_versioned_basename(self):
         source = (ROOT / 'cmake/darling_framework.cmake').read_text()

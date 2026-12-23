@@ -58,6 +58,10 @@ for manifest in generation.manifest payloads.manifest; do
     staged=$(sudo -n sha256sum "$prefix/share/darling/guest-metadata/$manifest")
     [[ "${direct%% *}" == "${staged%% *}" ]]
     printf 'Matched native CLI %s sha256=%s\n' "$manifest" "${direct%% *}"
+    case "$manifest" in
+        generation.manifest) declarations_sha="${direct%% *}" ;;
+        payloads.manifest) payloads_sha="${direct%% *}" ;;
+    esac
 done
 staging_id=$(python3 -I -B -c 'import secrets; print(secrets.token_hex(16))')
 envelope="$work/logs/native-cli-envelope.json"
@@ -68,16 +72,9 @@ sudo -n timeout -s KILL 900 /usr/bin/python3 -I -B \
     --declarations "$native/plan.json" --staging-id "$staging_id" >"$envelope" || status=$?
 cat "$envelope"
 [[ "$status" == 0 ]]
-python3 -I -B - "$envelope" <<'PY'
-import json, sys
-with open(sys.argv[1], encoding="utf-8") as source:
-    receipt = json.load(source)
-if not (receipt.get("completed") is True
-        and receipt.get("native_installed_prefix_checked") is True
-        and receipt.get("runtime_admitted") is False
-        and receipt.get("publication_attempted") is False):
-    raise SystemExit("Native envelope qualification was incomplete")
-PY
+expected_entries=$(python3 -I -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["declared_entries"])' "$coverage")
+python3 -I -B tools/install/native-cli-receipt.py envelope "$envelope" "$staging_id" \
+    "$expected_entries" "$declarations_sha" "$payloads_sha"
 publication="$work/logs/native-cli-publication.json"
 status=0
 sudo -n timeout -s KILL 900 /usr/bin/python3 -I -B \
@@ -85,15 +82,5 @@ sudo -n timeout -s KILL 900 /usr/bin/python3 -I -B \
     --staging "$native/stage" --store "$native/store" >"$publication" || status=$?
 cat "$publication"
 [[ "$status" == 0 ]]
-python3 -I -B - "$publication" <<'PY'
-import json, sys
-with open(sys.argv[1], encoding="utf-8") as source:
-    receipt = json.load(source)
-if not (receipt.get("status") == "published-unselected"
-        and receipt.get("published") is True
-        and receipt.get("native_root_protection_observed") is True
-        and receipt.get("selected") is False
-        and receipt.get("runtime_admitted") is False):
-    raise SystemExit("Actual CLI publication qualification was incomplete")
-PY
+python3 -I -B tools/install/native-cli-receipt.py publication "$publication" "$staging_id" "$expected_entries"
 printf 'Actual installed CLI published into a disposable protected store; no startup selection or runtime admission.\n' >>"$GITHUB_STEP_SUMMARY"

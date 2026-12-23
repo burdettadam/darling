@@ -715,6 +715,77 @@ native descriptor disposition and credential commit must be qualified separately
 before changing either ordinary-only execution gate. Full run 315 on f061403
 is still running; require full acceptance on this writer-pinned candidate too.
 
+### Authenticated writable authority backend candidate
+
+The independently confined record writer now receives only sequence-checked
+sealed snapshots on a private kernel-credential-enabled channel bound to
+native startup-retained peer pidfds. Same-native-UID processes are not
+interchangeable peers. The existing mutable authority's validated inventory,
+record mutation and clean close use the same internal storage interface for
+the ordinary store and the typed protected writer channel. The production
+activation status remains fail-closed; the normal guest overlay data authority
+and startup selection are not replaced by this fixture join.
+
+Local ordinary record and authority checks passed: 109 record, 2 account,
+1 independent resume, 188 real native authority and 30 path-bound controls.
+The new two-identity native fixture exercises actual writer channel admission,
+stale snapshot refusal and hard-link ownership mutation/restart through that
+same mutable authority. Hosted independent qualification is required.
+
+[Fast run 273](https://github.com/burdettadam/darling/actions/runs/51447797772)
+passed the actual native channel and mutable authority join on 1587578.
+An authorized chown changed the shared hard-link record, clean close published
+it through the writer, and a newly created native authority/writer pair
+resumed the exact owner without changing the backing native UID. Stale
+sequences, different volume, mismatched pidfd and a distinct same-UID process
+holding an inherited endpoint were refused. Production selection remains
+explicitly gated.
+
+### Restricted replacement observer exclusion
+
+The restricted replacement task candidate now drops all exception send rights
+copied by ipc_task_init (including the guest-privileged ones) before IPC
+enablement or native registry insertion; ordinary replacement keeps its
+existing inheritance, and the candidate retains the previous credential
+baseline and taint. The constructor uses the selected credential plan and
+requires the old task to belong to the same Process and NSID. Local task
+construction controls passed 40/40 and extracted execution-attempt controls
+passed 299/299. This establishes candidate exclusion, not previous-task
+rights retirement, authoritative native std slot disposition, or restricted
+credential activation. Both ordinary-only admission guards remain enforced.
+
+
+### Actual CLI envelope receipt and host regression
+
+[Full run 318](https://github.com/burdettadam/darling/actions/runs/51445679459)
+built and installed the complete CLI and passed the unchanged upstream sudo
+recipe. Host CTest passed 374/375; the sole failing declaration test still
+expected the obsolete native separated-framework mode 0644. The corrected
+fixture checks actual native 0755, explicitly changes only its disposable
+fixture to 0644, and verifies the authored guest mode is still 0755.
+
+The independent protected DESTDIR installation again matched both manifest
+digests and the complete 12,696-entry catalog. The envelope was successfully
+written and atomically renamed into staging, with no generation selected or
+runtime admission. Its receipt was rejected because qualification incorrectly
+required publication_attempted=false even on successful staging rename. The
+shared receipt checker now requires the completed staging state, exact
+staging ID, manifest digests and count, then independently checks the root
+generation publisher receipt. Ordinary fixtures exercise positive and
+negative receipt controls; the root fixture separately qualifies actual
+publication. This is not production selection or protected writable startup.
+Run 318 still failed the guest privileged set-ID, direct sudo, and PAM
+contracts; ordinary direct sudo reports effective UID not zero. No admission
+guard or runtime activation claim has changed.
+
+Fast run 274 exposed a fixture-only AddressSanitizer use-after-free: the
+native task construction fixture discarded its allocated proc records but
+kept the previous registry head across independent server-lifetime cases.
+The teardown now detaches the registry before freeing the simulated objects.
+The 40 task construction checks pass locally with address and undefined
+behavior sanitizers enabled (local leak sanitizer is unavailable under
+ptrace); require hosted sanitizer qualification without disabling leaks.
+
 ### Consolidation staging: selected replacement capture preflight
 
 Selected startup replacement now rejects a non-native-x86_64 target, missing
@@ -725,3 +796,17 @@ run. This is a prerequisite and not a new supported managed architecture;
 legacy credential policy, selected startup validation, and the existing late
 capture checks remain intact. The managed i386 and restricted credentials
 remain blocked pending real guest qualification.
+
+Reconciled with the latest restricted task construction and isolated fixture
+teardown. The production beginExecReplacement method passes 305 host fixture
+checks, including six selected preflight refusal paths (three unsupported target
+architectures, absent capture, absent lifetime, and loss of capture during the
+unlocked preparation window). Refusals preserve the predecessor task, image
+sequence, pending exact attempt, credential plan and its cancellation domains.
+The standalone 16-case matrix also passed under UBSan. These controls stub
+selected startup authorization and cannot establish actual guest privilege.
+Full run 317 on 238a686 failed the obsolete framework mode assertion and the
+set-ID/ownership/PAM gates. Reconciliation carries the active branch's corrected
+framework fixture and protected staging receipt checks. Run the focused host
+qualification on consolidation-next without cancelling GUI run 3; full guest
+qualification remains mandatory before merging the consolidated image.
