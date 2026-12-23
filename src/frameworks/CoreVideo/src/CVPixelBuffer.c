@@ -106,24 +106,22 @@ struct __CVFormat {
 	size_t verticalSubsampling[kMaxPlanes];
 };
 
+#include "CVFormatTable.h"
+
+#define CV_ALLOC_0(type, bytes)
+#define CV_ALLOC_1(type, bytes) { type, 0, { bytes }, { 1 }, { 1 } },
+#define CV_PACKED(type, alloc, bytes, bits, component, width, rgb, alpha, gray, yuv, range) \
+	CV_ALLOC_##alloc(type, bytes)
+#define CV_PLANAR(type, planes, range, b0,b1,b2, h0,h1,h2, v0,v1,v2) \
+	{ type, planes, { b0,b1,b2 }, { h0,h1,h2 }, { v0,v1,v2 } },
 static const struct __CVFormat formats[] = {
-	{ 0x00000020, 0, { 4 }, { 1 }, { 1 } }, // kCVPixelFormatType_32ARGB
-	{ 'BGRA', 0, { 4 }, { 1 }, { 1 } },
-	{ 'RGBA', 0, { 4 }, { 1 }, { 1 } },
-	{ 'ABGR', 0, { 4 }, { 1 }, { 1 } },
-	{ 0x00000018, 0, { 3 }, { 1 }, { 1 } }, // kCVPixelFormatType_24RGB
-	{ '24BG', 0, { 3 }, { 1 }, { 1 } },
-	{ 'L008', 0, { 1 }, { 1 }, { 1 } },
-	{ 0x00000008, 0, { 1 }, { 1 }, { 1 } }, // kCVPixelFormatType_8Indexed
-	{ 'RGhA', 0, { 8 }, { 1 }, { 1 } },
-	{ '2vuy', 0, { 2 }, { 1 }, { 1 } },
-	{ 'yuvs', 0, { 2 }, { 1 }, { 1 } },
-	{ '420v', 2, { 1, 2 }, { 1, 2 }, { 1, 2 } },
-	{ '420f', 2, { 1, 2 }, { 1, 2 }, { 1, 2 } },
-	{ '422v', 2, { 1, 2 }, { 1, 2 }, { 1, 1 } },
-	{ '422f', 2, { 1, 2 }, { 1, 2 }, { 1, 1 } },
-	{ 'y420', 3, { 1, 1, 1 }, { 1, 2, 2 }, { 1, 2, 2 } },
+	DARLING_CV_PACKED_FORMATS(CV_PACKED)
+	DARLING_CV_PLANAR_FORMATS(CV_PLANAR)
 };
+#undef CV_ALLOC_0
+#undef CV_ALLOC_1
+#undef CV_PACKED
+#undef CV_PLANAR
 
 static const struct __CVFormat* formatForType(OSType type)
 {
