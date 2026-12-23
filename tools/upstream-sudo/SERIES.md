@@ -521,3 +521,31 @@ checkpoint updates the tests to require all three mount flags and tests
 manual dispatch scope. It refreshes only the hash of the changed acceptance
 orchestration; the approved saved-ID rules, prior observations, review
 scope and false runtime/native qualification flags are unchanged.
+
+[Host run 262](https://github.com/burdettadam/darling/actions/runs/51413229788)
+passed the corrected host suite. [Full run 306](https://github.com/burdettadam/darling/actions/runs/51413229735)
+uses the corrected indexed acceptance default; it is a separate cohort.
+
+### Installed-image coverage diagnostic
+
+The protected public-lower projection has a verified native fixture, but
+the CLI installer still emits **partial** catalogs during the ordinary
+build. The complete-image option requires explicit ancestor, payload and
+alias declarations; seeing an installed inode is not a guest ownership
+declaration. The new read-only image-coverage module uses the same bounded
+catalog parser and physical namespace inventory as generation publication.
+It separates unlisted names, missing declarations, missing declared
+ancestors, types, targets, external hard links, alias partition, projected
+native mode and private/partial-execute guest declarations. The report is
+bounded and ranks unlisted subtrees for repair. The normal CLI installation
+is observed before guest fixtures change it; if a separately authored plan
+is available, the report compares it without modifying or selecting it.
+
+Seven independent real-file tests cover matching structure without
+admission, missing/extra entries, alias partition and external links,
+private modes, literal symlink changes and mode mismatches, type/catalog
+changes, and the plan's catalog digest. CTest and the host lane both run
+these controls. The observation cannot validate payload bytes or authorize
+ownership, privileges, or authentication. The next full run must report
+the actual installed CLI coverage, then explicitly repair the authored
+installation graph and qualify private objects using managed access.

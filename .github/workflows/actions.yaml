@@ -207,6 +207,20 @@ jobs:
           path: ${{ runner.temp }}/full-cli-ccache/objects
           key: ${{ steps.full_cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
 
+      - name: Observe complete installed-image coverage without admission
+        if: always() && steps.build.outputs.runtime_ready == 'true' && github.ref == 'refs/heads/work/sudo-managed-exec'
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          # Ordinary observation only, before guest fixtures modify the lower.
+          # Missing coverage is a diagnostic, never an alternate acceptance gate.
+          plan="$SUDO_DARLING_EXPERIMENT/darling-build/guest-image/declarations.json"
+          options=()
+          if [[ -f "$plan" && ! -L "$plan" ]]; then options=(--plan "$plan"); fi
+          status=0
+          timeout -s KILL 120 python3 -I -B tools/install/image-coverage.py --prefix /usr "${options[@]}" || status=$?
+          printf 'Installed image coverage observation status=%s; no generation selected or authorized\n' "$status"
+
       - name: Compare actual CLI static archive targets with candidate LLVM libtool
         if: >-
           always() && steps.build.outputs.runtime_ready == 'true' &&
