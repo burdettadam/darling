@@ -16,7 +16,7 @@
     "tools/upstream-sudo/credential-saved-ids/inputs.py": "a8e0a46ec916633727f4abc54f866d7bb3fd2951d49d403d5ef0e3698d7628e8",
     "tools/upstream-sudo/darling-clang": "fc2b1dfa598a763c58351bf42c034fc0deb989a1348a5d33144ea92c09a0a22b",
     "tools/upstream-sudo/ordinary-ipc/build.sh": "d99c0582a4428e551850194a734e48808e11945b49d3b9a360a6d0c74b8017ab",
-    "tools/upstream-sudo/run-privilege-contracts.sh": "ce4a228420c2e8e91a93a2a57fad94245d3ecae61b9680d8001710fa4bbbd1ac"
+    "tools/upstream-sudo/run-privilege-contracts.sh": "3ab4595fc98680bb5f8a28f43c76c5ff46dc5697970c5f16be2ff969b12e7b09"
   },
   "component_bound_sources": {
     "src/external/darlingserver": {

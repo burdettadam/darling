@@ -856,7 +856,7 @@ class LinkBackingReceipts(unittest.TestCase):
 
 
 class IndexedStartup(unittest.TestCase):
-    def run_profile(self, fault=''):
+    def run_profile(self, fault='', event='push', ref='refs/heads/work/sudo-managed-exec'):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             prefix = work / 'prefix'
@@ -873,15 +873,21 @@ class IndexedStartup(unittest.TestCase):
 launcher=$1
 DPREFIX=$2
 fault=$3
-GITHUB_REF=refs/heads/work/sudo-managed-exec
-GITHUB_EVENT_NAME=push
+GITHUB_REF=$5
+GITHUB_EVENT_NAME=$4
 DARLING_ROOT=/usr/libexec/darling
 ownership_build_status=0
 realpath() { echo "$DARLING_ROOT"; }
 awk() { [[ $fault != mounted ]]; }
-sudo() { echo "$2 $3"; }
+sudo() {
+    if [[ $2 == /usr/bin/mount && $3 == -o ]]; then [[ $4 == remount,bind,ro,nosuid,nodev ]] || return 1; fi
+    echo "$2 $3";
+}
 findmnt() {
-    if [[ $* == *"-O ro"* && $fault == writable ]]; then return 1; fi
+    if [[ $* == *"-O "* ]]; then
+        [[ $* == *"-O ro,nosuid,nodev"* ]] || return 1
+        [[ $fault != writable ]] || return 1
+    fi
     echo "${mount_id:-42}"
 }
 assert_stopped() { [[ $(cat "$DPREFIX/.darling-fsmode") == indexed-overlayfs ]]; echo stopped; }
@@ -890,7 +896,7 @@ prepare_indexed_start
 if [[ $fault == changed ]]; then mount_id=43; fi
 release_indexed_start
 '''
-            return subprocess.run(['bash', '-c', script, 'test', str(launcher), str(prefix), fault],
+            return subprocess.run(['bash', '-c', script, 'test', str(launcher), str(prefix), fault, event, ref],
                                   text=True, capture_output=True, timeout=10)
 
     def test_failed_cleanup_cannot_publish_stopped(self):
@@ -925,8 +931,17 @@ assert_stopped() { return "$survivors"; }
         result = self.run_profile()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.splitlines(), [
-            '/usr/bin/mount --bind', '/usr/bin/mount -o', 'Indexed startup lower mount 42 observed read-only',
+            '/usr/bin/mount --bind', '/usr/bin/mount -o', 'Indexed startup lower mount 42 observed read-only, nosuid, nodev',
             'create', 'stopped', '/usr/bin/umount /usr/libexec/darling'])
+
+    def test_dispatch_is_limited_to_active_sudo_branch(self):
+        result = self.run_profile(event='workflow_dispatch')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for ref in ('refs/heads/work/credential-consolidation', 'refs/heads/main'):
+            with self.subTest(ref=ref):
+                result = self.run_profile(event='workflow_dispatch', ref=ref)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn('/usr/bin/mount', result.stdout)
 
     def test_conflicts_do_not_overwrite_a_prefix_or_release_a_different_mount(self):
         for fault in ('existing', 'mounted', 'writable', 'changed'):

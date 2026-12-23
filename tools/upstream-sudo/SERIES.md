@@ -503,3 +503,21 @@ complete graph, content, alias, mode and origin checks agree. See the server
 ordinary startup and sudo-host checks. Complete signed-off publication/selection
 of the matched installed generation, the writable authority store, and
 restricted exec observer/descriptor completion still require qualification.
+
+[Full run 304](https://github.com/burdettadam/darling/actions/runs/51407146379)
+on `ecdad7a9` finished with the matched CLI built and installed, but repeated
+the unindexed lower's hard-link failure and the missing real set-ID entry.
+Single-object persistence/copy-up passed; 10 of 11 guest metadata rows agreed
+between path and descriptor but were wrong. PAM catalogue/home observers
+passed before and after restart, but the extended PAM entry failed at the
+ordinary-to-root transition. Delivery and package gates remain blocked.
+
+[Fast run 261](https://github.com/burdettadam/darling/actions/runs/51411235339)
+qualified the protected lower on native hosted Linux: 17 ordinary projection,
+3 real mounted projection and 19 actual startup filesystem checks passed.
+The parallel host lane passed 41/43 suites; the two failing controls were the
+expected mount log text and the saved-ID development source binding. This
+checkpoint updates the tests to require all three mount flags and tests
+manual dispatch scope. It refreshes only the hash of the changed acceptance
+orchestration; the approved saved-ID rules, prior observations, review
+scope and false runtime/native qualification flags are unchanged.
