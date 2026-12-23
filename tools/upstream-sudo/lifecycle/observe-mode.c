@@ -174,6 +174,55 @@ static void json_string(const char *value)
 	putchar('"');
 }
 
+#ifdef PAM_BACKING_OBSERVER
+int inspect_pam_backing(int merged, int upper, int work, int journal, int catalogs, int receipt,
+	const char *source, const char *run, const char *control_path);
+
+static int private_child(int directory, const char *name)
+{
+	int fd = openat(directory, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+	struct stat info;
+	if (fd < 0)
+		return -1;
+	if (fstat(fd, &info) || info.st_uid || info.st_gid || (info.st_mode & 07777) != 0700) {
+		close(fd);
+		return -1;
+	}
+	return fd;
+}
+
+static int observe_pam_backing(int imagefd, int prefixfd, const char *name,
+	const char *source, const char *run)
+{
+	static const char label[] = ".darling-backing.";
+	char control[sizeof(label) + 8 + sizeof("/control")];
+	if (strncmp(name, label, sizeof(label) - 1) ||
+		strlen(name) != sizeof(label) - 1 + 8 ||
+		strspn(name + sizeof(label) - 1, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789") != 8)
+		return fail("invalid backing control name");
+	if (snprintf(control, sizeof(control), "%s/control", name) >= (int)sizeof(control))
+		return fail("backing control path overflow");
+	int work = openat(prefixfd, "..", O_PATH | O_DIRECTORY | O_CLOEXEC);
+	int journal = work < 0 ? -1 : private_child(work, "account-transaction");
+	int catalogs = journal < 0 ? -1 : private_child(journal, "guest-metadata");
+	int receipt = journal < 0 ? -1 : openat(journal, "mount-observation",
+		O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
+	if (catalogs < 0 || receipt < 0)
+		return fail("private account declarations unavailable");
+	int result = inspect_pam_backing(imagefd, prefixfd, work, journal, catalogs, receipt, source, run, control);
+	close(receipt);
+	close(catalogs);
+	close(journal);
+	close(work);
+	if (result) {
+		errno = -result;
+		return fail("direct account declaration lookup failed");
+	}
+	puts("Live PAM declaration matched; unlisted and native upper objects were refused.");
+	return 0;
+}
+#endif
+
 int main(int argc, char **argv)
 {
 	unsigned long uid, gid, pid;
@@ -184,7 +233,26 @@ int main(int argc, char **argv)
 	struct statfs filesystem;
 	struct mount_observation mounted;
 	int with_mount_info = argc == 6 && strcmp(argv[5], "--mount-info") == 0;
-	if ((argc != 5 && !with_mount_info) || geteuid() != 0 || argv[1][0] != '/' || argv[2][0] != '/')
+	int with_pam_backing = 0;
+#ifdef PAM_BACKING_OBSERVER
+	with_pam_backing = argc == 9 && strcmp(argv[5], "--pam-backing") == 0;
+	if (with_pam_backing) {
+		static const char suffix[] = "/direct-contracts/prefix";
+		size_t length = strlen(argv[1]);
+		size_t run_digits = strspn(argv[8], "0123456789");
+		struct stat self;
+		if (length <= sizeof(suffix) - 1 ||
+			strcmp(argv[1] + length - sizeof(suffix) + 1, suffix) ||
+			strcmp(argv[2], "/usr/bin/darlingserver") ||
+			strlen(argv[7]) != 40 || strspn(argv[7], "0123456789abcdef") != 40 ||
+			!run_digits || argv[8][run_digits] != ':' || !argv[8][run_digits + 1] ||
+			argv[8][run_digits + 1 + strspn(argv[8] + run_digits + 1, "0123456789")] ||
+			stat("/proc/self/exe", &self) || self.st_uid || self.st_gid ||
+			self.st_nlink != 1 || self.st_mode != (S_IFREG | 0500))
+			return fail("expected the direct account fixture");
+	}
+#endif
+	if ((argc != 5 && !with_mount_info && !with_pam_backing) || geteuid() != 0 || argv[1][0] != '/' || argv[2][0] != '/')
 		return fail("expected prefix, installed server and ordinary UID/GID under read-only sudo");
 	errno = 0;
 	uid = strtoul(argv[3], &end, 10);
@@ -197,7 +265,8 @@ int main(int argc, char **argv)
 	prefixfd = open(argv[1], O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
 	if (prefixfd < 0 || read_record(prefixfd, ".init.pid", record, sizeof(record)) < 1)
 		return fail("missing prefix server PID");
-	close(prefixfd);
+	if (!with_pam_backing)
+		close(prefixfd);
 	errno = 0;
 	pid = strtoul(record, &end, 10);
 	if (errno || *end || pid <= 1 || pid > INT_MAX)
@@ -228,6 +297,23 @@ int main(int argc, char **argv)
 		return fail("cannot inspect the mounted prefix");
 	if (with_mount_info && !observe_mount(processfd, imagefd, argv[1], &mounted))
 		return fail("cannot bind the mounted prefix to its actual mountinfo record");
+#ifdef PAM_BACKING_OBSERVER
+	if (with_pam_backing) {
+		if (!observe_mount(processfd, imagefd, argv[1], &mounted))
+			return fail("cannot bind the direct account mount");
+		int result = observe_pam_backing(imagefd, prefixfd, argv[6], argv[7], argv[8]);
+		if (!result) {
+			printf("Observed direct account filesystem: ");
+			json_string(mounted.type);
+			putchar('\n');
+		}
+		close(imagefd);
+		close(prefixfd);
+		close(nsfd);
+		close(processfd);
+		return result;
+	}
+#endif
 	close(imagefd);
 	close(nsfd);
 	close(processfd);

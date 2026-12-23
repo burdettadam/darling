@@ -436,47 +436,17 @@ static Boolean region_as_rect(RgnHandle rgn, Rect *out)
 	return true;
 }
 
-// pixman_fill operates on native 8/16/32-bit pixel words. Only use it
-// for aligned, whole-byte rows on little-endian guests; all legacy pattern
-// and unsupported-layout semantics stay on the existing path.
-#if !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
-#include <dlfcn.h>
-#include <pthread.h>
-#include <limits.h>
-static pthread_once_t fillPixmanOnce = PTHREAD_ONCE_INIT;
-static int (*fillPixman)(uint32_t*, int, int, int, int, int, int, uint32_t);
-static void bindFillPixman(void)
-{
-	void *lib = dlopen("/usr/lib/native/libqd_pixman.dylib", RTLD_LOCAL | RTLD_NOW);
-	if (!lib) return;
-	int (*available)(void) = (int (*)(void))dlsym(lib, "darling_pixman_available");
-	if (!available || !available()) { dlclose(lib); return; }
-	*(void **)&fillPixman = dlsym(lib, "pixman_fill");
-	if (!fillPixman) dlclose(lib);
-}
+#include "QDRasterBackend.h"
 
 static Boolean fill_native_rows(struct QDPort *p, const Rect *part, const uint8_t pixel[4], unsigned bytes)
 {
-	if ((bytes != 1 && bytes != 2 && bytes != 4) ||
-	    ((uintptr_t)p->pixels & 3) || !p->rowBytes || (p->rowBytes & 3) ||
-	    p->rowBytes / 4 > INT_MAX)
-		return false;
-	int x = part->left - p->pixMap.bounds.left, y = part->top - p->pixMap.bounds.top;
-	int w = part->right - part->left, h = part->bottom - part->top;
-	if (x < 0 || y < 0 || w <= 0 || h <= 0 ||
-	    (size_t)(x + w) * bytes > p->rowBytes ||
-	    (size_t)(y + h) > p->length / p->rowBytes)
-		return false;
-	pthread_once(&fillPixmanOnce, bindFillPixman);
-	if (!fillPixman) return false;
-	uint32_t word = 0;
-	memcpy(&word, pixel, bytes);
-	if (!fillPixman((uint32_t*)p->pixels, (int)(p->rowBytes / 4), bytes * 8, x, y, w, h, word))
+	if (!qd_raster_fill(p->pixels,p->length,p->rowBytes,bytes,
+			part->left-p->pixMap.bounds.left,part->top-p->pixMap.bounds.top,
+			part->right-part->left,part->bottom-part->top,pixel))
 		return false;
 	p->changed = true;
 	return true;
 }
-#endif
 
 // A fill with a solid pattern (every row all ones or all zeros) that copies the pattern, in a port whose pixels are whole bytes and whose
 // visible and clip regions are rectangles: the pixel value is worked out once and written along each row. The same pixels as the
@@ -508,10 +478,8 @@ static Boolean fill_solid_rows(struct QDPort *p, const Rect *area, const QDPatte
 		bit = !bit;
 	uint8_t pixel[4];
 	store(p, pixel, 0, bit ? fg : bg);
-#if !defined(__BIG_ENDIAN__) && (!defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
 	if (fill_native_rows(p, &part, pixel, bytes))
 		return true;
-#endif
 	int shift;
 	uint8_t *row = pixel_at(p, part.left, part.top, &shift);
 	if (row == NULL)
@@ -1306,6 +1274,26 @@ static void copy_core(const BitMap *srcBits, const BitMap *dstBits, const Rect *
 	if (tmp) { snap = *s; snap.pixels = (Ptr) tmp; rs = &snap; }
 	Boolean bitwise = m_ >= kSrcOr && m_ <= kNotSrcBic && m_ != kNotSrcCopy && !m && direct_boolean_modes(s, d, ss.plain || ds.plain, fg, bg);
 	Boolean raw = !m && m_ == kSrcCopy && !ss.plain && same_indexes(s, d);
+	// Same-size, same-layout copies can use row operations rather than
+	// round-tripping each pixel through RGBColor. Preserve clip/mask paths.
+	Boolean direct32 = !m && m_ == kSrcCopy && !ss.plain && !ds.plain &&
+		s->pixMap.pixelSize == 32 && d->pixMap.pixelSize == 32 &&
+		s->pixMap.pixelFormat == d->pixMap.pixelFormat;
+	if ((raw || direct32) && !useClip && !maskRgn && sw == dw && sh == dh &&
+	    srcRect->left >= rs->pixMap.bounds.left && srcRect->top >= rs->pixMap.bounds.top &&
+	    srcRect->right <= rs->pixMap.bounds.right && srcRect->bottom <= rs->pixMap.bounds.bottom &&
+	    dstRect->left >= d->pixMap.bounds.left && dstRect->top >= d->pixMap.bounds.top &&
+	    dstRect->right <= d->pixMap.bounds.right && dstRect->bottom <= d->pixMap.bounds.bottom &&
+	    qd_raster_copy(d->pixels,d->length,d->rowBytes,
+		dstRect->left-d->pixMap.bounds.left,dstRect->top-d->pixMap.bounds.top,
+		rs->pixels,rs->length,rs->rowBytes,
+		srcRect->left-rs->pixMap.bounds.left,srcRect->top-rs->pixMap.bounds.top,
+		raw ? 1 : 4,sw,sh)) {
+		rs->changed = true;
+		d->changed = true;
+		free(tmp);
+		return;
+	}
 	for (int y = 0; y < dh; y++)
 		for (int x = 0; x < dw; x++) {
 			int dx = dstRect->left + x, dy = dstRect->top + y;
