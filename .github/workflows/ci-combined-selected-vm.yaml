@@ -23,38 +23,11 @@ jobs:
           python3 -I -B tools/upstream-sudo/tests/core-handoff.py
           python3 -I -B tools/upstream-sudo/tests/selected-route.py
           python3 -I -B tools/upstream-sudo/tests/wait-producers.py
+          bash tools/upstream-sudo/tests/selected-prepare.sh
           python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
       - name: Prepare exact production core source and build dependencies
-        run: |
-          set -euo pipefail
-          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
-          source tools/upstream-sudo/ci-host-apt.sh
-          ci_host_apt_fetch update
-          ci_host_apt_install -y --no-install-recommends install git-lfs clang llvm cmake make patchelf bison flex libxml2-dev libssl-dev pkg-config gcc g++ linux-libc-dev
-          (
-            export GIT_LFS_SKIP_SMUDGE=1
-            python3 tools/configure-submodule-remotes.py
-            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
-            unset GIT_LFS_SKIP_SMUDGE
-            git lfs pull
-            bash tools/upstream-sudo/pull-submodule-lfs.sh
-            pins=$(git submodule status --recursive)
-            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
-            git diff --exit-code
-            git diff --cached --exit-code
-          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
-          source_pid=$!
-          (
-            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
-            dpkg-checkbuilddeps debian/control
-          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
-          deps_pid=$!
-          status=0
-          wait "$source_pid" || status=1
-          wait "$deps_pid" || status=1
-          tail -n 30 "$RUNNER_TEMP/sources.log"
-          tail -n 30 "$RUNNER_TEMP/deps.log"
-          (( status == 0 ))
+        timeout-minutes: 20
+        run: bash tools/upstream-sudo/ci-selected-prepare.sh core
       - name: Build real selected core and package only its fresh verified output
         run: |
           set -euo pipefail
@@ -109,38 +82,8 @@ jobs:
       - name: Test regular-only archive boundaries
         run: python3 -I -B tools/upstream-sudo/tests/server-handoff.py
       - name: Prepare exact native source and identical build toolchain
-        run: |
-          set -euo pipefail
-          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
-          source tools/upstream-sudo/ci-host-apt.sh
-          ci_host_apt_fetch update
-          ci_host_apt_install -y --no-install-recommends install git-lfs
-          (
-            export GIT_LFS_SKIP_SMUDGE=1
-            python3 tools/configure-submodule-remotes.py
-            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
-            unset GIT_LFS_SKIP_SMUDGE
-            git lfs pull
-            bash tools/upstream-sudo/pull-submodule-lfs.sh
-            pins=$(git submodule status --recursive)
-            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
-            git diff --exit-code
-            git diff --cached --exit-code
-          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
-          source_pid=$!
-          (
-            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
-              libjitterentropy3-dev gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
-            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
-            dpkg-checkbuilddeps debian/control
-          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
-          deps_pid=$!
-          status=0
-          wait "$source_pid" || status=1
-          wait "$deps_pid" || status=1
-          tail -n 30 "$RUNNER_TEMP/sources.log"
-          tail -n 30 "$RUNNER_TEMP/deps.log"
-          (( status == 0 ))
+        timeout-minutes: 20
+        run: bash tools/upstream-sudo/ci-selected-prepare.sh server
       - name: Build actual native Server and retain complete source and link proof
         run: |
           set -euo pipefail
@@ -181,38 +124,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Prepare exact native source and identical build toolchain
-        run: |
-          set -euo pipefail
-          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
-          source tools/upstream-sudo/ci-host-apt.sh
-          ci_host_apt_fetch update
-          ci_host_apt_install -y --no-install-recommends install git-lfs
-          (
-            export GIT_LFS_SKIP_SMUDGE=1
-            python3 tools/configure-submodule-remotes.py
-            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
-            unset GIT_LFS_SKIP_SMUDGE
-            git lfs pull
-            bash tools/upstream-sudo/pull-submodule-lfs.sh
-            pins=$(git submodule status --recursive)
-            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
-            git diff --exit-code
-            git diff --cached --exit-code
-          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
-          source_pid=$!
-          (
-            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
-              libjitterentropy3-dev qemu-system-x86 qemu-utils ccache ninja-build gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
-            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
-            dpkg-checkbuilddeps debian/control
-          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
-          deps_pid=$!
-          status=0
-          wait "$source_pid" || status=1
-          wait "$deps_pid" || status=1
-          tail -n 30 "$RUNNER_TEMP/sources.log"
-          tail -n 30 "$RUNNER_TEMP/deps.log"
-          (( status == 0 ))
+        timeout-minutes: 20
+        run: bash tools/upstream-sudo/ci-selected-prepare.sh host
       - name: Run focused Server XNU and loader contracts
         id: focused
         timeout-minutes: 20
@@ -542,43 +455,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Prepare fresh native VM dependencies while producers compile
-        run: |
-          set -euo pipefail
-          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
-          started=$SECONDS
-          trap 'printf "CI_VM_SETUP profile=%s elapsed_seconds=%s\\n" "$MANAGED_EXEC_PROFILE" "$((SECONDS - started))"' EXIT
-          # All guests use independent work roots and fresh signed archive checks.
-          source tools/upstream-sudo/ci-host-apt.sh
-          ci_host_apt_fetch update
-          ci_host_apt_install -y --no-install-recommends install git-lfs
-          (
-            export GIT_LFS_SKIP_SMUDGE=1
-            python3 tools/configure-submodule-remotes.py
-            bash tools/upstream-sudo/ci-checkout-submodules.sh 6
-            unset GIT_LFS_SKIP_SMUDGE
-            git lfs pull
-            bash tools/upstream-sudo/pull-submodule-lfs.sh
-            pins=$(git submodule status --recursive)
-            if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
-            git diff --exit-code
-            git diff --cached --exit-code
-          ) >"$RUNNER_TEMP/sources.log" 2>&1 &
-          source_pid=$!
-          (
-            ci_host_apt_install -y --no-install-recommends install dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev \
-              libjitterentropy3-dev qemu-system-x86 qemu-utils gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
-            ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
-            dpkg-checkbuilddeps debian/control
-            rustup toolchain install 1.100.1 --profile minimal
-            bash tools/upstream-sudo/ci-kvm-ready.sh
-          ) >"$RUNNER_TEMP/deps.log" 2>&1 &
-          deps_pid=$!
-          status=0
-          wait "$source_pid" || status=1
-          wait "$deps_pid" || status=1
-          tail -n 30 "$RUNNER_TEMP/sources.log"
-          tail -n 30 "$RUNNER_TEMP/deps.log"
-          (( status == 0 ))
+        timeout-minutes: 20
+        run: bash tools/upstream-sudo/ci-selected-prepare.sh vm
       - name: Join both successful same-attempt native producers
         timeout-minutes: 46
         env:
