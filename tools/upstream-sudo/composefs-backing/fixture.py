@@ -105,15 +105,12 @@ def ordinary_account():
         yield [shared.spec.entry('private/etc/' + name, 'file', 0, 0, '0644')], raw
 
 
-PAM_STAT_ROOT = 'pam-stat-fixture'
-
-
 def pam_stat_inputs(manifest, catalogs, contents, expected):
     """Author only the metadata of the direct fixture inside an inert subtree."""
     metadata = load('selected_pam_fixture_metadata', HERE.parent / 'pam_fixture_metadata.py')
     rows = {}
     for name, uid, gid, mode in metadata.direct_stat_rows(manifest):
-        relative = PAM_STAT_ROOT + name
+        relative = metadata.PAM_STAT_ROOT + name
         kind = 'directory' if stat.S_ISDIR(mode) else 'file'
         rows[relative] = (kind, uid, gid, f'{stat.S_IMODE(mode):04o}')
     require(not (set(rows) & expected.keys()), 'PAM stat fixture collides with an existing object')

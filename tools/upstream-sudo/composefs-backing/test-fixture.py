@@ -34,6 +34,7 @@ class AuthoredPolicy(unittest.TestCase):
                                        'darling-sudo-test-auth', 60010, 60020, include_sudo_service=True)
         rows = metadata.direct_stat_rows(manifest)
         self.assertEqual(len(rows), 11)
+        self.assertEqual(set(rows), set(metadata.direct_stat_rows(metadata.stat_probe_manifest())))
         profile = dict(authority=True, regular_file_read=True, directory_enumeration=True)
         for generation in ('a', 'b'):
             original, original_contents, original_expected = fixture.authored(b'task', generation, **profile)
@@ -44,10 +45,10 @@ class AuthoredPolicy(unittest.TestCase):
             self.assertEqual(policy['regular_aliases'], original['regular_aliases'])
             self.assertIs(policy['runtime_admitted'], False)
             added = set(expected) - set(original_expected)
-            self.assertTrue(all(name == fixture.PAM_STAT_ROOT or name.startswith(fixture.PAM_STAT_ROOT + '/')
+            self.assertTrue(all(name == metadata.PAM_STAT_ROOT or name.startswith(metadata.PAM_STAT_ROOT + '/')
                                 for name in added))
             for name, uid, gid, mode in rows:
-                path = fixture.PAM_STAT_ROOT + name
+                path = metadata.PAM_STAT_ROOT + name
                 declaration = expected[path]
                 self.assertEqual((declaration['guest_uid'], declaration['guest_gid'], declaration['guest_mode']),
                                  (uid, gid, f'{stat.S_IMODE(mode):04o}'))

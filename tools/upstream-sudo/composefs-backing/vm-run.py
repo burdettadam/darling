@@ -28,6 +28,7 @@ WORKFLOW = 'Composefs investigation on Linux 7.3'
 AUTHORITY_REF = 'refs/heads/test/sudo-composefs-authority-linux73'
 AUTHORITY_WORKFLOW = 'Composefs authority on Linux 7.3'
 INITIAL_MACHO_REF = 'refs/heads/test/sudo-directory-enumeration-linux73'
+PAM_STAT_REF = 'refs/heads/test/sudo-pam-immutable-stat-linux73'
 INITIAL_MACHO_WORKFLOW = 'Initial directory enumeration on Linux 7.3'
 MANAGED_EXEC_REF = 'refs/heads/work/sudo-managed-exec'
 XAR_INTEGRATION_REF = 'refs/heads/work/sudo-xar-integration'
@@ -157,7 +158,8 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
     # Each approved cohort is one exact pair. Never combine a branch from one
     # cohort with the workflow of another, or extend the ordinary profiles.
     return (ref, workflow) == expected or (initial_macho and
-        (ref, workflow) in ((MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW),
+        (ref, workflow) in ((PAM_STAT_REF, INITIAL_MACHO_WORKFLOW),
+                            (MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW),
                             (XAR_INTEGRATION_REF, MANAGED_EXEC_WORKFLOW),
                             (DISK_IMAGE_REF, MANAGED_EXEC_WORKFLOW),
                             (SELECTED_FORK_REF, MANAGED_EXEC_WORKFLOW),
@@ -1677,6 +1679,9 @@ def run(args):
             require(initial_core.is_absolute() and initial_core.resolve(strict=True) == initial_core and
                     initial_core.is_dir(), 'initial Mach-O build directory must be canonical')
             core_profile = json.loads(read_file(initial_core / 'core-build-receipt.json', MAX_SERVER_RECEIPT))
+            require((core_profile.get('pam_stat_fixture') is True) == (ref == PAM_STAT_REF) and
+                    ('pam_stat_fixture' not in core_profile or ref == PAM_STAT_REF),
+                    'PAM stat fixture requires its exact hosted test branch and core receipt')
             selected_fork = core_profile.get('selected_fork') is True
             require(core_profile.get('root_commit') == commit and
                     ('selected_fork' not in core_profile or selected_fork),

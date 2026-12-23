@@ -381,9 +381,15 @@ class ContractTests(unittest.TestCase):
         self.assertIsNotNone(name)
         self.assertIsNotNone(branch)
         profile = api.workflow_profile(authority=True, server_startup=True, initial_macho=True)
-        self.assertEqual(profile, ('refs/heads/' + branch.group(1), name.group(1)))
+        branches = ['refs/heads/' + item.strip() for item in branch.group(1).split(',')]
+        self.assertEqual(profile, (branches[0], name.group(1)))
+        self.assertEqual(branches, [api.INITIAL_MACHO_REF, api.PAM_STAT_REF])
         self.assertIn("github.ref == '" + profile[0] + "'", workflow)
+        self.assertIn("github.ref == '" + api.PAM_STAT_REF + "'", workflow)
         self.assertIn('    environment: ci-approval\n', workflow)
+        self.assertTrue(api.workflow_allowed(api.PAM_STAT_REF, api.INITIAL_MACHO_WORKFLOW,
+                                            authority=True, server_startup=True, initial_macho=True))
+        self.assertFalse(api.workflow_allowed(api.PAM_STAT_REF, api.INITIAL_MACHO_WORKFLOW, authority=True))
 
     def test_managed_exec_command_limits_and_reaping(self):
         with tempfile.TemporaryDirectory() as tmp:
