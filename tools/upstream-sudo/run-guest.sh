@@ -76,7 +76,25 @@ startup_status=0
 timeout -s KILL 60 "$launcher" shell /usr/bin/id </dev/null \
     >"$work/logs/guest-start.log" 2>&1 || startup_status=$?
 cat "$work/logs/guest-start.log"
-(( startup_status == 0 )) || exit "$startup_status"
+if (( startup_status != 0 )); then
+    # Observe readiness before cleanup removes the sockets. Never print the
+    # complete status document (it also describes the runner session).
+    timeout -s KILL 10 "$launcher" status --json </dev/null | python3 -I -B -c '
+import json, sys
+state = json.load(sys.stdin)
+print("Startup readiness", json.dumps({
+    "mode": state["mode"]["selected"],
+    "filesystem": state["prefix"]["fs_mode"]["selected"],
+    "running": state["container"]["running"],
+    "shellspawn_socket": state["container"]["shellspawn_socket_exists"],
+}, sort_keys=True))
+' || echo "Startup readiness unavailable"
+    for entry in System/Library/LaunchDaemons System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist usr/libexec/shellspawn; do
+        printf 'Installation metadata %s ' "$entry"
+        stat -c '%F uid=%u gid=%g mode=%a' "$DARLING_ROOT/$entry" || true
+    done
+    exit "$startup_status"
+fi
 
 failures=0
 run_case() {

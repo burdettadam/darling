@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 
 
 GROUPS = (
@@ -29,7 +30,32 @@ STAGES = {
 }
 
 
-def main(stage):
+def check_suite(tools, source, work, program, correct, wrong):
+    cmake, ctest = tools
+    build = work / "suite"
+    subprocess.run([cmake, "-S", str(source), "-B", str(build),
+        f"-DGUEST_RUNNER={cmake};-E;env", f"-DPAM_GUEST_BINARY={program}",
+        "-DPAM_FIXTURE_USER=darling-sudo-test-driver", "-DPAM_SERVICE=sudo-fixture",
+        f"-DPAM_CORRECT_PASSWORD_FILE={correct}", f"-DPAM_WRONG_PASSWORD_FILE={wrong}",
+        "-DPAM_DIRECT_DIAGNOSTICS=ON", "-DPAM_FIXTURE_ACCOUNTS=ON", "-DPAM_UTMPX_SESSION=ON"],
+        check=True, timeout=15)
+    names = ("guest-pam.entry", "guest-pam.password-pair", "guest-pam.password-lifecycle")
+    for scenario, expected in (
+            ("no-privilege", ("failed", "skipped", "skipped")),
+            ("open", ("passed", "passed", "failed")),
+            ("success", ("passed", "passed", "passed"))):
+        report = work / (scenario + ".xml")
+        run = subprocess.run([ctest, "--test-dir", str(build), "--output-junit", str(report)],
+            env=dict(os.environ, PAM_DRIVER_CONTROL=scenario), timeout=15, capture_output=True, text=True)
+        cases = ET.parse(report).findall(".//testcase")
+        observed = {case.get("name"): ("skipped" if case.find("skipped") is not None else
+            "failed" if case.find("failure") is not None else "passed") for case in cases}
+        if (len(cases) != 3 or observed != dict(zip(names, expected)) or
+                (run.returncode == 0) != (scenario == "success")):
+            raise AssertionError((scenario, observed, run.stdout, run.stderr))
+
+
+def main(stage, tools=None):
     if set.union(*STAGES.values()) != set().union(*GROUPS):
         raise AssertionError("PAM stage inventory drift")
 
@@ -50,6 +76,8 @@ def main(stage):
         wrong.write_text("wrong\n")
         correct.chmod(0o600)
         wrong.chmod(0o600)
+        if tools:
+            check_suite(tools, source, work, program, correct, wrong)
         controls, malformed, extended = (list(group) for group in GROUPS)
         if stage:
             for group in (controls, malformed, extended):
@@ -132,4 +160,6 @@ def main(stage):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", choices=STAGES)
-    main(parser.parse_args().stage)
+    parser.add_argument("--suite-tools", nargs=2, metavar=("CMAKE", "CTEST"))
+    args = parser.parse_args()
+    main(args.stage, args.suite_tools)

@@ -1,0 +1,49 @@
+name: Live indexed ownership
+on:
+  push:
+    branches: [test/credential-indexed-owner-live-1222]
+permissions:
+  contents: read
+jobs:
+  overlay:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    environment: ci-approval
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build against pinned server
+        run: |
+          git submodule update --init --depth=1 src/external/darlingserver
+          server=src/external/darlingserver
+          c++ -std=c++17 -Wall -Wextra -Werror -O1 -ffunction-sections -fdata-sections \
+            -I"$server/include" -I"$server/internal-include" tools/upstream-sudo/indexed-owner-live.cpp \
+            "$server"/src/{filesystem-records,filesystem-object,utility}.cpp \
+            -Wl,--gc-sections -lcrypto -o "$RUNNER_TEMP/owner-live"
+      - name: Exercise kernel ownership identifiers in private mounts
+        run: |
+          sudo unshare --mount --propagation private bash -seu -- "$(id -u)" "$(id -g)" "$RUNNER_TEMP/owner-live" <<'SETUP'
+          cd "$(mktemp -d /mnt/owner.XXXXXXXX)"
+          chmod 755 .
+          mkdir lower upper work merged reference empty
+          mount -t tmpfs -o size=1m,nodev,nosuid,noexec tmpfs empty
+          mkdir lower/dir
+          echo original > lower/dir/file
+          ln lower/dir/file lower/dir/alias
+          ln -s file lower/dir/link
+          chown -hR "$1:$2" lower
+          mount --bind lower lower
+          mount -o remount,bind,ro lower
+          for phase in initial remounted; do
+            mount -t overlay overlay -o "lowerdir=$PWD/lower,upperdir=$PWD/upper,workdir=$PWD/work,index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on,nodev,nosuid,noexec" merged
+            findmnt -n -o OPTIONS --mountpoint merged | grep -w 'index=on'
+            mount -t overlay overlay -o "ro,nodev,nosuid,noexec,lowerdir=$PWD/lower:$PWD/empty,nfs_export=off,uuid=on,metacopy=off" reference
+            exec 9<reference
+            umount -l reference
+            setpriv --reuid "$1" --regid "$2" --clear-groups --no-new-privs "$3" "$phase"
+            exec 9<&-
+            umount merged
+          done
+          SETUP
