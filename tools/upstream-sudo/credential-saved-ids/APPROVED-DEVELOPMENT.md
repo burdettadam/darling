@@ -274,3 +274,21 @@ establishes guest credential activation or guest authentication.
 
 This development review updates three component digests and the digest
 of this document. All runtime and independent acceptance requirements remain.
+
+## Reconciled credential development review, 22 December 2026
+
+The active branch and credential consolidation histories now share a candidate.
+Run 262 restored ordinary prefix startup and completed host qualification.
+The independent hard-link check failed in default overlay mode. The explicit
+indexed experiment now supports the credential consolidation branch, keeping
+the same disposable hosted runner restrictions, mount checks and guest tests.
+
+DarlingServer 5bc5e5152593 shares a value-only comparison of the six numeric
+IDs and known history across plan comparison, startup and locked completion.
+The existing input validity checks, group comparisons, lock acquisition,
+image authority, refusal paths and publication order are retained. The
+paired-ID setter and saved-ID assignment are unchanged. The host checks for
+task credentials, exec plans, credential operations, taint, Process credential
+operations, exec admission and retained startup submission all passed.
+This is a source-binding refresh under the existing development approval.
+It supplies no runtime qualification and changes no acceptance requirement.
