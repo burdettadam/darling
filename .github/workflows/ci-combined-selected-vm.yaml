@@ -110,6 +110,21 @@ jobs:
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
+      - name: Build pinned Rust helpers in the same producer while core compiles
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/tests/rust-helper-handoff.py
+          python3 -I -B tools/upstream-sudo/ci-rust-helper-handoff.py produce --vm-work \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --archive "$RUNNER_TEMP/rust-helpers.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: selected-rust-helpers-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rust-helpers.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
   host-contracts:
     if: >-
       github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
@@ -493,6 +508,10 @@ jobs:
         with:
           name: selected-server-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/server-artifact
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: selected-rust-helpers-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rust-artifact
       - name: Restore exact profile after successful producer join
         run: |
           set -euo pipefail
@@ -520,6 +539,7 @@ jobs:
           timeout -s KILL 1740 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
+            --fresh-rust-helper-archive "$RUNNER_TEMP/rust-artifact/rust-helpers.tar.gz" \
             --fresh-server-archive "$RUNNER_TEMP/server-artifact/server-proof.tar.gz" "${archive_options[@]}" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
       - name: Preserve bounded complete profile result

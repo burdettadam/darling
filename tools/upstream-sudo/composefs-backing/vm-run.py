@@ -218,7 +218,8 @@ def source_names(authority=False, *, server_startup=False, initial_macho=False, 
                                  COMBINED_HANDOFF_SOURCE, SERVER_HANDOFF_TOOL,
                                  SELECTED_ROUTE_TOOL, SELECTED_ROUTE_TEST, PRODUCER_JOIN_TOOL, PRODUCER_JOIN_TEST,
                                  SELECTED_PREPARE_TOOL, SELECTED_PREPARE_TEST,
-                                 'tools/upstream-sudo/ci-prefetch-vm.py', 'tools/upstream-sudo/ci-prefetch-crates.py') +
+                                 'tools/upstream-sudo/ci-prefetch-vm.py', 'tools/upstream-sudo/ci-prefetch-crates.py',
+                                 'tools/upstream-sudo/ci-rust-helper-handoff.py') +
                                 (RETAINED_MEMORY_SOURCES if retained_memory else ()))))
     if server_startup:
         return SERVER_STARTUP_SOURCE_NAMES
@@ -1627,6 +1628,9 @@ def run(args):
         fresh_server_archive = getattr(args, 'fresh_server_archive', None)
         require((fresh_server_archive is not None) == combined_handoff,
                 'fresh Server archive requires exactly the combined selected handoff cohort')
+        rust_helper_archive = getattr(args, 'fresh_rust_helper_archive', None)
+        require(rust_helper_archive is None or (combined_handoff and not reuse_helpers and not rust_jobs and
+                not overlap_builds), 'Rust helper archive requires the exact combined selected cohort')
         transported_core = combined_handoff or os.environ.get('GITHUB_REF') == SELECTED_HANDOFF_REF
         if transported_core:
             require(initial_mode and authority_mode and server_mode and retained_mode and
@@ -1662,6 +1666,11 @@ def run(args):
                     getattr(args, 'native_server_jobs', None) is None and
                     getattr(args, 'native_compiler_cache', None) is None,
                     'combined handoff requires the exact ordinary same-run archive and no native compiler overrides')
+        if rust_helper_archive is not None:
+            require(rust_helper_archive == parent / 'rust-artifact/rust-helpers.tar.gz' and
+                    rust_helper_archive.resolve(strict=True) == rust_helper_archive and
+                    rust_helper_archive.is_file() and rust_helper_archive.stat().st_uid == os.getuid() and
+                    rust_helper_archive.stat().st_nlink == 1, 'invalid same-run Rust helper archive')
         args.work.mkdir(mode=0o700)
         work, commands = args.work, shared.Commands(args.work)
         if initial_mode:
@@ -1789,6 +1798,14 @@ def run(args):
                               **({'crate_origin': archive_origin} if archive_origin is not None else {}),
                               **({'rust_jobs': rust_jobs} if rust_jobs else {}),
                               **({'overlap_builds': True} if overlap_builds else {}))
+        if rust_helper_archive is not None:
+            rust_transport = load('selected_rust_helper_handoff', HERE.parent / 'ci-rust-helper-handoff.py')
+            def build_probe():
+                build, digest, reused = rust_transport.restore(work, rust_helper_archive,
+                    rust_transport.identity(work, vm_work=True), commands=commands,
+                    crate_origin=archive_origin, expected_compilers=tools_before['rust'])
+                report['same_run_rust_helpers_reused'] = reused
+                return build, digest
         if reuse_helpers:
             shared_probe = reuse_paired_helpers(work, server_origin, commit, before, tools_before, authority_before)
             authority_command = None
@@ -2020,6 +2037,8 @@ if __name__ == '__main__':
                         help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--fresh-server-archive', type=Path,
                         help='exact same-run selected Server proof in the independent combined cohort')
+    parser.add_argument('--fresh-rust-helper-archive', type=Path,
+                        help='same-run exact Rust build proof for independent selected VM')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
     parser.add_argument('--rust-jobs', type=int, choices=(3,))

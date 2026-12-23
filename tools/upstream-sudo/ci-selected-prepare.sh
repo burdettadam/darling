@@ -26,14 +26,16 @@ fi
     else
         packages=(dpkg-dev erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev
             gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf)
-        if [[ "$role" == host || "$role" == vm ]]; then packages+=(qemu-system-x86 qemu-utils); fi
+        if [[ "$role" == host || "$role" == vm || "$role" == server ]]; then packages+=(qemu-system-x86 qemu-utils); fi
         if [[ "$role" == host ]]; then packages+=(ccache ninja-build); fi
     fi
     ci_host_apt_install -y --no-install-recommends install "${packages[@]}"
     ci_host_apt_install -y --no-install-recommends --no-remove build-dep ./
     dpkg-checkbuilddeps debian/control
-    if [[ "$role" == vm ]]; then
+    if [[ "$role" == vm || "$role" == server ]]; then
         rustup toolchain install 1.100.1 --profile minimal
+    fi
+    if [[ "$role" == vm ]]; then
         bash tools/upstream-sudo/ci-kvm-ready.sh
     fi
     printf 'CI_SELECTED_SETUP packages_seconds=%s\n' "$((SECONDS - phase))"
