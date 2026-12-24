@@ -21,8 +21,12 @@ No Apple private code or reverse-engineered implementation is used.
    subordinate-ID files; the host files are not modified. The guest writes
    a receipt and the host checks the actual underlying native
    owner, group and hard links. A mere successful config parse is not a pass.
-3. Mount discovery: libmount must parse the real mountinfo table and report
-   the root mount's device and mount ID, agreeing with native stat.
+3. Mount discovery: libmount parses the real mountinfo table and reports
+   the root mount's device and mount ID, agreeing with native stat. DarlingServer
+   now uses libmount for its production device-collision check; the former
+   handwritten parser is removed. The byte/entry limits and fail-closed
+   malformed-table controls remain. Install util-linux libmount development
+   headers and library when building DarlingServer.
 4. Immutable/writable topology: the server now supports distinct device leases
    in one process-owned mount namespace. It still needs a typed namespace
    router that selects each authority by retained root/mount identity, handles

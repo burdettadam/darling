@@ -61,6 +61,8 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo -n apt-get update -qq
+          sudo -n apt-get install -y --no-install-recommends libmount-dev
           # Server and XNU supply receipt inputs. The account tests also
           # compile the pinned libc comparison routine.
           git submodule update --init --depth 1 --jobs 2 -- \
@@ -109,6 +111,8 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo -n apt-get update -qq
+          sudo -n apt-get install -y --no-install-recommends libmount-dev
           git submodule update --init --depth 1 -- src/external/darlingserver
           sh src/external/darlingserver/tests/run-legacy-projection.sh c++ mounted
           sh src/external/darlingserver/tests/run-startup-filesystem.sh c++
@@ -136,6 +140,8 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo -n apt-get update -qq
+          sudo -n apt-get install -y --no-install-recommends libmount-dev
           git submodule update --init --depth 1 -- src/external/darlingserver
           sh src/external/darlingserver/tests/run-filesystem-authority.sh
           bash src/external/darlingserver/tests/run-protected-writer-store.sh

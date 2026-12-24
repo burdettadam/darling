@@ -153,7 +153,7 @@ build_pam_mount_observer() {
         "$work/build/pam-observe-mode.o" "$server/src/filesystem-records.cpp" \
         "$work/build/pam-observe-server.o" "$server/src/guest-metadata.cpp" "$server/src/startup-directories.cpp" \
         "$server/src/protected-installation.cpp" "$server/src/filesystem-object.cpp" \
-        "$server/src/readable-object.cpp" "$server/src/utility.cpp" -lcrypto -o "$work/bin/pam-mount-observer"
+        "$server/src/readable-object.cpp" "$server/src/utility.cpp" -lcrypto -lmount -o "$work/bin/pam-mount-observer"
 }
 stage_pam_mount_observer() {
     build_pam_mount_observer || return

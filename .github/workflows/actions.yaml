@@ -88,7 +88,7 @@ jobs:
           fi
           started=$SECONDS
           trap 'printf "CI_FULL_SETUP mode=%s seconds=%s\\n" "$CI_FULL_SPEED_MODE" "$((SECONDS - started))"' EXIT
-          packages=(clang llvm cmake make ninja-build libssl-dev unzip file git-lfs
+          packages=(clang llvm cmake make ninja-build libssl-dev libmount-dev unzip file git-lfs
                     devscripts equivs debhelper automake xdg-user-dirs)
           if [[ "$CI_FULL_SPEED_MODE" == cache-cold || "$CI_FULL_SPEED_MODE" == cache-warm || "$CI_FULL_SUDO_CACHE_REQUEST" == true ]]; then
             packages+=(ccache)
