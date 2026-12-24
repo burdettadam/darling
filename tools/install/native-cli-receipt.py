@@ -58,7 +58,11 @@ def validate_publication(receipt, staging_id, entries):
             and re.fullmatch(r'[0-9a-f]{32}', staging_id)
             and type(entries) is int and entries > 0
             and type(receipt.get('entries')) is int and receipt['entries'] == entries
-            and digest(receipt.get('manifest_sha256'))):
+            and isinstance(receipt.get('generation_id'), str)
+            and re.fullmatch(r'[0-9a-f]{32}', receipt['generation_id'])
+            and receipt.get('generation_name') == 'generation-' + receipt['generation_id']
+            and digest(receipt.get('manifest_sha256'))
+            and receipt['manifest_sha256'] != '0' * 64):
         raise ValueError('Actual CLI publication qualification was incomplete or did not match staging')
 
 
@@ -70,6 +74,7 @@ def main():
         validate_envelope(receipt, staging_id, *hashes, int(entries))
     elif mode == 'publication' and not hashes:
         validate_publication(receipt, staging_id, int(entries))
+        print(receipt['generation_id'], receipt['manifest_sha256'])
     else:
         raise ValueError('invalid receipt validation command')
 

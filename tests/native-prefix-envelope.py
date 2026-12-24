@@ -139,6 +139,23 @@ class Ordinary(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(tool.stat().st_mode), 0o600)
             self.assertEqual(stat.S_IMODE((stage / 'tree/tmp').stat().st_mode), 0o700)
 
+    def test_startup_selection_requires_exact_published_identity(self):
+        generation = 'ab' * 16
+        receipt = dict.fromkeys(validator.UNQUALIFIED, False)
+        receipt.update(format=1, kind='darling-image-generation-publication',
+                       status='published-unselected', published=True, publication_attempted=True,
+                       pending_cleanup='published-retained', native_root_protection_observed=True,
+                       development_untrusted=False, independent_source_inodes=True,
+                       staging_id=STAGING_ID, entries=5, generation_id=generation,
+                       generation_name='generation-' + generation, manifest_sha256='cd' * 32)
+        validator.validate_publication(receipt, STAGING_ID, 5)
+        for key, value in [('generation_id', '../bad'), ('generation_id', None),
+                           ('generation_name', 'generation-' + 'ef' * 16),
+                           ('manifest_sha256', '0' * 64), ('selected', True),
+                           ('development_untrusted', True), ('entries', 4)]:
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                validator.validate_publication(dict(receipt, **{key: value}), STAGING_ID, 5)
+
     def test_sticky_leaf_requires_explicit_mode_and_no_declared_descendants(self):
         entries = {'tmp': {'type': 'directory', 'mode': '1777'},
                    'other': {'type': 'directory', 'mode': '0777'},

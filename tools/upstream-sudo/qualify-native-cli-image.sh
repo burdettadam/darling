@@ -32,7 +32,10 @@ case "$native" in /root/darling-native-cli.????????) ;; *) exit 1 ;; esac
 # after retaining receipts. Never put a pointer to this temporary store.
 trap 'sudo -n rm -rf -- "$native"' EXIT
 sudo -n install -d -o 0 -g 0 -m 0700 "$native/program" "$native/stage" "$native/store" "$native/installed"
-for relative in tools/install/complete-image-envelope.py tools/install/publish-image-generation.py cmake/guest-metadata-payloads.py; do
+consumer="$work/darling-build/native-cli-startup"
+bash tools/upstream-sudo/native-ownership/build-cli-startup.sh "$consumer"
+sudo -n install -m 0500 -o 0 -g 0 "$consumer" "$native/program/cli-startup"
+for relative in tools/install/native-cli-receipt.py tools/install/complete-image-envelope.py tools/install/publish-image-generation.py cmake/guest-metadata-payloads.py; do
     sudo -n install -D -o 0 -g 0 -m 0444 "$relative" "$native/program/$relative"
     git show "$GITHUB_SHA:$relative" | sudo -n cmp - "$native/program/$relative"
 done
@@ -76,11 +79,17 @@ expected_entries=$(python3 -I -B -c 'import json,sys; print(json.load(open(sys.a
 python3 -I -B tools/install/native-cli-receipt.py envelope "$envelope" "$staging_id" \
     "$expected_entries" "$declarations_sha" "$payloads_sha"
 publication="$work/logs/native-cli-publication.json"
-status=0
+# Keep the publisher receipt private through validation. Never open a path
+# supplied by the receipt. The consumer derives it from the fixed store and ID.
 sudo -n timeout -s KILL 900 /usr/bin/python3 -I -B \
     "$native/program/tools/install/publish-image-generation.py" \
-    --staging "$native/stage" --store "$native/store" >"$publication" || status=$?
+    --staging "$native/stage" --store "$native/store" |
+    sudo -n tee "$native/publication.json" >"$publication"
 cat "$publication"
-[[ "$status" == 0 ]]
-python3 -I -B tools/install/native-cli-receipt.py publication "$publication" "$staging_id" "$expected_entries"
-printf 'Actual installed CLI published into a disposable protected store; no startup selection or runtime admission.\n' >>"$GITHUB_STEP_SUMMARY"
+selection=$(sudo -n /usr/bin/python3 -I -B "$native/program/tools/install/native-cli-receipt.py" \
+    publication "$native/publication.json" "$staging_id" "$expected_entries")
+read -r identifier digest <<<"$selection"
+sudo -n timeout -s KILL 180 "$native/program/cli-startup" "$(id -u)" "$(id -g)" \
+    "$expected_entries" "$native" "$identifier" "$digest" |
+    tee "$work/logs/native-cli-startup.log"
+printf 'Installed CLI captured by DarlingServer startup and dyld verified after native privilege drop. No guest admission.\n' >>"$GITHUB_STEP_SUMMARY"
