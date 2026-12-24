@@ -292,3 +292,16 @@ task credentials, exec plans, credential operations, taint, Process credential
 operations, exec admission and retained startup submission all passed.
 This is a source-binding refresh under the existing development approval.
 It supplies no runtime qualification and changes no acceptance requirement.
+
+## Shared CLI generation review, 24 December 2026
+
+The indexed startup changes since bb3e62e6 concern mount ownership. The
+generation runner supplies a private bind mount. The privilege suite checks
+the namespace, mount ID, flags and absence of nested mounts before making
+the lower read-only. It checks the ID again before returning control to
+the namespace owner for verification and unmount. Standalone runs still
+create and release their own bind mount.
+
+The saved-ID fixture, paired setters, expected identities and guest pass
+criteria are unchanged. This review refreshes the two development input
+digests under the existing delegation. Runtime qualification remains open.

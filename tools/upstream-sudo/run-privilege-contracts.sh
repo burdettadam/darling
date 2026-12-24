@@ -70,6 +70,9 @@ prepare_indexed_start() {
     # Reuse only the exact mount supplied by the private generation owner.
     # An ordinary run must still have no mount at or below the runtime root.
     if [[ -n ${CLI_GENERATION_MOUNT_ID:-} ]]; then
+        local host_namespace
+        host_namespace=$(sudo -n readlink /proc/1/ns/mnt)
+        [[ -n $host_namespace && $(readlink /proc/self/ns/mnt) != "$host_namespace" ]]
         [[ $CLI_GENERATION_MOUNT_ID =~ ^[1-9][0-9]*$ ]]
         [[ $(findmnt -nr -M "$DARLING_ROOT" -O nosuid,nodev -o ID) == "$CLI_GENERATION_MOUNT_ID" ]]
         awk 'index($5, "/usr/libexec/darling/") == 1 {exit 1}' /proc/self/mountinfo
@@ -81,6 +84,7 @@ prepare_indexed_start() {
     local observed
     observed=$(findmnt -nr -M /usr/libexec/darling -o ID)
     [[ $observed =~ ^[1-9][0-9]*$ ]]
+    [[ -z ${CLI_GENERATION_MOUNT_ID:-} || $observed == "$CLI_GENERATION_MOUNT_ID" ]]
     indexed_mount_id=$observed
     sudo -n /usr/bin/mount -o remount,bind,ro,nosuid,nodev /usr/libexec/darling
     [[ $(findmnt -nr -M /usr/libexec/darling -O ro,nosuid,nodev -o ID) == "$indexed_mount_id" ]]
