@@ -7,6 +7,7 @@ set -euo pipefail
 [[ ${CI_NATIVE_LEGACY_PLAN:-false} == true && $(id -u) != 0 ]]
 [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
 work=${SUDO_DARLING_EXPERIMENT:?}
+python3 -IB tools/upstream-sudo/tests/generation-copy.py
 plan="$work/darling-build/guest-image/declarations.json"
 [[ -f "$plan" && ! -L "$plan" ]]
 sha256sum --check "$work/results/native-cli-plan.sha256"
@@ -91,7 +92,7 @@ read -r identifier digest <<<"$selection"
 sudo -n timeout -s KILL 600 /usr/bin/python3 -I -B \
     "$native/program/tools/install/project-cli-image.py" "$native" |
     tee "$work/logs/native-cli-projection.log"
-for relative in native-ownership/generation-guest.sh runtime-stopped.py; do
+for relative in native-ownership/{generation-guest.sh,generation-mount.sh,check-generation.py} runtime-stopped.py; do
     target="$native/program/${relative##*/}"
     sudo -n install -o 0 -g 0 -m 0400 "tools/upstream-sudo/$relative" "$target"
     git show "$GITHUB_SHA:tools/upstream-sudo/$relative" | sudo -n cmp - "$target"
@@ -102,3 +103,12 @@ sudo -n timeout -s KILL 480 unshare --mount --propagation private \
     </dev/null | tee "$work/logs/native-cli-startup.log"
 sudo -n python3 -IB tools/upstream-sudo/runtime-stopped.py /usr/libexec/darling /usr/bin/darling
 printf 'Verified CLI generation `%s` through ordinary guest startup, restart and shutdown. Privileged acceptance is separate.\n' "$identifier" >>"$GITHUB_STEP_SUMMARY"
+# Preserve a verified copy for mutable /opt test additions. No working-copy
+# object is a permission grant or a source of privileged execution authority.
+sudo -n cp -a --reflink=auto "$native/projection/tree" "$native/runtime"
+sudo -n python3 -IB "$native/program/check-generation.py" "$native/projection/tree" "$native/runtime"
+printf '%s %s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$identifier" |
+    sudo -n tee "$native/job" >/dev/null
+printf 'CLI_GENERATION_STORE=%s\nCLI_GENERATION_ID=%s\n' "$native" "$identifier" >>"$GITHUB_ENV"
+# The workflow's always-run cleanup owns the store after this handoff.
+trap - EXIT

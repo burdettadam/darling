@@ -319,7 +319,7 @@ jobs:
         run: |
           set -euo pipefail
           status=0
-          bash tools/upstream-sudo/run-guest.sh || status=$?
+          bash tools/upstream-sudo/native-ownership/generation-phase.sh sudo || status=$?
           printf '%s\n' "$status" > "$SUDO_DARLING_EXPERIMENT/results/upstream-sudo.status"
           exit "$status"
 
@@ -330,7 +330,7 @@ jobs:
           python3 tools/upstream-sudo/run-phase.py --phase direct \
             --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
-            bash tools/upstream-sudo/run-direct-contracts.sh
+            bash tools/upstream-sudo/native-ownership/generation-phase.sh direct
 
       - name: Reject unsafe active policy after a passing direct positive profile
         id: active
@@ -339,7 +339,7 @@ jobs:
           python3 tools/upstream-sudo/run-phase.py --phase active-policy \
             --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
-            bash tools/upstream-sudo/run-active-policy-contracts.sh
+            bash tools/upstream-sudo/native-ownership/generation-phase.sh active
 
       - name: Qualify normal-path delivery after every prerequisite gate passes
         id: delivery
@@ -394,6 +394,10 @@ jobs:
           )
           rm -rf -- "$work"
           exit "$status"
+
+      - name: Release the shared CLI generation after guest shutdown
+        if: always() && steps.native_cli_publication.outcome == 'success'
+        run: bash tools/upstream-sudo/native-ownership/generation-phase.sh cleanup
 
       - name: Report qualification boundaries and retained diagnostics
         if: always()
