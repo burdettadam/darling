@@ -14,6 +14,17 @@ view=
 registered=0
 attached=0
 target="$work/prefix/Volumes/DarlingData"
+home_path=/Users/darling-volume-home
+service_path=/private/etc/pam.d/darling-volume-service
+# Never reuse an allocated native identity for the isolated home owner.
+[[ $uid != 60010 && $gid != 60020 ]]
+if getent passwd 60010 >/dev/null || getent group 60020 >/dev/null; then exit 1; fi
+unmount_accounts() {
+    local item
+    for item in "$work/prefix$service_path" "$work/prefix$home_path"; do
+        if mountpoint -q "$item"; then umount "$item" || return 1; fi
+    done
+}
 ordinary() {
     setpriv --reuid="$uid" --regid="$gid" --init-groups -- /usr/bin/env -i \
         HOME="$home" PATH=/usr/bin:/bin DPREFIX="$work/prefix" "$@"
@@ -25,10 +36,15 @@ cleanup() {
     local result=$?
     trap - EXIT
     if (( active )); then shutdown_guest || result=1; fi
-    if (( attached )); then umount "$target" || result=1; fi
+    if [[ $mode == native ]] && (( attached )); then
+        unmount_accounts || result=1
+        umount "$target" || result=1
+    fi
     if [[ -n $view ]]; then
-        if mountpoint -q "$view"; then umount "$view" || result=1; fi
-        rmdir "$view" || result=1
+        for path in "$view.homes" "$view.pam" "$view"; do
+            if mountpoint -q "$path"; then umount "$path" || result=1; fi
+            if [[ -d $path ]]; then rmdir "$path" || result=1; fi
+        done
     fi
     if (( registered )); then rmdir "$registry" || result=1; fi
     if mountpoint -q "$dir/private/raw"; then umount "$dir/private/raw" || result=1; fi
@@ -53,18 +69,27 @@ if [[ $mode == darling ]]; then
     active=0
     ordinary mkdir -m 0700 "$target"
 fi
+ordinary mkdir -p "$work/prefix/Users" "$work/prefix/private/etc/pam.d"
+ordinary mkdir -m 0700 "$work/prefix$home_path"
+ordinary /bin/sh -ec 'set -C; : > "$1"' sh "$work/prefix$service_path"
 key=$(ordinary stat -c '%d-%i' "$work/prefix")
 [[ $key =~ ^[0-9]+-[0-9]+$ ]]
 mkdir -m 0700 "$registry"
 registered=1
 view="$registry/$uid-$key"
-mkdir -m 0700 "$view"
+mkdir -m 0700 "$view" "$view.homes" "$view.pam"
 for phase in prepare verify; do
     mount -o loop,nodev,nosuid,noexec "$dir/private/image" "$raw"
     if [[ $phase == prepare ]]; then
         mkdir -m 0700 "$raw/state"
         chown 60010:60020 "$raw/state"
+        mkdir -m 0700 "$raw/homes" "$raw/pam" "$raw/homes/darling-volume-home"
+        chown 60010:60020 "$raw/homes/darling-volume-home"
+        printf '%s\n' 'auth requisite pam_deny.so' 'account requisite pam_deny.so' > "$raw/pam/darling-volume-service"
+        chmod 0644 "$raw/pam/darling-volume-service"
     fi
+    mount --bind "$raw/homes" "$view.homes"
+    mount --bind "$raw/pam" "$view.pam"
     # util-linux creates the mount user namespace. Neither map includes host root.
     mount --bind -o "X-mount.idmap=u:60010:$uid:1 g:60020:$gid:1" "$raw/state" "$view"
     [[ $(stat -c '%u:%g:%a' "$view") == "$uid:$gid:700" ]]
@@ -72,20 +97,30 @@ for phase in prepare verify; do
         findmnt -n -o VFS-OPTIONS --mountpoint "$view" | tr ',' '\n' | grep -Fx "$flag"
     done
     if [[ $mode == native ]]; then
-        "${BASH_SOURCE[0]%/*}/attach" "$work/prefix"
         attached=1
+        "${BASH_SOURCE[0]%/*}/attach" "$work/prefix"
+        ordinary "$work/probe" installed-metadata "$uid" "$gid" "$work/prefix$service_path" "$work/prefix$home_path" > "$dir/observed"
         ordinary "$work/probe" "$phase" persistence "$target/test" /unused "$uid" "$gid" "$uid" "$gid"
+        unmount_accounts
         umount "$target"
         attached=0
     else
         active=1
         contract /opt/darling-ownership-probe/ownership-persistence "$phase" persistence \
             "$guest/test" /unused "$uid" "$gid" "$uid" "$gid"
+        contract /opt/darling-ownership-probe/ownership-persistence installed-metadata "$uid" "$gid" \
+            "$service_path" "$home_path" > "$dir/observed"
         shutdown_guest
         active=0
     fi
     [[ $(stat -c '%u:%g:%a:%h' "$raw/state/test/renamed") == 60010:60020:440:2 ]]
     [[ $(stat -c '%i' "$raw/state/test/renamed") == "$(stat -c '%i' "$raw/state/test/alias")" ]]
+    cat "$dir/observed"
+    grep -Fx 'INSTALLED_METADATA_VALUES row=1 path=0:0:100644 descriptor=0:0:100644' "$dir/observed"
+    grep -Fx 'INSTALLED_METADATA_VALUES row=2 path=60010:60020:40700 descriptor=-' "$dir/observed"
+    grep -Fx 'INSTALLED_METADATA row=2 result=open-refused' "$dir/observed"
+    umount "$view.homes"
+    umount "$view.pam"
     umount "$view"
     umount "$raw"
     echo "PASS: $mode $phase mapped ext4 stat, fstat and hard links"

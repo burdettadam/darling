@@ -78,3 +78,26 @@ The Linux VFS translates owners and enforces access. An absent registration
 leaves startup unchanged. A selected but invalid mount aborts startup.
 The installed guest check uses this path for two boots with an intervening
 ext4 remount. It leaves account databases and the system image untouched.
+
+## Per-prefix homes and PAM services
+
+The same registration name with a .homes or .pam suffix selects a separate
+root-owned mount (0700, rw,nodev,nosuid,noexec). Each registration works
+independently. Only a native administrator can provision the source tree.
+Use dedicated mounts with no untrusted aliases. No owner mapping grants the
+guest native root privileges.
+
+* Each .homes child must be a non-root-owned directory with mode 0700 and
+  nonzero group. It mounts over an empty caller-owned Users/<name> directory.
+  Provision mapped IDs and reserve the corresponding native identities before
+  enabling a production home.
+* Each .pam child must be a nonempty, single-link regular file owned by
+  root:root with mode 0644. It mounts over a caller-owned empty regular
+  file of the same name in private/etc/pam.d. Existing policies are never
+  replaced. The administrator updates the backing service, and the ordinary
+  launcher cannot edit it.
+
+The disposable check uses a deny-only service and a separate private home.
+It checks service stat/fstat, home ownership and ordinary open denial on
+both starts. This does not migrate passwd, master.passwd or group, or
+establish successful authentication.
