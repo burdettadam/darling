@@ -199,6 +199,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Exercise legacy and managed XNU stat conversion on Linux
+        run: |
+          set -euo pipefail
+          git submodule update --init --depth 1 -- src/external/xnu
+          python3 -B src/external/xnu/darling/tests/vchroot-object/run-host.py --cc cc
       - name: Validate native ownership on a private ext4 mount
         run: |
           set -euo pipefail
