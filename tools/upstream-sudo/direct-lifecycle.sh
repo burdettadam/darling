@@ -1,12 +1,18 @@
 # Direct sudo contract lifecycle and cleanup. Sourced by run-direct-contracts.sh.
 
+# Use one profile selection for installation, startup and both observations.
+native_private_accounts=false
+if [[ ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec ]]; then
+    native_private_accounts=true
+fi
+
 assert_stopped() { sudo -n python3 "$recipe/runtime-stopped.py" "$DARLING_ROOT" "$launcher"; }
 account_transaction() {
     local operation=$1
     local -a stage_arguments=()
     if [[ $operation == apply ]]; then
         stage_arguments=(--stage "$work/account-stage")
-        if [[ ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec ]]; then
+        if $native_private_accounts; then
             stage_arguments+=(--native-private)
         fi
     fi
@@ -95,7 +101,7 @@ release_direct_accounts() {
 }
 start_guest() {
     local label=$1 status=0
-    if [[ $label == direct && ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec &&
+    if [[ $label == direct && $native_private_accounts == true &&
           ${pam_inputs_recorded:-false} == true ]]; then
         register_direct_accounts
     fi

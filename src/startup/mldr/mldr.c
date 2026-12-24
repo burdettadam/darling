@@ -1260,23 +1260,9 @@ static int standard_descriptor_signal_mask(int operation, const uint64_t* mask, 
 static int validate_standard_plan_descriptor(int descriptor, unsigned slot, void* context) {
 	const int* original = context;
 	if (slot >= 3 || original[slot] != (int)slot) return -EINVAL;
-	struct stat expected, received;
-	int result;
-	do { result = fstat(original[slot], &expected); } while (result < 0 && errno == EINTR);
-	if (result < 0) return -errno;
-	do { result = fstat(descriptor, &received); } while (result < 0 && errno == EINTR);
-	if (result < 0) return -errno;
-	int expected_flags, received_flags;
-	do { expected_flags = fcntl(original[slot], F_GETFL); } while (expected_flags < 0 && errno == EINTR);
-	if (expected_flags < 0) return -errno;
-	do { received_flags = fcntl(descriptor, F_GETFL); } while (received_flags < 0 && errno == EINTR);
-	if (received_flags < 0) return -errno;
-	// The exact returned rights preserve the open descriptions. These checks
-	// reject a changed or mismatched object; metadata alone proves no such
-	// identity, slot authority, or privilege-transition readiness.
-	return expected.st_dev == received.st_dev && expected.st_ino == received.st_ino &&
-		expected.st_mode == received.st_mode && expected.st_rdev == received.st_rdev &&
-		expected_flags == received_flags ? 0 : -ESTALE;
+	// Check the returned right before the installer replaces any slot.
+	// Even an identical device and flags can belong to a separate open.
+	return dserver_native_standard_verify_alias(original[slot], descriptor);
 }
 
 static int selected_startup_failure(const char* stage, int code) {

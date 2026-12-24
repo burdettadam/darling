@@ -45,7 +45,7 @@ static int saved[3], saved_flags[3], endpoints[2];
 static bool preserve_plan, rpc_signals_blocked, received_low;
 static int channel[2], last_rights[3] = {-1, -1, -1};
 static int confirm_error, signal_block_error, signal_restore_error, recapture_error;
-enum reply_fault { REPLY_VALID, REPLY_BAD_MASK, REPLY_UNKNOWN_KIND, REPLY_WRONG_SOURCE,
+enum reply_fault { REPLY_VALID, REPLY_BAD_MASK, REPLY_UNKNOWN_KIND, REPLY_WRONG_SOURCE, REPLY_REOPEN,
     REPLY_CONFIRM_ROOT, REPLY_CONFIRM_RIGHT, REPLY_ERROR_WITH_RIGHTS, REPLY_DEFAULT_RIGHT };
 static enum reply_fault reply_fault;
 #endif
@@ -131,6 +131,13 @@ static void transfer_rights(unsigned present, int result[3], bool wrong_source) 
     for (unsigned slot = 0; slot < 3; ++slot)
         if (present & (1u << slot)) sources[count++] = wrong_source && slot == 2 ? endpoints[0] : (int)slot;
     if (!count) return;
+    int reopened = -1;
+    if (reply_fault == REPLY_REOPEN) {
+        require(present == 7);
+        reopened = open("/dev/null", O_WRONLY | O_CLOEXEC);
+        require(reopened >= 3);
+        sources[2] = reopened;
+    }
     char byte = 'P';
     struct iovec iov = {&byte, 1};
     union { struct cmsghdr align; unsigned char bytes[CMSG_SPACE(sizeof(sources))]; } control = {0};
@@ -142,6 +149,7 @@ static void transfer_rights(unsigned present, int result[3], bool wrong_source) 
     header->cmsg_len = CMSG_LEN(count * sizeof(int));
     memcpy(CMSG_DATA(header), sources, count * sizeof(int));
     require(sendmsg(channel[0], &message, MSG_NOSIGNAL) == 1);
+    if (reopened >= 0) close(reopened);
     memset(&control, 0, sizeof(control)); message.msg_controllen = sizeof(control);
     require(recvmsg(channel[1], &message, MSG_CMSG_CLOEXEC) == 1 &&
         !(message.msg_flags & (MSG_TRUNC | MSG_CTRUNC)));
@@ -359,6 +367,26 @@ int main(void) {
             "actual plan and Confirm preserve every fixed-slot layout, low incoming rights and saved signal mask");
         check_startup_diagnostic(NULL, 0);
         close(lr.exec_image_fd);
+    }
+    // A second open has identical inode, device, mode and status flags, but
+    // cannot preserve the original open file description across exec.
+    {
+        reset_plan(); mask = 7; reply_fault = REPLY_REOPEN;
+        struct load_results candidate = selected();
+        int environment = candidate.exec_environment_fd;
+        install_slots(mask); clear_standard_cloexec();
+        int original = open("/dev/null", O_WRONLY | O_CLOEXEC);
+        require(original >= 3 && dup2(original, 2) == 2);
+        close(original);
+        int result = admit_selected_startup(&candidate);
+        bool released = returned_rights_closed();
+        restore_slots();
+        CHECK(result == -ESTALE && rpc_calls == 1 && !native_installations && released &&
+            !candidate.selected_startup_admitted && native_signal_mask() == prior_signal_mask,
+            "a separate open of the same device is refused before any standard slot is replaced");
+        check_startup_diagnostic("plan-install", result);
+        if (result < 0) close(environment);
+        close(candidate.exec_image_fd);
     }
     const enum reply_fault preparation_faults[] = {REPLY_BAD_MASK, REPLY_UNKNOWN_KIND,
         REPLY_WRONG_SOURCE, REPLY_ERROR_WITH_RIGHTS};

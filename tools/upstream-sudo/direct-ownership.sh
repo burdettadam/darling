@@ -37,7 +37,7 @@ observe_installed_pam_metadata() {
         *) return 2 ;;
     esac
     local -a options=()
-    if [[ ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec ]]; then
+    if [[ ${native_private_accounts:-false} == true ]]; then
         options+=(--direct-access)
     fi
     local log="$work/logs/pam-installed-descriptor-metadata$suffix.log"
