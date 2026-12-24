@@ -23,10 +23,21 @@ verify() {
     /usr/bin/python3 -IB "$base/program/check-generation.py" "$base/projection/tree" "$root" \
         --installed "$base/installed/usr/libexec/darling"
 }
+ordinary=(setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups --
+    /usr/bin/env -i "$@" CLI_GENERATION_MOUNT_ID="$id")
+check_images() {
+    # The receipts and build files belong to the ordinary runner.
+    "${ordinary[@]}" /bin/bash -ec '
+        exec python3 -IB "$DARLING_SRC/tools/upstream-sudo/pam-contracts/inputs.py" verify-images \
+            --work "$SUDO_DARLING_EXPERIMENT" --runtime-root "$DARLING_ROOT" \
+            --source-sha "$GITHUB_SHA" --generation "$CLI_GENERATION_ID"
+    ' </dev/null
+}
 verify
+if [[ $phase == direct || $phase == active ]]; then check_images; fi
 rc=0
-setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- \
-    /usr/bin/env -i "$@" CLI_GENERATION_MOUNT_ID="$id" /bin/bash "$recipe" </dev/null || rc=$?
+"${ordinary[@]}" /bin/bash "$recipe" </dev/null || rc=$?
 verify
+if [[ $phase == sudo || $phase == direct || $phase == active ]]; then check_images; fi
 umount "$root"
 exit "$rc"

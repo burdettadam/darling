@@ -135,6 +135,46 @@ class Inputs(unittest.TestCase):
         self.receipt.write_text(json.dumps(result, sort_keys=True) + "\n")
         return result
 
+    def test_generation_identity_and_replaced_image(self):
+        args = (self.work, self.runtime, self.source_sha, "a" * 32)
+        inputs.check_generation_images("record-images", *args)
+        inputs.check_generation_images("verify-images", *args)
+        with self.assertRaises(FileExistsError):
+            inputs.check_generation_images("record-images", *args)
+        with self.assertRaisesRegex(ValueError, "since first"):
+            inputs.check_generation_images("verify-images", *args[:-1], "b" * 32)
+        image = self.runtime / "opt/sudo-upstream/bin/sudo"
+        replacement = image.with_suffix(".new")
+        replacement.write_bytes(image.read_bytes())
+        replacement.chmod(image.stat().st_mode)
+        replacement.replace(image)
+        with self.assertRaisesRegex(ValueError, "since first"):
+            inputs.check_generation_images("verify-images", *args)
+
+    def test_generation_plugin_and_config_drift(self):
+        args = (self.work, self.runtime, self.source_sha, "a" * 32)
+        plugin = self.runtime / "opt/sudo-upstream/libexec/sudo/sudoers.so"
+        plugin.chmod(0o666)
+        with self.assertRaisesRegex(ValueError, "type or mode"):
+            inputs.generation_images(*args)
+        plugin.chmod(0o644)
+        plugin.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "signed build"):
+            inputs.generation_images(*args)
+
+    def test_generation_cli(self):
+        def run(command):
+            return subprocess.run([sys.executable, "-IB", str(HERE / "inputs.py"), command,
+                "--work", str(self.work), "--runtime-root", str(self.runtime),
+                "--source-sha", self.source_sha, "--generation", "e" * 32],
+                capture_output=True, text=True, timeout=10)
+        for command in ("record-images", "verify-images"):
+            result = run(command)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("3 signed sudo images", result.stdout)
+        (self.runtime / inputs.SUDO_CONFIGURATION[1:]).write_bytes(b"changed")
+        self.assertNotEqual(run("verify-images").returncode, 0)
+
     def test_module_inventory_matches_reviewed_service(self):
         # Keep a literal independent expected set; installed input inspection
         # still resolves and hashes actual modules and their dependencies.

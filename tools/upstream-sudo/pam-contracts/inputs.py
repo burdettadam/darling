@@ -231,6 +231,47 @@ def signed_sudo_inputs(build, runtime_digest, roots):
     return checksum, result, sudo_configuration
 
 
+def generation_images(work, runtime_root, source_sha, generation):
+    """Observe installed files while stopped. This never grants execution rights."""
+    if not re.fullmatch("[0-9a-f]{32}", generation):
+        raise ValueError("Invalid generation identity")
+    baseline = acceptance.source_receipt(work, source_sha)
+    if baseline["status"] != "passed":
+        raise ValueError(baseline["reason"])
+    config, signed, policy = signed_sudo_inputs(work / "sudo-build", baseline["sha256"],
+                                               [("runtime", runtime_root)])
+    images = {}
+    for name, digest in sorted(signed.items()):
+        path = pam_policy.plain_path(runtime_root, name[1:])
+        fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as stream:
+            before = os.fstat(fd)
+            if not stat.S_ISREG(before.st_mode) or before.st_mode & 0o022:
+                raise ValueError("Invalid installed image type or mode: " + name)
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                raise ValueError("Installed image bytes changed: " + name)
+            def identity(info):
+                return [info.st_dev, info.st_ino, info.st_uid, info.st_gid, info.st_mode,
+                        info.st_size, info.st_nlink, info.st_ctime_ns]
+            held = identity(before)
+            if held != identity(os.fstat(fd)) or held != identity(path.lstat()):
+                raise ValueError("Installed image changed during observation: " + name)
+            images[name] = {"object": held, "sha256": digest}
+    return {"generation": generation, "source": source_sha, "build": config,
+            "sudo_configuration": policy, "images": images}
+
+
+def check_generation_images(command, work, runtime_root, source_sha, generation):
+    current = generation_images(work, runtime_root, source_sha, generation)
+    receipt = work / "results/installed-sudo-images.json"
+    if command == "record-images":
+        with receipt.open("x") as output:
+            json.dump(current, output, sort_keys=True)
+    elif command != "verify-images" or json_input(receipt)[0] != current:
+        raise ValueError("Installed sudo images changed since first guest startup")
+    print(f"{command}: {len(current['images'])} signed sudo images on generation {generation}")
+
+
 def snapshot(work, stage, prefix, runtime_root, source_sha, sudo_build, images=()):
     for path in (work, stage, prefix, runtime_root, sudo_build):
         if not path.is_absolute() or path.resolve() != path or not path.is_dir():
@@ -295,6 +336,14 @@ def verify(work, stage, prefix, runtime_root, source_sha, sudo_build, receipt, i
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] in (["record-images"], ["verify-images"]):
+        parser.add_argument("command")
+        parser.add_argument("--work", type=Path, required=True)
+        parser.add_argument("--runtime-root", type=Path, required=True)
+        parser.add_argument("--source-sha", required=True)
+        parser.add_argument("--generation", required=True)
+        check_generation_images(**vars(parser.parse_args()))
+        return
     parser.add_argument("command", choices=("snapshot", "verify"))
     for name in ("work", "stage", "prefix", "runtime-root", "sudo-build"):
         parser.add_argument("--" + name, type=Path, required=True)

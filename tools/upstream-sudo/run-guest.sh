@@ -22,6 +22,13 @@ sudo -n chmod 4755 "$DARLING_ROOT/opt/sudo-upstream/bin/sudo"
 stat -c '%u:%g:%a %n' "$DARLING_ROOT/opt/sudo-upstream/bin/sudo" \
     "$DARLING_ROOT/opt/sudo-upstream/etc/sudoers"
 
+recipe=$(cd -- "$(dirname -- "$0")" && pwd)
+if [[ -n ${CLI_GENERATION_ID:-} ]]; then
+    python3 -IB "$recipe/pam-contracts/inputs.py" record-images \
+        --work "$work" --runtime-root "$DARLING_ROOT" --source-sha "$GITHUB_SHA" \
+        --generation "$CLI_GENERATION_ID"
+fi
+
 cleanup() {
     local result=$? shutdown_status=0 survivor_status=0 log
     trap - EXIT
@@ -39,27 +46,7 @@ cleanup() {
         result=1
     fi
     # Report survivors, without signaling unrelated host processes.
-    sudo -n python3 - "$DARLING_ROOT" "$launcher" <<'PY' || survivor_status=$?
-import os
-from pathlib import Path
-import sys
-root = os.path.realpath(sys.argv[1]) + "/"
-launcher = Path(sys.argv[2])
-owned = {os.path.realpath(launcher), os.path.realpath(launcher.with_name("darlingserver"))}
-survivors = []
-for entry in Path("/proc").iterdir():
-    if not entry.name.isdigit():
-        continue
-    try:
-        executable = os.readlink(entry / "exe").removesuffix(" (deleted)")
-    except (FileNotFoundError, ProcessLookupError):
-        continue
-    if executable in owned or executable.startswith(root):
-        survivors.append((entry.name, executable))
-if survivors:
-    raise SystemExit(f"Darling processes survived shutdown: {survivors}")
-print("Verified Darling shutdown")
-PY
+    sudo -n python3 -IB "$recipe/runtime-stopped.py" "$DARLING_ROOT" "$launcher" || survivor_status=$?
     if (( shutdown_status == 0 && survivor_status == 0 )); then
         if [[ -n ${GITHUB_OUTPUT:-} ]]; then
             printf 'runtime_stopped=true\n' >>"$GITHUB_OUTPUT"
