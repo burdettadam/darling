@@ -36,7 +36,7 @@ def compile_consumer(server, destination):
         command += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
     command += [str(server / 'tests/host/image_generation_authority_test.cpp')]
     command += [str(server / ('src/' + name + '.cpp')) for name in sources]
-    command += ['-lcrypto', '-Wl,--wrap=name_to_handle_at', '-o', str(destination)]
+    command += ['-lcrypto', '-lmount', '-Wl,--wrap=name_to_handle_at', '-o', str(destination)]
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
     if result.returncode:
         raise RuntimeError(result.stdout)
