@@ -21,7 +21,7 @@ int main(int argc, char **argv)
         {"lxc.idmap", "u 0 200000 65536"},
         {"lxc.idmap", "g 0 200000 65536"},
         {"lxc.net.0.type", "empty"},
-        {"lxc.mount.auto", "proc:ro"},
+        {"lxc.mount.auto", "proc:mixed"},
         {"lxc.uts.name", "darling-native-probe"},
         {"lxc.tty.max", "0"},
         {"lxc.pty.max", "0"},
