@@ -16,7 +16,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-enum { host_base = 200000, map_count = 65536, guest_user = 501, guest_group = 20 };
+enum { map_count = 65536, guest_user = 501, guest_group = 20 };
 static void require(bool condition, const char *what)
 {
     if (!condition) {
@@ -33,12 +33,12 @@ static void wait_byte(int fd)
     char byte;
     require(read(fd, &byte, 1) == 1 && byte == 'x', "receive namespace handshake");
 }
-static void write_map(pid_t child, const char *name)
+static void write_map(pid_t child, const char *name, unsigned host_base)
 {
     char path[128], mapping[80];
     int size = snprintf(path, sizeof(path), "/proc/%ld/%s", (long)child, name);
     require(size > 0 && (size_t)size < sizeof(path), "map path");
-    size = snprintf(mapping, sizeof(mapping), "0 %d %d\n", host_base, map_count);
+    size = snprintf(mapping, sizeof(mapping), "0 %u %d\n", host_base, map_count);
     require(size > 0 && (size_t)size < sizeof(mapping), "mapping length");
     int fd = open(path, O_WRONLY | O_CLOEXEC);
     require(fd >= 0, name);
@@ -112,8 +112,14 @@ static void guest(const char *backing, const char *view, bool seed)
 }
 int main(int argc, char **argv)
 {
-    require(argc == 4 && (!strcmp(argv[3], "seed") || !strcmp(argv[3], "verify")) &&
+    require(argc == 5 && (!strcmp(argv[3], "seed") || !strcmp(argv[3], "verify")) &&
         getuid() == 0 && geteuid() == 0, "isolated root harness invocation");
+    errno = 0;
+    char *end = NULL;
+    unsigned long base = strtoul(argv[4], &end, 10);
+    require(!errno && argv[4][0] >= '1' && argv[4][0] <= '9' && !*end &&
+        base >= map_count && base < 2000000000UL, "valid subordinate ID base");
+    const unsigned host_base = (unsigned)base;
     bool seed = !strcmp(argv[3], "seed");
     int ready[2], proceed[2];
     require(pipe2(ready, O_CLOEXEC) == 0 && pipe2(proceed, O_CLOEXEC) == 0, "handshake pipes");
@@ -129,8 +135,8 @@ int main(int argc, char **argv)
     }
     close(ready[1]); close(proceed[0]);
     wait_byte(ready[0]); close(ready[0]);
-    write_map(child, "uid_map");
-    write_map(child, "gid_map");
+    write_map(child, "uid_map", host_base);
+    write_map(child, "gid_map", host_base);
     char path[128];
     require(snprintf(path, sizeof(path), "/proc/%ld/ns/user", (long)child) > 0, "userns path");
     int userns = open(path, O_RDONLY | O_CLOEXEC);

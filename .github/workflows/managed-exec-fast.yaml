@@ -202,6 +202,7 @@ jobs:
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           source_dir=tools/upstream-sudo/native-ownership
+          python3 -I -B "$source_dir/test_subordinate_ids.py"
           cc -std=c11 -Wall -Wextra -Werror -O2 "$source_dir/idmapped-ownership.c" -o "$RUNNER_TEMP/idmapped-ownership"
           native=$(sudo -n mktemp -d /root/darling-native-idmap.XXXXXXXX)
           case "$native" in /root/darling-native-idmap.????????) ;; *) exit 1 ;; esac
@@ -209,6 +210,8 @@ jobs:
           sudo -n install -o 0 -g 0 -m 0500 "$RUNNER_TEMP/idmapped-ownership" "$native/probe"
           sudo -n install -o 0 -g 0 -m 0400 "$source_dir/run-idmapped.sh" "$native/run.sh"
           git show "$GITHUB_SHA:$source_dir/run-idmapped.sh" | sudo -n cmp - "$native/run.sh"
+          sudo -n install -o 0 -g 0 -m 0400 "$source_dir/subordinate_ids.py" "$native/subordinate_ids.py"
+          git show "$GITHUB_SHA:$source_dir/subordinate_ids.py" | sudo -n cmp - "$native/subordinate_ids.py"
           sudo -n unshare --mount --propagation private -- /usr/bin/timeout -k 5 120 /bin/bash "$native/run.sh" "$native/probe"
           echo "Native ext4 ownership, mapped process credentials and restart only. No Darwin guest acceptance." >> "$GITHUB_STEP_SUMMARY"
 
@@ -249,5 +252,7 @@ jobs:
           sudo -n install -o 0 -g 0 -m 0500 "$RUNNER_TEMP/lxc-guest" "$native/guest"
           sudo -n install -o 0 -g 0 -m 0400 "$source_dir/run-liblxc.sh" "$native/run.sh"
           git show "$GITHUB_SHA:$source_dir/run-liblxc.sh" | sudo -n cmp - "$native/run.sh"
+          sudo -n install -o 0 -g 0 -m 0400 "$source_dir/subordinate_ids.py" "$native/subordinate_ids.py"
+          git show "$GITHUB_SHA:$source_dir/subordinate_ids.py" | sudo -n cmp - "$native/subordinate_ids.py"
           sudo -n unshare --mount --propagation private -- /usr/bin/timeout -k 5 120 /bin/bash "$native/run.sh" "$native/probe" "$native/guest"
           echo "libmount live table and isolated liblxc guest only. No Darling production lifecycle or sudo qualification." >> "$GITHUB_STEP_SUMMARY"

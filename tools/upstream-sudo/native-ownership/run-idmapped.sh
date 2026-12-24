@@ -5,6 +5,8 @@ set -euo pipefail
 [[ $(readlink /proc/self/ns/mnt) != "$(readlink /proc/1/ns/mnt)" ]]
 probe=$1
 [[ -x "$probe" && $(stat -c %u "$probe") == 0 ]]
+base=$(/usr/bin/python3 -I -B "${BASH_SOURCE[0]%/*}/subordinate_ids.py")
+[[ "$base" =~ ^[1-9][0-9]{4,9}$ && "$base" -ge 65536 && "$base" -lt 2000000000 ]]
 umask 077
 fixture=$(mktemp -d /tmp/darling-idmapped.XXXXXXXX)
 cleanup() {
@@ -23,10 +25,10 @@ mount -o loop,nodev,nosuid,noexec "$fixture/image" "$fixture/backing"
 chmod 0700 "$fixture/backing"
 printf private > "$fixture/backing/private"
 chmod 0600 "$fixture/backing/private"
-"$probe" "$fixture/backing" "$fixture/view" seed
+"$probe" "$fixture/backing" "$fixture/view" seed "$base"
 umount "$fixture/view"
 umount "$fixture/backing"
 # Independent new mount and new mapped process. No persistent in-memory record
 # can supply the restarted ownership values.
 mount -o loop,nodev,nosuid,noexec "$fixture/image" "$fixture/backing"
-"$probe" "$fixture/backing" "$fixture/view" verify
+"$probe" "$fixture/backing" "$fixture/view" verify "$base"

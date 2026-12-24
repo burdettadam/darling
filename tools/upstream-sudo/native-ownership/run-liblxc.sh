@@ -30,32 +30,8 @@ trap 'exit 130' INT
 # Scope the allocation to this private mount namespace instead of changing
 # the host's actual subuid/subgid assignments. The real helpers still
 # validate the declared range, and namespace teardown revokes its visibility.
-base=$(python3 - <<'PYIDS'
-import subprocess
-occupied = []
-for path in ("/etc/subuid", "/etc/subgid"):
-    with open(path) as stream:
-        for line in stream:
-            if not line.strip() or line.startswith("#"):
-                continue
-            _, lo, count = line.strip().split(":")
-            lo, count = int(lo), int(count)
-            if lo < 0 or count <= 0:
-                raise ValueError("invalid subordinate ID range")
-            occupied.append((lo, lo + count))
-for database in ("passwd", "group"):
-    for line in subprocess.check_output(["getent", database], text=True).splitlines():
-        identifier = int(line.split(":")[2])
-        occupied.append((identifier, identifier + 1))
-for start in range(200000, 2000000000, 65536):
-    if all(start + 65536 <= lo or hi <= start for lo, hi in occupied):
-        print(start)
-        break
-else:
-    raise ValueError("no free subordinate range")
-PYIDS
-)
-[[ "$base" =~ ^[0-9]+$ && "$base" -ge 65536 ]]
+base=$(/usr/bin/python3 -I -B "${BASH_SOURCE[0]%/*}/subordinate_ids.py")
+[[ "$base" =~ ^[1-9][0-9]{4,9}$ && "$base" -ge 65536 && "$base" -lt 2000000000 ]]
 for kind in subuid subgid; do
     cp -- "/etc/$kind" "$fixture/$kind"
     printf '\nroot:%s:65536\n' "$base" >> "$fixture/$kind"
