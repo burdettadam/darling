@@ -57,6 +57,7 @@ jobs:
         tuning: ${{ fromJSON(github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-integration-tuning]') && '["standard","warm-six","host-overlap"]' || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cost-priority]') && '["standard","cost-priority"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-warm-graph]') && '["standard","warm-ninja","warm-six-overlap"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-prep-overlap]') && '["standard","prep-overlap"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-metadata-grouping]') && '["standard","metadata-grouping"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-metadata-shards]') && '["standard","metadata-shards"]') || '["standard"]') }}
     env:
       CI_FULL_TEST_TUNING: ${{ matrix.tuning }}
+      CI_FULL_BUILD_INVENTORY: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-build-inventory]') }}
       # Promote cost hints in the ordinary active-branch auto-cache path, not
       # the historical matched controls. All warm-graph lanes share the hints.
       CI_FULL_COST_DEFAULT: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && matrix.mode == 'cache-warm' && (github.event_name != 'push' || (!contains(github.event.head_commit.message, '[ci full-cost-priority]') && !contains(github.event.head_commit.message, '[ci full-integration-tuning]') && !contains(github.event.head_commit.message, '[ci full-cache-warm]') && !contains(github.event.head_commit.message, '[ci full-cache-auto]'))) }}
@@ -206,6 +207,9 @@ jobs:
       - name: Validate independent unittest shard membership and failure propagation
         if: matrix.tuning == 'metadata-shards'
         run: python3 -I -B tools/upstream-sudo/tests/metadata-shards.py
+      - name: Validate compile-inventory classification
+        if: env.CI_FULL_BUILD_INVENTORY == 'true'
+        run: python3 -I -B tools/upstream-sudo/tests/compile-inventory.py
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
         env:

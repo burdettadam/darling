@@ -97,7 +97,7 @@ run_logged() {
     printf '\nRunning %s\n' "$label"
     "$@" >"$work/logs/$label.log" 2>&1 || status=$?
     case "$label" in
-        saved-id-source-preflight|darling-ctest|sudo-recipe-ctest|full-cli-cache-stats|full-cli-cache-counters)
+        saved-id-source-preflight|darling-ctest|sudo-recipe-ctest|full-cli-cache-stats|full-cli-cache-counters|full-compile-inventory)
             # Keep every test result visible, including previously failing
             # gates after they pass, and the bounded source-preflight result.
             # A final tail can omit their early rows.
@@ -274,6 +274,15 @@ if [[ "$tuning" == cost-priority || "$cost_default" == true ]]; then
     run_logged ctest-cost-fixture bash "$recipe/tests/ctest-cost-priority.sh"
     cost_options+=(-DDARLING_CI_CTEST_COST_PRIORITY=ON)
 fi
+inventory_options=()
+inventory_requested=${CI_FULL_BUILD_INVENTORY:-false}
+case "$inventory_requested" in
+    false) ;;
+    true)
+        [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]]
+        inventory_options+=(-DCMAKE_EXPORT_COMPILE_COMMANDS=ON) ;;
+    *) exit 64 ;;
+esac
 metadata_options=()
 metadata_test_grouping=0
 if [[ "$tuning" == metadata-grouping ]]; then
@@ -300,7 +309,7 @@ run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXF
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE="$cache_flag" \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
         -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
-        "${debug_options[@]}" "${cost_options[@]}" "${metadata_options[@]}"
+        "${debug_options[@]}" "${cost_options[@]}" "${metadata_options[@]}" "${inventory_options[@]}"
 # Join before the source build even if the assembler has already exited.
 # On earlier failure the EXIT trap drains it and preserves the failure.
 join_assembler
@@ -326,6 +335,12 @@ printf 'CI_FULL_TUNING compile_jobs=%s\n' "$compile_jobs"
 # The same command and status are preserved (including a failing build).
 run_logged darling-build bash -c 'TIMEFORMAT="CI_FULL_BUILD_CPU wall=%3R user=%3U sys=%3S"; time "$@"' _ \
     cmake --build "$build" --parallel "$compile_jobs"
+if [[ "$inventory_requested" == true ]]; then
+    # Performance observations never stand in for a qualification receipt.
+    run_logged full-compile-inventory python3 -I -B "$recipe/ci-compile-inventory.py" \
+        --build "$build" --source "$DARLING_SRC" || \
+        printf 'Compilation inventory unavailable; full qualification continues unchanged.\n'
+fi
 if [[ "$cache_flag" == OFF ]]; then
     run_logged full-cli-cache-stats /usr/bin/ccache --show-stats
     run_logged full-cli-cache-counters /usr/bin/ccache --print-stats
