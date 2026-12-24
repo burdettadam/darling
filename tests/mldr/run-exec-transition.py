@@ -372,6 +372,14 @@ def main():
             (work / 'darling').mkdir()
             (work / 'darling/emulation').symlink_to(emulation / 'include', target_is_directory=True)
             caller = (emulation / 'src/xnu_syscall/bsd/impl/process/execve.c').read_text()
+            # Compile the normal caller without path-query test definitions.
+            body = function(caller, 'sys_execve_with_spawn_options')
+            begin = body.index('size_t selected_root_length = 0;') + len('size_t selected_root_length = 0;')
+            end = body.index('ret = dserver_rpc_mldr_path(', begin)
+            (work / 'xnu-exec-route.inc').write_text(body[begin:end])
+            subprocess.run(command + [str(fixture.with_name('exec_route.c')), '-o', str(work / 'route-test')],
+                           check=True, timeout=30)
+            subprocess.run([str(work / 'route-test')], check=True, timeout=10)
             (work / 'xnu-standard-descriptors.inc').write_text(function(caller, 'capture_standard_descriptors'))
             subprocess.run(command + ['-I' + str(emulation / 'include'),
                 str(fixture.with_name('exec_startup_descriptors.c')), '-o', str(work / 'startup-test')],
