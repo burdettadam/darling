@@ -299,7 +299,31 @@ add_test(NAME sudo_identity
 
 # Tests of the install and packaging scripts; they need no Darling build
 find_package(Python3 QUIET COMPONENTS Interpreter)
+option(DARLING_CI_METADATA_TEST_SHARDS "Run independent metadata unittest methods in two bounded workers" OFF)
 if (Python3_Interpreter_FOUND)
+	# Only the requested benchmark selects method sharding. Each CTest keeps
+	# its name, full method membership, timeout, output checks and result.
+	function(darling_add_metadata_test name script class)
+		set(shard_env ${ARGN})
+		if(DARLING_CI_METADATA_TEST_SHARDS)
+			add_test(NAME "${name}"
+				COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" ${shard_env}
+					${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tools/upstream-sudo/ci-unittest-shards.py
+					${CMAKE_SOURCE_DIR}/tests/${script} "${class}")
+			# CTest reserves these two slots against its existing CPU budget.
+			set_tests_properties("${name}" PROPERTIES PROCESSORS 2)
+		else()
+			if(shard_env)
+				add_test(NAME "${name}"
+					COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" ${shard_env}
+						${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/${script})
+			else()
+				add_test(NAME "${name}"
+					COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+						${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/${script})
+			endif()
+		endif()
+	endfunction()
 	add_test(NAME submodule_remotes
 		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/submodule-remotes.py)
 	add_subdirectory(tests/quicktime)
@@ -308,9 +332,7 @@ if (Python3_Interpreter_FOUND)
 			${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/swift-toolchain.py)
 	add_test(NAME install_symlink
 		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/install-symlink.py)
-	add_test(NAME guest_metadata_declarations
-		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
-			${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/guest-metadata-declarations.py)
+	darling_add_metadata_test(guest_metadata_declarations guest-metadata-declarations.py GuestMetadataDeclarations)
 	# The declaration suite runs many separate CMake projects. Each command
 	# retains its own 25-second limit inside the fixture.
 	set_tests_properties(guest_metadata_declarations PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
@@ -326,13 +348,9 @@ if (Python3_Interpreter_FOUND)
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-cctools-metadata.py)
 	set_tests_properties(guest_cctools_metadata PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
-	add_test(NAME guest_runtime_support_metadata
-		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
-			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-runtime-support-metadata.py)
+	darling_add_metadata_test(guest_runtime_support_metadata guest-runtime-support-metadata.py RuntimeSupportMetadata "PYTHONDONTWRITEBYTECODE=1")
 	set_tests_properties(guest_runtime_support_metadata PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
-	add_test(NAME guest_resource_metadata
-		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
-			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-resource-metadata.py)
+	darling_add_metadata_test(guest_resource_metadata guest-resource-metadata.py ResourceMetadata "PYTHONDONTWRITEBYTECODE=1")
 	set_tests_properties(guest_resource_metadata PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME guest_install_archive
 		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-install-archive.py)

@@ -39,7 +39,7 @@ case "$mode" in baseline|prepared|lean-debug|cache-cold|cache-warm) ;; *) exit 6
 tuning=${CI_FULL_TEST_TUNING:-standard}
 case "$tuning" in
     standard) ;;
-    warm-six|host-overlap|cost-priority|warm-six-overlap|warm-ninja|prep-overlap|metadata-grouping) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
+    warm-six|host-overlap|cost-priority|warm-six-overlap|warm-ninja|prep-overlap|metadata-grouping|metadata-shards) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
     *) exit 64 ;;
 esac
 printf 'CI_FULL_CONFIG mode=%s jobs=%s tuning=%s\n' "$mode" "$JOBS" "$tuning"
@@ -280,7 +280,10 @@ if [[ "$tuning" == metadata-grouping ]]; then
     metadata_options+=(-DDARLING_CI_METADATA_SINGLE_PASS=ON)
     metadata_test_grouping=1
 fi
-printf 'CI_FULL_TUNING metadata_test_grouping=%s\n' "$metadata_test_grouping"
+if [[ "$tuning" == metadata-shards && "$JOBS" -ge 4 ]]; then
+    metadata_options+=(-DDARLING_CI_METADATA_TEST_SHARDS=ON)
+fi
+printf 'CI_FULL_TUNING metadata_test_grouping=%s metadata_options=%s\n' "$metadata_test_grouping" "${metadata_options[*]}"
 # A warm Ninja experiment reuses only compiler objects, never a build
 # directory or link/install output. A cold auto fallback retains Make.
 generator='Unix Makefiles'
