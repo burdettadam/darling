@@ -142,5 +142,9 @@ for phase in prepare verify; do
     umount "$view.pam"
     umount "$view"
     umount "$raw"
+    if [[ $phase == prepare ]]; then
+        # Restart over an identical, nonempty service, as the direct suite does.
+        ordinary /bin/sh -ec 'umask 022; printf "%s\n" "auth requisite pam_deny.so" "account requisite pam_deny.so" > "$1"; chmod 0644 "$1"' sh "$work/prefix$service_path"
+    fi
     echo "PASS: $mode $phase mapped ext4 stat, fstat and hard links"
 done

@@ -92,12 +92,18 @@ guest native root privileges.
   Provision mapped IDs and reserve the corresponding native identities before
   enabling a production home.
 * Each .pam child must be a nonempty, single-link regular file owned by
-  root:root with mode 0644. It mounts over a caller-owned empty regular
-  file of the same name in private/etc/pam.d. Existing policies are never
-  replaced. The administrator updates the backing service, and the ordinary
+  root:root with mode 0644. It mounts over a caller-owned, single-link regular
+  file in private/etc/pam.d. The slot must be empty or contain an identical
+  public service (0644, at most 64 KiB). Different policies are refused. The administrator updates the backing service, and the ordinary
   launcher cannot edit it.
 
 The disposable check uses a deny-only service and a separate private home.
 It checks service stat/fstat, home ownership and ordinary open denial on
 both starts. This does not migrate passwd, master.passwd or group, or
 establish successful authentication.
+
+On the sudo development branch the hosted direct profile also registers
+the three test homes and both pinned PAM services on private tmpfs mounts.
+They survive launcher restart and are released after verified shutdown.
+The account transaction still checks and restores the original files.
+The separate ext4 test covers persistence across filesystem remount.

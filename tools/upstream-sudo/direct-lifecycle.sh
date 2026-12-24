@@ -38,8 +38,61 @@ restore_accounts() {
         account_restored=true
     fi
 }
+# Disposable hosted direct profile only. Keep the registrations across both
+# launcher lifetimes, and release them only after a verified shutdown.
+account_registry=/run/darling-volumes
+account_view=
+register_direct_accounts() {
+    local key owner leaf profile
+    [[ $GITHUB_REPOSITORY == burdettadam/darling && $RUNNER_ENVIRONMENT == github-hosted &&
+       $GITHUB_ACTIONS == true && $EUID != 0 && -z $account_view ]]
+    assert_stopped
+    account_transaction verify >/dev/null
+    for owner in 60010 60011 60012; do
+        if getent passwd "$owner" >/dev/null; then return 1; fi
+    done
+    if getent group 60020 >/dev/null; then return 1; fi
+    key=$(stat -c '%u-%d-%i' "$DPREFIX")
+    [[ $key =~ ^[1-9][0-9]*-[0-9]+-[0-9]+$ && ${key%%-*} == "$EUID" ]]
+    sudo -n mkdir -m 0700 "$account_registry"
+    account_view="$account_registry/$key"
+    for leaf in homes pam; do
+        sudo -n mkdir -m 0700 "$account_view.$leaf"
+        sudo -n mount -t tmpfs -o mode=0700,nodev,nosuid,noexec,size=16M tmpfs "$account_view.$leaf"
+    done
+    owner=60010
+    for leaf in darling-sudo-test-auth darling-sudo-test-auth-locked darling-sudo-test-auth-shell; do
+        sudo -n install -d -m 0700 -o "$owner" -g 60020 "$account_view.homes/$leaf"
+        owner=$((owner+1))
+    done
+    # Pin the public test service independently of all guest and staged files.
+    # No password material or account databases are imported by this path.
+    for leaf in darling-sudo-test sudo; do
+        profile="$account_view.pam/$leaf"
+        python3 -IB -c 'import runpy, sys; sys.stdout.write(runpy.run_path(sys.argv[1])["SERVICE"])' \
+            "$recipe/pam-contracts/prepare-account.py" | sudo -n tee "$profile" >/dev/null
+        printf 'ae5fece6d00ed92a28f89a9da8829607a574e4ace2b6656d1f9966cc8fb5e0df  %s\n' "$profile" |
+            sudo -n sha256sum --check --status -
+        sudo -n chmod 0644 "$profile"
+    done
+    echo 'Registered three disposable native homes and two verified PAM services'
+}
+release_direct_accounts() {
+    local path
+    [[ -n $account_view ]] || return 0
+    for path in "$account_view.homes" "$account_view.pam"; do
+        if sudo -n mountpoint -q "$path"; then sudo -n umount "$path" || return 1; fi
+        if sudo -n test -d "$path"; then sudo -n rmdir "$path" || return 1; fi
+    done
+    sudo -n rmdir "$account_registry" || return 1
+    account_view=
+}
 start_guest() {
     local label=$1 status=0
+    if [[ $label == direct && ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec &&
+          ${pam_inputs_recorded:-false} == true ]]; then
+        register_direct_accounts
+    fi
     runtime_ready=false
     started=true
     "$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/id \
@@ -102,6 +155,7 @@ cleanup() {
                 >"$work/results/pam-inputs-after.json" 2>"$work/logs/pam-inputs-after.log" || pam_inputs_status=$?
             cat "$work/logs/pam-inputs-after.log"
         fi
+        release_direct_accounts || restore=$?
         restore_accounts || restore=$?
         if $policy_replaced; then
             sudo -n cp -a "$work/original-sudoers" "$active_policy" || restore=$?
