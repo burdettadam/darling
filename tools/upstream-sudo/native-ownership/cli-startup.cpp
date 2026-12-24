@@ -2,6 +2,11 @@
 // Disposable installed-image check. No guest, RPC, or installation pointer.
 #include <darlingserver/startup-filesystem.hpp>
 #include <darlingserver/legacy-lower-projection.hpp>
+#include <darlingserver/startup-composefs-coordinator.hpp>
+#include <darlingserver/startup-readiness.hpp>
+#include <sys/wait.h>
+#include <sys/syscall.h>
+#include <climits>
 #include <charconv>
 #include <cstdio>
 #include <cstring>
@@ -66,9 +71,27 @@ int main(int argc, char** argv) {
     StartupProtectedGeneration captured;
     if (int err = StartupProtectedGeneration::captureAndDrop(generation.c_str(), selection,
             uid, gid, {}, captured)) return fail("capture", err);
+    // This child only exercises the normal post-drop readiness protocol.
+    // Discard the inherited generation pins before making any observation.
+    int pair[2];
+    if (socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair)) return fail("socketpair", -errno);
+    FD parent(pair[0]), peer(pair[1]);
+    if (int err = enableStartupCredentials(parent.fd())) return fail("credentials", err);
+    pid_t pid = fork();
+    if (pid < 0) return fail("fork", -errno);
+    if (!pid) {
+        if (dup2(peer.fd(), 3) < 0 || syscall(SYS_close_range, 4U, UINT_MAX, 0U)) _exit(2);
+        alarm(90);
+        char marker = 0;
+        _exit(send(3, ".", 1, MSG_NOSIGNAL) == 1 && read(3, &marker, 1) == 1 && marker == '.' ? 0 : 3);
+    }
+    peer = FD();
+    StartupComposefsChild guard;
+    if (int err = StartupComposefsChild::adopt(pid, parent.fd(), guard)) return fail("adopt", err);
+    if (int err = receiveStartupReadiness(parent.fd(), {pid, uid, gid})) return fail("readiness", err);
     // No overlay is assembled here. Do not use an ordinary install as a lower.
     StartupFilesystem startup(StartupDirectories::unregistered(RunMode::Mode::Root),
-        std::move(captured), StartupComposefsGeneration{}, nullptr);
+        std::move(captured), StartupComposefsGeneration{}, nullptr, &guard);
     if (int err = startup.status()) return fail("startup", err);
     const ProtectedGeneration* held = nullptr;
     if (int err = startup.protectedGeneration(held)) return fail("handoff", err);
@@ -83,6 +106,13 @@ int main(int argc, char** argv) {
     const uint8_t expected[] = {0xcf, 0xfa, 0xed, 0xfe, 7, 0, 0, 1};
     if (header.size() != sizeof(expected) || std::memcmp(header.data(), expected, sizeof(expected)))
         return fail("x86_64 Mach-O header", -ENOEXEC);
+    if (int err = startup.releaseChild(guard)) return fail("protected release", err);
+    if (startup.releaseChild(guard) != -ESTALE) return fail("replayed release", -EPROTO);
+    int status = 0;
+    pid_t reaped;
+    do { reaped = waitpid(pid, &status, 0); } while (reaped < 0 && errno == EINTR);
+    if (reaped != pid || !WIFEXITED(status) || WEXITSTATUS(status)) return fail("child status", -ECHILD);
+    std::puts("Protected CLI generation revalidated and authenticated child released exactly once");
     std::printf("CLI startup retained %u entries and verified dyld after drop to %u/%u\n", entries, uid, gid);
     return 0;
 }
