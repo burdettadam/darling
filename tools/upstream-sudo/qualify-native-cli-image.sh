@@ -31,11 +31,11 @@ case "$native" in /root/darling-native-cli.????????) ;; *) exit 1 ;; esac
 # This disposable qualification intentionally removes the unselected generation
 # after retaining receipts. Never put a pointer to this temporary store.
 trap 'sudo -n rm -rf -- "$native"' EXIT
-sudo -n install -d -o 0 -g 0 -m 0700 "$native/program" "$native/stage" "$native/store" "$native/installed"
+sudo -n install -d -o 0 -g 0 -m 0700 "$native/program" "$native/stage" "$native/store" "$native/installed" "$native/projection" "$native/lower"
 consumer="$work/darling-build/native-cli-startup"
 bash tools/upstream-sudo/native-ownership/build-cli-startup.sh "$consumer"
 sudo -n install -m 0500 -o 0 -g 0 "$consumer" "$native/program/cli-startup"
-for relative in tools/install/native-cli-receipt.py tools/install/complete-image-envelope.py tools/install/publish-image-generation.py cmake/guest-metadata-payloads.py; do
+for relative in tools/install/image-coverage.py tools/install/project-cli-image.py tools/install/native-cli-receipt.py tools/install/complete-image-envelope.py tools/install/publish-image-generation.py cmake/guest-metadata-payloads.py; do
     sudo -n install -D -o 0 -g 0 -m 0444 "$relative" "$native/program/$relative"
     git show "$GITHUB_SHA:$relative" | sudo -n cmp - "$native/program/$relative"
 done
@@ -89,7 +89,14 @@ cat "$publication"
 selection=$(sudo -n /usr/bin/python3 -I -B "$native/program/tools/install/native-cli-receipt.py" \
     publication "$native/publication.json" "$staging_id" "$expected_entries")
 read -r identifier digest <<<"$selection"
-sudo -n timeout -s KILL 180 "$native/program/cli-startup" "$(id -u)" "$(id -g)" \
-    "$expected_entries" "$native" "$identifier" "$digest" |
-    tee "$work/logs/native-cli-startup.log"
+sudo -n timeout -s KILL 600 /usr/bin/python3 -I -B \
+    "$native/program/tools/install/project-cli-image.py" "$native" |
+    tee "$work/logs/native-cli-projection.log"
+sudo -n timeout -s KILL 300 unshare --mount --propagation private /bin/bash -s -- \
+    "$native" "$(id -u)" "$(id -g)" "$expected_entries" "$identifier" "$digest" <<'SH' | tee "$work/logs/native-cli-startup.log"
+set -euo pipefail
+mount --bind "$1/projection/tree" "$1/lower"
+mount -o remount,bind,ro,nosuid,nodev "$1/lower"
+exec "$1/program/cli-startup" "$2" "$3" "$4" "$1" "$5" "$6"
+SH
 printf 'Installed CLI captured by DarlingServer startup and dyld verified after native privilege drop. No guest admission.\n' >>"$GITHUB_STEP_SUMMARY"

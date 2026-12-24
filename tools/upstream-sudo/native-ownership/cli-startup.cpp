@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Disposable installed-image check. No guest, RPC, or installation pointer.
 #include <darlingserver/startup-filesystem.hpp>
+#include <darlingserver/legacy-lower-projection.hpp>
 #include <charconv>
 #include <cstdio>
 #include <cstring>
@@ -54,6 +55,14 @@ int main(int argc, char** argv) {
         if (setrlimit(RLIMIT_NOFILE, &limits)) return fail("descriptor budget", -errno);
     }
     if (prctl(PR_SET_DUMPABLE, 0UL, 0UL, 0UL, 0UL)) return fail("confinement", -errno);
+    Object lower;
+    LegacyProjectionRoot proof;
+    {
+        FD fd(open((store + "/lower").c_str(), O_PATH | O_NOFOLLOW | O_DIRECTORY | O_CLOEXEC));
+        if (fd.fd() < 0) return fail("projection open", -errno);
+        if (int err = Object::pin(fd.fd(), lower)) return fail("projection pin", err);
+        if (int err = LegacyProjectionRoot::capture(lower, proof)) return fail("projection mount", err);
+    }
     StartupProtectedGeneration captured;
     if (int err = StartupProtectedGeneration::captureAndDrop(generation.c_str(), selection,
             uid, gid, {}, captured)) return fail("capture", err);
@@ -66,7 +75,9 @@ int main(int argc, char** argv) {
     if (!held || held->identifier() != selection.identifier ||
         held->manifestDigest() != selection.manifestDigest || held->entryCount() != entries)
         return fail("selection", -ESTALE);
-    if (int err = held->observeRetained()) return fail("retained contents", err);
+    size_t visible = 0;
+    if (int err = held->verifyPublicCopy(lower, proof, visible)) return fail("public copy", err);
+    std::printf("Verified %zu public entries against retained generation after drop\n", visible);
     std::vector<uint8_t> header;
     if (int err = held->readRegular("usr/lib/dyld", 0, 8, header)) return fail("dyld", err);
     const uint8_t expected[] = {0xcf, 0xfa, 0xed, 0xfe, 7, 0, 0, 1};

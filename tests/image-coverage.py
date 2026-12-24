@@ -132,6 +132,61 @@ class Coverage(unittest.TestCase):
         self.write_catalog([['dir/file', 'public/alias']])
         alias = self.inspect()['projection_privacy_partition']['cross_partition_authored_alias_groups']
         self.assertEqual(alias, {'count': 1, 'sample': [{'count': 2, 'sample': ['dir/file', 'public/alias']}]})
+        (self.prefix / 'output').mkdir(mode=0o700)
+        with self.assertRaisesRegex(ValueError, 'privacy boundary'):
+            self.project()
+
+    def project(self):
+        projector = coverage.load('project_cli', SOURCE.with_name('project-cli-image.py'))
+        aliases = {name: tuple(group) for group in self.plan['regular_aliases'] for name in group}
+        entries = {row['path']: row for row in self.entries}
+        payloads = {name: dict(size='7', sha256=hashlib.sha256(b'payload').hexdigest())
+                    for name, row in entries.items() if row['type'] == 'file'}
+        bundle = dict(entries=entries, envelope=self.plan, aliases=aliases, metadata={}, payloads=payloads)
+        contract = projector.contract
+        with contract.opened(self.tree, contract.DIRECTORY) as source, \
+                contract.opened(self.prefix / 'output', contract.DIRECTORY) as output:
+            return projector.build_view(source, output, bundle, (os.getuid(), os.getgid()))
+
+    def test_copy_preserves_public_aliases_and_omits_private_descendants(self):
+        output = self.prefix / 'output'
+        output.mkdir(mode=0o700)
+        (self.tree / 'hidden').mkdir()
+        (self.tree / 'hidden/data').write_bytes(b'payload')
+        (self.tree / 'data').write_bytes(b'payload')
+        os.link(self.file, self.tree / 'alias')
+        self.entries[1]['mode'] = '6755'
+        self.entries += [entry('alias', mode='6755'), entry('hidden', 'directory', '0700'),
+                         entry('hidden/data'), entry('data')]
+        self.write_catalog([['alias', 'dir/file']])
+        self.assertEqual(self.project(), dict(public_entries=5, restricted_entries=2,
+                                              restricted_roots=1, runtime_admitted=False))
+        tree = output / 'tree'
+        self.addCleanup((tree / 'dir').chmod, 0o700)
+        self.addCleanup(tree.chmod, 0o700)
+        self.assertFalse(os.path.lexists(tree / 'hidden'))
+        self.assertEqual(os.readlink(tree / 'dir/link'), 'file')
+        self.assertTrue((tree / 'alias').samefile(tree / 'dir/file'))
+        self.assertFalse((tree / 'alias').samefile(self.file))
+        for path in (tree, tree / 'dir', tree / 'alias'):
+            self.assertEqual(path.stat().st_mode & 0o7777, 0o555)
+        self.assertEqual((tree / 'data').stat().st_mode & 0o7777, 0o444)
+        self.assertEqual(self.file.stat().st_mode & 0o7777, 0o644)
+        self.assertEqual(self.file.stat().st_nlink, 2)
+
+    def test_projection_refuses_overwrite_and_changed_source(self):
+        output = self.prefix / 'output'
+        output.mkdir(mode=0o700)
+        self.write_catalog()
+        (output / 'existing').write_bytes(b'keep')
+        with self.assertRaisesRegex(ValueError, 'empty private destination'):
+            self.project()
+        self.assertEqual((output / 'existing').read_bytes(), b'keep')
+        (output / 'existing').unlink()
+        self.file.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'payload differs'):
+            self.project()
+        self.assertEqual(list(output.iterdir()), [])
 
     def test_native_write_and_symlink_mismatch_detected_without_following(self):
         self.file.chmod(0o666)

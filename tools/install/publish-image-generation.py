@@ -609,6 +609,20 @@ class Builder:
             if pin is not None:
                 os.close(pin)
 
+    def copy_tree(self, source, before, bundle):
+        for path, entry in sorted(bundle['entries'].items(), key=lambda item: (item[0].count('/'), item[0])):
+            target = 'tree/' + path
+            if entry['type'] == 'directory':
+                self.directory(target)
+            elif entry['type'] == 'symlink':
+                self.symlink(target, entry['target'])
+            elif bundle['aliases'].get(path, (path,))[0] == path:
+                self.copy(source, path, before[path], bundle['payloads'][path])
+        for path in sorted(bundle['aliases']):
+            first = bundle['aliases'][path][0]
+            if first != path:
+                self.link('tree/' + first, 'tree/' + path)
+
     def directory(self, path):
         with parent_of(self.fd, path) as (parent, name):
             os.mkdir(name, 0o700, dir_fd=parent)
@@ -823,18 +837,7 @@ def _publish(stage_path, store_path, native):
                         builder.bytes('input.json', bundle['envelope_bytes'])
                         for name, data in bundle['metadata'].items():
                             builder.bytes('metadata/' + name, data)
-                        for path, entry in sorted(bundle['entries'].items(), key=lambda item: (item[0].count('/'), item[0])):
-                            target = 'tree/' + path
-                            if entry['type'] == 'directory':
-                                builder.directory(target)
-                            elif entry['type'] == 'symlink':
-                                builder.symlink(target, entry['target'])
-                            elif bundle['aliases'].get(path, (path,))[0] == path:
-                                builder.copy(source, path, before[path], bundle['payloads'][path])
-                        for path in sorted(bundle['aliases']):
-                            first = bundle['aliases'][path][0]
-                            if first != path:
-                                builder.link('tree/' + first, 'tree/' + path)
+                        builder.copy_tree(source, before, bundle)
                         with opened('tree', DIRECTORY, output) as tree:
                             copied = inventory(tree, owner, builder.mount, contents=True)
                             check_inventory(copied, bundle, owner, projection=True)
