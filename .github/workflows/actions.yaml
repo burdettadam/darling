@@ -54,12 +54,15 @@ jobs:
       max-parallel: 2
       matrix:
         mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-cold]') && '["cache-cold"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-cache-warm]') || contains(github.event.head_commit.message, '[ci full-cache-auto]')) && '["cache-warm"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["cache-warm"]') || (github.ref == 'refs/heads/work/consolidation-integration' && '["lean-debug"]') || '["baseline"]') }}
-        tuning: ${{ fromJSON(github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-integration-tuning]') && '["standard","warm-six","host-overlap"]' || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cost-priority]') && '["standard","cost-priority"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-warm-graph]') && '["standard","warm-ninja","warm-six-overlap"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-prep-overlap]') && '["standard","prep-overlap"]') || '["standard"]') }}
+        tuning: ${{ fromJSON(github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-integration-tuning]') && '["standard","warm-six","host-overlap"]' || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cost-priority]') && '["standard","cost-priority"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-warm-graph]') && '["standard","warm-ninja","warm-six-overlap"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-prep-overlap]') && '["standard","prep-overlap"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-metadata-grouping]') && '["standard","metadata-grouping"]') || '["standard"]') }}
     env:
       CI_FULL_TEST_TUNING: ${{ matrix.tuning }}
       # Promote cost hints in the ordinary active-branch auto-cache path, not
       # the historical matched controls. All warm-graph lanes share the hints.
       CI_FULL_COST_DEFAULT: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && matrix.mode == 'cache-warm' && (github.event_name != 'push' || (!contains(github.event.head_commit.message, '[ci full-cost-priority]') && !contains(github.event.head_commit.message, '[ci full-integration-tuning]') && !contains(github.event.head_commit.message, '[ci full-cache-warm]') && !contains(github.event.head_commit.message, '[ci full-cache-auto]'))) }}
+      # Keep historical benchmark controls serial; ordinary auto-cache and
+      # the next metadata comparison use qualified preparation overlap.
+      CI_FULL_PREP_DEFAULT: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && matrix.mode == 'cache-warm' && (github.event_name != 'push' || (!contains(github.event.head_commit.message, '[ci full-integration-tuning]') && !contains(github.event.head_commit.message, '[ci full-cost-priority]') && !contains(github.event.head_commit.message, '[ci full-warm-graph]') && !contains(github.event.head_commit.message, '[ci full-prep-overlap]') && !contains(github.event.head_commit.message, '[ci full-cache-warm]') && !contains(github.event.head_commit.message, '[ci full-cache-auto]'))) }}
       CI_FULL_SPEED_MODE: ${{ matrix.mode }}
       CI_FULL_CACHE_AUTO: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && matrix.mode == 'cache-warm' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[ci full-cache-auto]') || !contains(github.event.head_commit.message, '[ci full-cache-warm]')) }}
       CI_NATIVE_LEGACY_PLAN: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-legacy-plan]') }}
@@ -195,8 +198,11 @@ jobs:
         if: matrix.mode == 'cache-cold' || matrix.mode == 'cache-warm'
         run: bash tools/upstream-sudo/ci-full-cache.sh verify
       - name: Check preparation-worker join and failure propagation
-        if: matrix.tuning == 'prep-overlap'
+        if: matrix.tuning == 'prep-overlap' || env.CI_FULL_PREP_DEFAULT == 'true'
         run: python3 -I -B tools/upstream-sudo/tests/preparation-overlap.py
+      - name: Compare grouped metadata catalogs byte for byte
+        if: matrix.tuning == 'metadata-grouping'
+        run: python3 -I -B tools/upstream-sudo/tests/metadata-grouping.py
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
         env:

@@ -22,12 +22,19 @@ cases = [
     ("prep-overlap", 4, 11, 17, 0, 17, "true", 3),
     ("prep-overlap", 4, 0, 0, 1, 1, "true", 3),
 ]
-for tuning, jobs, assembler_rc, configure_rc, missing, expected, overlap, workers in cases:
+cases = [(tuning, jobs, assembler_rc, configure_rc, missing, expected, overlap, workers, "false")
+         for tuning, jobs, assembler_rc, configure_rc, missing, expected, overlap, workers in cases]
+cases += [
+    ("standard", 4, 0, 0, 0, 0, "true", 3, "true"),
+    ("standard", 2, 0, 0, 0, 0, "false", 2, "true"),
+    ("standard", 4, 11, 0, 0, 11, "true", 3, "true"),
+]
+for tuning, jobs, assembler_rc, configure_rc, missing, expected, overlap, workers, default in cases:
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
         (work / "logs").mkdir()
         (work / "results").mkdir()
-        setup = f"work={shlex.quote(directory)}; tuning={tuning}; JOBS={jobs}; DARLING_SRC=/tmp;\n"
+        setup = f"work={shlex.quote(directory)}; tuning={tuning}; JOBS={jobs}; DARLING_SRC=/tmp; CI_FULL_PREP_DEFAULT={default}; GITHUB_REF=refs/heads/work/sudo-managed-exec;\n"
         mock = f'''
 run_logged() {{
     printf "%s\\n" "$*" >"$work/assembler-command"

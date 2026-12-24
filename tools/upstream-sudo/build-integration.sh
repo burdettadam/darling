@@ -39,7 +39,7 @@ case "$mode" in baseline|prepared|lean-debug|cache-cold|cache-warm) ;; *) exit 6
 tuning=${CI_FULL_TEST_TUNING:-standard}
 case "$tuning" in
     standard) ;;
-    warm-six|host-overlap|cost-priority|warm-six-overlap|warm-ninja|prep-overlap) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
+    warm-six|host-overlap|cost-priority|warm-six-overlap|warm-ninja|prep-overlap|metadata-grouping) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
     *) exit 64 ;;
 esac
 printf 'CI_FULL_CONFIG mode=%s jobs=%s tuning=%s\n' "$mode" "$JOBS" "$tuning"
@@ -210,9 +210,15 @@ ppc_tools="$work/ppc-tools"
 prep_started=$SECONDS
 assembler_jobs=$JOBS
 prep_overlap=false
-# Only a requested candidate overlaps the out-of-tree assembler build and
-# the CLI CMake configuration. Leave a CPU for the configure process.
-if [[ "$tuning" == prep-overlap && "$JOBS" -ge 4 ]]; then
+prep_default=${CI_FULL_PREP_DEFAULT:-false}
+case "$prep_default" in
+    false) ;;
+    true) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
+    *) exit 64 ;;
+esac
+# The qualified active-branch default or explicit candidate may overlap the
+# out-of-tree assembler build and CLI configure. Reserve one configure CPU.
+if [[ ( "$tuning" == prep-overlap || "$prep_default" == true ) && "$JOBS" -ge 4 ]]; then
     assembler_jobs=$((JOBS - 1))
     prep_overlap=true
 fi
@@ -268,6 +274,10 @@ if [[ "$tuning" == cost-priority || "$cost_default" == true ]]; then
     run_logged ctest-cost-fixture bash "$recipe/tests/ctest-cost-priority.sh"
     cost_options+=(-DDARLING_CI_CTEST_COST_PRIORITY=ON)
 fi
+metadata_options=()
+if [[ "$tuning" == metadata-grouping ]]; then
+    metadata_options+=(-DDARLING_CI_METADATA_SINGLE_PASS=ON)
+fi
 # A warm Ninja experiment reuses only compiler objects, never a build
 # directory or link/install output. A cold auto fallback retains Make.
 generator='Unix Makefiles'
@@ -284,7 +294,7 @@ run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXF
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE="$cache_flag" \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
         -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
-        "${debug_options[@]}" "${cost_options[@]}"
+        "${debug_options[@]}" "${cost_options[@]}" "${metadata_options[@]}"
 # Join before the source build even if the assembler has already exited.
 # On earlier failure the EXIT trap drains it and preserves the failure.
 join_assembler
