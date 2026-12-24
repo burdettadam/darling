@@ -1,6 +1,6 @@
 #!/bin/bash
 # Qualify publication of the matched actual CLI image, before guest fixtures.
-# No running guest sees the private generation; no production pin is changed.
+# Keep the private store alive until both guest boots and final verification finish.
 set -euo pipefail
 [[ $# == 0 && ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
 [[ ${GITHUB_REPOSITORY:-} == burdettadam/darling && ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec ]]
@@ -28,8 +28,7 @@ if not (report.get("structural_candidate_only") is True
 PY
 native=$(sudo -n mktemp -d /root/darling-native-cli.XXXXXXXX)
 case "$native" in /root/darling-native-cli.????????) ;; *) exit 1 ;; esac
-# This disposable qualification intentionally removes the unselected generation
-# after retaining receipts. Never put a pointer to this temporary store.
+# Only the public projection enters the private guest mount namespace.
 trap 'sudo -n rm -rf -- "$native"' EXIT
 sudo -n install -d -o 0 -g 0 -m 0700 "$native/program" "$native/stage" "$native/store" "$native/installed" "$native/projection" "$native/lower"
 consumer="$work/darling-build/native-cli-startup"
@@ -92,11 +91,14 @@ read -r identifier digest <<<"$selection"
 sudo -n timeout -s KILL 600 /usr/bin/python3 -I -B \
     "$native/program/tools/install/project-cli-image.py" "$native" |
     tee "$work/logs/native-cli-projection.log"
-sudo -n timeout -s KILL 300 unshare --mount --propagation private /bin/bash -s -- \
-    "$native" "$(id -u)" "$(id -g)" "$expected_entries" "$identifier" "$digest" <<'SH' | tee "$work/logs/native-cli-startup.log"
-set -euo pipefail
-mount --bind "$1/projection/tree" "$1/lower"
-mount -o remount,bind,ro,nosuid,nodev "$1/lower"
-exec "$1/program/cli-startup" "$2" "$3" "$4" "$1" "$5" "$6"
-SH
-printf 'Installed CLI captured by DarlingServer startup and dyld verified after native privilege drop. No guest admission.\n' >>"$GITHUB_STEP_SUMMARY"
+for relative in native-ownership/generation-guest.sh runtime-stopped.py; do
+    target="$native/program/${relative##*/}"
+    sudo -n install -o 0 -g 0 -m 0400 "tools/upstream-sudo/$relative" "$target"
+    git show "$GITHUB_SHA:tools/upstream-sudo/$relative" | sudo -n cmp - "$target"
+done
+sudo -n timeout -s KILL 480 unshare --mount --propagation private \
+    /bin/bash "$native/program/generation-guest.sh" "$native" "$(id -u)" "$(id -g)" \
+    "$expected_entries" "$identifier" "$digest" "$HOME" "$PWD/tools/upstream-sudo/contracts/run-contract.sh" \
+    </dev/null | tee "$work/logs/native-cli-startup.log"
+sudo -n python3 -IB tools/upstream-sudo/runtime-stopped.py /usr/libexec/darling /usr/bin/darling
+printf 'Verified CLI generation `%s` through ordinary guest startup, restart and shutdown. Privileged acceptance is separate.\n' "$identifier" >>"$GITHUB_STEP_SUMMARY"
