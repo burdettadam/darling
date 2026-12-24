@@ -25,6 +25,63 @@ struct pam_stat_expectation {
 };
 #include "pam-live-account-expectations.h"
 
+#ifdef PAM_NATIVE_VOLUMES
+#include <linux/mount.h>
+#include <linux/openat2.h>
+#include <sys/syscall.h>
+
+// A bind mount has its own mount ID but must expose the exact object held
+// by the root-owned registry. No name here comes from the guest.
+static int inspectNativeVolumes(int merged, int upper)
+{
+    using DarlingServer::FD;
+    struct stat prefix{}, root{};
+    if (fstat(upper, &prefix) || fstat(merged, &root)) return -errno;
+    const std::string key = std::to_string(prefix.st_uid) + "-" + std::to_string(prefix.st_dev) +
+        "-" + std::to_string(prefix.st_ino) + ".";
+    FD registry(open("/run/darling-volumes", O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+    struct stat parent{};
+    if (!registry || fstat(registry.fd(), &parent)) return -errno;
+    if (parent.st_uid || parent.st_gid || parent.st_mode != (S_IFDIR | 0700)) return -EPERM;
+    unsigned mounts = 0, privateFiles = 0;
+    for (const auto& row : pam_stat_expectations) {
+        const std::string_view path(row.path);
+        const char* volume = nullptr;
+        if (path.substr(0, 6) == "Users/") volume = "homes";
+        else if (path == "private/etc/passwd" || path == "private/etc/group") volume = "accounts";
+        else if (path.substr(0, 18) == "private/etc/pam.d/") volume = "pam";
+        struct open_how how{};
+        how.flags = O_PATH | O_CLOEXEC;
+        how.resolve = RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS;
+        if (!volume) how.resolve |= RESOLVE_NO_XDEV;
+        FD live(syscall(SYS_openat2, merged, row.path, &how, sizeof(how)));
+        struct stat actual{};
+        if (!live || fstat(live.fd(), &actual)) return -errno;
+        if (actual.st_uid != row.uid || actual.st_gid != row.gid || actual.st_mode != row.mode)
+            return -ESTALE;
+        if (!volume) {
+            if (row.mode != (S_IFREG | 0600) || actual.st_dev != root.st_dev || actual.st_nlink != 1)
+                return -ESTALE;
+            ++privateFiles;
+            continue;
+        }
+        FD directory(openat(registry.fd(), (key + volume).c_str(), O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+        struct stat base{}, expected{};
+        if (!directory || fstat(directory.fd(), &base)) return -errno;
+        if (base.st_uid || base.st_gid || base.st_mode != (S_IFDIR | 0700) ||
+            base.st_dev == parent.st_dev || base.st_dev == root.st_dev) return -EPERM;
+        how.resolve |= RESOLVE_NO_XDEV;
+        FD source(syscall(SYS_openat2, directory.fd(), row.path + path.rfind('/') + 1, &how, sizeof(how)));
+        if (!source || fstat(source.fd(), &expected)) return -errno;
+        if (actual.st_dev != expected.st_dev || actual.st_ino != expected.st_ino) return -ESTALE;
+        ++mounts;
+    }
+    if (mounts != 7 || privateFiles != 3) return -ESTALE;
+    std::puts("PAM_NATIVE_VOLUMES registered=7 private=3");
+    return 0;
+}
+#endif
+
 static int metadata(int fd, NativeMetadata& output)
 {
     Object object;
@@ -189,6 +246,18 @@ try
     if (!controlPath || !*controlPath)
         return -EINVAL;
 
+#ifdef PAM_NATIVE_VOLUMES
+    if (int error = inspectNativeVolumes(merged, upper)) return error;
+    // Check the underlying single-mount catalog separately. Never attach
+    // this nonrecursive clone or pass it to the ordinary guest.
+    DarlingServer::FD overlay(syscall(SYS_open_tree, merged, "",
+        AT_EMPTY_PATH | OPEN_TREE_CLONE | OPEN_TREE_CLOEXEC));
+    if (!overlay) return -errno;
+    merged = overlay.fd();
+    constexpr const char* scope = "OVERLAY";
+#else
+    constexpr const char* scope = "LIVE";
+#endif
     MountDomain domain;
     if (int error = MountDomain::capture(merged, domain))
         return error;
@@ -263,9 +332,9 @@ try
     const int result = mounted.lookup(control.descriptor(), snapshot, unused);
     if (result != -ENOENT)
         return result ? result : -ESTALE;
-    std::printf("PAM_LIVE_CATALOG rows=%zu upper_refusals=%zu unlisted_refusals=1\n", expectedCount, expectedCount);
+    std::printf("PAM_%s_CATALOG rows=%zu upper_refusals=%zu unlisted_refusals=1\n", scope, expectedCount, expectedCount);
     const int home = inspectHome(homeReceipt, upper, catalogs, upperInfo.mountId, source, run, domain, mounted, native);
-    std::printf("PAM_LIVE_HOME status=%d\n", home);
+    std::printf("PAM_%s_HOME status=%d\n", scope, home);
     return 0;
 }
 catch (const std::bad_alloc&)

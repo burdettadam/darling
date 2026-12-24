@@ -67,8 +67,13 @@ observe_mounted_account_catalog() {
         "$DPREFIX" /usr/bin/darlingserver "$host_uid" "$host_gid" --pam-backing "${directory##*/}" \
         "$GITHUB_SHA" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" </dev/null >"$log" 2>&1 || status=$?
     cat "$log" || status=1
+    local scope=LIVE
+    if [[ ${native_private_accounts:-false} == true ]]; then
+        scope=OVERLAY
+        [[ $(grep -Fxc 'PAM_NATIVE_VOLUMES registered=7 private=3' "$log") == 1 ]] || status=1
+    fi
     if (( status == 0 )) &&
-        [[ $(grep -Fxc 'PAM_LIVE_CATALOG rows=10 upper_refusals=10 unlisted_refusals=1' "$log") != 1 ]]; then
+        [[ $(grep -Fxc "PAM_${scope}_CATALOG rows=10 upper_refusals=10 unlisted_refusals=1" "$log") != 1 ]]; then
         status=1
     fi
     return "$status"
@@ -77,7 +82,9 @@ report_mounted_home_scope() {
     local phase=$1 log=$2 catalog_status=$3 status=not-run
     if [[ $catalog_status == 0 ]]; then
         status=1
-        if [[ $(grep -Fxc 'PAM_LIVE_HOME status=0' "$log") == 1 &&
+        local scope=LIVE
+        if [[ ${native_private_accounts:-false} == true ]]; then scope=OVERLAY; fi
+        if [[ $(grep -Fxc "PAM_${scope}_HOME status=0" "$log") == 1 &&
               $(grep -Fxc 'Observed direct account filesystem: "overlay"' "$log") == 1 ]]; then
             status=0
         fi

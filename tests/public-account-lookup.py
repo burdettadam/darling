@@ -112,7 +112,7 @@ int main(void) {
 """
 with tempfile.TemporaryDirectory() as directory:
     exe = Path(directory) / 'lookup'
-    subprocess.run(shlex.split(args.cc) + ['-std=gnu11', '-Wall', '-Wextra', '-Werror',
+    subprocess.run((shlex.split(args.cc) or ['cc']) + ['-std=gnu11', '-Wall', '-Wextra', '-Werror',
                    '-x', 'c', '-', '-o', str(exe)], text=True, input=fixture + validate.replace('uint64_t va,', 'uint64_t va __attribute__((unused)),') + source[start:end] + main,
                    check=True, timeout=20)
     subprocess.run([str(exe)], check=True, timeout=5)

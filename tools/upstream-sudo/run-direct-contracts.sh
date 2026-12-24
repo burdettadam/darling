@@ -146,7 +146,9 @@ build_pam_mount_observer() {
         -c "$recipe/lifecycle/observe-mode.c" -o "$work/build/pam-observe-mode.o" &&
     cc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -Werror -I"$startup" \
         -c "$startup/launcher-server.c" -o "$work/build/pam-observe-server.o" &&
-    c++ -std=c++17 -O1 -Wall -Wextra -Werror -I"$work/build" -I"$server/internal-include" -I"$server/include" -pthread \
+    local -a observer_flags=()
+    if $native_private_accounts; then observer_flags+=(-DPAM_NATIVE_VOLUMES); fi
+    c++ "${observer_flags[@]}" -std=c++17 -O1 -Wall -Wextra -Werror -I"$work/build" -I"$server/internal-include" -I"$server/include" -pthread \
         "$recipe/pam-contracts/inspect-backing.cpp" "$recipe/pam-contracts/inspect-writable.cpp" \
         "$recipe/pam-contracts/check-writable-store.cpp" "$server/src/filesystem-authority.cpp" \
         "$server/src/filesystem-path-context.cpp" "$server/src/filesystem-path-resolver.cpp" \
