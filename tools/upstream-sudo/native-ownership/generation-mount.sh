@@ -20,7 +20,8 @@ id=$(findmnt -nr -M "$root" -O nosuid,nodev -o ID)
 verify() {
     [[ $(findmnt -nr -M "$root" -O nosuid,nodev -o ID) == "$id" ]]
     /usr/bin/python3 -IB "$base/program/runtime-stopped.py" "$root" /usr/bin/darling
-    /usr/bin/python3 -IB "$base/program/check-generation.py" "$base/projection/tree" "$root"
+    /usr/bin/python3 -IB "$base/program/check-generation.py" "$base/projection/tree" "$root" \
+        --installed "$base/installed/usr/libexec/darling"
 }
 verify
 rc=0

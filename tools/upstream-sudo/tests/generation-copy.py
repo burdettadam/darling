@@ -24,8 +24,8 @@ class Copy(unittest.TestCase):
             (tree / "opt").mkdir()
             (tree / "opt/base").write_bytes(b"base")
 
-    def check(self, expected):
-        result = subprocess.run([sys.executable, "-IB", CHECK, self.source, self.target],
+    def check(self, expected, *args):
+        result = subprocess.run([sys.executable, "-IB", CHECK, self.source, self.target, *args],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, expected, result.stderr)
 
@@ -34,6 +34,28 @@ class Copy(unittest.TestCase):
         self.check(0)
         (self.target / "opt/base").write_bytes(b"changed")
         self.check(1)
+
+    def test_native_directories(self):
+        for tree in (self.source, self.target):
+            (tree / "private/tmp").mkdir(parents=True)
+            (tree / "private/tmp").chmod(0o555)
+            (tree / "usr").chmod(0o555)
+        installed = self.source.with_name("installed")
+        shutil.copytree(self.source, installed, symlinks=True)
+        (installed / "private/tmp").chmod(0o1777)
+        (installed / "usr").chmod(0o755)
+        self.check(0, "--installed", installed, "--prepare")
+        self.check(0, "--installed", installed)
+        self.assertEqual((self.source / "private/tmp").stat().st_mode & 0o7777, 0o555)
+        self.assertEqual((self.target / "private/tmp").stat().st_mode & 0o7777, 0o1777)
+        (self.target / "usr").chmod(0o555)
+        self.check(1, "--installed", installed)
+
+    def test_forbidden_write(self):
+        installed = self.source.with_name("installed")
+        shutil.copytree(self.source, installed, symlinks=True)
+        (installed / "usr").chmod(0o777)
+        self.check(1, "--installed", installed, "--prepare")
 
     def test_alias(self):
         (self.target / "usr/b").unlink()

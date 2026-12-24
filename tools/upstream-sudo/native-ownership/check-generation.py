@@ -35,9 +35,47 @@ def inventory(root, original_rows=None):
     return rows
 
 
-if __name__ == "__main__":
-    original_rows = inventory(Path(sys.argv[1]))
-    current = inventory(Path(sys.argv[2]), original_rows)
-    if original_rows != current:
-        raise SystemExit("CLI working copy differs from the published projection")
+def check(source, target, installed=None, prepare=False):
+    expected = inventory(source)
+    current = inventory(target, expected)
+    if prepare and (current != expected or source.samefile(target)):
+        raise ValueError("directory preparation requires an independent exact copy")
+    if installed:
+        # Public projection removes write bits. Reproduce the matched native
+        # directory layout on the disposable copy only. Never change files,
+        # symlinks, ownership or any private generation object.
+        directories = {}
+        for name, (uid, gid, mode, _) in expected.items():
+            if not stat.S_ISDIR(mode):
+                continue
+            info = (installed / name).lstat()
+            bits = stat.S_IMODE(info.st_mode)
+            if not stat.S_ISDIR(info.st_mode) or (info.st_uid, info.st_gid) != (uid, gid):
+                raise ValueError(f"invalid installed directory {name}")
+            if bits == 0o1777:
+                if name not in ("private/tmp", "private/var/tmp") or any((source / name).iterdir()):
+                    raise ValueError("unexpected sticky directory")
+            elif bits not in (0o555, 0o755):
+                raise ValueError(f"unsupported directory mode {name} {bits:o}")
+            directories[name] = bits
+        for name, bits in directories.items():
+            if prepare:
+                os.chmod(target / name, bits, follow_symlinks=False)
+            uid, gid, _, _ = expected[name]
+            expected[name] = uid, gid, stat.S_IFDIR | bits, None
+        if prepare:
+            current = inventory(target, expected)
+    if expected != current:
+        raise ValueError("CLI working copy differs from the published projection")
     print(f"Matched {len(current) - 1} public entries outside supplemental fixtures")
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("source", type=Path)
+    parser.add_argument("target", type=Path)
+    parser.add_argument("--installed", type=Path)
+    parser.add_argument("--prepare", action="store_true")
+    options = parser.parse_args()
+    check(options.source, options.target, options.installed, options.prepare)

@@ -106,7 +106,8 @@ printf 'Verified CLI generation `%s` through ordinary guest startup, restart and
 # Preserve a verified copy for mutable /opt test additions. No working-copy
 # object is a permission grant or a source of privileged execution authority.
 sudo -n cp -a --reflink=auto "$native/projection/tree" "$native/runtime"
-sudo -n python3 -IB "$native/program/check-generation.py" "$native/projection/tree" "$native/runtime"
+sudo -n python3 -IB "$native/program/check-generation.py" "$native/projection/tree" "$native/runtime" \
+    --installed "$native/installed/usr/libexec/darling" --prepare
 printf '%s %s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$identifier" |
     sudo -n tee "$native/job" >/dev/null
 printf 'CLI_GENERATION_STORE=%s\nCLI_GENERATION_ID=%s\n' "$native" "$identifier" >>"$GITHUB_ENV"
