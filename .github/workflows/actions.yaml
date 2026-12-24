@@ -336,6 +336,27 @@ jobs:
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
             python3 tools/upstream-sudo/run-package-artifacts.py
 
+      - name: Check writable ext4 with the installed Darling launcher across restart
+        if: always() && github.ref == 'refs/heads/work/sudo-managed-exec' && steps.direct.outputs.runtime_stopped == 'true'
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          recipe=tools/upstream-sudo
+          probe=/usr/libexec/darling/opt/darling-ownership-probe/ownership-persistence
+          [[ $(stat -c '%u:%g:%a' "$probe") == 0:0:755 ]]
+          cmp "$probe" "$SUDO_DARLING_EXPERIMENT/privilege-contracts/bin/ownership-persistence"
+          sudo -n python3 "$recipe/runtime-stopped.py" /usr/libexec/darling /usr/bin/darling
+          native=$(sudo -n mktemp -d /root/darling-volume.XXXXXXXX)
+          [[ $native == /root/darling-volume.???????? ]]
+          trap 'sudo -n rm -rf -- "$native"' EXIT
+          work=$(mktemp -d "$RUNNER_TEMP/live-prefix.XXXXXXXX")
+          git show "$GITHUB_SHA:$recipe/native-ownership/live-volume.sh" | sudo -n tee "$native/live.sh" >/dev/null
+          sudo -n unshare --mount --propagation private -- /bin/bash "$native/live.sh" \
+            "$(id -u)" "$(id -g)" "$HOME" "$work" "$PWD/$recipe" darling
+          sudo -n python3 "$recipe/runtime-stopped.py" /usr/libexec/darling /usr/bin/darling
+          rm -rf -- "$work"
+
       - name: Report qualification boundaries and retained diagnostics
         if: always()
         env:

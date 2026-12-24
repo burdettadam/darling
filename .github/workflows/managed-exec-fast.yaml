@@ -213,6 +213,12 @@ jobs:
           sudo -n install -o 0 -g 0 -m 0400 "$source_dir/subordinate_ids.py" "$native/subordinate_ids.py"
           git show "$GITHUB_SHA:$source_dir/subordinate_ids.py" | sudo -n cmp - "$native/subordinate_ids.py"
           sudo -n unshare --mount --propagation private -- /usr/bin/timeout -k 5 120 /bin/bash "$native/run.sh" "$native/probe"
+          work=$(mktemp -d "$RUNNER_TEMP/live-native.XXXXXXXX")
+          cc -std=c11 -Wall -Wextra -Werror -O2 tools/upstream-sudo/ownership-persistence/ownership-persistence.c -o "$work/probe"
+          git show "$GITHUB_SHA:$source_dir/live-volume.sh" | sudo -n tee "$native/live.sh" >/dev/null
+          sudo -n unshare --mount --propagation private -- /bin/bash "$native/live.sh" \
+            "$(id -u)" "$(id -g)" "$HOME" "$work" "$PWD/tools/upstream-sudo" native
+          rm -rf -- "$work"
           echo "Native ext4 ownership, mapped process credentials and restart only. No Darwin guest acceptance." >> "$GITHUB_STEP_SUMMARY"
 
   native-liblxc:
