@@ -19,11 +19,11 @@ darling_ci_apply_ctest_costs("${CMAKE_CURRENT_SOURCE_DIR}")
 get_test_property(guest_resource_metadata COST priority)
 get_test_property(guest_metadata_declarations COST explicit)
 get_test_property(untouched COST unrelated)
-get_test_property(xnu_readonly_open_wrappers DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/child" COST nested)
-get_test_property(xnu_readonly_open_wrappers DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/child" TIMEOUT timeout)
+get_test_property(xnu_readonly_open_wrappers COST DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/child" nested)
+get_test_property(xnu_readonly_open_wrappers TIMEOUT DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/child" timeout)
 if (NOT priority STREQUAL "76" OR NOT explicit STREQUAL "2" OR
     NOT unrelated STREQUAL "NOTFOUND" OR NOT nested STREQUAL "18" OR NOT timeout STREQUAL "15")
-    message(FATAL_ERROR "Unexpected scheduling hints")
+    message(FATAL_ERROR "Unexpected scheduling hints (priority=${priority}, explicit=${explicit}, unrelated=${unrelated}, nested=${nested}, timeout=${timeout})")
 endif()
 EOF
 cat >"$work/source/child/CMakeLists.txt" <<'EOF'
