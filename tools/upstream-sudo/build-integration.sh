@@ -275,9 +275,12 @@ if [[ "$tuning" == cost-priority || "$cost_default" == true ]]; then
     cost_options+=(-DDARLING_CI_CTEST_COST_PRIORITY=ON)
 fi
 metadata_options=()
+metadata_test_grouping=0
 if [[ "$tuning" == metadata-grouping ]]; then
     metadata_options+=(-DDARLING_CI_METADATA_SINGLE_PASS=ON)
+    metadata_test_grouping=1
 fi
+printf 'CI_FULL_TUNING metadata_test_grouping=%s\n' "$metadata_test_grouping"
 # A warm Ninja experiment reuses only compiler objects, never a build
 # directory or link/install output. A cold auto fallback retains Make.
 generator='Unix Makefiles'
@@ -352,7 +355,10 @@ fi
 printf 'CI_FULL_TUNING host_workers=%s recipe_workers=%s overlap=%s\n' "$core_workers" "$recipe_workers" "$overlap"
 run_core_tests() {
     local result=0
+    # The metadata candidate also exercises its actual finalizer in all
+    # fixture projects using the shared declarations test helper.
     run_logged darling-ctest env DARLING_PPC_TOOLCHAIN="$ppc_tools" \
+        DARLING_CI_TEST_METADATA_GROUPING="$metadata_test_grouping" \
         ctest --test-dir "$build" --parallel "$core_workers" \
         --output-on-failure --no-tests=error --timeout 180 \
         --output-junit "$work/results/darling-ctest.xml" || result=$?

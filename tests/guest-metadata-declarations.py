@@ -89,8 +89,15 @@ class GuestMetadataDeclarations(unittest.TestCase):
                   'include(' + literal(MODULE) + ')\n')
         (source / 'CMakeLists.txt').write_text(header + body + (
             'darling_install_guest_metadata_declarations()\n' if finalize else ''))
+        # An explicit hosted comparison exercises the same producer variant
+        # in every fixture using this helper. The flag is a CMake argument,
+        # not an environment variable in sanitized child subprocesses.
+        metadata_options = []
+        if os.environ.get('DARLING_CI_TEST_METADATA_GROUPING') == '1':
+            metadata_options.append('-DDARLING_CI_METADATA_SINGLE_PASS=ON')
         result = self.command(CMAKE, '-S', source, '-B', build,
-                              '-DCMAKE_INSTALL_PREFIX=' + str(prefix))
+                              '-DCMAKE_INSTALL_PREFIX=' + str(prefix),
+                              *metadata_options)
         project = SimpleNamespace(source=source, build=build, prefix=prefix, result=result)
         if expect:
             self.assertEqual(result.returncode, 0, result.stdout)

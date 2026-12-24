@@ -11,11 +11,24 @@ root = Path(__file__).resolve().parents[3]
 module = root / "cmake/darling_guest_metadata.cmake"
 
 def literal(value):
+    value = str(value)
     equals = ""
-    # A closing delimiter can also straddle the value and its terminator.
-    while "]" + equals + "]" in str(value) + "]":
+    # Match the canonical declaration helper: a closing delimiter can
+    # straddle the value and the first bytes of its terminator.
+    while "]" + equals + "]" in value + "]" + equals:
         equals += "="
-    return "[" + equals + "[" + str(value) + "]" + equals + "]"
+    return "[" + equals + "[" + value + "]" + equals + "]"
+
+# Refuse an accidentally early closing delimiter before invoking CMake.
+# Include both complete delimiters and every possible boundary overlap.
+for specimen in ("", "]", "]]", "]=]", "]==]", "]==", "]]==]", "raw;quote\"\\]===]",
+                 *("]" + "=" * count for count in range(12)),
+                 *("]" + "=" * count + "]" for count in range(12))):
+    quoted = literal(specimen)
+    opening_end = quoted.index("[", 1)
+    delimiter = "]" + quoted[1:opening_end] + "]"
+    assert quoted.index(delimiter, opening_end + 1) == opening_end + 1 + len(specimen)
+
 
 def configure(source, build, grouping):
     started = time.monotonic()
