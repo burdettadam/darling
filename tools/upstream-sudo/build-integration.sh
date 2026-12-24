@@ -39,10 +39,17 @@ case "$mode" in baseline|prepared|lean-debug|cache-cold|cache-warm) ;; *) exit 6
 tuning=${CI_FULL_TEST_TUNING:-standard}
 case "$tuning" in
     standard) ;;
-    warm-six|host-overlap|cost-priority|warm-six-overlap|warm-ninja) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
+    warm-six|host-overlap|cost-priority|warm-six-overlap|warm-ninja|prep-overlap) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
     *) exit 64 ;;
 esac
 printf 'CI_FULL_CONFIG mode=%s jobs=%s tuning=%s\n' "$mode" "$JOBS" "$tuning"
+# Hosted CPU models and entitlements vary between matched lanes.
+cpu_model=$(awk -F ': ' '/^model name[[:space:]]*:/ {print $2; exit}' /proc/cpuinfo)
+memory_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+cpu_quota=unknown
+if [[ -r /sys/fs/cgroup/cpu.max ]]; then read -r cpu_quota cpu_period </sys/fs/cgroup/cpu.max || true; fi
+printf 'CI_FULL_RUNNER cpus=%s memory_kib=%s cpu_quota=%s cpu_period=%s model=%s\n' \
+    "$JOBS" "$memory_kib" "$cpu_quota" "${cpu_period:-unknown}" "$cpu_model"
 unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD GIT_LFS_SKIP_SMUDGE
 mkdir -p "$work/logs" "$work/results" "$work/dependencies"
 
@@ -52,9 +59,22 @@ for name in DARLING_PREFIX DARLING_ROOT DARLING_LAUNCHER SUDO_SRC BUILD_DIR STAG
 done
 
 core_pid=
+assembler_pid=
+join_assembler() {
+    local status=0
+    if [[ -n "$assembler_pid" ]]; then
+        wait "$assembler_pid" || status=$?
+        assembler_pid=
+        cat "$work/logs/assembler-console.log" || { (( status != 0 )) || status=1; }
+    fi
+    return "$status"
+}
 finish() {
     local status=$?
     trap - EXIT
+    local assembler_status=0
+    join_assembler || assembler_status=$?
+    if (( status == 0 && assembler_status != 0 )); then status=$assembler_status; fi
     if [[ -n "$core_pid" ]]; then
         wait "$core_pid" || true
         cat "$work/logs/core-console.log"
@@ -187,10 +207,29 @@ run_logged saved-id-source-preflight timeout -s KILL 60 python3 -I -B \
 # The CFM checks compare emitted words with the pinned Darwin assembler.
 # Keep its tools outside the CLI prefix and off the guest build's PATH.
 ppc_tools="$work/ppc-tools"
-run_logged host-assembler env PPC_TC_PREFIX="$ppc_tools" PPC_TC_WORK="$work/ppc-work" \
-    PPC_TC_JOBS="$JOBS" bash "$DARLING_SRC/tools/ppc-toolchain/build.sh" cctools
-[[ -x "$ppc_tools/bin/powerpc-apple-darwin8-as" ]]
-# Keep Make and the exact optimized-with-debug-information configuration.
+prep_started=$SECONDS
+assembler_jobs=$JOBS
+prep_overlap=false
+# Only a requested candidate overlaps the out-of-tree assembler build and
+# the CLI CMake configuration. Leave a CPU for the configure process.
+if [[ "$tuning" == prep-overlap && "$JOBS" -ge 4 ]]; then
+    assembler_jobs=$((JOBS - 1))
+    prep_overlap=true
+fi
+run_host_assembler() {
+    run_logged host-assembler env PPC_TC_PREFIX="$ppc_tools" PPC_TC_WORK="$work/ppc-work" \
+        PPC_TC_JOBS="$assembler_jobs" bash "$DARLING_SRC/tools/ppc-toolchain/build.sh" cctools || return $?
+    [[ -x "$ppc_tools/bin/powerpc-apple-darwin8-as" ]]
+}
+if [[ "$prep_overlap" == true ]]; then
+    # The worker writes only its private prefix and build directory. It is
+    # not on the CLI compiler PATH and has no guest runtime or receipt.
+    run_host_assembler >"$work/logs/assembler-console.log" 2>&1 &
+    assembler_pid=$!
+else
+    run_host_assembler
+fi
+# Keep the exact optimized-with-debug-information configuration.
 # The candidate reduces only debug metadata, not optimization, assertions,
 # target membership, install contents, test membership, or guest gates.
 debug_options=()
@@ -246,6 +285,11 @@ run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXF
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
         -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
         "${debug_options[@]}" "${cost_options[@]}"
+# Join before the source build even if the assembler has already exited.
+# On earlier failure the EXIT trap drains it and preserves the failure.
+join_assembler
+printf 'CI_FULL_PREPARATION overlap=%s assembler_jobs=%s seconds=%s\n' \
+    "$prep_overlap" "$assembler_jobs" "$((SECONDS - prep_started))"
 if [[ "$image_plan" == ON ]]; then
     plan="$build/guest-image/declarations.json"
     [[ -f "$plan" && ! -L "$plan" ]]
