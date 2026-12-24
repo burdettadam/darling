@@ -82,11 +82,30 @@ class LedgerControls(unittest.TestCase):
             output = ET.SubElement(case, "system-out")
             output.text = f"Group lane: expected=9:{uid}/8:{gid} observed=9:9/8:8"
         xml = results / "groups.xml"
-        ET.ElementTree(root).write(xml)
+        def inspect(status="failed"):
+            ET.ElementTree(root).write(xml)
+            groups.clear()
+            groups.update(status=status, phase_seal_sha256="a" * 64, problems=[],
+                          evidence={"privilege-contracts/results/groups.xml": ledger.digest(xml)})
+            ledger.inspect_execution(self.work, groups)
+        inspect("passed")
+        self.assertEqual(groups["status"], "failed")
         self.assertEqual(len(ledger.entry_diagnostics(self.work, gates)), 1)
         output.text = output.text.replace("observed=9:9/8:8", "observed=9:0/8:0")
-        ET.ElementTree(root).write(xml)
+        inspect()
         self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
+        for case in root:
+            item = case.find("system-out")
+            item.text = item.text.split(" observed=")[0] + " observed=" + item.text.split("=")[1].split()[0]
+        inspect()
+        self.assertEqual(groups["status"], "failed")
+        inspect("passed")
+        self.assertEqual(groups["status"], "passed")
+        self.assertEqual(set(groups["execution_entry"].values()), {"matched"})
+        output.text += "\n" + output.text
+        inspect("passed")
+        self.assertEqual(groups["status"], "failed")
+        self.assertNotIn("execution_entry", groups)
         metadata.write_text("bad")
         for suffix, value in (("-build", "0"), ("", "1")):
             (self.work / f"results/credential-fork-boundary{suffix}.status").write_text(value)

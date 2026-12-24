@@ -43,6 +43,7 @@ from sudo_evidence.inventory import (
 )
 from sudo_evidence.phase import digest, output_digest, phase_record_path, inspect_phase
 from sudo_evidence.phase import source_receipt as _source_receipt
+from sudo_evidence.execution import inspect_execution
 from sudo_evidence.gate import junit_cases, inspect_gate
 from sudo_evidence.credentials import saved_id_evidence
 from sudo_evidence.ownership import guest_stat_evidence, ownership_evidence
@@ -73,6 +74,8 @@ def collect(work, source_sha, run_id):
             gate["problems"].append("phase " + phase + ": " + evidence["reason"])
         else:
             gate["phase_seal_sha256"] = evidence["sha256"]
+        if "groups" in requirement[2]:
+            inspect_execution(work, gate)
         if "credential-saved-ids" in requirement[2] and gate["status"] == "passed":
             try:
                 gate["evidence"].update(saved_id_evidence(work, source_sha, receipt))
@@ -156,6 +159,11 @@ def markdown(report):
     for gate in report["gates"]:
         lines.append(f"| {gate['milestone']} | {gate['gate']} | "
                      f"{gate['status'].upper().replace('_', ' ')} | {gate['tests']} | {gate.get('skipped', 'â€”')} |")
+    for gate in report["gates"]:
+        if "execution_entry" in gate:
+            lines.extend(["", "### Guest execution identity", "", "| Probe | Entry IDs |", "|---|---|"])
+            for lane, status in gate["execution_entry"].items():
+                lines.append(f"| {lane} | {status} |")
     for note in report.get("diagnostics", []):
         lines.extend(["", note])
     if report["receipt"]["status"] != "passed":

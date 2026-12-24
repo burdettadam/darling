@@ -12,7 +12,8 @@ module = root / "cmake/darling_guest_metadata.cmake"
 
 def literal(value):
     equals = ""
-    while "]" + equals + "]" in str(value):
+    # A closing delimiter can also straddle the value and its terminator.
+    while "]" + equals + "]" in str(value) + "]":
         equals += "="
     return "[" + equals + "[" + str(value) + "]" + equals + "]"
 

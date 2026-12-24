@@ -2,9 +2,7 @@
 
 import json
 import re
-import xml.etree.ElementTree as ET
 from .inventory import SERVER_CACHE
-from .gate import junit_cases
 
 
 def server_build_notes(work, build_phase):
@@ -58,25 +56,12 @@ def entry_diagnostics(work, gates):
         results = work / "privilege-contracts/results"
         try:
             metadata = json.loads((results / "credential-entry-metadata.json").read_text())
-            cases, _ = junit_cases(ET.parse(results / "groups.xml").getroot())
-            rows = {}
-            for case in cases:
-                matches = re.findall(r"^Group lane: expected=(\d+:\d+/\d+:\d+) observed=(\d+:\d+/\d+:\d+)$",
-                                     case.findtext("system-out") or "", re.MULTILINE)
-                if len(matches) == 1:
-                    rows[case.get("name")] = matches[0]
-            baseline, actual = rows["guest-groups.normal"]
-            uid, gid = baseline.split("/")
-            real_uid, real_gid = uid.split(":")[0], gid.split(":")[0]
-            targets = (f"{real_uid}:0/{gid}", f"{uid}/{real_gid}:0", f"{real_uid}:0/{real_gid}:0")
             if (metadata["complete_match"] is True and metadata["qualifies_credential_entry"] is False
-                    and len(cases) == 4 and actual == baseline == f"{real_uid}:{real_uid}/{real_gid}:{real_gid}"
-                    and int(real_uid) and int(real_gid)
-                    and all(rows["guest-groups." + lane] == (target, baseline)
-                            for lane, target in zip(("setuid", "setgid", "setid"), targets))):
+                    and groups.get("execution_entry") == {"normal": "matched", "setuid": "unchanged",
+                                                        "setgid": "unchanged", "setid": "unchanged"}):
                 notes.append("Guest stat matched the credential fixtures. All three set-ID group tests "
                              "observed the ordinary caller's IDs at entry.")
-        except (OSError, ValueError, TypeError, KeyError, ET.ParseError):
+        except (OSError, ValueError, TypeError, KeyError):
             pass
     boundary = gates["Credential fork and exec transition boundaries"]
     if boundary["status"] == "not_run" and boundary.get("phase_seal_sha256"):

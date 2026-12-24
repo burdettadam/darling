@@ -71,6 +71,7 @@ jobs:
           bash src/external/darlingserver/tests/run-host.sh prefix_setup
           sh src/external/darlingserver/tests/run-startup-directories.sh
           python3 -I -B tests/image-coverage.py
+          python3 -I -B tools/upstream-sudo/tests/metadata-grouping.py
           python3 -I -B tests/native-prefix-envelope.py
           python3 -I -B tests/native-backend-declarations.py
           python3 -I -B tests/framework-resource-metadata.py
@@ -79,6 +80,7 @@ jobs:
           sh src/external/darlingserver/tests/run-guest-metadata.sh c++ cmake native
           sh src/external/darlingserver/tests/run-exec-attempts.sh
           sh src/external/darlingserver/tests/run-executable-preparation.sh
+          sh src/external/darlingserver/tests/run-exec-modules.sh
           sh src/external/darlingserver/tests/run-exec-admission.sh
           sh src/external/darlingserver/tests/run-process-exec-startup.sh
           # Exercise native dispatch and both selected retirement orders with the pinned XNU caller.
