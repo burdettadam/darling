@@ -81,6 +81,9 @@ jobs:
           sh src/external/darlingserver/tests/run-executable-preparation.sh
           sh src/external/darlingserver/tests/run-exec-admission.sh
           sh src/external/darlingserver/tests/run-process-exec-startup.sh
+          # Exercise native dispatch and both selected retirement orders with the pinned XNU caller.
+          python3 -I -B tests/mldr/run-xnu-exec-transition.py --cc cc
+          python3 -I -B tests/mldr/run-xnu-exec-transition.py --cc cc --selected-retry
           bash src/external/darlingserver/tests/run-host.sh task_construction
           build="$RUNNER_TEMP/sudo-host"
           cmake -S tools/upstream-sudo -B "$build" -DUPSTREAM_SUDO_BUILD_TEST=OFF

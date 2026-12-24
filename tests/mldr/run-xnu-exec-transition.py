@@ -45,7 +45,17 @@ def retirement_objects(root, work, sanitize):
     with (work / "declarations.inc").open("wb") as output:
         subprocess.run(["python3", "-I", "-B", host / "process-filesystem-declarations.py",
                         server / "internal-include/darlingserver/process.hpp"], stdout=output, check=True, timeout=5)
+    # The two production methods now share a template in the completion
+    # implementation. Extract its declaration with its body before both callers.
+    completion = server / "src/process-completion.inc"
+    source = completion.read_text()
+    helper = re.findall(r"^template<[^\n]+>\nstatic void retirePendingExecLocked\(.*?^}\n",
+                        source, re.M | re.S)
+    if len(helper) != 1:
+        raise RuntimeError("expected one pending exec retirement helper")
     with (work / "retirement.inc").open("wb") as output:
+        output.write(helper[0].encode())
+        output.flush()
         subprocess.run(["sh", host / "extract-static.sh", server / "src/process.cpp",
                         "DarlingServer::Process::cancelExecCheckout", "DarlingServer::Process::noteExecFailed"],
                        stdout=output, check=True, timeout=5)
