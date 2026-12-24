@@ -1423,8 +1423,13 @@ finished:
 static int checkin_process(struct load_results* lr, void* stack_hint, int lifetime_reader) {
 	int code;
 	if (lr->has_exec_transition &&
-		(lr->emulated_x86_64 || lr->emulated_arm64 || lr->emulated_i386 || lr->emulated_ppc))
+		(lr->emulated_x86_64 || lr->emulated_arm64 || lr->emulated_i386 || lr->emulated_ppc)) {
+		// This admission boundary is deliberate: do not enter the managed
+		// protocol or register a new task in place of the previous process.
+		fprintf(stderr, "mldr: managed exec admission is not supported for emulated guest architectures (i386=%d ppc=%d x86_64=%d arm64=%d)\n",
+			lr->emulated_i386, lr->emulated_ppc, lr->emulated_x86_64, lr->emulated_arm64);
 		return -ENOTSUP;
+	}
 	if (!lr->has_exec_transition) {
 		// Every address-layout retry has finished before this first check-in.
 		// The owned initial source must not leak through any later exec.
@@ -1572,8 +1577,9 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 	__dserver_process_lifetime_pipe_fd = lifetime_pipe[1];
 
 	int dummy_stack_variable;
-	if (checkin_process(lr, &dummy_stack_variable, lifetime_pipe[0]) < 0) {
-		fprintf(stderr, "Failed to checkin with darlingserver\n");
+	int checkin_status = checkin_process(lr, &dummy_stack_variable, lifetime_pipe[0]);
+	if (checkin_status < 0) {
+		fprintf(stderr, "Failed to checkin with darlingserver: %d (%s)\n", checkin_status, strerror(-checkin_status));
 		exit(1);
 	}
 	if (admit_selected_startup(lr) < 0) {

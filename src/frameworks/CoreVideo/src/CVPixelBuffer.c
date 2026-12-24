@@ -106,24 +106,22 @@ struct __CVFormat {
 	size_t verticalSubsampling[kMaxPlanes];
 };
 
+#include "CVFormatTable.h"
+
+#define CV_ALLOC_0(type, bytes)
+#define CV_ALLOC_1(type, bytes) { type, 0, { bytes }, { 1 }, { 1 } },
+#define CV_PACKED(type, alloc, bytes, bits, component, width, rgb, alpha, gray, yuv, range) \
+	CV_ALLOC_##alloc(type, bytes)
+#define CV_PLANAR(type, planes, range, b0,b1,b2, h0,h1,h2, v0,v1,v2) \
+	{ type, planes, { b0,b1,b2 }, { h0,h1,h2 }, { v0,v1,v2 } },
 static const struct __CVFormat formats[] = {
-	{ 0x00000020, 0, { 4 }, { 1 }, { 1 } }, // kCVPixelFormatType_32ARGB
-	{ 'BGRA', 0, { 4 }, { 1 }, { 1 } },
-	{ 'RGBA', 0, { 4 }, { 1 }, { 1 } },
-	{ 'ABGR', 0, { 4 }, { 1 }, { 1 } },
-	{ 0x00000018, 0, { 3 }, { 1 }, { 1 } }, // kCVPixelFormatType_24RGB
-	{ '24BG', 0, { 3 }, { 1 }, { 1 } },
-	{ 'L008', 0, { 1 }, { 1 }, { 1 } },
-	{ 0x00000008, 0, { 1 }, { 1 }, { 1 } }, // kCVPixelFormatType_8Indexed
-	{ 'RGhA', 0, { 8 }, { 1 }, { 1 } },
-	{ '2vuy', 0, { 2 }, { 1 }, { 1 } },
-	{ 'yuvs', 0, { 2 }, { 1 }, { 1 } },
-	{ '420v', 2, { 1, 2 }, { 1, 2 }, { 1, 2 } },
-	{ '420f', 2, { 1, 2 }, { 1, 2 }, { 1, 2 } },
-	{ '422v', 2, { 1, 2 }, { 1, 2 }, { 1, 1 } },
-	{ '422f', 2, { 1, 2 }, { 1, 2 }, { 1, 1 } },
-	{ 'y420', 3, { 1, 1, 1 }, { 1, 2, 2 }, { 1, 2, 2 } },
+	DARLING_CV_PACKED_FORMATS(CV_PACKED)
+	DARLING_CV_PLANAR_FORMATS(CV_PLANAR)
 };
+#undef CV_ALLOC_0
+#undef CV_ALLOC_1
+#undef CV_PACKED
+#undef CV_PLANAR
 
 static const struct __CVFormat* formatForType(OSType type)
 {
@@ -134,16 +132,11 @@ static const struct __CVFormat* formatForType(OSType type)
 	return NULL;
 }
 
-static size_t alignUp(size_t value, size_t alignment)
-{
-	return (value + alignment - 1) / alignment * alignment;
-}
-
 static Boolean numberFromAttributes(CFDictionaryRef attributes, CFStringRef key, size_t* value)
 {
 	CFTypeRef number = attributes ? CFDictionaryGetValue(attributes, key) : NULL;
 	int64_t read;
-	if (number == NULL || CFGetTypeID(number) != CFNumberGetTypeID() || !CFNumberGetValue(number, kCFNumberSInt64Type, &read) || read <= 0)
+	if (number == NULL || CFGetTypeID(number) != CFNumberGetTypeID() || !CFNumberGetValue(number, kCFNumberSInt64Type, &read) || read <= 0 || (uint64_t)read > SIZE_MAX)
 		return false;
 	*value = (size_t) read;
 	return true;
@@ -244,21 +237,14 @@ CVReturn CVPixelBufferCreate(CFAllocatorRef allocator, size_t width, size_t heig
 	size_t alignment = 64;
 	numberFromAttributes(pixelBufferAttributes, kCVPixelBufferBytesPerRowAlignmentKey, &alignment);
 
-	// Lay out the planes one after the other, each starting on a 64-byte boundary.
+	// Checked generic layout; IOSurface still decides its own backing.
 	size_t planeCount = format->planeCount ? format->planeCount : 1;
 	size_t total = 0;
 	struct __CVPlane planes[kMaxPlanes] = {{ 0 }};
-	for (size_t i = 0; i < planeCount; i++) {
-		size_t planeWidth = (width + format->horizontalSubsampling[i] - 1) / format->horizontalSubsampling[i];
-		size_t planeHeight = (height + format->verticalSubsampling[i] - 1) / format->verticalSubsampling[i];
-		if (planeWidth > (SIZE_MAX - alignment) / format->bytesPerElement[i])
-			return kCVReturnAllocationFailed;
-		size_t bytesPerRow = alignUp(planeWidth * format->bytesPerElement[i], alignment);
-		if (planeHeight > (SIZE_MAX - total - 64) / bytesPerRow)
-			return kCVReturnAllocationFailed;
-		planes[i] = (struct __CVPlane) { planeWidth, planeHeight, bytesPerRow, alignUp(total, 64) };
-		total = planes[i].offset + bytesPerRow * planeHeight;
-	}
+	if (planeCount > kMaxPlanes ||
+	    !darling_cv_layout(width,height,alignment,planeCount,format->bytesPerElement,
+		format->horizontalSubsampling,format->verticalSubsampling,planes,&total))
+		return kCVReturnAllocationFailed;
 
 	CVPixelBufferRef buffer = pixelBufferAllocate(allocator, width, height, pixelFormatType);
 	if (buffer == NULL)
@@ -333,21 +319,20 @@ CVReturn CVPixelBufferCreateWithBytes(CFAllocatorRef allocator, size_t width, si
 	if (pixelBufferOut == NULL || baseAddress == NULL || width == 0 || height == 0 || bytesPerRow == 0)
 		return kCVReturnInvalidArgument;
 	*pixelBufferOut = NULL;
-	if (height > SIZE_MAX / bytesPerRow)
-		return kCVReturnInvalidArgument;
 
 	// A buffer around the caller's bytes is never IOSurface-backed, whatever the attributes say.
 	const struct __CVFormat* format = formatForType(pixelFormatType);
 	if (format == NULL || format->planeCount != 0)
 		return kCVReturnInvalidPixelFormat;
-	if (width > bytesPerRow / format->bytesPerElement[0])
+	size_t total;
+	if (!darling_cv_packed_size(width,height,format->bytesPerElement[0],bytesPerRow,&total))
 		return kCVReturnInvalidArgument;
 
 	CVPixelBufferRef buffer = pixelBufferAllocate(allocator, width, height, pixelFormatType);
 	if (buffer == NULL)
 		return kCVReturnAllocationFailed;
 	buffer->planes[0] = (struct __CVPlane) { width, height, bytesPerRow, 0 };
-	buffer->dataSize = bytesPerRow * height;
+	buffer->dataSize = total;
 	buffer->memory = baseAddress;
 	buffer->releaseCallback = releaseCallback;
 	buffer->releaseRefCon = releaseRefCon;

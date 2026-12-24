@@ -46,7 +46,7 @@ int darling_portal_api_complete(const struct darling_portal_api* api)
 		&& dbus->connection_read_write && dbus->connection_pop_message
 		&& dbus->connection_send_with_reply_and_block && dbus->message_new_method_call
 		&& dbus->message_iter_init_append && dbus->message_iter_append_basic
-		&& dbus->message_iter_open_container && dbus->message_iter_close_container
+		&& dbus->message_iter_open_container && dbus->message_iter_close_container && dbus->message_iter_abandon_container
 		&& dbus->message_iter_init && dbus->message_iter_get_arg_type
 		&& dbus->message_iter_get_basic && dbus->message_iter_recurse
 		&& dbus->message_iter_next && dbus->message_is_signal && dbus->message_get_path
@@ -157,114 +157,82 @@ void darling_portal_add_request_match(const struct darling_portal_api* api,
 		DARLING_REQUEST_INTERFACE "',member='Response'", error);
 }
 
-void darling_portal_options_begin(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_begin(const struct darling_portal_api* api,
 	DBusMessageIter* args, DBusMessageIter* options)
 {
-	api->dbus->message_iter_open_container(args, DBUS_TYPE_ARRAY, "{sv}", options);
+	return api->dbus->message_iter_open_container(args, DBUS_TYPE_ARRAY, "{sv}", options);
 }
 
-void darling_portal_options_end(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_end(const struct darling_portal_api* api,
 	DBusMessageIter* args, DBusMessageIter* options)
 {
-	api->dbus->message_iter_close_container(args, options);
+	return api->dbus->message_iter_close_container(args, options);
 }
 
-static void open_entry(const struct darling_portal_api* api,
-	DBusMessageIter* options, DBusMessageIter* entry, const char* key)
-{
-	const struct darling_dbus* dbus = api->dbus;
-
-	dbus->message_iter_open_container(options, DBUS_TYPE_DICT_ENTRY, NULL, entry);
-	dbus->message_iter_append_basic(entry, DBUS_TYPE_STRING, &key);
-}
-
-static void close_entry(const struct darling_portal_api* api,
-	DBusMessageIter* options, DBusMessageIter* entry)
-{
-	const struct darling_dbus* dbus = api->dbus;
-
-	dbus->message_iter_close_container(options, entry);
-}
-
-void darling_portal_options_add_string(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_add_string(const struct darling_portal_api* api,
 	DBusMessageIter* options, const char* key, const char* value)
 {
-	DBusMessageIter entry, variant;
-
-	open_entry(api, options, &entry, key);
-	api->dbus->message_iter_open_container(&entry, DBUS_TYPE_VARIANT, "s", &variant);
-	api->dbus->message_iter_append_basic(&variant, DBUS_TYPE_STRING, &value);
-	api->dbus->message_iter_close_container(&entry, &variant);
-	close_entry(api, options, &entry);
+	return darling_dbus_append_basic_variant(api->dbus, options, key, DBUS_TYPE_STRING, &value);
 }
 
-void darling_portal_options_add_uint32(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_add_uint32(const struct darling_portal_api* api,
 	DBusMessageIter* options, const char* key, dbus_uint32_t value)
 {
-	DBusMessageIter entry, variant;
-
-	open_entry(api, options, &entry, key);
-	api->dbus->message_iter_open_container(&entry, DBUS_TYPE_VARIANT, "u", &variant);
-	api->dbus->message_iter_append_basic(&variant, DBUS_TYPE_UINT32, &value);
-	api->dbus->message_iter_close_container(&entry, &variant);
-	close_entry(api, options, &entry);
+	return darling_dbus_append_basic_variant(api->dbus, options, key, DBUS_TYPE_UINT32, &value);
 }
 
-void darling_portal_options_add_bool(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_options_add_bool(const struct darling_portal_api* api,
 	DBusMessageIter* options, const char* key, dbus_bool_t value)
 {
-	DBusMessageIter entry, variant;
-
-	open_entry(api, options, &entry, key);
-	api->dbus->message_iter_open_container(&entry, DBUS_TYPE_VARIANT, "b", &variant);
-	api->dbus->message_iter_append_basic(&variant, DBUS_TYPE_BOOLEAN, &value);
-	api->dbus->message_iter_close_container(&entry, &variant);
-	close_entry(api, options, &entry);
+	return darling_dbus_append_basic_variant(api->dbus, options, key, DBUS_TYPE_BOOLEAN, &value);
 }
 
-void darling_portal_append_empty_options(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_append_empty_options(const struct darling_portal_api* api,
 	DBusMessageIter* args)
 {
 	DBusMessageIter options;
-
-	darling_portal_options_begin(api, args, &options);
-	darling_portal_options_end(api, args, &options);
+	return darling_portal_options_begin(api, args, &options) &&
+		darling_portal_options_end(api, args, &options);
 }
 
-void darling_portal_append_handle_token(const struct darling_portal_api* api,
+/* All callers discard the message on FALSE. Never close an incomplete
+ * container or send a partially serialized request. */
+static dbus_bool_t append_one_option(const struct darling_portal_api* api,
+	DBusMessageIter* args, const char* key, int type, const void* value)
+{
+	DBusMessageIter options;
+	if (!darling_portal_options_begin(api, args, &options))
+		return FALSE;
+	if (!darling_dbus_append_basic_variant(api->dbus, &options, key, type, value))
+	{
+		api->dbus->message_iter_abandon_container(args, &options);
+		return FALSE;
+	}
+	return darling_portal_options_end(api, args, &options);
+}
+
+dbus_bool_t darling_portal_append_handle_token(const struct darling_portal_api* api,
 	DBusMessageIter* args, const char* token)
 {
-	darling_portal_append_string_option(api, args, "handle_token", token);
+	return darling_portal_append_string_option(api, args, "handle_token", token);
 }
 
-void darling_portal_append_string_option(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_append_string_option(const struct darling_portal_api* api,
 	DBusMessageIter* args, const char* key, const char* value)
 {
-	DBusMessageIter options;
-
-	darling_portal_options_begin(api, args, &options);
-	darling_portal_options_add_string(api, &options, key, value);
-	darling_portal_options_end(api, args, &options);
+	return append_one_option(api, args, key, DBUS_TYPE_STRING, &value);
 }
 
-void darling_portal_append_uint32_option(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_append_uint32_option(const struct darling_portal_api* api,
 	DBusMessageIter* args, const char* key, dbus_uint32_t value)
 {
-	DBusMessageIter options;
-
-	darling_portal_options_begin(api, args, &options);
-	darling_portal_options_add_uint32(api, &options, key, value);
-	darling_portal_options_end(api, args, &options);
+	return append_one_option(api, args, key, DBUS_TYPE_UINT32, &value);
 }
 
-void darling_portal_append_bool_option(const struct darling_portal_api* api,
+dbus_bool_t darling_portal_append_bool_option(const struct darling_portal_api* api,
 	DBusMessageIter* args, const char* key, dbus_bool_t value)
 {
-	DBusMessageIter options;
-
-	darling_portal_options_begin(api, args, &options);
-	darling_portal_options_add_bool(api, &options, key, value);
-	darling_portal_options_end(api, args, &options);
+	return append_one_option(api, args, key, DBUS_TYPE_BOOLEAN, &value);
 }
 
 /* Handle tokens must not collide with another client on the same session bus.
@@ -365,7 +333,11 @@ int darling_portal_open_remote(const struct darling_portal_api* api, DBusConnect
 		dbus->message_unref(call);
 		return DARLING_PORTAL_RESULT_FAILED;
 	}
-	darling_portal_append_empty_options(api, &args);
+	if (!darling_portal_append_empty_options(api, &args))
+	{
+		dbus->message_unref(call);
+		return DARLING_PORTAL_RESULT_FAILED;
+	}
 
 	dbus->error_init(&error);
 	reply = dbus->connection_send_with_reply_and_block(connection, call,

@@ -22,54 +22,7 @@
 #include <math.h>
 #include <stdbool.h>
 
-// Exact arithmetic on 96 bit intermediates is done with this small unsigned
-// type: the i386 slice of the framework has no 128-bit integers.
-typedef struct {
-	uint64_t hi;
-	uint64_t lo;
-} wide_t;
-
-static wide_t wide_mul(uint64_t a, uint32_t b)
-{
-	uint64_t p0 = (a & 0xffffffffu) * b;
-	uint64_t p1 = (a >> 32) * b;
-	uint64_t mid = (p0 >> 32) + (p1 & 0xffffffffu);
-	wide_t r;
-	r.lo = (p0 & 0xffffffffu) | (mid << 32);
-	r.hi = (p1 >> 32) + (mid >> 32);
-	return r;
-}
-
-// Divides n by d (d != 0), returning the quotient and storing the remainder.
-static wide_t wide_div(wide_t n, uint32_t d, uint32_t* rem)
-{
-	uint32_t limbs[4] = { (uint32_t) (n.hi >> 32), (uint32_t) n.hi, (uint32_t) (n.lo >> 32), (uint32_t) n.lo };
-	uint64_t r = 0;
-	for (int i = 0; i < 4; i++) {
-		uint64_t cur = (r << 32) | limbs[i];
-		limbs[i] = (uint32_t) (cur / d);
-		r = cur % d;
-	}
-	*rem = (uint32_t) r;
-	wide_t q;
-	q.hi = ((uint64_t) limbs[0] << 32) | limbs[1];
-	q.lo = ((uint64_t) limbs[2] << 32) | limbs[3];
-	return q;
-}
-
-static int wide_cmp(wide_t a, wide_t b)
-{
-	if (a.hi != b.hi)
-		return a.hi < b.hi ? -1 : 1;
-	if (a.lo != b.lo)
-		return a.lo < b.lo ? -1 : 1;
-	return 0;
-}
-
-static uint64_t magnitude(int64_t v)
-{
-	return v < 0 ? 0 - (uint64_t) v : (uint64_t) v;
-}
+#include "CMTimeWide.h"
 
 static uint64_t gcd64(uint64_t a, uint64_t b)
 {
@@ -186,17 +139,15 @@ Float64 CMTimeGetSeconds(CMTime time)
 static bool scale_value(int64_t value, bool negate, uint32_t mul, uint32_t div,
 	CMTimeRoundingMethod method, bool upscaling, int64_t* out, bool* inexact)
 {
-	bool negative = (value < 0) != negate && value != 0;
-	uint32_t rem;
-	wide_t q = wide_div(wide_mul(magnitude(value), mul), div, &rem);
-
-	*inexact = rem != 0;
-	if (q.hi != 0)
+	struct wide_scale_parts parts;
+	if (!wide_scale(value,negate,mul,div,&parts))
 		return false;
-
-	uint64_t m = q.lo;
+	uint32_t rem=parts.remainder;
+	bool negative=parts.negative;
+	uint64_t m=parts.magnitude;
+	*inexact=rem!=0;
+	bool bump=false;
 	if (rem != 0) {
-		bool bump = false;
 		switch ((uint32_t) method) {
 			case kCMTimeRoundingMethod_RoundHalfAwayFromZero:
 				bump = (uint64_t) rem * 2 >= div;
@@ -228,20 +179,8 @@ static bool scale_value(int64_t value, bool negate, uint32_t mul, uint32_t div,
 				// Test: test_quirk_convert_scale_unknown_method
 				break;
 		}
-		if (bump)
-			m++;
 	}
-
-	if (negative) {
-		if (m > 0x8000000000000000ull)
-			return false;
-		*out = (int64_t) (0 - m);
-	} else {
-		if (m > 0x7fffffffffffffffull)
-			return false;
-		*out = (int64_t) m;
-	}
-	return true;
+	return wide_finish_signed(&parts,bump,out);
 }
 
 CMTime CMTimeConvertScale(CMTime time, int32_t newTimescale, CMTimeRoundingMethod method)

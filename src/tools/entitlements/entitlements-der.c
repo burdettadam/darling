@@ -3,6 +3,9 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
+
+#include "der-length.h"
 
 #define TAG_BOOLEAN      0x01
 #define TAG_INTEGER      0x02
@@ -55,22 +58,13 @@ static int append(struct buffer* buffer, const void* data, size_t length, const 
 /* a tag, the definite length (short form up to 127, else the fewest bytes) and the content */
 static int append_tlv(struct buffer* out, uint8_t tag, const void* content, size_t length, const char** error) {
 	uint8_t header[2 + sizeof(size_t)];
-	size_t header_length = 0;
-
-	header[header_length++] = tag;
-	if (length < 0x80) {
-		header[header_length++] = (uint8_t)length;
-	} else {
-		uint8_t digits[sizeof(size_t)];
-		size_t count = 0;
-		for (size_t rest = length; rest; rest >>= 8) {
-			digits[count++] = (uint8_t)rest;
-		}
-		header[header_length++] = (uint8_t)(0x80 | count);
-		while (count) {
-			header[header_length++] = digits[--count];
-		}
+	header[0]=tag;
+	size_t encoded=darling_der_encode_length(length,header+1);
+	if (!encoded) {
+		*error="invalid DER length encoding";
+		return -1;
 	}
+	size_t header_length=1+encoded;
 	return (append(out, header, header_length, error) || append(out, content, length, error)) ? -1 : 0;
 }
 
@@ -241,22 +235,10 @@ static bool read_tlv(struct der_input* input, uint8_t* tag, struct der_input* bo
 	}
 
 	const uint8_t* bytes = input->bytes;
-	size_t header_size = 2;
-	size_t length = bytes[1];
-	if (length & 0x80) {
-		size_t digits = length & 0x7f;
-		if (!digits || digits > sizeof(size_t) || digits > input->length - header_size) {
-			return false;
-		}
-		length = 0;
-		while (digits--) {
-			length = (length << 8) | bytes[header_size++];
-		}
-	}
-	if (length > input->length - header_size) {
+	size_t length, consumed;
+	if (!darling_der_decode_length(bytes+1,input->length-1,&length,&consumed))
 		return false;
-	}
-
+	size_t header_size=1+consumed;
 	*tag = bytes[0];
 	*body = (struct der_input){ bytes + header_size, length };
 	input->bytes += header_size + length;

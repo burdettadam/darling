@@ -3,7 +3,7 @@ name: Sudo replacement integration
 
 on:
   push:
-    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/credential-consolidation, work/accelerate-consolidation]
+    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration, work/sudo-managed-exec, work/credential-consolidation, work/accelerate-consolidation, work/consolidation-integration]
   workflow_dispatch:
     inputs:
       full_build_mode:
@@ -38,6 +38,9 @@ jobs:
       (github.ref != 'refs/heads/work/accelerate-consolidation' ||
        github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-acceptance]'))) &&
+      (github.ref != 'refs/heads/work/consolidation-integration' ||
+       github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-acceptance]'))) &&
       (github.ref != 'refs/heads/work/sudo-xar-integration' ||
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]')))
     runs-on: ubuntu-26.04
@@ -50,7 +53,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-cold]') && '["cache-cold"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-cache-warm]') || contains(github.event.head_commit.message, '[ci full-cache-auto]')) && '["cache-warm"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["cache-warm"]') || '["baseline"]') }}
+        mode: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-benchmark]') && '["baseline","prepared","lean-debug"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-speed-retry]') && '["prepared","lean-debug"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci full-cache-cold]') && '["cache-cold"]') || (github.ref == 'refs/heads/work/sudo-managed-exec' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci full-cache-warm]') || contains(github.event.head_commit.message, '[ci full-cache-auto]')) && '["cache-warm"]') || (github.event_name == 'workflow_dispatch' && inputs.full_build_mode != 'auto' && format('["{0}"]', inputs.full_build_mode)) || (github.ref == 'refs/heads/work/sudo-managed-exec' && '["cache-warm"]') || (github.ref == 'refs/heads/work/consolidation-integration' && '["lean-debug"]') || '["baseline"]') }}
     env:
       CI_FULL_SPEED_MODE: ${{ matrix.mode }}
       CI_FULL_CACHE_AUTO: ${{ github.ref == 'refs/heads/work/sudo-managed-exec' && matrix.mode == 'cache-warm' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[ci full-cache-auto]') || !contains(github.event.head_commit.message, '[ci full-cache-warm]')) }}

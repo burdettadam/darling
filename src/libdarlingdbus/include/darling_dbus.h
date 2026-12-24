@@ -66,6 +66,10 @@ extern "C" {
 	X(message_iter_get_basic, void, (DBusMessageIter*, void*)) \
 	X(message_iter_recurse, void, (DBusMessageIter*, DBusMessageIter*)) \
 	X(message_iter_next, dbus_bool_t, (DBusMessageIter*)) \
+	X(message_iter_abandon_container, void, (DBusMessageIter*, DBusMessageIter*)) \
+	X(message_iter_get_element_type, int, (DBusMessageIter*)) \
+	X(message_iter_get_fixed_array, void, (DBusMessageIter*, void*, int*)) \
+	X(message_iter_append_fixed_array, dbus_bool_t, (DBusMessageIter*, int, const void*, int)) \
 	X(message_is_signal, dbus_bool_t, (DBusMessage*, const char*, const char*)) \
 	X(message_is_method_call, dbus_bool_t, (DBusMessage*, const char*, const char*)) \
 	X(message_get_type, int, (DBusMessage*)) \
@@ -113,6 +117,70 @@ const struct darling_dbus* darling_dbus_get(unsigned int flags);
  * darling_dbus_get and by tests.
  */
 int darling_dbus_load(const char* path, unsigned int flags, struct darling_dbus* table);
+
+// Shared helpers for a{sv} dictionaries and byte arrays. The caller owns the
+// containing message and handles failure; an incomplete nested container is
+// abandoned rather than closed with an invalid signature.
+static inline dbus_bool_t darling_dbus_append_basic_variant(
+	const struct darling_dbus* api, DBusMessageIter* dict, const char* key,
+	int type, const void* value)
+{
+	const char* signature;
+	switch (type) {
+	case DBUS_TYPE_STRING: signature = "s"; break;
+	case DBUS_TYPE_BOOLEAN: signature = "b"; break;
+	case DBUS_TYPE_UINT32: signature = "u"; break;
+	default: return FALSE;
+	}
+	DBusMessageIter entry, variant;
+	if (!api->message_iter_open_container(dict, DBUS_TYPE_DICT_ENTRY, NULL, &entry))
+		return FALSE;
+	if (!api->message_iter_append_basic(&entry, DBUS_TYPE_STRING, &key) ||
+	    !api->message_iter_open_container(&entry, DBUS_TYPE_VARIANT, signature, &variant)) {
+		api->message_iter_abandon_container(dict, &entry);
+		return FALSE;
+	}
+	if (!api->message_iter_append_basic(&variant, type, value)) {
+		api->message_iter_abandon_container(&entry, &variant);
+		api->message_iter_abandon_container(dict, &entry);
+		return FALSE;
+	}
+	// libdbus invalidates the subiterator even if closing fails.
+	if (!api->message_iter_close_container(&entry, &variant)) {
+		api->message_iter_abandon_container(dict, &entry);
+		return FALSE;
+	}
+	return api->message_iter_close_container(dict, &entry);
+}
+
+static inline dbus_bool_t darling_dbus_append_bytes(
+	const struct darling_dbus* api, DBusMessageIter* iter, const unsigned char* bytes, int count)
+{
+	DBusMessageIter array;
+	if (count < 0 || (count && !bytes) ||
+	    !api->message_iter_open_container(iter, DBUS_TYPE_ARRAY, "y", &array))
+		return FALSE;
+	if (count && !api->message_iter_append_fixed_array(&array, DBUS_TYPE_BYTE, &bytes, count)) {
+		api->message_iter_abandon_container(iter, &array);
+		return FALSE;
+	}
+	return api->message_iter_close_container(iter, &array);
+}
+
+// Returned storage is borrowed from the message, including for zero-length arrays.
+static inline dbus_bool_t darling_dbus_read_bytes(
+	const struct darling_dbus* api, DBusMessageIter* iter, const unsigned char** bytes, int* count)
+{
+	if (api->message_iter_get_arg_type(iter) != DBUS_TYPE_ARRAY ||
+	    api->message_iter_get_element_type(iter) != DBUS_TYPE_BYTE)
+		return FALSE;
+	DBusMessageIter array;
+	api->message_iter_recurse(iter, &array);
+	*bytes = NULL;
+	*count = 0;
+	api->message_iter_get_fixed_array(&array, bytes, count);
+	return TRUE;
+}
 
 #ifdef __cplusplus
 }

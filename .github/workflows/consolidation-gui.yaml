@@ -1,0 +1,97 @@
+name: Consolidation graphical and D-Bus guest qualification
+on:
+  push:
+    branches: [work/consolidation-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: consolidation-gui-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guest:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/consolidation-integration' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci consolidation-gui]'))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare the disposable standard hosted runner
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build liblcms2-dev libssl-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs libheif-dev libpipewire-0.3-dev dbus-daemon libdbus-1-dev libpixman-1-dev libtasn1-6-dev libopenblas0-pthread liblapacke libyuv0 xvfb xauth
+          if (( $(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}') < 80 * 1024 * 1024 )); then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          git lfs install --local
+      - name: Initialize and verify the pinned submodules
+        run: |
+          set -euo pipefail
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --recursive --depth 1 --jobs 4
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          git submodule status --recursive | tee "$RUNNER_TEMP/consolidation-gui-submodules.txt"
+          if grep -E '^[-+U]' "$RUNNER_TEMP/consolidation-gui-submodules.txt"; then exit 1; fi
+      - name: Install project build dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/consolidation-gui-dependencies"
+          cd "$RUNNER_TEMP/consolidation-gui-dependencies"
+          sudo mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          sudo apt-get install -y --no-install-recommends --no-remove binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
+      - name: Configure both guest architectures
+        run: |
+          set -euo pipefail
+          cmake -S . -B "$RUNNER_TEMP/consolidation-gui-build" -G Ninja \
+            -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli,gui_frameworks,gui_stubs '-DDARLING_ARCHS=i386;x86_64' \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
+            -DSWIFT_TOOLCHAIN=OFF -DENABLE_PIPEWIRE=ON -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+            -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
+            '-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG' \
+            '-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG' \
+            '-DCMAKE_OBJC_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG' \
+            '-DCMAKE_OBJCXX_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG'
+      - name: Preflight all guest source headers
+        run: |
+          set -euo pipefail
+          bash tools/consolidation/run-guest-tests.sh "$RUNNER_TEMP/consolidation-gui-build" --syntax-only
+      - name: Verify exact optional native library installation metadata
+        run: |
+          set -euo pipefail
+          python3 tests/installed-library-metadata.py \
+            InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy \
+            InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries \
+            InstalledLibraryMetadata.test_complete_private_library_fixture_requires_exact_namespace \
+            InstalledLibraryMetadata.test_missing_optional_tasn1_does_not_install_or_declare_a_wrapper
+      - name: Build and install both guest architectures
+        id: guest_build
+        run: |
+          set -euo pipefail
+          cmake --build "$RUNNER_TEMP/consolidation-gui-build" --parallel 4 -- -k 5 >"$RUNNER_TEMP/build.log" 2>&1 || { grep -E "FAILED:|error:|undefined symbols" "$RUNNER_TEMP/build.log" | tail -50; exit 1; }
+          sudo cmake --install "$RUNNER_TEMP/consolidation-gui-build" --verbose >"$RUNNER_TEMP/install.log" || { tail -50 "$RUNNER_TEMP/install.log"; exit 1; }
+      - name: Qualify x86_64 graphical, media, native adapters and D-Bus
+        env:
+          DPREFIX: ${{ runner.temp }}/consolidation-gui-prefix-x86_64
+        run: |
+          set -euo pipefail
+          xvfb-run -a -s "-screen 0 1280x1024x24" bash tools/consolidation/run-guest-tests.sh "$RUNNER_TEMP/consolidation-gui-build" runtime x86_64
+      - name: Qualify i386 ordinary admission and classic APIs
+        if: always() && steps.guest_build.outcome == 'success'
+        env:
+          DPREFIX: ${{ runner.temp }}/consolidation-gui-prefix-i386
+        run: |
+          set -euo pipefail
+          xvfb-run -a -s "-screen 0 1280x1024x24" bash tools/consolidation/run-guest-tests.sh "$RUNNER_TEMP/consolidation-gui-build" runtime i386
+      - name: Stop both disposable guests
+        if: always()
+        run: |
+          if command -v darling >/dev/null; then
+            for arch in x86_64 i386; do
+              DPREFIX="$RUNNER_TEMP/consolidation-gui-prefix-$arch" timeout -s KILL 30 darling shutdown || true
+            done
+          fi

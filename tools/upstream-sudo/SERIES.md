@@ -821,3 +821,42 @@ Thread locks, before setting replacement readiness. Its attempt-local
 receipt is a necessary completion condition. Outstanding observers and
 native standard descriptor disposition are not yet independently proven,
 so the existing ordinary-only admission guards remain intact.
+
+### Consolidation staging: selected replacement capture preflight
+
+Selected startup replacement now rejects a non-native-x86_64 target, missing
+capture authority, or invalid retained lifetime descriptor under both lock
+acquisitions, before publishing the attempt or retiring the predecessor image.
+The capture admission matrix passed 16 cases in a standalone C++17 UBSan host
+run. This is a prerequisite and not a new supported managed architecture;
+legacy credential policy, selected startup validation, and the existing late
+capture checks remain intact. The managed i386 and restricted credentials
+remain blocked pending real guest qualification.
+
+Reconciled with the latest restricted task construction and isolated fixture
+teardown. The production beginExecReplacement method passes 305 host fixture
+checks, including six selected preflight refusal paths (three unsupported target
+architectures, absent capture, absent lifetime, and loss of capture during the
+unlocked preparation window). Refusals preserve the predecessor task, image
+sequence, pending exact attempt, credential plan and its cancellation domains.
+The standalone 16-case matrix also passed under UBSan. These controls stub
+selected startup authorization and cannot establish actual guest privilege.
+Full run 317 on 238a686 failed the obsolete framework mode assertion and the
+set-ID/ownership/PAM gates. Reconciliation carries the active branch's corrected
+framework fixture and protected staging receipt checks. Run the focused host
+qualification on consolidation-next without cancelling GUI run 3; full guest
+qualification remains mandatory before merging the consolidated image.
+
+### Development consolidation merge
+
+Host consolidation run 15 passed the native/PowerPC tests, framework metadata
+regression and selected replacement controls on 225227b. GUI run 3 built and
+installed both architectures and passed the x86_64 guest qualification, but
+failed the managed i386 admission lane. Full sudo integration run 324 remained
+unqualified on the active branch. The user requested a development merge now
+because the shared runtime is being restructured. This merges the eight
+consolidation branch tips and the selected replacement check without changing
+ordinary-only credential gates or claiming privileged execution, PAM, guest
+ownership or delivery acceptance. The reconciled server fixture passed 309
+checks locally and the 16-state UBSan admission test passed. Continue the
+remaining runtime qualification on the active sudo branch.

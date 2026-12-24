@@ -16,6 +16,7 @@
 
 #include "CBBlueZTransport.h"
 #include "darling_dbus.h"
+#include <limits.h>
 
 #include <poll.h>
 #include <unistd.h>
@@ -41,85 +42,71 @@ const char *const kService = "org.bluez.GattService1";
 const char *const kCharacteristic = "org.bluez.GattCharacteristic1";
 const char *const kDescriptor = "org.bluez.GattDescriptor1";
 
-void AppendString(const struct darling_dbus *api, DBusMessageIter *iter, const char *value)
+bool AppendString(const struct darling_dbus *api, DBusMessageIter *iter, const char *value)
 {
-    api->message_iter_append_basic(iter, DBUS_TYPE_STRING, &value);
+    return api->message_iter_append_basic(iter, DBUS_TYPE_STRING, &value);
 }
 
-void AppendVariantArray(const struct darling_dbus *api, DBusMessageIter *dict,
+bool AppendVariantArray(const struct darling_dbus *api, DBusMessageIter *dict,
                         const char *key, const std::vector<std::string> &values)
 {
     DBusMessageIter entry, variant, array;
     if (!api->message_iter_open_container(dict, DBUS_TYPE_DICT_ENTRY, nullptr, &entry))
-        return;
-    AppendString(api, &entry, key);
-    if (!api->message_iter_open_container(&entry, DBUS_TYPE_VARIANT, "as", &variant))
+        return false;
+    if (!AppendString(api, &entry, key) ||
+        !api->message_iter_open_container(&entry, DBUS_TYPE_VARIANT, "as", &variant))
     {
-        api->message_iter_close_container(dict, &entry);
-        return;
+        api->message_iter_abandon_container(dict, &entry);
+        return false;
     }
     if (!api->message_iter_open_container(&variant, DBUS_TYPE_ARRAY, "s", &array))
     {
-        api->message_iter_close_container(&entry, &variant);
-        api->message_iter_close_container(dict, &entry);
-        return;
+        api->message_iter_abandon_container(&entry, &variant);
+        api->message_iter_abandon_container(dict, &entry);
+        return false;
     }
     for (const std::string &value : values)
     {
-        const char *text = value.c_str();
-        api->message_iter_append_basic(&array, DBUS_TYPE_STRING, &text);
+        if (!AppendString(api, &array, value.c_str()))
+        {
+            api->message_iter_abandon_container(&variant, &array);
+            api->message_iter_abandon_container(&entry, &variant);
+            api->message_iter_abandon_container(dict, &entry);
+            return false;
+        }
     }
-    api->message_iter_close_container(&variant, &array);
-    api->message_iter_close_container(&entry, &variant);
-    api->message_iter_close_container(dict, &entry);
+    if (!api->message_iter_close_container(&variant, &array))
+    {
+        api->message_iter_abandon_container(&entry, &variant);
+        api->message_iter_abandon_container(dict, &entry);
+        return false;
+    }
+    if (!api->message_iter_close_container(&entry, &variant))
+    {
+        api->message_iter_abandon_container(dict, &entry);
+        return false;
+    }
+    return api->message_iter_close_container(dict, &entry);
 }
 
-void AppendVariantBool(const struct darling_dbus *api, DBusMessageIter *dict,
+bool AppendVariantBool(const struct darling_dbus *api, DBusMessageIter *dict,
                        const char *key, bool value)
 {
-    DBusMessageIter entry, variant;
-    if (!api->message_iter_open_container(dict, DBUS_TYPE_DICT_ENTRY, nullptr, &entry))
-        return;
-    AppendString(api, &entry, key);
     dbus_bool_t dbusValue = value ? TRUE : FALSE;
-    if (!api->message_iter_open_container(&entry, DBUS_TYPE_VARIANT, "b", &variant))
-    {
-        api->message_iter_close_container(dict, &entry);
-        return;
-    }
-    api->message_iter_append_basic(&variant, DBUS_TYPE_BOOLEAN, &dbusValue);
-    api->message_iter_close_container(&entry, &variant);
-    api->message_iter_close_container(dict, &entry);
+    return darling_dbus_append_basic_variant(api, dict, key, DBUS_TYPE_BOOLEAN, &dbusValue);
 }
 
-void AppendVariantString(const struct darling_dbus *api, DBusMessageIter *dict,
+bool AppendVariantString(const struct darling_dbus *api, DBusMessageIter *dict,
                          const char *key, const char *value)
 {
-    DBusMessageIter entry, variant;
-    if (!api->message_iter_open_container(dict, DBUS_TYPE_DICT_ENTRY, nullptr, &entry))
-        return;
-    AppendString(api, &entry, key);
-    if (!api->message_iter_open_container(&entry, DBUS_TYPE_VARIANT, "s", &variant))
-    {
-        api->message_iter_close_container(dict, &entry);
-        return;
-    }
-    AppendString(api, &variant, value);
-    api->message_iter_close_container(&entry, &variant);
-    api->message_iter_close_container(dict, &entry);
+    return darling_dbus_append_basic_variant(api, dict, key, DBUS_TYPE_STRING, &value);
 }
 
-void AppendByteArray(const struct darling_dbus *api, DBusMessageIter *iter,
+bool AppendByteArray(const struct darling_dbus *api, DBusMessageIter *iter,
                      const std::vector<uint8_t> &bytes)
 {
-    DBusMessageIter array;
-    api->message_iter_open_container(iter, DBUS_TYPE_ARRAY, "y", &array);
-    for (uint8_t byte : bytes)
-    {
-        unsigned char value = byte;
-        api->message_iter_append_basic(&array, DBUS_TYPE_BYTE, &value);
-    }
-    api->message_iter_close_container(iter, &array);
+    return bytes.size() <= INT_MAX &&
+        darling_dbus_append_bytes(api, iter, bytes.data(), static_cast<int>(bytes.size()));
 }
 
 bool ReadByteArray(const struct darling_dbus *api, DBusMessageIter *iter,
@@ -468,7 +455,7 @@ void Transport::handlePropertiesChanged(const std::string &path, DBusMessageIter
 
 bool Transport::call(const std::string &path, const std::string &interface,
                      const std::string &method,
-                     const std::function<void(DBusMessageIter *)> &appendArguments,
+                     const std::function<bool(DBusMessageIter *)> &appendArguments,
                      const std::function<bool(DBusMessageIter *)> &readReply,
                      std::string *errorName)
 {
@@ -484,7 +471,11 @@ bool Transport::call(const std::string &path, const std::string &interface,
     {
         DBusMessageIter args;
         api_->message_iter_init_append(message, &args);
-        appendArguments(&args);
+        if (!appendArguments(&args))
+        {
+            api_->message_unref(message);
+            return false;
+        }
     }
 
     DBusError error;
@@ -526,8 +517,8 @@ bool Transport::getProperty(const std::string &path, const std::string &interfac
 {
     return call(path, kProperties, "Get",
                 [this, interface, name](DBusMessageIter *iter) {
-                    AppendString(api_, iter, interface.c_str());
-                    AppendString(api_, iter, name.c_str());
+                    return AppendString(api_, iter, interface.c_str()) &&
+                        AppendString(api_, iter, name.c_str());
                 },
                 [this, value](DBusMessageIter *iter) {
                     return ReadValue(api_, iter, value);
@@ -600,11 +591,15 @@ bool Transport::startScan(const std::vector<std::string> &UUIDs, bool allowDupli
         [this, &UUIDs, allowDuplicates](DBusMessageIter *iter) {
             DBusMessageIter dict;
             if (!api_->message_iter_open_container(iter, DBUS_TYPE_ARRAY, "{sv}", &dict))
-                return;
-            AppendVariantArray(api_, &dict, "UUIDs", UUIDs);
-            AppendVariantString(api_, &dict, "Transport", "le");
-            AppendVariantBool(api_, &dict, "DuplicateData", allowDuplicates);
-            api_->message_iter_close_container(iter, &dict);
+                return false;
+            if (!AppendVariantArray(api_, &dict, "UUIDs", UUIDs) ||
+                !AppendVariantString(api_, &dict, "Transport", "le") ||
+                !AppendVariantBool(api_, &dict, "DuplicateData", allowDuplicates))
+            {
+                api_->message_iter_abandon_container(iter, &dict);
+                return false;
+            }
+            return api_->message_iter_close_container(iter, &dict) != FALSE;
         },
         nullptr, &errorName);
     if (!filtered)
@@ -835,7 +830,7 @@ bool Transport::readAttribute(const std::string &path, const char *interface,
         path, interface, "ReadValue",
         [this](DBusMessageIter *iter) {
             DBusMessageIter options;
-            if (api_->message_iter_open_container(iter, DBUS_TYPE_ARRAY, "{sv}", &options))
+            return api_->message_iter_open_container(iter, DBUS_TYPE_ARRAY, "{sv}", &options) &&
                 api_->message_iter_close_container(iter, &options);
         },
         [this, value](DBusMessageIter *iter) { return ReadByteArray(api_, iter, value); },
@@ -849,13 +844,16 @@ bool Transport::writeAttribute(const std::string &path, const char *interface,
     return call(
         path, interface, "WriteValue",
         [this, &value, writeType](DBusMessageIter *iter) {
-            AppendByteArray(api_, iter, value);
             DBusMessageIter options;
-            if (!api_->message_iter_open_container(iter, DBUS_TYPE_ARRAY, "{sv}", &options))
-                return;
-            if (writeType != nullptr)
-                AppendVariantString(api_, &options, "type", writeType);
-            api_->message_iter_close_container(iter, &options);
+            if (!AppendByteArray(api_, iter, value) ||
+                !api_->message_iter_open_container(iter, DBUS_TYPE_ARRAY, "{sv}", &options))
+                return false;
+            if (writeType != nullptr && !AppendVariantString(api_, &options, "type", writeType))
+            {
+                api_->message_iter_abandon_container(iter, &options);
+                return false;
+            }
+            return api_->message_iter_close_container(iter, &options) != FALSE;
         },
         nullptr, errorName);
 }

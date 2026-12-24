@@ -26,30 +26,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <memory>
 #include <limits>
 
-// Resource fork format: a 16-byte big-endian file header, a data section,
-// and a resource map with type/reference/name lists. The type list starts
-// with a 16-bit count; reference offsets are relative to the type-list start.
-// https://developer.apple.com/library/archive/documentation/mac/MoreToolbox/MoreToolbox-99.html
-namespace {
-bool inRange(size_t offset, size_t count, size_t length)
-{
-	return offset <= length && count <= length - offset;
-}
-
-uint16_t be16(const uint8_t* p)
-{
-	return (uint16_t(p[0]) << 8) | p[1];
-}
-uint32_t be24(const uint8_t* p)
-{
-	return (uint32_t(p[0]) << 16) | (uint32_t(p[1]) << 8) | p[2];
-}
-uint32_t be32(const uint8_t* p)
-{
-	return (uint32_t(p[0]) << 24) | (uint32_t(p[1]) << 16)
-		| (uint32_t(p[2]) << 8) | p[3];
-}
-}
+#include "../../../../include/darling/resource_fork_view.h"
 
 bool Resources::m_createHandles = true;
 
@@ -198,78 +175,36 @@ void Resources::loadResources(const uint8_t* mem, size_t length)
 	m_resourceTypes.clear();
 	m_handleMap.clear();
 	m_attributes = 0;
-	if (!mem || !inRange(0, 16, length))
+	darling_resource_fork::ForkView fork;
+	if (!fork.open(mem, length) || !fork.validate())
 		throw OSErr(eofErr);
-
-	const size_t dataOffset = be32(mem);
-	const size_t mapOffset = be32(mem + 4);
-	const size_t dataLength = be32(mem + 8);
-	const size_t mapLength = be32(mem + 12);
-	if (!inRange(dataOffset, dataLength, length) ||
-		!inRange(mapOffset, mapLength, length) || mapLength < 30)
-		throw OSErr(eofErr);
-
-	const uint8_t* map = mem + mapOffset;
-	m_attributes = static_cast<ResFileAttributes>(be16(map + 22));
-	const size_t typeOffset = be16(map + 24);
-	const size_t nameOffset = be16(map + 26);
-	if (!inRange(typeOffset, 2, mapLength) || nameOffset > mapLength)
-		throw OSErr(eofErr);
-
-	const size_t numTypesField = be16(map + typeOffset);
-	const size_t numTypes = numTypesField == 0xffff ? 0 : numTypesField + 1;
-	if (numTypes > (mapLength - typeOffset - 2) / 8)
-		throw OSErr(eofErr);
-
-	for (size_t i = 0; i < numTypes; ++i)
+	m_attributes = static_cast<ResFileAttributes>(fork.attributes);
+	for (size_t i = 0; i < fork.typeCount; ++i)
 	{
-		const size_t typePos = typeOffset + 2 + i * 8;
-		const uint32_t type = be32(map + typePos);
-		const size_t count = static_cast<size_t>(be16(map + typePos + 4)) + 1;
-		const size_t refOffset = be16(map + typePos + 6);
-		if (refOffset > mapLength - typeOffset ||
-			count > (mapLength - typeOffset - refOffset) / 12)
+		darling_resource_fork::TypeView type;
+		if (!fork.type(i, type))
 			throw OSErr(eofErr);
-
 		ResourceTypeData typeData;
-		typeData.type = type;
-		for (size_t j = 0; j < count; ++j)
+		typeData.type = type.type;
+		for (size_t j = 0; j < type.count; ++j)
 		{
-			const uint8_t* reference = map + typeOffset + refOffset + j * 12;
+			darling_resource_fork::ResourceView entryView;
+			if (!fork.resource(type, j, entryView))
+				throw OSErr(eofErr);
 			ResourceData res;
-			res.id = static_cast<ResID>(be16(reference));
-			const size_t nameRel = be16(reference + 2);
-			res.attributes = static_cast<ResAttributes>(reference[4]);
-			const size_t resourceOffset = be24(reference + 5);
-
-			if (nameRel != 0xffff)
-			{
-				if (nameRel > mapLength - nameOffset ||
-					!inRange(nameOffset + nameRel, 1, mapLength))
-					throw OSErr(eofErr);
-				const size_t namePos = nameOffset + nameRel;
-				const size_t nameLength = map[namePos];
-				if (!inRange(namePos + 1, nameLength, mapLength))
-					throw OSErr(eofErr);
-				res.name.assign(reinterpret_cast<const char*>(map + namePos + 1), nameLength);
-			}
-
-			if (!inRange(resourceOffset, 4, dataLength))
-				throw OSErr(eofErr);
-			const size_t blockLength = be32(mem + dataOffset + resourceOffset);
-			if (!inRange(resourceOffset + 4, blockLength, dataLength))
-				throw OSErr(eofErr);
-			const uint8_t* block = mem + dataOffset + resourceOffset + 4;
-			res.dataBacking.assign(block, block + blockLength);
-			res.type = type;
+			res.id = static_cast<ResID>(entryView.id);
+			res.attributes = static_cast<ResAttributes>(entryView.attributes);
+			if (entryView.name)
+				res.name.assign(reinterpret_cast<const char*>(entryView.name), entryView.nameLength);
+			res.dataBacking.assign(entryView.data, entryView.data + entryView.dataLength);
+			res.type = type.type;
 			res.parent = this;
 			typeData.resources.emplace_back(std::make_unique<ResourceData>(std::move(res)));
 			ResourceData* entry = typeData.resources.back().get();
 			typeData.idMap.emplace(entry->id, entry);
 			typeData.nameMap.emplace(entry->name, entry);
 		}
-		// A resource has no handle until the first Get...Resource() asks for it (see ResourceData::getHandle())
-		m_resourceTypes.emplace(type, std::move(typeData));
+		m_resourceTypes.emplace(type.type, std::move(typeData));
 	}
 }
 

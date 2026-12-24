@@ -49,6 +49,8 @@ static int bool_reply(const struct darling_camera_portal_api* api, DBusMessage* 
 	if (dbus->message_iter_get_arg_type(&args) == DBUS_TYPE_VARIANT)
 	{
 		dbus->message_iter_recurse(&args, &variant);
+		if (dbus->message_iter_get_arg_type(&variant) != DBUS_TYPE_BOOLEAN)
+			return -1;
 		dbus->message_iter_get_basic(&variant, &value);
 		return value != 0;
 	}
@@ -139,7 +141,11 @@ static char* request_access(const struct darling_portal_api* api,
 		return NULL;
 
 	dbus->message_iter_init_append(call, &args);
-	darling_portal_append_handle_token(api, &args, token);
+	if (!darling_portal_append_handle_token(api, &args, token))
+	{
+		dbus->message_unref(call);
+		return NULL;
+	}
 	reply = dbus->connection_send_with_reply_and_block(connection, call,
 		darling_portal_timeout_ms(api), error);
 	dbus->message_unref(call);

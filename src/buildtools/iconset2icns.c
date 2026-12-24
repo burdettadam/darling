@@ -32,6 +32,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#include "../include/darling/icns_container.h"
 
 static const struct
 {
@@ -49,14 +50,6 @@ static const struct
 	{ "icon_512x512.png", "ic09" },
 	{ "icon_512x512@2x.png", "ic10" },
 };
-
-static void put_be32(unsigned char* p, uint32_t v)
-{
-	p[0] = v >> 24;
-	p[1] = v >> 16;
-	p[2] = v >> 8;
-	p[3] = v;
-}
 
 static unsigned char* read_file(const char* path, size_t* length)
 {
@@ -91,9 +84,9 @@ int main(int argc, const char** argv)
 		return 1;
 	}
 
-	unsigned char* out = malloc(8);
-	size_t total = 8;
+	struct darling_icns_buffer out = {0};
 	int found = 0;
+	if (!darling_icns_begin(&out)) return 1;
 
 	for (size_t i = 0; i < sizeof(elements) / sizeof(elements[0]); i++)
 	{
@@ -105,11 +98,12 @@ int main(int argc, const char** argv)
 		if (!png)
 			continue;
 
-		out = realloc(out, total + 8 + length);
-		memcpy(out + total, elements[i].type, 4);
-		put_be32(out + total + 4, 8 + length);
-		memcpy(out + total + 8, png, length);
-		total += 8 + length;
+		uint32_t type = darling_icns_read32((const uint8_t *)elements[i].type);
+		if (!darling_icns_add(&out, type, png, length)) {
+			free(png);
+			free(out.data);
+			return 1;
+		}
 		found++;
 		free(png);
 	}
@@ -117,19 +111,26 @@ int main(int argc, const char** argv)
 	if (!found)
 	{
 		fprintf(stderr, "%s: no icon images in %s\n", argv[0], argv[1]);
+		free(out.data);
 		return 1;
 	}
 
-	memcpy(out, "icns", 4);
-	put_be32(out + 4, total);
-
+	if (!darling_icns_finish(&out)) {
+		free(out.data);
+		return 1;
+	}
 	FILE* f = fopen(argv[2], "wb");
-	if (!f || fwrite(out, 1, total, f) != total || fclose(f) != 0)
-	{
+	int ok = f != NULL;
+	if (f) {
+		if (fwrite(out.data, 1, out.len, f) != out.len) ok = 0;
+		if (fclose(f)) ok = 0;
+	}
+	if (!ok) {
 		perror(argv[2]);
+		free(out.data);
 		return 1;
 	}
 
-	free(out);
+	free(out.data);
 	return 0;
 }
