@@ -39,7 +39,7 @@ case "$mode" in baseline|prepared|lean-debug|cache-cold|cache-warm) ;; *) exit 6
 tuning=${CI_FULL_TEST_TUNING:-standard}
 case "$tuning" in
     standard) ;;
-    warm-six|host-overlap|cost-priority) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
+    warm-six|host-overlap|cost-priority|warm-six-overlap|warm-ninja) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
     *) exit 64 ;;
 esac
 printf 'CI_FULL_CONFIG mode=%s jobs=%s tuning=%s\n' "$mode" "$JOBS" "$tuning"
@@ -219,12 +219,25 @@ case "${CI_NATIVE_LEGACY_PLAN:-false}" in
     *) exit 64 ;;
 esac
 cost_options=()
-if [[ "$tuning" == cost-priority ]]; then
+cost_default=${CI_FULL_COST_DEFAULT:-false}
+case "$cost_default" in
+    false) ;;
+    true) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
+    *) exit 64 ;;
+esac
+if [[ "$tuning" == cost-priority || "$cost_default" == true ]]; then
     run_logged ctest-cost-fixture bash "$recipe/tests/ctest-cost-priority.sh"
     cost_options+=(-DDARLING_CI_CTEST_COST_PRIORITY=ON)
 fi
+# A warm Ninja experiment reuses only compiler objects, never a build
+# directory or link/install output. A cold auto fallback retains Make.
+generator='Unix Makefiles'
+if [[ "$tuning" == warm-ninja && "$mode" == cache-warm ]]; then
+    generator=Ninja
+fi
+printf 'CI_FULL_TUNING generator=%s cost_priority=%s\n' "$generator" "${#cost_options[@]}"
 run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
-    cmake -S "$DARLING_SRC" -B "$build" -G 'Unix Makefiles' \
+    cmake -S "$DARLING_SRC" -B "$build" -G "$generator" \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
         -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS="$image_plan" \
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -242,7 +255,7 @@ fi
 compile_jobs=$JOBS
 # Cache-hit work has different CPU/I/O behavior from cold compilation.
 # Only the explicit warm lane tests modest oversubscription on roomy hosts.
-if [[ "$tuning" == warm-six && "$mode" == cache-warm && "$JOBS" == 4 ]]; then
+if [[ ( "$tuning" == warm-six || "$tuning" == warm-six-overlap ) && "$mode" == cache-warm && "$JOBS" == 4 ]]; then
     available=$(awk '/^MemAvailable:/ { print $2 }' /proc/meminfo)
     if [[ "$available" =~ ^[0-9]+$ ]] && (( available >= 8 * 1024 * 1024 )); then
         compile_jobs=6
@@ -276,7 +289,7 @@ core_workers=$JOBS
 recipe_workers=4
 recipe_make_jobs=$JOBS
 overlap=false
-if [[ "$tuning" == host-overlap ]] && (( JOBS >= 4 )); then
+if [[ "$tuning" == host-overlap || "$tuning" == warm-six-overlap ]] && (( JOBS >= 4 )); then
     core_workers=$((JOBS / 2))
     recipe_workers=$((JOBS - core_workers))
     recipe_make_jobs=$recipe_workers
