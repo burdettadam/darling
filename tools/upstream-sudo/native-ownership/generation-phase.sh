@@ -4,6 +4,8 @@
 set -euo pipefail
 phase=${1:?phase}
 case "$phase" in
+    primitives) recipe=run-privilege-contracts.sh ;;
+    volume) recipe=native-ownership/qualify-live-volume.sh ;;
     sudo) recipe=run-guest.sh ;;
     direct) recipe=run-direct-contracts.sh ;;
     active) recipe=run-active-policy-contracts.sh ;;
@@ -34,7 +36,7 @@ for key in HOME PATH USER LANG GITHUB_ACTIONS GITHUB_REPOSITORY GITHUB_REF GITHU
     GITHUB_RUN_ID GITHUB_RUN_ATTEMPT GITHUB_EVENT_NAME GITHUB_OUTPUT GITHUB_STEP_SUMMARY \
     RUNNER_TEMP RUNNER_ENVIRONMENT DARLING_SRC DARLING_ROOT DARLING_PREFIX DARLING_LAUNCHER \
     SUDO_DARLING_EXPERIMENT SUDO_SRC BUILD_DIR STAGE_DIR INPUT_MANIFEST SIGNER HOST_CLANG \
-    CROSS_AR CROSS_RANLIB CROSS_NM JOBS; do
+    CROSS_AR CROSS_RANLIB CROSS_NM JOBS INDEXED_FIRST_START; do
     if [[ -v $key ]]; then args+=("$key=${!key}"); fi
 done
 printf 'Using CLI generation %s for %s\n' "$CLI_GENERATION_ID" "$phase"

@@ -67,10 +67,17 @@ prepare_indexed_start() {
     [[ $launcher == /usr/bin/darling && $ownership_build_status == 0 ]]
     [[ ! -e $DPREFIX && ! -L $DPREFIX && ! -e $DPREFIX.workdir && ! -L $DPREFIX.workdir ]]
     [[ $(realpath -e "$DARLING_ROOT") == /usr/libexec/darling ]]
-    # Never cover a pre-existing mount or any mounted subtree.
-    awk '$5 == "/usr/libexec/darling" || index($5, "/usr/libexec/darling/") == 1 { exit 1 }' /proc/self/mountinfo
-    sudo -n /usr/bin/mount --bind /usr/libexec/darling /usr/libexec/darling
-    indexed_mount_id=unconfirmed
+    # Reuse only the exact mount supplied by the private generation owner.
+    # An ordinary run must still have no mount at or below the runtime root.
+    if [[ -n ${CLI_GENERATION_MOUNT_ID:-} ]]; then
+        [[ $CLI_GENERATION_MOUNT_ID =~ ^[1-9][0-9]*$ ]]
+        [[ $(findmnt -nr -M "$DARLING_ROOT" -O nosuid,nodev -o ID) == "$CLI_GENERATION_MOUNT_ID" ]]
+        awk 'index($5, "/usr/libexec/darling/") == 1 {exit 1}' /proc/self/mountinfo
+    else
+        awk '$5 == "/usr/libexec/darling" || index($5, "/usr/libexec/darling/") == 1 { exit 1 }' /proc/self/mountinfo
+        sudo -n /usr/bin/mount --bind /usr/libexec/darling /usr/libexec/darling
+        indexed_mount_id=unconfirmed
+    fi
     local observed
     observed=$(findmnt -nr -M /usr/libexec/darling -o ID)
     [[ $observed =~ ^[1-9][0-9]*$ ]]
@@ -89,6 +96,11 @@ prepare_indexed_start() {
 release_indexed_start() {
     [[ -n $indexed_mount_id ]] || return 0
     [[ $(findmnt -nr -M /usr/libexec/darling -o ID) == "$indexed_mount_id" ]] || return 1
+    if [[ -n ${CLI_GENERATION_MOUNT_ID:-} ]]; then
+        # The namespace owner rechecks the copy before releasing its mount.
+        [[ $indexed_mount_id == "$CLI_GENERATION_MOUNT_ID" ]]
+        return
+    fi
     sudo -n /usr/bin/umount /usr/libexec/darling
 }
 
