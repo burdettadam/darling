@@ -27,12 +27,16 @@ static int launch_container(char **argv, unsigned long base)
     if (asprintf(&rootfs, "dir:%s", argv[2]) < 0) goto done;
     // Deliberately do not disable AppArmor, seccomp or other host policies.
     container->clear_config(container);
+    char mount[256];
+    int n = snprintf(mount, sizeof(mount), "%s state none bind,nosuid,nodev,noexec 0 0", argv[4]);
+    if (n <= 0 || (size_t)n >= sizeof(mount)) goto done;
     const struct { const char *key, *value; } config[] = {
         {"lxc.rootfs.path", rootfs},
         {"lxc.idmap", uidmap},
         {"lxc.idmap", gidmap},
         {"lxc.net.0.type", "empty"},
         {"lxc.mount.auto", "proc:mixed"},
+        {"lxc.mount.entry", mount},
         {"lxc.uts.name", "darling-native-probe"},
         {"lxc.tty.max", "0"},
         {"lxc.pty.max", "0"},
@@ -46,7 +50,7 @@ static int launch_container(char **argv, unsigned long base)
         }
     }
     if (!container->want_daemonize(container, false)) goto done;
-    char *const command[] = {"/probe", argv[3], NULL};
+    char *const command[] = {"/probe", argv[3], argv[5], NULL};
     if (!container->start(container, 0, command)) {
         fprintf(stderr, "FAIL: liblxc app container start\n");
         goto done;
@@ -116,7 +120,7 @@ fail:
 
 int main(int argc, char **argv)
 {
-    if (argc != 4) return 1;
+    if (argc != 6 || (strcmp(argv[5], "seed") && strcmp(argv[5], "resume")) || strpbrk(argv[4], " \t\n")) return 1;
     char *end = NULL;
     unsigned long base = strtoul(argv[3], &end, 10);
     if (!end || *end || base < 65536 || base > 2000000000UL) return 1;
@@ -141,27 +145,28 @@ int main(int argc, char **argv)
         close(listener);
         _exit(launch_container(argv, base));
     }
-    struct peer_identity root = { .pidfd = -1 }, ordinary = { .pidfd = -1 };
-    int first = capture_peer(listener, (uid_t)base, (gid_t)base, 'R', &root);
-    int second = -1;
-    bool admitted = false;
-    // Root receives permission to continue only after the kernel-reported peer
-    // identity and retained pidfd are validated.
-    if (first >= 0 && send(first, "A", 1, MSG_NOSIGNAL) == 1) {
-        second = capture_peer(listener, (uid_t)(base+501), (gid_t)(base+20), 'U', &ordinary);
-        if (second >= 0 && root.credentials.pid == ordinary.credentials.pid &&
-            root.lifetime.st_dev == ordinary.lifetime.st_dev && root.lifetime.st_ino == ordinary.lifetime.st_ino &&
-            still_alive(root.pidfd) && still_alive(ordinary.pidfd) &&
-            send(second, "A", 1, MSG_NOSIGNAL) == 1) admitted = true;
+    // The same task must authenticate after each ID transition and after exec.
+    const struct { char phase; unsigned uid, gid; } steps[] = {
+        {'R', 0, 0}, {'U', 501, 20}, {'S', 0, 0}, {'E', 501, 20}
+    };
+    struct peer_identity root = { .pidfd = -1 };
+    bool admitted = true;
+    for (size_t i = 0; i < sizeof(steps)/sizeof(steps[0]); ++i) {
+        struct peer_identity current = { .pidfd = -1 };
+        int conn = capture_peer(listener, base + steps[i].uid, base + steps[i].gid, steps[i].phase, &current);
+        if (i == 0) root = current;
+        admitted = conn >= 0 && root.credentials.pid == current.credentials.pid &&
+            root.lifetime.st_dev == current.lifetime.st_dev && root.lifetime.st_ino == current.lifetime.st_ino &&
+            still_alive(root.pidfd) && still_alive(current.pidfd) && send(conn, "A", 1, MSG_NOSIGNAL) == 1;
+        if (conn >= 0) close(conn);
+        if (i && current.pidfd >= 0) close(current.pidfd);
+        if (!admitted) break;
     }
-    if (first >= 0) close(first);
-    if (second >= 0) close(second);
     close(listener);
     int status = 0; pid_t exited;
     do { exited = waitpid(child, &status, 0); } while (exited < 0 && errno == EINTR);
-    const bool retired = admitted && readable(root.pidfd, 5000) && readable(ordinary.pidfd, 0);
+    const bool retired = admitted && readable(root.pidfd, 5000);
     if (root.pidfd >= 0) close(root.pidfd);
-    if (ordinary.pidfd >= 0) close(ordinary.pidfd);
     if (!retired || exited != child || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
         fprintf(stderr, "FAIL: mapped peer handoff, stable identity or exit did not qualify\n");
         return 1;

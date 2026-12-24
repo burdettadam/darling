@@ -14,13 +14,14 @@ uid_bound=0
 gid_bound=0
 cleanup() {
     local failure=0
+    if mountpoint -q "$fixture/volume"; then umount "$fixture/volume" || failure=1; fi
     if [[ "$gid_bound" == 1 ]]; then
         umount /etc/subgid || failure=1
     fi
     if [[ "$uid_bound" == 1 ]]; then
         umount /etc/subuid || failure=1
     fi
-    rm -rf -- "$fixture" || failure=1
+    if ! mountpoint -q "$fixture/volume"; then rm -rf -- "$fixture" || failure=1; fi
     return "$failure"
 }
 trap cleanup EXIT
@@ -44,14 +45,26 @@ chmod 0711 "$fixture"
 mkdir -m 0711 "$fixture/containers"
 mkdir -m 0755 "$fixture/rootfs" "$fixture/rootfs/proc"
 install -m 0755 "$guest" "$fixture/rootfs/probe"
-printf data > "$fixture/rootfs/data"
-printf private > "$fixture/rootfs/private"
-chmod 0600 "$fixture/rootfs/data" "$fixture/rootfs/private"
+mkdir -m 0755 "$fixture/rootfs/state" "$fixture/volume"
 chown -R "$base:$base" "$fixture/rootfs"
-# No network, downloaded image or host bind mount is needed.
-"$launcher" "$fixture/containers" "$fixture/rootfs" "$base"
-[[ $(cat "$fixture/rootfs/receipt") == lxc-mapped ]]
-[[ $(stat -c '%u:%g:%h' "$fixture/rootfs/data") == "$((base + 501)):$((base + 20)):2" ]]
-[[ $(stat -c '%i' "$fixture/rootfs/data") == "$(stat -c '%i' "$fixture/rootfs/alias")" ]]
-[[ $(stat -c '%u:%g:%a' "$fixture/rootfs/private") == "$base:$base:600" ]]
-echo "PASS: liblxc real mapped app container, ownership, credential transition and exit"
+truncate -s 64M "$fixture/image"
+mkfs.ext4 -F -q "$fixture/image"
+for phase in seed resume; do
+    mount -o loop,nodev,nosuid,noexec "$fixture/image" "$fixture/volume"
+    if [[ $phase == seed ]]; then
+        chmod 0711 "$fixture/volume"
+        chown "$base:$base" "$fixture/volume"
+        printf data > "$fixture/volume/data"
+        printf private > "$fixture/volume/private"
+        chmod 0600 "$fixture/volume/data" "$fixture/volume/private"
+        chown "$base:$base" "$fixture/volume/data" "$fixture/volume/private"
+    fi
+    "$launcher" "$fixture/containers" "$fixture/rootfs" "$base" "$fixture/volume" "$phase"
+    [[ $(cat "$fixture/rootfs/receipt") == lxc-mapped ]]
+    rm "$fixture/rootfs/receipt" "$fixture/rootfs/control.sock"
+    [[ $(stat -c '%u:%g:%h' "$fixture/volume/data") == "$((base + 501)):$((base + 20)):2" ]]
+    [[ $(stat -c '%i' "$fixture/volume/data") == "$(stat -c '%i' "$fixture/volume/alias")" ]]
+    [[ $(stat -c '%u:%g:%a' "$fixture/volume/private") == "$base:$base:600" ]]
+    umount "$fixture/volume"
+    echo "PASS: liblxc mapped ext4 $phase, ownership, credential transition and exec"
+done

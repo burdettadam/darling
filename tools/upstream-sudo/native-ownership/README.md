@@ -20,20 +20,16 @@ for concurrent users. Each probe runs alone in its own job.
    ordinary-user access denial, saved IDs and supplementary groups. It
    detaches and remounts the image before checking a separate process and new
    mapping. The native backing inode's persisted IDs must also match.
-2. Container lifecycle: liblxc must launch a real static Linux payload in a
-   networkless mapped user namespace, with no host directory bind mount. The
-   guest uses a non-overlapping subordinate UID/GID range provisioned solely
-   for the disposable runner test using private read-only bind mounts of the
-   subordinate-ID files; the host files are not modified. The guest writes
-   a receipt and the host checks the actual underlying native
-   owner, group and hard links. The host supervisor also authenticates the
-   mapped root and ordinary peer via SO_PEERCRED, retains their exact
-   SO_PEERPIDFD lifetime, and confirms both refer to the same live process
-   before observing its exit. This exercises the readiness boundary needed by
-   production startup. The protected DarlingServer startup socket predates
-   clone, so the server checks the sender credentials on the readiness
-   message against the waiting child and retains its pidfd through release.
-   The production launcher still uses clone.
+2. Container lifecycle uses liblxc to mount a disposable writable ext4
+   volume under /state in the mapped app container. The host allocates a
+   private range for the job and keeps the underlying data owned by shifted
+   IDs. A second container must recover the hard links and owners after
+   unmount and remount. The supervisor authenticates the same kernel task
+   at mapped root, after the ordinary ID drop, after saved ID restoration,
+   and after an ordinary Linux exec discards the saved IDs. The protected
+   DarlingServer supervisor also pins its standard descriptor observations
+   to the kernel peer pidfd. These checks do not activate Darwin set-ID
+   execution or attach the test volume to the Darling account paths.
 3. Mount discovery: libmount parses the real mountinfo table and reports
    the root mount's device and mount ID, agreeing with native stat. DarlingServer
    now uses libmount for its production device-collision check; the former
