@@ -59,3 +59,22 @@ for concurrent users. Each probe runs alone in its own job.
 The tests are selected with `[ci native-ownership]` and run only on standard
 GitHub-hosted runners of the public fork. Package or kernel feature
 unavailability is a failure, not a skipped pass. No paid runner is introduced.
+
+## Native guest data volume
+
+In Root mode on kernel OverlayFS with the ordinary startup profile, an
+administrator can attach a writable filesystem at /Volumes/DarlingData.
+Prepare an empty Volumes/DarlingData directory in a stopped prefix. In the
+private launcher mount namespace, provision /run/darling-volumes as root
+with mode 0700. The registration name is UID-DEV-INO using the caller's
+decimal UID and the stopped prefix directory's decimal device and inode.
+Keep the prefix pinned through shutdown and remove the registration before
+replacing the prefix. The source must be a mount root owned by the caller's
+mapped UID and GID, mode 0700, rw,nodev,nosuid,noexec. Use a dedicated
+volume per prefix. No source path is taken from the guest.
+
+The server clones the mount without submounts and attaches it before launchd.
+The Linux VFS translates owners and enforces access. An absent registration
+leaves startup unchanged. A selected but invalid mount aborts startup.
+The installed guest check uses this path for two boots with an intervening
+ext4 remount. It leaves account databases and the system image untouched.

@@ -215,6 +215,12 @@ jobs:
           sudo -n unshare --mount --propagation private -- /usr/bin/timeout -k 5 120 /bin/bash "$native/run.sh" "$native/probe"
           work=$(mktemp -d "$RUNNER_TEMP/live-native.XXXXXXXX")
           cc -std=c11 -Wall -Wextra -Werror -O2 tools/upstream-sudo/ownership-persistence/ownership-persistence.c -o "$work/probe"
+          server=src/external/darlingserver
+          git submodule update --init --depth 1 -- "$server"
+          c++ -std=c++17 -Wall -Wextra -Werror -I"$server/internal-include" "$server/tests/host/native_data_volume_test.cpp" "$server/src/utility.cpp" -o "$work/attach"
+          mkdir -m 0700 "$work/prefix"
+          "$work/attach" "$work/prefix"
+          sudo -n install -o 0 -g 0 -m 0500 "$work/attach" "$native/attach"
           git show "$GITHUB_SHA:$source_dir/live-volume.sh" | sudo -n tee "$native/live.sh" >/dev/null
           sudo -n unshare --mount --propagation private -- /bin/bash "$native/live.sh" \
             "$(id -u)" "$(id -g)" "$HOME" "$work" "$PWD/tools/upstream-sudo" native
