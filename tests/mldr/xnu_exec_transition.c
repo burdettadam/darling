@@ -393,6 +393,34 @@ static int dserver_rpc_spawn_exec_cancel(uint64_t generation) {
 
 #ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
 #include "xnu_exec_selected.h"
+#else
+#include <darlingserver/readonly-filesystem-protocol.h>
+/* The normal server explicitly selects the native namespace. Any attempt
+ * to prepare a managed image in these cases is a routing failure. */
+static int darling_readonly_file_route(uint32_t* route) {
+    *route = DSERVER_READONLY_FILESYSTEM_ROUTE_NATIVE;
+    return 0;
+}
+#define LINUX_SC_PAGESIZE 30
+static long native_sysconf(int name) {
+    (void)name;
+    setup_failure("unexpected managed page size query");
+    return -1;
+}
+static long darling_copyinstr(char* path, const char* name, size_t size, size_t page) {
+    (void)path; (void)name; (void)size; (void)page;
+    setup_failure("unexpected managed path copy");
+    return -EIO;
+}
+static int darling_readonly_exec_probe(void) {
+    setup_failure("unexpected managed exec probe");
+    return -EIO;
+}
+static int darling_readonly_prepare_exec(const char* path, size_t length, int* fd, uint64_t* size) {
+    (void)path; (void)length; (void)fd; (void)size;
+    setup_failure("unexpected managed exec preparation");
+    return -EIO;
+}
 #endif
 
 static int dserver_rpc_exec_cancel(uint64_t identity, uint64_t attempt) {
