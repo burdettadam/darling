@@ -53,10 +53,13 @@ static struct stat metadata(const char *path, uid_t user, gid_t group, mode_t mo
             "expected owner, group and mode");
     return value;
 }
-static void guest(const char *view, bool seed)
+static void guest(const char *backing, const char *view, bool seed)
 {
     require(setresgid(0, 0, 0) == 0 && setresuid(0, 0, 0) == 0, "mapped root identity");
     require(getuid() == 0 && geteuid() == 0 && getgid() == 0, "guest root IDs");
+    errno = 0;
+    require(open(backing, O_RDONLY | O_DIRECTORY | O_CLOEXEC) == -1 && errno == EACCES,
+        "guest root cannot open raw native backing directory");
     require(chdir(view) == 0, "mapped root reachable");
     metadata(".", 0, 0, 0700);
     metadata("private", 0, 0, 0600);
@@ -121,7 +124,7 @@ int main(int argc, char **argv)
         require(unshare(CLONE_NEWUSER) == 0, "create user namespace");
         signal_byte(ready[1]); close(ready[1]);
         wait_byte(proceed[0]); close(proceed[0]);
-        guest(argv[2], seed);
+        guest(argv[1], argv[2], seed);
         _exit(0);
     }
     close(ready[1]); close(proceed[0]);

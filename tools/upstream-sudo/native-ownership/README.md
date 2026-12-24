@@ -17,7 +17,8 @@ No Apple private code or reverse-engineered implementation is used.
 2. Container lifecycle: liblxc must launch a real static Linux payload in a
    networkless mapped user namespace, with no host directory bind mount. The
    guest uses a non-overlapping subordinate UID/GID range provisioned solely
-   for the disposable runner test and revoked during cleanup. The guest writes
+   for the disposable runner test using private read-only bind mounts of the
+   subordinate-ID files; the host files are not modified. The guest writes
    a receipt and the host checks the actual underlying native
    owner, group and hard links. A mere successful config parse is not a pass.
 3. Mount discovery: libmount must parse the real mountinfo table and report

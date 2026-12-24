@@ -243,5 +243,5 @@ jobs:
           sudo -n install -o 0 -g 0 -m 0500 "$RUNNER_TEMP/lxc-guest" "$native/guest"
           sudo -n install -o 0 -g 0 -m 0400 "$source_dir/run-liblxc.sh" "$native/run.sh"
           git show "$GITHUB_SHA:$source_dir/run-liblxc.sh" | sudo -n cmp - "$native/run.sh"
-          sudo -n /usr/bin/timeout -k 5 120 /bin/bash "$native/run.sh" "$native/probe" "$native/guest"
+          sudo -n unshare --mount --propagation private -- /usr/bin/timeout -k 5 120 /bin/bash "$native/run.sh" "$native/probe" "$native/guest"
           echo "libmount live table and isolated liblxc guest only. No Darling production lifecycle or sudo qualification." >> "$GITHUB_STEP_SUMMARY"
