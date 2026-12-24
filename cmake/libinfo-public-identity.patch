@@ -1,0 +1,53 @@
+--- file_module.c
++++ file_module.c
+@@ -367,2 +367,4 @@
+
++	/* A public-only result cannot validate against the private database. */
++	if (cat == CATEGORY_USER && vb == UINT64_MAX) return 0;
+ 	if (si == NULL) return 0;
+@@ -789,2 +791,4 @@
+
++enum { USER_MASTER, USER_PUBLIC, USER_REDACTED };
++
+ static si_item_t *
+@@ -802,3 +806,3 @@
+ 	tokens = _fsi_tokenize(data, ":", 1, &ntokens);
+-	if (((format == 0) && (ntokens != 10)) || ((format == 1) && (ntokens !=  7)))
++	if (((format == USER_MASTER) && (ntokens != 10)) || ((format != USER_MASTER) && (ntokens !=  7)))
+ 	{
+@@ -822,3 +826,3 @@
+
+-	if (format == 0)
++	if (format == USER_MASTER)
+ 	{
+@@ -834,3 +838,3 @@
+ 		/* struct pwd: name[0] passwd[1] uid[2] gid[3] change[-] class[-] gecos[4] dir[5] shell[6] expire[-] */
+-		item = (si_item_t *)LI_ils_create("L4488ss44LssssL", (unsigned long)si, CATEGORY_USER, 1, va, vb, tokens[0], tokens[1], xuid, atoi(tokens[3]), 0, "", tokens[4], tokens[5], tokens[6], 0);
++		item = (si_item_t *)LI_ils_create("L4488ss44LssssL", (unsigned long)si, CATEGORY_USER, 1, va, vb, tokens[0], (format == USER_REDACTED) ? "*" : tokens[1], xuid, atoi(tokens[3]), 0, "", tokens[4], tokens[5], tokens[6], 0);
+ 	}
+@@ -855,3 +859,3 @@
+ 	f = NULL;
+-	fmt = 0;
++	fmt = USER_MASTER;
+ 	va = 0;
+@@ -862,3 +866,14 @@
+ 		f = fopen(_PATH_MASTERPASSWD, "r");
+-		_fsi_get_validation(si, VALIDATION_MASTER_PASSWD, _PATH_MASTERPASSWD, f, &va, &vb);
++		if (f == NULL && errno == EACCES)
++		{
++			/* Guest root can lack native read access. Resolve identity only,
++			 * lock the password field and force the next lookup to retry. */
++			f = fopen(_PATH_PASSWD, "r");
++			fmt = USER_REDACTED;
++			vb = UINT64_MAX;
++		}
++		else if (f != NULL)
++		{
++			_fsi_get_validation(si, VALIDATION_MASTER_PASSWD, _PATH_MASTERPASSWD, f, &va, &vb);
++		}
+ 	}
+@@ -868,3 +883,3 @@
+ 		_fsi_get_validation(si, VALIDATION_PASSWD, _PATH_PASSWD, f, &va, &vb);
+-		fmt = 1;
++		fmt = USER_PUBLIC;
+ 	}
