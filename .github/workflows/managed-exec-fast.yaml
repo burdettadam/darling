@@ -175,3 +175,73 @@ jobs:
           done
           sudo -n timeout -s KILL 120 /usr/bin/python3 -I -B "$native/program/tests/native-prefix-envelope.py" --native-fixture "$native/fixture"
           echo "Root-protected native installation fixture through publication. No real CLI image, startup selection or guest qualification." >> "$GITHUB_STEP_SUMMARY"
+
+  native-idmapped-ownership:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[ci native-ownership]')
+    environment: ci-approval
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validate native ownership on a private ext4 mount
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          source_dir=tools/upstream-sudo/native-ownership
+          cc -std=c11 -Wall -Wextra -Werror -O2 "$source_dir/idmapped-ownership.c" -o "$RUNNER_TEMP/idmapped-ownership"
+          native=$(sudo -n mktemp -d /root/darling-native-idmap.XXXXXXXX)
+          case "$native" in /root/darling-native-idmap.????????) ;; *) exit 1 ;; esac
+          trap 'sudo -n rm -rf -- "$native"' EXIT
+          sudo -n install -o 0 -g 0 -m 0500 "$RUNNER_TEMP/idmapped-ownership" "$native/probe"
+          sudo -n install -o 0 -g 0 -m 0400 "$source_dir/run-idmapped.sh" "$native/run.sh"
+          git show "$GITHUB_SHA:$source_dir/run-idmapped.sh" | sudo -n cmp - "$native/run.sh"
+          sudo -n unshare --mount --propagation private -- /usr/bin/timeout -k 5 120 /bin/bash "$native/run.sh" "$native/probe"
+          echo "Native ext4 ownership, mapped process credentials and restart only. No Darwin guest acceptance." >> "$GITHUB_STEP_SUMMARY"
+
+  native-liblxc:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[ci native-ownership]')
+    environment: ci-approval
+    runs-on: ubuntu-26.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install open-source namespace and mount libraries
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo -n apt-get update -qq
+          sudo -n apt-get install -y --no-install-recommends lxc lxc-dev libmount-dev
+      - name: Qualify libmount and liblxc on the actual runner
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          source_dir=tools/upstream-sudo/native-ownership
+          cc -std=c11 -Wall -Wextra -Werror -O2 $(pkg-config --cflags mount) "$source_dir/libmount-probe.c" $(pkg-config --libs mount) -o "$RUNNER_TEMP/libmount-probe"
+          "$RUNNER_TEMP/libmount-probe"
+          cc -std=c11 -Wall -Wextra -Werror -O2 $(pkg-config --cflags lxc) "$source_dir/liblxc-probe.c" $(pkg-config --libs lxc) -o "$RUNNER_TEMP/liblxc-probe"
+          cc -std=c11 -Wall -Wextra -Werror -O2 -static "$source_dir/lxc-guest.c" -o "$RUNNER_TEMP/lxc-guest"
+          native=$(sudo -n mktemp -d /root/darling-native-lxc.XXXXXXXX)
+          case "$native" in /root/darling-native-lxc.????????) ;; *) exit 1 ;; esac
+          trap 'sudo -n rm -rf -- "$native"' EXIT
+          sudo -n install -o 0 -g 0 -m 0500 "$RUNNER_TEMP/liblxc-probe" "$native/probe"
+          sudo -n install -o 0 -g 0 -m 0500 "$RUNNER_TEMP/lxc-guest" "$native/guest"
+          sudo -n install -o 0 -g 0 -m 0400 "$source_dir/run-liblxc.sh" "$native/run.sh"
+          git show "$GITHUB_SHA:$source_dir/run-liblxc.sh" | sudo -n cmp - "$native/run.sh"
+          sudo -n /usr/bin/timeout -k 5 120 /bin/bash "$native/run.sh" "$native/probe" "$native/guest"
+          echo "libmount live table and isolated liblxc guest only. No Darling production lifecycle or sudo qualification." >> "$GITHUB_STEP_SUMMARY"
