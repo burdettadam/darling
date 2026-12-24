@@ -48,6 +48,24 @@ def server_build_notes(work, build_phase):
                      "Runtime selection still requires independent evidence.")
     return notes
 
+def fork_entry_rejected(work):
+    """Only classify the isolated pre-fork case from the sealed primitives phase."""
+    try:
+        report = json.loads((work / "privilege-contracts/results/credential-fork-boundary.json").read_bytes())
+        expected = report["native_expected"]
+        observed = report["observations"]["fixture_error"]
+        uid, gid = expected["uid"], expected["gid"]
+        return (report["kind"] == "credential-fork-boundary" and report["format"] == 1
+                and report["status"] == "not_reached" and report["stage"] == "fixture-entry-rejected"
+                and report["fork_qualified"] is False and report["cleanup"]["completed"] is True
+                and [item["event"] for item in report["events"]] == ["fixture-entry-rejected"]
+                and type(uid) is type(gid) is int and 0 < uid < 2**32 - 1 and 0 < gid < 2**32 - 1
+                and observed["detail"] == 1 and observed["ruid"] == observed["euid"] == uid
+                and observed["rgid"] == observed["egid"] == gid)
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def entry_diagnostics(work, gates):
     """Summarize sealed observations without changing any gate or printing guest text."""
     notes = []
@@ -69,7 +87,11 @@ def entry_diagnostics(work, gates):
             status = (work / "results/credential-fork-boundary.status").read_text().strip()
             built = (work / "results/credential-fork-boundary-build.status").read_text().strip()
             if built == "0" and re.fullmatch("[1-9][0-9]{0,2}", status):
-                notes.append("The separate fork probe failed. The combined fork and exec suite has no result.")
+                if fork_entry_rejected(work):
+                    notes.append("The fork probe stopped before fork(). The guest retained the caller's "
+                                 "effective UID and GID at entry. Fork inheritance remains untested by this probe.")
+                else:
+                    notes.append("The separate fork probe failed. The combined fork and exec suite has no result.")
         except (OSError, ValueError):
             pass
     return notes

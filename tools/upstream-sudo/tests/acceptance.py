@@ -110,6 +110,18 @@ class LedgerControls(unittest.TestCase):
         for suffix, value in (("-build", "0"), ("", "1")):
             (self.work / f"results/credential-fork-boundary{suffix}.status").write_text(value)
         self.assertIn("separate fork probe failed", ledger.entry_diagnostics(self.work, gates)[0])
+        report = results / "credential-fork-boundary.json"
+        data = dict(kind="credential-fork-boundary", format=1, status="not_reached",
+                    stage="fixture-entry-rejected", fork_qualified=False, cleanup=dict(completed=True),
+                    events=[dict(event="fixture-entry-rejected")], native_expected=dict(uid=9, gid=8),
+                    observations=dict(fixture_error=dict(detail=1, ruid=9, euid=9, rgid=8, egid=8)))
+        report.write_text(json.dumps(data))
+        self.assertIn("stopped before fork()", ledger.entry_diagnostics(self.work, gates)[0])
+        for change in (dict(stage="setup"), dict(status="failed"), dict(events=[]),
+                       dict(observations={}), dict(fork_qualified=True), dict(native_expected=dict(uid=7, gid=8))):
+            report.write_text(json.dumps(dict(data, **change)))
+            self.assertIn("separate fork probe failed", ledger.entry_diagnostics(self.work, gates)[0])
+        report.write_text(json.dumps(data))
         del gates["Credential fork and exec transition boundaries"]["phase_seal_sha256"]
         self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
 
