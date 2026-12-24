@@ -4,12 +4,16 @@ recipe=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export RUNNER_TEMP="$tmp" GITHUB_ENV="$tmp/env" GITHUB_OUTPUT="$tmp/out"
-export EXPECTED_PREFIX="darling-full-host-objects-v1-$(printf 'a%.0s' {1..64})-"
+export EXPECTED_PREFIX="darling-full-host-objects-v2-$(printf 'a%.0s' {1..64})-"
 mkdir -p "$tmp/full-cli-ccache/objects"
 : >"$GITHUB_ENV"; : >"$GITHUB_OUTPUT"
 RESTORED_KEY="${EXPECTED_PREFIX}123-1" bash "$recipe/ci-full-cache-resolution.sh"
 grep -qx 'seed=false' "$GITHUB_OUTPUT"
 [[ ! -s "$GITHUB_ENV" ]]
+export LEGACY_PREFIX="darling-full-host-objects-v1-$(printf 'b%.0s' {1..64})-"
+: >"$GITHUB_OUTPUT"
+RESTORED_KEY="${LEGACY_PREFIX}321-1" bash "$recipe/ci-full-cache-resolution.sh"
+grep -qx 'migrate=true' "$GITHUB_OUTPUT"
 : >"$GITHUB_OUTPUT"
 RESTORED_KEY='' bash "$recipe/ci-full-cache-resolution.sh"
 grep -qx 'seed=true' "$GITHUB_OUTPUT"

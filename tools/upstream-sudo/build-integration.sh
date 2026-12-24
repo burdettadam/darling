@@ -36,7 +36,13 @@ export JOBS
 JOBS=$(nproc)
 mode=${CI_FULL_SPEED_MODE:-baseline}
 case "$mode" in baseline|prepared|lean-debug|cache-cold|cache-warm) ;; *) exit 64 ;; esac
-printf 'CI_FULL_CONFIG mode=%s jobs=%s\n' "$mode" "$JOBS"
+tuning=${CI_FULL_TEST_TUNING:-standard}
+case "$tuning" in
+    standard) ;;
+    warm-six|host-overlap) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
+    *) exit 64 ;;
+esac
+printf 'CI_FULL_CONFIG mode=%s jobs=%s tuning=%s\n' "$mode" "$JOBS" "$tuning"
 unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD GIT_LFS_SKIP_SMUDGE
 mkdir -p "$work/logs" "$work/results" "$work/dependencies"
 
@@ -45,9 +51,14 @@ for name in DARLING_PREFIX DARLING_ROOT DARLING_LAUNCHER SUDO_SRC BUILD_DIR STAG
     printf '%s=%s\n' "$name" "${!name}" >>"$GITHUB_ENV"
 done
 
+core_pid=
 finish() {
     local status=$?
     trap - EXIT
+    if [[ -n "$core_pid" ]]; then
+        wait "$core_pid" || true
+        cat "$work/logs/core-console.log"
+    fi
     printf '%s\n' "$status" >"$work/results/build-integration.status"
     exit "$status"
 }
@@ -223,7 +234,17 @@ if [[ "$image_plan" == ON ]]; then
     sha256sum "$plan" >"$work/results/native-cli-plan.sha256"
     cat "$work/results/native-cli-plan.sha256"
 fi
-run_logged darling-build cmake --build "$build" --parallel "$JOBS"
+compile_jobs=$JOBS
+# Cache-hit work has different CPU/I/O behavior from cold compilation.
+# Only the explicit warm lane tests modest oversubscription on roomy hosts.
+if [[ "$tuning" == warm-six && "$mode" == cache-warm && "$JOBS" == 4 ]]; then
+    available=$(awk '/^MemAvailable:/ { print $2 }' /proc/meminfo)
+    if [[ "$available" =~ ^[0-9]+$ ]] && (( available >= 8 * 1024 * 1024 )); then
+        compile_jobs=6
+    fi
+fi
+printf 'CI_FULL_TUNING compile_jobs=%s\n' "$compile_jobs"
+run_logged darling-build cmake --build "$build" --parallel "$compile_jobs"
 if [[ "$cache_flag" == OFF ]]; then
     run_logged full-cli-cache-stats /usr/bin/ccache --show-stats
     run_logged full-cli-cache-counters /usr/bin/ccache --print-stats
@@ -241,12 +262,37 @@ sha256sum "$DARLING_ROOT/usr/lib/system/libsystem_kernel.dylib" \
 cat "$work/results/installed-images.sha256"
 [[ -x "$SIGNER" ]]
 
+suite_started=$SECONDS
 core_status=0
-run_logged darling-ctest env DARLING_PPC_TOOLCHAIN="$ppc_tools" \
-    ctest --test-dir "$build" --parallel "$JOBS" \
-    --output-on-failure --no-tests=error --timeout 180 \
-    --output-junit "$work/results/darling-ctest.xml" || core_status=$?
-printf '%s\n' "$core_status" >"$work/results/darling-ctest.status"
+core_workers=$JOBS
+recipe_workers=4
+recipe_make_jobs=$JOBS
+overlap=false
+if [[ "$tuning" == host-overlap ]] && (( JOBS >= 4 )); then
+    core_workers=$((JOBS / 2))
+    recipe_workers=$((JOBS - core_workers))
+    recipe_make_jobs=$recipe_workers
+    overlap=true
+fi
+printf 'CI_FULL_TUNING host_workers=%s recipe_workers=%s overlap=%s\n' "$core_workers" "$recipe_workers" "$overlap"
+run_core_tests() {
+    local result=0
+    run_logged darling-ctest env DARLING_PPC_TOOLCHAIN="$ppc_tools" \
+        ctest --test-dir "$build" --parallel "$core_workers" \
+        --output-on-failure --no-tests=error --timeout 180 \
+        --output-junit "$work/results/darling-ctest.xml" || result=$?
+    printf '%s\n' "$result" >"$work/results/darling-ctest.status"
+    return "$result"
+}
+if [[ "$overlap" == true ]]; then
+    # Host tests use their own build/fixture directories. The independent
+    # upstream recipe stages into a separate fresh directory, not the runtime.
+    # Join both suites before phase sealing or any guest execution.
+    run_core_tests >"$work/logs/core-console.log" 2>&1 &
+    core_pid=$!
+else
+    run_core_tests || core_status=$?
+fi
 
 git init "$SUDO_SRC"
 git -C "$SUDO_SRC" remote add origin https://github.com/sudo-project/sudo.git
@@ -266,10 +312,16 @@ run_logged sudo-recipe-configure cmake -S "$recipe" -B "$work/recipe-ctest" \
     -DINPUT_MANIFEST="$INPUT_MANIFEST" -DSIGNER="$SIGNER" \
     -DSUDO_BUILD_DIR="$BUILD_DIR" -DSUDO_STAGE_DIR="$STAGE_DIR"
 recipe_status=0
-run_logged sudo-recipe-ctest ctest --test-dir "$work/recipe-ctest" --parallel 4 \
+run_logged sudo-recipe-ctest env JOBS="$recipe_make_jobs" ctest --test-dir "$work/recipe-ctest" --parallel "$recipe_workers" \
     --output-on-failure --no-tests=error \
     --output-junit "$work/results/sudo-recipe-ctest.xml" || recipe_status=$?
 printf '%s\n' "$recipe_status" >"$work/results/sudo-recipe-ctest.status"
+if [[ -n "$core_pid" ]]; then
+    wait "$core_pid" || core_status=$?
+    core_pid=
+    cat "$work/logs/core-console.log"
+fi
+printf 'CI_FULL_TUNING suites_wall_seconds=%s\n' "$((SECONDS - suite_started))"
 if (( recipe_status == 0 )); then
     "$recipe/darling-clang" -Wall -Wextra -Werror "$recipe/credentials.c" \
         -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/credentials"

@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 # Opt-in compiler-object-only comparison for the full source qualification.
 # Only the public fork's ordinary active-branch hosted jobs are authorized.
+full_cache_policy() {
+    printf '%s\n' 'max_size = 1G' 'compiler_check = content' \
+        'direct_mode = false' 'hard_link = false' 'file_clone = false' \
+        'sloppiness =' 'hash_dir = true'
+}
+full_cache_config() {
+    printf 'cache_dir = %s/objects\n' "$RUNNER_TEMP/full-cli-ccache"
+    full_cache_policy
+}
 full_cache_environment() {
     [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted &&
        "${GITHUB_REPOSITORY:-}" == burdettadam/darling &&
@@ -19,7 +28,8 @@ full_cache_environment() {
     done < <(compgen -v)
     export CCACHE_CONFIGPATH="$root/ccache.conf"
     [[ -f "$CCACHE_CONFIGPATH" && ! -L "$CCACHE_CONFIGPATH" &&
-       -O "$CCACHE_CONFIGPATH" ]]
+       -O "$CCACHE_CONFIGPATH" ]] || return 1
+    full_cache_config | cmp - "$CCACHE_CONFIGPATH"
 }
 full_cache_objects() {
     local root="$RUNNER_TEMP/full-cli-ccache/objects" size found
@@ -37,7 +47,7 @@ full_cache_objects() {
 }
 full_cache_main() {
     set -euo pipefail
-    local root="$RUNNER_TEMP/full-cli-ccache" key
+    local root="$RUNNER_TEMP/full-cli-ccache" key legacy
     case "${1:-}" in
         prepare)
             [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted &&
@@ -45,24 +55,35 @@ full_cache_main() {
                "${GITHUB_REF:-}" == refs/heads/work/sudo-managed-exec &&
                "${CI_FULL_SPEED_MODE:-}" =~ ^cache-(cold|warm)$ ]]
             (umask 077; mkdir "$root"; mkdir "$root/objects"
-                printf '%s\n' "cache_dir = $root/objects" 'max_size = 1G' \
-                    'compiler_check = content' 'direct_mode = false' 'hard_link = false' \
-                    'file_clone = false' 'sloppiness =' 'hash_dir = true' >"$root/ccache.conf")
+                full_cache_config >"$root/ccache.conf")
             full_cache_environment
-            # Exact bootstrap compiler/configuration namespace. The compiler
-            # additionally checks preprocessed source, flags and compiler bytes
-            # on every compile; later installed headers are not assumed equal.
+            # Compilation inputs, flags, compiler bytes and preprocessed source
+            # are checked independently by ccache for every object. Namespace
+            # only compatible toolchain/policy, not orchestration script text.
             key=$(
                 { sha256sum /usr/bin/clang /usr/bin/clang++ /usr/bin/ccache /usr/bin/cmake /usr/bin/make
-                  sha256sum "$GITHUB_WORKSPACE/debian/control" \
-                      "$GITHUB_WORKSPACE/tools/upstream-sudo/build-integration.sh" \
-                      "$GITHUB_WORKSPACE/tools/upstream-sudo/ci-full-cache.sh"
+                  sha256sum "$GITHUB_WORKSPACE/debian/control"
+                  dpkg-query -W -f='${binary:Package}\t${Version}\n' clang llvm cmake make ccache
+                  cat /etc/os-release
+                  full_cache_policy
+                } | sha256sum | cut -d' ' -f1
+            )
+            [[ "$key" =~ ^[0-9a-f]{64}$ ]]
+            printf 'prefix=darling-full-host-objects-v2-%s-\n' "$key" >>"$GITHUB_OUTPUT"
+            # One-time migration of the last exact v1 recipe. Reconstruct its
+            # namespace with the current toolchain and package inputs, never
+            # restore an unrelated prefix. All restored objects remain checked.
+            legacy=$(
+                { sha256sum /usr/bin/clang /usr/bin/clang++ /usr/bin/ccache /usr/bin/cmake /usr/bin/make
+                  sha256sum "$GITHUB_WORKSPACE/debian/control"
+                  printf '%s  %s\n' 'b064462395e30f77a5e7a888fde4d422074434312035dee0fff376774ccbdd79' "$GITHUB_WORKSPACE/tools/upstream-sudo/build-integration.sh"
+                  printf '%s  %s\n' '3050a418f666215c8abf665a0de29d0b65293e3d1c6a465354c9501a0b9c1ea5' "$GITHUB_WORKSPACE/tools/upstream-sudo/ci-full-cache.sh"
                   dpkg-query -W -f='${binary:Package}\t${Version}\n' clang llvm cmake make ccache
                   cat /etc/os-release
                 } | sha256sum | cut -d' ' -f1
             )
-            [[ "$key" =~ ^[0-9a-f]{64}$ ]]
-            printf 'prefix=darling-full-host-objects-v1-%s-\n' "$key" >>"$GITHUB_OUTPUT"
+            [[ "$legacy" =~ ^[0-9a-f]{64}$ ]]
+            printf 'legacy=darling-full-host-objects-v1-%s-\n' "$legacy" >>"$GITHUB_OUTPUT"
             ;;
         verify)
             full_cache_environment
@@ -71,12 +92,16 @@ full_cache_main() {
             /usr/bin/ccache --show-config
             ;;
         publish-check)
-            [[ "$CI_FULL_SPEED_MODE" == cache-cold ]]
             full_cache_environment
-            /usr/bin/ccache --cleanup
-            full_cache_objects
-            /usr/bin/ccache --show-stats
-            /usr/bin/ccache --print-stats | awk '$1 == "cache_miss" && $2 > 0 { seen=1 } END { exit !seen }'
+            local publish
+            publish=$(/usr/bin/ccache --print-stats | bash "$GITHUB_WORKSPACE/tools/upstream-sudo/ci-full-cache-publication.sh" "$CI_FULL_SPEED_MODE" "${CACHE_MIGRATION:-false}")
+            [[ "$publish" == true || "$publish" == false ]]
+            if [[ "$publish" == true ]]; then
+                /usr/bin/ccache --cleanup
+                full_cache_objects
+                /usr/bin/ccache --show-stats
+            fi
+            printf 'publish=%s\n' "$publish" >>"$GITHUB_OUTPUT"
             ;;
         *) return 64 ;;
     esac
