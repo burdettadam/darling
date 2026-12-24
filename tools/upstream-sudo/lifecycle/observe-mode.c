@@ -180,7 +180,7 @@ static void json_string(const char *value)
 }
 
 #ifdef PAM_BACKING_OBSERVER
-int inspect_pam_backing(int merged, int upper, int work, int journal, int catalogs, int receipt, int home_receipt,
+int inspect_pam_backing(int nsfd, int merged, int upper, int work, int journal, int catalogs, int receipt, int home_receipt,
 	const char *source, const char *run, const char *control_path);
 int inspect_pam_writable(int fixturefd, uint64_t mount, uid_t uid, gid_t gid);
 int check_pam_writable_store(int fixturefd, uint64_t mount, uid_t uid, gid_t gid, int resume);
@@ -208,7 +208,7 @@ static int private_child(int directory, const char *name)
 	return fd;
 }
 
-static int observe_pam_backing(int imagefd, int prefixfd, const char *name,
+static int observe_pam_backing(int nsfd, int imagefd, int prefixfd, const char *name,
 	const char *source, const char *run)
 {
 	static const char label[] = ".darling-backing.";
@@ -227,7 +227,7 @@ static int observe_pam_backing(int imagefd, int prefixfd, const char *name,
 	if (catalogs < 0 || receipt < 0)
 		return fail("private account declarations unavailable");
 	int home_receipt = openat(journal, "stopped-home-scope", O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
-	int result = inspect_pam_backing(imagefd, prefixfd, work, journal, catalogs, receipt, home_receipt,
+	int result = inspect_pam_backing(nsfd, imagefd, prefixfd, work, journal, catalogs, receipt, home_receipt,
 		source, run, control);
 	if (home_receipt >= 0)
 		close(home_receipt);
@@ -491,7 +491,7 @@ int main(int argc, char **argv)
 			return fail("cannot bind the direct account mount");
 		if (with_pam_store && strcmp(mounted.type, "overlay"))
 			return fail("expected overlay for the ordinary writable store probe");
-		int result = observe_pam_backing(imagefd, prefixfd, argv[6], argv[7], argv[8]);
+		int result = observe_pam_backing(nsfd, imagefd, prefixfd, argv[6], argv[7], argv[8]);
 		if (!result) {
 			printf("Observed direct account filesystem: ");
 			json_string(mounted.type);

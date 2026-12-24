@@ -28,6 +28,7 @@ struct pam_stat_expectation {
 #ifdef PAM_NATIVE_VOLUMES
 #include <linux/mount.h>
 #include <linux/openat2.h>
+#include <sched.h>
 #include <sys/syscall.h>
 
 // A bind mount has its own mount ID but must expose the exact object held
@@ -239,7 +240,7 @@ static int inspectHome(int receipt, int upper, int catalogs, uint64_t upperMount
 
 // Read-only control for the direct PAM fixture. The caller supplies already
 // checked roots and retains them until this call finishes.
-extern "C" int inspect_pam_backing(int merged, int upper, int work, int journal, int catalogs, int receipt, int homeReceipt,
+extern "C" int inspect_pam_backing(int nsfd, int merged, int upper, int work, int journal, int catalogs, int receipt, int homeReceipt,
     const char* source, const char* run, const char* controlPath)
 try
 {
@@ -250,24 +251,46 @@ try
     if (int error = inspectNativeVolumes(merged, upper)) return error;
     // Check the underlying single-mount catalog separately. Never attach
     // this nonrecursive clone or pass it to the ordinary guest.
-    DarlingServer::FD overlay(syscall(SYS_open_tree, merged, "",
-        AT_EMPTY_PATH | OPEN_TREE_CLONE | OPEN_TREE_CLOEXEC));
-    if (!overlay) return -errno;
+    // open_tree checks the source against the calling thread's mount
+    // namespace. Both namespace descriptors and the overlay are pinned.
+    // Perform only the descriptor-based clone in the server namespace.
+    DarlingServer::FD original(open("/proc/self/ns/mnt", O_RDONLY | O_CLOEXEC));
+    if (!original || setns(nsfd, CLONE_NEWNS) < 0) {
+        const int error = errno;
+        std::fprintf(stderr, "PAM overlay namespace selection failed (%d)\n", error);
+        return -error;
+    }
+    const int cloneFd = syscall(SYS_open_tree, merged, "",
+        AT_EMPTY_PATH | OPEN_TREE_CLONE | OPEN_TREE_CLOEXEC);
+    const int cloneError = errno;
+    if (setns(original.fd(), CLONE_NEWNS) < 0) _exit(125);
+    if (cloneFd < 0) {
+        std::fprintf(stderr, "PAM overlay clone failed (%d)\n", cloneError);
+        return -cloneError;
+    }
+    DarlingServer::FD overlay(cloneFd);
     merged = overlay.fd();
     constexpr const char* scope = "OVERLAY";
 #else
+    (void)nsfd;
     constexpr const char* scope = "LIVE";
 #endif
     MountDomain domain;
-    if (int error = MountDomain::capture(merged, domain))
+    if (int error = MountDomain::capture(merged, domain)) {
+        std::fprintf(stderr, "PAM mount capture failed (%d)\n", error);
         return error;
+    }
 
     InstallationDeclarations mounted;
-    if (int error = InstallationDeclarations::snapshotAt(domain.root().descriptor(), catalogs, mounted))
+    if (int error = InstallationDeclarations::snapshotAt(domain.root().descriptor(), catalogs, mounted)) {
+        std::fprintf(stderr, "PAM mounted snapshot failed (%d)\n", error);
         return error;
+    }
     InstallationDeclarations native;
-    if (int error = InstallationDeclarations::snapshotAt(upper, catalogs, native))
+    if (int error = InstallationDeclarations::snapshotAt(upper, catalogs, native)) {
+        std::fprintf(stderr, "PAM upper snapshot failed (%d)\n", error);
         return error;
+    }
     if (mounted.state() != InstallationDeclarations::State::Snapshot ||
         native.state() != InstallationDeclarations::State::Snapshot)
         return -EINVAL;
