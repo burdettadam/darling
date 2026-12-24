@@ -20,7 +20,11 @@ No Apple private code or reverse-engineered implementation is used.
    for the disposable runner test using private read-only bind mounts of the
    subordinate-ID files; the host files are not modified. The guest writes
    a receipt and the host checks the actual underlying native
-   owner, group and hard links. A mere successful config parse is not a pass.
+   owner, group and hard links. The host supervisor also authenticates the
+   mapped root and ordinary peer via SO_PEERCRED, retains their exact
+   SO_PEERPIDFD lifetime, and confirms both refer to the same live process
+   before observing its exit. This exercises the readiness boundary needed by
+   production startup; a successful config parse is not a pass.
 3. Mount discovery: libmount parses the real mountinfo table and reports
    the root mount's device and mount ID, agreeing with native stat. DarlingServer
    now uses libmount for its production device-collision check; the former
