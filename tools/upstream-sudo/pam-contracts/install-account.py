@@ -318,6 +318,53 @@ def installed_objects(prefix, plan, contract):
                 contract.same_named(parent, leaf, descriptor, before)
 
 
+def public_account_payloads(plan, state, prefix, journal):
+    """Read only the two public databases from the stopped, receipted fixture."""
+    verify_installed(plan, state, prefix, journal)
+    payloads = {}
+    with installed_objects(prefix, plan, publisher_contract()) as objects:
+        for leaf in ('passwd', 'group'):
+            name = 'private/etc/' + leaf
+            descriptor, info = objects[name]
+            receipt = state['installed'][name]
+            if (stat.S_IMODE(info.st_mode) != 0o644 or info.st_nlink != 1 or
+                    not 0 < info.st_size <= 65536 or
+                    (info.st_dev, info.st_ino) != (receipt['device'], receipt['inode'])):
+                raise ValueError('Invalid public account object: ' + leaf)
+            data = os.pread(descriptor, info.st_size + 1, 0)
+            if len(data) != info.st_size or hashlib.sha256(data).hexdigest() != receipt['sha256']:
+                raise ValueError('Public account receipt mismatch: ' + leaf)
+            payloads[leaf] = data
+    return payloads
+
+
+def register_public_accounts(plan, state, prefix, journal):
+    payloads = public_account_payloads(plan, state, prefix, journal)
+    key = '{}-{}-{}.accounts'.format(plan['native_owner'][0],
+                                    plan['prefix_identity']['device'], plan['prefix_identity']['inode'])
+    flags = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_RDONLY
+    with ExitStack() as stack:
+        parent = os.open('/run/darling-volumes', flags)
+        stack.callback(os.close, parent)
+        directory = os.open(key, flags, dir_fd=parent)
+        stack.callback(os.close, directory)
+        for fd in (parent, directory):
+            info = os.fstat(fd)
+            if info.st_uid or info.st_gid or stat.S_IMODE(info.st_mode) != 0o700:
+                raise ValueError('Unsafe native account registration')
+        required = os.ST_NODEV | os.ST_NOEXEC | os.ST_NOSUID
+        if (os.fstat(parent).st_dev == os.fstat(directory).st_dev or os.listdir(directory) or
+                os.fstatvfs(directory).f_flag & required != required):
+            raise ValueError('Expected a separate empty account mount')
+        for name, data in payloads.items():
+            fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC, 0o600, dir_fd=directory)
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(data)
+                stream.flush()
+                os.fchmod(fd, 0o644)
+        verify_installed(plan, state, prefix, journal)
+
+
 def verify_installed(plan, state, prefix, journal, *, home_scope=False):
     """Check the stopped native prefix only. Overlay identities are a separate domain."""
     if (state.get('status') != 'installed' or directory_identity(prefix) != plan['prefix_identity'] or
@@ -532,7 +579,7 @@ def seal_mount_observation(plan, state, journal):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=('apply', 'verify', 'prepare-observation', 'prepare-home-scope',
-                                            'prepare-home-catalog', 'restore'))
+                                            'prepare-home-catalog', 'register-public-accounts', 'restore'))
     for name in ('work', 'prefix', 'transaction'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--stage', type=Path)
@@ -554,14 +601,16 @@ def main():
         state = apply_transaction(plan, args.transaction)
     else:
         plan = load_transaction(args.transaction, args.prefix, args.source_sha, args.run_id)
-        if args.command in ('verify', 'prepare-observation', 'prepare-home-scope', 'prepare-home-catalog'):
+        if args.command in ('verify', 'prepare-observation', 'prepare-home-scope', 'prepare-home-catalog', 'register-public-accounts'):
             state = json_file(args.transaction / 'state.json', private=True, owner=0)
             if args.command != 'verify':
                 if (args.prefix != args.work / 'direct-contracts/prefix' or
                         args.transaction != args.prefix.parent / 'account-transaction' or
                         transaction.verify_live_sources(args.work, args.source_sha) != plan['runtime_input_sha256']):
                     raise ValueError('Direct fixture preparation requires the exact prefix and runtime receipt')
-            if args.command == 'prepare-home-catalog':
+            if args.command == 'register-public-accounts':
+                register_public_accounts(plan, state, args.prefix, args.transaction)
+            elif args.command == 'prepare-home-catalog':
                 def verify_stopped():
                     transaction.check_runner(args.work, Path('/usr/libexec/darling'), Path('/usr/bin/darling'))
                 prepare_home_catalog(plan, state, args.prefix, args.transaction, verify_stopped)

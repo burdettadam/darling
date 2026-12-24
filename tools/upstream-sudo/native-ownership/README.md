@@ -81,7 +81,7 @@ ext4 remount. It leaves account databases and the system image untouched.
 
 ## Per-prefix homes and PAM services
 
-The same registration name with a .homes or .pam suffix selects a separate
+The same registration name with a .homes, .pam or .accounts suffix selects a separate
 root-owned mount (0700, rw,nodev,nosuid,noexec). Each registration works
 independently. Only a native administrator can provision the source tree.
 Use dedicated mounts with no untrusted aliases. No owner mapping grants the
@@ -94,8 +94,12 @@ guest native root privileges.
 * Each .pam child must be a nonempty, single-link regular file owned by
   root:root with mode 0644. It mounts over a caller-owned, single-link regular
   file in private/etc/pam.d. The slot must be empty or contain an identical
-  public service (0644, at most 64 KiB). Different policies are refused. The administrator updates the backing service, and the ordinary
-  launcher cannot edit it.
+  public service (0644, at most 64 KiB). Different policies are refused.
+  The administrator updates the service. The launcher cannot edit it.
+* The .accounts tree accepts only passwd and group. Each public file must
+  match the existing nonempty 0644 slot byte for byte. The installer checks
+  the held inode and digest against its private receipt before publishing.
+  No private input or master.passwd belongs in this tree.
 
 The disposable check uses a deny-only service and a separate private home.
 It checks service stat/fstat, home ownership and ordinary open denial on
@@ -103,7 +107,8 @@ both starts. This does not migrate passwd, master.passwd or group, or
 establish successful authentication.
 
 On the sudo development branch the hosted direct profile also registers
-the three test homes and both pinned PAM services on private tmpfs mounts.
+three test homes, both pinned PAM services and the two public account
+databases on private tmpfs mounts.
 They survive launcher restart and are released after verified shutdown.
 The account transaction still checks and restores the original files.
 The separate ext4 test covers persistence across filesystem remount.

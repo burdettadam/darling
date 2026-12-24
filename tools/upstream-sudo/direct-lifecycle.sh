@@ -56,17 +56,18 @@ register_direct_accounts() {
     [[ $key =~ ^[1-9][0-9]*-[0-9]+-[0-9]+$ && ${key%%-*} == "$EUID" ]]
     sudo -n mkdir -m 0700 "$account_registry"
     account_view="$account_registry/$key"
-    for leaf in homes pam; do
+    for leaf in homes pam accounts; do
         sudo -n mkdir -m 0700 "$account_view.$leaf"
         sudo -n mount -t tmpfs -o mode=0700,nodev,nosuid,noexec,size=16M tmpfs "$account_view.$leaf"
     done
+    account_transaction register-public-accounts >/dev/null
     owner=60010
     for leaf in darling-sudo-test-auth darling-sudo-test-auth-locked darling-sudo-test-auth-shell; do
         sudo -n install -d -m 0700 -o "$owner" -g 60020 "$account_view.homes/$leaf"
         owner=$((owner+1))
     done
     # Pin the public test service independently of all guest and staged files.
-    # No password material or account databases are imported by this path.
+    # Private account files remain outside these public mounts.
     for leaf in darling-sudo-test sudo; do
         profile="$account_view.pam/$leaf"
         python3 -IB -c 'import runpy, sys; sys.stdout.write(runpy.run_path(sys.argv[1])["SERVICE"])' \
@@ -75,12 +76,12 @@ register_direct_accounts() {
             sudo -n sha256sum --check --status -
         sudo -n chmod 0644 "$profile"
     done
-    echo 'Registered three disposable native homes and two verified PAM services'
+    echo 'Registered three native homes, two public databases and two verified PAM services'
 }
 release_direct_accounts() {
     local path
     [[ -n $account_view ]] || return 0
-    for path in "$account_view.homes" "$account_view.pam"; do
+    for path in "$account_view.homes" "$account_view.pam" "$account_view.accounts"; do
         if sudo -n mountpoint -q "$path"; then sudo -n umount "$path" || return 1; fi
         if sudo -n test -d "$path"; then sudo -n rmdir "$path" || return 1; fi
     done

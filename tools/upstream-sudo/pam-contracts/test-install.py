@@ -50,6 +50,19 @@ class PrefixInstallation(unittest.TestCase):
         for name, receipt in self.before.items():
             self.assertEqual(engine.object_receipt(self.prefix / 'private/etc' / name), receipt)
 
+    def test_public_account_source_is_bound_and_excludes_private_files(self):
+        plan = self.plan()
+        state = installer.apply_transaction(plan, self.journal)
+        files = installer.public_account_payloads(plan, state, self.prefix, self.journal)
+        self.assertEqual(set(files), {'passwd', 'group'})
+        for name, content in files.items():
+            self.assertEqual(content, (self.prefix / 'private/etc' / name).read_bytes())
+        with mock.patch.object(installer.os, 'pread', return_value=b'changed'):
+            with self.assertRaises(ValueError):
+                installer.public_account_payloads(plan, state, self.prefix, self.journal)
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+
     def test_native_storage_owners_are_separate_from_required_guest_identities(self):
         plan = self.plan()
         native_owner = [self.prefix.stat().st_uid, self.prefix.stat().st_gid]

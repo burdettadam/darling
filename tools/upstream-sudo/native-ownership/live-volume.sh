@@ -21,7 +21,7 @@ service_path=/private/etc/pam.d/darling-volume-service
 if getent passwd 60010 >/dev/null || getent group 60020 >/dev/null; then exit 1; fi
 unmount_accounts() {
     local item
-    for item in "$work/prefix$service_path" "$work/prefix$home_path"; do
+    for item in "$work/prefix/private/etc/group" "$work/prefix$service_path" "$work/prefix$home_path"; do
         if mountpoint -q "$item"; then umount "$item" || return 1; fi
     done
 }
@@ -41,7 +41,7 @@ cleanup() {
         umount "$target" || result=1
     fi
     if [[ -n $view ]]; then
-        for path in "$view.homes" "$view.pam" "$view"; do
+        for path in "$view.accounts" "$view.homes" "$view.pam" "$view"; do
             if mountpoint -q "$path"; then umount "$path" || result=1; fi
             if [[ -d $path ]]; then rmdir "$path" || result=1; fi
         done
@@ -78,6 +78,10 @@ mkdir -m 0700 "$registry"
 registered=1
 view="$registry/$uid-$key"
 mkdir -m 0700 "$view" "$view.homes" "$view.pam"
+if [[ $mode == native ]]; then
+    mkdir -m 0700 "$view.accounts"
+    ordinary /bin/sh -ec 'set -C; umask 022; echo "test:*:60020:" > "$1"' sh "$work/prefix/private/etc/group"
+fi
 for phase in prepare verify; do
     mount -o loop,nodev,nosuid,noexec "$dir/private/image" "$raw"
     if [[ $phase == prepare ]]; then
@@ -87,6 +91,14 @@ for phase in prepare verify; do
         chown 60010:60020 "$raw/homes/darling-volume-home"
         printf '%s\n' 'auth requisite pam_deny.so' 'account requisite pam_deny.so' > "$raw/pam/darling-volume-service"
         chmod 0644 "$raw/pam/darling-volume-service"
+    fi
+    if [[ $mode == native ]]; then
+        if [[ $phase == prepare ]]; then
+            mkdir -m 0700 "$raw/accounts"
+            echo "test:*:60020:" > "$raw/accounts/group"
+            chmod 0644 "$raw/accounts/group"
+        fi
+        mount --bind "$raw/accounts" "$view.accounts"
     fi
     mount --bind "$raw/homes" "$view.homes"
     mount --bind "$raw/pam" "$view.pam"
@@ -118,9 +130,13 @@ for phase in prepare verify; do
     if [[ $mode == native ]]; then
         attached=1
         "${BASH_SOURCE[0]%/*}/attach" "$work/prefix"
+        [[ $(ordinary stat -c '%u:%g:%a' "$work/prefix/private/etc/group") == 0:0:644 ]]
+        [[ $(ordinary cat "$work/prefix/private/etc/group") == "test:*:60020:" ]]
+        echo "PASS: mounted public group $phase ownership and contents"
         ordinary "$work/probe" installed-metadata "$uid" "$gid" "$work/prefix$service_path" "$work/prefix$home_path" > "$dir/observed"
         ordinary "$work/probe" "$phase" persistence "$target/test" /unused "$uid" "$gid" "$uid" "$gid"
         unmount_accounts
+        umount "$view.accounts"
         umount "$target"
         attached=0
     else
