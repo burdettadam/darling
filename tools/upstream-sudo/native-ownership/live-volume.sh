@@ -96,6 +96,25 @@ for phase in prepare verify; do
     for flag in noexec nodev nosuid; do
         findmnt -n -o VFS-OPTIONS --mountpoint "$view" | tr ',' '\n' | grep -Fx "$flag"
     done
+    # Enter through the administrator-held view, then drop all supplementary
+    # groups and all three native IDs before touching any home contents.
+    (
+        cd "$view.homes/darling-volume-home"
+        setpriv --reuid=60010 --regid=60020 --clear-groups --no-new-privs -- \
+            /usr/bin/env -i PATH=/usr/bin:/bin /bin/sh -ec '
+                if [ "$1" = prepare ]; then
+                    umask 077
+                    set -C
+                    printf persistent > owned
+                    ln owned alias
+                    sync -f .
+                fi
+                [ "$(cat alias)" = persistent ]
+                [ "$(stat -c "%u:%g:%a:%h" owned)" = 60010:60020:600:2 ]
+                [ "$(stat -c %i owned)" = "$(stat -c %i alias)" ]
+            ' home-check "$phase"
+    )
+    echo "PASS: native home owner $phase private data and hard links"
     if [[ $mode == native ]]; then
         attached=1
         "${BASH_SOURCE[0]%/*}/attach" "$work/prefix"
