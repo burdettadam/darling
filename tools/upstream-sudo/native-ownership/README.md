@@ -112,3 +112,11 @@ databases on private tmpfs mounts.
 They survive launcher restart and are released after verified shutdown.
 The account transaction still checks and restores the original files.
 The separate ext4 test covers persistence across filesystem remount.
+
+The direct profile also installs master.passwd and the two disposable PAM
+inputs as native root-owned files with mode 0600. The transaction uses the
+original prefix owner for unselected paths and restores replaced objects on
+shutdown. Both starts must deny ordinary opens on the three private files
+and three homes. A refusal leaves descriptor metadata unavailable. Reading
+private inputs from a privileged guest and authenticating remain separate
+acceptance requirements.

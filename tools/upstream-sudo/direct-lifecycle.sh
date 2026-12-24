@@ -4,7 +4,12 @@ assert_stopped() { sudo -n python3 "$recipe/runtime-stopped.py" "$DARLING_ROOT" 
 account_transaction() {
     local operation=$1
     local -a stage_arguments=()
-    [[ $operation != apply ]] || stage_arguments=(--stage "$work/account-stage")
+    if [[ $operation == apply ]]; then
+        stage_arguments=(--stage "$work/account-stage")
+        if [[ ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec ]]; then
+            stage_arguments+=(--native-private)
+        fi
+    fi
     sudo -n env GITHUB_ACTIONS="$GITHUB_ACTIONS" RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" \
         GITHUB_REPOSITORY="$GITHUB_REPOSITORY" RUNNER_TEMP="$RUNNER_TEMP" \
         DARLING_SRC="$DARLING_SRC" SUDO_SRC="$SUDO_SRC" DARLING_PREFIX="$DARLING_PREFIX" \

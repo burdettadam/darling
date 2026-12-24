@@ -2,8 +2,8 @@
 """Install, verify, or restore a PAM fixture in an owned, stopped CI prefix.
 
 The root runner owns startup, shutdown and the guest ownership checks. Native
-storage ownership follows the initialized prefix, separately from the manifest's
-required guest UID/GID. This does not certify guest identity or authentication.
+storage ownership follows the initialized prefix except for the optional
+root-owned private inputs in the disposable direct profile. This does not certify guest identity or authentication.
 Private journals contain credential-file hashes and must not be printed or
 uploaded.
 """
@@ -245,9 +245,20 @@ def stage_catalog(directory, stage, manifest):
     return write_catalog(directory, stage, entries, expected)
 
 
-def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_digest):
+PRIVATE_INPUTS = frozenset(('private/etc/master.passwd', 'opt/darling-pam-contracts/correct-password',
+                            'opt/darling-pam-contracts/wrong-password'))
+
+
+def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_digest, *, native_private=False):
     native_owner = native_prefix_owner(prefix)
     manifest, owners = validate_stage(output, prefix)
+    if native_private:
+        # Only the installer selects the native identity. Never interpret an
+        # arbitrary UID, GID or pathname in a guest manifest as host authority.
+        private = {item['path'] for item in manifest['files'] if item['mode'] == '0600'}
+        if not manifest['include_sudo_service'] or private != PRIVATE_INPUTS:
+            raise ValueError('Expected the exact direct profile private inputs')
+        owners.update(dict.fromkeys(PRIVATE_INPUTS, (0, 0)))
     required = tuple(item['path'] for item in manifest['files'] if item.get('kind', 'file') == 'file')
     plan = transaction.make_plan(output / 'stage', prefix, owner=native_owner, required_files=required,
                                  preserve_configuration=False, entry_owners=owners)
@@ -583,6 +594,7 @@ def main():
     for name in ('work', 'prefix', 'transaction'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--stage', type=Path)
+    parser.add_argument('--native-private', action='store_true')
     parser.add_argument('--source-sha', required=True)
     parser.add_argument('--run-id', required=True)
     args = parser.parse_args()
@@ -590,6 +602,10 @@ def main():
         parser.error('Use the complete candidate SHA and GitHub run:attempt identity')
     if args.command == 'apply' and args.stage is None:
         parser.error('apply requires --stage from prepare-account.py')
+    if args.native_private and (args.command != 'apply' or args.prefix != args.work / 'direct-contracts/prefix'
+                                or args.transaction != args.prefix.parent / 'account-transaction'
+                                or args.stage != args.prefix.parent / 'account-stage'):
+        parser.error('Native private ownership requires the direct fixture transaction')
     owned_paths(args.work, args.prefix, args.transaction, args.stage)
     transaction.check_runner(args.work, Path('/usr/libexec/darling'), Path('/usr/bin/darling'))
     if args.command == 'apply':
@@ -597,7 +613,7 @@ def main():
             raise ValueError('PAM transaction application cannot be repeated')
         runtime_digest = transaction.verify_live_sources(args.work, args.source_sha)
         plan = prepare_transaction(args.stage, args.prefix, args.transaction,
-                                   args.source_sha, args.run_id, runtime_digest)
+                                   args.source_sha, args.run_id, runtime_digest, native_private=args.native_private)
         state = apply_transaction(plan, args.transaction)
     else:
         plan = load_transaction(args.transaction, args.prefix, args.source_sha, args.run_id)

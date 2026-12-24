@@ -36,6 +36,10 @@ observe_installed_pam_metadata() {
         restart) suffix=-restart ;;
         *) return 2 ;;
     esac
+    local -a options=()
+    if [[ ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec ]]; then
+        options+=(--direct-access)
+    fi
     local log="$work/logs/pam-installed-descriptor-metadata$suffix.log"
     if matched_ownership_probe; then
         status=0
@@ -44,11 +48,15 @@ observe_installed_pam_metadata() {
         # Preserve API agreement as a separate diagnostic from expected ownership.
         # Read all observations, including a probe that failed.
         local reader_status=0
-        python3 -IB "$recipe/ownership_observations.py" \
+        python3 -IB "$recipe/ownership_observations.py" "${options[@]}" \
             "$work/results/pam-metadata-expected.txt" "$log" \
             "$work/results/pam-installed-descriptor-comparison$suffix.json" || reader_status=$?
         if (( status == 0 && reader_status != 0 )); then status=$reader_status; fi
         cat "$log" || { (( status != 0 )) || status=1; }
+    fi
+    if (( ${#options[@]} )) && [[ $status != 0 ]]; then
+        pam_metadata_status=1
+        printf '1\n' >"$root_work/results/pam-guest-metadata.status"
     fi
     printf 'Direct PAM installed descriptor metadata observation (%s): %s\n' "$phase" "$status"
     printf '%s\n' "$status" >"$root_work/results/pam-installed-descriptor-metadata$suffix.status" || :

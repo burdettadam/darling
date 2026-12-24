@@ -50,6 +50,36 @@ class PrefixInstallation(unittest.TestCase):
         for name, receipt in self.before.items():
             self.assertEqual(engine.object_receipt(self.prefix / 'private/etc' / name), receipt)
 
+    def test_direct_private_plan_has_exact_scope(self):
+        plan = installer.prepare_transaction(self.stage, self.prefix, self.journal,
+                                             'a' * 40, '1:1', 'b' * 64, native_private=True)
+        private = set()
+        for item in plan['files']:
+            target = item['installed']
+            owner = [target['uid'], target['gid']]
+            if item['guest'] in installer.PRIVATE_INPUTS:
+                private.add(item['guest'])
+                self.assertEqual((owner, target['mode']), ([0, 0], 0o600))
+            else:
+                self.assertEqual(owner, plan['native_owner'])
+        self.assertEqual(private, installer.PRIVATE_INPUTS)
+        self.assertFalse(plan['guest_ownership_qualified'])
+        self.assertFalse(plan['authentication_qualified'])
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+
+    def test_temporary_copy_starts_private(self):
+        temporary = self.work / 'partial'
+        previous = os.umask(0)
+        try:
+            with mock.patch.object(engine.shutil, 'copyfileobj', side_effect=OSError('stop')):
+                with self.assertRaises(OSError):
+                    engine.copy_payload(self.prefix / 'private/etc/master.passwd', temporary,
+                                        (os.getuid(), os.getgid()))
+            self.assertEqual(temporary.stat().st_mode & 0o7777, 0o600)
+        finally:
+            os.umask(previous)
+
     def test_public_account_source_is_bound_and_excludes_private_files(self):
         plan = self.plan()
         state = installer.apply_transaction(plan, self.journal)

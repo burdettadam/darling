@@ -201,9 +201,13 @@ def copy_payload(source, temporary, owner):
         os.chown(temporary, *owner, follow_symlinks=False)
         shutil.copystat(source, temporary, follow_symlinks=False)
     else:
-        with temporary.open('xb') as output, source.open('rb') as stream:
+        # Keep partial payloads private regardless of the caller's umask.
+        # Set ownership on the descriptor that received the bytes.
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC, 0o600)
+        with os.fdopen(fd, 'wb') as output, source.open('rb') as stream:
             shutil.copyfileobj(stream, output)
-        os.chown(temporary, *owner)
+            output.flush()
+            os.fchown(fd, *owner)
         # chown can clear set-ID bits; restore the staged mode afterwards.
         shutil.copystat(source, temporary, follow_symlinks=False)
 

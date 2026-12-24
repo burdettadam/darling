@@ -11,7 +11,8 @@ import unittest
 
 RECIPE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RECIPE))
-from ownership_observations import compare
+from ownership_observations import compare, direct_access_matches
+from pam_fixture_metadata import direct_stat_request, stat_probe_manifest
 from sudo_evidence.diagnostics import ownership_diagnostics
 
 
@@ -32,6 +33,25 @@ class ObservationControls(unittest.TestCase):
         self.rows = [('matched', '0:0:100644', '0:0:100644'),
                      ('matched', '60010:60020:40700', '60010:60020:40700'),
                      ('matched', '1000:1000:100644', '1000:1000:100644')]
+
+    def test_direct_ordinary_access_never_qualifies_unavailable_descriptors(self):
+        _, expected = direct_stat_request(stat_probe_manifest())
+        expected = expected.encode()
+        rows = []
+        for line in expected.decode().splitlines():
+            value = line.split()[0]
+            rows.append(('open-refused', value, '-') if value.endswith(('100600', '40700'))
+                        else ('matched', value, value))
+        result = compare(expected, log(rows))
+        self.assertTrue(direct_access_matches(expected, result))
+        self.assertFalse(result['all_expected_metadata_observed'])
+        self.assertFalse(result['guest_ownership_qualified'])
+        for index, (status, value, _) in enumerate(rows):
+            changed = list(rows)
+            changed[index] = ('matched', value, value) if status == 'open-refused' else ('open-refused', value, '-')
+            self.assertFalse(direct_access_matches(expected, compare(expected, log(changed))))
+        rows[1] = ('open-refused', '1001:1001:100600', '-')
+        self.assertFalse(direct_access_matches(expected, compare(expected, log(rows))))
 
     def test_all_match_still_not_runtime_qualification(self):
         result = compare(self.expected, log(self.rows))
