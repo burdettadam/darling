@@ -725,3 +725,14 @@ darling_install_guest_metadata_payloads()
 add_custom_target(uninstall
 	COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/uninstall "${CMAKE_INSTALL_PREFIX}"
 	COMMENT "Uninstall Darling and kernel module")
+
+# Optional hosted full-integration scheduling experiment. No test membership,
+# command, dependency, timeout, fixture or resource property is changed.
+option(DARLING_CI_CTEST_COST_PRIORITY "Prioritize measured long-running host tests" OFF)
+if (DARLING_CI_CTEST_COST_PRIORITY)
+    if (CMAKE_VERSION VERSION_LESS 3.28)
+        message(FATAL_ERROR "Hosted test cost scheduling requires CMake 3.28 or newer")
+    endif()
+    include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/ci-ctest-costs.cmake")
+    darling_ci_apply_ctest_costs("${CMAKE_CURRENT_SOURCE_DIR}")
+endif()

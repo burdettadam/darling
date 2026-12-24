@@ -39,7 +39,7 @@ case "$mode" in baseline|prepared|lean-debug|cache-cold|cache-warm) ;; *) exit 6
 tuning=${CI_FULL_TEST_TUNING:-standard}
 case "$tuning" in
     standard) ;;
-    warm-six|host-overlap) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
+    warm-six|host-overlap|cost-priority) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
     *) exit 64 ;;
 esac
 printf 'CI_FULL_CONFIG mode=%s jobs=%s tuning=%s\n' "$mode" "$JOBS" "$tuning"
@@ -218,6 +218,11 @@ case "${CI_NATIVE_LEGACY_PLAN:-false}" in
         image_plan=ON ;;
     *) exit 64 ;;
 esac
+cost_options=()
+if [[ "$tuning" == cost-priority ]]; then
+    run_logged ctest-cost-fixture bash "$recipe/tests/ctest-cost-priority.sh"
+    cost_options+=(-DDARLING_CI_CTEST_COST_PRIORITY=ON)
+fi
 run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
     cmake -S "$DARLING_SRC" -B "$build" -G 'Unix Makefiles' \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
@@ -227,7 +232,7 @@ run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXF
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE="$cache_flag" \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
         -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
-        "${debug_options[@]}"
+        "${debug_options[@]}" "${cost_options[@]}"
 if [[ "$image_plan" == ON ]]; then
     plan="$build/guest-image/declarations.json"
     [[ -f "$plan" && ! -L "$plan" ]]
@@ -244,7 +249,10 @@ if [[ "$tuning" == warm-six && "$mode" == cache-warm && "$JOBS" == 4 ]]; then
     fi
 fi
 printf 'CI_FULL_TUNING compile_jobs=%s\n' "$compile_jobs"
-run_logged darling-build cmake --build "$build" --parallel "$compile_jobs"
+# Bash time measures the actual complete build and its child processes.
+# The same command and status are preserved (including a failing build).
+run_logged darling-build bash -c 'TIMEFORMAT="CI_FULL_BUILD_CPU wall=%3R user=%3U sys=%3S"; time "$@"' _ \
+    cmake --build "$build" --parallel "$compile_jobs"
 if [[ "$cache_flag" == OFF ]]; then
     run_logged full-cli-cache-stats /usr/bin/ccache --show-stats
     run_logged full-cli-cache-counters /usr/bin/ccache --print-stats
