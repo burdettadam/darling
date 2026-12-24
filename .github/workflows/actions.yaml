@@ -352,10 +352,21 @@ jobs:
           trap 'sudo -n rm -rf -- "$native"' EXIT
           work=$(mktemp -d "$RUNNER_TEMP/live-prefix.XXXXXXXX")
           git show "$GITHUB_SHA:$recipe/native-ownership/live-volume.sh" | sudo -n tee "$native/live.sh" >/dev/null
+          status=0
           sudo -n unshare --mount --propagation private -- /bin/bash "$native/live.sh" \
-            "$(id -u)" "$(id -g)" "$HOME" "$work" "$PWD/$recipe" darling
+            "$(id -u)" "$(id -g)" "$HOME" "$work" "$PWD/$recipe" darling || status=$?
           sudo -n python3 "$recipe/runtime-stopped.py" /usr/libexec/darling /usr/bin/darling
+          # OverlayFS creates a root-only private subtree. Limit privileged
+          # removal to its workdir after the isolated mount namespace exits.
+          [[ "$work" == "$RUNNER_TEMP"/live-prefix.???????? && ! -L "$work" ]]
+          (
+            cd -P -- "$work"
+            [[ "$PWD" == "$work" && $(stat -c '%u:%a' .) == "$(id -u):700" ]]
+            ! mountpoint -q ./prefix.workdir || exit 1
+            sudo -n rm -rf --one-file-system -- ./prefix.workdir
+          )
           rm -rf -- "$work"
+          exit "$status"
 
       - name: Report qualification boundaries and retained diagnostics
         if: always()
