@@ -10,6 +10,9 @@ base=$1 uid=$2 gid=$3 entries=$4 generation=$5 digest=$6 home=$7 contract=$8
 [[ $(readlink /proc/self/ns/mnt) != "$(readlink /proc/1/ns/mnt)" ]]
 root=/usr/libexec/darling
 launcher=/usr/bin/darling
+server=/usr/bin/darlingserver
+[[ -f $server && ! -L $server && -x $server && ! -L $base/program/darlingserver ]]
+[[ $(stat -c '%u:%g:%a' "$base/program/darlingserver") == 0:0:755 ]]
 [[ $(realpath -e "$root") == "$root" ]]
 awk '$5 == "/usr/libexec/darling" || index($5,"/usr/libexec/darling/") == 1 {exit 1}' /proc/self/mountinfo
 stopped() { /usr/bin/python3 -IB "$base/program/runtime-stopped.py" "$root" "$launcher"; }
@@ -47,7 +50,15 @@ mount --bind "$base/lower" "$root"
 mount -o remount,bind,ro,nosuid,nodev "$root"
 mount_id=$(findmnt -nr -M "$root" -O ro,nosuid,nodev -o ID)
 [[ $mount_id =~ ^[1-9][0-9]*$ ]]
+# Keep this selection private. No system binary is overwritten, and the
+# launcher still checks the server at the normal installation path.
+mount --bind "$base/program/darlingserver" "$server"
+mount -o remount,bind,ro,nosuid,nodev "$server"
+server_id=$(findmnt -nr -M "$server" -O ro,nosuid,nodev -o ID)
+[[ $server_id =~ ^[1-9][0-9]*$ ]]
 check_lower() {
+    [[ $(findmnt -nr -M "$server" -O ro,nosuid,nodev -o ID) == "$server_id" ]]
+    [[ "$server" -ef "$base/program/darlingserver" ]]
     [[ $(findmnt -nr -M "$root" -O ro,nosuid,nodev -o ID) == "$mount_id" ]]
     [[ "$root" -ef "$base/lower" && "$root/usr/lib/dyld" -ef "$base/lower/usr/lib/dyld" ]]
 }
@@ -63,12 +74,23 @@ for phase in initial restart; do
         test "$(/usr/bin/id -g)" = "$2"
         /usr/bin/id
     ' sh "$uid" "$gid"
+    # Observe the live executable before handing shutdown to the launcher.
+    live=()
+    for exe in /proc/[0-9]*/exe; do
+        if [[ $exe -ef $server ]]; then live+=("$exe"); fi
+    done
+    if (( ${#live[@]} != 1 )); then
+        printf 'Expected one protected server, found %s\n' "${#live[@]}" >&2
+        exit 1
+    fi
+    printf 'Verified live protected server %s for %s on generation %s\n' "${live[0]}" "$phase" "$generation"
     stop
     check_lower
     printf 'Guest %s stopped on generation %s with lower mount %s\n' "$phase" "$generation" "$mount_id"
 done
 verify
 check_lower
+umount "$server"
 umount "$root"
 umount "$base/lower"
-printf 'PASS: verified generation %s through ordinary guest startup, restart and shutdown\n' "$generation"
+printf 'PASS: verified generation %s through protected guest startup, restart and shutdown\n' "$generation"

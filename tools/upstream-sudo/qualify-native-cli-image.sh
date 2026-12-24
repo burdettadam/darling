@@ -97,12 +97,22 @@ for relative in native-ownership/{generation-guest.sh,generation-mount.sh,check-
     sudo -n install -o 0 -g 0 -m 0400 "tools/upstream-sudo/$relative" "$target"
     git show "$GITHUB_SHA:tools/upstream-sudo/$relative" | sudo -n cmp - "$target"
 done
+# The public tree and the protected input now both exist. Select them in
+# the actual server for the two read-only guest boots in this namespace.
+if ! timeout -s KILL 420 bash tools/upstream-sudo/native-ownership/build-generation-server.sh \
+    "$native" "$identifier" "$digest" >"$work/logs/native-cli-server.log" 2>&1; then
+    tail -n 100 "$work/logs/native-cli-server.log"
+    exit 1
+fi
+tail -n 1 "$work/logs/native-cli-server.log"
+sudo -n install -o 0 -g 0 -m 0755 "$work/darling-build/src/external/darlingserver/darlingserver" \
+    "$native/program/darlingserver"
 sudo -n timeout -s KILL 480 unshare --mount --propagation private \
     /bin/bash "$native/program/generation-guest.sh" "$native" "$(id -u)" "$(id -g)" \
     "$expected_entries" "$identifier" "$digest" "$HOME" "$PWD/tools/upstream-sudo/contracts/run-contract.sh" \
     </dev/null | tee "$work/logs/native-cli-startup.log"
 sudo -n python3 -IB tools/upstream-sudo/runtime-stopped.py /usr/libexec/darling /usr/bin/darling
-printf 'Verified CLI generation `%s` through ordinary guest startup, restart and shutdown. Privileged acceptance is separate.\n' "$identifier" >>"$GITHUB_STEP_SUMMARY"
+printf 'Verified CLI generation `%s` through protected server startup, restart and shutdown. Privileged acceptance is separate.\n' "$identifier" >>"$GITHUB_STEP_SUMMARY"
 # Preserve a verified copy for mutable /opt test additions. No working-copy
 # object is a permission grant or a source of privileged execution authority.
 sudo -n cp -a --reflink=auto "$native/projection/tree" "$native/runtime"
