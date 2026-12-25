@@ -7,6 +7,7 @@ Only completed output files from the fresh build are counted.
 """
 import argparse
 from collections import Counter, defaultdict
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -37,7 +38,7 @@ def target_name(output):
     return None
 
 
-def normalize(entry):
+def normalize(entry, build_root):
     directory = entry["directory"]
     source = entry["file"]
     if not isinstance(directory, str) or not os.path.isabs(directory) or not isinstance(source, str):
@@ -49,9 +50,23 @@ def normalize(entry):
         args = shlex.split(entry["command"], posix=True)
     if not isinstance(args, list) or not args or any(not isinstance(a, str) for a in args):
         raise ValueError("malformed compiler arguments")
-    # Response-file contents and forwarded option values are not guessed.
-    if any(a.startswith("@") for a in args):
-        return None
+    # Compare exact ordinary response bytes, rather than treating target-
+    # specific response filenames as different compiler inputs. Do not expand
+    # or execute them; nested/opaque references remain unclassified.
+    resolved_args = []
+    for arg in args:
+        if arg.startswith("@"):
+            response = Path(absolute(directory, arg[1:]))
+            if (not response.is_file() or response.is_symlink()
+                    or relative(str(response.resolve()), build_root) is None
+                    or response.stat().st_size > 1024 * 1024):
+                return None, "opaque_response"
+            data = response.read_bytes()
+            if b"@" in data:
+                return None, "nested_or_opaque_response"
+            arg = "@sha256:" + hashlib.sha256(data).hexdigest()
+        resolved_args.append(arg)
+    args = resolved_args
     normalized = []
     outputs = []
     index = 0
@@ -63,7 +78,7 @@ def normalize(entry):
             continue
         if arg in OUTPUT_ARGS:
             if index + 1 >= len(args):
-                return None
+                return None, "missing_option_value"
             if arg == "-o":
                 outputs.append(absolute(directory, args[index + 1]))
             index += 2
@@ -71,11 +86,15 @@ def normalize(entry):
         normalized.append(arg)
         index += 1
     if len(outputs) != 1:
-        return None
+        return None, "missing_or_multiple_outputs"
     output = outputs[0]
-    if "output" in entry and absolute(directory, entry["output"]) != output:
-        return None
-    return directory, source, tuple(normalized), output
+    if "output" in entry:
+        # Make's database output may be relative to the top build directory
+        # even when the actual command runs in a subdirectory.
+        recorded = entry["output"]
+        if output not in (absolute(directory, recorded), absolute(build_root, recorded)):
+            return None, "output_mismatch"
+    return (directory, source, tuple(normalized), output), None
 
 
 def component(source, source_root, build_root):
@@ -97,11 +116,12 @@ def inventory(rows, source_root, build_root):
     components = Counter()
     for row in rows:
         try:
-            parsed = normalize(row)
+            parsed, reason = normalize(row, build_root)
         except (ValueError, KeyError, TypeError):
-            parsed = None
+            parsed, reason = None, "malformed_entry"
         if parsed is None:
             stats["unparsed"] += 1
+            stats["unparsed_" + reason] += 1
             continue
         directory, source, args, output = parsed
         output_rel = relative(output, build_root)
@@ -159,6 +179,8 @@ def main():
     for candidate in candidates:
         print("CI_FULL_COMPILE_CANDIDATE " + json.dumps(candidate, sort_keys=True))
     print("Candidates are observations only; actual object equivalence requires a separate qualified build.")
+    if not stats.get("completed_outputs"):
+        raise SystemExit("No completed compilation outputs could be classified")
 
 if __name__ == "__main__":
     main()

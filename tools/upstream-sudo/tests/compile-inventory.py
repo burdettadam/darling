@@ -57,6 +57,8 @@ with tempfile.TemporaryDirectory() as directory:
     assert stats["completed_outputs"] == 4, stats
     assert stats["duplicate_database_rows"] == 1, stats
     assert stats["unparsed"] == 2, stats
+    assert stats["unparsed_opaque_response"] == 1
+    assert stats["unparsed_output_mismatch"] == 1
     assert stats["not_completed_build_output"] == 2, stats
     assert stats["distinct_sources"] == 1
     assert stats["different_signatures_same_source"] == 1
@@ -64,6 +66,17 @@ with tempfile.TemporaryDirectory() as directory:
     assert stats["potential_duplicate_outputs"] == 1
     assert components == [("src/external/demo", 4)]
     assert candidates[0]["targets"] == ["CMakeFiles/first.dir", "CMakeFiles/second.dir"]
+    # CMake Makefile records can use top-build-relative output fields.
+    subdir = build / "subdir"
+    subdir.mkdir()
+    rsp = subdir / "flags.rsp"
+    rsp.write_text("-I/usr/include -DTEST=1")
+    rel = {"directory": str(subdir), "file": str(source / "one.c"),
+           "command": "clang @flags.rsp -o CMakeFiles/one.dir/one.o -c " + str(source / "one.c"),
+           "output": "subdir/CMakeFiles/one.dir/one.o"}
+    parsed, reason = module.normalize(rel, str(build))
+    assert reason is None and parsed[-1] == str(subdir / "CMakeFiles/one.dir/one.o")
+    assert parsed[2][1].startswith("@sha256:")
     # The public CLI uses the same tested classification.
     (build / "compile_commands.json").write_text(json.dumps(rows))
     result = subprocess.run([sys.executable, "-I", "-B", str(path), "--build", str(build),
