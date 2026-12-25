@@ -1,8 +1,12 @@
 """Acceptance diagnostics evidence. This module does not run guest operations."""
 
+import hashlib
 import json
 import re
-from .inventory import SERVER_CACHE
+import xml.etree.ElementTree as ET
+
+from .gate import junit_cases
+from .inventory import AUTHENTICATION_CASES, SERVER_CACHE
 
 
 def server_build_notes(work, build_phase):
@@ -66,6 +70,35 @@ def fork_entry_rejected(work):
         return False
 
 
+def authentication_entry_rejected(work, gate):
+    """Recognize only the complete, sealed set of pre-PAM fixture failures."""
+    if gate.get("status") != "failed" or not gate.get("phase_seal_sha256"):
+        return False
+    report = "pam-contracts/results/sudo-authentication.xml"
+    failure = "FAIL: the fixture enters through the separately validated ordinary-to-root guest set-ID path"
+    try:
+        data = (work / report).read_bytes()
+        if hashlib.sha256(data).hexdigest() != gate["evidence"][report]:
+            return False
+        cases, problems = junit_cases(ET.fromstring(data))
+        if any(problem != f"nonzero JUnit suite counter: failures={len(AUTHENTICATION_CASES)}"
+               for problem in problems):
+            return False
+        if sorted(case.get("name", "") for case in cases) != sorted(AUTHENTICATION_CASES):
+            return False
+        for case in cases:
+            if [child.tag for child in case if child.tag != "properties"] != ["failure", "system-out"]:
+                return False
+            lines = (case.findtext("system-out") or "").splitlines()
+            name = case.get("name").split(".", 1)[1]
+            result = f"SUDO_AUTH_CONTRACT_RESULT case={name} checks=2 failures=1"
+            if [line for line in lines if line == failure or line.startswith("SUDO_AUTH_CONTRACT_RESULT")] != [failure, result]:
+                return False
+        return True
+    except (OSError, ValueError, TypeError, KeyError, ET.ParseError):
+        return False
+
+
 def entry_diagnostics(work, gates):
     """Summarize sealed observations without changing any gate or printing guest text."""
     notes = []
@@ -81,6 +114,8 @@ def entry_diagnostics(work, gates):
                              "observed the ordinary caller's IDs at entry.")
         except (OSError, ValueError, TypeError, KeyError):
             pass
+    if authentication_entry_rejected(work, gates.get("Sudo authentication and account rejection", {})):
+        notes.append("All five sudo authentication fixtures stopped at set-ID entry before PAM ran.")
     boundary = gates["Credential fork and exec transition boundaries"]
     if boundary["status"] == "not_run" and boundary.get("phase_seal_sha256"):
         try:
