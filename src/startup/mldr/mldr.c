@@ -65,6 +65,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
+#include <sys/sysmacros.h>
 #include <sys/un.h>
 #include <darlingserver/rpc.h>
 #include <darlingserver/rpc-supplement.h>
@@ -1259,10 +1260,19 @@ static int standard_descriptor_signal_mask(int operation, const uint64_t* mask, 
 
 static int validate_standard_plan_descriptor(int descriptor, unsigned slot, void* context) {
 	const int* original = context;
-	if (slot >= 3 || original[slot] != (int)slot) return -EINVAL;
-	// Check the returned right before the installer replaces any slot.
-	// Even an identical device and flags can belong to a separate open.
-	return dserver_native_standard_verify_alias(original[slot], descriptor);
+	if (slot >= 3) return -EINVAL;
+	if (original[slot] == (int)slot)
+		return dserver_native_standard_verify_alias(original[slot], descriptor);
+	// Only a complete repair plan can select an originally closed slot.
+	// The server independently checks the exact issued alias on Confirm.
+	if (original[slot] != -1) return -EINVAL;
+	struct stat info;
+	if (fstat(descriptor, &info) < 0) return -errno;
+	int flags = fcntl(descriptor, F_GETFL);
+	if (flags < 0) return -errno;
+	if (!S_ISCHR(info.st_mode) || major(info.st_rdev) != 1 || minor(info.st_rdev) != 3 ||
+		(flags & O_ACCMODE) != O_RDWR) return -EPERM;
+	return 0;
 }
 
 static int selected_startup_failure(const char* stage, int code) {
@@ -1313,31 +1323,32 @@ static int admit_selected_startup(struct load_results* lr) {
 	if (code < 0) goto finished;
 	stage = "admit-reply";
 	if (version != DSERVER_EXEC_STARTUP_CONTRACT_VERSION ||
-		disposition != dserver_exec_startup_ordinary_restore ||
 		!dserver_exec_startup_root_valid((const uint8_t*)runtime_root, root_length)) {
 		code = -EPROTO;
 		goto finished;
 	}
 	stage = "plan-shape";
+	uint32_t original_mask = 0;
+	for (unsigned slot = 0; slot < 3; ++slot)
+		if (standard[slot] >= 0) original_mask |= UINT32_C(1) << slot;
+	if (!dserver_exec_standard_plan_valid(disposition, plan_kind, original_mask, plan_mask)) {
+		code = -EPROTO;
+		goto finished;
+	}
 	if (plan_kind == dserver_exec_standard_plan_none) {
-		if (plan_mask || plan[0] != -1 || plan[1] != -1 || plan[2] != -1) {
+		if (plan[0] != -1 || plan[1] != -1 || plan[2] != -1) {
 			code = -EPROTO;
 			goto finished;
 		}
-	} else if (plan_kind == dserver_exec_standard_plan_preserve) {
-		uint32_t expected_mask = 0;
+	} else {
+		const uint32_t expected_mask = plan_mask;
 		for (unsigned slot = 0; slot < 3; ++slot) {
-			if (standard[slot] >= 0) expected_mask |= UINT32_C(1) << slot;
 			// Surviving aliases from the successful native exec have no
 			// CLOEXEC flag. Default observation-only startup is unchanged.
 			if (standard_flags[slot]) {
 				code = -EPROTO;
 				goto finished;
 			}
-		}
-		if (plan_mask != expected_mask) {
-			code = -EPROTO;
-			goto finished;
 		}
 		// Incoming SCM_RIGHTS may temporarily occupy a previously closed
 		// standard slot. The shared helper moves all owners above2, validates
@@ -1378,8 +1389,6 @@ static int admit_selected_startup(struct load_results* lr) {
 			code = -EPROTO;
 			goto finished;
 		}
-	} else {
-		code = -EPROTO;
 	}
 finished:
 	dserver_native_standard_discard_owned(plan);
@@ -1391,11 +1400,16 @@ finished:
 	if (code < 0) return selected_startup_failure(stage, code);
 	runtime_root[root_length] = '\0';
 
-	char** guest_environment;
-	size_t guest_environment_count;
-	code = read_selected_environment(lr->exec_environment_fd,
-		&guest_environment, &guest_environment_count);
-	if (code < 0) return selected_startup_failure("environment-read", code);
+	// The sealed environment is still caller-controlled. Restricted
+	// startup receives an empty guest environment.
+	static char* empty_environment[] = { NULL };
+	char** guest_environment = empty_environment;
+	size_t guest_environment_count = 0;
+	if (disposition == dserver_exec_startup_ordinary_restore) {
+		code = read_selected_environment(lr->exec_environment_fd,
+			&guest_environment, &guest_environment_count);
+		if (code < 0) return selected_startup_failure("environment-read", code);
+	}
 	close(lr->exec_environment_fd);
 	lr->exec_environment_fd = -1;
 	lr->envp = guest_environment;
