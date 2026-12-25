@@ -52,8 +52,8 @@ def check(source, target, installed=None, prepare=False, sudo_fixture=False):
         raise ValueError("directory preparation requires an independent exact copy")
     if installed:
         # Public projection removes write bits. Reproduce the matched native
-        # directory layout on the disposable copy only. Never change files,
-        # symlinks, ownership or any private generation object.
+        # directory layout and sudo.conf mode on the disposable copy only.
+        # Executable bytes and the public projection stay unchanged.
         directories = {}
         for name, (uid, gid, mode, _) in expected.items():
             if not stat.S_ISDIR(mode):
@@ -73,6 +73,14 @@ def check(source, target, installed=None, prepare=False, sudo_fixture=False):
                 os.chmod(target / name, bits, follow_symlinks=False)
             uid, gid, _, _ = expected[name]
             expected[name] = uid, gid, stat.S_IFDIR | bits, None
+        config = "opt/sudo-upstream/etc/sudo.conf"
+        if config in expected:
+            uid, gid, mode, payload = expected[config]
+            if mode != stat.S_IFREG | 0o444 or payload[1] != 1:
+                raise ValueError("unexpected projected configuration")
+            if prepare:
+                os.chmod(target / config, 0o644, follow_symlinks=False)
+            expected[config] = uid, gid, stat.S_IFREG | 0o644, payload
         if prepare:
             current = inventory(target, expected)
     if sudo_fixture:

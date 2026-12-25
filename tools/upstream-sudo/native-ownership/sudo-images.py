@@ -12,6 +12,7 @@ import runpy
 import sys
 
 COMPONENT = "sudo-images"
+CONFIG = "opt/sudo-upstream/etc/sudo.conf"
 MAX_BYTES = 128 * 1024 * 1024
 REQUIRED = {"opt/sudo-upstream/" + name for name in ("bin/sudo", "sbin/visudo", "libexec/sudo/sudoers.so")}
 
@@ -26,8 +27,10 @@ def send(work, source, stream):
     receipt = api["acceptance"].source_receipt(work, source)
     if receipt["status"] != "passed":
         raise ValueError(receipt["reason"])
-    _, signed, _ = api["signed_sudo_inputs"](work / "sudo-build", receipt["sha256"], [("stage", stage)])
-    for name, expected in sorted(signed.items()):
+    _, signed, configuration = api["signed_sudo_inputs"](work / "sudo-build", receipt["sha256"], [("stage", stage)])
+    if "/" + CONFIG in signed:
+        raise ValueError("sudo.conf is not an executable image")
+    for name, expected in sorted({**signed, "/" + CONFIG: configuration["sha256"]}.items()):
         path = api["pam_policy"].plain_path(stage, name[1:])
         with path.open("rb") as file:
             data = file.read(MAX_BYTES + 1)
@@ -56,10 +59,10 @@ def receive(stream):
         if remaining < 0 or len(images) >= 64:
             raise ValueError("image budget exceeded")
         data = stream.read(int(size))
-        if len(data) != int(size) or digest(data) != expected or not data.startswith(b"\xcf\xfa\xed\xfe"):
+        if len(data) != int(size) or digest(data) != expected or (name != CONFIG and not data.startswith(b"\xcf\xfa\xed\xfe")):
             raise ValueError("invalid image payload")
         images[name] = data
-    if stream.read(1) or not REQUIRED.issubset(images):
+    if stream.read(1) or CONFIG not in images or not REQUIRED.issubset(images):
         raise ValueError("invalid or incomplete image stream")
     return images
 
@@ -97,12 +100,14 @@ def install(base, images, parser):
         else:
             with path.open("xb") as out:
                 out.write(images[name])
-            path.chmod(0o555)
+            path.chmod(0o644 if name == CONFIG else 0o555)
             kind = "file"
         # The fixed upstream recipe declares guest mode separately from
         # native backing. No mode or owner is accepted from the stream.
         mode = "0755" if kind == "directory" else "0555"
-        if name == "opt/sudo-upstream/bin/sudo":
+        if name == CONFIG:
+            mode = "0644"
+        elif name == "opt/sudo-upstream/bin/sudo":
             mode = "4755"
         entries.append(dict(path=name, type=kind, uid=0, gid=0, mode=mode))
     catalog = dict(format=1, kind="darling-guest-metadata-declarations", component=COMPONENT,

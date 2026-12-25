@@ -55,7 +55,7 @@ class Images(unittest.TestCase):
         parser["produce"](tree, catalog, digest(manifest))
         (base / "plan.json").write_text(json.dumps(dict(components=["base"], declarations_sha256=digest(manifest))))
         count, selection, payloads = api["install"](base, images, parser)
-        self.assertEqual(count, 10)
+        self.assertEqual(count, 12)
         self.assertEqual(selection, digest((catalog / "generation.manifest").read_bytes()))
         self.assertEqual(payloads, digest((catalog / "payloads.manifest").read_bytes()))
         rows = json.loads((catalog / "sudo-images.json").read_bytes())["entries"]
@@ -63,8 +63,8 @@ class Images(unittest.TestCase):
                          [("opt/sudo-upstream/bin/sudo", "4755")])
         for name, data in images.items():
             self.assertEqual((tree / name).read_bytes(), data)
-            self.assertEqual((tree / name).stat().st_mode & 0o7777, 0o555)
-        self.assertFalse((tree / "opt/sudo-upstream/etc/sudo.conf").exists())
+            self.assertEqual((tree / name).stat().st_mode & 0o7777, 0o644 if name == api["CONFIG"] else 0o555)
+        self.assertEqual((tree / api["CONFIG"]).read_bytes(), self.case.sudo_configuration)
 
 
 if __name__ == "__main__":

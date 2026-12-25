@@ -183,7 +183,7 @@ def service_modules(roots, name):
     return modules
 
 
-def signed_sudo_inputs(build, runtime_digest, roots):
+def signed_sudo_inputs(build, runtime_digest, roots, *, projected=False):
     configuration, checksum = json_input(pam_policy.plain_path(build, "build-configuration.json"))
     if (not isinstance(configuration, dict) or configuration.get("format") != 1 or
             configuration.get("layout") != "isolated"):
@@ -204,7 +204,10 @@ def signed_sudo_inputs(build, runtime_digest, roots):
             not re.fullmatch("[a-f0-9]{64}", expected["sha256"])):
         raise ValueError("The isolated build receipt must bind its produced sudo.conf bytes and mode")
     path, sudo_configuration = public_file(roots, SUDO_CONFIGURATION)
-    if delivery.entry(path) != {"kind": "file", "mode": expected["mode"], "sha256": expected["sha256"]}:
+    if projected and sudo_configuration["source"] != "runtime":
+        raise ValueError("Writable overlay shadows the published sudo.conf")
+    native_mode = 0o444 if projected else expected["mode"]
+    if delivery.entry(path) != {"kind": "file", "mode": native_mode, "sha256": expected["sha256"]}:
         raise ValueError("The guest-visible sudo.conf differs from the isolated build's plugin configuration")
     sudo_configuration["mode"] = expected["mode"]
     signed, unused_digest = json_input(pam_policy.plain_path(build, "signing-manifest.json"))
@@ -247,7 +250,8 @@ def stage_overlay(work, prefix, source_sha):
 
     def omit_images(parent, names):
         relative = Path(parent).relative_to(stage)
-        return [name for name in names if "/" + str(relative / name) in signed]
+        return [name for name in names if "/" + str(relative / name) in signed or
+                "/" + str(relative / name) == SUDO_CONFIGURATION]
 
     shutil.copytree(source, target, symlinks=True, ignore=omit_images)
 
@@ -264,7 +268,7 @@ def generation_images(work, runtime_root, source_sha, generation, prefix=None):
         if prefix != work / "guest" or prefix.is_symlink() or not prefix.is_dir():
             raise ValueError("Unexpected guest prefix")
         roots.insert(0, ("prefix", prefix))
-    config, signed, policy = signed_sudo_inputs(work / "sudo-build", baseline["sha256"], roots)
+    config, signed, policy = signed_sudo_inputs(work / "sudo-build", baseline["sha256"], roots, projected=prefix is not None)
     images = {}
     for name, digest in sorted(signed.items()):
         if prefix is not None:

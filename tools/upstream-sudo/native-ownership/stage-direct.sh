@@ -9,7 +9,7 @@ installed="$DARLING_ROOT/opt/sudo-upstream"
 [[ ${CLI_GENERATION_MOUNT_ID:-} =~ ^[1-9][0-9]*$ ]]
 [[ $(findmnt -nr -T "$installed/bin/sudo" -O nosuid,nodev -o ID) == "$CLI_GENERATION_MOUNT_ID" ]]
 [[ $(stat -c '%u:%g:%a:%h' "$installed/bin/sudo") == 0:0:555:1 ]]
-[[ -f "$installed/bin/sudo" && ! -L "$installed/bin/sudo" && ! -e "$installed/etc/sudo.conf" ]]
+[[ -f "$installed/bin/sudo" && ! -L "$installed/bin/sudo" && -f "$installed/etc/sudo.conf" && ! -L "$installed/etc/sudo.conf" ]]
 sudo -n cp -an --no-preserve=ownership "$STAGE_DIR/opt/sudo-upstream/." "$installed/"
 sudo -n chmod 4755 "$installed/bin/sudo"
 python3 -IB "$DARLING_SRC/tools/upstream-sudo/pam-contracts/inputs.py" record-images \

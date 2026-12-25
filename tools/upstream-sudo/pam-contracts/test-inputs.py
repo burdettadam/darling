@@ -143,10 +143,10 @@ class Inputs(unittest.TestCase):
             target = self.sudo_stage / name[1:]
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(self.runtime / name[1:], target)
-        (self.runtime / inputs.SUDO_CONFIGURATION[1:]).unlink()
+        (self.runtime / inputs.SUDO_CONFIGURATION[1:]).chmod(0o444)
         args = self.work, self.runtime, self.source_sha, "b" * 32, prefix
         inputs.check_generation_images("stage-overlay", *args)
-        self.assertTrue((prefix / inputs.SUDO_CONFIGURATION[1:]).is_file())
+        self.assertFalse((prefix / inputs.SUDO_CONFIGURATION[1:]).exists())
         for name in inputs.SUDO_IMAGES:
             self.assertFalse((prefix / name[1:]).exists())
         inputs.check_generation_images("verify-images", *args)

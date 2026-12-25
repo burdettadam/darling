@@ -303,7 +303,7 @@ printf 'CI_FULL_TUNING generator=%s cost_priority=%s\n' "$generator" "${#cost_op
 run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
     cmake -S "$DARLING_SRC" -B "$build" -G "$generator" \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
-        -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS="$image_plan" -DDARLING_MANAGED_PATH_STAT="$image_plan" \
+        -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS="$image_plan" -DDARLING_HELD_PATH_METADATA="$image_plan" \
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DMACFORK_BUILD_REZ=ON \
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE="$cache_flag" \
