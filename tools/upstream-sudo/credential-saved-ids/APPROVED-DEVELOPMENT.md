@@ -305,3 +305,15 @@ create and release their own bind mount.
 The saved-ID fixture, paired setters, expected identities and guest pass
 criteria are unchanged. This review refreshes the two development input
 digests under the existing delegation. Runtime qualification remains open.
+
+## Held file metadata review, 24 December 2026
+
+The XNU emulation build can now report the permissions and ownership of
+a resolved file without enabling whole-path dispatch. The new option
+defaults off. The existing managed stat profile also enables this lookup.
+The definition is private to emulation. The dyld variant is unchanged.
+
+Removing those four CMake lines reproduces the prior bound digest. No
+paired-ID syscall, saved-ID assignment, credential expectation or acceptance
+criterion changed. This refresh covers development inputs only. Guest
+runtime qualification remains open.

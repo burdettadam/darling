@@ -8,7 +8,7 @@
   "bound_sources": {
     "tools/upstream-sudo/contracts/run-contract.sh": "2dbf0dd4a8448b28b13e6c0e75277c069f036d731186a069f32466ae901c7415",
     "tools/upstream-sudo/credential-entry-metadata.py": "7783a2a84a0fd1054bc9e53de8f93e52eec0d9d8f5ad515669a52f30669b560f",
-    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "b8868441b62bf7627fa46e3b63696d30d85571e839ffa3677e46917243289afe",
+    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "2e0dfdbfa9e24eca71212f9b403254abc2e66a54972baa9f482a778ccbaea50f",
     "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194",
     "tools/upstream-sudo/credential-saved-ids/README.md": "f88ca962054e5b6a16b99dcb3e570fbf6011ec03f03a27d69e724e8359e8124d",
     "tools/upstream-sudo/credential-saved-ids/credential-saved-ids.c": "1d6dd606ebc9dcfe26818a4a04c64f53f8548809fbacd9ef35fce38398d7fcbe",
@@ -28,7 +28,7 @@
     },
     "src/external/xnu": {
       "bsd/kern/syscalls.master": "b44a5d78fce416232742c4bc43f0ead68b597bff017c40c3c92dd43e4290c82f",
-      "darling/src/libsystem_kernel/emulation/CMakeLists.txt": "ae1a03c29ad1f5c6aec1342a7f79e5cc2c1683cacc03a3086b2975fd2cad1458",
+      "darling/src/libsystem_kernel/emulation/CMakeLists.txt": "fb6e0b2be28d469da751468d7306545bf0a3952d29a05cbfd0fff0ec4fd5ba44",
       "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getuid.h": "898a985c5dff925780a288734bd41900737d48305422b6647dbd5aa806163b76",
       "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setregid.h": "a08748c741beace09635594e7daaaaa017e049abf57a651aa65eb36b038dc15e",
       "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setreuid.h": "8c501744ae7b2087eebe622403add066574bf26e47d187bc56823a1c67c95010",
