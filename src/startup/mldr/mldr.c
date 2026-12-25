@@ -1254,10 +1254,12 @@ static int capture_standard_descriptors(int descriptors[3], uint32_t flags[3]) {
 }
 
 static int validate_standard_plan_descriptor(int descriptor, unsigned slot, void* context) {
-	const int* original = context;
+	const struct mldr_install_context* install = context;
+	const int* original = install->original;
 	if (slot >= 3) return -EINVAL;
 	if (original[slot] == (int)slot)
-		return dserver_native_standard_verify_alias(original[slot], descriptor);
+		return install->restricted ? mldr_private_stream(original[slot], descriptor) :
+			dserver_native_standard_verify_alias(original[slot], descriptor);
 	// Only a complete repair plan can select an originally closed slot.
 	// The server independently checks the exact issued alias on Confirm.
 	if (original[slot] != -1) return -EINVAL;
@@ -1342,9 +1344,11 @@ static int admit_selected_startup(struct load_results* lr) {
 		// standard slot. The shared helper moves all owners above2, validates
 		// the full plan, closes incoming aliases, then replaces selected slots.
 		// Failure after any dup2 is terminal to this replacement loader.
+		struct mldr_install_context install = {standard, disposition == dserver_exec_startup_restricted};
+		if (install.restricted && (code = mldr_exec_protect()) < 0) goto finished;
 		stage = "plan-install";
 		code = dserver_native_standard_install_owned(plan, plan_mask,
-			validate_standard_plan_descriptor, standard);
+			validate_standard_plan_descriptor, &install);
 		if (code < 0) goto finished;
 		stage = "slot-recapture";
 		code = capture_standard_descriptors(standard, standard_flags);

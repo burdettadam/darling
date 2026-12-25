@@ -5,6 +5,9 @@
 #include <signal.h>
 #include <darlingserver/native-standard-descriptors.h>
 #include <sys/syscall.h>
+#include <sys/prctl.h>
+#include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <unistd.h>
 
 // A successful native exec unshares the file table. Keep the single-threaded
@@ -17,6 +20,37 @@ struct mldr_exec_guard {
 	bool pinned;
 	int sources[3], flags[3];
 };
+
+// Restrict new unprivileged native inspection through guest entry. This
+// cannot retire pre-existing observers or authenticate a loader to Server.
+static inline int mldr_exec_protect(void) {
+	if (prctl(PR_SET_DUMPABLE, 0UL, 0UL, 0UL, 0UL) < 0) return -errno;
+	return prctl(PR_GET_DUMPABLE, 0UL, 0UL, 0UL, 0UL) == 0 ? 0 : -EPERM;
+}
+
+struct mldr_install_context {
+	const int* original;
+	bool restricted;
+};
+
+static inline int mldr_private_stream(int original, int issued) {
+	int alias = dserver_native_standard_verify_alias(original, issued);
+	if (alias != -ESTALE) return alias ? alias : -EPERM;
+	struct stat before, after;
+	if (fstat(original, &before) || fstat(issued, &after)) return -errno;
+	if (before.st_dev != after.st_dev || before.st_ino != after.st_ino ||
+		before.st_mode != after.st_mode || before.st_rdev != after.st_rdev) return -ESTALE;
+	int flags = fcntl(original, F_GETFL);
+	if (flags < 0) return -errno;
+	int next = fcntl(issued, F_GETFL);
+	if (next < 0) return -errno;
+	// pipe2 omits the Linux O_LARGEFILE bit added by reopening pipefs.
+	if (S_ISFIFO(before.st_mode))
+		return next == flags || next == (flags | 0100000) ? 0 : -ESTALE;
+	if (!S_ISCHR(before.st_mode) || major(before.st_rdev) != 1 || minor(before.st_rdev) != 3 ||
+		(flags & O_ACCMODE) != O_RDWR || next != flags) return -EPERM;
+	return 0;
+}
 
 static inline int mldr_exec_mask(int operation, const uint64_t* mask, uint64_t* previous) {
 	long result;
@@ -62,6 +96,7 @@ static inline int mldr_exec_guard_pin(struct mldr_exec_guard* guard) {
 
 static inline int mldr_exec_guard_verify(const struct mldr_exec_guard* guard) {
 	if (!guard->pinned) return 0;
+	if (prctl(PR_GET_DUMPABLE, 0UL, 0UL, 0UL, 0UL) != 0) return -EPERM;
 	for (int slot = 0; slot < 3; ++slot) {
 		if (fcntl(slot, F_GETFD) != 0 || fcntl(slot, F_GETFL) != guard->flags[slot]) return -ESTALE;
 		int error = dserver_native_standard_verify_alias(slot, guard->sources[slot]);

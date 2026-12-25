@@ -73,7 +73,7 @@ static int reply(int a, int b, int c, uint32_t phase, uint32_t* version, uint32_
         if (!(*mask & (1u << i))) continue;
         int src = slots[i] < 0 ? null_source : slots[i];
         if (mode == 3 && slots[i] < 0) *outputs[i] = open("/dev/zero", O_RDWR | O_CLOEXEC);
-        else if (mode == 5 && slots[i] >= 0) *outputs[i] = open("/dev/null", O_RDWR | O_CLOEXEC);
+        else if (mode && !(mode == 5 && slots[i] >= 0)) *outputs[i] = open("/dev/null", O_RDWR | O_CLOEXEC);
         else *outputs[i] = fcntl(src, F_DUPFD_CLOEXEC, 0);
         if (*outputs[i] < 0) return -errno;
     }
@@ -112,8 +112,10 @@ static int run(void) {
     for (int i = 0; i < 3; ++i) {
         if (!mode && !(original_mask & (1 << i))) {
             if (fcntl(i, F_GETFD) >= 0 || errno != EBADF) return 5;
-        } else if (fcntl(i, F_GETFD) != 0 || dserver_native_standard_verify_alias(i, null_source)) return 6;
+        } else if (fcntl(i, F_GETFD) != 0 ||
+            dserver_native_standard_verify_alias(i, null_source) != (mode ? -ESTALE : 0)) return 6;
     }
+    if (mode && (prctl(PR_GET_DUMPABLE) != 0 || fcntl(null_source, F_SETFL, O_NONBLOCK))) return 18;
     if (raise(SIGUSR1) || delivered) return 13;
     completion_error = mode == 6 ? -EPERM : 0;
     mutation = mode;
@@ -130,7 +132,40 @@ static int run(void) {
     if (expected) return delivered || !sigismember(&mask, SIGUSR1);
     return delivered != 1 || sigismember(&mask, SIGUSR1);
 }
+// The unprivileged parent can inspect its own child before protection.
+// After protection the same pidfd cannot acquire a new descriptor. An
+// already obtained alias remains valid, so this is not admission evidence.
+static int observer_control(void) {
+    int ready[2], resume[2];
+    if (pipe(ready) || pipe(resume)) return 1;
+    pid_t child = fork();
+    if (child < 0) return 2;
+    char token = 0;
+    if (!child) {
+        close(ready[0]); close(resume[1]);
+        if (write(ready[1], &token, 1) != 1 || read(resume[0], &token, 1) != 1 ||
+            mldr_exec_protect() || write(ready[1], &token, 1) != 1 ||
+            read(resume[0], &token, 1) != 1) _exit(1);
+        _exit(0);
+    }
+    close(ready[1]); close(resume[0]);
+    int subject = syscall(SYS_pidfd_open, child, 0);
+    if (subject < 0 || read(ready[0], &token, 1) != 1) return 3;
+    int retained = syscall(SYS_pidfd_getfd, subject, ready[1], 0);
+    if (retained < 0 || write(resume[1], &token, 1) != 1 || read(ready[0], &token, 1) != 1) return 4;
+    int denied = syscall(SYS_pidfd_getfd, subject, ready[1], 0);
+    int saved = errno;
+    int status;
+    if (write(resume[1], &token, 1) != 1 || waitpid(child, &status, 0) != child ||
+        !WIFEXITED(status) || WEXITSTATUS(status)) return 5;
+    int valid = fcntl(retained, F_GETFD);
+    close(subject); close(retained); close(ready[0]); close(resume[1]);
+    return denied != -1 || saved != EPERM || valid < 0;
+}
+
 int main(void) {
+    alarm(20);
+    if (observer_control()) return 2;
     for (mode = 0; mode <= 11; ++mode) {
         for (original_mask = 0; original_mask < 8; ++original_mask) {
             if ((mode == 3 && original_mask == 7) || (mode == 5 && !original_mask)) continue;
