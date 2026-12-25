@@ -13,7 +13,7 @@ server=$build/src/external/darlingserver/darlingserver
 # Reuse the production CMake checks and template. Leave the original host
 # install intact for the independent writable fixture tests.
 env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
-    cmake -S "${DARLING_SRC:?}" -B "$build" -DDARLING_HELD_PATH_METADATA=ON \
+    cmake -S "${DARLING_SRC:?}" -B "$build" -DDARLING_HELD_PATH_METADATA=ON -DDSERVER_EXEC_ROUTE_DIAGNOSTICS=ON \
         -DDARLING_LEGACY_GENERATION_ROOT="$generation" \
         -DDARLING_LEGACY_GENERATION_ID="$id" \
         -DDARLING_LEGACY_MANIFEST_SHA256="$digest"

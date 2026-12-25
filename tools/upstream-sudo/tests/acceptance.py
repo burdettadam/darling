@@ -68,6 +68,46 @@ class LedgerControls(unittest.TestCase):
         (self.work / "results/runtime-inputs.sha256").write_text(ledger.digest(path) + "  receipt\n")
         return path
 
+    def test_authentication_entry_requires_complete_sealed_failures(self):
+        report = "pam-contracts/results/sudo-authentication.xml"
+        path = self.work / report
+        path.parent.mkdir(parents=True)
+        gate = {"status": "failed", "phase_seal_sha256": "a" * 64}
+        gates = {"Supplementary groups": {"status": "passed"},
+                 "Credential fork and exec transition boundaries": {"status": "passed"},
+                 "Sudo authentication and account rejection": gate}
+        suite = ET.Element("testsuite", tests="5", failures="5")
+        for name in ledger.AUTHENTICATION_CASES:
+            case = ET.SubElement(suite, "testcase", name=name)
+            ET.SubElement(case, "failure")
+            ET.SubElement(case, "properties")
+            output = ET.SubElement(case, "system-out")
+            output.text = ("FAIL: the fixture enters through the separately validated ordinary-to-root guest set-ID path\n"
+                           f"SUDO_AUTH_CONTRACT_RESULT case={name.split('.')[1]} checks=2 failures=1")
+
+        def seal():
+            path.write_bytes(ET.tostring(suite))
+            gate["evidence"] = {report: ledger.digest(path)}
+
+        seal()
+        self.assertIn("before PAM ran", ledger.entry_diagnostics(self.work, gates)[0])
+        self.assertEqual(gate["status"], "failed")
+        for field, invalid in (("status", "passed"), ("phase_seal_sha256", "")):
+            with mock.patch.dict(gate, {field: invalid}):
+                self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
+        path.write_bytes(path.read_bytes() + b" ")
+        self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
+        original = output.text
+        for invalid_output in ("", original * 2, original.replace("checks=2", "checks=3"),
+                            original.replace("session-close", "wrong-password")):
+            output.text = invalid_output
+            seal()
+            self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
+        output.text = original
+        suite.remove(case)
+        seal()
+        self.assertEqual(ledger.entry_diagnostics(self.work, gates), [])
+
     def test_entry_diagnostics_require_matching_sealed_observations(self):
         groups = {"status": "failed", "phase_seal_sha256": "a" * 64}
         gates = {"Supplementary groups": groups,
