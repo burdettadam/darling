@@ -317,3 +317,10 @@ Removing those four CMake lines reproduces the prior bound digest. No
 paired-ID syscall, saved-ID assignment, credential expectation or acceptance
 criterion changed. This refresh covers development inputs only. Guest
 runtime qualification remains open.
+
+## Execution transaction branch review, 25 December 2026
+
+The indexed startup selector also accepts pushes to work/sudo-exec-transaction.
+Removing that one branch alternative restores the previous script byte for
+byte. The fixture, expected IDs, transition rules and pass criteria are
+unchanged. This temporary qualification profile carries no guest result.
