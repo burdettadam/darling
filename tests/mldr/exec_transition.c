@@ -237,6 +237,10 @@ static int controlled_execv(const char* path, char* const argv[]) {
 #if !MLDR_HAS_IMAGE_PROTOCOL
 #define dserver_rpc_exec_checkin(process, attempt, stack) dserver_rpc_exec_checkin(process, attempt, stack, -1)
 #endif
+#if MLDR_HAS_EXEC_GUARD
+#include "exec_guard.h"
+static struct mldr_exec_guard exec_guard;
+#endif
 #include "registration.inc"
 #if !MLDR_HAS_IMAGE_PROTOCOL
 #undef dserver_rpc_exec_checkin
@@ -396,10 +400,18 @@ static void reset(const char* carrier, bool separate) {
     arguments[0] = argument_storage; arguments[1] = argument_storage + sizeof(first); arguments[2] = NULL;
 }
 static void invoke_loader(int argc, char** argv) {
+#if MLDR_HAS_EXEC_GUARD
+    uint64_t saved;
+    require(!mldr_exec_mask(SIG_SETMASK, NULL, &saved), "capture fixture signal mask");
+    exec_guard = (struct mldr_exec_guard){0};
+#endif
     if (setjmp(outcome) == 0) {
         (void)actual_loader_main(argc, argv, original_environment);
         require(false, "loader must transfer control or terminate");
     }
+#if MLDR_HAS_EXEC_GUARD
+    require(!mldr_exec_mask(SIG_SETMASK, &saved, NULL), "restore mask after simulated loader exit");
+#endif
 }
 static void invoke(void) {
     invoke_loader(2, arguments);

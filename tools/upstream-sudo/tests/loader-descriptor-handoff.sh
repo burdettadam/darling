@@ -16,10 +16,28 @@ cat >"$work/main.c" <<'C'
 #include <sys/syscall.h>
 #include <sys/wait.h>
 
+static volatile sig_atomic_t delivered;
+static int completion_calls, completion_error, mutation;
+static void handler(int signo) { if (signo == SIGUSR1) ++delivered; }
+static int dserver_rpc_exec_complete(uint64_t identity, uint64_t attempt) {
+    if (identity != 17 || attempt != 3 || delivered || raise(SIGUSR1) || delivered) return -EPROTO;
+    ++completion_calls;
+    if (mutation == 7 && close(2)) return -EIO;
+    if (mutation == 8) {
+        int other = open("/dev/null", O_RDWR | O_CLOEXEC);
+        if (other < 3 || dup2(other, 1) != 1) return -EIO;
+        close(other);
+    }
+    if (mutation == 9 && fcntl(0, F_SETFL, O_NONBLOCK)) return -EIO;
+    if (mutation == 10 && fcntl(2, F_SETFD, FD_CLOEXEC)) return -EIO;
+    return completion_error;
+}
+#include "exec_guard.h"
+static struct mldr_exec_guard exec_guard;
 struct load_results {
     bool exec_path_is_guest, has_exec_transition, has_exec_image, has_exec_environment, selected_startup_admitted;
     int exec_environment_fd, exec_image_fd;
-    struct { uint64_t process_identity, attempt; } exec_transition;
+    dserver_exec_transition_t exec_transition;
     char **envp, *root_path;
     size_t envc, root_path_length;
 };
@@ -76,8 +94,18 @@ static int run(void) {
         if (!(original_mask & (1 << i))) close(i);
         else if (dup2(null_source, i) != i) return 3;
     }
+    lr.exec_transition = (dserver_exec_transition_t){17, 3};
+    const dserver_exec_transition_t stale = {17, 4};
+    if (signal(SIGUSR1, handler) == SIG_ERR) return 10;
+    sigset_t mask;
+    sigemptyset(&mask);
+    sigaddset(&mask, SIGUSR2);
+    if (sigprocmask(SIG_SETMASK, &mask, NULL)) return 11;
+    if (mldr_exec_guard_begin(&exec_guard, &lr.exec_transition) ||
+        mldr_exec_guard_begin(&exec_guard, &lr.exec_transition) != -EINVAL ||
+        mldr_exec_guard_complete(&exec_guard, &stale) != -ESTALE || completion_calls) return 12;
     int error = admit_selected_startup(&lr);
-    if (mode >= 2)
+    if (mode >= 2 && mode <= 5)
         return error >= 0 || lr.selected_startup_admitted || env_reads || calls != (mode == 4 ? 2 : 1);
     if (error || !lr.selected_startup_admitted || calls != 2 || env_reads != !mode ||
         lr.envc != (size_t)!mode || !lr.envp || lr.envp[lr.envc]) return 4;
@@ -86,10 +114,24 @@ static int run(void) {
             if (fcntl(i, F_GETFD) >= 0 || errno != EBADF) return 5;
         } else if (fcntl(i, F_GETFD) != 0 || dserver_native_standard_verify_alias(i, null_source)) return 6;
     }
-    return 0;
+    if (raise(SIGUSR1) || delivered) return 13;
+    completion_error = mode == 6 ? -EPERM : 0;
+    mutation = mode;
+    if (mode == 11 && close(0)) return 16;
+    int expected = mode >= 7 ? -ESTALE : completion_error;
+    int pins[3];
+    memcpy(pins, exec_guard.sources, sizeof(pins));
+    if (mldr_exec_guard_complete(&exec_guard, &lr.exec_transition) != expected ||
+        completion_calls != (mode != 11) || mldr_exec_guard_complete(&exec_guard, &lr.exec_transition) != -ESTALE)
+        return 14;
+    if (sigprocmask(SIG_SETMASK, NULL, &mask) || !sigismember(&mask, SIGUSR2)) return 15;
+    if (mode) for (int i = 0; i < 3; ++i)
+        if (pins[i] < 3 || fcntl(pins[i], F_GETFD) != -1 || errno != EBADF) return 17;
+    if (expected) return delivered || !sigismember(&mask, SIGUSR1);
+    return delivered != 1 || sigismember(&mask, SIGUSR1);
 }
 int main(void) {
-    for (mode = 0; mode <= 5; ++mode) {
+    for (mode = 0; mode <= 11; ++mode) {
         for (original_mask = 0; original_mask < 8; ++original_mask) {
             if ((mode == 3 && original_mask == 7) || (mode == 5 && !original_mask)) continue;
             pid_t pid = fork();
@@ -101,5 +143,5 @@ int main(void) {
     return 0;
 }
 C
-"${CC:-cc}" -std=gnu11 -Wall -Wextra -Werror -I"$root/src/external/darlingserver/include" "$work/main.c" -o "$work/test"
+"${CC:-cc}" -std=gnu11 -Wall -Wextra -Werror -I"$root/src/external/darlingserver/include" -I"$root/src/startup/mldr" "$work/main.c" -o "$work/test"
 "$work/test"

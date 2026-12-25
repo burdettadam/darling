@@ -18,6 +18,7 @@
 #include <sys/mman.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <sys/syscall.h>
 #include <unistd.h>
 #include <darlingserver/exec-startup.h>
@@ -237,6 +238,12 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
 #define fcntl fixture_fcntl
 #if MLDR_HAS_STANDARD_PLAN
 #define syscall fixture_sigmask_syscall
+#if MLDR_HAS_EXEC_GUARD
+#define dserver_rpc_exec_complete(identity, attempt) ((identity) == 99 && (attempt) == 7 ? 0 : -ESTALE)
+#include "exec_guard.h"
+#undef dserver_rpc_exec_complete
+static struct mldr_exec_guard exec_guard;
+#endif
 #endif
 #if MLDR_HAS_STARTUP_DIAGNOSTICS
 #define fprintf fixture_startup_fprintf
@@ -245,6 +252,20 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
 #undef fprintf
 #undef syscall
 #undef fcntl
+#if MLDR_HAS_EXEC_GUARD
+// Each case models a fresh loader. A failed loader exits with signals
+// blocked, so only the fixture restores its own mask between cases.
+static int guarded_startup(struct load_results* lr) {
+    const uint64_t prior = native_signal_mask();
+    exec_guard = (struct mldr_exec_guard){0};
+    int error = mldr_exec_guard_begin(&exec_guard, &lr->exec_transition);
+    if (!error) error = admit_selected_startup(lr);
+    if (!error) error = mldr_exec_guard_complete(&exec_guard, &lr->exec_transition);
+    if (error) require(syscall(SYS_rt_sigprocmask, SIG_SETMASK, &prior, NULL, sizeof(prior)) == 0);
+    return error;
+}
+#define admit_selected_startup guarded_startup
+#endif
 #define LINUX_SYSCALL(number, fd, command, unused) fixture_linux_fcntl(fd, command)
 #define capture_standard_descriptors capture_xnu_standard_descriptors
 #include "xnu-standard-descriptors.inc"
@@ -457,10 +478,18 @@ int main(void) {
         // temporary mask in force; only this control restores its own state.
         require(syscall(SYS_rt_sigprocmask, SIG_SETMASK, &prior_signal_mask, NULL, sizeof(prior_signal_mask)) == 0);
         restore_slots();
+#if MLDR_HAS_EXEC_GUARD
+        CHECK(status == -EIO && rpc_calls == (variant == 0 ? 0u : 2u) &&
+            retained == (variant == 0) && lr.selected_startup_admitted == (variant != 0),
+            "mask failures stop the loader at entry or after completion");
+        if (retained) close(environment);
+        close(lr.exec_image_fd);
+#else
         CHECK(status == -EIO && rpc_calls == (variant == 0 ? 0u : 2u) && retained && !lr.selected_startup_admitted,
             "checked signal block and restore errors terminate admission before guest environment publication");
         check_startup_diagnostic(variant == 0 ? "signal-block" : "signal-restore", status);
         close(environment); close(lr.exec_image_fd);
+#endif
     }
 
 #if MLDR_HAS_STARTUP_DIAGNOSTICS

@@ -313,7 +313,10 @@ def main():
         checkin = function(source, 'checkin_process', optional=True)
         startup_protocol = bool(function(source, 'admit_selected_startup', optional=True))
         startup_diagnostics = bool(function(source, 'selected_startup_failure', optional=True))
-        standard_plan = bool(function(source, 'standard_descriptor_signal_mask', optional=True))
+        exec_guard = '#include "exec_guard.h"' in source
+        if exec_guard:
+            (staged / 'exec_guard.h').write_text(read('src/startup/mldr/exec_guard.h'))
+        standard_plan = exec_guard or bool(function(source, 'standard_descriptor_signal_mask', optional=True))
         image_protocol = bool(function(source, 'load_from_fd', optional=True))
         ptrauth_result = bool(re.search(r'static\s+bool\s+maybe_disable_ptrauth\(bool\s+arm64e\)', source))
         (work / 'registration.inc').write_text(checkin + function(source, 'setup_space'))
@@ -337,6 +340,7 @@ def main():
                    '-DMLDR_HAS_PROTOCOL=' + ('1' if checkin else '0'),
                    '-DMLDR_HAS_STARTUP_PROTOCOL=' + ('1' if startup_protocol else '0'),
                    '-DMLDR_HAS_STARTUP_DIAGNOSTICS=' + ('1' if startup_diagnostics else '0'),
+                   '-DMLDR_HAS_EXEC_GUARD=' + ('1' if exec_guard else '0'),
                    '-DMLDR_HAS_STANDARD_PLAN=' + ('1' if standard_plan else '0'),
                    '-DMLDR_HAS_IMAGE_PROTOCOL=' + ('1' if image_protocol else '0'),
                    '-DMLDR_HAS_INITIAL_IMAGE=' + ('1' if initial_image else '0'),

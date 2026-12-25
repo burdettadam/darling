@@ -75,6 +75,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <pthread.h>
 #include <sys/utsname.h>
 #include <signal.h>
+#include "exec_guard.h"
 #include <kern/cs_blobs.h>
 
 #ifndef PAGE_SIZE
@@ -187,6 +188,7 @@ uint8_t exe_uuid[16];
 // however, this should not be relied on; a pointer to this should passed around to whoever needs the load_results structure
 __attribute__((used))
 struct load_results mldr_load_results = {0};
+static struct mldr_exec_guard exec_guard;
 
 static uint32_t stack_size = 0;
 
@@ -270,12 +272,15 @@ int main(int argc, char** argv, char** envp)
 	filename = (char*) __builtin_alloca(strlen(target)+1);
 	strcpy(filename, target);
 
-	// allow any process to ptrace us
-	// the only process we really care about being able to do this is the server,
-	// but we can't just use the server's PID, since it lies outside our PID namespace.
-	prctl(PR_SET_PTRACER, PR_SET_PTRACER_ANY, 0, 0, 0);
-
 	process_special_env(&mldr_load_results);
+
+	// Replacement loaders never request an unrestricted tracer exception.
+	// Preserve the original launcher's namespace behavior for initial startup.
+	if (mldr_load_results.has_exec_transition) {
+		if (prctl(PR_SET_PTRACER, 0UL, 0UL, 0UL, 0UL) < 0 && errno != EINVAL) return 1;
+	} else {
+		prctl(PR_SET_PTRACER, PR_SET_PTRACER_ANY, 0, 0, 0);
+	}
 
 	exec_path = filename;
 
@@ -401,8 +406,7 @@ int main(int argc, char** argv, char** envp)
 	// all succeeded. Only this exact replacement can complete its ordinary
 	// exec credential transition; a rejected completion never starts guest code.
 	if (mldr_load_results.has_exec_transition &&
-		dserver_rpc_exec_complete(mldr_load_results.exec_transition.process_identity,
-			mldr_load_results.exec_transition.attempt) < 0) {
+		mldr_exec_guard_complete(&exec_guard, &mldr_load_results.exec_transition) < 0) {
 		fprintf(stderr, "Failed to complete exec transition with darlingserver\n");
 		exit(1);
 	}
@@ -1249,15 +1253,6 @@ static int capture_standard_descriptors(int descriptors[3], uint32_t flags[3]) {
 	return 0;
 }
 
-static int standard_descriptor_signal_mask(int operation, const uint64_t* mask, uint64_t* previous) {
-	// Use the native 64-signal kernel ABI, including the signals reserved by
-	// libc. The selected loader has not started a guest thread or handler.
-	long result;
-	do { result = syscall(SYS_rt_sigprocmask, operation, mask, previous, sizeof(*mask)); }
-	while (result < 0 && errno == EINTR);
-	return result < 0 ? -errno : 0;
-}
-
 static int validate_standard_plan_descriptor(int descriptor, unsigned slot, void* context) {
 	const int* original = context;
 	if (slot >= 3) return -EINVAL;
@@ -1300,16 +1295,9 @@ static int admit_selected_startup(struct load_results* lr) {
 	int plan[3] = {-1, -1, -1};
 	int standard[3];
 	uint32_t standard_flags[3];
-	uint64_t blocked_signals = UINT64_MAX, previous_signals;
-	const char* stage = "signal-block";
-	// On the actual successful native exec path, Linux has unshared the
-	// descriptor table and retired the predecessor's other threads. Keep this
-	// trusted, pre-guest loader interval free of native signal handlers too.
-	// Neither this guard nor the slot observations attest that exec boundary
-	// to Server or authorize a restricted startup.
-	int code = standard_descriptor_signal_mask(SIG_BLOCK, &blocked_signals, &previous_signals);
-	if (code < 0) return selected_startup_failure(stage, code);
-	stage = "slot-capture";
+	if (!mldr_exec_guard_matches(&exec_guard, &lr->exec_transition)) return -ESTALE;
+	const char* stage = "slot-capture";
+	int code;
 	code = capture_standard_descriptors(standard, standard_flags);
 	if (code < 0) goto finished;
 	stage = "admit-rpc";
@@ -1392,14 +1380,13 @@ static int admit_selected_startup(struct load_results* lr) {
 	}
 finished:
 	dserver_native_standard_discard_owned(plan);
-	int restore = standard_descriptor_signal_mask(SIG_SETMASK, &previous_signals, NULL);
-	if (code == 0 && restore < 0) {
-		stage = "signal-restore";
-		code = restore;
-	}
 	if (code < 0) return selected_startup_failure(stage, code);
 	runtime_root[root_length] = '\0';
 
+	if (disposition == dserver_exec_startup_restricted) {
+		code = mldr_exec_guard_pin(&exec_guard);
+		if (code) return code;
+	}
 	// The sealed environment is still caller-controlled. Restricted
 	// startup receives an empty guest environment.
 	static char* empty_environment[] = { NULL };
@@ -1576,6 +1563,10 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 	// store the write end of the pipe; the read end is sent to darlingserver.
 	__dserver_process_lifetime_pipe_fd = lifetime_pipe[1];
 
+	// Block only after layout/architecture retries. A retry inherits the
+	// calling thread's signal mask across exec and must not lose the original.
+	if (lr->has_exec_transition && mldr_exec_guard_begin(&exec_guard, &lr->exec_transition) < 0)
+		exit(1);
 	int dummy_stack_variable;
 	int checkin_status = checkin_process(lr, &dummy_stack_variable, lifetime_pipe[0]);
 	if (checkin_status < 0) {
