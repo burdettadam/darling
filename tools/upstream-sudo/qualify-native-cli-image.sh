@@ -98,7 +98,7 @@ read -r identifier digest <<<"$selection"
 sudo -n timeout -s KILL 600 /usr/bin/python3 -I -B \
     "$native/program/tools/install/project-cli-image.py" "$native" |
     tee "$work/logs/native-cli-projection.log"
-for relative in native-ownership/{generation-guest.sh,generation-mount.sh,check-generation.py} runtime-stopped.py; do
+for relative in native-ownership/{generation-guest.sh,generation-mount.sh,protected-mount.sh,check-generation.py} runtime-stopped.py; do
     target="$native/program/${relative##*/}"
     sudo -n install -o 0 -g 0 -m 0400 "tools/upstream-sudo/$relative" "$target"
     git show "$GITHUB_SHA:tools/upstream-sudo/$relative" | sudo -n cmp - "$target"

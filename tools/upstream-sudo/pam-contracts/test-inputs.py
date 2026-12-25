@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -134,6 +135,29 @@ class Inputs(unittest.TestCase):
         result = inputs.snapshot(*self.arguments, images=images)
         self.receipt.write_text(json.dumps(result, sort_keys=True) + "\n")
         return result
+
+    def test_protected_sudo_overlay(self):
+        prefix = self.work / "guest"
+        prefix.mkdir()
+        for name in inputs.SUDO_IMAGES:
+            target = self.sudo_stage / name[1:]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(self.runtime / name[1:], target)
+        (self.runtime / inputs.SUDO_CONFIGURATION[1:]).unlink()
+        args = self.work, self.runtime, self.source_sha, "b" * 32, prefix
+        inputs.check_generation_images("stage-overlay", *args)
+        self.assertTrue((prefix / inputs.SUDO_CONFIGURATION[1:]).is_file())
+        for name in inputs.SUDO_IMAGES:
+            self.assertFalse((prefix / name[1:]).exists())
+        inputs.check_generation_images("verify-images", *args)
+        name = inputs.SUDO_IMAGES[0][1:]
+        shutil.copyfile(self.runtime / name, prefix / name)
+        with self.assertRaisesRegex(ValueError, "shadowed"):
+            inputs.check_generation_images("verify-images", *args)
+        (prefix / name).unlink()
+        (prefix / name).symlink_to(self.runtime / name)
+        with self.assertRaises(ValueError):
+            inputs.check_generation_images("verify-images", *args)
 
     def test_generation_identity_and_replaced_image(self):
         args = (self.work, self.runtime, self.source_sha, "a" * 32)

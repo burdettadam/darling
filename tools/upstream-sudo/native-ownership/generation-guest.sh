@@ -10,9 +10,7 @@ base=$1 uid=$2 gid=$3 entries=$4 generation=$5 digest=$6 home=$7 contract=$8
 [[ $(readlink /proc/self/ns/mnt) != "$(readlink /proc/1/ns/mnt)" ]]
 root=/usr/libexec/darling
 launcher=/usr/bin/darling
-server=/usr/bin/darlingserver
-[[ -f $server && ! -L $server && -x $server && ! -L $base/program/darlingserver ]]
-[[ $(stat -c '%u:%g:%a' "$base/program/darlingserver") == 0:0:755 ]]
+source "$base/program/protected-mount.sh"
 [[ $(realpath -e "$root") == "$root" ]]
 awk '$5 == "/usr/libexec/darling" || index($5,"/usr/libexec/darling/") == 1 {exit 1}' /proc/self/mountinfo
 stopped() { /usr/bin/python3 -IB "$base/program/runtime-stopped.py" "$root" "$launcher"; }
@@ -39,29 +37,12 @@ cleanup() {
 trap cleanup EXIT
 chmod 0711 "$work"
 install -d -m 0700 -o "$uid" -g "$gid" "$work/state"
-mount --bind "$base/projection/tree" "$base/lower"
-mount -o remount,bind,ro,nosuid,nodev "$base/lower"
+mount_projection
 verify() {
     "$base/program/cli-startup" "$uid" "$gid" "$entries" "$base" "$generation" "$digest" </dev/null
 }
 verify
-# Bind the exact verified projection. Never mount the private generation tree.
-mount --bind "$base/lower" "$root"
-mount -o remount,bind,ro,nosuid,nodev "$root"
-mount_id=$(findmnt -nr -M "$root" -O ro,nosuid,nodev -o ID)
-[[ $mount_id =~ ^[1-9][0-9]*$ ]]
-# Keep this selection private. No system binary is overwritten, and the
-# launcher still checks the server at the normal installation path.
-mount --bind "$base/program/darlingserver" "$server"
-mount -o remount,bind,ro,nosuid,nodev "$server"
-server_id=$(findmnt -nr -M "$server" -O ro,nosuid,nodev -o ID)
-[[ $server_id =~ ^[1-9][0-9]*$ ]]
-check_lower() {
-    [[ $(findmnt -nr -M "$server" -O ro,nosuid,nodev -o ID) == "$server_id" ]]
-    [[ "$server" -ef "$base/program/darlingserver" ]]
-    [[ $(findmnt -nr -M "$root" -O ro,nosuid,nodev -o ID) == "$mount_id" ]]
-    [[ "$root" -ef "$base/lower" && "$root/usr/lib/dyld" -ef "$base/lower/usr/lib/dyld" ]]
-}
+mount_protected_server
 check_lower
 ordinary "$launcher" prefix create --prefix "$work/state/prefix" --json
 ordinary /bin/sh -ec 'set -C; echo indexed-overlayfs > "$DPREFIX/.darling-fsmode"'
@@ -93,7 +74,5 @@ for phase in initial restart; do
 done
 verify
 check_lower
-umount "$server"
-umount "$root"
-umount "$base/lower"
+release_protected_server
 printf 'PASS: verified generation %s through protected guest startup, restart and shutdown\n' "$generation"

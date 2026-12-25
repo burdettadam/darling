@@ -13,12 +13,26 @@ case "$phase" in
     primitives|sudo|direct|active|volume) ;;
     *) exit 64 ;;
 esac
+if [[ $phase == sudo ]]; then
+    source "$base/program/protected-mount.sh"
+    mount_projection
+    mount_protected_server
+    check_lower
+    rc=0
+    setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- \
+        /usr/bin/env -i "$@" CLI_GENERATION_MOUNT_ID="$mount_id" CLI_SERVER_MOUNT_ID="$server_id" \
+        /bin/bash "$recipe" </dev/null || rc=$?
+    /usr/bin/python3 -IB "$base/program/runtime-stopped.py" "$root" /usr/bin/darling
+    check_lower
+    release_protected_server
+    exit "$rc"
+fi
 mount --bind "$base/runtime" "$root"
 mount -o remount,bind,nosuid,nodev "$root"
 id=$(findmnt -nr -M "$root" -O nosuid,nodev -o ID)
 [[ $id =~ ^[1-9][0-9]*$ && $root -ef $base/runtime ]]
 fixture=()
-if [[ $phase == direct || $phase == active || $phase == volume ]]; then fixture=(--sudo-fixture); fi
+if [[ $phase == active || $phase == volume ]]; then fixture=(--sudo-fixture); fi
 verify() {
     [[ $(findmnt -nr -M "$root" -O nosuid,nodev -o ID) == "$id" ]]
     /usr/bin/python3 -IB "$base/program/runtime-stopped.py" "$root" /usr/bin/darling
@@ -36,11 +50,15 @@ check_images() {
     ' </dev/null
 }
 verify
+if [[ $phase == direct ]]; then
+    "${ordinary[@]}" /bin/bash "$(dirname "$recipe")/native-ownership/stage-direct.sh" </dev/null
+    fixture=(--sudo-fixture)
+    verify
+fi
 if [[ $phase == direct || $phase == active ]]; then check_images; fi
 rc=0
 "${ordinary[@]}" /bin/bash "$recipe" </dev/null || rc=$?
-if [[ $phase == sudo ]]; then fixture=(--sudo-fixture); fi
 verify
-if [[ $phase == sudo || $phase == direct || $phase == active ]]; then check_images; fi
+if [[ $phase == direct || $phase == active ]]; then check_images; fi
 umount "$root"
 exit "$rc"

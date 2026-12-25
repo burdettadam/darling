@@ -12,31 +12,24 @@ export DPREFIX="$work/guest"
 unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD
 mkdir -p "$work/logs" "$work/results"
 [[ ! -e "$DPREFIX" ]]
+recipe=$(cd -- "$(dirname -- "$0")" && pwd)
 installed="$DARLING_ROOT/opt/sudo-upstream"
 if [[ -n ${CLI_GENERATION_ID:-} ]]; then
-    # The generation supplies every signed image. Install only missing
-    # supporting files. Preserve the earlier stat fixture only on the
-    # isolated nosuid working copy, never the installed or published tree.
-    [[ ${CLI_GENERATION_MOUNT_ID:-} =~ ^[1-9][0-9]*$ ]]
-    [[ $(findmnt -nr -T "$installed/bin/sudo" -O nosuid,nodev -o ID) == "$CLI_GENERATION_MOUNT_ID" ]]
-    [[ $(stat -c '%u:%g:%a:%h' "$installed/bin/sudo") == 0:0:555:1 ]]
-    [[ -f "$installed/bin/sudo" && ! -L "$installed/bin/sudo" && ! -e "$installed/etc/sudo.conf" ]]
-    sudo -n cp -an --no-preserve=ownership "$STAGE_DIR/opt/sudo-upstream/." "$installed/"
+    [[ $(findmnt -nr -M "$DARLING_ROOT" -O ro,nosuid,nodev -o ID) == "${CLI_GENERATION_MOUNT_ID:?}" ]]
+    [[ $(findmnt -nr -M /usr/bin/darlingserver -O ro,nosuid,nodev -o ID) == "${CLI_SERVER_MOUNT_ID:?}" ]]
+    "$launcher" prefix create --prefix "$DPREFIX" --json
+    [[ -O $DPREFIX && -d $DPREFIX && ! -L $DPREFIX ]]
+    (umask 077; set -C; printf '%s\n' indexed-overlayfs >"$DPREFIX/.darling-fsmode")
+    images=(python3 -IB "$recipe/pam-contracts/inputs.py")
+    inputs=(--work "$work" --runtime-root "$DARLING_ROOT" --source-sha "$GITHUB_SHA"
+        --generation "$CLI_GENERATION_ID" --prefix "$DPREFIX")
+    "${images[@]}" stage-overlay "${inputs[@]}"
 else
     [[ ! -e "$installed" ]]
     sudo -n mkdir -p "$DARLING_ROOT/opt"
     sudo -n cp -a "$STAGE_DIR/opt/sudo-upstream" "$DARLING_ROOT/opt/"
     sudo -n chown -Rh root:root "$installed"
-fi
-sudo -n chmod 4755 "$installed/bin/sudo"
-stat -c '%u:%g:%a %n' "$DARLING_ROOT/opt/sudo-upstream/bin/sudo" \
-    "$DARLING_ROOT/opt/sudo-upstream/etc/sudoers"
-
-recipe=$(cd -- "$(dirname -- "$0")" && pwd)
-if [[ -n ${CLI_GENERATION_ID:-} ]]; then
-    python3 -IB "$recipe/pam-contracts/inputs.py" record-images \
-        --work "$work" --runtime-root "$DARLING_ROOT" --source-sha "$GITHUB_SHA" \
-        --generation "$CLI_GENERATION_ID"
+    sudo -n chmod 4755 "$installed/bin/sudo"
 fi
 
 cleanup() {
@@ -58,6 +51,9 @@ cleanup() {
     # Report survivors, without signaling unrelated host processes.
     sudo -n python3 -IB "$recipe/runtime-stopped.py" "$DARLING_ROOT" "$launcher" || survivor_status=$?
     if (( shutdown_status == 0 && survivor_status == 0 )); then
+        if [[ -n ${CLI_GENERATION_ID:-} ]]; then
+            "${images[@]}" verify-images "${inputs[@]}" || result=1
+        fi
         if [[ -n ${GITHUB_OUTPUT:-} ]]; then
             printf 'runtime_stopped=true\n' >>"$GITHUB_OUTPUT"
         fi

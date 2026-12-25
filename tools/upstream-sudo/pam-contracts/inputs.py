@@ -14,6 +14,7 @@ from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import stat
+import shutil
 import sys
 
 sys.dont_write_bytecode = True
@@ -231,17 +232,45 @@ def signed_sudo_inputs(build, runtime_digest, roots):
     return checksum, result, sudo_configuration
 
 
-def generation_images(work, runtime_root, source_sha, generation):
+def stage_overlay(work, prefix, source_sha):
+    """Only supporting files belong in the private writable upper."""
+    if prefix != work / "guest" or prefix.is_symlink() or not prefix.is_dir():
+        raise ValueError("Expected a fresh guest prefix")
+    stage = work / "sudo-stage"
+    baseline = acceptance.source_receipt(work, source_sha)
+    if baseline["status"] != "passed":
+        raise ValueError(baseline["reason"])
+    _, signed, _ = signed_sudo_inputs(work / "sudo-build", baseline["sha256"], [("stage", stage)])
+    directory = "opt/sudo-upstream"
+    source = pam_policy.plain_path(stage, directory)
+    target = pam_policy.plain_path(prefix, directory)
+
+    def omit_images(parent, names):
+        relative = Path(parent).relative_to(stage)
+        return [name for name in names if "/" + str(relative / name) in signed]
+
+    shutil.copytree(source, target, symlinks=True, ignore=omit_images)
+
+
+def generation_images(work, runtime_root, source_sha, generation, prefix=None):
     """Observe installed files while stopped. This never grants execution rights."""
     if not re.fullmatch("[0-9a-f]{32}", generation):
         raise ValueError("Invalid generation identity")
     baseline = acceptance.source_receipt(work, source_sha)
     if baseline["status"] != "passed":
         raise ValueError(baseline["reason"])
-    config, signed, policy = signed_sudo_inputs(work / "sudo-build", baseline["sha256"],
-                                               [("runtime", runtime_root)])
+    roots = [("runtime", runtime_root)]
+    if prefix is not None:
+        if prefix != work / "guest" or prefix.is_symlink() or not prefix.is_dir():
+            raise ValueError("Unexpected guest prefix")
+        roots.insert(0, ("prefix", prefix))
+    config, signed, policy = signed_sudo_inputs(work / "sudo-build", baseline["sha256"], roots)
     images = {}
     for name, digest in sorted(signed.items()):
+        if prefix is not None:
+            upper = pam_policy.plain_path(prefix, name[1:])
+            if os.path.lexists(upper) or visible_file(roots, name)[0] != "runtime":
+                raise ValueError("Signed image shadowed by writable prefix: " + name)
         path = pam_policy.plain_path(runtime_root, name[1:])
         fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK)
         with os.fdopen(fd, "rb") as stream:
@@ -261,10 +290,12 @@ def generation_images(work, runtime_root, source_sha, generation):
             "sudo_configuration": policy, "images": images}
 
 
-def check_generation_images(command, work, runtime_root, source_sha, generation):
-    current = generation_images(work, runtime_root, source_sha, generation)
-    receipt = work / "results/installed-sudo-images.json"
-    if command == "record-images":
+def check_generation_images(command, work, runtime_root, source_sha, generation, prefix=None):
+    if command == "stage-overlay":
+        stage_overlay(work, prefix, source_sha)
+    current = generation_images(work, runtime_root, source_sha, generation, prefix)
+    receipt = work / "results" / ("protected-sudo-images.json" if prefix else "installed-sudo-images.json")
+    if command in ("record-images", "stage-overlay"):
         with receipt.open("x") as output:
             json.dump(current, output, sort_keys=True)
     elif command != "verify-images" or json_input(receipt)[0] != current:
@@ -336,12 +367,13 @@ def verify(work, stage, prefix, runtime_root, source_sha, sudo_build, receipt, i
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    if sys.argv[1:2] in (["record-images"], ["verify-images"]):
+    if sys.argv[1:2] in (["record-images"], ["verify-images"], ["stage-overlay"]):
         parser.add_argument("command")
         parser.add_argument("--work", type=Path, required=True)
         parser.add_argument("--runtime-root", type=Path, required=True)
         parser.add_argument("--source-sha", required=True)
         parser.add_argument("--generation", required=True)
+        parser.add_argument("--prefix", type=Path)
         check_generation_images(**vars(parser.parse_args()))
         return
     parser.add_argument("command", choices=("snapshot", "verify"))
