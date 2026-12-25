@@ -3,7 +3,7 @@
 # Keep the private store alive until both guest boots and final verification finish.
 set -euo pipefail
 [[ $# == 0 && ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
-[[ ${GITHUB_REPOSITORY:-} == burdettadam/darling && ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec ]]
+[[ ${GITHUB_REPOSITORY:-} == burdettadam/darling && ( ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec || ( ${GITHUB_REF:-} == refs/heads/work/sudo-exec-transaction && ${GITHUB_EVENT_NAME:-} == push ) ) ]]
 [[ ${CI_NATIVE_LEGACY_PLAN:-false} == true && $(id -u) != 0 ]]
 [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
 work=${SUDO_DARLING_EXPERIMENT:?}

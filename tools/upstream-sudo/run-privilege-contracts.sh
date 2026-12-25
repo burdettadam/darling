@@ -60,7 +60,7 @@ prepare_indexed_start() {
     case $GITHUB_REF in
         refs/heads/work/sudo-managed-exec)
             [[ $GITHUB_EVENT_NAME == push || $GITHUB_EVENT_NAME == workflow_dispatch ]] || return 1 ;;
-        refs/heads/work/credential-consolidation)
+        refs/heads/work/credential-consolidation|refs/heads/work/sudo-exec-transaction)
             [[ $GITHUB_EVENT_NAME == push ]] || return 1 ;;
         *) return 1 ;;
     esac

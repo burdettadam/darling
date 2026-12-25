@@ -18,7 +18,7 @@ if [[ ${CI_NATIVE_LEGACY_PLAN:-false} == false ]]; then
     exec bash "tools/upstream-sudo/$recipe"
 fi
 [[ ${CI_NATIVE_LEGACY_PLAN:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
-[[ $GITHUB_REPOSITORY == burdettadam/darling && $GITHUB_REF == refs/heads/work/sudo-managed-exec ]]
+[[ $GITHUB_REPOSITORY == burdettadam/darling && ( $GITHUB_REF == refs/heads/work/sudo-managed-exec || ( $GITHUB_REF == refs/heads/work/sudo-exec-transaction && ${GITHUB_EVENT_NAME:-} == push ) ) ]]
 [[ $GITHUB_SHA == "$(git rev-parse HEAD)" ]]
 base=${CLI_GENERATION_STORE:?missing verified generation}
 [[ $base =~ ^/root/darling-native-cli\.[a-zA-Z0-9]{8}$ ]]

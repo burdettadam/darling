@@ -8,7 +8,7 @@ ulimit -c 0
 [[ ${GITHUB_REPOSITORY:-} == burdettadam/darling ]]
 case ${GITHUB_REF:-} in
     refs/heads/integration/sudo-replacement|refs/heads/test/sudo-milestones-2-6|refs/heads/work/sudo-managed-exec) ;;
-    refs/heads/work/sudo-xar-integration) [[ "${GITHUB_EVENT_NAME:-}" == push ]] ;;
+    refs/heads/work/sudo-xar-integration|refs/heads/work/sudo-exec-transaction) [[ "${GITHUB_EVENT_NAME:-}" == push ]] ;;
     refs/heads/work/credential-consolidation|refs/heads/work/accelerate-consolidation|refs/heads/work/consolidation-integration) [[ "${GITHUB_EVENT_NAME:-}" == push || "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]] ;;
     *) printf 'Use an authorized fork integration branch\n' >&2; exit 1 ;;
 esac
@@ -259,7 +259,7 @@ image_plan=OFF
 case "${CI_NATIVE_LEGACY_PLAN:-false}" in
     false) ;;
     true)
-        [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]]
+        [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec || "$GITHUB_REF" == refs/heads/work/sudo-exec-transaction ]]
         image_plan=ON ;;
     *) exit 64 ;;
 esac

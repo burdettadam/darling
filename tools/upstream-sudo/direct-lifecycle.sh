@@ -2,7 +2,7 @@
 
 # Use one profile selection for installation, startup and both observations.
 native_private_accounts=false
-if [[ ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec ]]; then
+if [[ ( ${GITHUB_REF:-} == refs/heads/work/sudo-managed-exec || ( ${GITHUB_REF:-} == refs/heads/work/sudo-exec-transaction && ${GITHUB_EVENT_NAME:-} == push ) ) ]]; then
     native_private_accounts=true
 fi
 
