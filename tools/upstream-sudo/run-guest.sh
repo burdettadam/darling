@@ -11,14 +11,20 @@ work=$SUDO_DARLING_EXPERIMENT
 export DPREFIX="$work/guest"
 unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD
 mkdir -p "$work/logs" "$work/results"
-[[ ! -e "$DPREFIX" && ! -e "$DARLING_ROOT/opt/sudo-upstream" ]]
-
-# Install only into this disposable runner's guest root. Preserve upstream's
-# policy and modes; host ownership is recorded separately from guest metadata.
-sudo -n mkdir -p "$DARLING_ROOT/opt"
-sudo -n cp -a "$STAGE_DIR/opt/sudo-upstream" "$DARLING_ROOT/opt/"
-sudo -n chown -Rh root:root "$DARLING_ROOT/opt/sudo-upstream"
-sudo -n chmod 4755 "$DARLING_ROOT/opt/sudo-upstream/bin/sudo"
+[[ ! -e "$DPREFIX" ]]
+installed="$DARLING_ROOT/opt/sudo-upstream"
+if [[ -n ${CLI_GENERATION_ID:-} ]]; then
+    # The generation supplies every signed image. Install only missing
+    # supporting files. Never replace an image or change its native mode.
+    [[ -f "$installed/bin/sudo" && ! -L "$installed/bin/sudo" && ! -e "$installed/etc/sudo.conf" ]]
+    sudo -n cp -an --no-preserve=ownership "$STAGE_DIR/opt/sudo-upstream/." "$installed/"
+else
+    [[ ! -e "$installed" ]]
+    sudo -n mkdir -p "$DARLING_ROOT/opt"
+    sudo -n cp -a "$STAGE_DIR/opt/sudo-upstream" "$DARLING_ROOT/opt/"
+    sudo -n chown -Rh root:root "$installed"
+    sudo -n chmod 4755 "$installed/bin/sudo"
+fi
 stat -c '%u:%g:%a %n' "$DARLING_ROOT/opt/sudo-upstream/bin/sudo" \
     "$DARLING_ROOT/opt/sudo-upstream/etc/sudoers"
 

@@ -8,6 +8,7 @@ set -euo pipefail
 [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
 work=${SUDO_DARLING_EXPERIMENT:?}
 python3 -IB tools/upstream-sudo/tests/generation-copy.py
+python3 -IB tools/upstream-sudo/tests/sudo-images.py
 plan="$work/darling-build/guest-image/declarations.json"
 [[ -f "$plan" && ! -L "$plan" ]]
 sha256sum --check "$work/results/native-cli-plan.sha256"
@@ -61,21 +62,26 @@ for manifest in generation.manifest payloads.manifest; do
     staged=$(sudo -n sha256sum "$prefix/share/darling/guest-metadata/$manifest")
     [[ "${direct%% *}" == "${staged%% *}" ]]
     printf 'Matched native CLI %s sha256=%s\n' "$manifest" "${direct%% *}"
-    case "$manifest" in
-        generation.manifest) declarations_sha="${direct%% *}" ;;
-        payloads.manifest) payloads_sha="${direct%% *}" ;;
-    esac
 done
+# Selection uses the combined declarations. The build owner reads the stage,
+# and the private installer only receives bounded image records on stdin.
+images=tools/upstream-sudo/native-ownership/sudo-images.py
+sudo -n install -o 0 -g 0 -m 0400 "$images" "$native/program/sudo-images.py"
+git show "$GITHUB_SHA:$images" | sudo -n cmp - "$native/program/sudo-images.py"
+composition=$(python3 -IB "$images" send |
+    sudo -n /usr/bin/python3 -IB "$native/program/sudo-images.py" install)
+read -r expected_entries declarations_sha payloads_sha <<<"$composition"
+[[ $expected_entries =~ ^[1-9][0-9]*$ && $declarations_sha =~ ^[a-f0-9]{64}$ && $payloads_sha =~ ^[a-f0-9]{64}$ ]]
+printf 'Combined CLI and sudo installation: %s entries, declaration digest %s\n' "$expected_entries" "$declarations_sha"
 staging_id=$(python3 -I -B -c 'import secrets; print(secrets.token_hex(16))')
 envelope="$work/logs/native-cli-envelope.json"
 status=0
 sudo -n timeout -s KILL 900 /usr/bin/python3 -I -B \
     "$native/program/tools/install/complete-image-envelope.py" \
     --native-installed-prefix "$prefix" --staging "$native/stage" \
-    --declarations "$native/plan.json" --staging-id "$staging_id" >"$envelope" || status=$?
+    --declarations "$native/combined.json" --staging-id "$staging_id" >"$envelope" || status=$?
 cat "$envelope"
 [[ "$status" == 0 ]]
-expected_entries=$(python3 -I -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["declared_entries"])' "$coverage")
 python3 -I -B tools/install/native-cli-receipt.py envelope "$envelope" "$staging_id" \
     "$expected_entries" "$declarations_sha" "$payloads_sha"
 publication="$work/logs/native-cli-publication.json"

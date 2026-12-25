@@ -70,6 +70,9 @@ for phase in initial restart; do
     active=1
     ordinary /bin/sh "$contract" "$launcher" /bin/sh -ec '
         test -r /usr/lib/dyld
+        test -x /opt/sudo-upstream/bin/sudo
+        test -x /opt/sudo-upstream/sbin/visudo
+        test -r /opt/sudo-upstream/libexec/sudo/sudoers.so
         test "$(/usr/bin/id -u)" = "$1"
         test "$(/usr/bin/id -g)" = "$2"
         /usr/bin/id

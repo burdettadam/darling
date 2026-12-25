@@ -1,0 +1,68 @@
+"""Exercise the real signing receipt reader and generation payload recorder."""
+import io
+import json
+from pathlib import Path
+import runpy
+import shutil
+import unittest
+
+HERE = Path(__file__).resolve().parents[1]
+api = runpy.run_path(str(HERE / "native-ownership/sudo-images.py"))
+fixture = runpy.run_path(str(HERE / "pam-contracts/test-inputs.py"))
+parser = runpy.run_path(str(HERE.parents[1] / "cmake/guest-metadata-payloads.py"))
+
+
+class Images(unittest.TestCase):
+    def setUp(self):
+        case = fixture["Inputs"]()
+        case.setUp()
+        self.addCleanup(case.doCleanups)
+        self.case = case
+        for name in api["REQUIRED"]:
+            target = case.sudo_stage / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(case.runtime / name, target)
+        buf = io.BytesIO()
+        api["send"](case.work, case.source_sha, buf)
+        self.raw = buf.getvalue()
+
+    def test_reject_changed_stage(self):
+        (self.case.sudo_stage / "opt/sudo-upstream/bin/sudo").write_bytes(b"changed")
+        with self.assertRaises(ValueError):
+            api["send"](self.case.work, self.case.source_sha, io.BytesIO())
+
+    def test_refuse_invalid_stream(self):
+        for raw in (self.raw[:-1], self.raw + b"x", b"END\n", self.raw.replace(b"/bin/", b"/../"),
+                    self.raw[:-4] + self.raw, self.raw.replace(b"\xcf\xfa", b"xx")):
+            with self.assertRaises(ValueError):
+                api["receive"](io.BytesIO(raw))
+
+    def test_combined(self):
+        images = api["receive"](io.BytesIO(self.raw))
+        base = self.case.work
+        catalog = base / "installed/usr/share/darling/guest-metadata"
+        tree = base / "installed/usr/libexec/darling"
+        catalog.mkdir(parents=True)
+        tree.mkdir(parents=True)
+        (tree / "existing").write_bytes(b"base")
+        data = json.dumps(dict(format=1, kind="darling-guest-metadata-declarations", component="base",
+            coverage="partial", runtime_admitted=False, entries=[
+                dict(path="existing", type="file", mode="0444", uid=0, gid=0)])).encode()
+        (catalog / "base.json").write_bytes(data)
+        digest = api["digest"]
+        manifest = f"darling-guest-metadata-generation 1\n{digest(data)} base.json\n".encode()
+        (catalog / "generation.manifest").write_bytes(manifest)
+        parser["produce"](tree, catalog, digest(manifest))
+        (base / "plan.json").write_text(json.dumps(dict(components=["base"], declarations_sha256=digest(manifest))))
+        count, selection, payloads = api["install"](base, images, parser)
+        self.assertEqual(count, 10)
+        self.assertEqual(selection, digest((catalog / "generation.manifest").read_bytes()))
+        self.assertEqual(payloads, digest((catalog / "payloads.manifest").read_bytes()))
+        for name, data in images.items():
+            self.assertEqual((tree / name).read_bytes(), data)
+            self.assertEqual((tree / name).stat().st_mode & 0o7777, 0o555)
+        self.assertFalse((tree / "opt/sudo-upstream/etc/sudo.conf").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
