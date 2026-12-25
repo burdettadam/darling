@@ -15,7 +15,11 @@ mkdir -p "$work/logs" "$work/results"
 installed="$DARLING_ROOT/opt/sudo-upstream"
 if [[ -n ${CLI_GENERATION_ID:-} ]]; then
     # The generation supplies every signed image. Install only missing
-    # supporting files. Never replace an image or change its native mode.
+    # supporting files. Preserve the earlier stat fixture only on the
+    # isolated nosuid working copy, never the installed or published tree.
+    [[ ${CLI_GENERATION_MOUNT_ID:-} =~ ^[1-9][0-9]*$ ]]
+    [[ $(findmnt -nr -T "$installed/bin/sudo" -O nosuid,nodev -o ID) == "$CLI_GENERATION_MOUNT_ID" ]]
+    [[ $(stat -c '%u:%g:%a:%h' "$installed/bin/sudo") == 0:0:555:1 ]]
     [[ -f "$installed/bin/sudo" && ! -L "$installed/bin/sudo" && ! -e "$installed/etc/sudo.conf" ]]
     sudo -n cp -an --no-preserve=ownership "$STAGE_DIR/opt/sudo-upstream/." "$installed/"
 else
@@ -23,8 +27,8 @@ else
     sudo -n mkdir -p "$DARLING_ROOT/opt"
     sudo -n cp -a "$STAGE_DIR/opt/sudo-upstream" "$DARLING_ROOT/opt/"
     sudo -n chown -Rh root:root "$installed"
-    sudo -n chmod 4755 "$installed/bin/sudo"
 fi
+sudo -n chmod 4755 "$installed/bin/sudo"
 stat -c '%u:%g:%a %n' "$DARLING_ROOT/opt/sudo-upstream/bin/sudo" \
     "$DARLING_ROOT/opt/sudo-upstream/etc/sudoers"
 

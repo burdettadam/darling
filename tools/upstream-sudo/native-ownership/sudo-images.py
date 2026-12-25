@@ -99,7 +99,12 @@ def install(base, images, parser):
                 out.write(images[name])
             path.chmod(0o555)
             kind = "file"
-        entries.append(dict(path=name, type=kind, uid=0, gid=0, mode="0755" if kind == "directory" else "0555"))
+        # The fixed upstream recipe declares guest mode separately from
+        # native backing. No mode or owner is accepted from the stream.
+        mode = "0755" if kind == "directory" else "0555"
+        if name == "opt/sudo-upstream/bin/sudo":
+            mode = "4755"
+        entries.append(dict(path=name, type=kind, uid=0, gid=0, mode=mode))
     catalog = dict(format=1, kind="darling-guest-metadata-declarations", component=COMPONENT,
                    coverage="partial", runtime_admitted=False, entries=entries)
     data = (json.dumps(catalog, separators=(",", ":")) + "\n").encode("ascii")

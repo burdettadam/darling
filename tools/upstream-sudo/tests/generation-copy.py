@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 import shutil
+import runpy
+import stat
 import subprocess
 import sys
 import tempfile
@@ -50,6 +52,19 @@ class Copy(unittest.TestCase):
         self.assertEqual((self.target / "private/tmp").stat().st_mode & 0o7777, 0o1777)
         (self.target / "usr").chmod(0o555)
         self.check(1, "--installed", installed)
+
+    def test_fixture_identity(self):
+        fixture = runpy.run_path(str(CHECK))["expected_sudo_fixture"]
+        key = "opt/sudo-upstream/bin/sudo"
+        payload = (key, 1, b"digest")
+        expected = {key: (0, 0, stat.S_IFREG | 0o555, payload)}
+        fixture(expected)
+        self.assertEqual(expected[key], (0, 0, stat.S_IFREG | 0o4755, payload))
+        for row in [(1, 0, stat.S_IFREG | 0o555, payload), (0, 0, stat.S_IFLNK | 0o555, payload),
+                    (0, 0, stat.S_IFREG | 0o555, (key, 2, b"digest"))]:
+            with self.assertRaises(ValueError):
+                fixture({key: row})
+        self.check(1, "--sudo-fixture", "--prepare")
 
     def test_forbidden_write(self):
         installed = self.source.with_name("installed")

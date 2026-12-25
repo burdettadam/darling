@@ -35,7 +35,17 @@ def inventory(root, original_rows=None):
     return rows
 
 
-def check(source, target, installed=None, prepare=False):
+def expected_sudo_fixture(expected):
+    # This is the existing guest stat fixture on a disposable nosuid mount.
+    # Keep the published bytes, exact ownership and link count mandatory.
+    path = "opt/sudo-upstream/bin/sudo"
+    uid, gid, mode, payload = expected[path]
+    if (uid, gid, mode) != (0, 0, stat.S_IFREG | 0o555) or payload[1] != 1:
+        raise ValueError("unexpected published sudo identity")
+    expected[path] = uid, gid, stat.S_IFREG | 0o4755, payload
+
+
+def check(source, target, installed=None, prepare=False, sudo_fixture=False):
     expected = inventory(source)
     current = inventory(target, expected)
     if prepare and (current != expected or source.samefile(target)):
@@ -65,6 +75,10 @@ def check(source, target, installed=None, prepare=False):
             expected[name] = uid, gid, stat.S_IFDIR | bits, None
         if prepare:
             current = inventory(target, expected)
+    if sudo_fixture:
+        if prepare or not installed or not os.statvfs(target).f_flag & os.ST_NOSUID:
+            raise ValueError("sudo fixture requires a separate nosuid runtime")
+        expected_sudo_fixture(expected)
     if expected != current:
         raise ValueError("CLI working copy differs from the published projection")
     print(f"Matched {len(current) - 1} public entries outside supplemental fixtures")
@@ -77,5 +91,6 @@ if __name__ == "__main__":
     parser.add_argument("target", type=Path)
     parser.add_argument("--installed", type=Path)
     parser.add_argument("--prepare", action="store_true")
+    parser.add_argument("--sudo-fixture", action="store_true")
     options = parser.parse_args()
-    check(options.source, options.target, options.installed, options.prepare)
+    check(options.source, options.target, options.installed, options.prepare, options.sudo_fixture)

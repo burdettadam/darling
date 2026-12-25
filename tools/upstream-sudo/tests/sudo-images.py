@@ -58,6 +58,9 @@ class Images(unittest.TestCase):
         self.assertEqual(count, 10)
         self.assertEqual(selection, digest((catalog / "generation.manifest").read_bytes()))
         self.assertEqual(payloads, digest((catalog / "payloads.manifest").read_bytes()))
+        rows = json.loads((catalog / "sudo-images.json").read_bytes())["entries"]
+        self.assertEqual([(row["path"], row["mode"]) for row in rows if int(row["mode"], 8) & 0o6000],
+                         [("opt/sudo-upstream/bin/sudo", "4755")])
         for name, data in images.items():
             self.assertEqual((tree / name).read_bytes(), data)
             self.assertEqual((tree / name).stat().st_mode & 0o7777, 0o555)
