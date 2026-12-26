@@ -26,8 +26,12 @@ The selected `pam_uwtmp` implementation returns `PAM_IGNORE` when `PAM_TTY` is
 absent. It then creates no terminal accounting record; OpenPAM ignoring that
 module return is not evidence of substantive nonterminal session setup.
 For a real terminal, the module updates accounting and closes/restores it.
-The existing fresh-PTY fixture tests the new-record path; restoring a preexisting
-login record needs its own coverage. This policy does not establish launchd
+The ordinary PTY fixture opens a session, then starts a second PAM caller on
+the same terminal. A separate observer checks the child PID while the nested
+session is active. Closing it must restore the parent's record type, PID, ID,
+user and terminal. Closing the outer session must retire its fresh record or
+restore any earlier one. This checks accounting without authenticating a user
+or changing credentials. This policy does not establish launchd
 session switching, resource-limit setup, directory lockout or account-expiration
 semantics that the selected backend has not demonstrated.
 

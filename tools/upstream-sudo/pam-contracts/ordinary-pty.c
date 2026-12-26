@@ -18,7 +18,7 @@
 
 /* The PAM module owns its utmpx stream until close. A fresh process can
  * inspect the live record without resetting that stream in the PAM caller. */
-static int observe_live_record(const char *terminal, struct utmpx *record)
+static int observe_live_record(const char *terminal, struct utmpx *record, int slave)
 {
     int report[2];
     if (pipe(report) != 0)
@@ -30,7 +30,10 @@ static int observe_live_record(const char *terminal, struct utmpx *record)
             _exit(31);
         if (report[1] != STDOUT_FILENO)
             close(report[1]);
-        execl("/opt/pam-tty", "pam-tty", "observe", terminal, (char *)NULL);
+        if (slave >= 0 && dup2(slave, STDIN_FILENO) < 0)
+            _exit(31);
+        execl("/opt/pam-tty", "pam-tty", slave >= 0 ? "nested" : "observe",
+              terminal, (char *)NULL);
         _exit(32);
     }
     close(report[1]);
@@ -63,11 +66,15 @@ static int observe_live_record(const char *terminal, struct utmpx *record)
     return -1;
 }
 
-static int check_session(const char *terminal)
+static int check_session(const char *terminal, int slave)
 {
     struct utmpx before = {0}, opened = {0}, after = {0};
     bool had_entry = active_accounting(terminal, &before);
     if (had_entry && before.ut_type != USER_PROCESS)
+        return 20;
+    const bool nested = slave < 0;
+    if (nested && (!had_entry || before.ut_pid != getppid() ||
+                   strncmp(before.ut_user, "ubuntu", sizeof(before.ut_user)) != 0))
         return 20;
 
     pam_handle_t *handle = NULL;
@@ -83,14 +90,16 @@ static int check_session(const char *terminal)
         return 22;
     }
     status = pam_open_session(handle, 0);
-    printf("PAM_PTY_OPEN code=%d text=%s\n", status, pam_strerror(handle, status));
+    if (!nested)
+        printf("PAM_PTY_OPEN code=%d text=%s\n", status, pam_strerror(handle, status));
     if (status != PAM_SUCCESS) {
         int ended = pam_end(handle, status);
-        printf("PAM_PTY_REFUSED end=%d conversation=%d\n", ended, calls);
+        if (!nested)
+            printf("PAM_PTY_REFUSED end=%d conversation=%d\n", ended, calls);
         return 23;
     }
 
-    int active = observe_live_record(terminal, &opened);
+    int active = observe_live_record(terminal, &opened, slave);
     bool opened_expected = active == 1 && opened.ut_type == USER_PROCESS &&
                            opened.ut_pid == getpid() &&
                            strncmp(opened.ut_user, "ubuntu", sizeof(opened.ut_user)) == 0;
@@ -98,8 +107,9 @@ static int check_session(const char *terminal)
     bool active_after = active_accounting(terminal, &after);
     bool closed_expected = had_entry ? active_after && same_accounting(&before, &after) :
                                       !active_after && closed_accounting(&opened);
-    printf("PAM_PTY_ACCOUNTING active=%d close_code=%d retired=%d\n",
-           opened_expected, status, closed_expected);
+    if (!nested)
+        printf("PAM_PTY_ACCOUNTING active=%d close_code=%d retired=%d\n",
+               opened_expected, status, closed_expected);
     int ended = pam_end(handle, status);
     if (!opened_expected || status != PAM_SUCCESS || !closed_expected || ended != PAM_SUCCESS || calls)
         return 24;
@@ -155,7 +165,18 @@ int main(int argc, char **argv)
             "FORK_PLUGIN_EXPORTS audit_json group_file system_group");
         return 0;
     }
-    if (argc == 3 && strcmp(argv[1], "observe") == 0) {
+    if (argc == 3 && (!strcmp(argv[1], "observe") || !strcmp(argv[1], "nested"))) {
+        // Keep the outer PAM stream untouched. The nested caller must see
+        // its parent's entry, install its own PID and restore the original.
+        if (!strcmp(argv[1], "nested")) {
+            char terminal[128];
+            if (ttyname_r(STDIN_FILENO, terminal, sizeof(terminal)) ||
+                strcmp(terminal, argv[2]))
+                return 35;
+            int status = check_session(terminal, -1);
+            if (status)
+                return status;
+        }
         struct utmpx live = {0};
         if (!active_accounting(argv[2], &live))
             return 33;
@@ -175,7 +196,7 @@ int main(int argc, char **argv)
         ttyname_r(slave, terminal, sizeof(terminal)) == 0 &&
         strlen(terminal) < sizeof(((struct utmpx *)0)->ut_line)) {
         puts("ORDINARY_PTY_OK");
-        result = check_session(terminal);
+        result = check_session(terminal, slave);
     }
     int slave_status = close(slave);
     if (close(master) || slave_status)
