@@ -733,6 +733,19 @@ class LedgerControls(unittest.TestCase):
         self.assertNotIn("private/generation", configured)
         self.assertNotIn("1" * 32, configured)
         self.assertNotIn("2" * 64, configured)
+        self.assertIn("managed stat", configured)
+        held = "DARLING_HELD_PATH_METADATA:BOOL=ON\n"
+        cache.write_text(cache.read_text() + held)
+        self.assertEqual(ledger.server_build_notes(self.work, passed)[1], configured)
+        notes((*selected[:4], "OFF"))
+        base = cache.read_text()
+        cache.write_text(base + held)
+        self.assertIn(configured.replace("managed stat", "held descriptor metadata"),
+                      ledger.server_build_notes(self.work, passed))
+        for extra in (held * 2, held + keys[4] + "ON\n",
+                      held.replace(":BOOL", ":STRING"), held.replace("=ON", "=OFF")):
+            cache.write_text(base + extra)
+            self.assertEqual(len(ledger.server_build_notes(self.work, passed)), 1)
         for index, invalid in ((0, "/also-composefs"), (1, "/private/../other"),
                                (2, ""), (3, "0" * 64), (4, "OFF")):
             values = list(selected)

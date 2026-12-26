@@ -40,15 +40,23 @@ def server_build_notes(work, build_phase):
     generation = cache_value(b"DARLING_LEGACY_GENERATION_ID", b"STRING")
     manifest = cache_value(b"DARLING_LEGACY_MANIFEST_SHA256", b"STRING")
     managed_stat = cache_value(b"DARLING_MANAGED_PATH_STAT", b"BOOL")
+    held_metadata = cache_value(b"DARLING_HELD_PATH_METADATA", b"BOOL")
+    # Managed stat also enables descriptor metadata. Only name the narrower
+    # route when the full CLI cache explicitly rules out managed stat.
+    route = None
+    if managed_stat == b"ON":
+        route = "managed stat"
+    elif managed_stat == b"OFF" and held_metadata == b"ON":
+        route = "held descriptor metadata"
     if root == generation == manifest == b"":
         notes.append("The CLI build left the protected legacy generation unset. "
                      "Indexed overlay ownership checks do not exercise protected legacy guest stat.")
-    elif (composefs == b"" and managed_stat == b"ON" and root and
+    elif (composefs == b"" and route and root and
           re.fullmatch(rb"/[-A-Za-z0-9_./+]+", root) and
           all(part not in (b"", b".", b"..") for part in root[1:].split(b"/")) and
           generation and re.fullmatch(rb"[0-9a-f]{32}", generation) and
           manifest and re.fullmatch(rb"[0-9a-f]{64}", manifest) and manifest != b"0" * 64):
-        notes.append("The CLI build configured a protected legacy generation with managed stat. "
+        notes.append(f"The CLI build configured a protected legacy generation with {route}. "
                      "Runtime selection still requires independent evidence.")
     return notes
 
