@@ -157,10 +157,9 @@ def core_evidence(args, invocation, frozen):
     compiled = inventory['compiled_project_inputs']
     require(isinstance(compiled, dict) and len(compiled) == core['compiled_project_inputs'] and
         all(name in files and files[name]['kind'] == 'file' and row == {key: files[name][key] for key in ('bytes', 'sha256')}
-            for name, row in compiled.items()) and
-        all(name in compiled for name in c.LOADER_SOURCES) and
-        any('/dyld/' in name for name in compiled) and any('/libsystem_kernel/' in name for name in compiled),
+            for name, row in compiled.items()),
         'required actual core compiler inputs are absent or outside recorded source')
+    c.validate_compiled_core(compiled)
     require(inventory['configuration'] == list(builder.CONFIGURATION) and inventory['runtime_components'] == list(builder.RUNTIME_COMPONENTS),
         'core graph configuration or runtime profile differs')
     commands = inventory['commands']

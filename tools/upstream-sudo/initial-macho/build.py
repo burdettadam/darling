@@ -453,9 +453,7 @@ def compiled_inventory(checkout, build, sources, *, jobs=1, generator='make', lo
     if generator == 'ninja':
         for name in ('build.ninja', 'CMakeFiles/rules.ninja', '.ninja_deps', '.ninja_log'):
             generated[name] = native.regular(build / name, MAX_SOURCE_FILE)
-    require(all(name in project for name in contract.LOADER_SOURCES) and
-            any('/dyld/' in name for name in project) and
-            any('/libsystem_kernel/' in name for name in project), 'required loader/dyld/kernel compiled inputs absent')
+    contract.validate_compiled_core(project)
     return {'compiled_project_inputs': project, 'generated_inputs': generated,
             'system_inputs': system, 'generated_include_mappings': mappings}
 

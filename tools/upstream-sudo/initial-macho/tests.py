@@ -2454,7 +2454,7 @@ class CoreDependencyControls(unittest.TestCase):
         self.files = {}
         for name in ('src/startup/mldr/mldr.c', 'src/startup/mldr/initial_image.c',
                      'src/startup/mldr/loader.c', 'src/startup/mldr/image_protection.c',
-                     'src/dyld/start.c', 'src/libsystem_kernel/start.c',
+                     'src/dyld/start.c', 'src/libsystem_kernel/start.c', c.STAT_PROBE_SOURCE,
                      'include/header.h'):
             path = self.checkout / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -2612,6 +2612,12 @@ class CoreDependencyControls(unittest.TestCase):
         sibling.write_text('bad: $(UNKNOWN)\n')
         with self.assertRaisesRegex(RuntimeError, 'unit7.d.*variables'):
             parallel()
+
+    def test_tracked_stat_probe_must_also_be_compiled(self):
+        inputs = self.inputs.replace(f'{self.prefix}/{c.STAT_PROBE_SOURCE}', '')
+        self.depfile.write_text(f'caller.o: {inputs}\n')
+        with self.assertRaisesRegex(ValueError, 'kernel stat probe missing'):
+            self.inventory()
 
     def test_snapshot_implementation_must_be_compiled(self):
         inputs = self.inputs.replace(f'{self.prefix}/src/startup/mldr/image_protection.c', '')

@@ -47,6 +47,7 @@ PAM_STAT_MACRO = '-DDARLING_POLICY_PAM_STAT_FIXTURE'
 PAM_STAT_DEFINE = PAM_STAT_MACRO + '=1'
 LOADER_SOURCES = ('src/startup/mldr/mldr.c', 'src/startup/mldr/loader.c',
                   'src/startup/mldr/initial_image.c', 'src/startup/mldr/image_protection.c')
+STAT_PROBE_SOURCE = 'src/external/xnu/darling/tests/recorded-stat/macho-probe.c'
 PAM_STAT_SOURCE = 'tools/upstream-sudo/pam_fixture_metadata.py'
 MAX_PAM_STAT_HEADER = 8192
 DISK_DEFINE = '-DDARLING_POLICY_DISK_IMAGE_PARSER=1'
@@ -103,6 +104,15 @@ FALSE_SCOPES = ('public_guest_file_syscalls_qualified', 'managed_exec_qualified'
 def require(value, message):
     if not value:
         raise ValueError(message)
+
+
+def validate_compiled_core(compiled):
+    require(all(name in compiled for name in LOADER_SOURCES) and
+            any('/dyld/' in name for name in compiled) and
+            any('/libsystem_kernel/' in name for name in compiled),
+            'required loader/dyld/kernel compiled inputs absent')
+    # The caller uses dlsym, so a kernel built without the probe still links.
+    require(STAT_PROBE_SOURCE in compiled, 'initial Mach-O kernel stat probe missing from compiler inputs')
 
 
 def encoded(value):
