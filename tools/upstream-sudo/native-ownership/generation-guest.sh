@@ -132,6 +132,31 @@ Defaults =
             printf "%s\n" "Defaults env_reset" | /usr/bin/cmp - alias
             parsed=$("$visudo" -c -f "$dir/alias" 2>&1)
             test "$parsed" = "$dir/alias: parsed OK"
+            # Check inclusion order and the backup exclusions on a disposable
+            # policy. Create files out of order so enumeration alone is insufficient.
+            if test "$3" = initial; then
+                mkdir fragments
+                printf "@includedir %s/fragments\n" "$dir" >sample
+                printf "Defaults passwd_tries=3\n" >fragments/20-local
+                printf "Defaults env_reset\n" >fragments/10-base
+                printf "Defaults =\n" >fragments/ignored.conf
+                printf "Defaults =\n" >fragments/backup~
+            fi
+            parsed=$("$visudo" -c -f "$dir/sample" 2>&1)
+            test "$parsed" = "$dir/sample: parsed OK
+$dir/fragments/10-base: parsed OK
+$dir/fragments/20-local: parsed OK"
+            # Conversion must not import the user-owned directory.
+            convert=/opt/sudo-upstream/bin/cvtsudoers
+            rejected=$(LC_ALL=C "$convert" -f json "$dir/sample" 2>&1)
+            case "$rejected" in
+                *"env_reset"*|*"passwd_tries"*) exit 1 ;;
+                *"cvtsudoers: $dir/fragments is owned by uid $1, should be 0"*) ;;
+                *) exit 1 ;;
+            esac
+            converted=$(printf "Defaults env_reset\nDefaults passwd_tries=3\n" | "$convert" -f json)
+            compact=$(printf "%s" "$converted" | /usr/bin/tr -d "[:space:]")
+            test "$compact" = "{\"Defaults\":[{\"Options\":[{\"env_reset\":true}]},{\"Options\":[{\"passwd_tries\":\"3\"}]}]}"
             # Synthetic input only. Replay two interleaved streams from the
             # disposable prefix without a tty or an active sudo policy.
             if test "$3" = initial; then
