@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Drive the unmodified sudo conversation and tgetpass objects on a
- * disposable controlling terminal. No policy, PAM or account credentials. */
+ * disposable controlling terminal. The optional PAM case requires denial. */
 #include <config.h>
 #include <sys/wait.h>
 #include <errno.h>
@@ -36,23 +36,37 @@ on_interrupt(int signo)
 static int
 ask(int slave, int cancel)
 {
+#ifdef DARLING_TEST_PAM_REFUSAL
+    extern int check_pam_refusal(const char *, int);
+#else
     struct sudo_conv_message message = { SUDO_CONV_PROMPT_ECHO_OFF, 5, prompt };
     struct sudo_conv_reply reply = { 0 };
+#endif
     struct sigaction action = { .sa_handler = on_interrupt }, after;
     sigset_t mask;
     if (login_tty(slave) || tcgetpgrp(STDIN_FILENO) != getpid() ||
         sigemptyset(&mask) || sigprocmask(SIG_SETMASK, &mask, NULL) ||
         sigemptyset(&action.sa_mask) || sigaction(SIGINT, &action, NULL))
         return 10;
+#ifdef DARLING_TEST_PAM_REFUSAL
+    int rc = check_pam_refusal(prompt, cancel);
+#else
     int rc = sudo_conversation(1, &message, &reply, NULL);
+#endif
     if (sigaction(SIGINT, NULL, &after) || after.sa_handler != on_interrupt)
         return 11;
+#ifdef DARLING_TEST_PAM_REFUSAL
+    if (rc)
+        return rc;
+    return interrupted == (cancel ? SIGINT : 0) ? 0 : 12;
+#else
     if (cancel)
         return rc == -1 && !reply.reply && interrupted == SIGINT ? 0 : 12;
     if (rc || !reply.reply || interrupted || strcmp(reply.reply, sample))
         return 13;
     freezero(reply.reply, strlen(reply.reply));
     return 0;
+#endif
 }
 
 static int

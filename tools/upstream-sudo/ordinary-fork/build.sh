@@ -99,6 +99,29 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         sha256sum "$INPUT_MANIFEST" >"$work/results/runtime-inputs.sha256"
     fi
     "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
+    # Use the inspected upstream objects for each layout, outside its package.
+    build_event() {
+        local probe=$1 libdir=$2
+        local -a objects=()
+        case "$probe" in
+            event-nopty) objects=("$BUILD_DIR/src/exec.o" "$BUILD_DIR/src/suspend_parent.o") ;;
+            event-conversation|event-pam)
+                objects=("$BUILD_DIR"/src/{conversation,tgetpass,env_hooks,hooks,limits}.o)
+                if [[ $probe == event-pam ]]; then
+                    objects+=(-DDARLING_TEST_PAM_REFUSAL -I"$SUDO_SRC/plugins/sudoers"
+                        -I"$BUILD_DIR/plugins/sudoers" "$recipe/event-conversation.c"
+                        "$BUILD_DIR/plugins/sudoers/.libs"/{sudo_auth,check,policy,sudoers_debug,timestamp}.o
+                        "$BUILD_DIR/plugins/sudoers/.libs/libparsesudoers.a" -lpam)
+                fi ;;
+        esac
+        "$recipe/darling-clang" -O1 -fvisibility=hidden -Wno-deprecated-declarations \
+            -I"$SUDO_SRC/include" -I"$BUILD_DIR" -I"$BUILD_DIR/src" -I"$SUDO_SRC/src" \
+            -I"$SUDO_SRC/lib/util" -I"$BUILD_DIR/libressl/include" -DZLIB_CONST -D_FORTIFY_SOURCE=2 \
+            "$recipe/$probe.c" "${objects[@]}" -Wl,-dead_strip -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" \
+            -L"$libdir" -lsudo_util -lutil -o "$work/$probe"
+        "$SIGNER" "$work/$probe"
+    }
+    build_event event-pam "$STAGE_DIR/opt/sudo-upstream/libexec/sudo"
     # Upstream regression programs stay outside both installed packages.
     (
         for program in plugins/sudoers/testsudoers lib/util/getgids lib/util/closefrom_test lib/util/open_parent_dir_test plugins/sudoers/check_starttime src/check_ttyname; do
@@ -197,20 +220,8 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
                 --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
                 bash "$recipe/build-system-layout.sh" >>"$work/build.log" 2>&1
             cmp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
-            # Use sudo's inspected configuration without installing test programs.
             for probe in event-monitor event-relay event-nopty event-conversation; do
-                objects=()
-                if [[ $probe == event-nopty ]]; then
-                    objects=("$BUILD_DIR/src/exec.o" "$BUILD_DIR/src/suspend_parent.o")
-                elif [[ $probe == event-conversation ]]; then
-                    objects=("$BUILD_DIR"/src/{conversation,tgetpass,env_hooks,hooks,limits}.o)
-                fi
-                "$recipe/darling-clang" -O1 -fvisibility=hidden -Wno-deprecated-declarations \
-                    -I"$SUDO_SRC/include" -I"$BUILD_DIR" -I"$BUILD_DIR/src" -I"$SUDO_SRC/src" \
-                    -I"$SUDO_SRC/lib/util" -I"$BUILD_DIR/libressl/include" -DZLIB_CONST -D_FORTIFY_SOURCE=2 \
-                    "$recipe/$probe.c" "${objects[@]}" -Wl,-dead_strip -Wl,-syslibroot,"$DARLING_ROOT" \
-                    -L"$STAGE_DIR/usr/libexec/sudo" -lsudo_util -lutil -o "$work/$probe"
-                "$SIGNER" "$work/$probe"
+                build_event "$probe" "$STAGE_DIR/usr/libexec/sudo"
             done
             sha256sum "$work/logs/delivery-inventory.json" "$work/logs/delivery-files.json"
         )

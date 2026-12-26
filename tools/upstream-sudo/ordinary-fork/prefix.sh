@@ -15,7 +15,7 @@ test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
 test ! -e "$DPREFIX$app" && test ! -L "$DPREFIX$app" || exit 1
-for name in fcntl-ofd-locks file-identity mach-ipc-contract mach-portsets mach-ool-descriptors attributes guest-groups ownership account pam-tty command-probe ordinary-editor.sh; do
+for name in fcntl-ofd-locks file-identity mach-ipc-contract mach-portsets mach-ool-descriptors attributes guest-groups ownership account pam-tty event-pam command-probe ordinary-editor.sh; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
@@ -207,6 +207,9 @@ for phase in prepare verify; do
         echo FORK_INSTALLED_COMMAND_STAT
         check_file_views installed-service /private/etc/pam.d/sudo 1000 1000 || exit 1
         echo FORK_INSTALLED_SERVICE_STAT
+        # The disabled group fixture and the packaged service are now present.
+        cmp /trial/event-pam "$DPREFIX/opt/event-pam"
+        guest /opt/event-pam
         check_launcher_pty
         cmp /trial/command-probe "$DPREFIX/opt/command-probe"
         cmp /trial/ordinary-editor.sh "$DPREFIX/opt/ordinary-editor.sh"
