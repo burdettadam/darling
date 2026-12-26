@@ -6,6 +6,7 @@
 #include "filesystem_authority_support.hpp"
 #include <charconv>
 #include <cstring>
+#include <initializer_list>
 
 using namespace ComponentTest;
 
@@ -40,7 +41,7 @@ static void checkParent(FilesystemAuthority& authority, const RecordedReference&
 }
 
 static void checkNames(FilesystemAuthority& authority, const RecordedReference& held,
-	const OperationCredentials& user, const char* other, uint64_t inode) {
+	const OperationCredentials& user, std::initializer_list<const char*> names, uint64_t inode) {
 	PathContext context;
 	okay(PathContext::create(authority, context), "create path context");
 	PathResolver paths(std::move(context));
@@ -49,8 +50,8 @@ static void checkNames(FilesystemAuthority& authority, const RecordedReference& 
 	check(darling_recorded_path_stat_valid_transport(&descriptor) && matches_darwin_stat(&descriptor) &&
 		descriptor.fields.inode == inode &&
 		descriptor.fields.uid == 0 && descriptor.fields.gid == 0 && descriptor.fields.permissions == 0666 &&
-		descriptor.fields.links == 2, "descriptor preserves declared metadata");
-	for (auto path : {"/links/source", other}) {
+		descriptor.fields.links == names.size(), "descriptor preserves declared metadata");
+	for (auto path : names) {
 		RecordedStatus record{};
 		darling_recorded_path_stat named{};
 		okay(paths.status(path, user, PathFinalSymlink::Follow, record), "resolve named status");
@@ -58,7 +59,7 @@ static void checkNames(FilesystemAuthority& authority, const RecordedReference& 
 		check(darling_recorded_path_stat_valid_transport(&named) && matches_darwin_stat(&named) &&
 			named.fields.inode == inode &&
 			named.fields.device == descriptor.fields.device && named.fields.uid == 0 && named.fields.gid == 0 &&
-			named.fields.permissions == 0666 && named.fields.links == 2 && named.fields.size == descriptor.fields.size,
+			named.fields.permissions == 0666 && named.fields.links == names.size() && named.fields.size == descriptor.fields.size,
 			"path and open file agree on identity, owner, permissions, links and size");
 	}
 }
@@ -152,6 +153,9 @@ int main(int argc, char** argv) {
 	const bool resume = argc == 3 && std::string(argv[1]) == "--mounted-resume";
 	if (!seed && argc != 3) return 2;
 	const bool mounted = seed || resume;
+	const std::string originalBytes = "Darling copy-up lower payload.\n";
+	const std::string modifiedBytes = "Darling copy-up modified payload.\n";
+	uint64_t singleInode = 0;
 	uint64_t inode = 0;
 	if (resume) {
 		const auto end = argv[2] + std::strlen(argv[2]);
@@ -258,6 +262,18 @@ int main(int argc, char** argv) {
 			okay(reopen(), "reopen original installation after rejected payload");
 		}
 		okay(a.root(top), "root");
+		if (!mounted) {
+			RecordedReference single;
+			okay(a.open(top, "lower", user, DataAccess::ReadWrite, single), "open private single file");
+			singleInode = status(a, single).writableFileNumber.value_or(0);
+			require(singleInode != 0, "single file has a stable guest file number");
+			checkNames(a, single, user, {"/lower"}, singleInode);
+			check(read(a, single) == originalBytes, "private single file starts with the lower bytes");
+			okay(a.write(single, user, 0, bytes(modifiedBytes)), "edit private single file");
+			okay(a.syncFile(single), "synchronize private single file");
+			checkNames(a, single, user, {"/lower"}, singleInode);
+			check(read(a, single) == modifiedBytes, "private single file contains the complete edit");
+		}
 		okay(a.lookup(top, "links", user, links), "declared directory");
 		checkParent(a, links, user, pins);
 		{
@@ -268,13 +284,16 @@ int main(int argc, char** argv) {
 			okay(paths.open("source", user, DataAccess::Read, PathFinalSymlink::Reject, original, &links), "open lower source");
 			darling_recorded_path_stat lower{};
 			okay(developmentWritablePathStat(status(a, original), lower), "lower stat");
-			checkNames(a, original, user, "/links/alias", lower.fields.inode);
+			if (!mounted)
+				check(lower.fields.inode != singleInode && read(a, original) == originalBytes,
+					"editing the single file leaves the separate linked object intact");
+			checkNames(a, original, user, {"/links/source", "/links/alias"}, lower.fields.inode);
 			original.reset();
 			okay(paths.open("source", user, DataAccess::ReadWrite, PathFinalSymlink::Reject, file, &links), "open source");
 			okay(a.write(file, user, 0, bytes("changed")), "write source");
 			okay(a.syncFile(file), "synchronize edited source");
 			okay(paths.rename("alias", &links, "renamed", &links, user), "rename alias");
-			checkNames(a, file, user, "/links/renamed", lower.fields.inode);
+			checkNames(a, file, user, {"/links/source", "/links/renamed"}, lower.fields.inode);
 		}
 		okay(a.open(links, "renamed", user, DataAccess::Read, alias), "open renamed alias");
 		darling_recorded_path_stat first{}, second{};
@@ -298,22 +317,30 @@ int main(int argc, char** argv) {
 		moved.key() = "links/renamed";
 		pins.insert(std::move(moved));
 	}
-	// One write updated both names of the same object. Compare the current
-	// inventory before exposing the resumed tree, without replaying the seed.
+	// Both links share a revision. Only the private copy also edited the singleton.
 	for (auto& entry : expected.seeds) {
 		if (entry.path == "links/alias") entry.path = "links/renamed";
-		if (entry.path == "links/source" || entry.path == "links/renamed")
+		if (entry.path == "links/source" || entry.path == "links/renamed" || (!mounted && entry.path == "lower"))
 			++entry.metadata.contentRevision;
 	}
 	FilesystemAuthority resumed;
 	okay(FilesystemAuthority::resumeDevelopment(root.fd(), stage.fd(), store.fd(), config, {}, resumed, &pins, &expected.seeds),
 		"resume with retained objects and matching guest metadata");
 	okay(resumed.root(top), "resumed root");
+	if (!mounted) {
+		RecordedReference single;
+		okay(resumed.open(top, "lower", user, DataAccess::Read, single), "reopen private single file");
+		checkNames(resumed, single, user, {"/lower"}, singleInode);
+		check(read(resumed, single) == modifiedBytes, "resumed single file retains the complete edit");
+		auto producer = directory(("producer/" + subtree).c_str());
+		for (auto name : {"lower", "links/source", "links/alias"})
+			check(nativeRead(producer.fd(), name) == originalBytes, "private edits leave producer bytes unchanged");
+	}
 	okay(resumed.lookup(top, "links", user, links), "resumed directory");
 	checkParent(resumed, links, user, pins);
 	okay(resumed.open(links, "renamed", user, DataAccess::Read, alias), "resumed alias");
 	okay(resumed.open(links, "source", user, DataAccess::Read, file), "resumed source");
-	checkNames(resumed, file, user, "/links/renamed", inode);
+	checkNames(resumed, file, user, {"/links/source", "/links/renamed"}, inode);
 	darling_recorded_path_stat after{}, source{};
 	okay(developmentWritablePathStat(status(resumed, file), source), "resumed source metadata");
 	check(source.fields.inode == inode && source.fields.links == 2 && read(resumed, file) == read(resumed, alias),

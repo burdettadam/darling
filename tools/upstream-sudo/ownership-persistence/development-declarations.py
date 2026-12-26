@@ -58,7 +58,7 @@ def build_check(work):
                     '-I', server / 'include', '-I', server / 'internal-include', '-I', server / 'tests/host',
                     here / 'development-declarations.cpp', *(server / 'src' / (s + '.cpp') for s in sources),
                     *stat_objects(work, server, server.parent / 'xnu'),
-                    '-lcrypto', '-o', work / 'check'], cwd=work, check=True)
+                    '-lcrypto', '-lmount', '-o', work / 'check'], cwd=work, check=True)
     return work / 'check'
 
 
