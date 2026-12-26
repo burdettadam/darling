@@ -133,6 +133,8 @@ check_phase() {
 PASS sudo PTY relay resized, exchanged input and output, and preserved the next line on cleanup'
         cmp /trial/event-nopty "$DPREFIX/opt/event-nopty"
         guest /opt/event-nopty
+        cmp /trial/event-conversation "$DPREFIX/opt/event-conversation"
+        guest /opt/event-conversation
         guest /opt/event-monitor
     fi
     # Exercise the system build and its relative alias without replacing the shim.

@@ -198,10 +198,12 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
                 bash "$recipe/build-system-layout.sh" >>"$work/build.log" 2>&1
             cmp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
             # Use sudo's inspected configuration without installing test programs.
-            for probe in event-monitor event-relay event-nopty; do
+            for probe in event-monitor event-relay event-nopty event-conversation; do
                 objects=()
                 if [[ $probe == event-nopty ]]; then
                     objects=("$BUILD_DIR/src/exec.o" "$BUILD_DIR/src/suspend_parent.o")
+                elif [[ $probe == event-conversation ]]; then
+                    objects=("$BUILD_DIR"/src/{conversation,tgetpass,env_hooks,hooks,limits}.o)
                 fi
                 "$recipe/darling-clang" -O1 -fvisibility=hidden -Wno-deprecated-declarations \
                     -I"$SUDO_SRC/include" -I"$BUILD_DIR" -I"$BUILD_DIR/src" -I"$SUDO_SRC/src" \
