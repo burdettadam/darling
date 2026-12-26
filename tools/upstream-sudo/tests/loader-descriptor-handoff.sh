@@ -15,6 +15,7 @@ cat >"$work/main.c" <<'C'
 #include <sys/stat.h>
 #include <sys/syscall.h>
 #include <sys/wait.h>
+#include <linux/capability.h>
 
 static volatile sig_atomic_t delivered;
 static int completion_calls, completion_error, mutation;
@@ -54,6 +55,7 @@ static int reply(int a, int b, int c, uint32_t phase, uint32_t* version, uint32_
                  uint32_t* length, uint8_t* root, uint32_t* kind, uint32_t* mask, int* x, int* y, int* z) {
     int* outputs[] = {x,y,z};
     int slots[] = {a,b,c};
+    if (mode && prctl(PR_GET_DUMPABLE) != 0) return -EPERM;
     ++calls;
     *version = DSERVER_EXEC_STARTUP_CONTRACT_VERSION;
     *disposition = mode ? dserver_exec_startup_restricted : dserver_exec_startup_ordinary_restore;
@@ -104,6 +106,8 @@ static int run(void) {
     if (mldr_exec_guard_begin(&exec_guard, &lr.exec_transition) ||
         mldr_exec_guard_begin(&exec_guard, &lr.exec_transition) != -EINVAL ||
         mldr_exec_guard_complete(&exec_guard, &stale) != -ESTALE || completion_calls) return 12;
+    if (mldr_exec_checked_in(&exec_guard, 77) != -EPROTO ||
+        mldr_exec_checked_in(&exec_guard, mode ? DSERVER_EXEC_CHECKIN_PROTECT : 0)) return 19;
     int error = admit_selected_startup(&lr);
     if (mode >= 2 && mode <= 5)
         return error >= 0 || lr.selected_startup_admitted || env_reads || calls != (mode == 4 ? 2 : 1);
@@ -132,9 +136,8 @@ static int run(void) {
     if (expected) return delivered || !sigismember(&mask, SIGUSR1);
     return delivered != 1 || sigismember(&mask, SIGUSR1);
 }
-// The unprivileged parent can inspect its own child before protection.
-// After protection the same pidfd cannot acquire a new descriptor. An
-// already obtained alias remains valid, so this is not admission evidence.
+// Exercise both ordinary and namespace-authorized parents. Protection
+// denies fresh unprivileged inspection but leaves earlier aliases live.
 static int observer_control(void) {
     int ready[2], resume[2];
     if (pipe(ready) || pipe(resume)) return 1;
@@ -153,14 +156,34 @@ static int observer_control(void) {
     if (subject < 0 || read(ready[0], &token, 1) != 1) return 3;
     int retained = syscall(SYS_pidfd_getfd, subject, ready[1], 0);
     if (retained < 0 || write(resume[1], &token, 1) != 1 || read(ready[0], &token, 1) != 1) return 4;
-    int denied = syscall(SYS_pidfd_getfd, subject, ready[1], 0);
-    int saved = errno;
+    // In a private user namespace an authorized parent can still
+    // inspect the nondumpable child. A separate peer drops all capabilities.
+    struct __user_cap_header_struct hdr = {_LINUX_CAPABILITY_VERSION_3, 0};
+    struct __user_cap_data_struct caps[2] = {0};
+    if (syscall(SYS_capget, &hdr, caps)) return 6;
+    int authorized = !!(caps[0].effective & (1u << CAP_SYS_PTRACE));
+    int inspected = syscall(SYS_pidfd_getfd, subject, ready[1], 0);
+    if (authorized) {
+        if (inspected < 0 || dserver_native_standard_verify_alias(inspected, retained)) return 7;
+        close(inspected);
+    } else if (inspected != -1 || errno != EPERM) return 8;
+    pid_t peer = fork();
+    if (peer < 0) return 9;
+    if (!peer) {
+        close(retained);
+        memset(caps, 0, sizeof(caps));
+        if (syscall(SYS_capset, &hdr, caps)) _exit(2);
+        int fresh = syscall(SYS_pidfd_getfd, subject, ready[1], 0);
+        _exit(fresh == -1 && errno == EPERM ? 0 : 1);
+    }
+    int peer_status;
+    if (waitpid(peer, &peer_status, 0) != peer || !WIFEXITED(peer_status) || WEXITSTATUS(peer_status)) return 10;
     int status;
     if (write(resume[1], &token, 1) != 1 || waitpid(child, &status, 0) != child ||
         !WIFEXITED(status) || WEXITSTATUS(status)) return 5;
     int valid = fcntl(retained, F_GETFD);
     close(subject); close(retained); close(ready[0]); close(resume[1]);
-    return denied != -1 || saved != EPERM || valid < 0;
+    return valid < 0;
 }
 
 int main(void) {

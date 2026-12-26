@@ -17,6 +17,7 @@ struct mldr_exec_guard {
 	dserver_exec_transition_t transition;
 	uint64_t previous;
 	bool active;
+	bool protectedStartup;
 	bool pinned;
 	int sources[3], flags[3];
 };
@@ -26,6 +27,16 @@ struct mldr_exec_guard {
 static inline int mldr_exec_protect(void) {
 	if (prctl(PR_SET_DUMPABLE, 0UL, 0UL, 0UL, 0UL) < 0) return -errno;
 	return prctl(PR_GET_DUMPABLE, 0UL, 0UL, 0UL, 0UL) == 0 ? 0 : -EPERM;
+}
+
+// Protection must precede the RPC that receives private SCM_RIGHTS.
+static inline int mldr_exec_checked_in(struct mldr_exec_guard* guard, int result) {
+	if (result <= 0) return result;
+	if (!guard->active || guard->protectedStartup || result != DSERVER_EXEC_CHECKIN_PROTECT)
+		return -EPROTO;
+	int error = mldr_exec_protect();
+	if (!error) guard->protectedStartup = true;
+	return error;
 }
 
 struct mldr_install_context {
@@ -95,6 +106,7 @@ static inline int mldr_exec_guard_pin(struct mldr_exec_guard* guard) {
 }
 
 static inline int mldr_exec_guard_verify(const struct mldr_exec_guard* guard) {
+	if (guard->protectedStartup != guard->pinned) return -EPROTO;
 	if (!guard->pinned) return 0;
 	if (prctl(PR_GET_DUMPABLE, 0UL, 0UL, 0UL, 0UL) != 0) return -EPERM;
 	for (int slot = 0; slot < 3; ++slot) {

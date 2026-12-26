@@ -1321,7 +1321,8 @@ static int admit_selected_startup(struct load_results* lr) {
 	uint32_t original_mask = 0;
 	for (unsigned slot = 0; slot < 3; ++slot)
 		if (standard[slot] >= 0) original_mask |= UINT32_C(1) << slot;
-	if (!dserver_exec_standard_plan_valid(disposition, plan_kind, original_mask, plan_mask)) {
+	if ((disposition == dserver_exec_startup_restricted) != exec_guard.protectedStartup ||
+		!dserver_exec_standard_plan_valid(disposition, plan_kind, original_mask, plan_mask)) {
 		code = -EPROTO;
 		goto finished;
 	}
@@ -1344,8 +1345,7 @@ static int admit_selected_startup(struct load_results* lr) {
 		// standard slot. The shared helper moves all owners above2, validates
 		// the full plan, closes incoming aliases, then replaces selected slots.
 		// Failure after any dup2 is terminal to this replacement loader.
-		struct mldr_install_context install = {standard, disposition == dserver_exec_startup_restricted};
-		if (install.restricted && (code = mldr_exec_protect()) < 0) goto finished;
+		struct mldr_install_context install = {standard, exec_guard.protectedStartup};
 		stage = "plan-install";
 		code = dserver_native_standard_install_owned(plan, plan_mask,
 			validate_standard_plan_descriptor, &install);
@@ -1573,6 +1573,7 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 		exit(1);
 	int dummy_stack_variable;
 	int checkin_status = checkin_process(lr, &dummy_stack_variable, lifetime_pipe[0]);
+	if (lr->has_exec_transition) checkin_status = mldr_exec_checked_in(&exec_guard, checkin_status);
 	if (checkin_status < 0) {
 		fprintf(stderr, "Failed to checkin with darlingserver: %d (%s)\n", checkin_status, strerror(-checkin_status));
 		exit(1);
