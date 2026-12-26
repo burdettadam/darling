@@ -17,6 +17,11 @@
 #include <fcntl.h>
 #include <libproc.h>
 #ifdef TEST_INSTALLED_GROUPS
+// The separate reader uses POSIX getgroups. Without the Darwin extension
+// both checks would observe the same list and miss directory membership.
+#if !defined(_DARWIN_C_SOURCE) && !defined(_DARWIN_UNLIMITED_GETGROUPS)
+#error The exec control must use Darwin getgroups alongside the POSIX reader
+#endif
 #include <limits.h>
 #include "installed-groups.h"
 #endif
