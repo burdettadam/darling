@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Disposable installed-image check. No guest, RPC, or installation pointer.
+#include "cli-startup.hpp"
 #include <darlingserver/startup-filesystem.hpp>
 #include <darlingserver/legacy-lower-projection.hpp>
 #include <darlingserver/startup-composefs-coordinator.hpp>
@@ -32,7 +33,7 @@ static int fail(const char* stage, int error) {
     return 1;
 }
 
-int main(int argc, char** argv) {
+static int verify(int argc, char** argv, const CliStartupCheck::InstalledFiles* installed) {
     unsigned uid{}, gid{}, entries{};
     if (argc != 7 || !number(argv[1], uid) || !number(argv[2], gid) ||
         !number(argv[3], entries) || entries > InstallationDeclarations::maxEntries ||
@@ -63,7 +64,8 @@ int main(int argc, char** argv) {
     Object lower;
     LegacyProjectionRoot proof;
     {
-        FD fd(open((store + "/lower").c_str(), O_PATH | O_NOFOLLOW | O_DIRECTORY | O_CLOEXEC));
+        const std::string path = installed ? "/usr/libexec/darling" : store + "/lower";
+        FD fd(open(path.c_str(), O_PATH | O_NOFOLLOW | O_DIRECTORY | O_CLOEXEC));
         if (fd.fd() < 0) return fail("projection open", -errno);
         if (int err = Object::pin(fd.fd(), lower)) return fail("projection pin", err);
         if (int err = LegacyProjectionRoot::capture(lower, proof)) return fail("projection mount", err);
@@ -101,7 +103,7 @@ int main(int argc, char** argv) {
     size_t visible = 0;
     // Hold the startup files before the graph walk. The native loader and
     // its first guest input are distinct from the later init executable.
-    auto pin = [&](const char* path, Object& result) {
+    auto pinStaged = [&](const char* path, Object& result) {
         int fd = LegacyProjectionDetail::openPath(lower.descriptor(), path, O_PATH);
         if (fd < 0) return fd;
         FD owned(fd);
@@ -111,9 +113,16 @@ int main(int argc, char** argv) {
     constexpr auto loaderPath = "usr/libexec/darling/mldr";
     constexpr auto firstPath = "usr/libexec/darling/vchroot";
     constexpr auto initPath = "sbin/launchd";
-    if (int err = pin(loaderPath, loader)) return fail("public copy", err);
-    if (int err = pin(firstPath, first)) return fail("public copy", err);
-    if (int err = pin(initPath, init)) return fail("public copy", err);
+    if (installed) {
+        // Never replace an invalid inherited file with a fresh pathname lookup.
+        if (int err = Object::pin(installed->loader.fd(), loader)) return fail("public copy", err);
+        if (int err = Object::pin(installed->vchroot.fd(), first)) return fail("public copy", err);
+        if (int err = Object::pin(installed->launchd.fd(), init)) return fail("public copy", err);
+    } else {
+        if (int err = pinStaged(loaderPath, loader)) return fail("public copy", err);
+        if (int err = pinStaged(firstPath, first)) return fail("public copy", err);
+        if (int err = pinStaged(initPath, init)) return fail("public copy", err);
+    }
     if (int err = held->verifyPublicCopy(lower, proof, visible,
             {{loaderPath, loader}, {firstPath, first}, {initPath, init}})) return fail("public copy", err);
     std::printf("Verified %zu public entries against retained generation after drop\n", visible);
@@ -131,4 +140,15 @@ int main(int argc, char** argv) {
     std::puts("Protected CLI generation revalidated and authenticated child released exactly once");
     std::printf("CLI startup retained %u entries and verified dyld after drop to %u/%u\n", entries, uid, gid);
     return 0;
+}
+
+int CliStartupCheck::verifyStaged(int argc, char** argv) {
+    return verify(argc, argv, nullptr);
+}
+
+int CliStartupCheck::verifyInstalled(int argc, char** argv, const InstalledFiles& files) {
+    for (int fd : {files.loader.fd(), files.vchroot.fd(), files.launchd.fd()}) {
+        if (fd < 3 || fcntl(fd, F_GETFD) != FD_CLOEXEC) return fail("startup descriptor", -EBADF);
+    }
+    return verify(argc, argv, &files);
 }
