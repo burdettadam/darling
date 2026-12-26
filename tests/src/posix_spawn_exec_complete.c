@@ -8,9 +8,12 @@
 // - an EVFILT_PROC watch with NOTE_EXEC added right after posix_spawn() sees
 //   no exec, only the exit.
 // Control: a child made with fork() that calls execve() after the watch is
-// added reports NOTE_EXEC, so the watch itself works.
+// added reports NOTE_EXEC, so the watch itself works. Repeat after an
+// oversized execve returns E2BIG to check that the child can still retry.
 //
 // The same program runs on macOS. Prints PASS and exits 0 on success.
+#include <errno.h>
+#include <fcntl.h>
 #include <libproc.h>
 #include <mach/mach.h>
 #include <spawn.h>
@@ -141,7 +144,34 @@ static void test_posix_spawn(const char* self)
 	}
 }
 
-static void test_fork_exec_control(const char* self)
+// A failed execve must leave the caller and its close-on-exec descriptors
+// intact. Retry the same executable under the original process watch.
+static int returning_exec(const char* self, int fd)
+{
+	long limit = sysconf(_SC_ARG_MAX);
+	if (limit <= 0 || limit > 8 * 1024 * 1024 || fcntl(fd, F_SETFD, FD_CLOEXEC) < 0)
+		return 1;
+	char* payload = malloc((size_t)limit + 2);
+	if (!payload)
+		return 2;
+	memset(payload, 'x', (size_t)limit + 1);
+	payload[limit + 1] = 0;
+	char* args[] = { (char*)self, "oversized", payload, NULL };
+	pid_t pid = getpid();
+	int version = own_version();
+	int result = execve(self, args, environ);
+	int error = errno;
+	free(payload);
+	if (result != -1 || error != E2BIG)
+		return 3;
+	if (getpid() != pid || version < 0 || own_version() != version)
+		return 4;
+	if (fcntl(fd, F_GETFD) != FD_CLOEXEC)
+		return 5;
+	return 0;
+}
+
+static void test_fork_exec_control(const char* self, int retry)
 {
 	int go[2];
 	if (pipe(go) != 0)
@@ -151,12 +181,26 @@ static void test_fork_exec_control(const char* self)
 		return;
 	}
 	pid_t pid = fork();
+	if (pid < 0)
+	{
+		perror("fork");
+		close(go[0]);
+		close(go[1]);
+		failures++;
+		return;
+	}
 	if (pid == 0)
 	{
 		char c;
 		close(go[1]);
 		if (read(go[0], &c, 1) != 1)
 			_exit(1);
+		if (retry)
+		{
+			int error = returning_exec(self, go[0]);
+			if (error)
+				_exit(10 + error);
+		}
 		char* args[] = { (char*)self, "child", "-1", NULL };
 		execve(self, args, environ);
 		_exit(127);
@@ -168,8 +212,13 @@ static void test_fork_exec_control(const char* self)
 	close(go[1]);
 
 	unsigned seen = kq >= 0 ? watch_until_exit(kq) : 0;
-	int status;
-	waitpid(pid, &status, 0);
+	int status = -1;
+	pid_t waited = waitpid(pid, &status, 0);
+	if (waited != pid || !WIFEXITED(status) || WEXITSTATUS(status) != 0)
+	{
+		printf("FAIL: fork exec control (retry=%d) status=%d\n", retry, status);
+		failures++;
+	}
 	if (!(seen & NOTE_EXEC))
 	{
 		printf("FAIL: control: a watch added before execve() saw no NOTE_EXEC\n");
@@ -179,6 +228,8 @@ static void test_fork_exec_control(const char* self)
 
 int main(int argc, char** argv)
 {
+	if (argc > 1 && strcmp(argv[1], "oversized") == 0)
+		return 16; // The oversized exec unexpectedly succeeded.
 	if (argc > 2 && strcmp(argv[1], "child") == 0)
 	{
 		int fd = atoi(argv[2]);
@@ -195,7 +246,8 @@ int main(int argc, char** argv)
 
 	for (int i = 0; i < 5; i++)
 		test_posix_spawn(argv[0]);
-	test_fork_exec_control(argv[0]);
+	test_fork_exec_control(argv[0], 0);
+	test_fork_exec_control(argv[0], 1);
 
 	if (failures)
 	{
