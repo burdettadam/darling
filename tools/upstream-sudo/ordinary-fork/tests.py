@@ -194,6 +194,40 @@ exit "$RESULT"
             (package / 'bin/sudo').rename(package / 'bin/other')
             check([dict(images[0], path='opt/sudo-upstream/bin/other'), *images[1:]])
 
+    def test_package_prefix_preserves_existing_inputs(self):
+        source = (HERE / 'check.sh').read_text()
+        start = source.index('prepare_package_prefix() (')
+        helper = source[start:source.index('\n)', start) + 2]
+        script = helper + '\nlauncher() { exit 42; }\nprepare_package_prefix "$1" launcher'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lower = root / 'private/etc/pam.d'
+            lower.mkdir(parents=True)
+            prefix = root / 'prefix'
+
+            def prepare():
+                return subprocess.run(['/bin/sh', '-ec', script, 'test', root],
+                                      env=dict(os.environ, DPREFIX=str(prefix))).returncode
+
+            lower.chmod(0o755)
+            self.assertEqual(prepare(), 0)  # Normal cold start stays untouched.
+            self.assertFalse(prefix.exists())
+            lower.chmod(0o555)
+            self.assertEqual(prepare(), 42)  # Only the fresh case reaches the launcher.
+            prefix.symlink_to('absent')
+            self.assertEqual(prepare(), 1)
+            self.assertTrue(prefix.is_symlink())
+            prefix.unlink()
+            lower.chmod(0o755)
+            (lower / 'sudo').symlink_to('absent')
+            lower.chmod(0o555)
+            try:
+                self.assertEqual(prepare(), 1)
+                self.assertTrue((lower / 'sudo').is_symlink())
+                self.assertFalse(prefix.exists())
+            finally:
+                lower.chmod(0o755)
+
     def test_entry_probe_preserves_launcher_failure_after_output(self):
         source = (HERE / 'prefix.sh').read_text()
         probe = source[source.index('entry_probe() ('):source.index('\n)', source.index('entry_probe() (')) + 2]

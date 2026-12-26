@@ -4,6 +4,25 @@ test "$(id -u)" = 1000
 test "$(awk '/^CapEff:/ {print $2}' /proc/self/status)" = 0000000000000000
 test "$(awk '/^NoNewPrivs:/ {print $2}' /proc/self/status)" = 1
 export DPREFIX=/trial/home/prefix DARLING_NONROOT=1
+# In a read-only CLI projection the first start can copy pam.d as 0555.
+# Reserve the empty directory in the disposable upper before that copy.
+# Install the service only from the verified package after shutdown.
+prepare_package_prefix() (
+    lower=$1/private/etc/pam.d
+    mode=$(stat -c %a "$lower") || exit 1
+    test "$mode" = 555 || exit 0
+    test ! -e "$lower/sudo" && test ! -L "$lower/sudo" || exit 1
+    test ! -e "$DPREFIX" && test ! -L "$DPREFIX" || exit 1
+    "$2" prefix create --prefix "$DPREFIX" --json >/dev/null || exit 1
+    for dir in "$DPREFIX" "$DPREFIX/private" "$DPREFIX/private/etc"; do
+        test -d "$dir" && test ! -L "$dir" &&
+            test "$(stat -c %u:%g "$dir")" = 1000:1000 || exit 1
+    done
+    mkdir -m 755 "$DPREFIX/private/etc/pam.d"
+)
+if [ -f /trial/prefix.sh ]; then
+    prepare_package_prefix /usr/libexec/darling /usr/bin/darling
+fi
 cleanup() {
     status=$?
     trap - EXIT
