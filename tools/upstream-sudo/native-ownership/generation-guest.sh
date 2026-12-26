@@ -56,10 +56,13 @@ for phase in initial restart; do
         test -r /opt/sudo-upstream/libexec/sudo/sudoers.so
         # Check the declarations independently of native projection modes.
         # With no path, Darwin stat reads the open file on standard input.
+        check_metadata() {
+            test ! -L "$1"
+            test "$(/usr/bin/stat -f "$2" "$1")" = "$3"
+            test "$(/usr/bin/stat -f "$2" <"$1")" = "$3"
+        }
         check_installed() {
-            path=$1
-            test "$(/usr/bin/stat -f "%u:%g:%p" "$path")" = "0:0:$2"
-            test "$(/usr/bin/stat -f "%u:%g:%p" <"$path")" = "0:0:$2"
+            check_metadata "$1" "%u:%g:%p" "0:0:$2"
         }
         check_installed /private/etc/pam.d/sudo 100644
         check_installed /opt/sudo-upstream/etc/sudo.conf 100644
@@ -82,10 +85,30 @@ for phase in initial restart; do
         test "$invalid" = "stdin:1:10: syntax error
 Defaults =
          ^"
+        # An ordinary file in the disposable prefix must keep its own
+        # identity through both names, including after the server restarts.
+        (
+            umask 077
+            dir=/private/var/tmp/ordinary-ownership
+            if test "$3" = initial; then
+                mkdir "$dir"
+                printf "%s\n" "Defaults env_reset" >"$dir/source"
+                ln "$dir/source" "$dir/alias"
+            fi
+            test ! -L "$dir"
+            cd "$dir"
+            inode=$(/usr/bin/stat -f "%d:%i" source)
+            for file in source alias; do
+                check_metadata "$file" "%u:%g:%p:%l:%d:%i" "$1:$2:100600:2:$inode"
+            done
+            printf "%s\n" "Defaults env_reset" | /usr/bin/cmp - alias
+            parsed=$("$visudo" -c -f "$dir/alias" 2>&1)
+            test "$parsed" = "$dir/alias: parsed OK"
+        )
         test "$(/usr/bin/id -u)" = "$1"
         test "$(/usr/bin/id -g)" = "$2"
         /usr/bin/id
-    ' sh "$uid" "$gid"
+    ' sh "$uid" "$gid" "$phase"
     # Observe the live executable before handing shutdown to the launcher.
     live=()
     for exe in /proc/[0-9]*/exe; do
