@@ -109,13 +109,28 @@ receive_status(struct exec_closure *ec, pid_t child, bool expect_break)
 struct observation {
     pid_t pid;
     int error;
+    uid_t ruid, euid;
+    gid_t rgid, egid;
+#ifdef __APPLE__
+    int tainted;
+#endif
 };
+
+static struct observation
+identity(int error)
+{
+    return (struct observation) {
+        getpid(), error, getuid(), geteuid(), getgid(), getegid(),
+#ifdef __APPLE__
+        issetugid(),
+#endif
+    };
+}
 
 static void
 observe(int error)
 {
-    const struct observation record = { getpid(), error };
-
+    const struct observation record = identity(error);
     if (write(STDOUT_FILENO, &record, sizeof(record)) != sizeof(record))
         _exit(3);
 }
@@ -138,7 +153,20 @@ read_evidence(int fd, void *buf, size_t len)
 }
 
 static bool
-replacement_ready(int fd, enum scenario scenario, pid_t child)
+same_identity(const struct observation *record, const struct observation *baseline)
+{
+#ifdef __APPLE__
+    /* The launcher may already have changed IDs. Ordinary exec preserves
+     * the inherited taint, including across a failed attempt. */
+    if (record->tainted != baseline->tainted)
+        return false;
+#endif
+    return record->ruid == baseline->ruid && record->euid == baseline->euid &&
+        record->rgid == baseline->rgid && record->egid == baseline->egid;
+}
+
+static bool
+replacement_ready(int fd, enum scenario scenario, pid_t child, const struct observation *baseline)
 {
     if (scenario == CALLER_RETRY) {
         char ready;
@@ -148,7 +176,8 @@ replacement_ready(int fd, enum scenario scenario, pid_t child)
     return read_evidence(fd, &before, sizeof(before)) &&
         read_evidence(fd, &after, sizeof(after)) &&
         before.pid == child && before.error == E2BIG &&
-        after.pid == child && after.error == 0;
+        after.pid == child && after.error == 0 &&
+        same_identity(&before, baseline) && same_identity(&after, baseline);
 }
 
 #ifdef DARLING_TEST_SUDO_MONITOR
@@ -340,6 +369,9 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
     int channel[2], errors[2], evidence[2];
     bool rollback_verified = false, eof_while_live = false, error_exit_verified = false;
     bool forwarded = false;
+    gid_t *groups = NULL, *returned = NULL;
+    int ngroups = 0;
+    struct observation baseline = { 0 };
     pid_t child;
 
     CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, channel) == 0);
@@ -371,6 +403,16 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
 
     if (retry)
         CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, evidence) == 0);
+    if (scenario == RETRY) {
+        baseline = identity(0);
+        ngroups = getgroups(0, NULL);
+        CHECK(ngroups >= 0);
+        if (ngroups) {
+            groups = calloc(ngroups, sizeof(*groups));
+            returned = calloc(ngroups, sizeof(*returned));
+            CHECK(groups && returned && getgroups(ngroups, groups) == ngroups);
+        }
+    }
     child = fork();
     CHECK(child != -1);
     if (child == 0) {
@@ -412,6 +454,9 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
             error = errno;
         }
         if (scenario == RETRY && error == E2BIG) {
+            if (getgroups(ngroups, returned) != ngroups ||
+                    (ngroups && memcmp(groups, returned, ngroups * sizeof(*groups)) != 0))
+                _exit(9);
             /* The failed exec must leave the monitor's error socket live.
              * A successful replacement closes it without sending errno. */
             if (fcntl(errors[1], F_GETFD) != FD_CLOEXEC)
@@ -425,6 +470,8 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
             _exit(2);
         _exit(1);
     }
+    free(groups);
+    free(returned);
     mc.cmnd_pid = child;
     init_parent(&ec, channel[1], &details, &received);
     struct command_status announced = { CMD_PID, child };
@@ -458,7 +505,7 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
                 write(evidence[0], "R", 1) == 1;
         }
         bool ready = (scenario != CALLER_RETRY || rollback_verified) &&
-            replacement_ready(evidence[0], scenario, child);
+            replacement_ready(evidence[0], scenario, child, &baseline);
         /* Let sudo process EOF while the replacement waits for release.
          * Otherwise exit itself could close a leaked writer. */
         if (ready) {
