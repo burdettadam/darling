@@ -16,6 +16,10 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <libproc.h>
+#ifdef TEST_INSTALLED_GROUPS
+#include <limits.h>
+#include "installed-groups.h"
+#endif
 #include <mach/mach.h>
 #include <poll.h>
 #include <spawn.h>
@@ -153,6 +157,15 @@ static void test_posix_spawn(const char* self)
 	}
 }
 
+// The audit token does not contain saved IDs. Check the independent
+// process view against the caller before comparing those fields.
+static int own_ids(pid_t pid, struct proc_bsdshortinfo* ids)
+{
+	return proc_pidinfo(pid, PROC_PIDT_SHORTBSDINFO, 0, ids, sizeof(*ids)) == sizeof(*ids) &&
+		ids->pbsi_pid == (uint32_t)pid && ids->pbsi_ruid == getuid() && ids->pbsi_uid == geteuid() &&
+		ids->pbsi_rgid == getgid() && ids->pbsi_gid == getegid();
+}
+
 // A failed execve must leave the caller and its close-on-exec descriptors
 // intact. Retry the same executable under the original process watch.
 static int returning_exec(const char* self, int fd)
@@ -177,8 +190,17 @@ static int returning_exec(const char* self, int fd)
 	gid_t* groups = count > 0 ? calloc((size_t)count, sizeof(*groups)) : NULL;
 	gid_t* current = count > 0 ? calloc((size_t)count, sizeof(*current)) : NULL;
 	int status = 6;
+	struct proc_bsdshortinfo original, resumed;
+#ifdef TEST_INSTALLED_GROUPS
+	// Darwin getgroups may query directory membership. Also compare the
+	// actual process access list using the separately built POSIX reader.
+	gid_t installed[NGROUPS_MAX], retained[NGROUPS_MAX];
+	int n = darling_installed_groups(NGROUPS_MAX, installed);
+	if (n < 0 || n > NGROUPS_MAX)
+		goto out;
+#endif
 	if (count < 0 || (count && (!groups || !current)) || getgroups(count, groups) != count ||
-		!own_audit_token(&before) || (int)before.val[7] < 0)
+		!own_ids(pid, &original) || !own_audit_token(&before) || (int)before.val[7] < 0)
 		goto out;
 	int result = execve(self, args, environ);
 	int error = errno;
@@ -188,6 +210,16 @@ static int returning_exec(const char* self, int fd)
 		issetugid() != tainted || getgroups(0, NULL) != count || getgroups(count, current) != count ||
 		(count && memcmp(groups, current, (size_t)count * sizeof(*groups))))
 		status = 4;
+	else if (!own_ids(pid, &resumed) ||
+		original.pbsi_ruid != resumed.pbsi_ruid || original.pbsi_uid != resumed.pbsi_uid ||
+		original.pbsi_rgid != resumed.pbsi_rgid || original.pbsi_gid != resumed.pbsi_gid ||
+		original.pbsi_svuid != resumed.pbsi_svuid || original.pbsi_svgid != resumed.pbsi_svgid)
+		status = 4;
+#ifdef TEST_INSTALLED_GROUPS
+	else if (darling_installed_groups(NGROUPS_MAX, retained) != n ||
+		memcmp(installed, retained, (size_t)n * sizeof(*installed)))
+		status = 4;
+#endif
 	else if (fcntl(fd, F_GETFD) != FD_CLOEXEC)
 		status = 5;
 	else

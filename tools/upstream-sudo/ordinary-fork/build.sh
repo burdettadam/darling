@@ -148,10 +148,20 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         "$DARLING_SRC/src/external/xnu/darling/tests/proc-info-listfds.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/proc-info-listfds"
     "$SIGNER" "$work/proc-info-listfds"
+    # The credential consolidation moved the strict POSIX installed-group
+    # reader into a shared translation unit. Build it once with the same
+    # feature-test boundary as the standalone group probe and reuse it below.
+    "$recipe/darling-clang" -std=c11 -U_DARWIN_C_SOURCE -U_DARWIN_UNLIMITED_GETGROUPS \
+        -Wall -Wextra -Werror -c "$recipe/credential-boundaries/installed-groups.c" \
+        -o "$work/installed-groups.o"
     for test_source in proc_start_cpu_time posix_spawn_exec_complete mincore_unaligned; do
         output="$work/${test_source//_/-}"
+        test_inputs=()
+        if [[ $test_source == posix_spawn_exec_complete ]]; then
+            test_inputs=(-DTEST_INSTALLED_GROUPS -I"$recipe/credential-boundaries" "$work/installed-groups.o")
+        fi
         "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
-            "$DARLING_SRC/tests/src/$test_source.c" -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$output"
+            "$DARLING_SRC/tests/src/$test_source.c" "${test_inputs[@]}" -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$output"
         "$SIGNER" "$output"
     done
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -DTEST_UNATTACHED_STAT=1 "$recipe/ownership-persistence/ownership-persistence.c" \
@@ -181,12 +191,6 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$SIGNER" "$work/command-probe"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -c \
         "$recipe/ordinary-fork/program.c" -o "$work/program.o"
-    # The credential consolidation moved the strict POSIX installed-group
-    # reader into a shared translation unit. Build it once with the same
-    # feature-test boundary as the standalone group probe and reuse it below.
-    "$recipe/darling-clang" -std=c11 -U_DARWIN_C_SOURCE -U_DARWIN_UNLIMITED_GETGROUPS \
-        -Wall -Wextra -Werror -c "$recipe/credential-boundaries/installed-groups.c" \
-        -o "$work/installed-groups.o"
     account_sources=(
         "$recipe/account-contracts/"{installed-groups,account-directory,account-pam}.c
     )
