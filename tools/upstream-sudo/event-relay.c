@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /*
  * Exercise sudo's private PTY callbacks and buffer list without changing
- * sudo or linking a command or policy path. Linux x86_64 host only.
+ * sudo or linking a command or policy path. The Darwin build exercises the
+ * private terminal. Linux also tests fixed-capacity pipe backpressure.
  * Use the same unprivileged native build and environment as event-monitor.c.
  *
  *   cc -O1 -ffunction-sections -fdata-sections -Wl,--gc-sections \
@@ -19,7 +20,11 @@
  * this fixture supplying the stop reason in place of a command monitor.
  */
 #include <config.h>
+#ifdef __APPLE__
+#include <util.h>
+#else
 #include <pty.h>
+#endif
 #include <sys/ioctl.h>
 #include <sys/wait.h>
 #include "exec_pty.c"
@@ -76,20 +81,45 @@ observe_size(unsigned int rows, unsigned int cols, const char **errstr)
     return 1;
 }
 
+#ifdef __APPLE__
+/* Darwin has no sigtimedwait. Observe the sender while unblocking the
+ * pending notification, then reblock it before the next size change. */
+static volatile sig_atomic_t resize_sender, resize_count;
+
+static void
+on_resize(int signo, siginfo_t *info, void *context)
+{
+    (void)context;
+    if (signo == SIGWINCH) {
+        resize_sender = info->si_pid;
+        resize_count++;
+    }
+}
+#endif
+
 static void
 check_resize(int slave, struct exec_closure *ec)
 {
     struct io_plugin io = { .version = SUDO_API_VERSION, .change_winsize = observe_size };
     struct plugin_container observer = { .u.io = &io, .debug_instance = SUDO_DEBUG_INSTANCE_INITIALIZER };
-    const struct timespec now = { 0, 0 };
     sigset_t signals, saved, mask;
+#ifdef __APPLE__
+    struct sigaction action = { .sa_sigaction = on_resize, .sa_flags = SA_SIGINFO }, previous;
+    sigset_t pending;
+#else
+    const struct timespec now = { 0, 0 };
     siginfo_t info;
+#endif
     struct winsize actual;
 
     /* No controlling tty until after the explicit SIGWINCH checks. */
     ec->cmnd_pid = getpgrp();
     CHECK(ec->cmnd_pid > 1 && ec->cmnd_pid == getpid() && getsid(0) == getpid());
+#ifdef __APPLE__
+    CHECK(sigemptyset(&action.sa_mask) == 0 && sigaction(SIGWINCH, &action, &previous) == 0);
+#else
     CHECK(signal(SIGWINCH, SIG_DFL) != SIG_ERR);
+#endif
     CHECK(sigemptyset(&signals) == 0 && sigaddset(&signals, SIGWINCH) == 0);
     CHECK(sigprocmask(SIG_BLOCK, &signals, &saved) == 0);
     init_ttyblock();
@@ -101,23 +131,37 @@ check_resize(int slave, struct exec_closure *ec)
         CHECK(changes == i && ec->rows == requested.ws_row && ec->cols == requested.ws_col);
         CHECK(ioctl(slave, TIOCGWINSZ, &actual) == 0);
         CHECK(memcmp(&actual, &requested, sizeof(actual)) == 0);
+#ifdef __APPLE__
+        CHECK(sigpending(&pending) == 0 && sigismember(&pending, SIGWINCH) == 1);
+        CHECK(sigprocmask(SIG_UNBLOCK, &signals, NULL) == 0);
+        CHECK(sigprocmask(SIG_BLOCK, &signals, NULL) == 0);
+        CHECK(resize_count == (sig_atomic_t)i && resize_sender == getpid());
+#else
         CHECK(sigtimedwait(&signals, &info, &now) == SIGWINCH && info.si_pid == getpid());
+#endif
         CHECK(sigprocmask(SIG_BLOCK, NULL, &mask) == 0);
         CHECK(sigismember(&mask, SIGTTOU) == sigismember(&saved, SIGTTOU));
         /* A redundant sync must not notify the observer or signal again. */
         sync_ttysize(ec);
         CHECK(changes == i);
+#ifdef __APPLE__
+        CHECK(sigpending(&pending) == 0 && sigismember(&pending, SIGWINCH) == 0);
+#else
         CHECK(sigtimedwait(&signals, NULL, &now) == -1 && errno == EAGAIN);
+#endif
         requested.ws_col++;
     }
     TAILQ_REMOVE(&io_plugins, &observer, entries);
+#ifdef __APPLE__
+    CHECK(sigaction(SIGWINCH, &previous, NULL) == 0);
+#endif
     CHECK(sigprocmask(SIG_SETMASK, &saved, NULL) == 0);
     ec->cmnd_pid = -1;
 }
 
 enum { PAGE_BYTES = 4096 };
 static unsigned char payload[sizeof(((struct io_buffer *)0)->buf) + 2 * PAGE_BYTES];
-static unsigned char marker[PAGE_BYTES];
+
 static size_t seen;
 static const unsigned char input[] = { 0x7f, 0xff };
 static size_t consumed;
@@ -147,6 +191,9 @@ step(struct io_buffer *iob)
     CHECK(sudo_ev_loop(iob->ec->evbase, SUDO_EVLOOP_ONCE) == 0);
     CHECK(iob->ec->cstat->type == CMD_INVALID);
 }
+
+#ifndef __APPLE__
+static unsigned char marker[PAGE_BYTES];
 
 static void
 feed(int writer, struct io_buffer *iob, size_t end)
@@ -221,6 +268,7 @@ check_backpressure(int slave, int master, int out[2], struct io_buffer *iob)
     puts("PASS Darling returned EAGAIN then PTY EOF and sudo drained pending output");
 #endif
 }
+#endif
 
 /* Wait for the line discipline before asking sudo to service both directions. */
 static void
@@ -400,6 +448,9 @@ run_relay(bool user_tty)
     int saved_flags = 0, alias = -1;
     struct termios term, saved;
 
+#ifdef __APPLE__
+    CHECK(user_tty); /* Fixed pipe capacity is a Linux-only test. */
+#endif
     seen = 0;
     CHECK(openpty(&master, &slave, NULL, NULL, NULL) == 0);
     CHECK(tcgetattr(slave, &term) == 0);
@@ -414,9 +465,12 @@ run_relay(bool user_tty)
         alias = dup(out[1]);
         CHECK(alias != -1 && fcntl(alias, F_SETFD, FD_CLOEXEC) == 0);
         CHECK(tcgetattr(out[1], &saved) == 0 && (saved.c_lflag & ICANON));
-    } else {
+    }
+#ifndef __APPLE__
+    else {
         CHECK(pipe(out) == 0 && fcntl(out[1], F_SETPIPE_SZ, PAGE_BYTES) == PAGE_BYTES);
     }
+#endif
     io_fds[SFD_LEADER] = master;
     io_fds[SFD_USERTTY] = user_tty ? out[1] : -1;
     ec.evbase = sudo_ev_base_alloc();
@@ -438,10 +492,13 @@ run_relay(bool user_tty)
         CHECK(term.c_lflag == saved.c_lflag && term.c_cflag == saved.c_cflag);
         CHECK(memcmp(term.c_cc, saved.c_cc, sizeof(term.c_cc)) == 0);
         CHECK(close(out[1]) == 0);
-    } else {
+    }
+#ifndef __APPLE__
+    else {
         check_backpressure(slave, master, out, iob);
         free_io_bufs();
     }
+#endif
     CHECK(close(out[0]) == 0);
     sudo_ev_base_free(ec.evbase);
 }
@@ -457,6 +514,7 @@ wait_for_relay(pid_t child)
     CHECK(result == child && WIFEXITED(status) && WEXITSTATUS(status) == 0);
 }
 
+#ifndef __APPLE__
 /* A pipeline reader exits while sudo still has a page queued for stdout. */
 static void
 check_broken_output(void (*initial)(int))
@@ -520,18 +578,21 @@ check_broken_output(void (*initial)(int))
     CHECK(sigaction(SIGPIPE, NULL, &sa) == 0 && sa.sa_handler == initial);
     _exit(0);
 }
+#endif
 
 int
 main(void)
 {
     alarm(5);
-    memset(marker, 0xa5, sizeof(marker));
     for (size_t i = 0; i < sizeof(payload); i++)
         payload[i] = (unsigned char)(i * 31 + i / PAGE_BYTES);
+#ifndef __APPLE__
+    memset(marker, 0xa5, sizeof(marker));
     run_relay(false);
     check_broken_output(SIG_DFL);
     check_broken_output(SIG_IGN);
     puts("PASS sudo retired both relay events after partial stdout and restored SIGPIPE");
+#endif
     /* Give the relay its own session for SIGWINCH and foreground cleanup.
        Closing the private controlling terminal can generate SIGHUP. */
     pid_t child = fork();

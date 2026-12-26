@@ -197,14 +197,15 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
                 --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
                 bash "$recipe/build-system-layout.sh" >>"$work/build.log" 2>&1
             cmp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
-            # Compile the upstream monitor callbacks with the inspected system
-            # configuration. Keep the signed probe outside the delivery stage.
-            "$recipe/darling-clang" -O1 -fvisibility=hidden -Wno-deprecated-declarations \
-                -I"$SUDO_SRC/include" -I"$BUILD_DIR" -I"$BUILD_DIR/src" -I"$SUDO_SRC/src" \
-                -I"$SUDO_SRC/lib/util" -I"$BUILD_DIR/libressl/include" -DZLIB_CONST -D_FORTIFY_SOURCE=2 \
-                "$recipe/event-monitor.c" -Wl,-dead_strip -Wl,-syslibroot,"$DARLING_ROOT" \
-                -L"$STAGE_DIR/usr/libexec/sudo" -lsudo_util -lutil -o "$work/event-monitor"
-            "$SIGNER" "$work/event-monitor"
+            # Use sudo's inspected configuration without installing either probe.
+            for probe in event-monitor event-relay; do
+                "$recipe/darling-clang" -O1 -fvisibility=hidden -Wno-deprecated-declarations \
+                    -I"$SUDO_SRC/include" -I"$BUILD_DIR" -I"$BUILD_DIR/src" -I"$SUDO_SRC/src" \
+                    -I"$SUDO_SRC/lib/util" -I"$BUILD_DIR/libressl/include" -DZLIB_CONST -D_FORTIFY_SOURCE=2 \
+                    "$recipe/$probe.c" -Wl,-dead_strip -Wl,-syslibroot,"$DARLING_ROOT" \
+                    -L"$STAGE_DIR/usr/libexec/sudo" -lsudo_util -lutil -o "$work/$probe"
+                "$SIGNER" "$work/$probe"
+            done
             sha256sum "$work/logs/delivery-inventory.json" "$work/logs/delivery-files.json"
         )
     fi

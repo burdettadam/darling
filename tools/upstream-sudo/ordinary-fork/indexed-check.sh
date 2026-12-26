@@ -126,6 +126,11 @@ check_phase() {
     # This checks ordinary exec return and retry, not managed cancellation.
     if [ "$phase" = verify ]; then
         cmp /trial/event-monitor "$DPREFIX/opt/event-monitor"
+        cmp /trial/event-relay "$DPREFIX/opt/event-relay"
+        # Require both PTY observations before reporting the monitor result.
+        relay=$(guest /opt/event-relay) || { printf '%s\n' "$relay" >&2; exit 1; }
+        test "$relay" = 'PASS sudo PTY relay restored the terminal across background and foreground resumes
+PASS sudo PTY relay resized, exchanged input and output, and preserved the next line on cleanup'
         guest /opt/event-monitor
     fi
     # Exercise the system build and its relative alias without replacing the shim.

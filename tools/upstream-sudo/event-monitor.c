@@ -382,10 +382,11 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
         close(channel[1]);
         close(errors[0]);
         if (scenario == IGNORE_TTIN || scenario == IGNORE_TTOU) {
-            /* Give the replacement a known pair regardless of the shell. */
+            /* Check all three job-control stops across the same two execs. */
             bool input = scenario == IGNORE_TTIN;
             if (signal(SIGTTIN, input ? SIG_IGN : SIG_DFL) == SIG_ERR ||
-                signal(SIGTTOU, input ? SIG_DFL : SIG_IGN) == SIG_ERR)
+                signal(SIGTTOU, input ? SIG_DFL : SIG_IGN) == SIG_ERR ||
+                signal(SIGTSTP, input ? SIG_IGN : SIG_DFL) == SIG_ERR)
                 _exit(8);
             args[1] = input ? "--ignore-ttin" : "--ignore-ttou";
         }
@@ -573,10 +574,12 @@ main(int argc, char **argv)
     }
     if (argc == 2 && (strcmp(argv[1], "--ignore-ttin") == 0 ||
                      strcmp(argv[1], "--ignore-ttou") == 0)) {
-        struct sigaction in, out;
+        struct sigaction in, out, stop;
         bool input = strcmp(argv[1], "--ignore-ttin") == 0;
         CHECK(sigaction(SIGTTIN, NULL, &in) == 0);
         CHECK(sigaction(SIGTTOU, NULL, &out) == 0);
+        CHECK(sigaction(SIGTSTP, NULL, &stop) == 0);
+        CHECK(stop.sa_handler == (input ? SIG_IGN : SIG_DFL));
         CHECK(in.sa_handler == (input ? SIG_IGN : SIG_DFL));
         CHECK(out.sa_handler == (input ? SIG_DFL : SIG_IGN));
         return 37;
