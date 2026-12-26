@@ -324,3 +324,15 @@ The indexed startup selector also accepts pushes to work/sudo-exec-transaction.
 Removing that one branch alternative restores the previous script byte for
 byte. The fixture, expected IDs, transition rules and pass criteria are
 unchanged. This temporary qualification profile carries no guest result.
+
+## Execution-policy ABI review, 25 December 2026
+
+The bound Server header at 86287bbc used an unfixed C++ enumeration for
+the execution credential policy. The reviewed header at 6a7efb2d uses
+`uint32_t` in C++ and asserts the same storage size in C. This keeps an
+unknown value representable until admission rejects it, including when
+compiled with UndefinedBehaviorSanitizer.
+
+The policy values, paired-ID transition rules, fixture and guest acceptance
+criteria are unchanged. This refresh applies only to the Server header and
+this review. It establishes development eligibility only.

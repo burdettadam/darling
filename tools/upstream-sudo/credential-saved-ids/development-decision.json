@@ -8,7 +8,7 @@
   "bound_sources": {
     "tools/upstream-sudo/contracts/run-contract.sh": "2dbf0dd4a8448b28b13e6c0e75277c069f036d731186a069f32466ae901c7415",
     "tools/upstream-sudo/credential-entry-metadata.py": "7783a2a84a0fd1054bc9e53de8f93e52eec0d9d8f5ad515669a52f30669b560f",
-    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "29b2f528d7440702a014eb0179ff154f18c7b52d64242256210ea11f3c7a7ada",
+    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "c9077534b8301c1c2e0ca13d419ddb4f1cbea231755cac6db7b0472f31699bfc",
     "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194",
     "tools/upstream-sudo/credential-saved-ids/README.md": "f88ca962054e5b6a16b99dcb3e570fbf6011ec03f03a27d69e724e8359e8124d",
     "tools/upstream-sudo/credential-saved-ids/credential-saved-ids.c": "1d6dd606ebc9dcfe26818a4a04c64f53f8548809fbacd9ef35fce38398d7fcbe",
@@ -20,7 +20,7 @@
   },
   "component_bound_sources": {
     "src/external/darlingserver": {
-      "duct-tape/include/darlingserver/duct-tape/credentials.h": "56e26c67395d63d6ed03dd131af619adfc3015f89a783206ac93d8732676917c",
+      "duct-tape/include/darlingserver/duct-tape/credentials.h": "acdf31c8fc3f7a10e66bbd6c92355dadf88302257c6679b6384b847fadd12b52",
       "duct-tape/src/credential-transition.h": "31739a294d277eb01580143ccd054990cada4f09a8249ef6cd45a886e8934ec3",
       "duct-tape/src/task-credentials.c": "144b20384affbb1f47242a7e72fc96c443cc057775536ab425b72d92cdaf50b1",
       "include/darlingserver/rpc-supplement.h": "1e28c438957088b01fdfa5ca8da47488254f3dd3a10d565962a18ff42abcfb74",
