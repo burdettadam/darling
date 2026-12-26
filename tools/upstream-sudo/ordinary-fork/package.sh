@@ -211,15 +211,49 @@ fi
 
 object=org.darling.project.cli-install
 sudo_id=org.darling.project.sudo-ordinary
+prefix=/trial/home/prefix
+case "${2-}" in
+    '') test "$#" = 1 || exit 64 ;;
+    object)
+        # The indexed guest already has a signed sudo installation. Exercise
+        # the developer package independently, without installing over it.
+        test "$#" = 3 || exit 64
+        case "$phase" in prepare|verify) ;; *) exit 64 ;; esac
+        case "$3" in /*) prefix=$3 ;; *) exit 64 ;; esac
+        ;;
+    *) exit 64 ;;
+esac
+link_object() (
+    test "$(/usr/bin/xcrun --find ld)" = /Library/Developer/DarlingCLT/usr/bin/ld
+    # The installed ld is native. Check its view of the installed object.
+    input="$prefix$d/target/program.o"
+    /usr/bin/cmp "$d/target/program.o" "/Volumes/SystemRoot$input"
+    for mode in automatic explicit; do
+        set --
+        if [ "$mode" = explicit ]; then set -- -syslibroot "$prefix"; fi
+        out=/trial/home/program-$mode
+        echo "package: link with $mode sysroot"
+        /usr/bin/xcrun ld -arch x86_64 -platform_version macos 10.15 10.15 "$@" \
+            -o "$out" -lSystem "$input"
+        "/Volumes/SystemRoot$out" "$mode"
+    done
+)
 if [ "$phase" = prepare ]; then
-    mkdir "$d" "$d/$object" "$d/$object/root" "$d/$sudo_id"
+    mkdir "$d" "$d/$object" "$d/$object/root"
     /bin/cp /Volumes/SystemRoot/trial/program.o "$d/$object/root/program.o"
-    /bin/cp -R /Volumes/SystemRoot/trial/sudo-upstream "$d/$sudo_id/root"
+    if [ "${2-}" != object ]; then
+        mkdir "$d/$sudo_id"
+        /bin/cp -R /Volumes/SystemRoot/trial/sudo-upstream "$d/$sudo_id/root"
+    fi
 fi
 case "$phase" in
     prepare|verify) install_payload "$object" "$d/target" 1 program.o ;;
 esac
 /usr/bin/cmp /Volumes/SystemRoot/trial/program.o "$d/target/program.o"
+if [ "${2-}" = object ]; then
+    if [ "$phase" = verify ]; then link_object; fi
+    exit 0
+fi
 install_payload "$sudo_id" /opt/sudo-upstream 18 \
     bin bin/sudo bin/sudoedit bin/cvtsudoers bin/sudoreplay \
     sbin sbin/visudo sbin/sudo_logsrvd sbin/sudo_sendlog \
@@ -244,15 +278,5 @@ if [ "$phase" = remove ]; then
 fi
 echo "FORK_PACKAGE_$1"
 if [ "$1" = verify ]; then
-    test "$(/usr/bin/xcrun --find ld)" = /Library/Developer/DarlingCLT/usr/bin/ld
-    # The installed ld is a native tool. Pass paths in its Linux VM namespace.
-    for mode in automatic explicit; do
-        set --
-        if [ "$mode" = explicit ]; then set -- -syslibroot /trial/home/prefix; fi
-        out=/trial/home/program-$mode
-        echo "package: link with $mode sysroot"
-        /usr/bin/xcrun ld -arch x86_64 -platform_version macos 10.15 10.15 "$@" \
-            -o "$out" -lSystem "/trial/home/prefix$d/target/program.o"
-        "/Volumes/SystemRoot$out" "$mode"
-    done
+    link_object
 fi

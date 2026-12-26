@@ -47,6 +47,18 @@ restart it checks the installed bytes and pkgutil receipt. It then uses
 the installed xcrun and ld with automatic and explicit sysroots and runs
 both outputs as the ordinary user. Compilation takes place on the build host.
 
+For disposable prefixes that already contain signed sudo images, use the
+ordinary harness to pass the absolute Linux prefix into the guest.
+
+```sh
+guest /bin/sh /Volumes/SystemRoot/trial/package.sh prepare object "$DPREFIX"
+# After restarting the same prefix
+guest /bin/sh /Volumes/SystemRoot/trial/package.sh verify object "$DPREFIX"
+```
+
+This exercises only the object package, receipt and linker. It cannot
+satisfy the full sudo package checks.
+
 A separate ordinary PAM caller uses the staged sudo service and a real PTY.
 An observer process reads the live utmpx record without disturbing the
 session module's stream. The caller must close the session, verify retirement

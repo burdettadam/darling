@@ -194,6 +194,34 @@ exit "$RESULT"
             (package / 'bin/sudo').rename(package / 'bin/other')
             check([dict(images[0], path='opt/sudo-upstream/bin/other'), *images[1:]])
 
+    def test_object_package_is_independent_of_sudo(self):
+        # Exercise dispatch without running a guest installer on the host.
+        source = (HERE / 'package.sh').read_text()
+        source = source[:source.index('install_payload() (')] + """
+install_payload() { echo "$1"; }
+""" + source[source.index('object=org.darling.project.cli-install'):]
+        source = source[:source.index('link_object() (')] + """
+link_object() { echo "$prefix"; }
+""" + source[source.index('\n)', source.index('link_object() (')) + 2:]
+        source = source.replace('/usr/bin/cmp ', 'true ')
+
+        def run(*args):
+            return subprocess.run(['/bin/sh', '-c', source, 'package', *args],
+                                  text=True, capture_output=True)
+
+        prefix = '/guest with spaces'
+        result = run('verify', 'object', prefix)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ['org.darling.project.cli-install', prefix])
+        result = run('verify')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), [
+            'org.darling.project.cli-install', 'org.darling.project.sudo-ordinary',
+            'FORK_PACKAGE_verify', '/trial/home/prefix'])
+        for args in [('remove', 'object', prefix), ('verify', 'object'),
+                     ('verify', 'object', 'relative'), ('verify', 'unknown')]:
+            self.assertEqual(run(*args).returncode, 64)
+
     def test_package_prefix_preserves_existing_inputs(self):
         source = (HERE / 'check.sh').read_text()
         start = source.index('prepare_package_prefix() (')
