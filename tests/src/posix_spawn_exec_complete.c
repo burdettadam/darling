@@ -44,11 +44,17 @@ struct test_uniqidentifierinfo {
 	uint64_t p_reserve4;
 };
 
+static int own_audit_token(audit_token_t* token)
+{
+	mach_msg_type_number_t count = TASK_AUDIT_TOKEN_COUNT;
+	return task_info(mach_task_self(), TASK_AUDIT_TOKEN, (task_info_t)token, &count) == KERN_SUCCESS &&
+		count == TASK_AUDIT_TOKEN_COUNT;
+}
+
 static int own_version(void)
 {
 	audit_token_t token;
-	mach_msg_type_number_t count = TASK_AUDIT_TOKEN_COUNT;
-	if (task_info(mach_task_self(), TASK_AUDIT_TOKEN, (task_info_t)&token, &count) != KERN_SUCCESS)
+	if (!own_audit_token(&token))
 		return -1;
 	// val[7] holds the PID version (audit_token_to_pidversion() in libbsm)
 	return (int)token.val[7];
@@ -161,17 +167,36 @@ static int returning_exec(const char* self, int fd)
 	payload[limit + 1] = 0;
 	char* args[] = { (char*)self, "oversized", payload, NULL };
 	pid_t pid = getpid();
-	int version = own_version();
+	// The audit token includes the real and effective IDs and PID version.
+	// Supplementary groups and the set-id flag are separate Darwin state.
+	audit_token_t before, after;
+	// macOS may return more than NGROUPS_MAX groups. Query the actual
+	// count first, as callers such as sudo do.
+	int count = getgroups(0, NULL);
+	int tainted = issetugid();
+	gid_t* groups = count > 0 ? calloc((size_t)count, sizeof(*groups)) : NULL;
+	gid_t* current = count > 0 ? calloc((size_t)count, sizeof(*current)) : NULL;
+	int status = 6;
+	if (count < 0 || (count && (!groups || !current)) || getgroups(count, groups) != count ||
+		!own_audit_token(&before) || (int)before.val[7] < 0)
+		goto out;
 	int result = execve(self, args, environ);
 	int error = errno;
-	free(payload);
 	if (result != -1 || error != E2BIG)
-		return 3;
-	if (getpid() != pid || version < 0 || own_version() != version)
-		return 4;
-	if (fcntl(fd, F_GETFD) != FD_CLOEXEC)
-		return 5;
-	return 0;
+		status = 3;
+	else if (getpid() != pid || !own_audit_token(&after) || memcmp(before.val, after.val, sizeof(before.val)) ||
+		issetugid() != tainted || getgroups(0, NULL) != count || getgroups(count, current) != count ||
+		(count && memcmp(groups, current, (size_t)count * sizeof(*groups))))
+		status = 4;
+	else if (fcntl(fd, F_GETFD) != FD_CLOEXEC)
+		status = 5;
+	else
+		status = 0;
+out:
+	free(current);
+	free(groups);
+	free(payload);
+	return status;
 }
 
 // Transfer a send right to a private child receive port. The registered
