@@ -20,6 +20,7 @@
 #include <darlingserver/system-config.hpp>
 #include <darlingserver/config.hpp>
 #include <darlingserver/retained-image-memory.hpp>
+#include <darlingserver/supervisor-channel.hpp>
 #include <darlingserver/duct-tape.h>
 extern "C" {
 #include <darlingserver/duct-tape/hooks.internal.h>
@@ -1597,7 +1598,7 @@ int main(int argc, char** argv) {
             require(!errno && end && !*end && descriptor > 2 && descriptor <= INT32_MAX &&
                 std::to_string(descriptor) == memoryCarrier, "canonical initial memory owner descriptor");
             memoryChannel = FD(static_cast<int>(descriptor));
-            okay(InitialImageMemoryCapture::prepareChannel(memoryChannel.fd(), memorySupervisor),
+            okay(SupervisorTransport::prepareChannel(memoryChannel.fd(), memorySupervisor),
                 "prepare exact one-shot supervisor channel before clone");
             require(unsetenv("DARLING_INITIAL_MEMORY_OWNER_FD") == 0, "consume native-only channel carrier");
         } else {
@@ -1619,7 +1620,7 @@ int main(int argc, char** argv) {
                 fstat(replacementMemoryChannel.fd(), &replacementIdentity) == 0 &&
                 (initialIdentity.st_dev != replacementIdentity.st_dev || initialIdentity.st_ino != replacementIdentity.st_ino),
                 "replacement capture uses a separate supervisor channel");
-            okay(InitialImageMemoryCapture::prepareChannel(replacementMemoryChannel.fd(), memorySupervisor),
+            okay(SupervisorTransport::prepareChannel(replacementMemoryChannel.fd(), memorySupervisor),
                 "prepare exact replacement supervisor channel before clone");
             require(unsetenv("DARLING_REPLACEMENT_MEMORY_OWNER_FD") == 0,
                 "consume native-only replacement channel carrier");
