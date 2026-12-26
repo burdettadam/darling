@@ -36,7 +36,7 @@ if [[ $2 == fork ]]; then
     install -Dm644 "$app/etc/sudo.conf" trial/sudo-upstream/etc/sudo.conf
     install -Dm644 "$app/etc/sudoers" trial/sudo-upstream/etc/sudoers
     install -m755 ../mach-{ipc-contract,portsets,ool-descriptors} trial/
-    install -m755 ../testsudoers ../getgids ../closefrom_test ../proc-info-listfds ../check_starttime ../proc-start-cpu-time ../posix-spawn-exec-complete ../mincore-unaligned ../check_ttyname ../account-contract trial/
+    install -m755 ../testsudoers ../getgids ../closefrom_test ../open_parent_dir_test ../proc-info-listfds ../check_starttime ../proc-start-cpu-time ../posix-spawn-exec-complete ../mincore-unaligned ../check_ttyname ../account-contract trial/
     install -m755 ../fcntl-ofd-locks ../file-identity ../attributes ../guest-groups ../native-credentials ../ownership ../account ../pam-tty ../command-probe trial/
     install -Dm644 ../pam-stage/etc/pam.d/sudo trial/sudo-upstream/etc/pam.d/sudo
     install -m755 "$here/ordinary-editor.sh" trial/
@@ -47,7 +47,7 @@ if [[ $2 == fork ]]; then
     sha256sum usr/bin/script >>trial/expected.sha256
     sha256sum usr/libexec/darling/{usr/bin/{installer,mkbom},Library/Developer/DarlingCLT/usr/bin/{ld,xcrun}} \
         trial/program.o >>trial/expected.sha256
-    sha256sum trial/testsudoers trial/getgids trial/closefrom_test trial/proc-info-listfds trial/check_starttime trial/proc-start-cpu-time trial/posix-spawn-exec-complete trial/mincore-unaligned trial/check_ttyname trial/account-contract trial/mach-{ipc-contract,portsets,ool-descriptors} >>trial/expected.sha256
+    sha256sum trial/testsudoers trial/getgids trial/closefrom_test trial/open_parent_dir_test trial/proc-info-listfds trial/check_starttime trial/proc-start-cpu-time trial/posix-spawn-exec-complete trial/mincore-unaligned trial/check_ttyname trial/account-contract trial/mach-{ipc-contract,portsets,ool-descriptors} >>trial/expected.sha256
     sha256sum trial/fcntl-ofd-locks trial/file-identity trial/attributes trial/guest-groups trial/native-credentials >>trial/expected.sha256
     sha256sum trial/command-probe trial/ownership trial/account trial/pam-tty trial/sudo-upstream/{bin/sudo,bin/cvtsudoers,bin/sudoreplay,sbin/visudo,sbin/sudo_logsrvd,sbin/sudo_sendlog,etc/sudoers,etc/sudo.conf,etc/pam.d/sudo,libexec/sudo/libsudo_util.0.dylib,libexec/sudo/sudoers.so} >>trial/expected.sha256
     sha256sum trial/sudo-upstream/libexec/sudo/{audit_json,group_file,system_group,sudo_intercept,sudo_noexec}.so >>trial/expected.sha256

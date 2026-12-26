@@ -53,14 +53,26 @@ mkdir "$out"
     /usr/bin/cmp /opt/sudo-upstream/etc/sudo.conf xar-output/sudo.conf
 )
 echo FORK_XAR_CONFIG_ROUNDTRIP
-run_regression() (
+check_regression() (
     name=$1 expected=$2
     if ! "/Volumes/SystemRoot/trial/$name" >"$out/$name" 2>&1 ||
         [ "$(cat "$out/$name")" != "$expected" ]; then
         cat "$out/$name" >&2
         exit 1
     fi
-    echo "FORK_${3}_$name"
+)
+run_regression() (
+    check_regression "$1" "$2"
+    echo "FORK_${3}_$1"
+)
+# sudoers timestamp directories use sudo_open_parent_dir. The upstream
+# regression creates relative paths, so confine it to an empty guest directory.
+(
+    mkdir "$out/parents"
+    cd "$out/parents"
+    check_regression open_parent_dir_test 'open_parent_dir_test: 9 tests run, 0 errors, 100% success rate'
+    cd "$out"
+    rmdir parents
 )
 # Check sparse descriptor enumeration independently of sudo's fallback loop.
 run_regression proc-info-listfds 'PASS: sparse descriptor list and alias flags' DESCRIPTOR
