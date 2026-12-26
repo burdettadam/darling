@@ -131,6 +131,8 @@ check_phase() {
         relay=$(guest /opt/event-relay) || { printf '%s\n' "$relay" >&2; exit 1; }
         test "$relay" = 'PASS sudo PTY relay restored the terminal across background and foreground resumes
 PASS sudo PTY relay resized, exchanged input and output, and preserved the next line on cleanup'
+        cmp /trial/event-nopty "$DPREFIX/opt/event-nopty"
+        guest /opt/event-nopty
         guest /opt/event-monitor
     fi
     # Exercise the system build and its relative alias without replacing the shim.

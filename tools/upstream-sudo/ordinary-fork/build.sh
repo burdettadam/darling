@@ -197,12 +197,16 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
                 --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
                 bash "$recipe/build-system-layout.sh" >>"$work/build.log" 2>&1
             cmp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
-            # Use sudo's inspected configuration without installing either probe.
-            for probe in event-monitor event-relay; do
+            # Use sudo's inspected configuration without installing test programs.
+            for probe in event-monitor event-relay event-nopty; do
+                objects=()
+                if [[ $probe == event-nopty ]]; then
+                    objects=("$BUILD_DIR/src/exec.o" "$BUILD_DIR/src/suspend_parent.o")
+                fi
                 "$recipe/darling-clang" -O1 -fvisibility=hidden -Wno-deprecated-declarations \
                     -I"$SUDO_SRC/include" -I"$BUILD_DIR" -I"$BUILD_DIR/src" -I"$SUDO_SRC/src" \
                     -I"$SUDO_SRC/lib/util" -I"$BUILD_DIR/libressl/include" -DZLIB_CONST -D_FORTIFY_SOURCE=2 \
-                    "$recipe/$probe.c" -Wl,-dead_strip -Wl,-syslibroot,"$DARLING_ROOT" \
+                    "$recipe/$probe.c" "${objects[@]}" -Wl,-dead_strip -Wl,-syslibroot,"$DARLING_ROOT" \
                     -L"$STAGE_DIR/usr/libexec/sudo" -lsudo_util -lutil -o "$work/$probe"
                 "$SIGNER" "$work/$probe"
             done
