@@ -45,7 +45,7 @@ static void setup_space(struct load_results* lr, bool is_64_bit)
 }
 
 // A dynamic linker named by the image is loaded by the same function, as mldr's load() does for an i386 image.
-void load32(int fd, bool expect_dylinker, struct load_results* lr);
+void load32(int fd, off_t fat_offset, bool expect_dylinker, struct load_results* lr);
 static void load(const char* path, cpu_type_t cpu, bool expect_dylinker, char** argv, struct load_results* lr)
 {
 	(void) cpu; (void) argv;
@@ -54,7 +54,7 @@ static void load(const char* path, cpu_type_t cpu, bool expect_dylinker, char** 
 		fprintf(stderr, "Cannot open %s: %s\n", path, strerror(errno));
 		exit(1);
 	}
-	load32(fd, expect_dylinker, lr);
+	load32(fd, 0, expect_dylinker, lr);
 	close(fd);
 }
 

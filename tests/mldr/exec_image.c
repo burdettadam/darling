@@ -77,10 +77,17 @@ static int controlled_close(int fd) {
     if (fd == tracked_source) ++source_closes;
     return close(fd);
 }
+#if MLDR_EXPLICIT_SLICE
+static ssize_t controlled_pread(int fd, void* buffer, size_t capacity, off_t offset) {
+    if (read_error) { errno = read_error; return -1; }
+    return pread(fd, buffer, capacity, offset);
+}
+#else
 static ssize_t controlled_read(int fd, void* buffer, size_t capacity) {
     if (read_error) { errno = read_error; return -1; }
     return read(fd, buffer, capacity);
 }
+#endif
 
 int dserver_rpc_cs_get_state(int32_t pid, void* output, uint64_t size) {
     require(pid == 0 && size == sizeof(dserver_cs_state_t), "code-signing state boundary");
@@ -135,7 +142,14 @@ static void require_i386_in_process(void) { }
 static void reexec32(char** argv) { (void)argv; ++retry_calls; longjmp(outcome, 3); }
 #endif
 
-static void load64(int fd, bool dylinker, struct load_results* lr) {
+#if MLDR_EXPLICIT_SLICE
+#define SLICE_PARAM off_t offset,
+#define SLICE_ARG offset,
+#else
+#define SLICE_PARAM
+#define SLICE_ARG
+#endif
+static void load64(int fd, SLICE_PARAM bool dylinker, struct load_results* lr) {
     if (dylinker) {
         ++dyld_calls;
         dyld_seen = fd != expected_source && fcntl(expected_source, F_GETFD) >= 0 &&
@@ -143,7 +157,11 @@ static void load64(int fd, bool dylinker, struct load_results* lr) {
         return;
     }
     ++main_calls;
+#if MLDR_EXPLICIT_SLICE
+    selected_offset = offset;
+#else
     selected_offset = lseek(fd, 0, SEEK_CUR);
+#endif
     source_seen = fd == expected_source && pread(fd, source_bytes, sizeof(source_bytes), selected_offset + 4) == sizeof(source_bytes);
     mapping_fd = use_gate ? code_signing_gate(fd, (uint64_t)selected_offset, lr) : fd;
     if (change_after_gate)
@@ -158,15 +176,20 @@ static void load64(int fd, bool dylinker, struct load_results* lr) {
     }
 }
 #if MLDR_HAS_EXTERNAL_EMULATOR
-static void load32(int fd, bool dylinker, struct load_results* lr) { load64(fd, dylinker, lr); }
+static void load32(int fd, SLICE_PARAM bool dylinker, struct load_results* lr) { load64(fd, SLICE_ARG dylinker, lr); }
 #endif
 
 #define exit controlled_exit
 #define abort() controlled_exit(134)
 #define open controlled_open
 #define close controlled_close
+#if MLDR_EXPLICIT_SLICE
+#define pread controlled_pread
+#else
 #define read controlled_read
+#endif
 #include "image-load.inc"
+#undef pread
 #undef read
 #undef close
 #undef open
@@ -221,8 +244,16 @@ static void ordinary_handoff(void) {
     reset(); int fd = thin_image(source_path, "orig", MH_MAGIC_64, NULL);
     struct load_results lr; bind_image(&lr, fd);
     require(lseek(fd, 256, SEEK_SET) == 256, "classification leaves a nonzero offset");
+#if MLDR_EXPLICIT_SLICE
+    int alias = dup(fd);
+    require(alias >= 0, "duplicate source");
+#endif
     CHECK(invoke(&lr, false) == 0 && main_calls == 1 && source_seen && !memcmp(source_bytes, "orig", 4),
-          "actual loader consumes the original source after normalizing its classification offset");
+          "actual loader consumes the original source at the start of the thin image");
+#if MLDR_EXPLICIT_SLICE
+    CHECK(lseek(alias, 0, SEEK_CUR) == 256, "loading preserves the shared source position");
+    close(alias);
+#endif
     CHECK(path_opens == 0 && selected_offset == 0, "bound thin-image loading never opens the diagnostic pathname");
     CHECK(source_closes == 1 && fcntl(fd, F_GETFD) < 0 && errno == EBADF,
           "successful outer load closes its original source exactly once");

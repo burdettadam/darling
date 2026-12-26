@@ -337,6 +337,7 @@ def main():
                         str(work / 'rpc.c'), 'darlingserver/rpc.h'], check=True)
         command = shlex.split(args.cc) + ['-std=gnu11', '-g', '-O1', '-Wall', '-Wextra', '-Werror',
                    '-pthread', '-I' + str(work), '-I' + str(staged), '-I' + str(server / 'include'),
+                   '-DMLDR_EXPLICIT_SLICE=' + ('1' if 'load64(int fd, off_t' in source else '0'),
                    '-DMLDR_HAS_PROTOCOL=' + ('1' if checkin else '0'),
                    '-DMLDR_HAS_STARTUP_PROTOCOL=' + ('1' if startup_protocol else '0'),
                    '-DMLDR_HAS_STARTUP_DIAGNOSTICS=' + ('1' if startup_diagnostics else '0'),

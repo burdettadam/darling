@@ -230,7 +230,7 @@ static int whole_path(uintptr_t unused)
 
 	reset_variant();
 	int fd = open_image("image.macho");
-	load32(fd, false, &lr);
+	load32(fd, 0, false, &lr);
 	if (!lr.emulated_i386 || !lr._32on64 || lr.emulated_x86_64 || lr.cputype != CPU_TYPE_X86)
 		return 1;
 	if (lr.entry_point != DATA_ENTRY || lr.mh != HEADER_ADDRESS)
@@ -361,7 +361,7 @@ static int load_exits(uintptr_t unused)
 	(void)unused;
 	struct load_results lr;
 	memset(&lr, 0, sizeof(lr));
-	load32(open_image("image.macho"), false, &lr); // exits
+	load32(open_image("image.macho"), 0, false, &lr); // exits
 	return 0;
 }
 
@@ -412,7 +412,7 @@ static int huge_arguments(uintptr_t unused)
 	reset_variant();
 	struct load_results lr;
 	memset(&lr, 0, sizeof(lr));
-	load32(open_image("image.macho"), false, &lr);
+	load32(open_image("image.macho"), 0, false, &lr);
 	const size_t size = lr.stack_map_size / 2;
 	char* big = malloc(size);
 	memset(big, 'a', size - 1);
@@ -435,7 +435,7 @@ static int empty_segment(uintptr_t unused)
 	g_v.data_size = 0;
 	struct load_results lr;
 	memset(&lr, 0, sizeof(lr));
-	load32(open_image("image.macho"), false, &lr);
+	load32(open_image("image.macho"), 0, false, &lr);
 	return lr.entry_point == DATA_ENTRY && lr.mh == HEADER_ADDRESS ? 0 : 1;
 }
 

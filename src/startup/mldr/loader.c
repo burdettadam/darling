@@ -593,7 +593,9 @@ static void mldr_rewrite_tsd_reads(int fd, off_t file_offset, bool subpage_fallb
 #   error See above
 #endif
 
-void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
+// Duplicates share a file position, even for sealed images. Keep both header
+// reads, signing and segment mappings relative to the same selected slice.
+void FUNCTION_NAME(int fd, off_t fat_offset, bool expect_dylinker, struct load_results* lr)
 {
 	struct MACH_HEADER_STRUCT header;
 	uint8_t* cmds;
@@ -602,11 +604,8 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 	uintptr_t slide = 0;
 	uintptr_t mmapSize = 0;
 	bool pie = false;
-	off_t fat_offset;
 	void* tmp_map_base = NULL;
 	const int source_fd = fd;
-
-	fat_offset = lseek(fd, 0, SEEK_CUR);
 
 	if (!expect_dylinker)
 	{
@@ -660,7 +659,7 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 		fd = code_signing_gate(fd, fat_offset, lr);
 	}
 
-	if (read(fd, &header, sizeof(header)) != sizeof(header))
+	if (pread(fd, &header, sizeof(header), fat_offset) != sizeof(header))
 	{
 		fprintf(stderr, "Cannot read the mach header.\n");
 		exit(1);

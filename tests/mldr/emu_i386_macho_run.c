@@ -58,7 +58,7 @@ int main(int argc, char** argv)
 	lr.kernfd = 77;
 	lr.lifetime_pipe = -1;
 
-	load32(fd, false, &lr);
+	load32(fd, 0, false, &lr);
 	close(fd);
 	if (!lr.emulated_i386 || !lr._32on64 || lr.entry_point == 0) {
 		fprintf(stderr, "[emu_i386_macho_run] the loader did not produce an i386 entry point\n");

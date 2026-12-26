@@ -77,6 +77,10 @@ bool __darling_arm64_rseq_cpu_offset(intptr_t* offset)
 static int code_signing_gate(int fd, uint64_t image_offset, struct load_results* lr)
 {
 	(void) image_offset; (void) lr;
+	// Model another reader moving the shared cursor during check-in.
+	int alias = dup(fd);
+	if (alias < 0 || lseek(alias, 0, SEEK_END) < 0 || close(alias) != 0)
+		abort();
 	return fd;
 }
 
@@ -291,7 +295,7 @@ static void test_executable(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	const struct mach_header_64* mh = (const struct mach_header_64*) lr.mh;
 	check(mh != NULL && mh->magic == MH_MAGIC_64 && mh->ncmds == 5, "executable: header mapped");
@@ -332,7 +336,7 @@ static void test_dylinker(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, true, &lr);
+	load64(fd, 0, true, &lr);
 
 	// The image's range ends at lr.base (slide + 2 units).
 	const uintptr_t slide = lr.base - 2 * UNIT;
@@ -393,7 +397,7 @@ static void test_unixthread(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	check(lr.mh != 0 && lr.entry_point == lr.mh + ENTRY_OFFSET, "unixthread: entry point is the slid pc");
 
@@ -409,7 +413,7 @@ static int load_dylinker_slot(uintptr_t* start, uintptr_t* end)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, true, &lr);
+	load64(fd, 0, true, &lr);
 	close(fd);
 	free(f.bytes);
 
@@ -484,7 +488,7 @@ static void test_unixthread_x86_64_guest(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	check(setup_space_saw_emulated_x86_64 && setup_space_saw_cputype == CPU_TYPE_X86_64,
 		"x86_64 unixthread: setup_space sees emulated_x86_64 and CPU_TYPE_X86_64");
@@ -508,7 +512,7 @@ static void test_dylinker_arch_mismatch(void)
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
 	lr.cputype = CPU_TYPE_X86_64;
-	load64(fd, true, &lr);
+	load64(fd, 0, true, &lr);
 	close(fd);
 	free(f.bytes);
 }
@@ -604,7 +608,7 @@ static void test_tsd_reads(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 	const uintptr_t slide = lr.mh - IMAGE_BASE;
 	const uint32_t* t = (const uint32_t*) (IMAGE_BASE + 0x1000 + slide);
 	const uint32_t* d = (const uint32_t*) (IMAGE_BASE + 0x2000 + slide);
@@ -704,7 +708,7 @@ static void test_tsd_reads_large_pread(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 	const uintptr_t slide = lr.mh - IMAGE_BASE;
 	const uint32_t* t = (const uint32_t*) (IMAGE_BASE + text_off + slide);
 
@@ -767,7 +771,7 @@ static void test_tsd_reads_large_clean(void)
 
 	int cfd = fixture_file(&clean);
 	struct load_results clr = {0};
-	load64(cfd, false, &clr);
+	load64(cfd, 0, false, &clr);
 	const uint32_t* ct = (const uint32_t*) (IMAGE_BASE + text_off + (clr.mh - IMAGE_BASE));
 	char perms[5] = {0};
 	check(ct[0] == nop && ct[65535] == nop && ct[nwords - 1] == nop &&
@@ -826,7 +830,7 @@ static void test_tsd_reads_subpage(void)
 	stext[0] = mrs_ro; stext[1] = and_not7; stext[2] = mrs_el0; stext[3] = and_low12;
 	int sfd = fixture_file(&sub);
 	struct load_results slr = {0};
-	load64(sfd, false, &slr);
+	load64(sfd, 0, false, &slr);
 	const uint32_t* st = (const uint32_t*) (IMAGE_BASE + sub_off + (slr.mh - IMAGE_BASE));
 	check(st[0] == mrs_el0 && st[1] == ldr_slot && st[2] == mrs_el0 && st[3] == ldur_cpu,
 		"tsd subpage fallback: unaligned ARM64 EXEC section rewritten cleanly");
@@ -878,7 +882,7 @@ static void test_subpage_isolated_rw(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	const uintptr_t slide = lr.mh - IMAGE_BASE;
 	uintptr_t data_page = (IMAGE_BASE + 2 * host_ps + sub_off + slide) & ~(host_ps - 1);
@@ -909,7 +913,7 @@ static void test_subpage_isolated_rx(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	const uintptr_t slide = lr.mh - IMAGE_BASE;
 	uintptr_t sub_page = (IMAGE_BASE + 2 * host_ps + sub_off + slide) & ~(host_ps - 1);
@@ -939,7 +943,7 @@ static void test_subpage_shared_rx_rw(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	const uintptr_t slide = lr.mh - (IMAGE_BASE + host_ps);
 	uintptr_t shared_page = IMAGE_BASE + host_ps + slide;
@@ -972,7 +976,7 @@ static void test_subpage_shared_rw_r(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	const uintptr_t slide = lr.mh - IMAGE_BASE;
 	uintptr_t shared_page = IMAGE_BASE + 2 * host_ps + slide;
@@ -1000,7 +1004,7 @@ static void test_subpage_unaligned_bss(void)
 
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	const uintptr_t slide = lr.mh - IMAGE_BASE;
 	uintptr_t bss_page = (IMAGE_BASE + 2 * host_ps + sub_off + slide) & ~(host_ps - 1);
@@ -1025,7 +1029,7 @@ static void test_seal_readonly_segments(void)
 	struct load_results lr = {0};
 	lr.seal_images = true;
 	recorded_seal_count = 0;
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	const uintptr_t slide = lr.mh - IMAGE_BASE;
 	check(recorded_seal_count == 1, "seal readonly: exactly 1 segment sealed");
@@ -1057,7 +1061,7 @@ static void test_seal_shared_page_with_writable_not_sealed(void)
 	struct load_results lr = {0};
 	lr.seal_images = true;
 	recorded_seal_count = 0;
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	check(recorded_seal_count == 0, "seal shared with writable: no segments sealed");
 
@@ -1082,7 +1086,7 @@ static void test_seal_contiguous_runs_differing_prot(void)
 	struct load_results lr = {0};
 	lr.seal_images = true;
 	recorded_seal_count = 0;
-	load64(fd, false, &lr);
+	load64(fd, 0, false, &lr);
 
 	const uintptr_t slide = lr.mh - (IMAGE_BASE + host_ps);
 	check(recorded_seal_count == 2, "seal contiguous differing prot: split into 2 runs");

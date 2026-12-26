@@ -157,10 +157,10 @@ int __dserver_process_lifetime_pipe_fd = -1;
 // Additionally, mldr providers access to native platforms libdl.so APIs (ELF loader).
 
 #if defined(__x86_64__) || defined(__aarch64__)
-static void load64(int fd, bool expect_dylinker, struct load_results* lr);
+static void load64(int fd, off_t fat_offset, bool expect_dylinker, struct load_results* lr);
 #endif
 static void maybe_exec_external_emulator(uint32_t cputype, char** argv);
-static void load32(int fd, bool expect_dylinker, struct load_results* lr);
+static void load32(int fd, off_t fat_offset, bool expect_dylinker, struct load_results* lr);
 #if defined(__x86_64__)
 static bool big_endian_guest_in_process(bool big_endian);
 static void require_i386_in_process(void);
@@ -441,7 +441,7 @@ void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char**
 #ifdef O_PATH
 			(flags & O_PATH) ||
 #endif
-			fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || lseek(fd, 0, SEEK_SET) != 0) {
+			fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || lseek(fd, 0, SEEK_CUR) < 0) {
 			fprintf(stderr, "mldr: invalid inherited executable descriptor\n");
 			exit(1);
 		}
@@ -476,7 +476,7 @@ static void load_from_fd(int fd, const char* path, cpu_type_t forced_arch, bool 
 	// unless a special property has been passed to sys_posix_spawn() to force the 32-bit
 	// version. See posix_spawnattr_setbinpref_np().
 
-	if (read(fd, &magic, sizeof(magic)) != sizeof(magic))
+	if (pread(fd, &magic, sizeof(magic), 0) != sizeof(magic))
 	{
 		fprintf(stderr, "Cannot read the file header of %s.\n", path);
 		exit(1);
@@ -501,8 +501,7 @@ static void load_from_fd(int fd, const char* path, cpu_type_t forced_arch, bool 
 #if defined(__x86_64__) || defined(__aarch64__)
 		if (forced_arch != 0)
 			lr->cputype = forced_arch;
-		lseek(fd, 0, SEEK_SET);
-		load64(fd, expect_dylinker, lr);
+		load64(fd, 0, expect_dylinker, lr);
 #else
 		abort();
 #endif
@@ -510,8 +509,7 @@ static void load_from_fd(int fd, const char* path, cpu_type_t forced_arch, bool 
 	else if (magic == MH_MAGIC || magic == MH_CIGAM)
 	{
 #if !__x86_64__
-		lseek(fd, 0, SEEK_SET);
-		load32(fd, expect_dylinker, lr);
+		load32(fd, 0, expect_dylinker, lr);
 #else
 		// a big-endian image (PowerPC) is not i386
 		if (!big_endian_guest_in_process(magic == MH_CIGAM))
@@ -523,13 +521,11 @@ static void load_from_fd(int fd, const char* path, cpu_type_t forced_arch, bool 
 			}
 			require_i386_in_process();
 		}
-		lseek(fd, 0, SEEK_SET);
-		load32(fd, expect_dylinker, lr);
+		load32(fd, 0, expect_dylinker, lr);
 #endif
 	}
 	else if (mldr_fat_is_magic((const uint8_t*) &magic))
 	{
-		lseek(fd, 0, SEEK_SET);
 		load_fat(fd, forced_arch, expect_dylinker, argv, lr);
 	}
 	else
@@ -622,22 +618,21 @@ static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char*
 	// the slice offset has to be representable as a file offset (32-bit builds
 	// without large file support cannot address more)
 	off_t slice_offset = (off_t) slice.offset;
-	if (slice_offset < 0 || (uint64_t) slice_offset != slice.offset ||
-			lseek(fd, slice_offset, SEEK_SET) == -1)
+	if (slice_offset < 0 || (uint64_t) slice_offset != slice.offset)
 	{
-		fprintf(stderr, "Cannot seek to selected arch in fat binary.\n");
+		fprintf(stderr, "Cannot represent selected arch offset in fat binary.\n");
 		exit(1);
 	}
 
 	if (slice.cputype & CPU_ARCH_ABI64) {
 #if defined(__x86_64__) || defined(__aarch64__)
-		load64(fd, expect_dylinker, lr);
+		load64(fd, slice_offset, expect_dylinker, lr);
 #else
 		abort();
 #endif
 	} else {
 #if !__x86_64__
-		load32(fd, expect_dylinker, lr);
+		load32(fd, slice_offset, expect_dylinker, lr);
 #else
 		if (!big_endian_guest_in_process(slice.cputype == CPU_TYPE_POWERPC))
 		{
@@ -650,7 +645,7 @@ static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char*
 			}
 			require_i386_in_process();
 		}
-		load32(fd, expect_dylinker, lr);
+		load32(fd, slice_offset, expect_dylinker, lr);
 #endif
 	}
 };
@@ -1720,8 +1715,6 @@ static int code_signing_gate(int fd, uint64_t image_offset, struct load_results*
 			snprintf(problem, sizeof(problem), "could not be checked (the file cannot be copied: %s)", strerror(-snapshot));
 			refuse_executable(problem);
 		}
-		if (lseek(snapshot, (off_t)image_offset, SEEK_SET) != (off_t)image_offset)
-			refuse_executable("could not be checked (the image is outside the file)");
 		fd = snapshot;
 	}
 
