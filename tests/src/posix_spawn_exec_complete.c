@@ -16,6 +16,7 @@
 #include <fcntl.h>
 #include <libproc.h>
 #include <mach/mach.h>
+#include <poll.h>
 #include <spawn.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -23,6 +24,7 @@
 #include <string.h>
 #include <sys/event.h>
 #include <sys/proc_info.h>
+#include <sys/socket.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -174,9 +176,9 @@ static int returning_exec(const char* self, int fd)
 static void test_fork_exec_control(const char* self, int retry)
 {
 	int go[2];
-	if (pipe(go) != 0)
+	if (socketpair(AF_UNIX, SOCK_STREAM, 0, go) != 0)
 	{
-		perror("pipe");
+		perror("socketpair");
 		failures++;
 		return;
 	}
@@ -200,6 +202,11 @@ static void test_fork_exec_control(const char* self, int retry)
 			int error = returning_exec(self, go[0]);
 			if (error)
 				_exit(10 + error);
+			// Keep the previous image alive until the parent inspects its watch.
+			int version = own_version();
+			if (write(go[0], &version, sizeof(version)) != sizeof(version) ||
+				read(go[0], &c, 1) != 1 || c != 'r')
+				_exit(17);
 		}
 		char* args[] = { (char*)self, "child", "-1", NULL };
 		execve(self, args, environ);
@@ -209,9 +216,35 @@ static void test_fork_exec_control(const char* self, int retry)
 	int kq = add_watch(pid);
 	if (write(go[1], "x", 1) != 1)
 		failures++;
+	else if (retry)
+	{
+		struct timespec now = { 0, 0 };
+		struct kevent event;
+		struct pollfd ready = { go[1], POLLIN, 0 };
+		int version;
+		if (poll(&ready, 1, 10000) != 1 ||
+			recv(go[1], &version, sizeof(version), MSG_DONTWAIT) != sizeof(version) ||
+			version < 0 || version_of(pid) != version)
+		{
+			printf("FAIL: missing or inconsistent child PID version after E2BIG\n");
+			failures++;
+		}
+		else
+		{
+			if (kq < 0 || kevent(kq, NULL, 0, &event, 1, &now) != 0)
+			{
+				printf("FAIL: expected a quiet process watch before retry\n");
+				failures++;
+			}
+			if (write(go[1], "r", 1) != 1)
+				failures++;
+		}
+	}
 	close(go[1]);
 
 	unsigned seen = kq >= 0 ? watch_until_exit(kq) : 0;
+	if (kq >= 0)
+		close(kq);
 	int status = -1;
 	pid_t waited = waitpid(pid, &status, 0);
 	if (waited != pid || !WIFEXITED(status) || WEXITSTATUS(status) != 0)
