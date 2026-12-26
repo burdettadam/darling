@@ -9,7 +9,8 @@
 //   no exec, only the exit.
 // Control: a child made with fork() that calls execve() after the watch is
 // added reports NOTE_EXEC, so the watch itself works. Repeat after an
-// oversized execve returns E2BIG to check that the child can still retry.
+// oversized execve returns E2BIG. A private Mach receive right must survive
+// that failure and disappear when the same child successfully retries.
 //
 // The same program runs on macOS. Prints PASS and exits 0 on success.
 #include <errno.h>
@@ -173,6 +174,45 @@ static int returning_exec(const char* self, int fd)
 	return 0;
 }
 
+// Transfer a send right to a private child receive port. The registered
+// port only transports the message across fork and is cleared before exec.
+static void publish_child_port(void)
+{
+	mach_port_array_t ports;
+	mach_msg_type_number_t count;
+	mach_port_t reply;
+	if (mach_ports_lookup(mach_task_self(), &ports, &count) || !count || !MACH_PORT_VALID(ports[0]) ||
+		mach_ports_register(mach_task_self(), NULL, 0) ||
+		mach_port_allocate(mach_task_self(), MACH_PORT_RIGHT_RECEIVE, &reply))
+		_exit(20);
+	mach_msg_header_t message = {
+		.msgh_bits = MACH_MSGH_BITS(MACH_MSG_TYPE_COPY_SEND, MACH_MSG_TYPE_MAKE_SEND),
+		.msgh_size = sizeof(message), .msgh_remote_port = ports[0], .msgh_local_port = reply,
+	};
+	if (mach_msg(&message, MACH_SEND_MSG | MACH_SEND_TIMEOUT, sizeof(message), 0,
+		MACH_PORT_NULL, 5000, MACH_PORT_NULL))
+		_exit(21);
+}
+
+// The child is stopped at a socket handshake on both sides of the retry.
+// Its exit cannot account for the receive right becoming a dead name.
+static int check_port_and_retry(int fd, mach_port_t inbox)
+{
+	struct { mach_msg_header_t header; mach_msg_max_trailer_t trailer; } msg = {0};
+	if (mach_msg(&msg.header, MACH_RCV_MSG | MACH_RCV_TIMEOUT, 0, sizeof(msg), inbox, 5000, MACH_PORT_NULL))
+		return 0;
+	mach_port_t port = msg.header.msgh_remote_port;
+	mach_port_type_t type;
+	struct pollfd ready = { fd, POLLIN, 0 };
+	char c;
+	int ok = mach_port_type(mach_task_self(), port, &type) == KERN_SUCCESS && (type & MACH_PORT_TYPE_SEND) &&
+		write(fd, "r", 1) == 1 && poll(&ready, 1, 10000) == 1 && read(fd, &c, 1) == 1 && c == 's' &&
+		mach_port_type(mach_task_self(), port, &type) == KERN_SUCCESS && (type & MACH_PORT_TYPE_DEAD_NAME) &&
+		write(fd, "a", 1) == 1;
+	mach_port_deallocate(mach_task_self(), port);
+	return ok;
+}
+
 static void test_fork_exec_control(const char* self, int retry)
 {
 	int go[2];
@@ -182,10 +222,25 @@ static void test_fork_exec_control(const char* self, int retry)
 		failures++;
 		return;
 	}
+	mach_port_t inbox = MACH_PORT_NULL;
+	if (retry && (mach_port_allocate(mach_task_self(), MACH_PORT_RIGHT_RECEIVE, &inbox) ||
+		mach_port_insert_right(mach_task_self(), inbox, inbox, MACH_MSG_TYPE_MAKE_SEND) ||
+		mach_ports_register(mach_task_self(), &inbox, 1)))
+	{
+		printf("FAIL: register exec port inbox\n");
+		if (MACH_PORT_VALID(inbox)) mach_port_destroy(mach_task_self(), inbox);
+		close(go[0]);
+		close(go[1]);
+		failures++;
+		return;
+	}
 	pid_t pid = fork();
+	if (pid != 0 && retry && mach_ports_register(mach_task_self(), NULL, 0))
+		failures++;
 	if (pid < 0)
 	{
 		perror("fork");
+		if (retry) mach_port_destroy(mach_task_self(), inbox);
 		close(go[0]);
 		close(go[1]);
 		failures++;
@@ -199,6 +254,7 @@ static void test_fork_exec_control(const char* self, int retry)
 			_exit(1);
 		if (retry)
 		{
+			publish_child_port();
 			int error = returning_exec(self, go[0]);
 			if (error)
 				_exit(10 + error);
@@ -207,6 +263,16 @@ static void test_fork_exec_control(const char* self, int retry)
 			if (write(go[0], &version, sizeof(version)) != sizeof(version) ||
 				read(go[0], &c, 1) != 1 || c != 'r')
 				_exit(17);
+			// The original socket remains close-on-exec. Only its duplicate
+			// carries the replacement handshake.
+			int sync = dup(go[0]);
+			if (sync < 0)
+				_exit(18);
+			char arg[16];
+			snprintf(arg, sizeof(arg), "%d", sync);
+			char* args[] = { (char*)self, "replacement", arg, NULL };
+			execve(self, args, environ);
+			_exit(127);
 		}
 		char* args[] = { (char*)self, "child", "-1", NULL };
 		execve(self, args, environ);
@@ -236,11 +302,15 @@ static void test_fork_exec_control(const char* self, int retry)
 				printf("FAIL: expected a quiet process watch before retry\n");
 				failures++;
 			}
-			if (write(go[1], "r", 1) != 1)
+			if (!check_port_and_retry(go[1], inbox))
+			{
+				printf("FAIL: child port lifetime across failed exec and retry\n");
 				failures++;
+			}
 		}
 	}
 	close(go[1]);
+	if (retry) mach_port_destroy(mach_task_self(), inbox);
 
 	unsigned seen = kq >= 0 ? watch_until_exit(kq) : 0;
 	if (kq >= 0)
@@ -261,6 +331,12 @@ static void test_fork_exec_control(const char* self, int retry)
 
 int main(int argc, char** argv)
 {
+	if (argc == 3 && strcmp(argv[1], "replacement") == 0)
+	{
+		char c;
+		int fd = atoi(argv[2]);
+		return write(fd, "s", 1) != 1 || read(fd, &c, 1) != 1 || c != 'a';
+	}
 	if (argc > 1 && strcmp(argv[1], "oversized") == 0)
 		return 16; // The oversized exec unexpectedly succeeded.
 	if (argc > 2 && strcmp(argv[1], "child") == 0)
