@@ -81,6 +81,14 @@ build phase seal. This check deliberately leaves the separately prepared
 tested. Older build receipts without the configuration binding cannot qualify;
 the next candidate must rebuild unchanged upstream sudo to produce it.
 
+For the disposable native CLI generation, the installer accepts only the
+pinned isolated `sudoers.dist` sample. It declares `sudoers` (0440) and an
+empty `sudoers.d` (0750) with guest owner 0:0 in the private generation.
+The ordinary public projection excludes both paths. The overlay must leave
+them absent on startup and shutdown. The separate `run-guest.sh` policy and
+credential checks still require a restricted runtime with access to those
+objects. A public parser pass cannot satisfy those checks.
+
 The receipt binds the candidate SHA and the source/runtime receipt already
 checked by `acceptance.source_receipt`. Live source and installed-runtime
 verification remains mandatory in the phase wrapper. The public before/after

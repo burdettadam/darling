@@ -37,7 +37,7 @@ consumer="$work/darling-build/native-cli-startup"
 bash tools/upstream-sudo/native-ownership/build-cli-startup.sh "$consumer"
 sudo -n install -m 0500 -o 0 -g 0 "$consumer" "$native/program/cli-startup"
 for relative in tools/install/image-coverage.py tools/install/project-cli-image.py tools/install/native-cli-receipt.py tools/install/complete-image-envelope.py tools/install/publish-image-generation.py cmake/guest-metadata-payloads.py \
-        tools/upstream-sudo/{pam_policy.py,pam.d/sudo}; do
+        tools/upstream-sudo/{pam_policy.py,pam.d/sudo,isolated_policy.py}; do
     sudo -n install -D -o 0 -g 0 -m 0444 "$relative" "$native/program/$relative"
     git show "$GITHUB_SHA:$relative" | sudo -n cmp - "$native/program/$relative"
 done

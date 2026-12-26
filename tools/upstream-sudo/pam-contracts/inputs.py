@@ -22,6 +22,7 @@ RECIPE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RECIPE))
 import acceptance
 import delivery
+import isolated_policy
 import pam_fixture_metadata
 import pam_policy
 
@@ -252,7 +253,8 @@ def stage_overlay(work, prefix, source_sha):
     def omit_images(parent, names):
         relative = Path(parent).relative_to(stage)
         return [name for name in names if "/" + str(relative / name) in signed or
-                "/" + str(relative / name) == SUDO_CONFIGURATION]
+                "/" + str(relative / name) == SUDO_CONFIGURATION or
+                str(relative / name) in (isolated_policy.POLICY, isolated_policy.INCLUDES)]
 
     shutil.copytree(source, target, symlinks=True, ignore=omit_images)
 
@@ -304,6 +306,11 @@ def generation_images(work, runtime_root, source_sha, generation, prefix=None):
         if source != "runtime" or resolved != PROJECTED_SERVICE:
             raise ValueError("Published PAM service shadowed at /etc/pam.d/sudo")
         result["pam_service"] = observe(PROJECTED_SERVICE, pam_policy.checksum(pam_policy.policy_bytes()))
+        # Neither layer may supply private policy to the public projection.
+        for name in (isolated_policy.POLICY, isolated_policy.INCLUDES):
+            for label, root in roots:
+                if os.path.lexists(pam_policy.plain_path(root, name)):
+                    raise ValueError(f"Restricted policy present in {label}: {name}")
     return result
 
 

@@ -63,6 +63,10 @@ for phase in initial restart; do
         }
         check_installed /private/etc/pam.d/sudo 100644
         check_installed /opt/sudo-upstream/etc/sudo.conf 100644
+        # The public copy excludes the restricted file and include directory.
+        for private in /opt/sudo-upstream/etc/sudoers /opt/sudo-upstream/etc/sudoers.d; do
+            test ! -e "$private" && test ! -L "$private" || exit 1
+        done
         check_installed /opt/sudo-upstream/bin/sudo 104755
         check_installed /opt/sudo-upstream/sbin/visudo 100555
         check_installed /opt/sudo-upstream/libexec/sudo/libsudo_util.0.dylib 100555

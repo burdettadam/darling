@@ -11,6 +11,10 @@ import re
 import runpy
 import sys
 
+here = Path(__file__).resolve().parent
+recipe = here.parent if here.name == "native-ownership" else here / "tools/upstream-sudo"
+profile = runpy.run_path(str(recipe / "isolated_policy.py"))
+POLICY, INCLUDES, SAMPLE = (profile[key] for key in ("POLICY", "INCLUDES", "SAMPLE"))
 COMPONENT = "sudo-images"
 CONFIG = "opt/sudo-upstream/etc/sudo.conf"
 SERVICE = "private/etc/pam.d/sudo"
@@ -31,7 +35,8 @@ def send(work, source, stream):
     _, signed, configuration = api["signed_sudo_inputs"](work / "sudo-build", receipt["sha256"], [("stage", stage)])
     if "/" + CONFIG in signed:
         raise ValueError("sudo.conf is not an executable image")
-    for name, expected in sorted({**signed, "/" + CONFIG: configuration["sha256"]}.items()):
+    for name, expected in sorted({**signed, "/" + CONFIG: configuration["sha256"],
+                                  "/" + SAMPLE: profile["SAMPLE_SHA256"]}.items()):
         path = api["pam_policy"].plain_path(stage, name[1:])
         with path.open("rb") as file:
             data = file.read(MAX_BYTES + 1)
@@ -56,14 +61,19 @@ def receive(stream):
         path = PurePosixPath(name)
         if str(path) != name or ".." in path.parts or len(path.parts) > 8 or name in images:
             raise ValueError("invalid image path")
+        if any(path.is_relative_to(item) for item in (POLICY, INCLUDES)):
+            raise ValueError("reserved policy path")
         remaining -= int(size)
         if remaining < 0 or len(images) >= 64:
             raise ValueError("image budget exceeded")
         data = stream.read(int(size))
-        if len(data) != int(size) or digest(data) != expected or (name != CONFIG and not data.startswith(b"\xcf\xfa\xed\xfe")):
+        if name == SAMPLE and expected != profile["SAMPLE_SHA256"]:
+            raise ValueError("unexpected distribution sample")
+        if len(data) != int(size) or digest(data) != expected or (
+                name not in (CONFIG, SAMPLE) and not data.startswith(b"\xcf\xfa\xed\xfe")):
             raise ValueError("invalid image payload")
         images[name] = data
-    if stream.read(1) or CONFIG not in images or not REQUIRED.issubset(images):
+    if stream.read(1) or not (REQUIRED | {CONFIG, SAMPLE}).issubset(images):
         raise ValueError("invalid or incomplete image stream")
     return images
 
@@ -84,7 +94,10 @@ def install(base, images, parser):
     old_files = json.loads((metadata / "payloads.manifest").read_bytes())["files"]
     if os.path.lexists(tree / "opt/sudo-upstream") or (tree / "opt").is_symlink():
         raise ValueError("unexpected sudo installation or opt link")
+    images = images.copy()
+    images[POLICY] = images.pop(SAMPLE)
     directories = {str(d) for name in images for d in PurePosixPath(name).parents if str(d) != "."}
+    directories.add(INCLUDES)
     if directories.intersection(images):
         raise ValueError("image directory conflict")
     # The service comes only from the commit-checked installer, never the
@@ -105,24 +118,21 @@ def install(base, images, parser):
             raise ValueError("unexpected opt entry")
         directories.remove("opt")
     entries = []
+    modes = {CONFIG: 0o644, SERVICE: 0o644, POLICY: 0o440, INCLUDES: 0o750}
     for name in sorted(directories | set(images)):
         path = tree / name
         if name in directories:
             path.mkdir()
-            path.chmod(0o755)
             kind = "directory"
         else:
             with path.open("xb") as out:
                 out.write(images[name])
-            path.chmod(0o644 if name in (CONFIG, SERVICE) else 0o555)
             kind = "file"
         # The fixed upstream recipe declares guest mode separately from
         # native backing. No mode or owner is accepted from the stream.
-        mode = "0755" if kind == "directory" else "0555"
-        if name in (CONFIG, SERVICE):
-            mode = "0644"
-        elif name == "opt/sudo-upstream/bin/sudo":
-            mode = "4755"
+        native = modes.get(name, 0o755 if kind == "directory" else 0o555)
+        path.chmod(native)
+        mode = "4755" if name == "opt/sudo-upstream/bin/sudo" else f"{native:04o}"
         entries.append(dict(path=name, type=kind, uid=0, gid=0, mode=mode))
     catalog = dict(format=1, kind="darling-guest-metadata-declarations", component=COMPONENT,
                    coverage="partial", runtime_admitted=False, entries=entries)

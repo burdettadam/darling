@@ -147,6 +147,9 @@ class Inputs(unittest.TestCase):
         service = "private/etc/pam.d/sudo"
         data = inputs.pam_policy.policy_bytes()
         installed = self.write(self.runtime, service, data, 0o444)
+        profile = inputs.isolated_policy
+        self.write(self.sudo_stage, profile.POLICY, b"ignored")
+        self.write(self.sudo_stage, profile.INCLUDES + "/local", b"ignored")
         args = self.work, self.runtime, self.source_sha, "b" * 32, prefix
         inputs.check_generation_images("stage-overlay", *args)
         return args, installed
@@ -175,6 +178,16 @@ class Inputs(unittest.TestCase):
         replacement.replace(installed)
         with self.assertRaisesRegex(ValueError, "since first"):
             inputs.check_generation_images("verify-images", *args)
+
+    def test_protected_distribution(self):
+        args, _ = self.protected_overlay()
+        profile = inputs.isolated_policy
+        for root in (args[-1], self.runtime):
+            for name in (profile.POLICY, profile.INCLUDES):
+                path = self.write(root, name, b"unexpected")
+                with self.assertRaisesRegex(ValueError, "Restricted policy"):
+                    inputs.check_generation_images("verify-images", *args)
+                path.unlink()
 
     def test_protected_service_sources(self):
         args, installed = self.protected_overlay()

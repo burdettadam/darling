@@ -5,6 +5,7 @@ from pathlib import Path
 import runpy
 import shutil
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parents[1]
 api = runpy.run_path(str(HERE / "native-ownership/sudo-images.py"))
@@ -22,6 +23,11 @@ class Images(unittest.TestCase):
             target = case.sudo_stage / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(case.runtime / name, target)
+        sample = b"# disposable sample\n"
+        (case.sudo_stage / api["SAMPLE"]).write_bytes(sample)
+        pin = patch.dict(api["profile"], SAMPLE_SHA256=api["digest"](sample))
+        pin.start()
+        self.addCleanup(pin.stop)
         buf = io.BytesIO()
         api["send"](case.work, case.source_sha, buf)
         self.raw = buf.getvalue()
@@ -36,6 +42,13 @@ class Images(unittest.TestCase):
                     self.raw[:-4] + self.raw, self.raw.replace(b"\xcf\xfa", b"xx")):
             with self.assertRaises(ValueError):
                 api["receive"](io.BytesIO(raw))
+
+    def test_policy_paths_and_pin(self):
+        data = b"\xcf\xfa\xed\xfe"
+        for path in (api["POLICY"], api["INCLUDES"], api["INCLUDES"] + "/child", api["SAMPLE"]):
+            record = f"{path} {len(data)} {api['digest'](data)}\n".encode() + data
+            with self.assertRaisesRegex(ValueError, "reserved|unexpected distribution"):
+                api["receive"](io.BytesIO(record + self.raw))
 
     def prepare(self, declare_service_dir=True):
         images = api["receive"](io.BytesIO(self.raw))
@@ -100,7 +113,7 @@ class Images(unittest.TestCase):
         base, images, tree, catalog = self.prepare()
         digest = api["digest"]
         count, selection, payloads = api["install"](base, images, parser)
-        self.assertEqual(count, 16)
+        self.assertEqual(count, 18)
         self.assertEqual(selection, digest((catalog / "generation.manifest").read_bytes()))
         self.assertEqual(payloads, digest((catalog / "payloads.manifest").read_bytes()))
         rows = json.loads((catalog / "sudo-images.json").read_bytes())["entries"]
@@ -113,6 +126,10 @@ class Images(unittest.TestCase):
                          [digest(service.read_bytes())])
         self.assertEqual([(row["path"], row["mode"]) for row in rows if int(row["mode"], 8) & 0o6000],
                          [("opt/sudo-upstream/bin/sudo", "4755")])
+        self.assertEqual((tree / api["POLICY"]).read_bytes(), images.pop(api["SAMPLE"]))
+        self.assertFalse(any((tree / api["INCLUDES"]).iterdir()))
+        for name, kind, mode in ((api["POLICY"], "file", "0440"), (api["INCLUDES"], "directory", "0750")):
+            self.assertIn(dict(path=name, type=kind, mode=mode, uid=0, gid=0), rows)
         for name, data in images.items():
             self.assertEqual((tree / name).read_bytes(), data)
             self.assertEqual((tree / name).stat().st_mode & 0o7777, 0o644 if name == api["CONFIG"] else 0o555)
