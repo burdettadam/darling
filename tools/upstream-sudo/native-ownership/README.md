@@ -60,6 +60,14 @@ The tests are selected with `[ci native-ownership]` and run only on standard
 GitHub-hosted runners of the public fork. Package or kernel feature
 unavailability is a failure, not a skipped pass. No paid runner is introduced.
 
+## Protected server enrollment
+
+The ordinary three-argument `build-generation-server.sh` invocation expects
+a build without supervisor enrollment. For a separately supervised run,
+append `--require-supervisor` and provide the independent listener before
+startup. Use separate build directories. Reusing an enrolled cache for an
+ordinary run fails before linking. Enrollment grants no guest credentials.
+
 ## Native guest data volume
 
 In Root mode on kernel OverlayFS with the ordinary startup profile, an
