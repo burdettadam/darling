@@ -430,18 +430,14 @@ void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char**
 			fprintf(stderr, "mldr: invalid initial image descriptor\n");
 			exit(1);
 		}
-		if (lr->exec_path_is_guest && lr->has_exec_transition && lr->has_exec_image &&
-			mldr_sealed_image_validate(fd) < 0) {
+		const bool selected = lr->exec_path_is_guest && lr->has_exec_transition && lr->has_exec_image;
+		if (selected && mldr_sealed_image_validate(fd) < 0) {
 			fprintf(stderr, "mldr: invalid selected executable descriptor\n");
 			exit(1);
 		}
-		struct stat st;
-		int flags = fcntl(fd, F_GETFL);
-		if (flags < 0 || (flags & O_ACCMODE) != O_RDONLY ||
-#ifdef O_PATH
-			(flags & O_PATH) ||
-#endif
-			fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || lseek(fd, 0, SEEK_CUR) < 0) {
+		// Both sealed routes already checked access mode and file type.
+		if ((!lr->has_initial_image && !selected && mldr_ordinary_image_validate(fd) < 0) ||
+			lseek(fd, 0, SEEK_CUR) < 0) {
 			fprintf(stderr, "mldr: invalid inherited executable descriptor\n");
 			exit(1);
 		}

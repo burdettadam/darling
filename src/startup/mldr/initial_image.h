@@ -20,6 +20,9 @@ extern "C" {
 #endif
 bool mldr_initial_image_from_env(const char* const* environment, int* descriptor,
     bool* present);
+/* Ordinary inherited sources require a read-only regular file. This alone
+ * is insufficient for first-launch carriers and selected guest images. */
+int mldr_ordinary_image_validate(int descriptor);
 /* Validate a bounded, read-only, fully sealed owned source without changing
  * its offset or lifetime. The initial carrier additionally reserves stdio;
  * an exec source can occupy any inherited nonnegative descriptor number. */

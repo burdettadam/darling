@@ -387,18 +387,48 @@ static void descriptor_zero(void) {
     cleanup_source(fd);
 }
 #if MLDR_HAS_INITIAL_IMAGE
+static int sealed_source(void) {
+    int writer = memfd_create("loader-initial-control", MFD_ALLOW_SEALING | MFD_CLOEXEC);
+    uint32_t magic = MH_MAGIC_64;
+    require(writer >= 0 && write(writer, &magic, 4) == 4 && write(writer, "init", 4) == 4,
+        "create inert initial source");
+    require(fcntl(writer, F_ADD_SEALS, F_SEAL_WRITE | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_SEAL) == 0,
+        "seal initial source");
+    char path[64]; snprintf(path, sizeof(path), "/proc/self/fd/%d", writer);
+    int reader = open(path, O_RDONLY); require(reader >= 0, "read-only sealed initial source");
+    close(writer);
+    return reader;
+}
+
+#ifdef MLDR_SEALED_IMAGE_MAX
+static void selected_sources(void) {
+    reset();
+    int fd = sealed_source();
+    struct load_results lr;
+    bind_image(&lr, fd);
+    lr.has_exec_transition = lr.exec_path_is_guest = true;
+    signing_policy = dserver_code_signing_policy_enforce;
+    use_gate = true;
+    CHECK(invoke(&lr, false) == 0 && source_seen && register_calls == 1 &&
+          registered_source && registered_fd == fd && mapping_fd == fd && !registered_snapshot &&
+          !memcmp(mapping_bytes, "init", 4) && !path_opens && source_closes == 1 && lr.exec_image_fd == -1,
+          "selected replacement registers and maps the exact sealed source once");
+    cleanup_source(fd);
+
+    reset();
+    fd = thin_image(source_path, "orig", MH_MAGIC_64, NULL);
+    bind_image(&lr, fd);
+    lr.has_exec_transition = lr.exec_path_is_guest = true;
+    CHECK(invoke(&lr, false) == 1 && !main_calls && !path_opens,
+          "selected replacement refuses an ordinary unsealed source before classification");
+    cleanup_source(fd);
+}
+
+#endif
 static void initial_sources(void) {
     for (unsigned enforced = 0; enforced < 2; ++enforced) {
         reset();
-        int writer = memfd_create("loader-initial-control", MFD_ALLOW_SEALING | MFD_CLOEXEC);
-        uint32_t magic = MH_MAGIC_64;
-        require(writer >= 0 && write(writer, &magic, 4) == 4 && write(writer, "init", 4) == 4,
-            "create inert initial source");
-        require(fcntl(writer, F_ADD_SEALS, F_SEAL_WRITE | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_SEAL) == 0,
-            "seal initial source");
-        char path[64]; snprintf(path, sizeof(path), "/proc/self/fd/%d", writer);
-        int reader = open(path, O_RDONLY); require(reader >= 0, "read-only sealed initial source");
-        close(writer);
+        int reader = sealed_source();
         struct load_results lr = {0};
         lr.has_initial_image = true; lr.initial_image_fd = reader;
         tracked_source = expected_source = reader;
@@ -430,6 +460,9 @@ int main(int argc, char** argv) {
     ordinary_handoff(); changed_names(); fat_and_retry(); path_roles(); snapshot_roles(); rejected_sources(); descriptor_zero();
 #if MLDR_HAS_INITIAL_IMAGE
     initial_sources();
+#ifdef MLDR_SEALED_IMAGE_MAX
+    selected_sources();
+#endif
 #endif
     printf("loader image checks=%u failures=%u\n", checks, failures);
     return failures ? 1 : 0;
