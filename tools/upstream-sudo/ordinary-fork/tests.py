@@ -605,6 +605,8 @@ entry_probe "$1" launch "$2" || exit $?
             self.assertEqual(len(links), 1)
             self.assertIn('"$work/installed-groups.o"', links[0])
             self.assertGreater(calls.index(links[0]), calls.index(reader[0]))
+        self.assertIn('event-monitor) objects=("$work/installed-groups.o")', build)
+        self.assertIn('"$recipe/$probe.c" "${objects[@]}"', build)
 
     def test_compiled_profiles_require_matching_server_and_xnu(self):
         with tempfile.TemporaryDirectory() as directory:

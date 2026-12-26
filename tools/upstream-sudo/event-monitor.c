@@ -29,7 +29,9 @@
 
 #ifdef __APPLE__
 #include <limits.h>
+#include <libproc.h>
 #include <mach-o/dyld.h>
+#include "credential-boundaries/installed-groups.h"
 static char probe_path[PATH_MAX];
 #else
 static char probe_path[] = "/proc/self/exe";
@@ -113,18 +115,36 @@ struct observation {
     gid_t rgid, egid;
 #ifdef __APPLE__
     int tainted;
+    uid_t saved_uid;
+    gid_t saved_gid;
+    int installed_count;
+    gid_t installed[NGROUPS_MAX];
 #endif
 };
 
 static struct observation
 identity(int error)
 {
-    return (struct observation) {
-        getpid(), error, getuid(), geteuid(), getgid(), getegid(),
-#ifdef __APPLE__
-        issetugid(),
-#endif
+    struct observation result = {
+        .pid = getpid(), .error = error, .ruid = getuid(), .euid = geteuid(),
+        .rgid = getgid(), .egid = getegid(),
     };
+#ifdef __APPLE__
+    struct proc_bsdshortinfo info = { 0 };
+    CHECK(proc_pidinfo(result.pid, PROC_PIDT_SHORTBSDINFO, 0, &info, sizeof(info)) == sizeof(info));
+    CHECK(info.pbsi_pid == (uint32_t)result.pid &&
+        info.pbsi_ruid == result.ruid && info.pbsi_uid == result.euid &&
+        info.pbsi_rgid == result.rgid && info.pbsi_gid == result.egid);
+    result.saved_uid = info.pbsi_svuid;
+    result.saved_gid = info.pbsi_svgid;
+    CHECK(result.saved_uid == result.euid && result.saved_gid == result.egid);
+    result.tainted = issetugid();
+    /* sudo's Darwin feature flags select directory membership for getgroups.
+     * The separately compiled POSIX reader observes the process access list. */
+    result.installed_count = darling_installed_groups(NGROUPS_MAX, result.installed);
+    CHECK(result.installed_count >= 0 && result.installed_count <= NGROUPS_MAX);
+#endif
+    return result;
 }
 
 static void
@@ -158,7 +178,11 @@ same_identity(const struct observation *record, const struct observation *baseli
 #ifdef __APPLE__
     /* The launcher may already have changed IDs. Ordinary exec preserves
      * the inherited taint, including across a failed attempt. */
-    if (record->tainted != baseline->tainted)
+    if (record->tainted != baseline->tainted ||
+        record->saved_uid != baseline->saved_uid || record->saved_gid != baseline->saved_gid ||
+        record->installed_count != baseline->installed_count ||
+        memcmp(record->installed, baseline->installed,
+            baseline->installed_count * sizeof(*baseline->installed)) != 0)
         return false;
 #endif
     return record->ruid == baseline->ruid && record->euid == baseline->euid &&

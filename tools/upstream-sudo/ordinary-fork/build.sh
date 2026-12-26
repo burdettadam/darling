@@ -104,6 +104,7 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         local probe=$1 libdir=$2
         local -a objects=()
         case "$probe" in
+            event-monitor) objects=("$work/installed-groups.o") ;;
             event-nopty) objects=("$BUILD_DIR/src/exec.o" "$BUILD_DIR/src/suspend_parent.o") ;;
             event-conversation|event-pam)
                 objects=("$BUILD_DIR"/src/{conversation,tgetpass,env_hooks,hooks,limits}.o)
@@ -182,7 +183,7 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         "$recipe/ordinary-fork/program.c" -o "$work/program.o"
     # The credential consolidation moved the strict POSIX installed-group
     # reader into a shared translation unit. Build it once with the same
-    # feature-test boundary as the standalone group probe and link both callers.
+    # feature-test boundary as the standalone group probe and reuse it below.
     "$recipe/darling-clang" -std=c11 -U_DARWIN_C_SOURCE -U_DARWIN_UNLIMITED_GETGROUPS \
         -Wall -Wextra -Werror -c "$recipe/credential-boundaries/installed-groups.c" \
         -o "$work/installed-groups.o"
