@@ -71,9 +71,23 @@ for phase in initial restart; do
             test ! -e "$private" && test ! -L "$private" || exit 1
         done
         check_installed /opt/sudo-upstream/bin/sudo 104755
-        check_installed /opt/sudo-upstream/sbin/visudo 100555
-        check_installed /opt/sudo-upstream/libexec/sudo/libsudo_util.0.dylib 100555
-        check_installed /opt/sudo-upstream/libexec/sudo/sudoers.so 100555
+        for library in libsudo_util.0.dylib sudoers.so audit_json.so group_file.so \
+                system_group.so sudo_intercept.so sudo_noexec.so; do
+            check_installed "/opt/sudo-upstream/libexec/sudo/$library" 100555
+        done
+        for tool in bin/cvtsudoers bin/sudoreplay sbin/visudo sbin/sudo_logsrvd sbin/sudo_sendlog; do
+            check_installed "/opt/sudo-upstream/$tool" 100555
+            # Version only. Do not start services or contact a log server.
+            if test "$3" = restart; then
+                version=$("/opt/sudo-upstream/$tool" -V 2>&1)
+                expected="${tool##*/} version 1.9.17p2"
+                case "$tool" in
+                    bin/cvtsudoers|sbin/visudo) expected="$expected
+${tool##*/} grammar version 50" ;;
+                esac
+                test "$version" = "$expected"
+            fi
+        done
         check_link() {
             test "$(/bin/readlink "$1")" = "$2"
             test "$1" -ef "${1%/*}/$2"
