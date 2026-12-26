@@ -132,6 +132,26 @@ Defaults =
             printf "%s\n" "Defaults env_reset" | /usr/bin/cmp - alias
             parsed=$("$visudo" -c -f "$dir/alias" 2>&1)
             test "$parsed" = "$dir/alias: parsed OK"
+            # Synthetic input only. Replay two interleaved streams from the
+            # disposable prefix without a tty or an active sudo policy.
+            if test "$3" = initial; then
+                mkdir session
+                printf "%s\n" "1700000000:guest:guest::tty:1:1" "/" "/bin/echo" >session/log
+                printf "%s\n" "1 0.001 3" "4 0.001 3" "1 0.001 3" >session/timing
+                printf "abcdef" >session/stdout
+                printf "123" >session/ttyout
+            fi
+            replay=/opt/sudo-upstream/bin/sudoreplay
+            output=$(LC_ALL=C "$replay" -n "$dir/session" </dev/null 2>&1)
+            filtered=$(LC_ALL=C "$replay" -n -f stdout "$dir/session" </dev/null 2>&1)
+            check_replay() {
+                # The header uses stdio and the payload uses write(2).
+                # The CRLF can flush before or after the payload on a pipe.
+                test "$1" = "$(printf "Replaying sudo session: /bin/echo\r\n%s" "$2")" ||
+                    test "$1" = "$(printf "Replaying sudo session: /bin/echo%s\r\n" "$2")"
+            }
+            check_replay "$output" abc123def
+            check_replay "$filtered" abcdef
         )
         test "$(/usr/bin/id -u)" = "$1"
         test "$(/usr/bin/id -g)" = "$2"
