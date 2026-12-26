@@ -1,4 +1,9 @@
-"""Public distribution sample for the disposable /opt installation only."""
+"""Fixed installation inputs for the disposable /opt generation only."""
+
+LINKS = {
+    "opt/sudo-upstream/bin/sudoedit": "sudo",
+    "opt/sudo-upstream/libexec/sudo/libsudo_util.dylib": "libsudo_util.0.dylib",
+}
 
 POLICY = "opt/sudo-upstream/etc/sudoers"
 INCLUDES = POLICY + ".d"

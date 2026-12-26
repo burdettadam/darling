@@ -237,6 +237,29 @@ def signed_sudo_inputs(build, runtime_digest, roots, *, projected=False):
     return checksum, result, sudo_configuration
 
 
+def check_install_links(root, signed, prefix=None):
+    observed = {}
+    for name, target in isolated_policy.LINKS.items():
+        relative = PurePosixPath(name)
+        path = pam_policy.plain_path(root, str(relative.parent)) / relative.name
+        destination = "/" + str(relative.with_name(target))
+        before = path.lstat()
+        if (destination not in signed or not stat.S_ISLNK(before.st_mode) or
+                delivery.entry(path) != {"kind": "symlink", "mode": 0o777, "target": target}):
+            raise ValueError("Unexpected sudo installation link: " + name)
+        if prefix is not None:
+            upper = pam_policy.plain_path(prefix, str(relative.parent)) / relative.name
+            roots = [("prefix", prefix), ("runtime", root)]
+            if os.path.lexists(upper) or visible_file(roots, "/" + name) != (
+                    "runtime", root / destination[1:], destination):
+                raise ValueError("Installation link shadowed by writable prefix: " + name)
+        info = path.lstat()
+        if not os.path.samestat(before, info) or before.st_ctime_ns != info.st_ctime_ns:
+            raise ValueError("Installation link changed during observation: " + name)
+        observed[name] = [target, info.st_dev, info.st_ino, info.st_ctime_ns]
+    return observed
+
+
 def stage_overlay(work, prefix, source_sha):
     """Only supporting files belong in the private writable upper."""
     if prefix != work / "guest" or prefix.is_symlink() or not prefix.is_dir():
@@ -246,15 +269,17 @@ def stage_overlay(work, prefix, source_sha):
     if baseline["status"] != "passed":
         raise ValueError(baseline["reason"])
     _, signed, _ = signed_sudo_inputs(work / "sudo-build", baseline["sha256"], [("stage", stage)])
+    check_install_links(stage, signed)
     directory = "opt/sudo-upstream"
     source = pam_policy.plain_path(stage, directory)
     target = pam_policy.plain_path(prefix, directory)
+    protected = {name[1:] for name in signed}
+    protected.update((SUDO_CONFIGURATION[1:], isolated_policy.POLICY, isolated_policy.INCLUDES))
+    protected.update(isolated_policy.LINKS)
 
     def omit_images(parent, names):
         relative = Path(parent).relative_to(stage)
-        return [name for name in names if "/" + str(relative / name) in signed or
-                "/" + str(relative / name) == SUDO_CONFIGURATION or
-                str(relative / name) in (isolated_policy.POLICY, isolated_policy.INCLUDES)]
+        return [name for name in names if str(relative / name) in protected]
 
     shutil.copytree(source, target, symlinks=True, ignore=omit_images)
 
@@ -302,6 +327,7 @@ def generation_images(work, runtime_root, source_sha, generation, prefix=None):
     # The protected generation supplies the service independently of the
     # signed Mach-O files. Direct account fixtures use their own profiles.
     if prefix is not None:
+        result["install_links"] = check_install_links(runtime_root, signed, prefix)
         source, _, resolved = visible_file(roots, "/etc/pam.d/sudo")
         if source != "runtime" or resolved != PROJECTED_SERVICE:
             raise ValueError("Published PAM service shadowed at /etc/pam.d/sudo")

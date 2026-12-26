@@ -74,6 +74,12 @@ for phase in initial restart; do
         check_installed /opt/sudo-upstream/sbin/visudo 100555
         check_installed /opt/sudo-upstream/libexec/sudo/libsudo_util.0.dylib 100555
         check_installed /opt/sudo-upstream/libexec/sudo/sudoers.so 100555
+        check_link() {
+            test "$(/bin/readlink "$1")" = "$2"
+            test "$1" -ef "${1%/*}/$2"
+        }
+        check_link /opt/sudo-upstream/bin/sudoedit sudo
+        check_link /opt/sudo-upstream/libexec/sudo/libsudo_util.dylib libsudo_util.0.dylib
         # Exercise the installed parser without reading or editing active policy.
         # A launcher or loader failure can also exit 1. Require the parser diagnostic.
         visudo=/opt/sudo-upstream/sbin/visudo

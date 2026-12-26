@@ -19,10 +19,7 @@ class Images(unittest.TestCase):
         case.setUp()
         self.addCleanup(case.doCleanups)
         self.case = case
-        for name in api["REQUIRED"]:
-            target = case.sudo_stage / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(case.runtime / name, target)
+        case.stage_protected_images()
         sample = b"# disposable sample\n"
         (case.sudo_stage / api["SAMPLE"]).write_bytes(sample)
         pin = patch.dict(api["profile"], SAMPLE_SHA256=api["digest"](sample))
@@ -42,6 +39,19 @@ class Images(unittest.TestCase):
                     self.raw[:-4] + self.raw, self.raw.replace(b"\xcf\xfa", b"xx")):
             with self.assertRaises(ValueError):
                 api["receive"](io.BytesIO(raw))
+
+    def test_reserved_links(self):
+        for link in api["LINKS"]:
+            for path in (link, link + "/child"):
+                data = b"\xcf\xfa\xed\xfe"
+                record = f"{path} {len(data)} {api['digest'](data)}\n".encode() + data
+                with self.assertRaisesRegex(ValueError, "reserved installation link"):
+                    api["receive"](io.BytesIO(record + self.raw))
+        link = self.case.sudo_stage / "opt/sudo-upstream/bin/sudoedit"
+        link.unlink()
+        link.symlink_to("visudo")
+        with self.assertRaisesRegex(ValueError, "installation link"):
+            api["send"](self.case.work, self.case.source_sha, io.BytesIO())
 
     def test_policy_paths_and_pin(self):
         data = b"\xcf\xfa\xed\xfe"
@@ -113,10 +123,13 @@ class Images(unittest.TestCase):
         base, images, tree, catalog = self.prepare()
         digest = api["digest"]
         count, selection, payloads = api["install"](base, images, parser)
-        self.assertEqual(count, 18)
+        self.assertEqual(count, 21)
         self.assertEqual(selection, digest((catalog / "generation.manifest").read_bytes()))
         self.assertEqual(payloads, digest((catalog / "payloads.manifest").read_bytes()))
         rows = json.loads((catalog / "sudo-images.json").read_bytes())["entries"]
+        for name, target in api["LINKS"].items():
+            self.assertIn(dict(path=name, type="symlink", mode="0777", uid=0, gid=0, target=target), rows)
+            self.assertEqual((tree / name).readlink(), Path(target))
         self.assertIn(dict(path=api["SERVICE"], type="file", mode="0644", uid=0, gid=0), rows)
         service = tree / api["SERVICE"]
         self.assertEqual(service.read_bytes(), (HERE / "pam.d/sudo").read_bytes())

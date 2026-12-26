@@ -15,11 +15,13 @@ here = Path(__file__).resolve().parent
 recipe = here.parent if here.name == "native-ownership" else here / "tools/upstream-sudo"
 profile = runpy.run_path(str(recipe / "isolated_policy.py"))
 POLICY, INCLUDES, SAMPLE = (profile[key] for key in ("POLICY", "INCLUDES", "SAMPLE"))
+LINKS = profile["LINKS"]
 COMPONENT = "sudo-images"
 CONFIG = "opt/sudo-upstream/etc/sudo.conf"
 SERVICE = "private/etc/pam.d/sudo"
 MAX_BYTES = 128 * 1024 * 1024
 REQUIRED = {"opt/sudo-upstream/" + name for name in ("bin/sudo", "sbin/visudo", "libexec/sudo/sudoers.so")}
+REQUIRED.update(str(PurePosixPath(name).with_name(target)) for name, target in LINKS.items())
 
 
 def digest(data):
@@ -33,6 +35,7 @@ def send(work, source, stream):
     if receipt["status"] != "passed":
         raise ValueError(receipt["reason"])
     _, signed, configuration = api["signed_sudo_inputs"](work / "sudo-build", receipt["sha256"], [("stage", stage)])
+    api["check_install_links"](stage, signed)
     if "/" + CONFIG in signed:
         raise ValueError("sudo.conf is not an executable image")
     for name, expected in sorted({**signed, "/" + CONFIG: configuration["sha256"],
@@ -63,6 +66,8 @@ def receive(stream):
             raise ValueError("invalid image path")
         if any(path.is_relative_to(item) for item in (POLICY, INCLUDES)):
             raise ValueError("reserved policy path")
+        if any(path.is_relative_to(item) for item in LINKS):
+            raise ValueError("reserved installation link")
         remaining -= int(size)
         if remaining < 0 or len(images) >= 64:
             raise ValueError("image budget exceeded")
@@ -134,6 +139,12 @@ def install(base, images, parser):
         path.chmod(native)
         mode = "4755" if name == "opt/sudo-upstream/bin/sudo" else f"{native:04o}"
         entries.append(dict(path=name, type=kind, uid=0, gid=0, mode=mode))
+    # Both targets are required signed files. Only the fixed recipe supplies
+    # link destinations. Create links last, outside all chmod operations.
+    for name, target in LINKS.items():
+        (tree / name).symlink_to(target)
+        entries.append(dict(path=name, type="symlink", uid=0, gid=0, mode="0777", target=target))
+    entries.sort(key=lambda entry: entry["path"])
     catalog = dict(format=1, kind="darling-guest-metadata-declarations", component=COMPONENT,
                    coverage="partial", runtime_admitted=False, entries=entries)
     data = (json.dumps(catalog, separators=(",", ":")) + "\n").encode("ascii")

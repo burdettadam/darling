@@ -136,13 +136,26 @@ class Inputs(unittest.TestCase):
         self.receipt.write_text(json.dumps(result, sort_keys=True) + "\n")
         return result
 
+    def stage_protected_images(self):
+        library = "opt/sudo-upstream/libexec/sudo/libsudo_util.0.dylib"
+        path = self.write(self.runtime, library, image("/usr/lib/libpam.2.dylib"))
+        manifest = self.build / "signing-manifest.json"
+        signed = json.loads(manifest.read_bytes())
+        signed["images"].append({"path": library, "sha256": inputs.delivery.digest(path)})
+        manifest.write_text(json.dumps(signed))
+        self.build_configuration()
+        for item in signed["images"]:
+            target = self.sudo_stage / item["path"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(self.runtime / item["path"], target)
+        for root in self.sudo_stage, self.runtime:
+            (root / "opt/sudo-upstream/bin/sudoedit").symlink_to("sudo")
+            (root / "opt/sudo-upstream/libexec/sudo/libsudo_util.dylib").symlink_to(path.name)
+
     def protected_overlay(self):
         prefix = self.work / "guest"
         prefix.mkdir()
-        for name in inputs.SUDO_IMAGES:
-            target = self.sudo_stage / name[1:]
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(self.runtime / name[1:], target)
+        self.stage_protected_images()
         (self.runtime / inputs.SUDO_CONFIGURATION[1:]).chmod(0o444)
         service = "private/etc/pam.d/sudo"
         data = inputs.pam_policy.policy_bytes()
@@ -168,6 +181,26 @@ class Inputs(unittest.TestCase):
         (prefix / name).unlink()
         (prefix / name).symlink_to(self.runtime / name)
         with self.assertRaises(ValueError):
+            inputs.check_generation_images("verify-images", *args)
+
+    def test_protected_install_links(self):
+        args, _ = self.protected_overlay()
+        for name, target in inputs.isolated_policy.LINKS.items():
+            upper = args[-1] / name
+            self.assertFalse(upper.is_symlink())
+            upper.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, "shadowed"):
+                inputs.check_generation_images("verify-images", *args)
+            upper.unlink()
+        link = self.runtime / "opt/sudo-upstream/bin/sudoedit"
+        link.unlink()
+        link.symlink_to("../bin/sudo")
+        with self.assertRaisesRegex(ValueError, "installation link"):
+            inputs.check_generation_images("verify-images", *args)
+        replacement = link.with_name("replacement")
+        replacement.symlink_to("sudo")
+        replacement.replace(link)
+        with self.assertRaisesRegex(ValueError, "since first"):
             inputs.check_generation_images("verify-images", *args)
 
     def test_replaced_protected_service(self):
