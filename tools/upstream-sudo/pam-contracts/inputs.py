@@ -31,6 +31,7 @@ MODULES = pam_policy.required_modules()
 SUDO_IMAGES = ("/opt/sudo-upstream/bin/sudo", "/opt/sudo-upstream/sbin/visudo",
     "/opt/sudo-upstream/libexec/sudo/sudoers.so")
 SUDO_CONFIGURATION = "/opt/sudo-upstream/etc/sudo.conf"
+PROJECTED_SERVICE = "/private/etc/pam.d/sudo"
 
 
 def json_input(path, private=False):
@@ -269,8 +270,8 @@ def generation_images(work, runtime_root, source_sha, generation, prefix=None):
             raise ValueError("Unexpected guest prefix")
         roots.insert(0, ("prefix", prefix))
     config, signed, policy = signed_sudo_inputs(work / "sudo-build", baseline["sha256"], roots, projected=prefix is not None)
-    images = {}
-    for name, digest in sorted(signed.items()):
+
+    def observe(name, digest):
         if prefix is not None:
             upper = pam_policy.plain_path(prefix, name[1:])
             if os.path.lexists(upper) or visible_file(roots, name)[0] != "runtime":
@@ -281,6 +282,8 @@ def generation_images(work, runtime_root, source_sha, generation, prefix=None):
             before = os.fstat(fd)
             if not stat.S_ISREG(before.st_mode) or before.st_mode & 0o022:
                 raise ValueError("Invalid installed image type or mode: " + name)
+            if name == PROJECTED_SERVICE and stat.S_IMODE(before.st_mode) != 0o444:
+                raise ValueError("Unexpected projected PAM service mode")
             if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
                 raise ValueError("Installed image bytes changed: " + name)
             def identity(info):
@@ -289,9 +292,19 @@ def generation_images(work, runtime_root, source_sha, generation, prefix=None):
             held = identity(before)
             if held != identity(os.fstat(fd)) or held != identity(path.lstat()):
                 raise ValueError("Installed image changed during observation: " + name)
-            images[name] = {"object": held, "sha256": digest}
-    return {"generation": generation, "source": source_sha, "build": config,
-            "sudo_configuration": policy, "images": images}
+            return {"object": held, "sha256": digest}
+
+    result = {"generation": generation, "source": source_sha, "build": config,
+              "sudo_configuration": policy,
+              "images": {name: observe(name, digest) for name, digest in sorted(signed.items())}}
+    # The protected generation supplies the service independently of the
+    # signed Mach-O files. Direct account fixtures use their own profiles.
+    if prefix is not None:
+        source, _, resolved = visible_file(roots, "/etc/pam.d/sudo")
+        if source != "runtime" or resolved != PROJECTED_SERVICE:
+            raise ValueError("Published PAM service shadowed at /etc/pam.d/sudo")
+        result["pam_service"] = observe(PROJECTED_SERVICE, pam_policy.checksum(pam_policy.policy_bytes()))
+    return result
 
 
 def check_generation_images(command, work, runtime_root, source_sha, generation, prefix=None):

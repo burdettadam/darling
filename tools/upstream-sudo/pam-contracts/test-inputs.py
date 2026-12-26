@@ -136,7 +136,7 @@ class Inputs(unittest.TestCase):
         self.receipt.write_text(json.dumps(result, sort_keys=True) + "\n")
         return result
 
-    def test_protected_sudo_overlay(self):
+    def protected_overlay(self):
         prefix = self.work / "guest"
         prefix.mkdir()
         for name in inputs.SUDO_IMAGES:
@@ -144,8 +144,16 @@ class Inputs(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(self.runtime / name[1:], target)
         (self.runtime / inputs.SUDO_CONFIGURATION[1:]).chmod(0o444)
+        service = "private/etc/pam.d/sudo"
+        data = inputs.pam_policy.policy_bytes()
+        installed = self.write(self.runtime, service, data, 0o444)
         args = self.work, self.runtime, self.source_sha, "b" * 32, prefix
         inputs.check_generation_images("stage-overlay", *args)
+        return args, installed
+
+    def test_protected_sudo_overlay(self):
+        args, _ = self.protected_overlay()
+        prefix = self.work / "guest"
         self.assertFalse((prefix / inputs.SUDO_CONFIGURATION[1:]).exists())
         for name in inputs.SUDO_IMAGES:
             self.assertFalse((prefix / name[1:]).exists())
@@ -157,6 +165,40 @@ class Inputs(unittest.TestCase):
         (prefix / name).unlink()
         (prefix / name).symlink_to(self.runtime / name)
         with self.assertRaises(ValueError):
+            inputs.check_generation_images("verify-images", *args)
+
+    def test_replaced_protected_service(self):
+        args, installed = self.protected_overlay()
+        inputs.check_generation_images("verify-images", *args)
+        replacement = installed.with_suffix(".new")
+        shutil.copy(installed, replacement)
+        replacement.replace(installed)
+        with self.assertRaisesRegex(ValueError, "since first"):
+            inputs.check_generation_images("verify-images", *args)
+
+    def test_protected_service_sources(self):
+        args, installed = self.protected_overlay()
+        prefix = self.work / "guest"
+        data = installed.read_bytes()
+        upper = self.write(prefix, "private/etc/pam.d/sudo", data, 0o444)
+        with self.assertRaisesRegex(ValueError, "shadowed"):
+            inputs.check_generation_images("verify-images", *args)
+        upper.unlink()
+        installed.chmod(0o644)
+        installed.write_bytes(data + b"# changed\n")
+        installed.chmod(0o444)
+        with self.assertRaisesRegex(ValueError, "bytes changed"):
+            inputs.generation_images(*args)
+        installed.chmod(0o644)
+        installed.write_bytes(data)
+        with self.assertRaisesRegex(ValueError, "mode"):
+            inputs.check_generation_images("verify-images", *args)
+        installed.chmod(0o444)
+        self.write(self.runtime, "private/etc/pam.d/alias", data, 0o444)
+        (prefix / "etc").symlink_to("other")
+        (prefix / "other/pam.d").mkdir(parents=True)
+        (prefix / "other/pam.d/sudo").symlink_to("/private/etc/pam.d/alias")
+        with self.assertRaisesRegex(ValueError, "shadowed"):
             inputs.check_generation_images("verify-images", *args)
 
     def test_generation_identity_and_replaced_image(self):
