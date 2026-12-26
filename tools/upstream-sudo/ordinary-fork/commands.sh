@@ -189,18 +189,28 @@ check_metadata "$original" 0:0:100644 -O 'bad permissions, should be mode 0440'
 echo FORK_VISUDO_WRONG_MODE
 
 # Upstream's parser reads stdin and never runs the requested command.
-match_rule() (
-    arg=$1 expected=$2 decision=$3 user=$4 subject=$5
+check_match() (
+    expected=$1 decision=$2 password=$3
+    shift 3
     rc=0
-    printf '%s\n' "$subject ALL=(ubuntu:ubuntu) /usr/bin/id -u, !/usr/bin/id -g" |
-        /Volumes/SystemRoot/trial/testsudoers -u ubuntu -g ubuntu "$user" /usr/bin/id "$arg" \
-            >"$out/match" 2>&1 || rc=$?
+    /Volumes/SystemRoot/trial/testsudoers "$@" >"$out/match" 2>&1 || rc=$?
     if [ "$rc" != "$expected" ] || ! grep -qxF 'Parses OK' "$out/match" ||
-        ! grep -qxF 'Password required' "$out/match" ||
+        [ "$(grep -xcF 'Password required' "$out/match")" != "$password" ] ||
         [ "$(grep '^Command ' "$out/match")" != "Command $decision" ]; then
         cat "$out/match" >&2
         exit 1
     fi
+)
+match_rule() (
+    arg=$1 expected=$2 decision=$3 user=$4 subject=$5
+    printf '%s\n' "$subject ALL=(ubuntu:ubuntu) /usr/bin/id -u, !/usr/bin/id -g" |
+        check_match "$expected" "$decision" 1 -u ubuntu -g ubuntu "$user" /usr/bin/id "$arg"
+)
+# Exercise the numeric run-as rule from the command policy fixture. Missing
+# matches differ from an explicit negation and must return status 2, not 3.
+match_policy() (
+    check_match "$1" "$2" 0 -u "#$3" -g "#$4" ubuntu "/opt/darling-sudo-policy/$5" "$6" \
+        </Volumes/SystemRoot/trial/parser-policy
 )
 # On Darwin, upstream's getgrouplist_test compiles out its checks when
 # getgrouplist_2 is available. Exercise the actual sudo utility path instead.
@@ -211,10 +221,15 @@ awk 'NR != 1 || NF != 21 {exit 1}
     END {if (NR != 1) exit 1}' "$out/groups"
 match_rule -u 0 allowed ubuntu ubuntu
 match_rule -u 0 allowed "$wide" "%$wide-60041"
+match_policy 0 allowed 0 0 command allowed
 echo FORK_TESTSUDOERS_allowed
 match_rule -g 3 denied ubuntu ubuntu
 match_rule -g 3 denied "$wide" "%$wide-60041"
 echo FORK_TESTSUDOERS_denied
 match_rule -G 2 unmatched ubuntu ubuntu
 match_rule -u 2 unmatched ubuntu "%$wide-60041"
+match_policy 2 unmatched 0 0 denied-command denied
+match_policy 2 unmatched 0 0 command denied
+match_policy 2 unmatched 1000 0 command allowed
+match_policy 2 unmatched 0 1000 command allowed
 echo FORK_TESTSUDOERS_unmatched
