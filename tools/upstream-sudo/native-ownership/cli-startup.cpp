@@ -99,7 +99,23 @@ int main(int argc, char** argv) {
         held->manifestDigest() != selection.manifestDigest || held->entryCount() != entries)
         return fail("selection", -ESTALE);
     size_t visible = 0;
-    if (int err = held->verifyPublicCopy(lower, proof, visible)) return fail("public copy", err);
+    // Hold the startup files before the graph walk. The native loader and
+    // its first guest input are distinct from the later init executable.
+    auto pin = [&](const char* path, Object& result) {
+        int fd = LegacyProjectionDetail::openPath(lower.descriptor(), path, O_PATH);
+        if (fd < 0) return fd;
+        FD owned(fd);
+        return Object::pin(fd, result);
+    };
+    Object loader, first, init;
+    constexpr auto loaderPath = "usr/libexec/darling/mldr";
+    constexpr auto firstPath = "usr/libexec/darling/vchroot";
+    constexpr auto initPath = "sbin/launchd";
+    if (int err = pin(loaderPath, loader)) return fail("public copy", err);
+    if (int err = pin(firstPath, first)) return fail("public copy", err);
+    if (int err = pin(initPath, init)) return fail("public copy", err);
+    if (int err = held->verifyPublicCopy(lower, proof, visible,
+            {{loaderPath, loader}, {firstPath, first}, {initPath, init}})) return fail("public copy", err);
     std::printf("Verified %zu public entries against retained generation after drop\n", visible);
     std::vector<uint8_t> header;
     if (int err = held->readRegular("usr/lib/dyld", 0, 8, header)) return fail("dyld", err);
