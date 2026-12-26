@@ -54,6 +54,18 @@ for phase in initial restart; do
         test -x /opt/sudo-upstream/bin/sudo
         test -x /opt/sudo-upstream/sbin/visudo
         test -r /opt/sudo-upstream/libexec/sudo/sudoers.so
+        # Check the declarations independently of native projection modes.
+        # With no path, Darwin stat reads the open file on standard input.
+        check_installed() {
+            path=/opt/sudo-upstream/$1
+            test "$(/usr/bin/stat -f "%u:%g:%p" "$path")" = "0:0:$2"
+            test "$(/usr/bin/stat -f "%u:%g:%p" <"$path")" = "0:0:$2"
+        }
+        check_installed etc/sudo.conf 100644
+        check_installed bin/sudo 104755
+        check_installed sbin/visudo 100555
+        check_installed libexec/sudo/libsudo_util.0.dylib 100555
+        check_installed libexec/sudo/sudoers.so 100555
         test "$(/usr/bin/id -u)" = "$1"
         test "$(/usr/bin/id -g)" = "$2"
         /usr/bin/id
