@@ -136,6 +136,15 @@ PASS sudo PTY relay resized, exchanged input and output, and preserved the next 
         cmp /trial/event-conversation "$DPREFIX/opt/event-conversation"
         guest /opt/event-conversation
         guest /opt/event-monitor
+        # Upstream checks include ownership, modes, command digests and Runas groups.
+        result=$(guest /bin/sh -ec '
+            mkdir /opt/testsudoers-build
+            cd /opt/testsudoers-build
+            cp /Volumes/SystemRoot/trial/system-testsudoers ./testsudoers
+            cmp /Volumes/SystemRoot/trial/system-testsudoers ./testsudoers
+            /bin/bash /Volumes/SystemRoot/trial/regress/harness testsudoers
+        ') || { printf '%s\n' "$result" >&2; exit 1; }
+        test "$result" = 'testsudoers: 16 tests run, 0 errors, 100% success rate'
     fi
     # Exercise the system build and its relative alias without replacing the shim.
     if [ "$phase" = prepare ]; then

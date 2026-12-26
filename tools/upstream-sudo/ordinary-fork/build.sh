@@ -123,20 +123,23 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     }
     build_event event-pam "$STAGE_DIR/opt/sudo-upstream/libexec/sudo"
     # Upstream regression programs stay outside both installed packages.
+    build_regression() (
+        local program=$1 dest=$2 name=${1##*/}
+        cd "$BUILD_DIR/${program%/*}"
+        if [[ $name == check_starttime ]]; then
+            # starttime.c defines this privately. Without it the upstream
+            # regression compiles an empty main even on 4.4BSD platforms.
+            grep -qx '#define HAVE_KINFO_PROC_44BSD 1' "$BUILD_DIR/config.h"
+            make -j4 --eval='check_starttime.o: private CPPFLAGS += -Dsudo_kinfo_proc=kinfo_proc' "$name"
+        else
+            make -j4 "$name"
+        fi
+        /bin/sh "$BUILD_DIR/libtool" --mode=install /usr/bin/install -m 0755 "$name" "$dest/$name"
+        "$SIGNER" "$dest/$name"
+    )
     (
         for program in plugins/sudoers/testsudoers lib/util/getgids lib/util/closefrom_test lib/util/open_parent_dir_test plugins/sudoers/check_starttime src/check_ttyname; do
-            cd "$BUILD_DIR/${program%/*}"
-            name=${program##*/}
-            if [[ $name == check_starttime ]]; then
-                # starttime.c defines this privately. Without it the upstream
-                # regression compiles an empty main even on 4.4BSD platforms.
-                grep -qx '#define HAVE_KINFO_PROC_44BSD 1' "$BUILD_DIR/config.h"
-                make -j4 --eval='check_starttime.o: private CPPFLAGS += -Dsudo_kinfo_proc=kinfo_proc' "$name"
-            else
-                make -j4 "$name"
-            fi
-            /bin/sh "$BUILD_DIR/libtool" --mode=install /usr/bin/install -m 0755 "$name" "$work/$name"
-            "$SIGNER" "$work/$name"
+            build_regression "$program" "$work"
         done
         test -z "$(git -C "$SUDO_SRC" status --porcelain)"
     ) >>"$work/build.log" 2>&1
@@ -220,6 +223,17 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
                 --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
                 bash "$recipe/build-system-layout.sh" >>"$work/build.log" 2>&1
             cmp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
+            # Keep the system parser separate from the /opt build. Use the
+            # pinned harness and its expected output without filtering stderr.
+            suite="$work/system-policy"
+            src="$SUDO_SRC/plugins/sudoers/regress"
+            mkdir -p "$suite/regress/testsudoers"
+            build_regression plugins/sudoers/testsudoers "$suite" >>"$work/build.log" 2>&1
+            sed -e 's|@abs_srcdir@|/Volumes/SystemRoot/trial/regress|' \
+                -e 's|@abs_builddir@|/opt/testsudoers-build/regress|' \
+                -e 's|@SHELL@|/bin/bash|' -e 's|@JQ@|:|' "$src/harness.in" >"$suite/regress/harness"
+            install -m644 "$src"/testsudoers/{test2.inc,group,passwd,test{2,3,4,5,17,21,22,23}.{sh,out.ok}} \
+                "$suite/regress/testsudoers/"
             for probe in event-monitor event-relay event-nopty event-conversation; do
                 build_event "$probe" "$STAGE_DIR/usr/libexec/sudo"
             done
