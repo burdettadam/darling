@@ -62,8 +62,16 @@ for phase in initial restart; do
             test "$(/usr/bin/stat -f "$2" <"$1")" = "$3"
         }
         check_installed() {
-            check_metadata "$1" "%u:%g:%p" "0:0:$2"
+            identity=$(/usr/bin/stat -f "%d:%i" "$1")
+            check_metadata "$1" "%u:%g:%p:%d:%i" "0:0:$2:$identity"
         }
+        # Supporting files in the writable prefix also create parent directories.
+        # Verify the merged directories independently of the installed files.
+        for directory in /private/etc/pam.d /opt /opt/sudo-upstream \
+                /opt/sudo-upstream/bin /opt/sudo-upstream/sbin /opt/sudo-upstream/etc \
+                /opt/sudo-upstream/libexec /opt/sudo-upstream/libexec/sudo; do
+            check_installed "$directory" 40755
+        done
         check_installed /private/etc/pam.d/sudo 100644
         check_installed /opt/sudo-upstream/etc/sudo.conf 100644
         # The public copy excludes the restricted file and include directory.
