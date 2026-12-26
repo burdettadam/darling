@@ -2453,7 +2453,8 @@ class CoreDependencyControls(unittest.TestCase):
         self.builder = load('initial_dependency_controls', HERE / 'build.py')
         self.files = {}
         for name in ('src/startup/mldr/mldr.c', 'src/startup/mldr/initial_image.c',
-                     'src/startup/mldr/loader.c', 'src/dyld/start.c', 'src/libsystem_kernel/start.c',
+                     'src/startup/mldr/loader.c', 'src/startup/mldr/image_protection.c',
+                     'src/dyld/start.c', 'src/libsystem_kernel/start.c',
                      'include/header.h'):
             path = self.checkout / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -2539,9 +2540,9 @@ class CoreDependencyControls(unittest.TestCase):
         child.mkdir()
         for index in range(1, 4):
             (self.checkout / f'module {index}').mkdir()
-        files = ['src/startup/mldr/initial_image.c', 'tools/upstream-sudo/policy/command.c']
-        (self.checkout / files[1]).parent.mkdir(parents=True)
-        (self.checkout / files[1]).write_bytes(b'caller')
+        files = ['tools/upstream-sudo/policy/command.c', *c.LOADER_SOURCES]
+        (self.checkout / files[0]).parent.mkdir(parents=True)
+        (self.checkout / files[0]).write_bytes(b'caller')
         for index in range(1025):
             (child / str(index)).write_bytes(str(index).encode())
         (child / 'alias').symlink_to('0')
@@ -2611,6 +2612,12 @@ class CoreDependencyControls(unittest.TestCase):
         sibling.write_text('bad: $(UNKNOWN)\n')
         with self.assertRaisesRegex(RuntimeError, 'unit7.d.*variables'):
             parallel()
+
+    def test_snapshot_implementation_must_be_compiled(self):
+        inputs = self.inputs.replace(f'{self.prefix}/src/startup/mldr/image_protection.c', '')
+        self.depfile.write_text(f'caller.o: {inputs}\n')
+        with self.assertRaisesRegex(ValueError, 'required loader/dyld/kernel compiled inputs absent'):
+            self.inventory()
 
     def test_missing_or_untracked_header_names_its_dependency_file(self):
         (self.build / 'lib/SDK').symlink_to(self.checkout / 'include', target_is_directory=True)

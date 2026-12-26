@@ -65,6 +65,11 @@ static void test_snapshot(void)
 	int fd = temp_file(length);
 
 	lseek(fd, 1234, SEEK_SET);
+	check(mldr_snapshot_image_bounded(fd, length - 1) == -EFBIG, "reject before copying beyond the caller limit");
+	int bounded = mldr_snapshot_image_bounded(fd, length);
+	check(bounded >= 0 && pread(bounded, data, length, 0) == (ssize_t)length && has_pattern(data, length),
+		"the caller limit includes an exact-size snapshot");
+	if (bounded >= 0) close(bounded);
 	int snapshot = mldr_snapshot_image(fd);
 	check(snapshot >= 0, "snapshot of a regular file");
 	if (snapshot < 0) {
@@ -144,6 +149,7 @@ static void test_errors(void)
 	if (sizeof(off_t) >= 8) {
 		check(ftruncate(fd, (off_t)MLDR_SNAPSHOT_IMAGE_MAX + 1) == 0, "a sparse file above the limit");
 		check(mldr_snapshot_image(fd) == -EFBIG, "a file above the limit: EFBIG");
+		check(mldr_snapshot_image_bounded(fd, SIZE_MAX) == -EFBIG, "a caller cannot raise the loader limit");
 	}
 	close(fd);
 

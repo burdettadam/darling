@@ -40,6 +40,10 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #endif
 
 int mldr_snapshot_image(int fd) {
+	return mldr_snapshot_image_bounded(fd, MLDR_SNAPSHOT_IMAGE_MAX);
+}
+
+int mldr_snapshot_image_bounded(int fd, size_t limit) {
 	char buffer[16384];
 	struct stat st;
 	unsigned long long offset = 0;
@@ -49,7 +53,7 @@ int mldr_snapshot_image(int fd) {
 		return -errno;
 	if (!S_ISREG(st.st_mode) || st.st_size <= 0)
 		return -EINVAL;
-	if ((unsigned long long)st.st_size > MLDR_SNAPSHOT_IMAGE_MAX)
+	if ((unsigned long long)st.st_size > MLDR_SNAPSHOT_IMAGE_MAX || (unsigned long long)st.st_size > limit)
 		return -EFBIG;
 
 	snapshot = memfd_create("darling-image-snapshot", MFD_CLOEXEC | MFD_ALLOW_SEALING);

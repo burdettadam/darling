@@ -27,6 +27,9 @@ extern "C" {
 }
 #include "retained-image-memory-fixture.hpp"
 #include "initial_image.h"
+extern "C" {
+#include "image_protection.h"
+}
 #include "native-deallocation-observer.hpp"
 #include "native-submission-observer.hpp"
 #include <kern/cs_blobs.h>
@@ -44,7 +47,6 @@ extern "C" {
 #include <iterator>
 #include <linux/capability.h>
 #include <linux/magic.h>
-#include <linux/memfd.h>
 #include <memory>
 #include <openssl/sha.h>
 #include <poll.h>
@@ -717,34 +719,30 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
     require(input.fd() >= 0 && fstat(input.fd(), &before) == 0 && S_ISREG(before.st_mode) && before.st_uid == 0 &&
         (before.st_mode & 07777) == 0444 && before.st_size > 32 && before.st_size <= MLDR_INITIAL_IMAGE_MAX,
         "root-owned bounded initial image source");
-    std::vector<uint8_t> bytes(static_cast<size_t>(before.st_size));
-    size_t cursor = 0;
-    while (cursor < bytes.size()) {
-        auto count = read(input.fd(), bytes.data() + cursor, bytes.size() - cursor);
-        if (count < 0 && errno == EINTR) continue;
-        require(count > 0, "complete source image read"); cursor += static_cast<size_t>(count);
-    }
+    const int snapshot = mldr_snapshot_image_bounded(input.fd(), MLDR_INITIAL_IMAGE_MAX);
+    require(snapshot >= 0, "own sealed initial image snapshot");
+    FD writable(snapshot);
     uint8_t extra;
-    require(read(input.fd(), &extra, 1) == 0 && fstat(input.fd(), &after) == 0 && before.st_dev == after.st_dev &&
+    require(pread(input.fd(), &extra, 1, before.st_size) == 0 && fstat(input.fd(), &after) == 0 && before.st_dev == after.st_dev &&
         before.st_ino == after.st_ino && before.st_size == after.st_size && before.st_mtim.tv_sec == after.st_mtim.tv_sec &&
         before.st_mtim.tv_nsec == after.st_mtim.tv_nsec && before.st_ctim.tv_sec == after.st_ctim.tv_sec &&
         before.st_ctim.tv_nsec == after.st_ctim.tv_nsec, "initial source stayed stable");
-    DeclarationGeneration observed{};
-    require(SHA256(bytes.data(), bytes.size(), observed.data()) && observed == expected, "initial image matches bound source bytes");
-    FD writable(syscall(SYS_memfd_create, "darling-initial-image", MFD_CLOEXEC | MFD_ALLOW_SEALING));
-    require(writable.fd() >= 0, "own initial image snapshot");
-    cursor = 0;
-    while (cursor < bytes.size()) {
-        auto count = write(writable.fd(), bytes.data() + cursor, bytes.size() - cursor);
-        if (count < 0 && errno == EINTR) continue;
-        require(count > 0, "complete image snapshot write"); cursor += static_cast<size_t>(count);
-    }
-    require(fcntl(writable.fd(), F_ADD_SEALS, F_SEAL_WRITE | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_SEAL) == 0,
-        "seal image contents and size irreversibly");
     auto aliasPath = "/proc/self/fd/" + std::to_string(writable.fd());
     FD readonly(open(aliasPath.c_str(), O_RDONLY | O_CLOEXEC));
     okay(mldr_initial_image_validate(readonly.fd()), "production initial-image ownership validator");
     writable = FD();
+    // Bind the digest to the sealed object actually passed to the loader.
+    std::vector<uint8_t> bytes(static_cast<size_t>(before.st_size));
+    size_t cursor = 0;
+    while (cursor < bytes.size()) {
+        auto count = read(readonly.fd(), bytes.data() + cursor, bytes.size() - cursor);
+        if (count < 0 && errno == EINTR) continue;
+        require(count > 0, "complete sealed image read"); cursor += static_cast<size_t>(count);
+    }
+    require(read(readonly.fd(), &extra, 1) == 0 && lseek(readonly.fd(), 0, SEEK_SET) == 0,
+        "exact initial snapshot length and offset");
+    DeclarationGeneration observed{};
+    require(SHA256(bytes.data(), bytes.size(), observed.data()) && observed == expected, "initial image matches bound source bytes");
     require(fcntl(readonly.fd(), F_SETFD, 0) == 0, "transfer only owned image across first native exec");
     return readonly;
 }

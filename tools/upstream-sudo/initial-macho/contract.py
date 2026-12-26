@@ -45,6 +45,8 @@ PARSER_DIAGNOSTIC = b'stdin:1:14: syntax error\nroot ALL=(ALL\n             ^\n'
 PARSER_DEFINE = '-DDARLING_POLICY_VISUDO_PARSER=1'
 PAM_STAT_MACRO = '-DDARLING_POLICY_PAM_STAT_FIXTURE'
 PAM_STAT_DEFINE = PAM_STAT_MACRO + '=1'
+LOADER_SOURCES = ('src/startup/mldr/mldr.c', 'src/startup/mldr/loader.c',
+                  'src/startup/mldr/initial_image.c', 'src/startup/mldr/image_protection.c')
 PAM_STAT_SOURCE = 'tools/upstream-sudo/pam_fixture_metadata.py'
 MAX_PAM_STAT_HEADER = 8192
 DISK_DEFINE = '-DDARLING_POLICY_DISK_IMAGE_PARSER=1'
@@ -362,9 +364,9 @@ def source_names():
           CONFIG_EXAMPLE, 'initial_macho_test.cpp', 'native-submission-observer.cpp', 'native-submission-observer.hpp')))) + (
         'THIRD-PARTY-NOTICES.md',
         '.github/workflows/initial-macho-vm.yaml',
-        'src/startup/mldr/mldr.c', 'src/startup/mldr/loader.h',
-        'src/startup/mldr/loader.c', 'src/startup/mldr/initial_image.c',
-        'src/startup/mldr/initial_image.h', 'src/startup/mldr/CMakeLists.txt',
+        *LOADER_SOURCES, 'src/startup/mldr/loader.h', 'src/startup/mldr/initial_image.h',
+        'src/startup/mldr/image_protection.h', 'src/startup/mldr/CMakeLists.txt',
+        'tests/mldr/image_protection.c',
         'tests/mldr/initial_image.c', 'tests/mldr/exec_image.c',
         'tests/mldr/run-exec-transition.py', 'tools/upstream-sudo/policy/command.c', PAM_STAT_SOURCE,
         'tools/upstream-sudo/policy/legacy-stat.c', 'tools/upstream-sudo/policy/legacy-stat.h',

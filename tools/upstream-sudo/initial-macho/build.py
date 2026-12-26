@@ -277,7 +277,7 @@ def collect_sources(checkout, pool, *, wide=False):
             files.update(rows)
             queue.extend(links)
     require(len(repositories) >= 5 and len(files) >= 1000 and
-            'src/startup/mldr/initial_image.c' in files and 'tools/upstream-sudo/policy/command.c' in files,
+            all(name in files for name in contract.LOADER_SOURCES) and 'tools/upstream-sudo/policy/command.c' in files,
             'core source closure is incomplete')
     return {'repositories': repositories, 'files': files, 'bytes': total}
 
@@ -453,9 +453,7 @@ def compiled_inventory(checkout, build, sources, *, jobs=1, generator='make', lo
     if generator == 'ninja':
         for name in ('build.ninja', 'CMakeFiles/rules.ninja', '.ninja_deps', '.ninja_log'):
             generated[name] = native.regular(build / name, MAX_SOURCE_FILE)
-    required = ('src/startup/mldr/mldr.c', 'src/startup/mldr/initial_image.c',
-                'src/startup/mldr/loader.c')
-    require(all(name in project for name in required) and
+    require(all(name in project for name in contract.LOADER_SOURCES) and
             any('/dyld/' in name for name in project) and
             any('/libsystem_kernel/' in name for name in project), 'required loader/dyld/kernel compiled inputs absent')
     return {'compiled_project_inputs': project, 'generated_inputs': generated,

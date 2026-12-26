@@ -42,6 +42,10 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
  */
 int mldr_snapshot_image(int fd);
 
+/* Apply a tighter inclusive byte limit at the copy's own fstat, even if
+ * the caller already checked the source. Never exceeds the loader limit. */
+int mldr_snapshot_image_bounded(int fd, size_t limit);
+
 /**
  * Makes a read-only mapping immutable: the pages in [addr, addr + len) are
  * copied into anonymous memory that replaces the mapping at the same address

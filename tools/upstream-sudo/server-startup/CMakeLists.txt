@@ -128,9 +128,10 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     add_executable(initial-macho-test $<TARGET_OBJECTS:server_common> "${initial_entry}")
     inherit_native_target(initial-macho-test darlingserver)
     add_dependencies(initial-macho-test generate_dserver_rpc_wrappers rtsig_h)
-    # The real loader provides guest RPC. Only its source-descriptor validator
-    # is shared with the native launch fixture; no native RPC client is linked.
-    add_library(initial_macho_source STATIC "${mldr_source}/initial_image.c")
+    # Share the loader's sealed snapshot and descriptor checks without linking
+    # a native RPC client. The real loader provides guest RPC.
+    add_library(initial_macho_source STATIC "${mldr_source}/initial_image.c"
+        "${mldr_source}/image_protection.c")
     set_target_properties(initial_macho_source PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
     # Observe only this test executable's completed native deallocations. The
     # production executable and shared Server translation units are unchanged.
