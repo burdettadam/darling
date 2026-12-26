@@ -23,5 +23,6 @@ echo INDEXED_REFRESH_RETAINED
 test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt/darling-ownership-contracts"
 cp /trial/ownership "$DPREFIX/opt/ownership"
+cp /trial/event-monitor "$DPREFIX/opt/event-monitor"
 cp /trial/pam-tty "$DPREFIX/opt/pam-tty"
 echo INDEXED_WARM_STOPPED

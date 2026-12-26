@@ -284,6 +284,9 @@ entry_probe "$1" launch "$2" || exit $?
                                 lower, 'INDEXED_LOWER_READONLY prepare', 'INDEXED_RESUME_AFTER_COPY_UP', 'INDEXED_LAYER_CHECK prepare', mount, 'INDEXED_RESUMED_STAT'])
             records.append('INDEXED_SYSTEM_TOOLS ' + phase)
             records.append('INDEXED_SYSTEM_BUNDLES ' + phase)
+            if phase == 'verify':
+                records.extend(['PASS direct exec preserved opposite SIGTTIN and SIGTTOU dispositions',
+                                 'PASS sudo parent received PID, E2BIG, direct and retry exits, and detected monitor EOF'])
             records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
             records.extend(['INDEXED_RETAINED_CONFIG ' + phase, 'INDEXED_SYSTEM_PACKAGE ' + phase])
             if phase == 'verify':
@@ -358,6 +361,9 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_PRIVATE_BACKING', b''),
                         complete.replace(b'INDEXED_SYSTEM_TOOLS verify', b'INDEXED_SYSTEM_TOOLS prepare'),
                         complete.replace(b'INDEXED_SYSTEM_BUNDLES verify', b''),
+                        complete.replace(b'PASS direct exec ', b''),
+                        complete.replace(b'E2BIG, direct and retry exits', b'direct exit'),
+                        complete.replace(b'PASS sudo parent ', b''),
                         complete.replace(b'INDEXED_SYSTEM_XAR_REFUSAL prepare', b''),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE restore', b'INDEXED_SYSTEM_PACKAGE upgrade'),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE verify', b''),

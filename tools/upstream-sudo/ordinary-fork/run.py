@@ -162,7 +162,8 @@ def validate_indexed(boot, serial):
     require(boot['exit_code'] == 0 and boot['process_reaped'] is True,
             'indexed guest QEMU failed or was not reaped')
     lines = serial.decode('utf-8').splitlines()
-    markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PARENT_VIEW'))]
+    markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PARENT_VIEW',
+                                                        'PASS direct exec ', 'PASS sudo parent '))]
     expected = [re.escape('INDEXED_BOOT ' + vm.RELEASE), 'INDEXED_RUNTIME_INITIAL', 'INDEXED_REFRESH_RETAINED', 'INDEXED_WARM_STOPPED',
                 'INDEXED_LOWER_READONLY initial', 'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_REFRESH_RETRIED', 'INDEXED_ATTACHED_STAT']
     for phase in ('prepare', 'verify'):
@@ -171,6 +172,9 @@ def validate_indexed(boot, serial):
                              'INDEXED_RESUME_AFTER_COPY_UP', 'INDEXED_LAYER_CHECK prepare', 'INDEXED_RESUMED_STAT'])
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
+        if phase == 'verify':
+            expected.extend(['PASS direct exec preserved opposite SIGTTIN and SIGTTOU dispositions',
+                             'PASS sudo parent received PID, E2BIG, direct and retry exits, and detected monitor EOF'])
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
         actions = (phase,) if phase == 'prepare' else (phase, 'upgrade', 'restore', 'remove', 'reinstall', 'reject')
         for action in actions:

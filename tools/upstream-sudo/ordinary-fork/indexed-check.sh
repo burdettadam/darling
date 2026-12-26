@@ -123,6 +123,11 @@ check_phase() {
         grep -Fx 'SYSTEM_PLUGIN_ABI policy io audit audit_json group_file system_group' "$log" ||
         { cat "$log"; exit 1; }
     echo "INDEXED_SYSTEM_BUNDLES $phase"
+    # This checks ordinary exec return and retry, not managed cancellation.
+    if [ "$phase" = verify ]; then
+        cmp /trial/event-monitor "$DPREFIX/opt/event-monitor"
+        guest /opt/event-monitor
+    fi
     # Exercise the system build and its relative alias without replacing the shim.
     if [ "$phase" = prepare ]; then
         test "$(readlink /trial/system-command/sudoedit)" = sudo
