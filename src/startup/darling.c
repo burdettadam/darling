@@ -2781,9 +2781,9 @@ void setupPrefix()
 		exit(1);
 	}
 
-	// NonRoot copies the lower directories only after the launcher's
-	// shared-temp mode repair. A read-only lower must not supply their modes.
-	if (g_mode == LAUNCHER_MODE_NONROOT && !launcherCreateCopyTmpDirs(prefix))
+	// Create both directories before shared-temp mode repair. Otherwise a
+	// read-only lower supplies its modes on first overlay mount or copy.
+	if (!launcherCreatePrefixTmpDirs(prefix))
 	{
 		fprintf(stderr, "Cannot create temporary directories in the new prefix %s\n", prefix);
 		exit(1);

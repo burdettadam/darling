@@ -148,7 +148,7 @@ static bool openPrefixDirNoFollow(int* fd, const char* rel)
 	return true;
 }
 
-bool launcherCreateCopyTmpDirs(const char* prefix)
+bool launcherCreatePrefixTmpDirs(const char* prefix)
 {
 	static const char* const parents[] = { "private", "private/var" };
 
