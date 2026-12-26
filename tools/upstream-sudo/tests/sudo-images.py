@@ -37,28 +37,80 @@ class Images(unittest.TestCase):
             with self.assertRaises(ValueError):
                 api["receive"](io.BytesIO(raw))
 
-    def test_combined(self):
+    def prepare(self, declare_service_dir=True):
         images = api["receive"](io.BytesIO(self.raw))
         base = self.case.work
+        for name in ("pam_policy.py", "pam.d/sudo"):
+            target = base / "program/tools/upstream-sudo" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(HERE / name, target)
         catalog = base / "installed/usr/share/darling/guest-metadata"
         tree = base / "installed/usr/libexec/darling"
         catalog.mkdir(parents=True)
         tree.mkdir(parents=True)
         (tree / "existing").write_bytes(b"base")
+        (tree / "private/etc/pam.d").mkdir(parents=True)
+        directories = ["private", "private/etc"]
+        if declare_service_dir:
+            directories.append("private/etc/pam.d")
         data = json.dumps(dict(format=1, kind="darling-guest-metadata-declarations", component="base",
             coverage="partial", runtime_admitted=False, entries=[
-                dict(path="existing", type="file", mode="0444", uid=0, gid=0)])).encode()
+                dict(path="existing", type="file", mode="0444", uid=0, gid=0)] + [
+                dict(path=name, type="directory", mode="0755", uid=0, gid=0) for name in directories])).encode()
         (catalog / "base.json").write_bytes(data)
         digest = api["digest"]
         manifest = f"darling-guest-metadata-generation 1\n{digest(data)} base.json\n".encode()
         (catalog / "generation.manifest").write_bytes(manifest)
         parser["produce"](tree, catalog, digest(manifest))
         (base / "plan.json").write_text(json.dumps(dict(components=["base"], declarations_sha256=digest(manifest))))
+        return base, images, tree, catalog
+
+    def test_occupied_service(self):
+        base, images, tree, _ = self.prepare()
+        service = tree / api["SERVICE"]
+        service.write_bytes(b"existing")
+        with self.assertRaises(ValueError):
+            api["install"](base, images, parser)
+        self.assertEqual(service.read_bytes(), b"existing")
+        service.unlink()
+        service.symlink_to("missing")
+        with self.assertRaises(ValueError):
+            api["install"](base, images, parser)
+        self.assertTrue(service.is_symlink())
+        self.assertFalse((tree / "opt").exists())
+
+    def test_undeclared_service_directory(self):
+        base, images, tree, _ = self.prepare(declare_service_dir=False)
+        with self.assertRaisesRegex(ValueError, "missing declared PAM"):
+            api["install"](base, images, parser)
+        self.assertFalse((tree / api["SERVICE"]).exists())
+
+    def test_service_source_is_not_a_stream_input(self):
+        base, images, tree, _ = self.prepare()
+        data = (HERE / "pam.d/sudo").read_bytes()
+        header = f"{api['SERVICE']} {len(data)} {api['digest'](data)}\n".encode()
+        with self.assertRaises(ValueError):
+            api["receive"](io.BytesIO(header + data + self.raw))
+        (base / "program/tools/upstream-sudo/pam.d/sudo").write_bytes(b"")
+        with self.assertRaisesRegex(ValueError, "reviewed real-module stack"):
+            api["install"](base, images, parser)
+        self.assertFalse((tree / api["SERVICE"]).exists())
+
+    def test_combined(self):
+        base, images, tree, catalog = self.prepare()
+        digest = api["digest"]
         count, selection, payloads = api["install"](base, images, parser)
-        self.assertEqual(count, 12)
+        self.assertEqual(count, 16)
         self.assertEqual(selection, digest((catalog / "generation.manifest").read_bytes()))
         self.assertEqual(payloads, digest((catalog / "payloads.manifest").read_bytes()))
         rows = json.loads((catalog / "sudo-images.json").read_bytes())["entries"]
+        self.assertIn(dict(path=api["SERVICE"], type="file", mode="0644", uid=0, gid=0), rows)
+        service = tree / api["SERVICE"]
+        self.assertEqual(service.read_bytes(), (HERE / "pam.d/sudo").read_bytes())
+        self.assertEqual(service.stat().st_mode & 0o7777, 0o644)
+        files = json.loads((catalog / "payloads.manifest").read_bytes())["files"]
+        self.assertEqual([row["sha256"] for row in files if row["path"] == api["SERVICE"]],
+                         [digest(service.read_bytes())])
         self.assertEqual([(row["path"], row["mode"]) for row in rows if int(row["mode"], 8) & 0o6000],
                          [("opt/sudo-upstream/bin/sudo", "4755")])
         for name, data in images.items():

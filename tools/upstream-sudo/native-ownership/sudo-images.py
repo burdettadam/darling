@@ -13,6 +13,7 @@ import sys
 
 COMPONENT = "sudo-images"
 CONFIG = "opt/sudo-upstream/etc/sudo.conf"
+SERVICE = "private/etc/pam.d/sudo"
 MAX_BYTES = 128 * 1024 * 1024
 REQUIRED = {"opt/sudo-upstream/" + name for name in ("bin/sudo", "sbin/visudo", "libexec/sudo/sudoers.so")}
 
@@ -86,6 +87,19 @@ def install(base, images, parser):
     directories = {str(d) for name in images for d in PurePosixPath(name).parents if str(d) != "."}
     if directories.intersection(images):
         raise ValueError("image directory conflict")
+    # The service comes only from the commit-checked installer, never the
+    # ordinary build stream. Do not override a preinstalled service.
+    policy = runpy.run_path(str(base / "program/tools/upstream-sudo/pam_policy.py"))
+    service = policy["plain_path"](tree, SERVICE)
+    if SERVICE in existing or os.path.lexists(service):
+        raise ValueError("unexpected existing sudo PAM service")
+    for parent in PurePosixPath(SERVICE).parents:
+        if str(parent) == ".":
+            break
+        entry = existing.get(str(parent))
+        if not entry or entry["type"] != "directory" or not (tree / parent).is_dir():
+            raise ValueError("missing declared PAM service directory")
+    images = {**images, SERVICE: policy["policy_bytes"]()}
     if "opt" in existing:
         if existing["opt"]["type"] != "directory" or not (tree / "opt").is_dir():
             raise ValueError("unexpected opt entry")
@@ -100,12 +114,12 @@ def install(base, images, parser):
         else:
             with path.open("xb") as out:
                 out.write(images[name])
-            path.chmod(0o644 if name == CONFIG else 0o555)
+            path.chmod(0o644 if name in (CONFIG, SERVICE) else 0o555)
             kind = "file"
         # The fixed upstream recipe declares guest mode separately from
         # native backing. No mode or owner is accepted from the stream.
         mode = "0755" if kind == "directory" else "0555"
-        if name == CONFIG:
+        if name in (CONFIG, SERVICE):
             mode = "0644"
         elif name == "opt/sudo-upstream/bin/sudo":
             mode = "4755"
