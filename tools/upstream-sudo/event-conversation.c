@@ -5,6 +5,7 @@
 #include <sys/wait.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <poll.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -70,12 +71,25 @@ ask(int slave, int cancel)
 }
 
 static int
-answer(int master, int slave, const struct termios *saved, int cancel)
+answer(int master, int slave, int lifetime, const struct termios *saved, int cancel)
 {
     struct termios term;
     char received[sizeof(prompt) - 1];
     size_t offset = 0;
     while (offset < sizeof(received)) {
+        /* We retain the slave to check restoration, so the master alone
+         * cannot report a child that exits before completing its prompt. */
+        struct pollfd fds[] = {{master, POLLIN, 0}, {lifetime, POLLIN, 0}};
+        int ready = poll(fds, 2, -1);
+        if (ready < 0 && errno == EINTR)
+            continue;
+        if (ready < 0)
+            return 21;
+        /* The child never writes here. Readability or hangup signals EOF. */
+        if (fds[1].revents & (POLLIN | POLLHUP))
+            return -1;
+        if (!(fds[0].revents & POLLIN))
+            return 21;
         ssize_t n = read(master, received + offset, sizeof(received) - offset);
         if (n <= 0)
             return 21;
@@ -99,26 +113,37 @@ attempt(int master, int slave, const struct termios *saved, int cancel)
 {
     if (fcntl(master, F_SETFL, 0))
         return 19;
-    pid_t child = fork();
-    if (child < 0)
+    int lifetime[2];
+    if (pipe(lifetime))
         return 20;
+    pid_t child = fork();
+    if (child < 0) {
+        close(lifetime[0]);
+        close(lifetime[1]);
+        return 20;
+    }
     if (!child) {
+        close(lifetime[0]);
         close(master);
         _exit(ask(slave, cancel));
     }
+    close(lifetime[1]);
     int status;
     struct termios term;
-    int rc = answer(master, slave, saved, cancel);
-    if (rc)
+    int rc = answer(master, slave, lifetime[0], saved, cancel);
+    close(lifetime[0]);
+    if (rc > 0)
         kill(child, SIGKILL);
     if (waitpid(child, &status, 0) != child)
         return 25;
-    if (rc)
+    if (rc > 0)
         return rc;
     if (!WIFEXITED(status))
         return 25;
     if (WEXITSTATUS(status))
         return WEXITSTATUS(status);
+    if (rc < 0)
+        return 21;
     if (tcgetattr(slave, &term) || term.c_iflag != saved->c_iflag ||
         term.c_oflag != saved->c_oflag || term.c_cflag != saved->c_cflag ||
         term.c_lflag != saved->c_lflag || memcmp(term.c_cc, saved->c_cc, sizeof(term.c_cc)))
