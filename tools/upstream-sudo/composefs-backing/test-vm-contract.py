@@ -3049,12 +3049,15 @@ class ContractTests(unittest.TestCase):
                b'-l:libjitterentropy.a -lz -lzstd -ldl -pthread\n')
         self.assertEqual(api.openssl_link_arguments(raw), [
             '-L', 'native=/usr/lib/x86_64-linux-gnu',
-            '-l', 'static:+verbatim=libssl.a', '-l', 'static:+verbatim=libz.a',
-            '-l', 'static:+verbatim=libcrypto.a', '-l', 'static:+verbatim=libjitterentropy.a',
-            '-l', 'static:+verbatim=libz.a', '-l', 'static:+verbatim=libzstd.a',
-            '-l', 'static:+verbatim=libdl.a', '-l', 'static:+verbatim=libpthread.a'])
-        self.assertNotIn('libjitterentropy.a', ' '.join(api.openssl_link_arguments(
-            b'-lssl -lz -lzstd -ldl -pthread -lcrypto -lz -lzstd -ldl -pthread\n')))
+            '-l', 'static=ssl', '-l', 'static=z',
+            '-l', 'static=crypto', '-l', 'static=jitterentropy',
+            '-l', 'static=z', '-l', 'static=zstd',
+            '-l', 'static=dl', '-l', 'static=pthread'])
+        self.assertEqual(api.openssl_link_arguments(
+            b'-lssl -lz -lzstd -ldl -pthread -lcrypto -lz -lzstd -ldl -pthread\n'),
+            [arg for name in ('ssl', 'z', 'zstd', 'dl', 'pthread',
+                              'crypto', 'z', 'zstd', 'dl', 'pthread')
+             for arg in ('-l', 'static=' + name)])
 
     def test_openssl_static_closure_rejects_unbounded_or_nonlibrary_options(self):
         for raw in (b'', b' ' * 4097, b'-lssl -lcrypto ' + b'-lz ' * 63,

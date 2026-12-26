@@ -74,9 +74,9 @@ def link_inputs(commands):
     link = api.openssl_static_link(commands)
     rows = {}
     for token in link["rustc_args"]:
-        if not token.startswith("static:+verbatim="):
+        if not token.startswith("static="):
             continue
-        name = token.removeprefix("static:+verbatim=")
+        name = "lib" + token.removeprefix("static=") + ".a"
         path = Path(subprocess.check_output(["/usr/bin/gcc", "-print-file-name=" + name],
                                            text=True, timeout=15).strip()).resolve(strict=True)
         require(path.is_file() and path.name == name, "static archive identity differs")

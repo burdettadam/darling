@@ -717,7 +717,9 @@ def openssl_link_arguments(raw):
             raise ValueError('unexpected OpenSSL static link option: ' + token)
         require(name in OPENSSL_LINK_LIBRARIES, 'unexpected OpenSSL static library: ' + name)
         libraries.append(name)
-        arguments.extend(('-l', 'static:+verbatim=lib' + name + '.a'))
+        # rustc rejects repeated +verbatim modifiers for the same archive.
+        # All allowed archives use the libNAME.a convention on this Linux target.
+        arguments.extend(('-l', 'static=' + name))
     require(libraries.count('ssl') == libraries.count('crypto') == 1 and
             libraries.index('ssl') < libraries.index('crypto'),
             'OpenSSL static closure lacks its ordered ssl/crypto inputs')
