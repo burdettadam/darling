@@ -125,6 +125,28 @@ check_service() {
     test "$(stat -c '%u:%g %a' "$service")" = '1000:1000 644'
     cmp /trial/sudo-upstream/etc/pam.d/sudo "$service"
 }
+check_account_file() (
+    test ! -L "$1" && test -f "$1" || exit 1
+    test "$(stat -c '%u:%g:%h' "$1")" = 1000:1000:1
+)
+# Public records in a stopped disposable prefix. No login or password data.
+# Use a separate account so the single-membership directory cases stay exact.
+prepare_policy_groups() (
+    accounts="$DPREFIX/private/etc"
+    stem=darling-sudo-wide
+    for file in "$accounts/passwd" "$accounts/group"; do
+        check_account_file "$file"
+        awk -F: -v stem="$stem" 'index($1,stem)==1 || ($3>=60021 && $3<=60041) ||
+            (NF==7 && $4>=60021 && $4<=60041) {exit 1}' "$file"
+    done
+    printf '%s:*:60021:60021:Group fixture:/Users/%s:/usr/bin/false\n' "$stem" "$stem" >>"$accounts/passwd"
+    printf '%s:*:60021:%s\n' "$stem" "$stem" >>"$accounts/group"
+    gid=60022
+    while [ "$gid" -le 60041 ]; do
+        printf '%s-%s:*:%s:%s\n' "$stem" "$gid" "$gid" "$stem" >>"$accounts/group"
+        gid=$((gid + 1))
+    done
+)
 # Only after shutdown. Preserve any existing configuration byte for byte.
 install_packaged_service() {
     check_service_path
@@ -283,6 +305,7 @@ for phase in prepare verify; do
     if [ "$phase" = prepare ]; then
         (set -C; umask 077; printf '%s\n' 'root ALL=(ALL' >"$DPREFIX/opt/invalid-sudoers")
         install_packaged_service
+        prepare_policy_groups
         echo FORK_PREPARE_STOPPED
     fi
 done
@@ -296,8 +319,7 @@ accounts="$DPREFIX/private/etc"
 stem=darling-sudo-test-auth
 for db in passwd group; do
     file="$accounts/$db"
-    test ! -L "$file" && test -f "$file" || exit 1
-    test "$(stat -c '%u:%g:%h' "$file")" = 1000:1000:1
+    check_account_file "$file"
     awk -F: -v stem="$stem" 'index($1,stem)==1 || ($3>=60010 && $3<=60013) || $3==60020 || (NF==7 && $4==60020) {exit 1}' "$file"
 done
 mkdir "$DPREFIX/opt/darling-account-contracts"

@@ -178,10 +178,10 @@ echo FORK_VISUDO_WRONG_MODE
 
 # Upstream's parser reads stdin and never runs the requested command.
 match_rule() (
-    arg=$1 expected=$2 decision=$3
+    arg=$1 expected=$2 decision=$3 user=$4 subject=$5
     rc=0
-    printf '%s\n' 'ubuntu ALL=(ubuntu:ubuntu) /usr/bin/id -u, !/usr/bin/id -g' |
-        /Volumes/SystemRoot/trial/testsudoers -u ubuntu -g ubuntu ubuntu /usr/bin/id "$arg" \
+    printf '%s\n' "$subject ALL=(ubuntu:ubuntu) /usr/bin/id -u, !/usr/bin/id -g" |
+        /Volumes/SystemRoot/trial/testsudoers -u ubuntu -g ubuntu "$user" /usr/bin/id "$arg" \
             >"$out/match" 2>&1 || rc=$?
     if [ "$rc" != "$expected" ] || ! grep -qxF 'Parses OK' "$out/match" ||
         ! grep -qxF 'Password required' "$out/match" ||
@@ -189,8 +189,20 @@ match_rule() (
         cat "$out/match" >&2
         exit 1
     fi
-    echo "FORK_TESTSUDOERS_$decision"
 )
-match_rule -u 0 allowed
-match_rule -g 3 denied
-match_rule -G 2 unmatched
+# On Darwin, upstream's getgrouplist_test compiles out its checks when
+# getgrouplist_2 is available. Exercise the actual sudo utility path instead.
+wide=darling-sudo-wide
+/Volumes/SystemRoot/trial/getgids "$wide" >"$out/groups"
+awk 'NR != 1 || NF != 21 {exit 1}
+    {for (i=1; i<=NF; i++) if ($i !~ /^[0-9]+$/ || $i<60021 || $i>60041 || seen[$i]++) exit 1}
+    END {if (NR != 1) exit 1}' "$out/groups"
+match_rule -u 0 allowed ubuntu ubuntu
+match_rule -u 0 allowed "$wide" "%$wide-60041"
+echo FORK_TESTSUDOERS_allowed
+match_rule -g 3 denied ubuntu ubuntu
+match_rule -g 3 denied "$wide" "%$wide-60041"
+echo FORK_TESTSUDOERS_denied
+match_rule -G 2 unmatched ubuntu ubuntu
+match_rule -u 2 unmatched ubuntu "%$wide-60041"
+echo FORK_TESTSUDOERS_unmatched

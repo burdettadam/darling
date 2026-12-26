@@ -510,6 +510,7 @@ def main():
                           visudo_ordinary_edit=True, visudo_lock_and_reedit=True, ordinary_sudo_refusal=True, copy_up_qualified=False,
                           visudo_explicit_metadata_rejections=['wrong-owner', 'wrong-mode'],
                           active_policy_qualified=False,
+                          getgids_sha256=vm.file_digest(work / 'stage/trial/getgids'),
                           testsudoers_sha256=vm.file_digest(work / 'stage/trial/testsudoers'),
                           sparse_descriptor_list_and_alias_flags=True, upstream_closefrom_test=True,
                           proc_start_and_task_cpu_mach_time=True, upstream_check_starttime=True,

@@ -101,7 +101,7 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
     # Upstream regression programs stay outside both installed packages.
     (
-        for program in plugins/sudoers/testsudoers lib/util/closefrom_test plugins/sudoers/check_starttime src/check_ttyname; do
+        for program in plugins/sudoers/testsudoers lib/util/getgids lib/util/closefrom_test plugins/sudoers/check_starttime src/check_ttyname; do
             cd "$BUILD_DIR/${program%/*}"
             name=${program##*/}
             if [[ $name == check_starttime ]]; then
