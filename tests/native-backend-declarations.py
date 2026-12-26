@@ -67,15 +67,17 @@ class NativeBackendDeclarations(unittest.TestCase):
                 'list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/modules")',
             ]
             if catalogs:
-                body += [
-                    f'include("{ROOT}/cmake/darling_guest_metadata.cmake")',
-                    "install(DIRECTORY DESTINATION libexec/darling/lib COMPONENT core)",
-                    "darling_declare_guest_metadata(PATH lib TYPE directory UID 0 GID 0 MODE 0755 COMPONENT core)",
-                ]
+                body.append(f'include("{ROOT}/cmake/darling_guest_metadata.cmake")')
             body += [f"add_subdirectory({path})" for path in active]
             if catalogs:
-                body += ["darling_install_guest_metadata_declarations()",
-                         "darling_install_guest_metadata_payloads()"]
+                # Use the production parent rule instead of supplying a missing ancestor here.
+                rules = (ROOT / "CMakeLists.txt").read_text()
+                start = rules.index("if(TARGET darling-accelerate-elf OR TARGET darling-dmg-probe-elf)",
+                                    rules.index("add_subdirectory(src)"))
+                end = rules.index("endif()", start) + len("endif()")
+                body += [rules[start:end], "darling_install_guest_metadata_declarations()"]
+                if active:
+                    body.append("darling_install_guest_metadata_payloads()")
             (src / "CMakeLists.txt").write_text("\n".join(body) + "\n")
             cmake("-S", src, "-B", build, "-DCMAKE_BUILD_TYPE=Release",
                   "-DCMAKE_INSTALL_PREFIX=" + str(install))
@@ -83,12 +85,18 @@ class NativeBackendDeclarations(unittest.TestCase):
             cmake("--install", build)
             names = {ADAPTERS[path] for path in active}
             tree = install / "libexec/darling/lib"
+            if not names:
+                self.assertFalse(tree.exists())
+                self.assertFalse((install / "share/darling/guest-metadata/core.json").exists())
+                return
             self.assertEqual({p.name for p in tree.iterdir()}, names)
             for name in names:
                 self.assertEqual(stat.S_IMODE((tree / name).stat().st_mode), 0o644)
                 self.assertEqual((tree / name).read_bytes()[:4], b"\x7fELF")
             metadata = install / "share/darling/guest-metadata"
             if catalogs:
+                self.assertEqual(json.loads((metadata / "core.json").read_bytes())["entries"],
+                                 [dict(path="lib", type="directory", uid=0, gid=0, mode="0755")])
                 entries = json.loads((metadata / "core_native.json").read_bytes())["entries"]
                 self.assertEqual(sorted(entries, key=lambda entry: entry["path"]),
                                  [dict(path="lib/" + name, type="file", uid=0, gid=0, mode="0644")
@@ -108,6 +116,9 @@ class NativeBackendDeclarations(unittest.TestCase):
 
     def test_both_selected(self):
         self.exercise(list(ADAPTERS))
+
+    def test_neither_selected(self):
+        self.exercise([])
 
     def test_each_selected_independently(self):
         for path in ADAPTERS:

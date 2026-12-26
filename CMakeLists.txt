@@ -658,6 +658,16 @@ darling_declare_guest_metadata(PATH private/var/db/timezone/zoneinfo TYPE symlin
 
 add_subdirectory(src)
 
+# The optional ELF adapters share a single guest directory. Select its core
+# declaration after both backend targets are known, including single-adapter builds.
+if(TARGET darling-accelerate-elf OR TARGET darling-dmg-probe-elf)
+	install(DIRECTORY DESTINATION libexec/darling/lib
+		DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+			GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+		COMPONENT core)
+	darling_declare_guest_metadata(PATH lib TYPE directory UID 0 GID 0 MODE 0755 COMPONENT core)
+endif()
+
 # Keep the two selected host checks in the same parallel build as the core,
 # even when the rest of the Server test directory is excluded from all.
 option(DARLING_BUILD_MESSAGE_QUEUE_TESTS "Build the two managed exec message queue tests with the core" OFF)
