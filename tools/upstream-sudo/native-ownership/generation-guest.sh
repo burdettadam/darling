@@ -66,6 +66,17 @@ for phase in initial restart; do
         check_installed sbin/visudo 100555
         check_installed libexec/sudo/libsudo_util.0.dylib 100555
         check_installed libexec/sudo/sudoers.so 100555
+        # Exercise the installed parser without reading or editing active policy.
+        # A launcher or loader failure can also exit 1. Require the parser diagnostic.
+        visudo=/opt/sudo-upstream/sbin/visudo
+        valid=$(printf "%s\n" "Defaults env_reset" | "$visudo" -c -f - 2>&1)
+        test "$valid" = "stdin: parsed OK"
+        rc=0
+        invalid=$(printf "%s\n" "Defaults =" | "$visudo" -c -f - 2>&1) || rc=$?
+        test "$rc" = 1
+        test "$invalid" = "stdin:1:10: syntax error
+Defaults =
+         ^"
         test "$(/usr/bin/id -u)" = "$1"
         test "$(/usr/bin/id -g)" = "$2"
         /usr/bin/id
