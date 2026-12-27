@@ -67,7 +67,7 @@ GUEST_DYLIBS = (
     '/usr/lib/system/libxpc.dylib',
 )
 
-# The pinned /bin/sh also loads libSystem (above) and this terminal library.
+# Both shells load libSystem and this terminal library.
 SHELL_CURSES = '/usr/lib/libncurses.5.4.dylib'
 
 # DarlingServer starts launchd through vchroot. The launcher waits for shellspawn before
@@ -80,6 +80,9 @@ STARTUP_LIBRARIES = {
                        '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation',
                        '/usr/lib/libedit.3.dylib', '/usr/lib/libSystem.B.dylib'),
     '/usr/libexec/shellspawn': ('/usr/lib/libSystem.B.dylib',),
+    # run-contract.sh uses darling shell, so shellspawn starts the guest
+    # user's login shell before the explicit /bin/sh command.
+    '/bin/zsh': ('/usr/lib/libSystem.B.dylib', SHELL_CURSES, '/usr/lib/libiconv.2.dylib'),
     '/bin/sh': ('/usr/lib/libSystem.B.dylib', SHELL_CURSES),
     '/usr/bin/id': ('/usr/lib/libSystem.B.dylib',),
     '/bin/cat': ('/usr/lib/libSystem.B.dylib',),

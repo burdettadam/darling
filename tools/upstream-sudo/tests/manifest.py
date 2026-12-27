@@ -153,6 +153,9 @@ class Manifest(unittest.TestCase):
     def test_guest_shell_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/bin/sh')
 
+    def test_login_shell_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/bin/zsh')
+
     def test_shellspawn_service_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist')
 

@@ -211,6 +211,9 @@ class Delivery(unittest.TestCase):
         self.write(self.runtime, 'bin/bash', image('/usr/lib/libSystem.B.dylib',
                                                  '/usr/lib/libncurses.5.4.dylib'), 0o755)
         (self.runtime / 'bin/sh').symlink_to('bash')
+        iconv = '/usr/lib/libiconv.2.dylib'
+        self.write(self.runtime, iconv[1:], image(system, kind=6, install_name=iconv))
+        self.write(self.runtime, 'bin/zsh', image(system, '/usr/lib/libncurses.5.4.dylib', iconv), 0o755)
         bsm = '/usr/lib/libbsm.0.dylib'
         self.write(self.runtime, bsm[1:], image(system, kind=6, install_name=bsm))
         self.write(self.runtime, 'sbin/launchd', image(system, bsm), 0o755)
@@ -666,6 +669,7 @@ class Delivery(unittest.TestCase):
         files = startup['dependencies']
         self.assertEqual(self.inspect()['startup_dependencies'], files)
         self.assertEqual(set(files), {'/bin/sh', '/usr/bin/id', '/bin/cat', '/usr/bin/stat',
+                                     '/bin/zsh', '/usr/lib/libiconv.2.dylib',
                                      '/usr/libexec/darling/vchroot',
                                      '/sbin/launchd', '/usr/libexec/shellspawn', '/usr/lib/libbsm.0.dylib',
                                      '/bin/launchctl', '/usr/lib/system/libxpc.dylib', '/usr/lib/libedit.3.dylib',
@@ -679,6 +683,7 @@ class Delivery(unittest.TestCase):
 
     def test_missing_startup_inputs_cannot_be_supplied_by_the_later_stage(self):
         for name in ('usr/libexec/darling/vchroot', 'sbin/launchd',
+                     'bin/zsh', 'usr/lib/libiconv.2.dylib',
                      'usr/libexec/shellspawn', 'usr/lib/libbsm.0.dylib',
                      'bin/launchctl', 'usr/lib/libicucore.A.dylib',
                      'bin/bash', 'usr/bin/id', 'bin/cat', 'bin/stat', 'usr/lib/libncurses.5.4.dylib'):

@@ -971,7 +971,8 @@ class CandidateArchives(unittest.TestCase):
         self.assertEqual(load.call_count, 2)
         self.assertEqual(receipt['candidate_set']['runtime_projection']['original_receipt_sha256'], self.original_digest)
         images = receipt['candidate_set']['runtime_projection']['guest_images']
-        self.assertEqual(len(images), 60)
+        self.assertEqual(len(images), 62)
+        self.assertIn('/usr/lib/libiconv.2.dylib', images)
         self.assertIn('/usr/lib/system/libsystem_containermanager.dylib', images)
         self.assertIn('/usr/lib/libicucore.A.dylib', images)
         self.assertEqual(images['/bin/launchctl']['loads'], sorted([
@@ -986,6 +987,7 @@ class CandidateArchives(unittest.TestCase):
         self.assertEqual(files['libexec/darling/usr/bin/stat']['resolved_path'],
                          '/usr/libexec/darling/bin/stat')
         self.assertIn(producer.manifest.SHELL_CURSES, images['/bin/sh']['loads'])
+        self.assertIn('/usr/lib/libiconv.2.dylib', images['/bin/zsh']['loads'])
         self.assertEqual(images['/usr/lib/dyld']['filetype'], 7)
         self.assertEqual(images['/bin/sh']['dylinker'], images['/usr/lib/dyld']['dylinker_id'])
         with mock.patch.object(producer, 'load_selection', return_value=self.selected) as load, \
