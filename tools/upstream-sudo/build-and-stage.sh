@@ -31,7 +31,9 @@ test ! -e "$BUILD_DIR"
 test ! -e "$STAGE_DIR"
 python3 "$recipe/manifest.py" verify --darling-source "$DARLING_SRC" \
     --sudo-source "$SUDO_SRC" --prefix "$DARLING_PREFIX" --manifest "$INPUT_MANIFEST"
-mkdir -p "$BUILD_DIR/toolchain" "$STAGE_DIR"
+mkdir -p "$(dirname "$BUILD_DIR")" "$(dirname "$STAGE_DIR")"
+mkdir -m 700 "$BUILD_DIR" "$STAGE_DIR"
+mkdir "$BUILD_DIR/toolchain"
 cp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
 ln -s "$DARLING_PREFIX/libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld" "$BUILD_DIR/toolchain/ld"
 "$recipe/prepare-libressl-prefix.sh"
@@ -55,14 +57,19 @@ for name in ('HAVE_SETRESUID', 'HAVE_SETREUID', 'HAVE_SETEUID',
     print('\n'.join(matches) if matches else name + ': not present in config.h')
 PY
 cat "$BUILD_DIR/credential-config.txt"
-started=$(date +%s)
-case "${CI_FULL_SUDO_CACHE:-false}" in
-    true) bash "$recipe/ci-sudo-cache.sh" >"$BUILD_DIR/build-output.log" 2>&1 ;;
-    false) make -C "$BUILD_DIR" -j"${JOBS:-4}" >"$BUILD_DIR/build-output.log" 2>&1 ;;
-    *) echo 'Invalid sudo compiler cache selector.' >&2; exit 64 ;;
-esac
-printf 'SUDO_MAKE layout=%s seconds=%s\n' "$SUDO_LAYOUT" "$(($(date +%s) - started))" >"$BUILD_DIR/ci-make-timing.txt"
-make -C "$BUILD_DIR" install INSTALL_OWNER= DESTDIR="$STAGE_DIR" >"$BUILD_DIR/install-output.log" 2>&1
+(
+    # Libtool carries the build modes of libsudo_util into the stage.
+    # Use the package mask for both steps inside the private roots.
+    umask 022
+    started=$(date +%s)
+    case "${CI_FULL_SUDO_CACHE:-false}" in
+        true) bash "$recipe/ci-sudo-cache.sh" >"$BUILD_DIR/build-output.log" 2>&1 ;;
+        false) make -C "$BUILD_DIR" -j"${JOBS:-4}" >"$BUILD_DIR/build-output.log" 2>&1 ;;
+        *) echo 'Invalid sudo compiler cache selector.' >&2; exit 64 ;;
+    esac
+    printf 'SUDO_MAKE layout=%s seconds=%s\n' "$SUDO_LAYOUT" "$(($(date +%s) - started))" >"$BUILD_DIR/ci-make-timing.txt"
+    make -C "$BUILD_DIR" install INSTALL_OWNER= DESTDIR="$STAGE_DIR" >"$BUILD_DIR/install-output.log" 2>&1
+)
 if [ "$SUDO_LAYOUT" = system ]; then
     python3 "$recipe/pam_policy.py" stage --stage "$STAGE_DIR" \
         --config "$BUILD_DIR/config.h" --receipt "$BUILD_DIR/pam-policy.json" \
