@@ -1,4 +1,7 @@
 project(frameworks)
+if(NOT COMMAND add_framework)
+	include(darling_framework)
+endif()
 
 if (COMPONENT_core)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "core")
