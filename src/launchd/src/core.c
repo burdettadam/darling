@@ -47,6 +47,7 @@
 #include <sys/un.h>
 #include <sys/reboot.h>
 #include <sys/wait.h>
+#include <sysexits.h>
 #include <sys/sysctl.h>
 #include <sys/sockio.h>
 #include <sys/time.h>
@@ -4247,6 +4248,12 @@ job_callback_proc(job_t j, struct kevent *kev)
 		}
 
 		job_reap(j);
+#ifdef DARLING
+		// Only the root manager's own system bootstrapper can report
+		// an empty daemon pass. Dispatch may release the job.
+		bool empty_boot = j->is_bootstrapper && pid1_magic && !j->mgr->parentmgr &&
+				WIFEXITED(j->last_exit_status) && WEXITSTATUS(j->last_exit_status) == EX_UNAVAILABLE;
+#endif
 
 		if (j->anonymous) {
 			job_remove(j);
@@ -4262,6 +4269,10 @@ job_callback_proc(job_t j, struct kevent *kev)
 
 			(void)job_dispatch(j, false);
 		}
+#ifdef DARLING
+		if (empty_boot)
+			launchd_shutdown();
+#endif
 	}
 }
 

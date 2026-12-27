@@ -2372,7 +2372,7 @@ init_data_protection(void)
 }
 #endif
 
-static void
+static int
 system_specific_bootstrap(bool sflag)
 {
 	int hnmib[] = { CTL_KERN, KERN_HOSTNAME };
@@ -2595,7 +2595,15 @@ system_specific_bootstrap(bool sflag)
 		load_launchd_items[2] = "system";
 	}
 
-	(void)posix_assumes_zero(load_and_unload_cmd(load_launchd_items_cnt, load_launchd_items));
+	int result = load_and_unload_cmd(load_launchd_items_cnt, load_launchd_items);
+#ifdef DARLING
+	if (result == EX_UNAVAILABLE) {
+		_vproc_set_global_on_demand(false);
+		close(kq);
+		return result;
+	}
+#endif
+	(void)posix_assumes_zero(result);
 
 #ifdef DARLING
 	/* Darling has one launchd per container and no login session, so the
@@ -2629,6 +2637,7 @@ system_specific_bootstrap(bool sflag)
 
 	/* warmd now handles cutting off the BootCache. We just kick it off. */
 	(void)close(kq);
+	return 0;
 }
 
 void
@@ -2686,7 +2695,9 @@ bootstrap_cmd(int argc, char *const argv[])
 
 	if (strcasecmp(session, "System") == 0) {
 		_launchctl_system_bootstrap = true;
-		system_specific_bootstrap(sflag);
+		int status = system_specific_bootstrap(sflag);
+		_launchctl_system_bootstrap = false;
+		return status;
 	} else {
 		char *load_launchd_items[] = {
 			"load", 
@@ -2771,6 +2782,7 @@ load_and_unload_cmd(int argc, char *const argv[])
 {
 	NSSearchPathEnumerationState es = 0;
 	char nspath[PATH_MAX * 2]; /* safe side, we need to append */
+	int result = 0;
 	bool badopts = false;
 	struct load_unload_state lus;
 	size_t i;
@@ -2936,6 +2948,12 @@ load_and_unload_cmd(int argc, char *const argv[])
 			launchctl_log(LOG_ERR, "%s failed: 5: Input/output error", lus.load ? "Load" : "Unload");
 			launchctl_log(LOG_ERR, "Try running `launchctl %s` as root for richer errors.", lus.load ? "bootstrap" : "bootout");
 		}
+#ifdef DARLING
+		// An empty system daemon pass cannot start a container. Preserve
+		// legacy success for interactive loads and optional agent passes.
+		if (_launchctl_system_bootstrap && !lus.session_type && lus.load)
+			result = EX_UNAVAILABLE;
+#endif
 		launch_data_free(lus.pass1);
 		goto cleanup;
 	}
@@ -2966,7 +2984,7 @@ cleanup:
 		close(dbfd);
 	}
 	free(dbpath);
-	return 0;
+	return result;
 }
 
 void
