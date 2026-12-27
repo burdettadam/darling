@@ -214,8 +214,18 @@ match_policy() (
 )
 # On Darwin, upstream's getgrouplist_test compiles out its checks when
 # getgrouplist_2 is available. Exercise the actual sudo utility path instead.
+getgids=/Volumes/SystemRoot/trial/getgids
+# Compare getpwuid and getpwnam for the invoking user before the wide fixture.
+"$getgids" >"$out/caller-groups"
+"$getgids" ubuntu >"$out/named-groups"
+cmp "$out/caller-groups" "$out/named-groups"
+/usr/bin/id -G ubuntu >"$out/id-groups"
+cmp "$out/caller-groups" "$out/id-groups"
+awk 'NR != 1 || NF < 1 {exit 1}
+    {for (i=1; i<=NF; i++) if ($i !~ /^[0-9]+$/ || seen[$i]++) exit 1}
+    END {if (NR != 1 || !seen[1000]) exit 1}' "$out/caller-groups"
 wide=darling-sudo-wide
-/Volumes/SystemRoot/trial/getgids "$wide" >"$out/groups"
+"$getgids" "$wide" >"$out/groups"
 awk 'NR != 1 || NF != 21 {exit 1}
     {for (i=1; i<=NF; i++) if ($i !~ /^[0-9]+$/ || $i<60021 || $i>60041 || seen[$i]++) exit 1}
     END {if (NR != 1) exit 1}' "$out/groups"
