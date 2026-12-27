@@ -961,6 +961,26 @@ class LiveRuntimeControls(unittest.TestCase):
         self.git(directory, 'commit', '-qm', 'Create synthetic source fixture')
         return self.git(directory, 'rev-parse', 'HEAD')
 
+    def test_source_preflight_is_independent_of_runtime_and_cannot_replace_receipt(self):
+        command = [sys.executable, '-IB', str(Path(ledger.__file__).with_name('manifest.py'))]
+        sources = ['--darling-source', str(self.source), '--sudo-source', str(self.sudo)]
+        pins = ['--darling-commit', self.source_sha, '--sudo-commit', self.sudo_sha]
+        check = command + ['check-sources'] + sources + pins
+        inventory = subprocess.check_output(check)
+        receipt = json.loads(self.receipt.read_bytes())
+        self.assertEqual(json.loads(inventory), {k: receipt[k] for k in ('darling', 'sudo')})
+        saved = self.work / 'sources.json'
+        saved.write_bytes(inventory)
+        verify = command + ['verify', *sources, '--prefix', str(self.prefix), '--manifest', str(saved)]
+        result = subprocess.run(verify, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b'Unsupported receipt format', result.stderr)
+        (self.source / 'src/external/xnu/fixture.txt').write_text('Changed')
+        result = subprocess.run(check, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b'not clean', result.stderr)
+        self.assertEqual(result.stdout, b'')
+
     def test_exact_clean_sources_and_runtime_images_pass(self):
         self.assertEqual(phase_runner.verify_live_runtime(self.work, self.source_sha),
                          ledger.digest(self.receipt))

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Record/verify a source and installed-runtime receipt for an upstream sudo build.
 
-Create the receipt after building and installing the recorded Darling sources.
+Run check-sources before configuring a build to validate both pinned checkouts
+and all nested gitlinks. Create the receipt after building and installing.
 Hashes detect changes between those steps; they do not attest who built a file.
 """
 import argparse
@@ -160,33 +161,48 @@ def runtime_files(prefix, paths):
     return result
 
 
-def record(args, darling_commit, sudo_commit, files=RUNTIME_FILES):
+def source_inputs(args, darling_commit, sudo_commit):
     checkout(args.darling_source, darling_commit)
     checkout(args.sudo_source, sudo_commit)
     return {
-        'format': 1,
         'darling': {'commit': darling_commit, 'submodules': submodules(args.darling_source)},
         'sudo': {'commit': sudo_commit},
+    }
+
+
+def record(args, darling_commit, sudo_commit, files=RUNTIME_FILES):
+    return {
+        'format': 1,
+        **source_inputs(args, darling_commit, sudo_commit),
         'runtime': {'files': runtime_files(args.prefix, files)},
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('create', 'verify'))
+    parser.add_argument('command', choices=('check-sources', 'create', 'verify'))
     parser.add_argument('--darling-source', type=Path, required=True)
     parser.add_argument('--sudo-source', type=Path, required=True)
-    parser.add_argument('--prefix', type=Path, required=True)
+    parser.add_argument('--prefix', type=Path)
     parser.add_argument('--darling-commit')
     parser.add_argument('--sudo-commit')
     parser.add_argument('--manifest', type=Path)
     args = parser.parse_args()
     args.darling_source = args.darling_source.resolve()
     args.sudo_source = args.sudo_source.resolve()
+    if args.command in ('check-sources', 'create'):
+        if not args.darling_commit or not args.sudo_commit or args.manifest:
+            parser.error(f'{args.command} requires both source commits and excludes --manifest')
+    if args.command == 'check-sources':
+        if args.prefix is not None:
+            parser.error('check-sources does not use --prefix')
+        print(json.dumps(source_inputs(args, args.darling_commit, args.sudo_commit),
+                         indent=2, sort_keys=True))
+        return
+    if args.prefix is None:
+        parser.error(f'{args.command} requires --prefix')
     args.prefix = args.prefix.resolve()
     if args.command == 'create':
-        if not args.darling_commit or not args.sudo_commit or args.manifest:
-            parser.error('create needs --darling-commit and --sudo-commit; write stdout to the receipt')
         print(json.dumps(record(args, args.darling_commit, args.sudo_commit), indent=2, sort_keys=True))
     else:
         if not args.manifest or args.darling_commit or args.sudo_commit:
