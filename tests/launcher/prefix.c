@@ -397,6 +397,43 @@ static void test_wait_for_server_socket(void)
 	rmdir(dir);
 }
 
+static void test_server_ready_pipe(void)
+{
+	int fds[2], status;
+	CHECK(pipe(fds) == 0);
+	pid_t server = fork();
+	CHECK(server >= 0);
+	if (server == 0)
+		_exit(69);
+	// Retain a writer to model an inherited helper descriptor. Waiting
+	// for EOF alone would hang even though the server already exited.
+	alarm(5);
+	CHECK(launcherWaitForServerReady(fds[0], server, &status) == 0);
+	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 69);
+	CHECK(launcherWaitForServerReady(fds[0], server, &status) == -1 && errno == ECHILD);
+	alarm(0);
+	close(fds[0]);
+	close(fds[1]);
+
+	int release[2];
+	CHECK(pipe(fds) == 0 && pipe(release) == 0);
+	server = fork();
+	CHECK(server >= 0);
+	if (server == 0)
+	{
+		close(release[1]);
+		alarm(5);
+		char byte;
+		_exit(write(fds[1], ".", 1) == 1 && read(release[0], &byte, 1) == 0 ? 0 : 1);
+	}
+	close(fds[1]);
+	CHECK(launcherWaitForServerReady(fds[0], server, &status) == 1);
+	close(release[0]);
+	close(release[1]);
+	close(fds[0]);
+	CHECK(waitpid(server, &status, 0) == server && WIFEXITED(status) && WEXITSTATUS(status) == 0);
+}
+
 int main(void)
 {
 	test_max_length();
@@ -407,6 +444,7 @@ int main(void)
 	test_dir_socket_path();
 	test_connect_before_listen();
 	test_wait_for_server_socket();
+	test_server_ready_pipe();
 
 	if (g_failures)
 	{

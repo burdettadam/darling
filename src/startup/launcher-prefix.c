@@ -159,6 +159,61 @@ int launcherOpenProcessHandle(pid_t pid)
 #endif
 }
 
+static pid_t waitServer(pid_t server, int* status, int flags)
+{
+	pid_t result;
+	do
+		result = waitpid(server, status, flags);
+	while (result < 0 && errno == EINTR);
+	return result;
+}
+
+int launcherWaitForServerReady(int pipeFd, pid_t server, int* status)
+{
+	if (pipeFd < 0 || server <= 0 || !status)
+	{
+		errno = EINVAL;
+		return -1;
+	}
+	// A helper can retain the write end after its parent exits. Watch the
+	// direct child independently and keep waitpid as the source of status.
+	int handle = launcherOpenProcessHandle(server);
+	struct pollfd watch[] = {{pipeFd, POLLIN, 0}, {handle, POLLIN, 0}};
+	int result = -1;
+	for (;;)
+	{
+		pid_t reaped = waitServer(server, status, WNOHANG);
+		if (reaped != 0)
+		{
+			result = reaped == server ? 0 : -1;
+			break;
+		}
+		int events = poll(watch, 2, handle < 0 ? 50 : -1);
+		if (events < 0 && errno == EINTR)
+			continue;
+		if (events < 0)
+			break;
+		if (watch[1].revents || !watch[0].revents)
+			continue;
+		char byte;
+		ssize_t count = read(pipeFd, &byte, 1);
+		if (count < 0 && errno == EINTR)
+			continue;
+		if (!count)
+			result = waitServer(server, status, 0) == server ? 0 : -1;
+		else if (count == 1 && byte == '.')
+			result = 1;
+		else if (count == 1)
+			errno = EPROTO;
+		break;
+	}
+	int saved = errno;
+	if (handle >= 0)
+		close(handle);
+	errno = saved;
+	return result;
+}
+
 // In NonRoot mode the server forks launchd on its main thread after
 // assembling the prefix. An unreaped loader can remain its only child.
 // This observation can only end a wait in failure. If procfs or pidfds
@@ -195,10 +250,7 @@ enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t se
 		// A socket path can outlive its server. Check the child after the
 		// lookup so an exit during the lookup also takes precedence.
 		bool present = faccessat(AT_FDCWD, path, F_OK, AT_EACCESS) == 0;
-		pid_t reaped;
-		do
-			reaped = waitpid(server, status, WNOHANG);
-		while (reaped < 0 && errno == EINTR);
+		pid_t reaped = waitServer(server, status, WNOHANG);
 		if (reaped == server)
 			return LAUNCHER_SOCKET_SERVER_EXITED;
 		if (reaped < 0)

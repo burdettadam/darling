@@ -1809,7 +1809,6 @@ pid_t spawnInitProcess(void)
 {
 	pid_t pid;
 	int pipefd[2];
-	char buffer[1];
 
 	if (pipe(pipefd) == -1)
 	{
@@ -1880,16 +1879,17 @@ pid_t spawnInitProcess(void)
 
 	// Wait for the child to drop UID/GIDs and unshare stuff
 	close(pipefd[1]);
-	ssize_t got = read(pipefd[0], buffer, 1);
+	int status;
+	int got = launcherWaitForServerReady(pipefd[0], pid, &status);
+	int waitError = errno;
 	close(pipefd[0]);
 
 	if (got != 1)
 	{
 		// The server exits with EX_UNAVAILABLE if it cannot assemble the prefix in the selected filesystem mode
-		int status;
-		if (waitpid(pid, &status, 0) != pid)
+		if (got < 0)
 		{
-			fprintf(stderr, "Cannot wait for darlingserver: %s\n", strerror(errno));
+			fprintf(stderr, "Cannot wait for darlingserver: %s\n", strerror(waitError));
 			exit(1);
 		}
 		if (WIFEXITED(status) && WEXITSTATUS(status) == EX_UNAVAILABLE && chooseFsMode())
