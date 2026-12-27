@@ -390,8 +390,21 @@ def install_system_tools(work):
         require(not os.path.lexists(target) and files[name]['kind'] == 'file' and
                 files[name]['mode'] == modes[name],
                 'unexpected system tool or occupied destination: ' + name)
+    # Only new guest directories inherit the inspected package layout.
+    # Leave existing CLI parents and the private trial directory untouched.
+    missing = set()
+    for name in delivery.ORDINARY_TOOL_MODES:
+        for parent in Path(name).parents:
+            if not parent.parts or (root / parent).exists():
+                break
+            require(files.get(str(parent)) == dict(kind='directory', mode=0o755),
+                    'unexpected system tool directory: ' + str(parent))
+            missing.add(parent)
+    for parent in sorted(missing):
+        directory = root / parent
+        directory.mkdir(mode=0o755)
+        directory.chmod(0o755)
     for name, target in targets.items():
-        target.parent.mkdir(parents=True, exist_ok=True)
         with (source / name).open('rb') as src, target.open('xb') as dst:
             shutil.copyfileobj(src, dst)
         target.chmod(0o444 if name == 'etc/sudoers.dist' else modes[name])

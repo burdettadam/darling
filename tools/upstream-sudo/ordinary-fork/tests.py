@@ -109,6 +109,7 @@ exit "$RESULT"
                 files[name] = dict(kind='file', mode=mode, sha256=hashlib.sha256(name.encode()).hexdigest())
                 for parent in path.relative_to(source).parents:
                     if parent.parts:
+                        (source / parent).chmod(0o755)
                         files[str(parent)] = dict(kind='directory', mode=(source / parent).stat().st_mode & 0o7777)
             (source / 'usr/bin/sudoedit').symlink_to('sudo')
             files['usr/bin/sudoedit'] = dict(kind='symlink', mode=0o777, target='sudo')
@@ -136,7 +137,15 @@ exit "$RESULT"
             self.assertEqual(os.readlink(root / alias), 'missing')
             self.assertFalse((root / 'usr/sbin/visudo').exists())
             (root / alias).unlink()
-            installed, digest = install(work)
+            (root / alias).parent.rmdir()
+            (root / 'usr/libexec').chmod(0o700)
+            previous = os.umask(0o077)
+            try:
+                installed, digest = install(work)
+            finally:
+                os.umask(previous)
+            self.assertEqual((root / 'usr/libexec').stat().st_mode & 0o7777, 0o700)
+            self.assertEqual((root / 'usr/libexec/sudo').stat().st_mode & 0o7777, 0o755)
             self.assertEqual(os.readlink(root / alias), 'libsudo_util.0.dylib')
             self.assertEqual((root / alias).read_bytes(), b'usr/libexec/sudo/libsudo_util.0.dylib')
             candidate = work / 'stage/trial/system-command'
