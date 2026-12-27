@@ -369,6 +369,15 @@ int main(int argc, char ** argv)
 
 	if (!checkPrefixDir())
 	{
+#if defined(DARLING_PROTECTED_STARTUP)
+		// A new prefix needs a new server. Reject an unsupported launch
+		// before writing the prefix or its marker. The server checks again.
+		if (!privilegedMode() && argv[1][0] != '-' && strcmp(argv[1], "shutdown") != 0)
+		{
+			fprintf(stderr, "The configured protected installation requires native Root mode\n");
+			return 1;
+		}
+#endif
 		setupPrefix();
 		g_fixPermissions = true;
 		// A prefix a normal start made carries the marker too, so that `darling prefix detect` and a
