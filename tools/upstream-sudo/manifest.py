@@ -69,10 +69,11 @@ GUEST_DYLIBS = (
 # The pinned /bin/sh also loads libSystem (above) and this terminal library.
 SHELL_CURSES = '/usr/lib/libncurses.5.4.dylib'
 
-# DarlingServer starts launchd and the launcher waits for shellspawn before
+# DarlingServer starts launchd through vchroot. The launcher waits for shellspawn before
 # the runner can reach the shell. STATE_READ uses cat and stat to record the
 # prefix state that must survive the upgrade and rollback.
 STARTUP_LIBRARIES = {
+    '/usr/libexec/darling/vchroot': ('/usr/lib/libSystem.B.dylib',),
     '/sbin/launchd': ('/usr/lib/libSystem.B.dylib', '/usr/lib/libbsm.0.dylib'),
     '/bin/launchctl': ('/usr/lib/system/libxpc.dylib',
                        '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation',

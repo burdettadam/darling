@@ -223,7 +223,8 @@ class Delivery(unittest.TestCase):
         self.write(self.runtime, cf[1:], image(system, icu, kind=6, install_name=cf))
         self.write(self.runtime, 'bin/launchctl', image(xpc, cf, edit, system), 0o755)
         self.write(self.runtime, SERVICE, SOURCE.read_bytes())
-        for name in ('usr/libexec/shellspawn', 'usr/bin/id', 'bin/cat', 'bin/stat'):
+        for name in ('usr/libexec/darling/vchroot', 'usr/libexec/shellspawn',
+                     'usr/bin/id', 'bin/cat', 'bin/stat'):
             self.write(self.runtime, name, image('/usr/lib/libSystem.B.dylib'), 0o755)
         (self.runtime / 'usr/bin/stat').symlink_to('../../bin/stat')
         curses = '/usr/lib/libncurses.5.4.dylib'
@@ -665,6 +666,7 @@ class Delivery(unittest.TestCase):
         files = startup['dependencies']
         self.assertEqual(self.inspect()['startup_dependencies'], files)
         self.assertEqual(set(files), {'/bin/sh', '/usr/bin/id', '/bin/cat', '/usr/bin/stat',
+                                     '/usr/libexec/darling/vchroot',
                                      '/sbin/launchd', '/usr/libexec/shellspawn', '/usr/lib/libbsm.0.dylib',
                                      '/bin/launchctl', '/usr/lib/system/libxpc.dylib', '/usr/lib/libedit.3.dylib',
                                      '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation',
@@ -676,7 +678,8 @@ class Delivery(unittest.TestCase):
         self.assertEqual(files['/usr/bin/id']['sha256'], delivery.digest(self.runtime / 'usr/bin/id'))
 
     def test_missing_startup_inputs_cannot_be_supplied_by_the_later_stage(self):
-        for name in ('sbin/launchd', 'usr/libexec/shellspawn', 'usr/lib/libbsm.0.dylib',
+        for name in ('usr/libexec/darling/vchroot', 'sbin/launchd',
+                     'usr/libexec/shellspawn', 'usr/lib/libbsm.0.dylib',
                      'bin/launchctl', 'usr/lib/libicucore.A.dylib',
                      'bin/bash', 'usr/bin/id', 'bin/cat', 'bin/stat', 'usr/lib/libncurses.5.4.dylib'):
             with self.subTest(name=name):
@@ -717,7 +720,8 @@ class Delivery(unittest.TestCase):
         self.assertIn('install name', delivery.inspect_startup(self.runtime)['blockers'][0])
 
     def test_helper_and_state_commands_require_libsystem_and_execute_bits(self):
-        for name, target in (('/usr/libexec/shellspawn', 'usr/libexec/shellspawn'),
+        for name, target in (('/usr/libexec/darling/vchroot', 'usr/libexec/darling/vchroot'),
+                             ('/usr/libexec/shellspawn', 'usr/libexec/shellspawn'),
                              ('/bin/cat', 'bin/cat'), ('/usr/bin/stat', 'bin/stat')):
             for mode, data, reason in ((0o755, image(), 'required library'),
                                        (0o644, image('/usr/lib/libSystem.B.dylib'), 'execute bits')):

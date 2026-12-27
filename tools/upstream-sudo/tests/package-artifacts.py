@@ -483,7 +483,8 @@ class CandidateArchives(unittest.TestCase):
             path = 'usr/' + relative
             command = relative.removeprefix('libexec/darling') in producer.manifest.STARTUP_LIBRARIES
             owner = ('darling-core-native' if path in candidate.NATIVE_FILES else
-                     'darling-core' if relative.endswith(('/sbin/launchd', '/bin/launchctl', '/usr/libexec/shellspawn')) else
+                     'darling-core' if relative.endswith(('/usr/libexec/darling/vchroot', '/sbin/launchd',
+                                                         '/bin/launchctl', '/usr/libexec/shellspawn')) else
                      'darling-cli' if command else 'darling-core')
             if owner == 'darling-core-native':
                 data = self.native_bytes
@@ -846,6 +847,14 @@ class CandidateArchives(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'org.darlinghq.shellspawn.plist'):
             self.inspect()
 
+    def test_packaged_vchroot_requires_libsystem(self):
+        path = self.package_roots['darling-core'] / 'usr/libexec/darling/usr/libexec/darling/vchroot'
+        path.write_bytes(fixtures.image())
+        self.rebuild('darling-core')
+        with mock.patch.object(producer, 'load_selection', return_value=self.selected), \
+                self.assertRaisesRegex(ValueError, 'required library load: /usr/libexec/darling/vchroot'):
+            artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
+
     def test_packaged_launchd_requires_bsm(self):
         path = self.package_roots['darling-core'] / 'usr/libexec/darling/sbin/launchd'
         path.write_bytes(fixtures.image('/usr/lib/libSystem.B.dylib'))
@@ -923,14 +932,15 @@ class CandidateArchives(unittest.TestCase):
         self.assertEqual(load.call_count, 2)
         self.assertEqual(receipt['candidate_set']['runtime_projection']['original_receipt_sha256'], self.original_digest)
         images = receipt['candidate_set']['runtime_projection']['guest_images']
-        self.assertEqual(len(images), 58)
+        self.assertEqual(len(images), 59)
         self.assertIn('/usr/lib/libicucore.A.dylib', images)
         self.assertEqual(images['/bin/launchctl']['loads'], sorted([
             '/usr/lib/system/libxpc.dylib', '/usr/lib/libedit.3.dylib', '/usr/lib/libSystem.B.dylib',
             '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation']))
         self.assertEqual(images['/sbin/launchd']['loads'],
                          ['/usr/lib/libSystem.B.dylib', '/usr/lib/libbsm.0.dylib'])
-        for command in ('/usr/libexec/shellspawn', '/usr/bin/id', '/bin/cat', '/usr/bin/stat'):
+        for command in ('/usr/libexec/darling/vchroot', '/usr/libexec/shellspawn',
+                        '/usr/bin/id', '/bin/cat', '/usr/bin/stat'):
             self.assertEqual(images[command]['loads'], ['/usr/lib/libSystem.B.dylib'])
         files = receipt['candidate_set']['runtime_projection']['files']
         self.assertEqual(files['libexec/darling/usr/bin/stat']['resolved_path'],

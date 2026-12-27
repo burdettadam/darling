@@ -155,6 +155,9 @@ class Manifest(unittest.TestCase):
     def test_shellspawn_service_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist')
 
+    def test_vchroot_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/usr/libexec/darling/vchroot')
+
     def test_launchd_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/sbin/launchd')
 
