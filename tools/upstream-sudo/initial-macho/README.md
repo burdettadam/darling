@@ -62,15 +62,18 @@ database, password or supplementary membership. The parser appears at
 `/usr/sbin/visudo` with the same ordinary fixture owner 501/502 and mode
 0755 as the replacement control. Its parent comes from the CLI catalog.
 
-The caller drops to 503/504 before `execve`. The observer waits for the
+The caller drops to 503/504, opens `/etc`, changes directory with `fchdir`
+and closes the descriptor. It checks the physical cwd and relative lookup
+before `execve`. The observer waits for the
 new signed image and an idle Server snapshot with the same six IDs, empty
 groups and sticky taint. It then sends fixed input and EOF to
 `visudo -c -f -`. The valid input uses `@include /etc/parser-check` and
-`@includedir /etc/parser.d` through the existing `/etc` link. It references
-aliases from both inputs. The directory contains a command alias file and
-a malformed hidden draft that must be ignored. Both fixtures are outside
+`@includedir /etc/parser.d` through the existing `/etc` link. It also uses
+`@include parser-local` to resolve a runas alias from the inherited cwd.
+The directory contains a command alias file and a malformed hidden draft
+that must be ignored. All fixtures are outside
 the active policy and its include directory. The observer requires
-the exact success lines for stdin and both included files, unchanged startup
+the exact success lines for stdin and all three included files, unchanged startup
 stderr, exit zero, both pipe EOFs and the existing retirement checks.
 The malformed input must separately exit one with the exact syntax error.
 Before exec the dropped caller checks both /etc and /private/etc names for

@@ -2160,6 +2160,14 @@ static int ordinary_replacement_command(int closed_stderr)
     if (check_installed_paths())
         return 1;
 #endif
+#ifdef DARLING_POLICY_VISUDO_PARSER
+    /* Resolve the guest alias before exec. The parser must still be able to
+     * read a relative include after the directory descriptor is closed. */
+    int config_dir = open("/etc", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (config_dir < 0 || fchdir(config_dir) || close(config_dir) ||
+            !selected_cwd_is("/private/etc") || access("parser-local", F_OK))
+        return replacement_failure("parser working directory");
+#endif
 #ifdef DARLING_POLICY_SUDO_VERSION
     if (check_link_ownership(&after_drop))
         return 1;
