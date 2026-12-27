@@ -432,6 +432,12 @@ def verify_installed(plan, state, prefix, journal, *, home_scope=False):
                 'root': authored, 'device': before.st_dev, 'inode': before.st_ino,
                 'children': [],
             }
+            # A new entry can leave directory size and timestamps unchanged
+            # within one filesystem clock tick. Recheck the held directory
+            # before the final descriptor and pathname identity checks.
+            os.lseek(descriptor, 0, os.SEEK_SET)
+            if contract.bounded_names(descriptor, 1):
+                raise ValueError('Installed account object changed: ' + name)
     # installed_objects rechecks the same descriptors and their names after
     # enumeration. This inventory describes only the stopped fixture.
     return scope
