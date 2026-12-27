@@ -25,6 +25,8 @@ case "${SUDO_LAYOUT:-isolated}" in
 esac
 sdk="$DARLING_SRC/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
 cd "$BUILD_DIR"
+# Standalone configure probes need the same library search as build-and-stage.
+unset LIBRARY_PATH
 exec env \
     CONFIG_SITE=/dev/null \
     CFLAGS= CPPFLAGS= CXXFLAGS= PKG_CONFIG_PATH= \

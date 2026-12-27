@@ -13,6 +13,9 @@ recipe=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 SUDO_LAYOUT=${SUDO_LAYOUT:-isolated}
 case "$SUDO_LAYOUT" in isolated|system) ;; *) echo 'SUDO_LAYOUT must be isolated or system.' >&2; exit 2 ;; esac
 export DARLING_SRC DARLING_PREFIX SUDO_SRC BUILD_DIR STAGE_DIR SUDO_LAYOUT
+# Clang searches LIBRARY_PATH ahead of the Darwin sysroot. Keep the PTY
+# probe, configure and make from selecting Linux archives such as libz.a.
+unset LIBRARY_PATH
 for path in "$recipe" "$DARLING_SRC" "$DARLING_PREFIX" "$SUDO_SRC" "$BUILD_DIR" "$STAGE_DIR"; do
     case "$path" in
         /*) ;;
