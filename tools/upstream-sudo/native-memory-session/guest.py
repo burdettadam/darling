@@ -173,6 +173,50 @@ def check_runtime(runtime, loader_sha, kernel_sha):
     return loader, loader_ref
 
 
+def check_application(runtime, replacement_ref, *, sudo_version, plugin_sha, policy_path):
+    """Validate installed application inputs before allocating any session resources."""
+    program = f.contract.SUDO_TARGET if sudo_version else f.contract.PARSER_TARGET
+    directory = f.contract.SUDO_DIRECTORY if sudo_version else f.contract.PARSER_DIRECTORY
+    sys.path.insert(0, str(HERE.parent))
+    try:
+        delivery = f.load('native_guest_delivery', HERE.parent / 'delivery.py')
+    finally:
+        sys.path.pop(0)
+    problems = []
+    roots = [program['guest_path']]
+    if sudo_version:
+        plugin = '/usr/libexec/sudo/sudoers.so'
+        roots.append(plugin)
+        roots.extend('/' + name for name, mode in f.contract.PAM_PATHS.items() if mode != '0755')
+    dependencies = delivery.inspect_dependencies([('runtime', runtime)], roots, problems)
+    require(not problems, 'upstream application runtime dependencies: ' + '; '.join(problems))
+    require(dependencies[program['guest_path']]['sha256'] == replacement_ref['sha256'],
+            'runtime application differs from independently selected replacement')
+    # Bind the selected startup images and any required PAM inputs. This is not a
+    # claim that the complete installed runtime cohort is qualified.
+    manifest = {'entries': {name: f.reference(f.contract.read_regular(runtime / name))
+                            for name in f.contract.STARTUP_IMAGES}}
+    library = f.contract.installed_images(
+        [dict(path=q, type='file' if q in f.contract.STARTUP_IMAGES else 'directory', uid=0, gid=0,
+              mode='0755') for q in f.contract.STARTUP_PATHS], manifest, runtime, application=True)
+    if sudo_version:
+        require(dependencies[plugin]['sha256'] == plugin_sha, 'policy plugin differs')
+        rows = [dict(path=name, type='directory' if mode == '0755' else 'file', uid=0, gid=0, mode=mode)
+                for name, mode in sorted(f.contract.PAM_PATHS.items())]
+        for row in rows:
+            if row['type'] == 'file':
+                name = row['path']
+                raw = f.contract.read_regular(runtime / name)
+                require(f.reference(raw)['sha256'] == dependencies['/' + name]['sha256'], 'PAM input changed')
+                manifest['entries'][name] = dict(kind='file', mode=0o444, **f.reference(raw))
+        service = f.contract.read_regular(runtime / f.contract.PAM_SERVICE, 8192).decode()
+        rows, data = f.contract.pam_inputs(rows, service, manifest, runtime)
+        library = (library[0] + rows, {**library[1], **data})
+    library = (library[0] + [dict(directory)], library[1])
+    policy = f.contract.installed_policy(f.contract.read_regular(policy_path))
+    return library, policy, dependencies
+
+
 def run(options):
     payload = f.contract.PAYLOAD
     runtime = payload / 'runtime'
@@ -186,6 +230,17 @@ def run(options):
     returning = options.case == f.contract.RETURNING_EXEC_CASE
     closed_stderr = options.case == f.contract.CLOSED_STDERR_CASE
     result = dict(name=options.case, profile='native-supervisor-session', production_qualified=False)
+    if application:
+        library, policy, result['upstream_dependency_closure'] = check_application(
+            runtime, replacement_ref, sudo_version=sudo_version, plugin_sha=options.plugin_sha,
+            policy_path=options.policy)
+    else:
+        library = f.contract.installed_library(
+            [dict(path=q, type='file' if q == f.contract.SYSTEM_LIBRARY else 'directory', uid=0, gid=0,
+                  mode='0755') for q in f.contract.SYSTEM_PATHS],
+            (payload / 'runtime' / f.contract.SYSTEM_LIBRARY).read_bytes(),
+            f.reference((payload / 'runtime' / f.contract.SYSTEM_LIBRARY).read_bytes()))
+        policy = None
     proc, unused_mount = f.backing.private_proc(result)
     prefix = Path(tempfile.mkdtemp(prefix='darling-server-prefix-', dir='/tmp'))
     prefix_pin = os.open(prefix, f.native.DIRECTORY)
@@ -196,51 +251,6 @@ def run(options):
     base = Path(tempfile.mkdtemp(dir='/root'))
     authority = f.load('native_session_authority', HERE.parent / 'composefs-backing/authority.py')
     commands = []
-    if application:
-        program = f.contract.SUDO_TARGET if sudo_version else f.contract.PARSER_TARGET
-        directory = f.contract.SUDO_DIRECTORY if sudo_version else f.contract.PARSER_DIRECTORY
-        sys.path.insert(0, str(HERE.parent))
-        delivery = f.load('native_guest_delivery', HERE.parent / 'delivery.py')
-        problems = []
-        roots = [program['guest_path']]
-        if sudo_version:
-            plugin = '/usr/libexec/sudo/sudoers.so'
-            roots.append(plugin)
-            roots.extend('/' + name for name, mode in f.contract.PAM_PATHS.items() if mode != '0755')
-        dependencies = delivery.inspect_dependencies([('runtime', runtime)], roots, problems)
-        require(not problems, 'upstream application runtime dependencies: ' + '; '.join(problems))
-        require(dependencies[program['guest_path']]['sha256'] == replacement_ref['sha256'],
-                'runtime application differs from independently selected replacement')
-        result['upstream_dependency_closure'] = dependencies
-        # Bind the selected startup images and any required PAM inputs. This is not a
-        # claim that the complete installed runtime cohort is qualified.
-        manifest = {'entries': {name: f.reference(f.contract.read_regular(payload / 'runtime' / name))
-                                for name in f.contract.STARTUP_IMAGES}}
-        library = f.contract.installed_images(
-            [dict(path=q, type='file' if q in f.contract.STARTUP_IMAGES else 'directory', uid=0, gid=0,
-                  mode='0755') for q in f.contract.STARTUP_PATHS], manifest, payload / 'runtime', application=True)
-        if sudo_version:
-            require(dependencies[plugin]['sha256'] == options.plugin_sha, 'policy plugin differs')
-            rows = [dict(path=name, type='directory' if mode == '0755' else 'file', uid=0, gid=0, mode=mode)
-                    for name, mode in sorted(f.contract.PAM_PATHS.items())]
-            for row in rows:
-                if row['type'] == 'file':
-                    name = row['path']
-                    raw = f.contract.read_regular(runtime / name)
-                    require(f.reference(raw)['sha256'] == dependencies['/' + name]['sha256'], 'PAM input changed')
-                    manifest['entries'][name] = dict(kind='file', mode=0o444, **f.reference(raw))
-            service = f.contract.read_regular(runtime / f.contract.PAM_SERVICE, 8192).decode()
-            rows, data = f.contract.pam_inputs(rows, service, manifest, runtime)
-            library = (library[0] + rows, {**library[1], **data})
-        library = (library[0] + [dict(directory)], library[1])
-        policy = f.contract.installed_policy(f.contract.read_regular(options.policy))
-    else:
-        library = f.contract.installed_library(
-            [dict(path=q, type='file' if q == f.contract.SYSTEM_LIBRARY else 'directory', uid=0, gid=0,
-                  mode='0755') for q in f.contract.SYSTEM_PATHS],
-            (payload / 'runtime' / f.contract.SYSTEM_LIBRARY).read_bytes(),
-            f.reference((payload / 'runtime' / f.contract.SYSTEM_LIBRARY).read_bytes()))
-        policy = None
     fixture = authority.prepare(base, options.source_root, options.fixture_caller.read_bytes(), commands,
         regular_file_read=True, directory_enumeration=True, path_queries=True, replacement_image=replacement,
         installed_library=library, installed_policy=policy, visudo_parser=parser_case, sudo_version=sudo_version,
