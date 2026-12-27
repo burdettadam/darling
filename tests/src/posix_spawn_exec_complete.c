@@ -27,6 +27,7 @@
 #endif
 #include <mach/mach.h>
 #include <poll.h>
+#include <pthread.h>
 #include <spawn.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -391,8 +392,57 @@ static void test_fork_exec_control(const char* self, int retry)
 	}
 }
 
+struct worker_exec {
+	const char* self;
+	int fd;
+	int result;
+};
+
+static void* worker_return(void* arg)
+{
+	struct worker_exec* attempt = arg;
+	attempt->result = returning_exec(attempt->self, attempt->fd);
+	return NULL;
+}
+
+// A returning exec can originate on a thread that exits before the process
+// retries. Run this last so the fork controls above stay single-threaded.
+static int retry_after_worker(const char* self)
+{
+	int version = own_version();
+	int fds[2];
+	if (version < 0 || pipe(fds))
+		return 1;
+	struct worker_exec attempt = { self, fds[0], -1 };
+	pthread_t worker;
+	if (pthread_create(&worker, NULL, worker_return, &attempt) || pthread_join(worker, NULL))
+		return 1;
+	if (attempt.result || own_version() != version || fcntl(fds[0], F_GETFD) != FD_CLOEXEC)
+	{
+		printf("FAIL: worker exec return (status=%d)\n", attempt.result);
+		return 1;
+	}
+	close(fds[0]);
+	close(fds[1]);
+	char pid[16], previous[16];
+	snprintf(pid, sizeof(pid), "%d", getpid());
+	snprintf(previous, sizeof(previous), "%d", version);
+	char* args[] = { (char*)self, "worker-retry", pid, previous, NULL };
+	execve(self, args, environ);
+	perror("worker retry");
+	return 1;
+}
+
 int main(int argc, char** argv)
 {
+	if (argc == 4 && strcmp(argv[1], "worker-retry") == 0)
+	{
+		int version = own_version();
+		if (getpid() != atoi(argv[2]) || version < 0 || version == atoi(argv[3]))
+			return 1;
+		printf("PASS\n");
+		return 0;
+	}
 	if (argc == 3 && strcmp(argv[1], "replacement") == 0)
 	{
 		char c;
@@ -425,6 +475,5 @@ int main(int argc, char** argv)
 		printf("FAIL (%d)\n", failures);
 		return 1;
 	}
-	printf("PASS\n");
-	return 0;
+	return retry_after_worker(argv[0]);
 }
