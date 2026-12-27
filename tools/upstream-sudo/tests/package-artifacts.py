@@ -468,7 +468,8 @@ class CandidateArchives(unittest.TestCase):
         control = self.package / 'DEBIAN/control'
         control.write_text(control.read_text() + 'Source: darling\n')
         for name, architecture, relationships in (
-                ('darling-core-native', 'amd64', 'Depends: libc6 (>= 2.34)\n'),
+                ('darling-core-native', 'amd64', 'Depends: libc6 (>= 2.34)\n'
+                 'Breaks: darling-core (<< 1.2.3-1)\nReplaces: darling-core (<< 1.2.3-1)\n'),
                 ('darling-core', 'all', 'Depends: darling-core-native (= 1.2.3-1), xdg-user-dirs\n'
                  'Breaks: darling-system (<< 1.2.3-1)\n'),
                 ('darling-system', 'all', 'Depends: darling-core\n'),
@@ -563,7 +564,9 @@ class CandidateArchives(unittest.TestCase):
     def field(self, name, key, value):
         path = self.package_roots[name] / 'DEBIAN/control'
         lines = [line for line in path.read_text().splitlines() if not line.startswith(key + ':')]
-        path.write_text('\n'.join([*lines, key + ': ' + value]) + '\n')
+        if value is not None:
+            lines.append(key + ': ' + value)
+        path.write_text('\n'.join(lines) + '\n')
         self.rebuild(name)
 
     def parsed(self):
@@ -817,6 +820,15 @@ class CandidateArchives(unittest.TestCase):
         self.rebuild('darling-cli')
         with self.assertRaisesRegex(ValueError, 'package conflict'):
             self.inspect()
+
+    def test_native_split_requires_versioned_core_takeover(self):
+        for field in ('Breaks', 'Replaces'):
+            for value in (None, 'darling-core (<< 1.0)', 'darling-system (<< 1.2.3-1)'):
+                with self.subTest(field=field, value=value):
+                    self.field('darling-core-native', field, value)
+                    with self.assertRaisesRegex(ValueError, 'native core split'):
+                        self.inspect()
+            self.field('darling-core-native', field, 'darling-core (<< 1.2.3-1)')
 
     def test_exact_native_dependency_and_concrete_provider_scope_are_enforced(self):
         for dependency in ('darling-core-native (>= 1.2.3-1)', 'darling-core-native (= 1.2.4-1)'):

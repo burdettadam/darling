@@ -102,6 +102,15 @@ def cli_closure(packages):
                and edge['alternatives'] == [{'package': 'darling-core-native', 'architecture': None,
                                              'operator': '=', 'version': version}] for edge in edges):
         raise ValueError('darling-core must require the exact native core source version')
+    # The baseline core owns the launcher, server and loader. Match the
+    # versioned transfer in debian/control before planning an upgrade.
+    native = packages['darling-core-native']['control']
+    for field in ('breaks', 'replaces'):
+        transfers = [clause['alternatives'] for clause in relationships(native.get(field, ''))
+                     if any(item['package'] == 'darling-core' for item in clause['alternatives'])]
+        if transfers != [[{'package': 'darling-core', 'architecture': None,
+                           'operator': '<<', 'version': version}]]:
+            raise ValueError(f'Invalid native core split: expected {field} darling-core (<< {version})')
     conflicts = []
     for name, archive in sorted(packages.items()):
         for field in ('conflicts', 'breaks'):
