@@ -99,6 +99,22 @@ Manual checks in an installed Darling (not part of the automated tests):
 - `DARLING_NONROOT=1 darling shell true` likewise; the prefix's `/proc` is a link to `/Volumes/SystemRoot/proc`.
 - With the setuid `darling`, `DARLING_NONROOT=1 darling shell true` still runs in the root mode.
 
+For a read-only ownership check before shellspawn, build
+`guest-service-ownership.c` as a Darwin executable against the matching SDK.
+Use only a disposable, unprivileged Rootless test image with a fresh prefix,
+no new privileges and a nosuid mount. Stage the fixture at a separate guest
+path and select that path with the existing `DSERVER_INIT` test option.
+This replaces launchd for one diagnostic boot. Observe the init child's exit
+status before shutdown. The launcher cannot reach a shell in this boot.
+
+Exit 100 means all six objects match the declared guest ownership and modes.
+Exit 101 reports uniform UID and GID 1000, and 102 reports another uniform
+owner pair. These three results require real and effective guest UID zero.
+Exit 110 means the guest caller differs. Exits 30 through 95 identify the
+failed check plus the zero-based path index in the source. An absent child
+result, a signal, or a launcher exit alone is inconclusive. This fixture
+cannot establish launchctl's decision or qualify normal startup.
+
 For a cold NonRoot bootstrap check, use an unprivileged launcher and a fresh
 `DPREFIX` in a disposable Linux VM. Full `id` must resolve the caller's name
 and groups. Numeric `id -u` alone can succeed while the per-user launchd
