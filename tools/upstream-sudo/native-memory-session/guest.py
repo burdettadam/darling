@@ -162,6 +162,12 @@ def project(raw, actor, roles, outer, loader, readonly, completed, closed=False)
 
 
 def run(options):
+    payload = f.contract.PAYLOAD
+    loader = payload / 'runtime' / f.contract.MLDR
+    loader_ref = f.reference(f.contract.read_regular(loader))
+    require(loader_ref['sha256'] == options.loader_sha, 'native loader differs from selected build')
+    require(f.reference(f.contract.read_regular(payload / 'runtime/bin/mldr')) == loader_ref,
+            'installed loader copies differ')
     parser_case = options.case in f.contract.PARSER_CASES
     sudo_version = options.case == f.contract.SUDO_CASE
     application = parser_case or sudo_version
@@ -181,7 +187,6 @@ def run(options):
     replacement_ref = f.reference(replacement)
     require(replacement_ref['sha256'] == options.replacement_sha, 'replacement differs from independently selected bytes')
     commands = []
-    payload = f.contract.PAYLOAD
     if application:
         program = f.contract.SUDO_TARGET if sudo_version else f.contract.PARSER_TARGET
         directory = f.contract.SUDO_DIRECTORY if sudo_version else f.contract.PARSER_DIRECTORY
@@ -242,8 +247,7 @@ def run(options):
     root, image, target = inputs['installed'], inputs['image_path'], inputs['target']
     signed = payload / 'images/signed'
     signed_ref = f.reference(signed.read_bytes())
-    loader = payload / 'runtime' / f.contract.MLDR
-    loader_ref, loader_stat = f.reference(loader.read_bytes()), loader.stat()
+    loader_stat = loader.stat()
     worker = worker_api.NativeWorker(options.library, signed, signed_ref['sha256'])
     actor = None
     operation_error = None
@@ -402,6 +406,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('library', 'replacement', 'fixture-caller'):
         parser.add_argument('--' + key, type=Path, required=True)
+    parser.add_argument('--loader-sha', required=True, help='SHA-256 of the selected mldr build')
     parser.add_argument('--replacement-sha', required=True)
     parser.add_argument('--plugin-sha', help='signed sudoers.so digest for ordinary sudo')
     parser.add_argument('--case', default=f.contract.RETURNING_EXEC_CASE)

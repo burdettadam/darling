@@ -46,7 +46,8 @@ PARSER_DEFINE = '-DDARLING_POLICY_VISUDO_PARSER=1'
 PAM_STAT_MACRO = '-DDARLING_POLICY_PAM_STAT_FIXTURE'
 PAM_STAT_DEFINE = PAM_STAT_MACRO + '=1'
 LOADER_SOURCES = ('src/startup/mldr/mldr.c', 'src/startup/mldr/loader.c',
-                  'src/startup/mldr/initial_image.c', 'src/startup/mldr/image_protection.c')
+                  'src/startup/mldr/initial_image.c', 'src/startup/mldr/image_protection.c',
+                  'src/startup/mldr/elfcalls/threads.c')
 STAT_PROBE_SOURCE = 'src/external/xnu/darling/tests/recorded-stat/macho-probe.c'
 PAM_STAT_SOURCE = 'tools/upstream-sudo/pam_fixture_metadata.py'
 MAX_PAM_STAT_HEADER = 8192

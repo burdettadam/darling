@@ -2494,8 +2494,7 @@ class CoreDependencyControls(unittest.TestCase):
         self.checkout, self.build = root / 'source tree', root / 'build'
         self.builder = load('initial_dependency_controls', HERE / 'build.py')
         self.files = {}
-        for name in ('src/startup/mldr/mldr.c', 'src/startup/mldr/initial_image.c',
-                     'src/startup/mldr/loader.c', 'src/startup/mldr/image_protection.c',
+        for name in (*c.LOADER_SOURCES,
                      'src/dyld/start.c', 'src/libsystem_kernel/start.c', c.STAT_PROBE_SOURCE,
                      'include/header.h'):
             path = self.checkout / name
@@ -2661,11 +2660,13 @@ class CoreDependencyControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'kernel stat probe missing'):
             self.inventory()
 
-    def test_snapshot_implementation_must_be_compiled(self):
-        inputs = self.inputs.replace(f'{self.prefix}/src/startup/mldr/image_protection.c', '')
-        self.depfile.write_text(f'caller.o: {inputs}\n')
-        with self.assertRaisesRegex(ValueError, 'required loader/dyld/kernel compiled inputs absent'):
-            self.inventory()
+    def test_snapshot_and_thread_implementations_must_be_compiled(self):
+        for source in ('image_protection.c', 'elfcalls/threads.c'):
+            with self.subTest(source=source):
+                inputs = self.inputs.replace(f'{self.prefix}/src/startup/mldr/{source}', '')
+                self.depfile.write_text(f'caller.o: {inputs}\n')
+                with self.assertRaisesRegex(ValueError, 'required loader/dyld/kernel compiled inputs absent'):
+                    self.inventory()
 
     def test_missing_or_untracked_header_names_its_dependency_file(self):
         (self.build / 'lib/SDK').symlink_to(self.checkout / 'include', target_is_directory=True)

@@ -62,6 +62,11 @@ Admit, the image, attempt and native generation. Confirm must match those same
 descriptions. Production startup defaults remain unchanged; this transport
 rejects restricted repair plans and grants no credentials.
 
+Pass `--loader-sha` to every `guest.py` invocation using the SHA-256 from the
+selected loader build. Before starting the fixture, the runner checks both
+`usr/libexec/darling/mldr` and `bin/mldr` against that digest. The native
+worker pins the selected executable for the session.
+
 `--case ordinary-replacement-closed-stderr` selects the existing closed-slot
 caller and target profiles. Ordinary execution preserves the closed stderr;
 its escrow mask is `3`, while the current parser and returning profiles use
