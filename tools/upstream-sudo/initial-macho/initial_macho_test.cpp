@@ -1698,9 +1698,15 @@ int main(int argc, char** argv) {
                 descriptorFlags >= 0 && (descriptorFlags & FD_CLOEXEC),
                 "exact private native null resource inventory");
         }
-        if (regularRead)
-            okay(childGuard.prepareImageMemory(std::move(memoryChannel), memorySupervisor),
+        if (regularRead) {
+#ifdef DARLING_INITIAL_MACHO_PAIRED_MEMORY
+            constexpr auto memoryMode = SupervisorMemoryMode::IndependentReadWrite;
+#else
+            constexpr auto memoryMode = SupervisorMemoryMode::WriteOnly;
+#endif
+            okay(childGuard.prepareImageMemory(std::move(memoryChannel), memorySupervisor, memoryMode),
                 "adopt original child's one-shot initial image memory owner");
+        }
         if (replacementMemoryChannelDescriptor >= 0) {
             okay(childGuard.prepareReplacementImageMemory(std::move(replacementMemoryChannel), memorySupervisor,
                     ordinaryReplacement || selectedChildExec, ordinaryReplacement || selectedChildExec),

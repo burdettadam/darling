@@ -4,6 +4,10 @@
 cmake_minimum_required(VERSION 3.20)
 project(darling_server_startup_native C CXX ASM)
 option(DARLING_INITIAL_MACHO_FIXTURE "Build the selected first-launch Mach-O fixture" OFF)
+option(DARLING_INITIAL_MACHO_PAIRED_MEMORY "Use independently held read/write owners in the Mach-O fixture" OFF)
+if(DARLING_INITIAL_MACHO_PAIRED_MEMORY AND NOT DARLING_INITIAL_MACHO_FIXTURE)
+    message(FATAL_ERROR "Paired fixture memory requires the initial Mach-O fixture")
+endif()
 
 if(NOT DEFINED DARLING_CHECKOUT OR NOT IS_ABSOLUTE "${DARLING_CHECKOUT}")
     message(FATAL_ERROR "DARLING_CHECKOUT must be the absolute pinned root checkout")
@@ -127,6 +131,9 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     set(mldr_source "${DARLING_CHECKOUT}/src/startup/mldr")
     add_executable(initial-macho-test $<TARGET_OBJECTS:server_common> "${initial_entry}")
     inherit_native_target(initial-macho-test darlingserver)
+    if(DARLING_INITIAL_MACHO_PAIRED_MEMORY)
+        target_compile_definitions(initial-macho-test PRIVATE DARLING_INITIAL_MACHO_PAIRED_MEMORY=1)
+    endif()
     add_dependencies(initial-macho-test generate_dserver_rpc_wrappers rtsig_h)
     # Share the loader's sealed snapshot and descriptor checks without linking
     # a native RPC client. The real loader provides guest RPC.

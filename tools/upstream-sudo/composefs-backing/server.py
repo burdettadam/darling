@@ -91,6 +91,7 @@ COUNTED_READ_OBSERVATIONS = ('actual_worker_delivery', 'exact_target_retained',
 COUNTED_READ_UNQUALIFIED = ('runtime_qualified', 'public_sequential_read_qualified',
                            'general_mapping_qualified')
 MEMORY_OWNER_FRAME = struct.Struct('<IiQQ')
+PAIRED_MEMORY_HEADER = struct.Struct('<II')
 MEMORY_OWNER_CREDENTIALS = struct.Struct('=iii')
 STANDARD_SLOT_REQUEST = struct.Struct('<IiQQQII')
 STANDARD_SLOT_ROW = struct.Struct('<IIIIQQQ')
@@ -195,7 +196,8 @@ class FixtureMemoryOwner:
         require(self.parent in ready and (allow_eof or
                 (actor.pidfd not in ready and actor.launchd_pidfd not in ready)),
                 'fixture memory request timed out or its original process retired')
-        sizes = (MEMORY_OWNER_FRAME.size, STANDARD_SLOT_REQUEST.size) if standard_slots else (MEMORY_OWNER_FRAME.size,)
+        memory_size = MEMORY_OWNER_FRAME.size + (PAIRED_MEMORY_HEADER.size if getattr(self, '_paired_memory', False) else 0)
+        sizes = (memory_size, STANDARD_SLOT_REQUEST.size) if standard_slots else (memory_size,)
         frame, control, flags, unused = self.parent.recvmsg(max(sizes),
             socket.CMSG_SPACE(MEMORY_OWNER_CREDENTIALS.size) + socket.CMSG_SPACE(4 * array.array('i').itemsize),
             socket.MSG_CMSG_CLOEXEC)
@@ -230,11 +232,20 @@ class FixtureMemoryOwner:
 
     def _request(self, actor):
         frame = self._receive_request(actor)
-        version, child, identity, sequence = MEMORY_OWNER_FRAME.unpack(frame)
+        version, child, identity, sequence = self._decode_memory_frame(frame)
         require(version == 1 and child == actor.launchd_pid and identity > 0 and sequence == 0,
                 'fixture memory request does not name the independently retained original child')
         return frame, {'format': version, 'child_pid': child,
                        'process_identity': identity, 'image_sequence': sequence}
+
+    def _decode_memory_frame(self, frame):
+        if getattr(self, '_paired_memory', False):
+            require(len(frame) == PAIRED_MEMORY_HEADER.size + MEMORY_OWNER_FRAME.size and
+                    PAIRED_MEMORY_HEADER.unpack_from(frame) == (5, 3),
+                    'paired image capture requires its exact independently selected envelope')
+            frame = frame[PAIRED_MEMORY_HEADER.size:]
+        require(len(frame) == MEMORY_OWNER_FRAME.size, 'memory capture frame has invalid size')
+        return MEMORY_OWNER_FRAME.unpack(frame)
 
     def capture(self, actor):
         require(not self.used and actor.launchd_pidfd is not None,
@@ -374,7 +385,10 @@ class SelectedForkChannels:
 
 class InitialImageMemoryOwner(FixtureMemoryOwner):
     """One source-bound post-exec initial image held at first native check-in."""
-    def __init__(self, proc_root, uid, gid, source, expected):
+    def __init__(self, proc_root, uid, gid, source, expected, *, paired_memory=False):
+        require(type(paired_memory) is bool, 'invalid trusted paired memory selection')
+        self._paired_memory = paired_memory
+        self.read_captures = []
         super().__init__(proc_root, uid, gid)
         self.source_fd = None
         try:
@@ -483,7 +497,7 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
 
     def _open_image_memory(self, actor):
         """Open one current image through the original child and retained loader."""
-        memory = None
+        memory = read_memory = None
         try:
             with self._bound_image_directory(actor) as selected:
                 directory, outer_actor, outer_child, credentials, private_readonly = selected
@@ -493,12 +507,23 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
                         fcntl.fcntl(memory, fcntl.F_GETFL) & os.O_ACCMODE == os.O_WRONLY and
                         fcntl.fcntl(memory, fcntl.F_GETFD) & fcntl.FD_CLOEXEC,
                         'initial memory capture did not produce the exact write-only owner')
-            result = (memory, outer_actor, outer_child, credentials, identity, private_readonly)
-            memory = None
+                if self._paired_memory:
+                    read_memory = os.open('mem', os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
+                    read_state = os.fstat(read_memory)
+                    require(stat.S_ISREG(read_state.st_mode) and
+                            shared.identity(read_state) == shared.identity(identity) and
+                            fcntl.fcntl(read_memory, fcntl.F_GETFL) & os.O_ACCMODE == os.O_RDONLY and
+                            fcntl.fcntl(read_memory, fcntl.F_GETFD) & fcntl.FD_CLOEXEC,
+                            'paired memory capture did not produce the separate read-only owner')
+            result = (memory, outer_actor, outer_child, credentials, identity, private_readonly, read_memory)
+            memory = read_memory = None
             return result
         finally:
-            if memory is not None:
-                os.close(memory)
+            with ExitStack() as release:
+                if memory is not None:
+                    release.callback(os.close, memory)
+                if read_memory is not None:
+                    release.callback(os.close, read_memory)
 
     def bind_native_exec_observer(self, actor, observer):
         require(self._native_exec_observer is None and observer is actor._native_exec_observer and
@@ -510,6 +535,8 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
 
     def _capture_image_memory(self, actor, binding):
         observer = self._native_exec_observer
+        require(not self._paired_memory or observer is not None,
+                'paired fixture capture requires an independently held native generation')
         if observer is None:
             return self._open_image_memory(actor)
         require(observer is actor._native_exec_observer, 'native memory observer owner changed')
@@ -521,7 +548,10 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
                 observer.finish_capture(reservation, shared.identity(result[4]))
         except BaseException:
             if result is not None:
-                os.close(result[0])
+                with ExitStack() as release:
+                    release.callback(os.close, result[0])
+                    if result[6] is not None:
+                        release.callback(os.close, result[6])
             raise
         return result
 
@@ -529,14 +559,18 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
         require(not self.used and actor.launchd_pidfd is not None and self.source_fd is not None,
                 'initial image memory requires its retained source and original child')
         self.used = True
-        memory = None
+        memory = read_memory = None
         try:
             frame, request = self._request(actor)
-            memory, outer_actor, outer_child, ordinary_credentials, identity, private_readonly = \
+            memory, outer_actor, outer_child, ordinary_credentials, identity, private_readonly, read_memory = \
                 self._capture_image_memory(actor, request)
+            rights = [memory] if read_memory is None else [memory, read_memory]
             require(self.parent.sendmsg([frame], [(socket.SOL_SOCKET, socket.SCM_RIGHTS,
-                    array.array('i', [memory]).tobytes())]) == len(frame),
+                    array.array('i', rights).tobytes())]) == len(frame),
                     'initial memory owner response was not delivered in one complete message')
+            if read_memory is not None:
+                self.read_captures.append(dict(request=request, memory_identity=list(shared.identity(os.fstat(read_memory))),
+                                               memory_access='read-only', held_native_generation=True))
             self._observe_channel_retirement(actor)
             self.proof = self._capture_proof(actor, request, outer_actor, outer_child,
                                              ordinary_credentials, identity, private_readonly)
@@ -547,6 +581,8 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
                 release.callback(self._close_source)
                 if memory is not None:
                     release.callback(os.close, memory)
+                if read_memory is not None:
+                    release.callback(os.close, read_memory)
             if self.proof is not None:
                 self.proof.update(supervisor_memory_retired=True, supervisor_source_retired=True,
                                   supervisor_channel_retired=True)
@@ -700,7 +736,7 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
     opens a fresh memory owner while the replacement loader waits for check-in.
     """
     def __init__(self, proc_root, uid, gid, source, expected, *, observe_standard_descriptors=False,
-                 dispose_standard_descriptors=False):
+                 dispose_standard_descriptors=False, paired_memory=False):
         require(type(observe_standard_descriptors) is bool and type(dispose_standard_descriptors) is bool and
                 (not dispose_standard_descriptors or observe_standard_descriptors),
                 'invalid trusted standard slot observation or disposition selection')
@@ -713,7 +749,7 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
         self._confirmed_standard_sequence = 0
         self.standard_slots = None
         self.confirmed_standard_slots = None
-        super().__init__(proc_root, uid, gid, source, expected)
+        super().__init__(proc_root, uid, gid, source, expected, paired_memory=paired_memory)
 
     def bind_initial(self, actor, initial):
         require(self._actor is None and self.proof is None and self.source_fd is not None,
@@ -756,7 +792,7 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
     def dispatch(self, actor):
         require(actor is self._actor and self.source_fd is not None,
                 'replacement memory request has no live initial binding')
-        memory = None
+        memory = read_memory = None
         try:
             frame = self._receive_request(actor, allow_eof=True,
                                           standard_slots=self._observe_standard_descriptors)
@@ -767,20 +803,26 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
             if len(frame) == STANDARD_SLOT_REQUEST.size:
                 self._observe_standard_slots(actor, frame)
                 return True
-            version, child, identity, sequence = MEMORY_OWNER_FRAME.unpack(frame)
+            version, child, identity, sequence = self._decode_memory_frame(frame)
             require(version == 2 and child == actor.launchd_pid and
                     identity == self._process_identity and sequence > self._last_sequence,
                     'replacement memory request differs from its exact process or image sequence')
             # A refusal consumes this channel. It must never retry an old
             # request against a later native address space.
             self._last_sequence = sequence
-            memory, outer_actor, outer_child, credentials, metadata, private_readonly = \
+            memory, outer_actor, outer_child, credentials, metadata, private_readonly, read_memory = \
                 self._capture_image_memory(actor, {'format': version, 'child_pid': child,
                     'process_identity': identity, 'image_sequence': sequence})
+            rights = [memory] if read_memory is None else [memory, read_memory]
             require(self.parent.sendmsg([frame], [(socket.SOL_SOCKET, socket.SCM_RIGHTS,
-                    array.array('i', [memory]).tobytes())],
+                    array.array('i', rights).tobytes())],
                     socket.MSG_NOSIGNAL | socket.MSG_DONTWAIT) == len(frame),
                     'replacement memory response was not delivered in one complete message')
+            if read_memory is not None:
+                self.read_captures.append(dict(request={'format': version, 'child_pid': child,
+                    'process_identity': identity, 'image_sequence': sequence},
+                    memory_identity=list(shared.identity(os.fstat(read_memory))),
+                    memory_access='read-only', held_native_generation=True))
             self.proof['capture_count'] += 1
             self.proof['last_capture'] = {'format': version, 'child_pid': child,
                 'process_identity': identity, 'image_sequence': sequence,
@@ -794,8 +836,11 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
             self.close()
             raise
         finally:
-            if memory is not None:
-                os.close(memory)
+            with ExitStack() as release:
+                if memory is not None:
+                    release.callback(os.close, memory)
+                if read_memory is not None:
+                    release.callback(os.close, read_memory)
 
     def _observe_standard_slots(self, actor, frame):
         version, child, identity, sequence, attempt, phase, reserved = STANDARD_SLOT_REQUEST.unpack(frame)

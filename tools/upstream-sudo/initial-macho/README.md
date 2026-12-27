@@ -7,6 +7,17 @@ startup child. Its optional `caller-memory` mode checks guest identity and
 named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
 modified copies are refused by the existing signing gate.
 
+The native `server-startup` adapter has an optional
+`DARLING_INITIAL_MACHO_PAIRED_MEMORY=ON` configuration, defaulting to `OFF`.
+It requires `DARLING_INITIAL_MACHO_FIXTURE=ON` and changes only the fixture
+entry point. Its trusted Python initial and replacement owners must also
+select `paired_memory=True`. They acquire separate write-only and read-only
+descriptors during the existing source-bound native image hold. Process uses
+the complete bundle under its existing image cancellation seal. Missing or
+stale owners are refused. The legacy producer remains the default, and paired
+fork capture requires its own held-generation implementation and validation.
+This configuration does not enable production capture or credential activation.
+
 ## Ordinary sudo version request
 
 On the managed integration branch the push marker `[ci sudo-version]` runs

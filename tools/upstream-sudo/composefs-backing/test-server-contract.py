@@ -207,6 +207,7 @@ class AdmitStandardSlotObservation(unittest.TestCase):
         # separately substituted in these tests; no target memory is opened.
         owner = api.ReplacementImageMemoryOwner.__new__(api.ReplacementImageMemoryOwner)
         api.FixtureMemoryOwner.__init__(owner, 99, 1001, 1001)
+        owner._paired_memory = False
         owner.uid, owner.gid = api.os.getuid(), api.os.getgid()
         owner.source_fd = api.os.open('/dev/null', api.os.O_RDONLY | api.os.O_CLOEXEC)
         owner.source_identity = list(api.shared.identity(api.os.fstat(owner.source_fd)))
@@ -237,7 +238,7 @@ class AdmitStandardSlotObservation(unittest.TestCase):
                 frame = api.MEMORY_OWNER_FRAME.pack(2, held.pid, 7, sequence)
                 owner.child.send(frame)
                 with patch.object(owner, '_open_image_memory', return_value=(descriptor, actor.pid,
-                        held.pid, {'uids': [owner.uid] * 4}, metadata, True)):
+                        held.pid, {'uids': [owner.uid] * 4}, metadata, True, None)):
                     self.assertTrue(owner.dispatch(actor))
                 descriptor = None  # dispatch consumed the temporary response owner
                 raw, controls, flags, unused = owner.child.recvmsg(160, 128, api.socket.MSG_CMSG_CLOEXEC)
@@ -432,7 +433,7 @@ class AdmitStandardSlotObservation(unittest.TestCase):
             frame = api.MEMORY_OWNER_FRAME.pack(2, held.pid, 7, 1)
             owner.child.send(frame)
             with patch.object(owner, '_open_image_memory', return_value=(memory, actor.pid, held.pid,
-                    {'uids': [owner.uid] * 4}, metadata, True)):
+                    {'uids': [owner.uid] * 4}, metadata, True, None)):
                 self.assertTrue(owner.dispatch(actor))
             raw, controls, flags, unused = owner.child.recvmsg(160, 128, api.socket.MSG_CMSG_CLOEXEC)
             self.assertEqual(raw, frame)
@@ -469,6 +470,7 @@ class AdmitStandardSlotObservation(unittest.TestCase):
             (Path(directory) / 'mem').write_bytes(b'local fixture file, not process memory')
             root = api.os.open(directory, api.native.DIRECTORY)
             owner = api.InitialImageMemoryOwner.__new__(api.InitialImageMemoryOwner)
+            owner._paired_memory = False
             acquired, native_open = [], api.os.open
 
             def record_open(*args, **kwargs):
@@ -511,6 +513,44 @@ class AdmitStandardSlotObservation(unittest.TestCase):
                     self.assertIsNone(owner.standard_slots)
                     self.assertEqual(owner._last_sequence, 1); self.assertEqual(owner.proof['capture_count'], 1)
                     self.assertEqual(owner.parent.fileno(), -1); self.assertIsNone(owner.source_fd)
+
+
+class PairedImageMemoryControls(unittest.TestCase):
+    def test_paired_mode_requires_exact_envelope_and_legacy_never_upgrades(self):
+        owner = api.InitialImageMemoryOwner.__new__(api.InitialImageMemoryOwner)
+        image = api.MEMORY_OWNER_FRAME.pack(1, 41, 7, 0)
+        pair = api.PAIRED_MEMORY_HEADER.pack(5, 3) + image
+        owner._paired_memory = True
+        self.assertEqual(owner._decode_memory_frame(pair), (1, 41, 7, 0))
+        for frame in (image, pair[:-1], pair + b'x', api.PAIRED_MEMORY_HEADER.pack(5, 1) + image,
+                      api.PAIRED_MEMORY_HEADER.pack(1, 3) + image):
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                owner._decode_memory_frame(frame)
+        owner._paired_memory = False
+        self.assertEqual(owner._decode_memory_frame(image), (1, 41, 7, 0))
+        with self.assertRaises(ValueError):
+            owner._decode_memory_frame(pair)
+
+    def test_paired_fork_capture_refuses_without_a_held_native_generation(self):
+        owner = api.SelectedForkInitialMemoryOwner.__new__(api.SelectedForkInitialMemoryOwner)
+        owner._paired_memory = True
+        owner._native_exec_observer = None
+        with patch.object(owner, '_open_image_memory') as acquire, self.assertRaises(ValueError):
+            owner._capture_image_memory(SimpleNamespace(), {})
+        acquire.assert_not_called()
+
+    def test_failed_pair_capture_attempts_both_closes_even_if_one_close_raises(self):
+        owner = api.InitialImageMemoryOwner.__new__(api.InitialImageMemoryOwner)
+        owner._paired_memory = True
+        observer = owner._native_exec_observer = Mock()
+        observer.held_sample.return_value = nullcontext()
+        observer.finish_capture.side_effect = ValueError('source changed')
+        metadata = SimpleNamespace(st_dev=1, st_ino=2)
+        with patch.object(owner, '_open_image_memory', return_value=(80, 40, 41, {}, metadata, True, 81)), \
+                patch.object(api.os, 'close', side_effect=[OSError('close failed'), None]) as close, \
+                self.assertRaisesRegex(OSError, 'close failed'):
+            owner._capture_image_memory(SimpleNamespace(_native_exec_observer=observer), {})
+        self.assertEqual([item.args[0] for item in close.call_args_list], [81, 80])
 
 
 class CaseRetirement(unittest.TestCase):
