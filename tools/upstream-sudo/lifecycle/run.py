@@ -197,7 +197,9 @@ def prepare(args):
                  "LD_PRELOAD", "LD_LIBRARY_PATH"):
         env.pop(name, None)
     env["DPREFIX"] = str(prefix)
-    env["GUEST_TEST_TIMEOUT"] = "60"
+    # Both launches start a stopped prefix. Leave room for the launcher's
+    # own 60-second shellspawn wait, as in ordinary-fork/indexed-warm.sh.
+    env["GUEST_TEST_TIMEOUT"] = "95"
     nonce = secrets.token_hex(32)
     report = {"format": 1, "source_sha": args.source_sha, "run_id": args.run_id,
               "input_manifest_sha256": receipt_hash, "prefix": str(prefix),

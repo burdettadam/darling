@@ -57,7 +57,8 @@ startup_snapshot() {
     startup_snapshot late > /trial/home/startup-late.log
 ) &
 observer=$!
-if guest /usr/bin/id >/trial/home/identity.log; then
+# Match indexed-warm.sh for the first launch only.
+if GUEST_TEST_TIMEOUT=95 guest /usr/bin/id >/trial/home/identity.log; then
     kill "$observer" 2>/dev/null || :
     wait "$observer" 2>/dev/null || :
 else

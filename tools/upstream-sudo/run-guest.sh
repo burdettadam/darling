@@ -66,7 +66,8 @@ trap cleanup EXIT
 
 # Startup is a separate prerequisite, not an upstream sudo result.
 startup_status=0
-timeout -s KILL 60 "$launcher" shell /usr/bin/id </dev/null \
+# Allow prefix setup and the launcher's own 60-second shellspawn wait.
+timeout -s KILL 95 "$launcher" shell /usr/bin/id </dev/null \
     >"$work/logs/guest-start.log" 2>&1 || startup_status=$?
 cat "$work/logs/guest-start.log"
 if (( startup_status != 0 )); then

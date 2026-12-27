@@ -223,7 +223,8 @@ guest_phase() {
     active_prefix="$work/prefix-$phase"
     [[ ! -e $active_prefix ]]
     export DPREFIX=$active_prefix
-    timeout -s KILL 60 "$launcher" shell /usr/bin/id </dev/null \
+    # Match the cold-start bound in run-guest.sh.
+    timeout -s KILL 95 "$launcher" shell /usr/bin/id </dev/null \
         >"$work/logs/$phase-startup.log" 2>&1 || status=$?
     cat "$work/logs/$phase-startup.log"
     if (( status != 0 )); then
