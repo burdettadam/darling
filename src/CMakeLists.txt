@@ -99,6 +99,12 @@ set(DARLING_ROOT_RELATIVE_TO_SDK "../../../../../..")
 include(darling_host_llvm)
 if (NOT DARLING_CROSS_BUILD)
 	add_subdirectory(external/cctools-port/cctools/ld64/src)
+	# ld is installed even when the Mach-O build below is disabled.
+	if (NOT TARGET "${APPLE_TARGET_TRIPLET_PRIMARY}-ld")
+		message(FATAL_ERROR "Runtime metadata: missing native ld producer")
+	endif()
+	darling_declare_guest_metadata(PATH Library/Developer/DarlingCLT/usr/bin/ld
+		TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)
 	add_subdirectory(external/cctools-port/cctools/ar)
 	add_subdirectory(external/cctools-port/cctools/misc)
 	if (DARLING_LLVM_HOST_COMMANDS)

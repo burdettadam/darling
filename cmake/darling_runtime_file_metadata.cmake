@@ -249,15 +249,6 @@ function(darling_declare_runtime_file_metadata)
     _darling_runtime_file(core libcxx cxx usr/lib/libc++.1.dylib)
     _darling_runtime_file(core libdispatch libdispatch_shared usr/lib/system/libdispatch.dylib)
 
-    # The native linker is installed by cctools-port before the Mach-O units.
-    # A cross build only stages its build tool in the binary tree.
-    if(NOT DARLING_CROSS_BUILD)
-        if(NOT TARGET "${APPLE_TARGET_TRIPLET_PRIMARY}-ld")
-            message(FATAL_ERROR "Runtime metadata: missing native ld producer")
-        endif()
-        darling_declare_guest_metadata(PATH Library/Developer/DarlingCLT/usr/bin/ld
-            TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)
-    endif()
     if(COMPONENT_system)
         _darling_runtime_file(system bzip2 bz2 usr/lib/libbz2.1.0.dylib)
         _darling_runtime_file(system liblzma lzma usr/lib/liblzma.5.dylib)
