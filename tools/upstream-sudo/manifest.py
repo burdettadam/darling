@@ -89,10 +89,10 @@ STARTUP_LIBRARIES = {
     '/usr/bin/stat': ('/usr/lib/libSystem.B.dylib',),
 }
 
-# CoreFoundation loads ICU transitively. Keep startup-only libraries out of
-# the sudo-only link check and out of launchctl's direct load list.
+# CoreFoundation loads ICU and libiconv loads libcharset. Neither is a
+# direct load of its startup command or part of the sudo-only link check.
 GUEST_LIBRARIES = tuple(dict.fromkeys(chain(GUEST_DYLIBS, *STARTUP_LIBRARIES.values(),
-                                          ('/usr/lib/libicucore.A.dylib',))))
+                                          ('/usr/lib/libicucore.A.dylib', '/usr/lib/libcharset.1.dylib'))))
 
 # src/shellspawn installs this job verbatim alongside the executable.
 SHELLSPAWN_SOURCE = Path(__file__).resolve().parents[2] / 'src/shellspawn/org.darlinghq.shellspawn.plist'

@@ -153,8 +153,10 @@ class Manifest(unittest.TestCase):
     def test_guest_shell_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/bin/sh')
 
-    def test_login_shell_changes_and_receipt_omission_are_rejected(self):
-        self.check_required_image('libexec/darling/bin/zsh')
+    def test_login_shell_and_transitive_charset_are_required(self):
+        for name in ('bin/zsh', 'usr/lib/libiconv.2.dylib', 'usr/lib/libcharset.1.dylib'):
+            with self.subTest(name=name):
+                self.check_required_image('libexec/darling/' + name)
 
     def test_shellspawn_service_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist')

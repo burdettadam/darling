@@ -494,6 +494,9 @@ class CandidateArchives(unittest.TestCase):
                 data = fixtures.image(*producer.manifest.STARTUP_LIBRARIES[relative.removeprefix('libexec/darling')])
             elif relative.endswith('/usr/lib/dyld'):
                 data = fixtures.image(kind=7)
+            elif relative == 'libexec/darling/usr/lib/libiconv.2.dylib':
+                data = fixtures.image('/usr/lib/libcharset.1.dylib', '/usr/lib/libSystem.B.dylib',
+                                      kind=6, install_name='/usr/lib/libiconv.2.dylib')
             elif relative == 'libexec/darling/usr/lib/libSystem.B.dylib':
                 data = fixtures.image('/usr/lib/system/libsystem_containermanager.dylib',
                                       kind=6, install_name='/usr/lib/libSystem.B.dylib')
@@ -971,7 +974,9 @@ class CandidateArchives(unittest.TestCase):
         self.assertEqual(load.call_count, 2)
         self.assertEqual(receipt['candidate_set']['runtime_projection']['original_receipt_sha256'], self.original_digest)
         images = receipt['candidate_set']['runtime_projection']['guest_images']
-        self.assertEqual(len(images), 62)
+        self.assertEqual(len(images), 63)
+        self.assertIn('/usr/lib/libcharset.1.dylib', images)
+        self.assertIn('/usr/lib/libcharset.1.dylib', images['/usr/lib/libiconv.2.dylib']['loads'])
         self.assertIn('/usr/lib/libiconv.2.dylib', images)
         self.assertIn('/usr/lib/system/libsystem_containermanager.dylib', images)
         self.assertIn('/usr/lib/libicucore.A.dylib', images)
