@@ -6,14 +6,29 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-static const char* const paths[] = {
-	"/System/Library/LaunchDaemons",
-	"/System/Library/LaunchAgents",
-	"/Library/LaunchDaemons",
-	"/Library/LaunchAgents",
-	"/System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist",
-	"/usr/libexec/shellspawn",
+static const struct {
+	const char* path;
+	mode_t mode;
+#ifdef CHECK_STAGED_CONFIG
+	const char* physical;
+#endif
+} paths[] = {
+#ifdef CHECK_STAGED_CONFIG
+	{"/etc/sudoers", S_IFREG | 0440, "/private/etc/sudoers"},
+	{"/etc/sudo.conf", S_IFREG | 0644, "/private/etc/sudo.conf"},
+	{"/etc/pam.d/sudo", S_IFREG | 0644, "/private/etc/pam.d/sudo"},
+	{"/etc/sudoers.d", S_IFDIR | 0750, "/private/etc/sudoers.d"},
+#else
+	{"/System/Library/LaunchDaemons", S_IFDIR | 0755},
+	{"/System/Library/LaunchAgents", S_IFDIR | 0755},
+	{"/Library/LaunchDaemons", S_IFDIR | 0755},
+	{"/Library/LaunchAgents", S_IFDIR | 0755},
+	{"/System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist", S_IFREG | 0644},
+	{"/usr/libexec/shellspawn", S_IFREG | 0755},
+#endif
 };
+
+_Static_assert(sizeof(paths) / sizeof(paths[0]) <= 10, "exit code ranges overlap");
 
 // Same returned-mask layout as XNU's getattrlist-ownership test.
 struct ownership {
@@ -25,13 +40,20 @@ struct ownership {
 
 static int checkPath(unsigned index, uid_t* uid, gid_t* gid)
 {
-	const char* path = paths[index];
+	const char* path = paths[index].path;
 	struct stat named, held;
 	if (stat(path, &named))
 		return 30;
-	mode_t expected = index < 4 ? S_IFDIR | 0755 : S_IFREG | (index == 4 ? 0644 : 0755);
-	if (named.st_mode != expected)
+	if (named.st_mode != paths[index].mode)
 		return 40;
+#ifdef CHECK_STAGED_CONFIG
+	struct stat physical;
+	if (stat(paths[index].physical, &physical) ||
+		physical.st_dev != named.st_dev || physical.st_ino != named.st_ino ||
+		physical.st_mode != named.st_mode || physical.st_uid != named.st_uid ||
+		physical.st_gid != named.st_gid)
+		return 120;
+#endif
 	int fd = open(path, O_RDONLY | O_NOFOLLOW);
 	if (fd < 0)
 		return 50;

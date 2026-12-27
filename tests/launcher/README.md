@@ -107,7 +107,15 @@ path and select that path with the existing `DSERVER_INIT` test option.
 This replaces launchd for one diagnostic boot. Observe the init child's exit
 status before shutdown. The launcher cannot reach a shell in this boot.
 
-Exit 100 means all six objects match the declared guest ownership and modes.
+The default build checks six launch service objects. For a disposable image
+with the upstream system configuration staged, compile the same source with
+`-DCHECK_STAGED_CONFIG` to check sudoers, sudo.conf, the sudo PAM file and
+sudoers.d instead. This also requires each public path under /etc to resolve
+to the same device, inode, mode and owner pair as its /private/etc path.
+Exits 120 through 123 identify a failed physical path comparison by index.
+Neither build reads policy contents or changes permissions.
+
+Exit 100 means all selected objects match the declared guest ownership and modes.
 Exit 101 reports uniform UID and GID 1000, and 102 reports another uniform
 owner pair. These three results require real and effective guest UID zero.
 Exit 110 means the guest caller differs. Exits 30 through 95 identify the
