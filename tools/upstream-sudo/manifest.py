@@ -94,12 +94,14 @@ GUEST_LIBRARIES = tuple(dict.fromkeys(chain(GUEST_DYLIBS, *STARTUP_LIBRARIES.val
 SHELLSPAWN_SOURCE = Path(__file__).resolve().parents[2] / 'src/shellspawn/org.darlinghq.shellspawn.plist'
 SHELLSPAWN_PLIST = '/System/Library/LaunchDaemons/' + SHELLSPAWN_SOURCE.name
 
+LOADER_PATHS = ('libexec/darling/usr/libexec/darling/mldr', 'libexec/darling/bin/mldr')
+
 RUNTIME_FILES = (
     'bin/darling',
     'bin/darlingserver',
     'libexec/darling' + SHELLSPAWN_PLIST,
     *('libexec/darling' + name for name in STARTUP_LIBRARIES),
-    'libexec/darling/usr/libexec/darling/mldr',
+    *LOADER_PATHS,
     'libexec/darling/usr/lib/dyld',
     *('libexec/darling' + name for name in GUEST_LIBRARIES),
     'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld',
@@ -145,6 +147,12 @@ def submodules(directory, prefix=''):
     return result
 
 
+def check_loaders(files):
+    primary, mirror = LOADER_PATHS
+    if not files.get(primary) or files[primary] != files.get(mirror):
+        raise ValueError(f'Installed loader copies differ or are missing: {primary}, {mirror}')
+
+
 def runtime_files(prefix, paths):
     result = {}
     for name in sorted(paths):
@@ -159,6 +167,7 @@ def runtime_files(prefix, paths):
             for block in iter(lambda: stream.read(1024 * 1024), b''):
                 digest.update(block)
         result[name] = digest.hexdigest()
+    check_loaders(result)
     return result
 
 

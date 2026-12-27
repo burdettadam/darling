@@ -955,7 +955,8 @@ class LiveRuntimeControls(unittest.TestCase):
         for name in manifest.RUNTIME_FILES:
             path = self.prefix / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text('Synthetic runtime file: ' + name + '\n')
+            path.write_text('Synthetic loader' if name in manifest.LOADER_PATHS
+                            else 'Synthetic runtime file: ' + name + '\n')
         args = type('Inputs', (), {'darling_source': self.source, 'sudo_source': self.sudo,
                                   'prefix': self.prefix})()
         self.receipt = self.work / 'runtime-inputs.json'

@@ -15,7 +15,7 @@ DPKG = '/usr/bin/dpkg'
 NATIVE_FILES = {
     'usr/bin/darling': 0o4755,
     'usr/bin/darlingserver': 0o755,
-    'usr/libexec/darling/usr/libexec/darling/mldr': 0o755,
+    **{'usr/' + path: 0o755 for path in manifest.LOADER_PATHS},
     'usr/libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld': 0o755,
 }
 MAX_LINKS = 40
@@ -234,6 +234,7 @@ def inspect(selected, archives, original, original_digest):
     if (not isinstance(original_files, dict) or not set(manifest.RUNTIME_FILES).issubset(original_files) or
             any(not re.fullmatch('[a-f0-9]{64}', value) for value in original_files.values())):
         raise ValueError('Original receipt omits or invalidates required runtime files')
+    manifest.check_loaders(original_files)
     if ('darling-core-native' not in packages or
             packages['darling-core-native']['control']['architecture'] != 'amd64'):
         raise ValueError('The actual amd64 darling-core-native archive is required')
@@ -272,6 +273,7 @@ def inspect(selected, archives, original, original_digest):
         if not value['matches_original']:
             changed.append(relative)
         files[relative] = value
+    manifest.check_loaders({name: files[name]['file']['sha256'] for name in manifest.LOADER_PATHS})
     return {'format': 1, 'kind': 'darling-debian-candidate-set', 'source_package': 'darling',
             'source_sha': selected['source_sha'], 'version': version, 'native_architecture': 'amd64',
             'native_package': identity(packages['darling-core-native']), 'cli_closure': closure,

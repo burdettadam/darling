@@ -640,8 +640,21 @@ class CandidateArchives(unittest.TestCase):
             with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'ELF|amd64'):
                 self.inspect()
 
+    def test_native_loader_copies_must_match_within_each_build(self):
+        path = self.package_roots['darling-core-native'] / 'usr/libexec/darling/bin/mldr'
+        path.write_bytes(self.native_bytes + b'changed')
+        self.rebuild('darling-core-native')
+        with self.assertRaisesRegex(ValueError, 'loader copies differ'):
+            self.inspect()
+        primary = self.package_roots['darling-core-native'] / 'usr/libexec/darling/usr/libexec/darling/mldr'
+        primary.write_bytes(path.read_bytes())
+        self.rebuild('darling-core-native')
+        self.assertEqual(self.inspect()['runtime_projection']['differing_paths'],
+                         sorted(producer.manifest.LOADER_PATHS))
+
     def test_native_launcher_and_ordinary_loader_modes_are_distinct(self):
         for name, wrong in (('usr/bin/darling', 0o755),
+                             ('usr/libexec/darling/bin/mldr', 0o4755),
                              ('usr/libexec/darling/usr/libexec/darling/mldr', 0o4755),
                              ('usr/bin/darlingserver', 0o775)):
             path = self.package_roots['darling-core-native'] / name

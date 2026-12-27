@@ -36,7 +36,8 @@ class Manifest(unittest.TestCase):
         for name in module.RUNTIME_FILES:
             path = self.prefix / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(('installed fixture: ' + name).encode())
+            path.write_bytes(b'installed guest image' if name in module.LOADER_PATHS
+                             else ('installed fixture: ' + name).encode())
         self.receipt = self.root / 'receipt.json'
 
     def run_command(self, *args, cwd=None, check=True):
@@ -154,6 +155,15 @@ class Manifest(unittest.TestCase):
 
     def test_shellspawn_service_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist')
+
+    def test_mirrored_loader_is_required_and_must_match_on_create(self):
+        name = 'libexec/darling/bin/mldr'
+        self.check_required_image(name)
+        (self.prefix / name).write_bytes(b'different loader')
+        result = self.invoke('create', '--darling-commit', self.darling_commit,
+                             '--sudo-commit', self.sudo_commit, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('loader copies differ', result.stderr)
 
     def test_vchroot_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/usr/libexec/darling/vchroot')
