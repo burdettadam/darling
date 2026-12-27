@@ -267,7 +267,7 @@ static void test_wait_for_server_socket(void)
 		_exit(3);
 	}
 	clock_gettime(CLOCK_MONOTONIC, &start);
-	CHECK(launcherWaitForServerSocket(path, child, 20000, &status) == LAUNCHER_SOCKET_SERVER_EXITED);
+	CHECK(launcherWaitForServerSocket(path, child, 20000, &status, false) == LAUNCHER_SOCKET_SERVER_EXITED);
 	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 3);
 	CHECK(elapsedMs(&start) < 5000);
 
@@ -280,7 +280,7 @@ static void test_wait_for_server_socket(void)
 		_exit(0);
 	}
 	CHECK(kill(child, SIGKILL) == 0);
-	CHECK(launcherWaitForServerSocket(path, child, 20000, &status) == LAUNCHER_SOCKET_SERVER_EXITED);
+	CHECK(launcherWaitForServerSocket(path, child, 20000, &status, false) == LAUNCHER_SOCKET_SERVER_EXITED);
 	CHECK(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL);
 
 	// The socket file appears while the server keeps running.
@@ -295,10 +295,51 @@ static void test_wait_for_server_socket(void)
 		pause();
 		_exit(0);
 	}
-	CHECK(launcherWaitForServerSocket(path, child, 20000, &status) == LAUNCHER_SOCKET_READY);
+	CHECK(launcherWaitForServerSocket(path, child, 20000, &status, false) == LAUNCHER_SOCKET_READY);
 	kill(child, SIGKILL);
 	waitpid(child, &status, 0);
 	unlink(path);
+
+	// A NonRoot server can stay alive with its only child unreaped.
+	int release[2];
+	if (pipe(release) != 0)
+	{
+		CHECK(0);
+		rmdir(dir);
+		return;
+	}
+	child = fork();
+	CHECK(child >= 0);
+	if (child == 0)
+	{
+		close(release[1]);
+		pid_t init = fork();
+		if (init <= 0)
+			_exit(init < 0 ? 1 : 0);
+		char byte;
+		while (read(release[0], &byte, 1) < 0 && errno == EINTR)
+			;
+		_exit(waitpid(init, NULL, 0) == init ? 0 : 1);
+	}
+	close(release[0]);
+	if (child > 0)
+	{
+		CHECK(launcherWaitForServerSocket(path, child, 200, &status, false) == LAUNCHER_SOCKET_TIMED_OUT);
+		int handle = launcherOpenProcessHandle(child);
+		if (handle >= 0 && access("/proc/thread-self/children", R_OK) == 0)
+			CHECK(launcherWaitForServerSocket(path, child, 3000, &status, true) == LAUNCHER_SOCKET_INIT_EXITED);
+		else
+			CHECK(launcherWaitForServerSocket(path, child, 200, &status, true) == LAUNCHER_SOCKET_TIMED_OUT);
+		if (handle >= 0)
+			close(handle);
+		CHECK(waitpid(child, &status, WNOHANG) == 0);
+	}
+	close(release[1]);
+	if (child > 0)
+	{
+		CHECK(waitpid(child, &status, 0) == child);
+		CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 0);
+	}
 
 	// Neither: the wait ends after its time.
 	child = fork();
@@ -309,7 +350,7 @@ static void test_wait_for_server_socket(void)
 		_exit(0);
 	}
 	clock_gettime(CLOCK_MONOTONIC, &start);
-	CHECK(launcherWaitForServerSocket(path, child, 300, &status) == LAUNCHER_SOCKET_TIMED_OUT);
+	CHECK(launcherWaitForServerSocket(path, child, 300, &status, false) == LAUNCHER_SOCKET_TIMED_OUT);
 	CHECK(elapsedMs(&start) >= 300);
 	kill(child, SIGKILL);
 	waitpid(child, &status, 0);
@@ -317,7 +358,7 @@ static void test_wait_for_server_socket(void)
 	// A server that is not the caller's child cannot be waited for: an error at once, not a timeout.
 	clock_gettime(CLOCK_MONOTONIC, &start);
 	errno = 0;
-	CHECK(launcherWaitForServerSocket(path, getppid(), 20000, &status) == LAUNCHER_SOCKET_WAIT_FAILED);
+	CHECK(launcherWaitForServerSocket(path, getppid(), 20000, &status, false) == LAUNCHER_SOCKET_WAIT_FAILED);
 	CHECK(errno == ECHILD);
 	CHECK(elapsedMs(&start) < 5000);
 

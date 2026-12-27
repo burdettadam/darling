@@ -69,9 +69,11 @@ static void putInitPid(pid_t pid) { (void)pid; ++pid_writes; }
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
-enum launcher_socket_wait { LAUNCHER_SOCKET_READY, LAUNCHER_SOCKET_SERVER_EXITED, LAUNCHER_SOCKET_TIMED_OUT, LAUNCHER_SOCKET_WAIT_FAILED };
+enum { LAUNCHER_MODE_NONROOT = 1, g_mode = LAUNCHER_MODE_NONROOT };
+enum launcher_socket_wait { LAUNCHER_SOCKET_READY, LAUNCHER_SOCKET_INIT_EXITED, LAUNCHER_SOCKET_SERVER_EXITED, LAUNCHER_SOCKET_TIMED_OUT, LAUNCHER_SOCKET_WAIT_FAILED };
 static enum launcher_socket_wait wait_result;
-static enum launcher_socket_wait launcherWaitForServerSocket(const char *path, pid_t server, unsigned int ms, int *status) {
+static enum launcher_socket_wait launcherWaitForServerSocket(const char *path, pid_t server, unsigned int ms, int *status, bool watchInit) {
+    if (!watchInit) abort();
     (void)path; (void)server; (void)ms; *status = 0;
     if (wait_result == LAUNCHER_SOCKET_WAIT_FAILED) errno = ECHILD;
     return wait_result;
@@ -127,6 +129,7 @@ int main(void) {
         rc == expected_rc && mutations == 0 ? "PASS" : "FAIL", rc, mutations);
     failed += !(rc == expected_rc && mutations == 0);
     failed += check_wait("server-exited-before-socket", LAUNCHER_SOCKET_SERVER_EXITED, 1, "darling shutdown");
+    failed += check_wait("init-exited", LAUNCHER_SOCKET_INIT_EXITED, 0, "darling shutdown");
     failed += check_wait("socket-timed-out", LAUNCHER_SOCKET_TIMED_OUT, 0, "Timed out waiting for shellspawn");
     failed += check_wait("server-wait-failed", LAUNCHER_SOCKET_WAIT_FAILED, 0, "Cannot wait for darlingserver");
     failed += check_wait("socket-ready", LAUNCHER_SOCKET_READY, 0, NULL);

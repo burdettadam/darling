@@ -150,18 +150,6 @@ static void restoreRootIds(void)
 	}
 }
 
-// A handle that becomes readable when the process has exited, or -1 when the
-// kernel has none (it then falls back to polling the pid).
-static int openProcessHandle(pid_t pid)
-{
-#ifdef SYS_pidfd_open
-	return (int) syscall(SYS_pidfd_open, pid, 0);
-#else
-	(void) pid;
-	return -1;
-#endif
-}
-
 // Waits up to ten seconds for the process to exit, then gives up quietly: it
 // has been sent SIGKILL, and only a process stuck in the kernel can outlast that.
 static void waitForProcessExit(int handle, pid_t pid)
@@ -507,7 +495,7 @@ int main(int argc, char ** argv)
 				g_mldrPath, &orphan);
 			if (scan > 0)
 			{
-				int orphanFd = openProcessHandle(orphan);
+				int orphanFd = launcherOpenProcessHandle(orphan);
 
 				if (kill(orphan, SIGKILL) != 0 && errno != ESRCH)
 				{
@@ -551,8 +539,8 @@ int main(int argc, char ** argv)
 
 		// Handles on both processes, taken before the signals so that a pid
 		// reused in between cannot be mistaken for them.
-		int launchdFd = openProcessHandle(launchd_pid);
-		int serverFd = openProcessHandle(pidInit);
+		int launchdFd = launcherOpenProcessHandle(launchd_pid);
+		int serverFd = launcherOpenProcessHandle(pidInit);
 
 		// Without a PID namespace ending launchd does not end the container's other processes. They are
 		// below launchd in the process tree (launchd adopts the orphans), so take them from there while
@@ -690,7 +678,7 @@ int main(int argc, char ** argv)
 		// in the container can run without the server, so its exit ends the wait.
 		int serverStatus;
 		useInvokingIds();
-		enum launcher_socket_wait waited = launcherWaitForServerSocket(socketPath, pidInit, 60 * 1000, &serverStatus);
+		enum launcher_socket_wait waited = launcherWaitForServerSocket(socketPath, pidInit, 60 * 1000, &serverStatus, g_mode == LAUNCHER_MODE_NONROOT);
 		int waitError = errno;
 		restoreRootIds();
 
@@ -707,7 +695,9 @@ int main(int argc, char ** argv)
 		}
 		if (waited != LAUNCHER_SOCKET_READY)
 		{
-			fprintf(stderr, "Timed out waiting for shellspawn in container\n");
+			fprintf(stderr, "%s\n", waited == LAUNCHER_SOCKET_INIT_EXITED
+				? "Container init exited before shellspawn started. Run 'darling shutdown' before retrying."
+				: "Timed out waiting for shellspawn in container");
 			return 1;
 		}
 	}

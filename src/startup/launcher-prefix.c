@@ -20,6 +20,8 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
+#include <poll.h>
+#include <sys/syscall.h>
 #include <string.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
@@ -145,7 +147,45 @@ int launcherConnectUnixSocket(const struct sockaddr_un* addr, unsigned int waitM
 	}
 }
 
-enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t server, unsigned int waitMs, int* status)
+// A handle that becomes readable when the process has exited, or -1 when the
+// kernel has none (it then falls back to polling the pid).
+int launcherOpenProcessHandle(pid_t pid)
+{
+#ifdef SYS_pidfd_open
+	return (int) syscall(SYS_pidfd_open, pid, 0);
+#else
+	(void) pid;
+	return -1;
+#endif
+}
+
+// In NonRoot mode the server forks launchd on its main thread after
+// assembling the prefix. An unreaped loader can remain its only child.
+// This observation can only end a wait in failure. If procfs or pidfds
+// are unavailable, keep the ordinary socket and server checks.
+static bool initExited(pid_t server)
+{
+	char path[80];
+	snprintf(path, sizeof(path), "/proc/%d/task/%d/children", server, server);
+	FILE* children = fopen(path, "re");
+	if (!children)
+		return false;
+	int child;
+	char extra;
+	bool single = fscanf(children, "%d %c", &child, &extra) == 1 && feof(children);
+	fclose(children);
+	if (!single || child <= 0)
+		return false;
+
+	struct pollfd pfd = { .fd = launcherOpenProcessHandle(child), .events = POLLIN };
+	if (pfd.fd < 0)
+		return false;
+	bool exited = poll(&pfd, 1, 0) == 1 && (pfd.revents & POLLIN);
+	close(pfd.fd);
+	return exited;
+}
+
+enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t server, unsigned int waitMs, int* status, bool watchInit)
 {
 	const struct timespec pause = { .tv_sec = 0, .tv_nsec = 50 * 1000 * 1000 };
 	unsigned int waited = 0;
@@ -162,6 +202,8 @@ enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t se
 			return LAUNCHER_SOCKET_SERVER_EXITED;
 		if (reaped < 0)
 			return LAUNCHER_SOCKET_WAIT_FAILED;
+		if (watchInit && waited % 500 == 0 && initExited(server))
+			return LAUNCHER_SOCKET_INIT_EXITED;
 		if (waited >= waitMs)
 			return LAUNCHER_SOCKET_TIMED_OUT;
 
