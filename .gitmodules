@@ -369,7 +369,7 @@
 	url = ../darling-libnetwork.git
 [submodule "src/external/openjdk"]
 	path = src/external/openjdk
-	url = ../openjdk.git
+	url = ../darling-openjdk.git
 [submodule "src/external/pyobjc"]
 	path = src/external/pyobjc
 	url = ../darling-pyobjc.git
@@ -474,7 +474,7 @@
 	branch = release/6.3
 [submodule "src/external/swift-system"]
 	path = src/external/swift-system
-	url = https://github.com/apple/swift-system.git
+	url = ../swift-system.git
 	branch = release/1.4.0
 [submodule "src/external/openal-soft"]
 	path = src/external/openal-soft
@@ -498,7 +498,7 @@
 	url = ../darling-iterm.git
 [submodule "src/external/multiversal"]
 	path = src/external/multiversal
-	url = https://github.com/autc04/multiversal
+	url = ../multiversal.git
 [submodule "src/external/moira"]
 	path = src/external/moira
 	url = ../darling-moira.git
@@ -553,8 +553,8 @@
 	shallow = true
 [submodule "src/external/lz4"]
 	path = src/external/lz4
-	url = https://github.com/lz4/lz4.git
+	url = ../lz4.git
 [submodule "src/external/astcenc"]
 	path = src/external/astcenc
-	url = https://github.com/ARM-software/astc-encoder.git
+	url = ../astc-encoder.git
 	shallow = true
