@@ -76,6 +76,11 @@ endfunction()
 # The full CLI installer owns the guest root and these six catalogs. Compare
 # against this configuration's declarations, never old files in the build tree.
 function(darling_generate_cli_image_declarations)
+    # A Composefs peer cannot use the native-only LegacyHeldOwner RPC.
+    # Reconfiguring just the server later cannot repair the installed XNU.
+    if(NOT "${DARLING_COMPOSEFS_INSTALLATION_ROOT}" STREQUAL "" AND NOT DARLING_MANAGED_PATH_STAT)
+        message(FATAL_ERROR "CLI image declarations: Composefs requires DARLING_MANAGED_PATH_STAT=ON")
+    endif()
     get_property(current GLOBAL PROPERTY _DARLING_GUEST_METADATA_COMPONENTS)
     set(expected cli cli_gui_common cli_python_common core core_native system)
     if(NOT DARLING_BUILD_MACHO OR NOT "${COMPONENTS}" STREQUAL "cli" OR

@@ -646,6 +646,19 @@ endif()
         self.assertEqual(plan['coverage'], 'unverified')
         self.assertIs(plan['installation_complete'], False)
         self.assertIs(plan['runtime_admitted'], False)
+        # Reuse the same cache when switching from a native descriptor
+        # build to Composefs. Only the managed path dispatch supports both.
+        for managed in ('OFF', 'ON'):
+            result = command(CMAKE, '-S', directory, '-B', build,
+                             '-DDARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=/fixture/composefs',
+                             '-DDARLING_HELD_PATH_METADATA:BOOL=ON',
+                             '-DDARLING_MANAGED_PATH_STAT:BOOL=' + managed)
+            if managed == 'OFF':
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn('DARLING_MANAGED_PATH_STAT=ON', result.stdout)
+            else:
+                self.assertEqual(result.returncode, 0, result.stdout)
+                self.assertEqual(json.loads((build / 'guest-image/declarations.json').read_bytes()), plan)
         # Reuse the build directory so a stale system.json really exists.
         for names in [components[:-1], components + ['gui']]:
             with self.subTest(names=names):
