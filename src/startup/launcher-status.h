@@ -142,6 +142,9 @@ char* launcherStatusEscape(const char* text, char* buffer, size_t size);
 // where an empty file means "nothing recorded" rather than an empty value.
 bool launcherStatusReadLine(const char* path, char* out, size_t size);
 
+// For status display only. Recognize the launcher's single Rootless UID mapping.
+bool launcherStatusRootlessMap(const char* path, unsigned int invokingUser);
+
 // The pid in the first line of `path`, or -1 when the file cannot be read or holds no positive number.
 long launcherStatusReadPid(const char* path);
 

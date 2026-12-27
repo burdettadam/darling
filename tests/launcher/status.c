@@ -102,6 +102,19 @@ static void testReadLineAndPid(const char* root)
 	char path[4096];
 	char line[64];
 
+	snprintf(path, sizeof(path), "%s/uid_map", root);
+	assert(!launcherStatusRootlessMap(path, 1000));
+	writeFile(path, "         0       1000          1\n");
+	assert(launcherStatusRootlessMap(path, 1000));
+	assert(!launcherStatusRootlessMap(path, 1001));
+	writeFile(path, "0 1000 1\n1 1001 1\n");
+	assert(!launcherStatusRootlessMap(path, 1000));
+	writeFile(path, "0 1000 1 extra\n");
+	assert(!launcherStatusRootlessMap(path, 1000));
+	writeFile(path, "0 0 4294967295\n");
+	assert(!launcherStatusRootlessMap(path, 0));
+	assert(unlink(path) == 0);
+
 	snprintf(path, sizeof(path), "%s/fsmode", root);
 	writeFile(path, "fuse-overlayfs\n");
 	assert(launcherStatusReadLine(path, line, sizeof(line)));

@@ -329,6 +329,27 @@ char* launcherStatusEscape(const char* text, char* buffer, size_t size)
 	return buffer;
 }
 
+bool launcherStatusRootlessMap(const char* path, unsigned int invokingUser)
+{
+	// procfs pads the numeric columns. Require the whole map, not just
+	// a matching first range in a namespace with several mappings.
+	char line[128], expected[32], *state;
+	FILE* file = fopen(path, "r");
+	if (!file)
+		return false;
+	bool single = fgets(line, sizeof(line), file) && fgetc(file) == EOF && !ferror(file);
+	fclose(file);
+	if (!single)
+		return false;
+	const char* spaces = " \t\n";
+	char* inside = strtok_r(line, spaces, &state);
+	char* outside = strtok_r(NULL, spaces, &state);
+	char* count = strtok_r(NULL, spaces, &state);
+	snprintf(expected, sizeof(expected), "%u", invokingUser);
+	return inside && outside && count && !strtok_r(NULL, spaces, &state)
+		&& !strcmp(inside, "0") && !strcmp(outside, expected) && !strcmp(count, "1");
+}
+
 bool launcherStatusReadLine(const char* path, char* out, size_t size)
 {
 	char buffer[512];

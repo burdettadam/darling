@@ -2000,8 +2000,6 @@ static size_t statusSplitList(char* text, const char** items, size_t max)
 static const char* statusContainerMode(long pid, uid_t invokingUser)
 {
 	char path[64];
-	char map[128];
-	char expected[64];
 	struct stat st;
 
 	snprintf(path, sizeof(path), "/proc/%ld", pid);
@@ -2009,8 +2007,7 @@ static const char* statusContainerMode(long pid, uid_t invokingUser)
 		return NULL;
 
 	snprintf(path, sizeof(path), "/proc/%ld/uid_map", pid);
-	snprintf(expected, sizeof(expected), "0 %u 1", (unsigned) invokingUser);
-	if (launcherStatusReadLine(path, map, sizeof(map)) && strcmp(map, expected) == 0)
+	if (launcherStatusRootlessMap(path, invokingUser))
 		return "rootless";
 
 	return st.st_uid == 0 ? "root" : NULL;
