@@ -810,14 +810,14 @@ def package_disk_runtime(stage, output, build, signed):
 def package_runtime(stage, output):
     installed = stage / 'usr/libexec/darling'
     runtime = output / 'runtime'
-    runtime.mkdir(mode=0o755)
+    runtime.mkdir(mode=0o700)
     # This is an explicit bootstrap profile, not a whole guest installation.
     # It contains the built library tree and mldr, and cannot carry the normal
     # /Volumes/SystemRoot aliases, mutable temp directories or an SDK/toolchain.
     for name in RUNTIME_COMPONENTS:
-        source, destination = installed / name, runtime / name
+        source = installed / name
         require(source.exists() and not source.is_symlink(), 'required installed runtime component absent: ' + name)
-        destination.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+        destination = contract.runtime_destination(runtime, name)
         if source.is_dir():
             shutil.copytree(source, destination, symlinks=True)
         else:
@@ -829,6 +829,7 @@ def package_runtime(stage, output):
     for path in sorted((runtime / 'usr/lib').rglob('*')):
         if path.suffix in ('.a', '.la') and (path.is_file() or path.is_symlink()):
             omitted.append(str(path.relative_to(runtime))); path.unlink()
+    runtime.chmod(0o755)
     return runtime, omitted
 
 

@@ -464,7 +464,7 @@ def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None, in
     loader_hash = json.loads(inputs)['runtime']['files']['libexec/darling' + loader]
     output.mkdir(mode=0o700)
     tree = output / 'runtime'
-    tree.mkdir(mode=0o755)
+    tree.mkdir(mode=0o700)
     total = 0
 
     def install(name, raw, mode):
@@ -472,8 +472,7 @@ def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None, in
         total += len(raw)
         if total > api.MAX_RUNTIME:
             raise ValueError('Application runtime exceeds the bootstrap size limit')
-        dest = tree / api.relative_name(name[1:])
-        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest = api.runtime_destination(tree, name[1:])
         macho.write_raw(dest, raw, api.MAX_FILE)
         dest.chmod(mode)
 
@@ -503,6 +502,7 @@ def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None, in
         raise ValueError('Runtime packaging requires the installed libexec/darling tree')
     if vm_build is not None:
         vm = package_vm_inputs(macho, vm_build, prefix, output, images, loader_hash)
+    tree.chmod(0o755)
     manifest = api.tree_manifest(tree)
     macho.check_returning_libraries(tree, manifest, *(images[name] for name in programs),
                                     select_slice=x86_64_slice)

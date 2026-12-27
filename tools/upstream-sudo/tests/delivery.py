@@ -417,9 +417,16 @@ class Delivery(unittest.TestCase):
         members = {'/' + k for k, v in manifest['entries'].items() if v['kind'] == 'file'}
         self.assertEqual(members, {system, private, kernel, mldr, '/usr/lib/dyld'})
         selected = self.root / 'with-policy'
-        delivery.package_runtime(self.stage, self.runtime, self.build, receipt, selected,
-                                 include_policy_plugin=True)
+        previous = os.umask(0o077)
+        try:
+            delivery.package_runtime(self.stage, self.runtime, self.build, receipt, selected,
+                                     include_policy_plugin=True)
+        finally:
+            os.umask(previous)
+        self.assertEqual(selected.stat().st_mode & 0o7777, 0o700)
+        self.assertEqual((selected / 'runtime').stat().st_mode & 0o7777, 0o755)
         entries = json.loads((selected / 'runtime-manifest.json').read_bytes())['entries']
+        self.assertEqual({row['mode'] for row in entries.values() if row['kind'] == 'directory'}, {0o755})
         extra = {'/usr/libexec/sudo/sudoers.so', '/usr/lib/libpam.2.dylib'} | {row[2] for row in pam_policy.STACK}
         self.assertEqual({'/' + name for name, row in entries.items() if row['kind'] == 'file'},
                          members | extra)

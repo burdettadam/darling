@@ -225,9 +225,9 @@ class PayloadControls(unittest.TestCase):
         self.core, self.native = self.root / 'core', self.root / 'native'
         self.core.mkdir(); self.native.mkdir()
         self.ids = {'root_commit': '1' * 40, 'server_commit': '2' * 40, 'xnu_commit': '3' * 40}
-        runtime = self.core / 'runtime'; runtime.mkdir()
+        runtime = self.core / 'runtime'; runtime.mkdir(); runtime.chmod(0o755)
         for name in (c.MLDR, 'usr/lib/dyld', 'usr/lib/libSystem.B.dylib', 'usr/lib/system/libsystem_kernel.dylib'):
-            path = runtime / name; path.parent.mkdir(parents=True, exist_ok=True)
+            path = c.runtime_destination(runtime, name)
             path.write_bytes(b'\x7fELF' + name.encode() + b' packaged test bytes'); path.chmod(0o755)
         (runtime / 'usr/lib/libSystem.dylib').symlink_to('libSystem.B.dylib')
         self.stages = {'packaged': c.reference((runtime / c.MLDR).read_bytes()),
@@ -279,6 +279,18 @@ class PayloadControls(unittest.TestCase):
     def stage(self):
         target = self.root / 'staged'; c.stage_payload(self.binding, self.core, self.native, target)
         return target
+
+    def test_payload_modes_under_private_umask(self):
+        previous = os.umask(0o077)
+        try:
+            source = self.stage()
+            destination = self.root / 'copied'
+            c.copy_payload(self.binding, source, destination)
+            for base in (source, destination):
+                for directory in (base, base / 'images', base / 'runtime'):
+                    self.assertEqual(directory.stat().st_mode & 0o7777, 0o755)
+        finally:
+            os.umask(previous)
 
     def test_bound_stage_and_privileged_copy_profile(self):
         source = self.stage(); destination = self.root / 'copied'

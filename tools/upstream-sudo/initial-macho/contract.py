@@ -414,6 +414,21 @@ def link_target(name, target):
     return '/'.join(parts)
 
 
+def runtime_destination(root, name):
+    """Create only the missing parents of a member in a fresh loader tree."""
+    member = relative_name(name)
+    parent = root
+    for part in member.parts[:-1]:
+        parent = parent / part
+        try:
+            parent.mkdir(mode=0o700)
+        except FileExistsError:
+            require(stat.S_ISDIR(parent.lstat().st_mode), 'invalid runtime parent: ' + name)
+        else:
+            parent.chmod(0o755)
+    return parent / member.name
+
+
 def tree_manifest(directory):
     directory = Path(directory)
     require(directory.is_dir() and not directory.is_symlink(), 'runtime root is not a directory')
@@ -1050,11 +1065,12 @@ def stage_payload(binding, core_dir, native_dir, destination):
     core_dir, native_dir, destination = map(Path, (core_dir, native_dir, destination))
     require(make_binding(core_dir, native_dir) == binding, 'initial payload source changed')
     require(not destination.exists() and not destination.is_symlink(), 'initial payload destination exists')
-    destination.mkdir(mode=0o755)
+    destination.mkdir(mode=0o700)
     manifest = validate_manifest(json.loads(read_regular(core_dir / 'runtime-manifest.json', MAX_INVENTORY)))
     require(tree_manifest(core_dir / 'runtime') == manifest, 'core runtime tree changed before staging')
     shutil.copytree(core_dir / 'runtime', destination / 'runtime', symlinks=True)
-    (destination / 'images').mkdir(mode=0o755)
+    (destination / 'images').mkdir(mode=0o700)
+    (destination / 'images').chmod(0o755)
     for name in image_names(binding):
         shutil.copyfile(core_dir / 'images' / name, destination / 'images' / name)
         (destination / 'images' / name).chmod(0o444)
@@ -1066,6 +1082,7 @@ def stage_payload(binding, core_dir, native_dir, destination):
     (destination / 'initial-macho-test').chmod(0o555)
     (destination / 'binding.json').write_bytes(encoded(binding))
     (destination / 'binding.json').chmod(0o444)
+    destination.chmod(0o755)
     return verify_payload(binding, destination)
 
 
@@ -1129,7 +1146,7 @@ def copy_payload(binding, source, destination):
     expected.update({'runtime/' + name: row for name, row in manifest['entries'].items()})
     expected.update({leaf: {'kind': 'file', 'mode': 0o444, **binding[key]} for key, (leaf, _) in payload_meta(binding).items()})
     expected.update({'images/' + name: {'kind': 'file', 'mode': 0o444, **row} for name, row in binding['images'].items()})
-    destination.mkdir(mode=0o755)
+    destination.mkdir(mode=0o700)
     root = os.open(source, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
     owner = os.fstat(root).st_uid
     try:
@@ -1183,4 +1200,5 @@ def copy_payload(binding, source, destination):
         verify_payload(binding, source)
     finally:
         os.close(root)
+    destination.chmod(0o755)
     return verify_payload(binding, destination)
