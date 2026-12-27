@@ -62,10 +62,16 @@ Admit, the image, attempt and native generation. Confirm must match those same
 descriptions. Production startup defaults remain unchanged; this transport
 rejects restricted repair plans and grants no credentials.
 
-Pass `--loader-sha` to every `guest.py` invocation using the SHA-256 from the
-selected loader build. Before starting the fixture, the runner checks both
-`usr/libexec/darling/mldr` and `bin/mldr` against that digest. The native
-worker pins the selected executable for the session.
+Pass `--loader-sha` and `--kernel-sha` to every `guest.py` invocation using
+SHA-256 digests from the independently selected builds. The runner checks
+both copies of mldr and `usr/lib/system/libsystem_kernel.dylib` before
+creating the fixture. The native worker pins the selected loader for the session.
+
+For an offline check, call `guest.check_runtime(runtime, loader_sha, kernel_sha)`
+with the staged runtime Path. Select the diagnostic library for the synthetic
+`/bin/task` fixture, which depends on the test file-open behavior. The ordinary
+CLI library has the same installed path. A digest match verifies build identity
+only and does not qualify the normal CLI runtime.
 
 `--case ordinary-replacement-closed-stderr` selects the existing closed-slot
 caller and target profiles. Ordinary execution preserves the closed stderr;
