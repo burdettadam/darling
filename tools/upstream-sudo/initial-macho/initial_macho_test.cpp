@@ -714,14 +714,18 @@ StartupDirectories prefixDirectories(const char* lowerPath, const char* mountPat
     return result;
 }
 
-FD sealedImage(const char* source, const DeclarationGeneration& expected) {
-    FD input(open(source, O_RDONLY | O_NOFOLLOW | O_CLOEXEC));
-    struct stat before{};
-    require(input.fd() >= 0 && fstat(input.fd(), &before) == 0 && S_ISREG(before.st_mode) && before.st_uid == 0 &&
-        (before.st_mode & 07777) == 0444 && before.st_size > 32 && before.st_size <= MLDR_INITIAL_IMAGE_MAX,
-        "root-owned bounded initial image source");
+FD sealedImage(const char* source, const DeclarationGeneration& expected, int inheritedSnapshot = -1) {
     std::optional<SupervisorInitialImage> snapshot;
-    okay(SupervisorInitialImage::prepare(input.fd(), expected, snapshot), "own verified initial image snapshot");
+    if (inheritedSnapshot >= 0) {
+        okay(SupervisorInitialImage::pin(inheritedSnapshot, expected, snapshot), "pin independently selected initial image");
+    } else {
+        FD input(open(source, O_RDONLY | O_NOFOLLOW | O_CLOEXEC));
+        struct stat before{};
+        require(input.fd() >= 0 && fstat(input.fd(), &before) == 0 && S_ISREG(before.st_mode) && before.st_uid == 0 &&
+            (before.st_mode & 07777) == 0444 && before.st_size > 32 && before.st_size <= MLDR_INITIAL_IMAGE_MAX,
+            "root-owned bounded initial image source");
+        okay(SupervisorInitialImage::prepare(input.fd(), expected, snapshot), "own verified initial image snapshot");
+    }
     require(snapshot.has_value(), "prepared initial image owner");
     // Only this test launch creates a descriptor that may cross exec.
     FD readonly(fcntl(snapshot->descriptor(), F_DUPFD_CLOEXEC, 3));
@@ -733,7 +737,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 [[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams,
         bool regularRead, bool directoryDescriptions, bool directoryEnumeration, bool pathQueries,
         bool ordinaryReplacement, bool closedStderr, bool returningExec, bool userExec, bool parser, bool version,
-        const std::vector<int>& selectedDescriptors) {
+        const std::vector<int>& selectedDescriptors, int inheritedSnapshot = -1) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
         require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
@@ -745,6 +749,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         ordinaryIdentity(uid, gid, true);
         auto expectedDescriptors = std::vector<int>{0, 1, 2, control};
         expectedDescriptors.insert(expectedDescriptors.end(), selectedDescriptors.begin(), selectedDescriptors.end());
+        if (inheritedSnapshot >= 0) expectedDescriptors.push_back(inheritedSnapshot);
         std::sort(expectedDescriptors.begin(), expectedDescriptors.end());
         require(descriptors() == expectedDescriptors, "original child has only startup control and selected channels");
         const char ready = 'R';
@@ -762,7 +767,8 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
             if (refused >= 0) close(refused);
             require(refused == -1 && errno == EACCES, "ordinary child cannot open selected backing path");
         }
-        FD image = sealedImage(argv[16], digest(argv[17]));
+        FD image = sealedImage(argv[16], digest(argv[17]), inheritedSnapshot);
+        if (inheritedSnapshot >= 0) close(inheritedSnapshot);
         close(control);
         auto carrier = std::string("1:") + std::to_string(image.fd());
         auto socketPath = std::string(argv[12]) + "/.darlingserver.sock";
@@ -1571,9 +1577,29 @@ int main(int argc, char** argv) {
         require(strlen(argv[3]) == 32, "exact generation identifier");
         const pid_t supervisor = getppid(), serverPid = getpid();
         const ucred memorySupervisor{supervisor, 0, 0};
+#ifdef DARLING_INITIAL_MACHO_NATIVE_SESSION
+        constexpr bool nativeSession = true;
+#else
+        constexpr bool nativeSession = false;
+#endif
+        FD nativeSnapshot;
+        const char* snapshotCarrier = getenv("DARLING_NATIVE_INITIAL_SNAPSHOT_FD");
+        if (nativeSession) {
+            require(regularRead && ordinaryReplacement && !selectedFork && !selectedChildExec,
+                "native session uses ordinary original-child execution");
+            require(snapshotCarrier && *snapshotCarrier, "native session requires selected initial snapshot");
+            char* end = nullptr; errno = 0;
+            const long descriptor = strtol(snapshotCarrier, &end, 10);
+            require(!errno && end && !*end && descriptor > 2 && descriptor <= INT32_MAX &&
+                std::to_string(descriptor) == snapshotCarrier, "canonical native initial snapshot descriptor");
+            nativeSnapshot = FD(static_cast<int>(descriptor));
+            okay(mldr_initial_image_validate(nativeSnapshot.fd()), "validate retained native initial snapshot");
+            require(unsetenv("DARLING_NATIVE_INITIAL_SNAPSHOT_FD") == 0, "consume native snapshot carrier");
+        } else require(!snapshotCarrier, "legacy fixture excludes native session snapshot");
+        const int nativeSnapshotDescriptor = nativeSnapshot.fd();
         FD memoryChannel;
         const char* memoryCarrier = getenv("DARLING_INITIAL_MEMORY_OWNER_FD");
-        if (regularRead) {
+        if (regularRead && !nativeSession) {
             require(memoryCarrier && *memoryCarrier, "explicit initial memory owner channel");
             char* end = nullptr; errno = 0;
             const long descriptor = strtol(memoryCarrier, &end, 10);
@@ -1590,6 +1616,7 @@ int main(int argc, char** argv) {
         FD replacementMemoryChannel;
         const char* replacementCarrier = getenv("DARLING_REPLACEMENT_MEMORY_OWNER_FD");
         if (replacementCarrier) {
+            require(!nativeSession, "native enrollment excludes replacement channel carrier");
             require(regularRead && *replacementCarrier, "replacement capture requires the initial memory owner");
             char* end = nullptr; errno = 0;
             const long descriptor = strtol(replacementCarrier, &end, 10);
@@ -1628,10 +1655,11 @@ int main(int argc, char** argv) {
             getenv("DARLING_TEST_SELECTED_FORK_CHANNELS") &&
             !strcmp(getenv("DARLING_TEST_SELECTED_FORK_CHANNELS"), "1")),
             "selected fork channels require explicit fixture marker");
-        require(!ordinaryReplacement || replacementMemoryChannelDescriptor >= 0,
+        require(!ordinaryReplacement || nativeSession || replacementMemoryChannelDescriptor >= 0,
             "explicit ordinary replacement has its independently supervised memory channel");
         auto initialDescriptors = std::vector<int>{0, 1, 2};
-        if (regularRead) initialDescriptors.push_back(memoryChannelDescriptor);
+        if (regularRead && !nativeSession) initialDescriptors.push_back(memoryChannelDescriptor);
+        if (nativeSession) initialDescriptors.push_back(nativeSnapshotDescriptor);
         if (replacementMemoryChannelDescriptor >= 0) initialDescriptors.push_back(replacementMemoryChannelDescriptor);
         initialDescriptors.insert(initialDescriptors.end(), selectedDescriptors.begin(), selectedDescriptors.end());
         std::sort(initialDescriptors.begin(), initialDescriptors.end());
@@ -1646,16 +1674,18 @@ int main(int argc, char** argv) {
             close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration,
                 pathQueries, ordinaryReplacement, closedStderr, returningExec, userExec, parser, version,
-                selectedDescriptors);
+                selectedDescriptors, nativeSnapshotDescriptor);
         }
-        close(pair[1]); expectByte(pair[0], 'R');
-        auto memoryChannelReceipt = regularRead ?
+        close(pair[1]); nativeSnapshot = FD(); expectByte(pair[0], 'R');
+        auto memoryChannelReceipt = regularRead && !nativeSession ?
             ",\"memory_owner_channel_fds\":[" + std::to_string(memoryChannelDescriptor) + ']' : std::string();
         if (replacementMemoryChannelDescriptor >= 0)
             memoryChannelReceipt += ",\"replacement_memory_owner_channel_fds\":[" +
                 std::to_string(replacementMemoryChannelDescriptor) + ']';
         if (selectedFork)
             memoryChannelReceipt += ",\"selected_fork_channel_fds\":" + jsonNumbers(selectedDescriptors);
+        if (nativeSession)
+            memoryChannelReceipt += ",\"native_initial_snapshot_fd\":" + std::to_string(nativeSnapshotDescriptor);
         printf("{\"phase\":\"instance\",\"host_pid\":%d,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"child_control_fd\":%d,\"startup_directory_fds\":%s,\"real_startup_directories\":true,\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448%s}\n",
             serverPid, childPid, childPid, pair[0], pair[1], jsonNumbers(directoryFds).c_str(), uid, gid, memoryChannelReceipt.c_str());
         fflush(stdout); expectByte(STDIN_FILENO, 'M');
@@ -1698,7 +1728,7 @@ int main(int argc, char** argv) {
                 descriptorFlags >= 0 && (descriptorFlags & FD_CLOEXEC),
                 "exact private native null resource inventory");
         }
-        if (regularRead) {
+        if (regularRead && !nativeSession) {
 #ifdef DARLING_INITIAL_MACHO_PAIRED_MEMORY
             constexpr auto memoryMode = SupervisorMemoryMode::IndependentReadWrite;
 #else
@@ -1715,6 +1745,20 @@ int main(int argc, char** argv) {
             // loader retained by its independent supervisor. Configure the
             // native loader before Server starts any threads, preserving the
             // independent installation resource locations.
+            Config::setMldrPath(argv[14]);
+        }
+        if (nativeSession) {
+            before = descriptors();
+            okay(childGuard.prepareExecutionSupervisor(prepared, SupervisorMemoryMode::IndependentReadWrite),
+                "enroll ordinary child with independent native supervisor");
+            const auto nativeChannels = added(descriptors(), before);
+            require(nativeChannels.size() == 2, "native enrollment retains exactly two channels");
+            for (int descriptor : nativeChannels) {
+                struct stat info{}; require(fstat(descriptor, &info) == 0 && S_ISSOCK(info.st_mode),
+                    "native enrollment inventory consists of sockets");
+            }
+            memoryChannelReceipt += ",\"native_memory_channel_fds\":" + jsonNumbers(nativeChannels) +
+                ",\"native_supervisor_session\":true";
             Config::setMldrPath(argv[14]);
         }
         dserver_system_config_t config{}; config.version = DSERVER_SYSTEM_CONFIG_VERSION; config.size = sizeof(config);

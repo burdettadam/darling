@@ -34,6 +34,40 @@ public:
     size_t size() const noexcept { return _size; }
     const Digest& digest() const noexcept { return _digest; }
 
+    // Retain the same sealed object, without copying or changing its offset.
+    // The launch owner supplies the independently selected content digest.
+    static int pin(int sealedSource, const Digest& expected,
+            std::optional<SupervisorInitialImage>& output) {
+        FD readonly(fcntl(sealedSource, F_DUPFD_CLOEXEC, 3));
+        if (readonly.fd() < 0) return -errno;
+        if (int error = mldr_initial_image_validate(readonly.fd())) return error;
+        struct stat snapshot{};
+        if (fstat(readonly.fd(), &snapshot)) return -errno;
+        if (snapshot.st_size <= 32) return -EINVAL;
+        if (static_cast<uint64_t>(snapshot.st_size) > MLDR_INITIAL_IMAGE_MAX) return -EFBIG;
+        std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)>
+            hash(EVP_MD_CTX_new(), EVP_MD_CTX_free);
+        if (!hash) return -ENOMEM;
+        if (EVP_DigestInit_ex(hash.get(), EVP_sha256(), nullptr) != 1) return -EIO;
+        uint8_t bytes[16384];
+        off_t offset = 0;
+        while (offset < snapshot.st_size) {
+            const size_t remaining = static_cast<size_t>(snapshot.st_size - offset);
+            const auto count = pread(readonly.fd(), bytes, std::min(remaining, sizeof(bytes)), offset);
+            if (count < 0 && errno == EINTR) continue;
+            if (count <= 0) return count < 0 ? -errno : -EIO;
+            if (EVP_DigestUpdate(hash.get(), bytes, static_cast<size_t>(count)) != 1) return -EIO;
+            offset += count;
+        }
+        Digest observed{};
+        unsigned int digestSize = 0;
+        if (EVP_DigestFinal_ex(hash.get(), observed.data(), &digestSize) != 1 ||
+                digestSize != observed.size()) return -EIO;
+        if (observed != expected) return -ESTALE;
+        output = SupervisorInitialImage(std::move(readonly), static_cast<size_t>(snapshot.st_size), observed);
+        return 0;
+    }
+
     // Borrow the selected source. Preserve its offset and leave output intact
     // on refusal. No pathname lookup or executable inheritance is performed.
     static int prepare(int source, const Digest& expected,
@@ -64,32 +98,11 @@ public:
         FD readonly(open(path, O_RDONLY | O_CLOEXEC));
         if (readonly.fd() < 0) return -errno;
         if (int error = moveAboveStdio(readonly)) return error;
-        if (int error = mldr_initial_image_validate(readonly.fd())) return error;
         writable = FD();
         struct stat snapshot{};
         if (fstat(readonly.fd(), &snapshot)) return -errno;
         if (snapshot.st_size != before.st_size) return -ESTALE;
-        std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)>
-            hash(EVP_MD_CTX_new(), EVP_MD_CTX_free);
-        if (!hash) return -ENOMEM;
-        if (EVP_DigestInit_ex(hash.get(), EVP_sha256(), nullptr) != 1) return -EIO;
-        uint8_t bytes[16384];
-        off_t offset = 0;
-        while (offset < snapshot.st_size) {
-            const size_t remaining = static_cast<size_t>(snapshot.st_size - offset);
-            const auto count = pread(readonly.fd(), bytes, std::min(remaining, sizeof(bytes)), offset);
-            if (count < 0 && errno == EINTR) continue;
-            if (count <= 0) return count < 0 ? -errno : -EIO;
-            if (EVP_DigestUpdate(hash.get(), bytes, static_cast<size_t>(count)) != 1) return -EIO;
-            offset += count;
-        }
-        Digest observed{};
-        unsigned int digestSize = 0;
-        if (EVP_DigestFinal_ex(hash.get(), observed.data(), &digestSize) != 1 ||
-                digestSize != observed.size()) return -EIO;
-        if (observed != expected) return -ESTALE;
-        output = SupervisorInitialImage(std::move(readonly), static_cast<size_t>(snapshot.st_size), observed);
-        return 0;
+        return pin(readonly.fd(), expected, output);
     }
 };
 }

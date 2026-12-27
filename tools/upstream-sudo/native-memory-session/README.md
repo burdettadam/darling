@@ -24,3 +24,18 @@ The native target checks snapshot ownership and memory/descriptor operations;
 it does not execute the Mach-O contents. This is protocol evidence. It does
 not qualify an installed supervisor, Darling native-worker integration,
 authenticated upstream sudo or restricted credential activation.
+
+The optional `DARLING_INITIAL_MACHO_NATIVE_SESSION=ON` adapter builds
+`native-memory-guest-worker` and selects native enrollment in
+`initial-macho-test`. `guest.py` uses that shared library on one fixed native
+thread for tracing, capture replies, standard-slot replies and explicit tracing
+release. Python retains actor gates and existing guest evidence validators;
+it neither traces the target nor issues its memory descriptors. The root
+fixture selects and seals the initial source before launch and passes an alias
+of that same object to the child. The response session ends before tracing
+ownership returns to the actor. Released tracing and reaped termination are
+separate outcomes.
+
+This mode is an ordinary returning-exec integration fixture, with privilege
+activation disabled. It does not authorize production callers or replace
+installed-supervisor, unchanged-sudo and restricted-credential qualification.

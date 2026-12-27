@@ -289,6 +289,11 @@ int main(int argc, char** argv) {
         wrongWorker = session->respondStandardsWithObserver(*observer, resumed, standard,
             ExternalSupervisor::StandardMode::PreserveExisting);
     }); otherStandards.join(); assert(wrongWorker == -EPERM);
+    assert(session->respondStandardsWithObserver(*observer, resumed, standard,
+        ExternalSupervisor::StandardMode::PreserveExisting, {}, nullptr, &resumed) == -EINVAL);
+    Observer::Generation unusedConfirm;
+    assert(session->respondStandardsWithObserver(*observer, resumed, standard,
+        ExternalSupervisor::StandardMode::ObserveOnly, {}, nullptr, &unusedConfirm) == -EINVAL);
     standardsActive = true; failResume = !strcmp(testCase, "resume-fail");
     NativeWorkContext context([] { return !strcmp(testCase, "cancel") && admitPublished; });
     const int result = session->respondStandardsWithObserver(*observer, resumed, standard,

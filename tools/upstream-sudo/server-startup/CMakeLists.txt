@@ -5,6 +5,10 @@ cmake_minimum_required(VERSION 3.20)
 project(darling_server_startup_native C CXX ASM)
 option(DARLING_INITIAL_MACHO_FIXTURE "Build the selected first-launch Mach-O fixture" OFF)
 option(DARLING_INITIAL_MACHO_PAIRED_MEMORY "Use independently held read/write owners in the Mach-O fixture" OFF)
+option(DARLING_INITIAL_MACHO_NATIVE_SESSION "Use the native session worker for the Mach-O fixture" OFF)
+if(DARLING_INITIAL_MACHO_NATIVE_SESSION AND NOT DARLING_INITIAL_MACHO_PAIRED_MEMORY)
+    message(FATAL_ERROR "Native session fixture requires paired memory")
+endif()
 if(DARLING_INITIAL_MACHO_PAIRED_MEMORY AND NOT DARLING_INITIAL_MACHO_FIXTURE)
     message(FATAL_ERROR "Paired fixture memory requires the initial Mach-O fixture")
 endif()
@@ -134,6 +138,9 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     if(DARLING_INITIAL_MACHO_PAIRED_MEMORY)
         target_compile_definitions(initial-macho-test PRIVATE DARLING_INITIAL_MACHO_PAIRED_MEMORY=1)
     endif()
+    if(DARLING_INITIAL_MACHO_NATIVE_SESSION)
+        target_compile_definitions(initial-macho-test PRIVATE DARLING_INITIAL_MACHO_NATIVE_SESSION=1)
+    endif()
     add_dependencies(initial-macho-test generate_dserver_rpc_wrappers rtsig_h)
     # Share the loader's sealed snapshot and descriptor checks without linking
     # a native RPC client. The real loader provides guest RPC.
@@ -162,6 +169,19 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     endif()
     target_link_libraries(native-memory-session-test PRIVATE dserver_external_supervisor
         initial_macho_source "${OPENSSL_CRYPTO_LIBRARY}")
+    if(DARLING_INITIAL_MACHO_NATIVE_SESSION)
+        set_target_properties(dserver_external_supervisor initial_macho_source PROPERTIES POSITION_INDEPENDENT_CODE ON)
+        add_library(native-memory-guest-worker SHARED
+            "${DARLING_CHECKOUT}/tools/upstream-sudo/native-memory-session/guest-worker.cpp")
+        target_include_directories(native-memory-guest-worker PRIVATE "${DARLING_CHECKOUT}/src/startup")
+        target_compile_options(native-memory-guest-worker PRIVATE -Wall -Wextra -Werror -UNDEBUG -pthread)
+        target_link_options(native-memory-guest-worker PRIVATE -pthread -Wl,--wrap=sendmsg)
+        if(NOT OPENSSL_INCLUDE_DIR STREQUAL "/usr/include")
+            target_include_directories(native-memory-guest-worker PRIVATE "${OPENSSL_INCLUDE_DIR}")
+        endif()
+        target_link_libraries(native-memory-guest-worker PRIVATE dserver_external_supervisor
+            initial_macho_source "${OPENSSL_CRYPTO_LIBRARY}")
+    endif()
     # Observe only this test executable's completed native deallocations. The
     # production executable and shared Server translation units are unchanged.
     add_library(initial_macho_native_observer STATIC

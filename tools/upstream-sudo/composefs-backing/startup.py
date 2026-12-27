@@ -628,13 +628,21 @@ class Actor:
     _stdout_eof = False
 
     def __init__(self, command, *, instance=True, memory_owner_socket=None, initial_image_memory=False,
-                 replacement_memory_socket=None, selected_fork_sockets=None):
+                 replacement_memory_socket=None, selected_fork_sockets=None, native_snapshot_descriptor=None):
         require(type(initial_image_memory) is bool and (not initial_image_memory or memory_owner_socket is not None),
                 'initial image memory requires its exact typed channel')
         require(replacement_memory_socket is None or initial_image_memory,
                 'replacement image memory requires the initial image memory owner')
         inherited = ()
         environment = ENVIRONMENT
+        if native_snapshot_descriptor is not None:
+            require(type(native_snapshot_descriptor) is int and native_snapshot_descriptor > 2 and
+                    not os.get_inheritable(native_snapshot_descriptor) and
+                    memory_owner_socket is None and replacement_memory_socket is None and
+                    selected_fork_sockets is None and not initial_image_memory,
+                    'native session requires only its private selected snapshot carrier')
+            inherited = (native_snapshot_descriptor,)
+            environment = {**ENVIRONMENT, 'DARLING_NATIVE_INITIAL_SNAPSHOT_FD': str(native_snapshot_descriptor)}
         if memory_owner_socket is not None:
             require(isinstance(memory_owner_socket, socket.socket) and
                     memory_owner_socket.family == socket.AF_UNIX and
@@ -1075,7 +1083,7 @@ def _memory_channel_descriptors(pid, value, channel, field, occupied):
 
 
 def instance_observation(actor, initial, uid, gid, outer_namespace, *, memory_owner_channel=None,
-                         replacement_memory_channel=None, selected_fork_channels=()):
+                         replacement_memory_channel=None, selected_fork_channels=(), native_snapshot=None):
     require(initial.get('phase') == 'instance' and type(initial.get('host_pid')) is int and
             initial['host_pid'] == actor.pid and initial.get('launchd_waiting') is True and
             initial.get('real_startup_directories') is True,
@@ -1127,8 +1135,33 @@ def instance_observation(actor, initial, uid, gid, outer_namespace, *, memory_ow
     child_status = native.host_status(actor.launchd_pid)
     require(child_status['NSpid'].split() == [str(actor.launchd_pid), '1'],
             'launchd is not PID 1 in the newly cloned child PID namespace')
+    snapshot_descriptors = []
+    if native_snapshot is not None:
+        require(type(native_snapshot) is tuple and len(native_snapshot) == 3 and
+                all(type(number) is int for number in native_snapshot), 'native snapshot identity is incomplete')
+        descriptor, device, inode = native_snapshot
+        require(descriptor > 2 and descriptor not in controls + legacy + memory_channels + selected_descriptors + [child_control]
+                and not memory_channels and not selected_descriptors and
+                initial.get('native_initial_snapshot_fd') == descriptor,
+                'native snapshot does not match its sole explicitly selected carrier')
+        selected = os.fstat(descriptor)
+        require((selected.st_dev, selected.st_ino) == (device, inode) and stat.S_ISREG(selected.st_mode) and
+                fcntl.fcntl(descriptor, fcntl.F_GETFL) & os.O_ACCMODE == os.O_RDONLY and
+                not os.get_inheritable(descriptor), 'native supervisor snapshot ownership differs')
+        seals = fcntl.F_SEAL_SEAL | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_GROW | fcntl.F_SEAL_WRITE
+        require(fcntl.fcntl(descriptor, fcntl.F_GET_SEALS) & seals == seals,
+                'native supervisor snapshot is not completely sealed')
+        observed = Path('/proc', str(actor.launchd_pid), 'fd', str(descriptor)).stat()
+        require((observed.st_dev, observed.st_ino) == (device, inode), 'child inherited a different snapshot object')
+        information = Path('/proc', str(actor.launchd_pid), 'fdinfo', str(descriptor)).read_text()
+        flags = re.search(r'^flags:\s+([0-7]+)$', information, re.M)
+        require(flags and int(flags[1], 8) & os.O_ACCMODE == os.O_RDONLY,
+                'child snapshot alias is not read-only')
+        snapshot_descriptors = [descriptor]
+    else:
+        require('native_initial_snapshot_fd' not in initial, 'unselected native snapshot carrier')
     child_descriptors = descriptor_observation(actor.launchd_pid,
-        [0, 1, 2, child_control] + selected_descriptors,
+        [0, 1, 2, child_control] + selected_descriptors + snapshot_descriptors,
         socket_fds=[child_control] + selected_descriptors)
     for descriptor, inode in selected_fork_channels:
         require(child_descriptors['targets'][str(descriptor)] == f'socket:[{inode}]',

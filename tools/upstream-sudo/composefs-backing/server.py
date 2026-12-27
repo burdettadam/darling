@@ -1106,7 +1106,7 @@ def validate_final(value, *, counted_read=False):
 
 
 def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_streams=False,
-                   initial_image_memory=False, replacement_memory=False, startup_null=False):
+                   initial_image_memory=False, replacement_memory=False, startup_null=False, native_enrollment=None):
     require(type(counted_read) is bool and type(startup_streams) is bool and type(initial_image_memory) is bool and
             type(replacement_memory) is bool and type(startup_null) is bool and
             (not startup_null or replacement_memory) and not (counted_read and startup_streams) and
@@ -1134,14 +1134,33 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
     sizes = {'root_fds': 1, 'protocol_fds': 1, 'startup_directory_fds': 2,
              'child_guard_fds': 1, 'startup_process_fds': 1, 'namespace_reservation_fds': 1,
              'server_fds': 4}
-    if counted_read or initial_image_memory:
+    if native_enrollment is not None:
+        require(type(native_enrollment) is tuple and len(native_enrollment) == 2 and
+                all(type(role) is tuple and len(role) == 2 and all(type(value) is int for value in role) and
+                    role[0] > 2 and role[1] > 0 for role in native_enrollment) and
+                native_enrollment[0][0] != native_enrollment[1][0] and native_enrollment[0][1] != native_enrollment[1][1] and
+                not counted_read and initial_image_memory and replacement_memory and
+                ready.get('native_supervisor_session') is True and
+                sorted(ready.get('native_memory_channel_fds', [])) == sorted(role[0] for role in native_enrollment) and
+                type(initial.get('native_initial_snapshot_fd')) is int and initial['native_initial_snapshot_fd'] > 2 and
+                ready.get('native_initial_snapshot_fd') == initial['native_initial_snapshot_fd'] and
+                all(key not in phase for phase in (initial, ready) for key in
+                    ('memory_owner_channel_fds', 'replacement_memory_owner_channel_fds', 'selected_fork_channel_fds')) and
+                'native_memory_channel_fds' not in initial and 'native_supervisor_session' not in initial,
+                'native enrollment differs from its actual post-drop channel roles or selected snapshot')
+        sizes['native_memory_channel_fds'] = 2
+    else:
+        require(all(key not in phase for phase in (initial, ready) for key in
+                ('native_memory_channel_fds', 'native_supervisor_session', 'native_initial_snapshot_fd')),
+                'unrequested native supervisor enrollment')
+    if native_enrollment is None and (counted_read or initial_image_memory):
         sizes['memory_owner_channel_fds'] = 1
         require(ready.get('memory_owner_channel_fds') == initial.get('memory_owner_channel_fds'),
                 'actual Server replaced its typed memory-owner channel')
     else:
         require('memory_owner_channel_fds' not in ready and 'memory_owner_channel_fds' not in initial,
                 'unrequested actual Server memory-owner channel')
-    if replacement_memory:
+    if replacement_memory and native_enrollment is None:
         sizes['replacement_memory_owner_channel_fds'] = 1
         require(ready.get('replacement_memory_owner_channel_fds') == initial.get('replacement_memory_owner_channel_fds'),
                 'actual Server replaced its replacement-memory channel')
@@ -1189,11 +1208,16 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
                     ('anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:[timerfd]')),
                 'actual Server did not retain its exact listener/event/epoll/timer closure')
         if replacement_memory:
+            selected_channels = [role[0] for role in native_enrollment] if native_enrollment is not None else \
+                ready['memory_owner_channel_fds'] + ready['replacement_memory_owner_channel_fds']
             memory_targets = [targets.get(str(fd), '') for fd in
-                ready['memory_owner_channel_fds'] + ready['replacement_memory_owner_channel_fds']]
+                selected_channels]
             require(len(set(memory_targets)) == 2 and
                     all(re.fullmatch(r'socket:\[[0-9]+\]', target) is not None for target in memory_targets),
                     'actual Server memory channels are not independent socket objects')
+            if native_enrollment is not None:
+                require(all(targets.get(str(fd)) == f'socket:[{inode}]' for fd, inode in native_enrollment),
+                        'native channel role differs from the issued endpoint identity')
         if startup_streams:
             validate_startup_pipe_inventory(owner.get('startup_pipe_inventory'), ready['startup_pipe_fds'],
                                             owner['descriptors']['descriptors'],
@@ -1206,9 +1230,11 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
 
 
 def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace, *, counted_read=False,
-                      startup_streams=False, initial_image_memory=False, replacement_memory=False, startup_null=False):
+                      startup_streams=False, initial_image_memory=False, replacement_memory=False, startup_null=False,
+                      native_enrollment=None):
     validate_ready(ready, initial, counted_read=counted_read, startup_streams=startup_streams,
-                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory, startup_null=startup_null)
+                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory, startup_null=startup_null,
+                   native_enrollment=native_enrollment)
     require(ready['host_pid'] == actor.pid and ready['native_client_pid'] == actor.launchd_pid,
             'actual Server record differs from pinned native processes')
     roots, controls = ready['root_fds'], ready['protocol_fds']
@@ -1217,6 +1243,8 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
     channels = (ready.get('memory_owner_channel_fds', []) +
                 ready.get('replacement_memory_owner_channel_fds', []) +
                 ready.get('selected_fork_channel_fds', []))
+    if native_enrollment is not None:
+        channels = [role[0] for role in native_enrollment]
     pipes = ready.get('startup_pipe_fds', [])
     nulls = ready.get('startup_null_fds', [])
     observed = startup.descriptor_observation(actor.pid,
@@ -1269,8 +1297,9 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
             stat.S_ISSOCK(socket_state.st_mode) and stat.S_IMODE(socket_state.st_mode) == 0o600,
             'actual Server writable-prefix or listener ownership differs')
     selected = initial.get('selected_fork_channel_fds', [])
+    snapshots = [initial['native_initial_snapshot_fd']] if native_enrollment is not None else []
     client_descriptors = startup.descriptor_observation(actor.launchd_pid,
-        [0, 1, 2, initial['child_control_fd']] + selected,
+        [0, 1, 2, initial['child_control_fd']] + selected + snapshots,
         socket_fds=[initial['child_control_fd']] + selected)
     for descriptor in selected:
         require(client_descriptors['targets'][str(descriptor)] == observed['targets'][str(descriptor)],
@@ -1291,7 +1320,8 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
     if startup_null:
         value['startup_null_inventory'] = startup_null_observation(actor.pid, nulls)
     validate_ready(ready, initial, value, counted_read=counted_read, startup_streams=startup_streams,
-                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory, startup_null=startup_null)
+                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory, startup_null=startup_null,
+                   native_enrollment=native_enrollment)
     return value
 
 

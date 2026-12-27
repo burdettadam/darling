@@ -1114,12 +1114,13 @@ def validate_returning_exec_row(row):
 
 
 def observation_summary(initial, instance, ready, owner, *, startup_streams=False, regular_file_read=False,
-                        replacement_memory=False, startup_null=False):
+                        replacement_memory=False, startup_null=False, native_enrollment=None):
     # The complete existing observer checks have already run. Keep the actual
     # identities and FD inventories inline, with a reference for every larger
     # source observation. These references are diagnostic, never authorities.
     server.validate_ready(ready, initial, owner, startup_streams=startup_streams,
-                          initial_image_memory=regular_file_read, replacement_memory=replacement_memory, startup_null=startup_null)
+                          initial_image_memory=regular_file_read, replacement_memory=replacement_memory, startup_null=startup_null,
+                          native_enrollment=native_enrollment)
     sibling = owner['same_uid_sibling']
     require(sibling.get('reaped') is True, 'same-UID sibling did not retire')
     result = {'host_pid': ready['host_pid'], 'child_pid': ready['native_client_pid'],
@@ -1140,12 +1141,14 @@ def observation_summary(initial, instance, ready, owner, *, startup_streams=Fals
     if startup_null:
         result.update(startup_null_fds=ready['startup_null_fds'],
                       startup_null_inventory=owner['startup_null_inventory'])
-    for enabled, field, inode_field in (
+    if native_enrollment is not None:
+        result.update(native_supervisor_session=True, native_snapshot_fd=initial['native_initial_snapshot_fd'])
+    for role, (enabled, field, inode_field) in enumerate((
             (regular_file_read, 'memory_owner_channel_fds', 'memory_owner_channel_inode'),
-            (replacement_memory, 'replacement_memory_owner_channel_fds', 'replacement_memory_owner_channel_inode')):
+            (replacement_memory, 'replacement_memory_owner_channel_fds', 'replacement_memory_owner_channel_inode'))):
         if not enabled:
             continue
-        channels = ready[field]
+        channels = [native_enrollment[role][0]] if native_enrollment is not None else ready[field]
         target = owner['descriptors']['targets'][str(channels[0])]
         require(re.fullmatch(r'socket:\[[0-9]+\]', target) is not None,
                 'memory owner is not the independently observed channel')
@@ -1154,12 +1157,19 @@ def observation_summary(initial, instance, ready, owner, *, startup_streams=Fals
 
 
 def validate_external(value, *, startup_streams=False, regular_file_read=False, replacement_memory=False,
-                      startup_null=False, selected_fork=False):
+                      startup_null=False, selected_fork=False, native_enrollment=None):
     require(type(startup_streams) is bool and type(regular_file_read) is bool and
             type(replacement_memory) is bool and type(startup_null) is bool and type(selected_fork) is bool and
             (not selected_fork or regular_file_read) and
             (not startup_null or replacement_memory) and (not regular_file_read or startup_streams) and
             (not replacement_memory or regular_file_read), 'invalid independent startup stream/file selection')
+    if native_enrollment is not None:
+        require(type(native_enrollment) is tuple and len(native_enrollment) == 2 and
+                all(type(role) is tuple and len(role) == 2 and all(type(item) is int for item in role) and
+                    role[0] > 2 and role[1] > 0 for role in native_enrollment) and
+                native_enrollment[0][0] != native_enrollment[1][0] and native_enrollment[0][1] != native_enrollment[1][1] and
+                not selected_fork and regular_file_read and replacement_memory,
+                'native startup requires its independently recorded channel roles')
     require(isinstance(value, dict) and set(value) == {'host_pid', 'child_pid', 'server_credentials',
         'child_credentials', 'server_descriptors', 'child_descriptors', 'pidfd_processes', 'prefix',
         'root_fd', 'native_dumpable', 'namespace_reservation_fd', 'namespace_reservation_exclusive',
@@ -1167,7 +1177,8 @@ def validate_external(value, *, startup_streams=False, regular_file_read=False, 
         ({'startup_pipe_fds', 'startup_pipe_inventory'} if startup_streams else set()) |
         ({'startup_null_fds', 'startup_null_inventory'} if startup_null else set()) |
         ({'memory_owner_channel_fds', 'memory_owner_channel_inode'} if regular_file_read else set()) |
-        ({'replacement_memory_owner_channel_fds', 'replacement_memory_owner_channel_inode'} if replacement_memory else set()),
+        ({'replacement_memory_owner_channel_fds', 'replacement_memory_owner_channel_inode'} if replacement_memory else set()) |
+        ({'native_supervisor_session', 'native_snapshot_fd'} if native_enrollment is not None else set()),
         'initial independent startup summary differs')
     require(type(value['host_pid']) is int and type(value['child_pid']) is int and
         value['host_pid'] > 1 and value['child_pid'] > 1 and value['host_pid'] != value['child_pid'] and
@@ -1183,10 +1194,18 @@ def validate_external(value, *, startup_streams=False, regular_file_read=False, 
             not any(row['capabilities'].values()) and row.get('no_new_privileges') == 1,
             'independent native credentials differ')
     for key, count in (('server_descriptors', (21 if regular_file_read else 20 if startup_streams else 14) + int(replacement_memory) + int(startup_null) + 2 * int(selected_fork)),
-                       ('child_descriptors', 4 + 2 * int(selected_fork))):
+                       ('child_descriptors', 4 + 2 * int(selected_fork) + int(native_enrollment is not None))):
         row = value[key]
         require(isinstance(row, list) and len(row) == count and row == sorted(set(row)) and row[:3] == [0, 1, 2] and
             all(type(item) is int and item >= 0 for item in row), 'initial descriptor inventory differs')
+    if native_enrollment is not None:
+        require(value['native_supervisor_session'] is True and type(value['native_snapshot_fd']) is int and
+                value['native_snapshot_fd'] > 2 and value['native_snapshot_fd'] in value['child_descriptors'] and
+                value['memory_owner_channel_fds'] == [native_enrollment[0][0]] and
+                value['memory_owner_channel_inode'] == native_enrollment[0][1] and
+                value['replacement_memory_owner_channel_fds'] == [native_enrollment[1][0]] and
+                value['replacement_memory_owner_channel_inode'] == native_enrollment[1][1],
+                'native startup summary does not join its actual enrollment or snapshot')
     require(value['root_fd'] in value['server_descriptors'] and value['root_fd'] > 2 and
         type(value['namespace_reservation_fd']) is int and value['namespace_reservation_fd'] > 2 and
         value['namespace_reservation_fd'] in value['server_descriptors'] and
