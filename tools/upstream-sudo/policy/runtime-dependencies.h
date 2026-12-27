@@ -16,13 +16,35 @@ static int reject_pam_prompt(int count, const struct pam_message **messages,
     return PAM_CONV_ERR;
 }
 
+/* Resolve only exports on this bundle. Do not call plugin callbacks. */
+typedef int (*bundle_export_check)(const char *, const void *);
+
+static int check_loaded_exports(void *handle, const char *path, const char *const *exports,
+                                size_t count, bundle_export_check check)
+{
+    for (size_t i = 0; i < count; ++i) {
+        const void *address = dlsym(handle, exports[i]);
+        if (!address || (check && !check(exports[i], address))) {
+            fprintf(stderr, "FAIL checking %s export %s\n", path, exports[i]);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 /* Configuration and module loading only. Never dispatch a PAM facility. */
 static int check_pam_service(void)
 {
-    static const char *const modules[] = {
-        "/usr/lib/pam/pam_opendirectory.so.2",
-        "/usr/lib/pam/pam_deny.so.2",
-        "/usr/lib/pam/pam_uwtmp.so.2"
+    /* Match the facilities selected by pam.d/sudo, including paired hooks. */
+    static const struct {
+        const char *path;
+        const char *exports[3];
+        size_t count;
+    } modules[] = {
+        {"/usr/lib/pam/pam_opendirectory.so.2",
+         {"pam_sm_authenticate", "pam_sm_setcred", "pam_sm_acct_mgmt"}, 3},
+        {"/usr/lib/pam/pam_deny.so.2", {"pam_sm_chauthtok"}, 1},
+        {"/usr/lib/pam/pam_uwtmp.so.2", {"pam_sm_open_session", "pam_sm_close_session"}, 2}
     };
     int calls = 0;
     struct pam_conv conversation = { reject_pam_prompt, &calls };
@@ -37,9 +59,12 @@ static int check_pam_service(void)
         service && !strcmp(service, "sudo") &&
         pam_get_item(handle, PAM_USER, &user) == PAM_SUCCESS && user && !strcmp(user, "guest");
     for (size_t i = 0; i < sizeof(modules) / sizeof(modules[0]); ++i) {
-        void *module = dlopen(modules[i], RTLD_NOLOAD | RTLD_LOCAL | RTLD_NOW);
+        const char *path = modules[i].path;
+        void *module = dlopen(path, RTLD_NOLOAD | RTLD_LOCAL | RTLD_NOW | RTLD_FIRST);
+        if (module && check_loaded_exports(module, path, modules[i].exports, modules[i].count, NULL))
+            matched = 0;
         if (!module || dlclose(module) != 0) {
-            fprintf(stderr, "FAIL observing loaded PAM module %s\n", modules[i]);
+            fprintf(stderr, "FAIL observing loaded PAM module %s\n", path);
             matched = 0;
             break;
         }
@@ -52,9 +77,6 @@ static int check_pam_service(void)
     return 0;
 }
 
-/* Resolve only exports on this bundle. Do not call plugin callbacks. */
-typedef int (*bundle_export_check)(const char *, const void *);
-
 static int check_bundle_exports(const char *path, const char *const *exports, size_t count,
                                 bundle_export_check check)
 {
@@ -64,15 +86,7 @@ static int check_bundle_exports(const char *path, const char *const *exports, si
         fprintf(stderr, "FAIL opening %s: %.256s\n", path, error ? error : "unknown error");
         return 1;
     }
-    int failed = 0;
-    for (size_t i = 0; i < count; ++i) {
-        const void *address = dlsym(handle, exports[i]);
-        if (!address || (check && !check(exports[i], address))) {
-            fprintf(stderr, "FAIL checking %s export %s\n", path, exports[i]);
-            failed = 1;
-            break;
-        }
-    }
+    int failed = check_loaded_exports(handle, path, exports, count, check);
     if (dlclose(handle) != 0) {
         fputs("FAIL closing plugin bundle\n", stderr);
         return 1;
