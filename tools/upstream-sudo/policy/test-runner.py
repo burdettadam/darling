@@ -116,6 +116,15 @@ if target[0].endswith('/visudo'):
     sys.exit(0 if mode == 'visudo-rejection-success' else 1)
 allowed = Path(target[0]).name == 'command' and target[1:] == ['allowed'] and root
 if allowed:
+    if mode in ('loader-refusal', 'loader-mixed', 'loader-wrong-status'):
+        print('Failed to complete exec transition with darlingserver')
+        if mode == 'loader-mixed':
+            print('POLICY_COMMAND tag=allowed ruid=0 euid=0 rgid=0 egid=0')
+        sys.exit(2 if mode == 'loader-wrong-status' else 1)
+    if mode in ('sudo-refusal', 'sudo-other-path'):
+        path = sys.argv[0] if mode == 'sudo-refusal' else '/other/sudo'
+        print(f'sudo: {path} must be owned by uid 0 and have the setuid bit set')
+        sys.exit(1)
     if listing:
         print('wrong command' if mode == 'list-wrong-command' else ' '.join(target))
         sys.exit(0)
@@ -150,7 +159,14 @@ sys.exit(0 if mode == 'deny-success' else 127 if mode == 'deny-status' else 1)
         check(result.returncode == 0 and "11 tests" in result.stdout, "all synthetic controls", result)
         print("PASS: all 11 synthetic policy cases and CTest registrations")
         failures = 0
+        generic = "direct upstream sudo prerequisite did not execute with the requested identity"
+        entry_failures = {
+            "loader-refusal": "Darling reported an exec transition failure during the sudo invocation",
+            "sudo-refusal": "upstream sudo rejected its executable ownership or setuid mode",
+            "loader-mixed": generic, "loader-wrong-status": generic, "sudo-other-path": generic,
+        }
         for mode, case in (
+            *((mode, "direct-root") for mode in entry_failures),
             ("caller-root", "direct-root"), ("baseline-status", "direct-root"),
             ("baseline-no-receipt", "direct-root"), ("baseline-identity", "direct-root"),
             ("baseline-extra-output", "direct-root"),
@@ -163,6 +179,8 @@ sys.exit(0 if mode == 'deny-success' else 127 if mode == 'deny-status' else 1)
             result = execute([ctest, "--output-on-failure", "-R", f"^guest-sudo-policy.{case}$"],
                 cwd=build, env=dict(os.environ, POLICY_TEST_MODE=mode, TMPDIR=str(result_dir)))
             check(result.returncode != 0 and "FAIL:" in result.stdout, f"reject {mode}", result)
+            if mode in entry_failures:
+                check("FAIL: " + entry_failures[mode] in result.stdout, f"classify {mode}", result)
             failures += 1
             print(f"PASS: synthetic {mode} remains a failing CTest")
         for profile in ("active-invalid-policy", "active-wrong-owner", "active-wrong-mode"):

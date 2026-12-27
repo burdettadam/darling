@@ -24,6 +24,16 @@ run() {
     "$@" >"$work/output" 2>&1 || status=$?
     output=$(cat "$work/output") || fail 'cannot read command result'
     printf '%s\n' "$output"
+    # Neither entry failure is evidence of a policy decision. Keep mixed
+    # output on the normal assertion path, including any command receipt.
+    if [ "$1" = "$sudo" ] && [ "$status" -eq 1 ]; then
+        case "$output" in
+            'Failed to complete exec transition with darlingserver')
+                fail 'Darling reported an exec transition failure during the sudo invocation' ;;
+            "sudo: $sudo must be owned by uid 0 and have the setuid bit set")
+                fail 'upstream sudo rejected its executable ownership or setuid mode' ;;
+        esac
+    fi
 }
 run "$command" caller
 [ "$status" -eq 0 ] && [ "$output" = "POLICY_COMMAND tag=caller ruid=$ordinary_uid euid=$ordinary_uid rgid=$ordinary_gid egid=$ordinary_gid" ] ||
