@@ -1,0 +1,313 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Native service protocol integration only. The fixed sealed Mach-O is an
+// independently selected resource; this native target does not execute it.
+#include <darlingserver/external-supervisor.hpp>
+#include <darlingserver/supervisor-endpoint.hpp>
+#include <darlingserver/supervisor-enrollment.hpp>
+#include <darlingserver/retained-image-memory.hpp>
+#include "supervisor-initial-image.hpp"
+#include <cassert>
+#include <charconv>
+#include <cstring>
+#include <cstdio>
+#include <cstdlib>
+#include <cstdarg>
+#include <thread>
+#include <grp.h>
+#include <linux/close_range.h>
+#include <sys/mman.h>
+#include <sys/prctl.h>
+#include <sys/uio.h>
+#include <sys/wait.h>
+
+using namespace DarlingServer;
+using Observer = NativeExecGenerationObserver;
+static const char* testCase = "standards";
+static bool standardsActive = false, admitPublished = false;
+static unsigned sendAttempts = 0;
+static bool failResume = false;
+extern "C" ssize_t __real_sendmsg(int, const msghdr*, int);
+extern "C" ssize_t __wrap_sendmsg(int socket, const msghdr* message, int flags) {
+    bool admit = standardsActive && message->msg_iovlen == 1 &&
+        message->msg_iov[0].iov_len == SupervisorStandardProtocol::responseSize;
+    if (admit) {
+        const auto* body = static_cast<const SupervisorStandardProtocol::Response*>(message->msg_iov[0].iov_base);
+        admit = le32toh(body->echo.phase) == dserver_exec_startup_admit;
+    }
+    if (admit && !strcmp(testCase, "retry") && ++sendAttempts <= 2) {
+        errno = sendAttempts == 1 ? EINTR : EAGAIN;
+        return -1;
+    }
+    ssize_t result = __real_sendmsg(socket, message, flags);
+    if (admit && result == static_cast<ssize_t>(SupervisorStandardProtocol::responseSize)) admitPublished = true;
+    return result;
+}
+extern "C" long __real_ptrace(enum __ptrace_request, ...);
+extern "C" long __wrap_ptrace(int request, ...) {
+    va_list args; va_start(args, request);
+    pid_t pid = va_arg(args, pid_t); void* address = va_arg(args, void*); void* data = va_arg(args, void*);
+    va_end(args);
+    if (standardsActive && admitPublished && failResume && request == PTRACE_CONT) {
+        failResume = false; errno = ESRCH; return -1;
+    }
+    return __real_ptrace(static_cast<enum __ptrace_request>(request), pid, address, data);
+}
+static FD pin(pid_t pid) { return FD(static_cast<int>(syscall(SYS_pidfd_open, pid, 0))); }
+static FD alias(int fd) { FD result(fcntl(fd, F_DUPFD_CLOEXEC, 20)); assert(result.fd() >= 20); return result; }
+static void okay(int error, const char* where) {
+    if (error) { fprintf(stderr, "%s: %d\n", where, error); abort(); }
+}
+template<class T> static void sendValue(int fd, const T& value) { assert(write(fd, &value, sizeof(value)) == sizeof(value)); }
+template<class T> static T receiveValue(int fd) { T value{}; assert(read(fd, &value, sizeof(value)) == sizeof(value)); return value; }
+static void reap(pid_t child) { int status; assert(waitpid(child, &status, 0) == child && WIFEXITED(status) && WEXITSTATUS(status) == 0); }
+struct Report { uintptr_t address; size_t page; dev_t device; ino_t inode; int access, seals; };
+struct Launch { pid_t server, target; };
+static int targetMain() {
+    assert(getuid() == 1001 && geteuid() == 1001 && getgid() == 1001);
+    okay(mldr_initial_image_validate(10), "target initial source");
+    struct stat source{}; assert(fstat(10, &source) == 0);
+    size_t page = static_cast<size_t>(sysconf(_SC_PAGESIZE));
+    auto* mapping = static_cast<char*>(mmap(nullptr, 2 * page, PROT_READ | PROT_WRITE,
+        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0));
+    assert(mapping != MAP_FAILED && mprotect(mapping + page, page, PROT_NONE) == 0);
+    memset(mapping, 'P', page);
+    Report report{reinterpret_cast<uintptr_t>(mapping), page, source.st_dev, source.st_ino,
+        fcntl(10, F_GETFL) & O_ACCMODE, fcntl(10, F_GET_SEALS)};
+    sendValue(12, report);
+    for (;;) {
+        const char command = receiveValue<char>(11);
+        if (command == 'P') { sendValue(12, 'P'); continue; }
+        assert(command == 'E' || command == 'R');
+        if (command == 'R') sendValue(12, 'R');
+        execl("/proc/self/exe", "native-memory-session", "--target", nullptr);
+        return 125;
+    }
+}
+namespace DarlingServer {
+class RetainedImageMemoryFixture {
+public:
+    using Image = std::shared_ptr<const RetainedImageMemory>;
+    static Image capture(int channel, ucred service, pid_t target, uint64_t sequence) {
+        Image image; bool sent = false;
+        SupervisorCaptureBinding selected{sequence ? 2u : 1u, target, 42, sequence};
+        auto result = RetainedImageMemory::exchangeCaptureOnChannel({}, channel, service, selected,
+            pin(target).fd(), image, sent, SupervisorMemoryMode::IndependentReadWrite);
+        assert(sent && result.succeeded() && image && image->_read);
+        return image;
+    }
+    static int read(const Image& image, uintptr_t address, void* buffer, size_t size) {
+        return image->_read->read(address, buffer, size);
+    }
+    static int write(const Image& image, uintptr_t address, const void* buffer, size_t size) {
+        auto result = image->deliver(address, static_cast<const uint8_t*>(buffer), size);
+        return result.error ? result.error : result.transferred == size ? 0 : -EFAULT;
+    }
+};
+}
+static void memoryChecks(const RetainedImageMemoryFixture::Image& image, pid_t target, const Report& report) {
+    char value;
+    iovec local{&value, 1}, remote{reinterpret_cast<void*>(report.address), 1};
+    errno = 0; assert(process_vm_readv(target, &local, 1, &remote, 1, 0) == -1 && errno == EPERM);
+    okay(RetainedImageMemoryFixture::read(image, report.address, &value, 1), "receipt read"); assert(value == 'P');
+    okay(RetainedImageMemoryFixture::write(image, report.address, "X", 1), "receipt write");
+    okay(RetainedImageMemoryFixture::read(image, report.address, &value, 1), "receipt reread"); assert(value == 'X');
+    assert(RetainedImageMemoryFixture::read(image, report.address + report.page, &value, 1) == -EFAULT);
+    assert(RetainedImageMemoryFixture::write(image, report.address + report.page, "X", 1) == -EFAULT);
+}
+static void serverMain(const char* directory, pid_t service, int source, int nativeGate,
+        int targetCommand, int targetCommandsWrite, int targetReportRead, int targetReportWrite, int rootReports) {
+    pid_t target = fork(); assert(target >= 0);
+    if (!target) {
+        assert(receiveValue<char>(nativeGate) == 'G');
+        auto image = alias(source), command = alias(targetCommand), report = alias(targetReportWrite);
+        assert(dup2(image.fd(), 10) == 10 && dup2(command.fd(), 11) == 11 && dup2(report.fd(), 12) == 12);
+        assert(syscall(SYS_close_range, 3U, ~0U, CLOSE_RANGE_CLOEXEC) == 0);
+        for (int fd : {10, 11, 12}) assert(fcntl(fd, F_SETFD, 0) == 0);
+        execl("/proc/self/exe", "native-memory-session", "--target", nullptr);
+        _exit(125);
+    }
+    assert(close(nativeGate) == 0 && close(targetReportWrite) == 0);
+    sendValue(rootReports, Launch{getpid(), target});
+    FD dir(open(directory, O_PATH | O_DIRECTORY | O_CLOEXEC)); assert(dir.fd() >= 0);
+    FD node(openat(dir.fd(), SupervisorEndpoint::socketName, O_PATH | O_NOFOLLOW | O_CLOEXEC)); assert(node.fd() >= 0);
+    FD control;
+    okay(SupervisorEndpoint::connectPinned(node.fd(), control), "connect listener");
+    SupervisorEnrollment enrollment; enrollment.nativeProcess = target; enrollment.manifest.fill(7);
+    FD initial, replacement;
+    okay(SupervisorTransport::enroll(control.fd(), {service, 0, 0}, enrollment, pin(target).fd(), initial, replacement), "enroll");
+    control = FD();
+    sendValue(rootReports, 'N'); // Launcher validation finished; native gate is still held.
+    Report first = receiveValue<Report>(targetReportRead); sendValue(rootReports, first);
+    auto old = RetainedImageMemoryFixture::capture(initial.fd(), {service, 0, 0}, target, 0);
+    memoryChecks(old, target, first);
+    pollfd eof{initial.fd(), POLLIN, 0}; assert(poll(&eof, 1, 2000) == 1);
+    char byte; assert(recv(initial.fd(), &byte, 1, MSG_DONTWAIT) == 0);
+    initial = FD(); sendValue(rootReports, '1');
+    Report second = receiveValue<Report>(targetReportRead); sendValue(rootReports, second);
+    assert(RetainedImageMemoryFixture::read(old, first.address, &byte, 1) == -ESRCH);
+    auto current = RetainedImageMemoryFixture::capture(replacement.fd(), {service, 0, 0}, target, 2);
+    memoryChecks(current, target, second);
+    old.reset(); current.reset();
+    sendValue(rootReports, '2');
+    using Protocol = SupervisorStandardProtocol;
+    Protocol::Binding standard{3, target, 42, 2, 2, dserver_exec_startup_admit, 0};
+    auto exchange = [&](Protocol::Binding selected, Protocol::Slots& slots) {
+        Protocol::Request request{}; Protocol::Response response{};
+        okay(Protocol::encode(selected, request), "standard encode");
+        SupervisorTransport::Reply reply; bool sent = false;
+        auto outcome = SupervisorTransport::exchange({}, replacement.fd(), {service, 0, 0},
+            &request, sizeof(request), &response, sizeof(response), 0, pin(target).fd(), reply, sent);
+        if (outcome.stop == NativeWorkStop::Cancelled) return -ECANCELED;
+        if (outcome.stop == NativeWorkStop::TimedOut) return -ETIMEDOUT;
+        if (!outcome.succeeded()) return outcome.error;
+        assert(sent); return Protocol::decode(request, response, slots);
+    };
+    Protocol::Slots admit{}, confirm{};
+    okay(exchange(standard, admit), "standard Admit");
+    const bool failure = !strcmp(testCase, "queued-exec") || !strcmp(testCase, "cancel") || !strcmp(testCase, "resume-fail");
+    if (!strcmp(testCase, "queued-exec")) {
+        sendValue(targetCommandsWrite, 'R');
+        assert(receiveValue<char>(targetReportRead) == 'R');
+        char path[64], bytes[8192];
+        assert(snprintf(path, sizeof(path), "/proc/%d/status", target) > 0);
+        const auto limit = NativeWorkContext::Clock::now() + std::chrono::seconds(5);
+        for (;;) {
+            std::string_view record;
+            okay(NativeProc::readRecord(path, bytes, sizeof(bytes), record), "queued exec status");
+            if (record.find("\nState:\tt") != std::string_view::npos) break;
+            assert(NativeWorkContext::Clock::now() < limit); (void)poll(nullptr, 0, 1);
+        }
+    } else if (!failure) {
+        sendValue(targetCommandsWrite, 'P');
+        assert(receiveValue<char>(targetReportRead) == 'P');
+    }
+    standard.phase = dserver_exec_startup_confirm;
+    const int confirmation = exchange(standard, confirm);
+    if (failure) {
+        bool closedPacketStream = false;
+        if (confirmation == -EPROTO) {
+            // The packet decoder rejects EOF as an incomplete message. Only
+            // a confirmed kernel hangup and empty peek classify it as closure.
+            pollfd closed{replacement.fd(), POLLIN | POLLRDHUP, 0};
+            closedPacketStream = poll(&closed, 1, 0) == 1 && (closed.revents & (POLLRDHUP | POLLHUP)) &&
+                recv(replacement.fd(), &byte, 1, MSG_PEEK | MSG_DONTWAIT) == 0;
+        }
+        const bool terminal = confirmation == -EPIPE || confirmation == -ECONNRESET ||
+            confirmation == -ESRCH || closedPacketStream;
+        if (!terminal) okay(confirmation ? confirmation : -EIO, "terminal Confirm classification");
+        assert(terminal);
+    }
+    else { okay(confirmation, "standard Confirm"); assert(admit == confirm); }
+    replacement = FD(); sendValue(rootReports, failure ? 'F' : 'S');
+    int status;
+    assert(waitpid(target, &status, 0) == target && WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL);
+    _exit(0);
+}
+int main(int argc, char** argv) {
+    if (argc == 2 && !strcmp(argv[1], "--target")) return targetMain();
+    if (geteuid() || NativeImageMemory::nonforcingPolicy()) return 77;
+    assert(argc == 3 || argc == 4); alarm(45);
+    if (argc == 4) testCase = argv[3];
+    assert(!strcmp(testCase, "standards") || !strcmp(testCase, "retry") || !strcmp(testCase, "queued-exec") ||
+        !strcmp(testCase, "cancel") || !strcmp(testCase, "resume-fail"));
+    SupervisorInitialImage::Digest digest{};
+    assert(strlen(argv[2]) == digest.size() * 2);
+    for (size_t i = 0; i < digest.size(); ++i) {
+        unsigned value; auto parsed = std::from_chars(argv[2] + i * 2, argv[2] + i * 2 + 2, value, 16);
+        assert(parsed.ec == std::errc{} && parsed.ptr == argv[2] + i * 2 + 2); digest[i] = static_cast<uint8_t>(value);
+    }
+    FD source(open(argv[1], O_RDONLY | O_NOFOLLOW | O_CLOEXEC));
+    std::optional<SupervisorInitialImage> snapshot;
+    okay(SupervisorInitialImage::prepare(source.fd(), digest, snapshot), "prepare selected initial image");
+    FD image(open("/proc/self/exe", O_PATH | O_CLOEXEC)); assert(image.fd() >= 0);
+    char directory[] = "/tmp/darling-native-session.XXXXXX";
+    assert(mkdtemp(directory) && chmod(directory, 0755) == 0);
+    FD dir(open(directory, O_PATH | O_DIRECTORY | O_CLOEXEC)); assert(dir.fd() >= 0);
+    FD listener; okay(SupervisorEndpoint::listenAt(dir.fd(), 1001, listener), "listen");
+    int start[2], commands[2], reports[2], targetReports[2];
+    for (int* fds : {start, commands, reports, targetReports}) assert(pipe2(fds, O_CLOEXEC) == 0);
+    const pid_t service = getpid();
+    const pid_t caller = fork(); assert(caller >= 0);
+    if (!caller) {
+        // Deliver only the selected snapshot and required child/control ends.
+        // The listener and the private pre-exec release remain service-owned.
+        for (int descriptor : {listener.fd(), dir.fd(), image.fd(), source.fd(), start[1], reports[0]})
+            assert(close(descriptor) == 0);
+        assert(setgroups(0, nullptr) == 0 && setresgid(1001, 1001, 1001) == 0 &&
+            setresuid(1001, 1001, 1001) == 0 && prctl(PR_SET_DUMPABLE, 1) == 0);
+        pid_t server = fork(); assert(server >= 0);
+        if (!server) serverMain(directory, service, snapshot->descriptor(), start[0], commands[0],
+            commands[1], targetReports[0], targetReports[1], reports[1]);
+        assert(syscall(SYS_close_range, 3U, ~0U, 0) == 0);
+        reap(server); _exit(0);
+    }
+    for (int descriptor : {start[0], commands[0], reports[1], targetReports[0], targetReports[1]})
+        assert(close(descriptor) == 0);
+    Launch launch = receiveValue<Launch>(reports[0]);
+    std::optional<ExternalSupervisor> session;
+    std::array<uint8_t, 32> manifest; manifest.fill(7);
+    ExternalSupervisor::MemoryLaunch memory{
+        {1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))},
+        alias(snapshot->descriptor()), mldr_initial_image_validate};
+    okay(ExternalSupervisor::prepareLaunch(manifest, caller, pin(caller).fd(), image.fd(),
+        {launch.server, 1001, 1001}, pin(launch.server), launch.target, pin(launch.target), alias(image.fd()),
+        session, alias(image.fd()), std::optional<ExternalSupervisor::MemoryLaunch>(std::move(memory))), "prepare launch");
+    okay(session->acceptEnrollment(listener.fd()), "accept enrollment");
+    assert(receiveValue<char>(reports[0]) == 'N');
+    std::unique_ptr<Observer> observer;
+    okay(session->prepareMemoryObserver(observer), "prepare observer");
+    sendValue(start[1], 'G');
+    Observer::Generation firstExec, firstHeld;
+    assert(observer->waitExec({}, image.fd(), firstExec).succeeded());
+    okay(observer->resume(firstExec), "resume initial exec");
+    const Report first = receiveValue<Report>(reports[0]);
+    struct stat sealed{}; assert(fstat(snapshot->descriptor(), &sealed) == 0);
+    assert(first.device == sealed.st_dev && first.inode == sealed.st_ino && first.access == O_RDONLY);
+    assert(first.seals == fcntl(snapshot->descriptor(), F_GET_SEALS));
+    assert(observer->hold({}, firstExec, image.fd(), firstHeld).succeeded());
+    SupervisorCaptureBinding binding;
+    int wrongWorker = 0;
+    std::thread other([&] { wrongWorker = session->respondInitialMemory(*observer, firstHeld, binding); }); other.join();
+    assert(wrongWorker == -EPERM);
+    okay(session->respondInitialMemory(*observer, firstHeld, binding), "initial response");
+    assert(binding.initialFor(launch.target) && binding.processIdentity == 42);
+    assert(receiveValue<char>(reports[0]) == '1');
+    sendValue(commands[1], 'E'); okay(observer->resume(firstHeld), "resume to replacement");
+    Observer::Generation secondExec, secondHeld;
+    assert(observer->waitExec({}, image.fd(), secondExec).succeeded());
+    okay(observer->resume(secondExec), "resume replacement exec");
+    const Report second = receiveValue<Report>(reports[0]);
+    assert(second.device == sealed.st_dev && second.inode == sealed.st_ino && second.access == O_RDONLY && second.seals == first.seals);
+    assert(observer->hold({}, secondExec, image.fd(), secondHeld).succeeded());
+    okay(session->respondReplacementMemory(*observer, secondHeld, binding), "replacement response");
+    assert(binding.replacementFor(launch.target, 42) && binding.imageSequence == 2);
+    assert(receiveValue<char>(reports[0]) == '2');
+    okay(observer->resume(secondHeld), "resume before standard exchange");
+    auto resumed = secondHeld;
+    SupervisorStandardProtocol::Binding standard{3, launch.target, 42, 2, 2, dserver_exec_startup_admit, 0};
+    std::thread otherStandards([&] {
+        wrongWorker = session->respondStandardsWithObserver(*observer, resumed, standard,
+            ExternalSupervisor::StandardMode::PreserveExisting);
+    }); otherStandards.join(); assert(wrongWorker == -EPERM);
+    standardsActive = true; failResume = !strcmp(testCase, "resume-fail");
+    NativeWorkContext context([] { return !strcmp(testCase, "cancel") && admitPublished; });
+    const int result = session->respondStandardsWithObserver(*observer, resumed, standard,
+        ExternalSupervisor::StandardMode::PreserveExisting, context);
+    standardsActive = false;
+    if (!strcmp(testCase, "queued-exec")) assert(result == -ESTALE);
+    else if (!strcmp(testCase, "cancel")) assert(result == -ECANCELED);
+    else if (!strcmp(testCase, "resume-fail")) assert(result == -ESRCH && !failResume);
+    else {
+        okay(result, "owned standards"); assert(admitPublished);
+        if (!strcmp(testCase, "retry")) assert(sendAttempts == 3);
+        Observer::Generation finalHold;
+        assert(observer->hold({}, resumed, image.fd(), finalHold).succeeded());
+        okay(observer->resume(finalHold), "resume after standards verification");
+    }
+    const bool failed = result != 0;
+    assert(receiveValue<char>(reports[0]) == (failed ? 'F' : 'S'));
+    assert(observer->retire().succeeded());
+    reap(caller);
+    assert(unlinkat(dir.fd(), SupervisorEndpoint::socketName, 0) == 0 && rmdir(directory) == 0);
+    alarm(0); return 0;
+}

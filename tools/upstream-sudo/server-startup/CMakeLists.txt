@@ -151,6 +151,17 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
         target_include_directories(supervisor-initial-image-test PRIVATE "${OPENSSL_INCLUDE_DIR}")
     endif()
     target_link_libraries(supervisor-initial-image-test PRIVATE initial_macho_source "${OPENSSL_CRYPTO_LIBRARY}")
+    add_executable(native-memory-session-test
+        "${DARLING_CHECKOUT}/tools/upstream-sudo/native-memory-session/test.cpp"
+        "${server_source}/src/retained-image-memory.cpp")
+    target_include_directories(native-memory-session-test PRIVATE "${DARLING_CHECKOUT}/src/startup")
+    target_compile_options(native-memory-session-test PRIVATE -Wall -Wextra -Werror -UNDEBUG -pthread)
+    target_link_options(native-memory-session-test PRIVATE -pthread -Wl,--wrap=sendmsg,--wrap=ptrace)
+    if(NOT OPENSSL_INCLUDE_DIR STREQUAL "/usr/include")
+        target_include_directories(native-memory-session-test PRIVATE "${OPENSSL_INCLUDE_DIR}")
+    endif()
+    target_link_libraries(native-memory-session-test PRIVATE dserver_external_supervisor
+        initial_macho_source "${OPENSSL_CRYPTO_LIBRARY}")
     # Observe only this test executable's completed native deallocations. The
     # production executable and shared Server translation units are unchanged.
     add_library(initial_macho_native_observer STATIC
