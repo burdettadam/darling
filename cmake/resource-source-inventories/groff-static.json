@@ -2,8 +2,8 @@
   "format": 1,
   "kind": "darling-resource-source-inventory",
   "family": "groff-static",
-  "source_repository": "https://github.com/darlinghq/darling-groff.git",
-  "source_commit": "10dd5a6be4915a99065bc15dfc6b6b1e9e1a2714",
+  "source_repository": "https://github.com/burdettadam/darling-groff.git",
+  "source_commit": "0640d4392aac388e062abc11528a32c25f9ae8be",
   "policy": {
     "directory": {
       "uid": 0,
@@ -3134,9 +3134,9 @@
       "path": "CMakeLists.txt",
       "type": "file",
       "git_mode": "100644",
-      "git_blob": "222c6c2a84bdca3db5e6d2079d81e45041d971e8",
-      "sha256": "b2328d57cbb35fbcce3e61ead00275420bba11943df561f36f186631b558cd40",
-      "size": 2301
+      "git_blob": "001f17132287d1ccc69f707d39deb8a5d508e32a",
+      "sha256": "6fc37b276216306d5adfc7861b248229423c8987600ac4ed0015ce137e98ca38",
+      "size": 2861
     },
     {
       "path": "groff/COPYING",

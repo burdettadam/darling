@@ -39,7 +39,7 @@ FAMILIES = {
                      ('darling/assets/locale',)),
     'curl-manuals': ('https://github.com/darlinghq/darling-curl.git',
                      ('curl/docs/libcurl',)),
-    'groff-static': ('https://github.com/darlinghq/darling-groff.git',
+    'groff-static': ('https://github.com/burdettadam/darling-groff.git',
                      ('gen/usr',)),
     'file-magic': ('https://github.com/darlinghq/darling-file.git',
                    ('file/magic/Magdir',)),
