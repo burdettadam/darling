@@ -65,10 +65,12 @@ database, password or supplementary membership. The parser appears at
 The caller drops to 503/504 before `execve`. The observer waits for the
 new signed image and an idle Server snapshot with the same six IDs, empty
 groups and sticky taint. It then sends fixed input and EOF to
-`visudo -c -f -`. The valid input includes `/etc/parser-check` through the
-existing `/etc` link and references the alias declared there. This file
-is outside the policy and its include directory. The observer requires
-the exact success lines for stdin and the included file, unchanged startup
+`visudo -c -f -`. The valid input uses `@include /etc/parser-check` and
+`@includedir /etc/parser.d` through the existing `/etc` link. It references
+aliases from both inputs. The directory contains a command alias file and
+a malformed hidden draft that must be ignored. Both fixtures are outside
+the active policy and its include directory. The observer requires
+the exact success lines for stdin and both included files, unchanged startup
 stderr, exit zero, both pipe EOFs and the existing retirement checks.
 The malformed input must separately exit one with the exact syntax error.
 Before exec the dropped caller checks both /etc and /private/etc names for

@@ -643,15 +643,16 @@ class PayloadControls(unittest.TestCase):
     def test_visudo_parser_requires_exact_output_and_observed_user(self):
         binding, result = self.user_result(parser=True)
         self.assert_previous_startup_coverage_rejected(result, binding)
-        for case in ('ordinary', 'stdout', 'stdin-only', 'saved', 'missing', 'failed', 'stderr', 'input'):
+        for case in ('ordinary', 'stdout', 'stdin-only', 'missing-directory-entry',
+                     'saved', 'missing', 'failed', 'stderr', 'input'):
             changed = copy.deepcopy(result)
             row = changed['cases'][-1]
             if case == 'ordinary':
                 row['replacement_output'] = list(c.USER_EXEC_OUTPUT)
             elif case == 'stdout':
                 row['replacement_output'][-1] = 'stdin: parse error'
-            elif case == 'stdin-only':
-                row['replacement_output'].pop()
+            elif case in ('stdin-only', 'missing-directory-entry'):
+                del row['replacement_output'][2 if case == 'stdin-only' else 3:]
                 raw = ('\n'.join(row['replacement_output']) + '\n').encode()
                 row['native']['startup_streams'].update(stdout_bytes=len(raw), stdout_sha256=c.reference(raw)['sha256'])
             elif case == 'saved':

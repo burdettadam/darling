@@ -126,6 +126,8 @@ class AuthoredPolicy(unittest.TestCase):
             self.assertNotIn('private/etc/master.passwd', expected)
             for path, raw in (
                     ('private/etc/parser-check', b'User_Alias BUILDERS = guest\n'),
+                    ('private/etc/parser.d/commands', b'Cmnd_Alias CHECK_ID = /usr/bin/id\n'),
+                    ('private/etc/parser.d/.draft', b'root ALL=(ALL\n'),
                     ('private/etc/passwd', b'guest:*:503:504:Guest User:/Users/guest:/bin/zsh\n'),
                     ('private/etc/group', b'guest:*:504:guest\n')):
                 self.assertEqual(contents[path], raw)
@@ -141,6 +143,7 @@ class AuthoredPolicy(unittest.TestCase):
         _, program, view = fixture.authored(b'task', 'a', **version)
         self.assertNotIn('usr/sbin/visudo', view)
         self.assertNotIn('private/etc/parser-check', view)
+        self.assertNotIn('private/etc/parser.d', view)
         self.assertNotIn('bin/replacement', view)
         self.assertEqual(program['usr/bin/sudo'], image)
         for bad in ({api.SYSTEM_LIBRARY: b'library'}, dict(images, extra=b'unexpected')):

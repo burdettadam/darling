@@ -79,11 +79,13 @@ constexpr const char* payload = "/opt/initial-macho";
 constexpr const char* streamInput = "Darling startup input\n";
 constexpr const char* streamError = "MACH_STARTUP_STDERR\n";
 constexpr const char parserInput[] = "@include /etc/parser-check\n"
+    "@includedir /etc/parser.d\n"
     "root ALL=(ALL) /usr/bin/true\n"
-    "BUILDERS ALL=(guest) /usr/bin/id\n";
+    "BUILDERS ALL=(guest) CHECK_ID\n";
 constexpr const char invalidParserInput[] = "root ALL=(ALL\n";
 constexpr const char parserError[] = "stdin:1:14: syntax error\nroot ALL=(ALL\n             ^\n";
-constexpr const char parserOutput[] = "stdin: parsed OK\n/etc/parser-check: parsed OK\n";
+constexpr const char parserOutput[] = "stdin: parsed OK\n/etc/parser-check: parsed OK\n"
+    "/etc/parser.d/commands: parsed OK\n";
 constexpr const char* userExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1\n";
 constexpr const char* versionExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5 non_setid=1 policy_bundle=1 pam_service=1 stat_abis=2 hardlinks=1\n";
 constexpr const char* versionError = "sudo: /usr/bin/sudo must be owned by uid 0 and have the setuid bit set\n";

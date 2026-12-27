@@ -195,6 +195,12 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         # Inert alias outside the active policy and its include directory.
         extras.append(([shared.spec.entry('private/etc/parser-check', 'file', 0, 0, '0644')],
                        b'User_Alias BUILDERS = guest\n'))
+        extras.append(([shared.spec.entry('private/etc/parser.d', 'directory', 0, 0, '0755'),
+                        shared.spec.entry('private/etc/parser.d/commands', 'file', 0, 0, '0644')],
+                       b'Cmnd_Alias CHECK_ID = /usr/bin/id\n'))
+        # A hidden editor file must never reach the parser.
+        extras.append(([shared.spec.entry('private/etc/parser.d/.draft', 'file', 0, 0, '0644')],
+                       b'root ALL=(ALL\n'))
     for installed in (installed_library, installed_config, installed_policy, *extras):
         if installed is None:
             continue
