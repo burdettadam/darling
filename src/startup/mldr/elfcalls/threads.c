@@ -27,7 +27,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <signal.h>
 #include <unistd.h>
 #include <sys/syscall.h>
-#include <setjmp.h>
+#include <ucontext.h>
 #include <sys/syscall.h>
 #include <sys/socket.h>
 #include <stdio.h>
@@ -67,7 +67,7 @@ extern int __dserver_main_thread_socket_fd;
 // The point of this file is build macOS threads on top of native libc's threads,
 // otherwise it would not be possible to make native calls from these threads.
 
-static __thread jmp_buf t_jmpbuf;
+static __thread ucontext_t* volatile t_host_context;
 static __thread void* t_freeaddr;
 static __thread size_t t_freesize;
 static __thread int t_server_socket = -1;
@@ -387,7 +387,14 @@ static void* darling_thread_entry(void* p)
 
 	__atomic_store_n(&in_args->pth, NULL, __ATOMIC_RELEASE);
 
-	if (setjmp(t_jmpbuf))
+	// The Darwin stack is a separate mapping and may lie above the native
+	// pthread stack. Return through a saved host context, not a longjmp
+	// across unrelated stacks. The context lives on the suspended host stack.
+	ucontext_t host_context;
+	t_host_context = &host_context;
+	if (getcontext(&host_context) != 0)
+		abort();
+	if (!t_host_context)
 	{
 		// Terminate the Linux thread.
 #if DARLING_EMU_GUEST_ARM64
@@ -548,9 +555,14 @@ int __darling_thread_terminate(void* stackaddr,
 	t_freeaddr = stackaddr;
 	t_freesize = freesize;
 
-	longjmp(t_jmpbuf, 1);
-
-	__builtin_unreachable();
+	ucontext_t* host = t_host_context;
+	if (!host)
+		abort();
+	t_host_context = NULL;
+	// Restoring the entry mask would deliver guest signals after checkout.
+	host->uc_sigmask = all;
+	setcontext(host);
+	abort();
 }
 
 extern void* __mldr_main_stack_top;

@@ -339,6 +339,7 @@ def main():
                    '-pthread', '-I' + str(work), '-I' + str(staged), '-I' + str(server / 'include'),
                    '-DMLDR_EXPLICIT_SLICE=' + ('1' if 'load64(int fd, off_t' in source else '0'),
                    '-DMLDR_HAS_PROTOCOL=' + ('1' if checkin else '0'),
+                   '-DMLDR_HOST_CONTEXT=' + ('1' if 't_host_context' in threads else '0'),
                    '-DMLDR_HAS_STARTUP_PROTOCOL=' + ('1' if startup_protocol else '0'),
                    '-DMLDR_HAS_STARTUP_DIAGNOSTICS=' + ('1' if startup_diagnostics else '0'),
                    '-DMLDR_HAS_EXEC_GUARD=' + ('1' if exec_guard else '0'),

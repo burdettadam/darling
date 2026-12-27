@@ -6,6 +6,7 @@
 #include <poll.h>
 #include <pthread.h>
 #include <setjmp.h>
+#include <ucontext.h>
 #include <signal.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -318,9 +319,13 @@ static _Noreturn void start_thread(struct load_results* lr) {
 #undef exit
 #undef main
 
-// Actual native thread teardown body: stand-ins preserve its longjmp route,
+// Actual native thread teardown body: stand-ins preserve its exit route,
 // while the real generated declarations check the appended Checkout outputs.
+#if MLDR_HOST_CONTEXT
+static __thread ucontext_t* volatile t_host_context;
+#else
 static __thread jmp_buf t_jmpbuf;
+#endif
 static __thread int t_server_socket = -1;
 static __thread void* t_freeaddr;
 static __thread size_t t_freesize;
@@ -668,12 +673,35 @@ static void image_carrier_controls(void) {
 #endif
 }
 
+#if MLDR_HOST_CONTEXT
+static void terminate_on_guest_stack(void) {
+    __darling_thread_terminate((void*)42, 123, 0);
+    abort();
+}
+#endif
+
 static void termination_controls(void) {
     for (volatile int explicit = 0; explicit < 2; ++explicit) {
         for (volatile int failing = 0; failing < 2; ++failing) {
             arguments_ok = true; checkout_calls = explicit_checkout_calls = 0;
             checkout_error = failing ? -EIO : 0; t_server_socket = explicit ? 51 : -1;
+#if MLDR_HOST_CONTEXT
+            sigset_t before, after;
+            static unsigned char guest_stack[128 * 1024];
+            ucontext_t host, guest;
+            require(!pthread_sigmask(SIG_SETMASK, NULL, &before), "read test thread mask");
+            require(getcontext(&guest) == 0, "initialize test guest context");
+            guest.uc_stack = (stack_t){.ss_sp = guest_stack, .ss_size = sizeof(guest_stack)};
+            guest.uc_link = NULL;
+            makecontext(&guest, terminate_on_guest_stack, 0);
+            t_host_context = &host;
+            require(swapcontext(&host, &guest) == 0, "return from a distinct guest stack");
+            require(!pthread_sigmask(SIG_SETMASK, &before, &after), "restore test thread mask");
+            CHECK(!t_host_context && sigismember(&after, SIGUSR1) == 1,
+                  "thread checkout consumes the host context and leaves signals blocked");
+#else
             if (!setjmp(t_jmpbuf)) __darling_thread_terminate((void*)42, 123, 0);
+#endif
             CHECK(arguments_ok && checkout_calls == (unsigned)!explicit && explicit_checkout_calls == (unsigned)explicit &&
                   t_freeaddr == (void*)42 && t_freesize == 123,
                   "native thread teardown supplies null exec outputs and preserves its exit route");
