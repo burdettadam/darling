@@ -115,7 +115,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
                               env=environment, text=True, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT, timeout=25)
 
-    def install(self, project, component=None, *, staged=True):
+    def install(self, project, component=None, *, staged=True, strip=False):
         self.installs += 1
         environment = dict(os.environ)
         environment.pop('DESTDIR', None)
@@ -125,6 +125,8 @@ class GuestMetadataDeclarations(unittest.TestCase):
             environment['DESTDIR'] = str(stage)
             destination = stage / project.prefix.relative_to('/')
         arguments = [CMAKE]
+        if strip:
+            arguments.append('-DCMAKE_INSTALL_DO_STRIP=1')
         if component is not None:
             arguments.append('-DCOMPONENT=' + component)
         arguments += ['-P', project.build / 'cmake_install.cmake']
@@ -259,13 +261,17 @@ class GuestMetadataDeclarations(unittest.TestCase):
         self.assertEqual(entries['dev']['target'], '/Volumes/SystemRoot/dev')
         self.assertFalse((self.install(project, 'core_native') / 'share/darling/guest-metadata').exists())
 
+    def native_loader_install(self):
+        source = (ROOT / 'src/startup/mldr/CMakeLists.txt').read_text()
+        self.assertNotIn('mldr32', source)
+        start = source.index('foreach(mldr_dir IN ITEMS')
+        return source[start:source.index('\nconfigure_file(', start)]
+
     def ancestor_composition(self):
         # Use the real base/tools/loader install and declaration bodies. Only
         # compilation/linking is replaced by tiny native C executables; none is
         # a guest qualification artifact or executed by this control.
-        source = (ROOT / 'src/startup/mldr/CMakeLists.txt').read_text()
-        start = source.index('install(TARGETS mldr DESTINATION')
-        native_loader = source[start:source.index('\nconfigure_file(', start)]
+        native_loader = self.native_loader_install()
         return (self.core_layout() + self.program_prelude()
                 + 'file(MAKE_DIRECTORY "${CMAKE_SOURCE_DIR}/cmake")\n'
                 'configure_file(' + literal(ROOT / 'cmake/darling_sudo_provider.cmake')
@@ -606,10 +612,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
         self.assertFalse((self.install(project, 'core_native') / 'share/darling/guest-metadata').exists())
 
     def test_actual_native_loader_install_blocks_keep_native_component_without_obsolete_32bit_output(self):
-        source = (ROOT / 'src/startup/mldr/CMakeLists.txt').read_text()
-        start = source.index('install(TARGETS mldr DESTINATION')
-        native_loader = source[start:source.index('\nconfigure_file(', start)]
-        self.assertNotIn('mldr32', source)
+        native_loader = self.native_loader_install()
         for enabled in (False, True):
             with self.subTest(enabled=enabled):
                 body = (self.program_prelude()
@@ -622,6 +625,11 @@ class GuestMetadataDeclarations(unittest.TestCase):
                 entries = self.assert_declared_objects(destination, 'core_native')
                 expected = {'bin/mldr', 'usr/libexec/darling/mldr'}
                 self.assertEqual(set(entries), expected)
+                stripped = self.install(project, 'core_native', strip=True)
+                for prefix in (destination, stripped):
+                    runtime = prefix / 'libexec/darling'
+                    self.assertEqual((runtime / 'bin/mldr').read_bytes(),
+                                     (runtime / 'usr/libexec/darling/mldr').read_bytes())
                 for path in ('bin/mldr32', 'usr/libexec/darling/mldr32'):
                     self.assertFalse((destination / 'libexec/darling' / path).exists())
                 for path, entry in entries.items():

@@ -186,10 +186,11 @@ else()
 	target_link_libraries(mldr PRIVATE -lrt -ldl mldr_dserver_rpc -lm)
 endif()
 
-install(TARGETS mldr DESTINATION libexec/darling/usr/libexec/darling)
-install(PROGRAMS $<TARGET_FILE:mldr> DESTINATION libexec/darling/bin)
-darling_declare_guest_metadata(PATH usr/libexec/darling/mldr TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)
-darling_declare_guest_metadata(PATH bin/mldr TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)
+# Both copies must receive the same install-time transformations, including --strip.
+foreach(mldr_dir IN ITEMS usr/libexec/darling bin)
+	install(TARGETS mldr DESTINATION libexec/darling/${mldr_dir})
+	darling_declare_guest_metadata(PATH ${mldr_dir}/mldr TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)
+endforeach()
 
 configure_file(darling.conf.in darling.conf @ONLY)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/darling.conf" DESTINATION lib/binfmt.d)
