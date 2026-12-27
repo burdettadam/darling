@@ -511,6 +511,7 @@ class CandidateArchives(unittest.TestCase):
         self.original_path.write_text(json.dumps(self.original, sort_keys=True) + '\n')
         self.original_digest = artifacts.digest(self.original_path)
         self.selected['runtime_receipt_sha256'] = self.original_digest
+        self.selected['runtime_dependencies'] = {'libexec/darling/usr/lib/dyld': files['libexec/darling/usr/lib/dyld']}
         self.selection.write_text(json.dumps(self.selected))
         entries = []
         for name, item in self.selected['files'].items():
@@ -595,6 +596,28 @@ class CandidateArchives(unittest.TestCase):
                         'native_dependency_resolution_qualified'):
                 if key in value:
                     self.assertFalse(value[key], key)
+
+    def test_delivery_dependency_must_be_in_cli_closure_and_changes_are_recorded(self):
+        name = 'libexec/darling/usr/lib/pam/pam_opendirectory.so.2'
+        self.selected['runtime_dependencies'][name] = '1' * 64
+        self.payload('darling-gui', 'usr/' + name, b'excluded', 0o644)
+        self.rebuild('darling-gui')
+        with self.assertRaisesRegex(ValueError, 'Missing packaged runtime'):
+            self.inspect()
+        self.payload('darling-core', 'usr/' + name, b'rebuilt', 0o644)
+        self.rebuild('darling-core')
+        projection = self.inspect()['runtime_projection']
+        self.assertEqual(projection['differing_paths'], [name])
+        self.assertEqual(projection['files'][name]['package'], 'darling-core')
+        self.assertEqual(projection['files'][name]['system_inventory_sha256'],
+                         self.selected['system_inventory_sha256'])
+        self.assertNotIn(name, self.original['runtime']['files'])
+        self.assertFalse(projection['runtime_qualified'])
+
+    def test_delivery_dependency_cannot_override_runtime_receipt(self):
+        self.selected['runtime_dependencies']['libexec/darling/usr/lib/dyld'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'conflicting delivery dependency'):
+            self.inspect()
 
     def test_rebuilt_native_and_guest_bytes_are_separate_unqualified_expectations(self):
         before = self.original_path.read_bytes()

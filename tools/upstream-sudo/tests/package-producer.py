@@ -45,13 +45,18 @@ class Producer(unittest.TestCase):
         state = self.stage / 'var/db/sudo'
         state.mkdir(parents=True)
         state.chmod(0o700)
-        inventory = {'files': delivery.inventory(self.stage)}
+        inventory = {'files': delivery.inventory(self.stage),
+                     'dependencies': {'/usr/bin/sudo': {'source': 'stage'},
+                                      '/usr/lib/pam/example.so': {'source': 'runtime', 'sha256': '1' * 64}},
+                     'startup_dependencies': {'/usr/lib/dyld': {'source': 'runtime', 'sha256': '2' * 64}}}
         self.qualify = mock.patch.object(producer, 'qualified_inventory',
                                          return_value=(inventory, 'a' * 64, 'b' * 64))
         self.qualify.start()
         self.addCleanup(self.qualify.stop)
         self.arguments = (self.work, self.source, self.source, 'd' * 40, 'fixture:1')
         self.selected = producer.selection(*self.arguments)
+        self.assertEqual(self.selected['runtime_dependencies'], {
+            'libexec/darling/usr/lib/pam/example.so': '1' * 64, 'libexec/darling/usr/lib/dyld': '2' * 64})
         self.receipt = self.root / 'selection.json'
         self.receipt.write_text(json.dumps(self.selected))
 

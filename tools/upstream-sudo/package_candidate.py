@@ -235,6 +235,13 @@ def inspect(selected, archives, original, original_digest):
             any(not re.fullmatch('[a-f0-9]{64}', value) for value in original_files.values())):
         raise ValueError('Original receipt omits or invalidates required runtime files')
     manifest.check_loaders(original_files)
+    # The system phase also resolves dynamically selected modules and their
+    # imports. Preserve the original receipt and reject conflicting observations.
+    expected_files = original_files.copy()
+    for path, digest in selected['runtime_dependencies'].items():
+        if (not path.startswith('libexec/darling/') or not re.fullmatch('[a-f0-9]{64}', digest)
+                or expected_files.setdefault(path, digest) != digest):
+            raise ValueError('Invalid or conflicting delivery dependency: ' + path)
     if ('darling-core-native' not in packages or
             packages['darling-core-native']['control']['architecture'] != 'amd64'):
         raise ValueError('The actual amd64 darling-core-native archive is required')
@@ -257,7 +264,7 @@ def inspect(selected, archives, original, original_digest):
            if name != 'darling-core-native'):
         raise ValueError('The guest CLI closure must use architecture-all component packages')
     files, changed = {}, []
-    for relative, original_hash in sorted(original_files.items()):
+    for relative, original_hash in sorted(expected_files.items()):
         if (not relative or relative.startswith('/') or
                 any(part in ('', '.', '..') for part in relative.split('/'))):
             raise ValueError('Invalid original runtime receipt path')
@@ -270,6 +277,8 @@ def inspect(selected, archives, original, original_digest):
                 raise ValueError('Native runtime owner or executable/set-ID mode differs: ' + path)
             value['native_elf'] = native_elf(value['file'])
         value.update(original_sha256=original_hash, matches_original=value['file']['sha256'] == original_hash)
+        if relative not in original_files:
+            value['system_inventory_sha256'] = selected['system_inventory_sha256']
         if not value['matches_original']:
             changed.append(relative)
         files[relative] = value

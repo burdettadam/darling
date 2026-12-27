@@ -112,6 +112,22 @@ def package_path(name):
     return str(PurePosixPath('usr/libexec/darling') / delivery.cli_path(name))
 
 
+def runtime_dependencies(inventory):
+    """Keep requested guest paths so archive resolution checks links as well as targets."""
+    result = {}
+    for group in ('dependencies', 'startup_dependencies'):
+        for name, item in inventory[group].items():
+            if item['source'] == 'stage' and group == 'dependencies':
+                continue  # Already bound by the selected sudo payload.
+            path = PurePosixPath(name)
+            if (item['source'] != 'runtime' or path.root != '/' or not path.name or
+                    '..' in path.parts or str(path) != name):
+                raise ValueError('Invalid runtime dependency: ' + name)
+            if result.setdefault('libexec/darling' + name, item['sha256']) != item['sha256']:
+                raise ValueError('Conflicting runtime dependency: ' + name)
+    return result
+
+
 def selection(work, checkout, source, source_sha, run_id):
     inventory, checksum, runtime_checksum = qualified_inventory(work, checkout, source, source_sha, run_id)
     files = inventory['files']
@@ -129,6 +145,7 @@ def selection(work, checkout, source, source_sha, run_id):
             'work': str(work), 'verified_checkout': str(checkout), 'source': str(source),
             'source_sha': source_sha, 'run_id': run_id,
             'system_inventory_sha256': checksum, 'runtime_receipt_sha256': runtime_checksum,
+            'runtime_dependencies': runtime_dependencies(inventory),
             'stage': str(work / 'sudo-system-stage'), 'files': files,
             'destinations': paths, 'conffiles': sorted(configurations)}
 
