@@ -6,6 +6,8 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -60,6 +62,22 @@ class Coverage(unittest.TestCase):
     def inspect(self, plan=True):
         return coverage.inspect(self.prefix, self.plan_path if plan else None,
                                 owner=(os.getuid(), os.getgid()))
+
+    @unittest.skipUnless(os.getuid() and os.getgid(), 'requires an ordinary installation owner')
+    def test_ordinary_prefix_is_explicit_and_advisory(self):
+        self.write_catalog()
+        command = [sys.executable, '-IB', SOURCE, '--prefix', self.prefix, '--plan', self.plan_path]
+        default = subprocess.run(command, stdout=subprocess.PIPE)
+        self.assertEqual(default.returncode, 2)
+        self.assertEqual(json.loads(default.stdout)['status'], 'unavailable')
+        command.append('--ordinary-prefix')
+        report = json.loads(subprocess.check_output(command))
+        self.assertTrue(report['development_untrusted'])
+        self.assertEqual(self.inspect(), {k: v for k, v in report.items() if k != 'development_untrusted'})
+        (self.tree / 'unlisted').touch()
+        changed = subprocess.run(command, stdout=subprocess.PIPE)
+        self.assertEqual(changed.returncode, 2)
+        self.assertEqual(json.loads(changed.stdout)['graph']['unlisted_physical']['count'], 1)
 
     def test_complete_graph_is_not_publication_or_runtime_authority(self):
         self.write_catalog()

@@ -219,13 +219,21 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--prefix', type=Path, required=True)
     cli.add_argument('--plan', type=Path)
+    cli.add_argument('--ordinary-prefix', action='store_true',
+                     help='inspect a private install owned by the current non-root user and group')
     args = cli.parse_args()
     try:
-        report = inspect(args.prefix, args.plan)
+        if args.ordinary_prefix:
+            projection = load('coverage_projection', HERE.with_name('verify-image-projection.py'))
+            report = inspect(args.prefix, args.plan, owner=projection.ordinary_owner())
+        else:
+            report = inspect(args.prefix, args.plan)
     except (OSError, ValueError) as error:
         report = {'format': 1, 'kind': 'cli-image-coverage-diagnostic', 'status': 'unavailable',
                   'problem': str(error), 'payload_bytes_verified': False,
                   'generation_published': False, 'runtime_admitted': False}
+    if args.ordinary_prefix:
+        report['development_untrusted'] = True
     print(json.dumps(report, sort_keys=True))
     # Coverage is advisory evidence. The full publication/admission gates are
     # separate and must never be inferred from this command's exit status.
