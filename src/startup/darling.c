@@ -625,6 +625,9 @@ int main(int argc, char ** argv)
 	}
 
 	// If prefix's init is not running, start it up
+	static const char initExitedMessage[] = "Container init exited before shellspawn started. Run 'darling shutdown' before retrying.";
+	char socketPath[4096 + sizeof(SHELLSPAWN_SOCKPATH)];
+	snprintf(socketPath, sizeof(socketPath), "%s" SHELLSPAWN_SOCKPATH, prefix);
 	if (pidInit == 0)
 	{
 		pid_t liveServer = 0;
@@ -660,10 +663,6 @@ int main(int argc, char ** argv)
 			return 1;
 		}
 
-		char socketPath[4096];
-		
-		snprintf(socketPath, sizeof(socketPath), "%s"  SHELLSPAWN_SOCKPATH, prefix);
-		
 		// A stale socket in the user's prefix; remove it as the user, so that a
 		// prefix path changed under us cannot make root remove anything else.
 		useInvokingIds();
@@ -696,7 +695,7 @@ int main(int argc, char ** argv)
 		if (waited != LAUNCHER_SOCKET_READY)
 		{
 			fprintf(stderr, "%s\n", waited == LAUNCHER_SOCKET_INIT_EXITED
-				? "Container init exited before shellspawn started. Run 'darling shutdown' before retrying."
+				? initExitedMessage
 				: "Timed out waiting for shellspawn in container");
 			return 1;
 		}
@@ -734,6 +733,15 @@ int main(int argc, char ** argv)
 	// namespace, whose files are not the host's: not even the C library loading
 	// a name service module.
 	dropPrivileges();
+
+	// On retry the server may still be alive with an unreaped init. It
+	// belongs to another launcher, so waitpid cannot diagnose this case.
+	if (g_mode == LAUNCHER_MODE_NONROOT && access(socketPath, F_OK) < 0
+		&& errno == ENOENT && launcherNonRootInitExited(pidInit))
+	{
+		fprintf(stderr, "%s\n", initExitedMessage);
+		return 1;
+	}
 
 	if (!resolveProgramArgument(argc, argv))
 		return 1;

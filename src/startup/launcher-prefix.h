@@ -75,6 +75,10 @@ int launcherConnectUnixSocket(const struct sockaddr_un* addr, unsigned int waitM
 
 int launcherOpenProcessHandle(pid_t pid);
 
+// Only a failure hint for a NonRoot server without a shellspawn socket.
+// False also covers an unknown child state. Never use this to replace a server.
+bool launcherNonRootInitExited(pid_t server);
+
 enum launcher_socket_wait
 {
 	LAUNCHER_SOCKET_READY,

@@ -163,7 +163,7 @@ int launcherOpenProcessHandle(pid_t pid)
 // assembling the prefix. An unreaped loader can remain its only child.
 // This observation can only end a wait in failure. If procfs or pidfds
 // are unavailable, keep the ordinary socket and server checks.
-static bool initExited(pid_t server)
+bool launcherNonRootInitExited(pid_t server)
 {
 	char path[80];
 	snprintf(path, sizeof(path), "/proc/%d/task/%d/children", server, server);
@@ -202,7 +202,7 @@ enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t se
 			return LAUNCHER_SOCKET_SERVER_EXITED;
 		if (reaped < 0)
 			return LAUNCHER_SOCKET_WAIT_FAILED;
-		if (watchInit && waited % 500 == 0 && initExited(server))
+		if (watchInit && waited % 500 == 0 && launcherNonRootInitExited(server))
 			return LAUNCHER_SOCKET_INIT_EXITED;
 		if (waited >= waitMs)
 			return LAUNCHER_SOCKET_TIMED_OUT;

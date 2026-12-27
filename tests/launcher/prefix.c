@@ -327,7 +327,19 @@ static void test_wait_for_server_socket(void)
 		CHECK(launcherWaitForServerSocket(path, child, 200, &status, false) == LAUNCHER_SOCKET_TIMED_OUT);
 		int handle = launcherOpenProcessHandle(child);
 		if (handle >= 0 && access("/proc/thread-self/children", R_OK) == 0)
+		{
 			CHECK(launcherWaitForServerSocket(path, child, 3000, &status, true) == LAUNCHER_SOCKET_INIT_EXITED);
+			// A sibling launcher retrying the command cannot waitpid this server.
+			pid_t retry = fork();
+			CHECK(retry >= 0);
+			if (retry == 0)
+				_exit(launcherNonRootInitExited(child) ? 0 : 1);
+			if (retry > 0)
+			{
+				CHECK(waitpid(retry, &status, 0) == retry);
+				CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 0);
+			}
+		}
 		else
 			CHECK(launcherWaitForServerSocket(path, child, 200, &status, true) == LAUNCHER_SOCKET_TIMED_OUT);
 		if (handle >= 0)
