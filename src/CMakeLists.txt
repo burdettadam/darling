@@ -81,6 +81,27 @@ execute_process(
 	OUTPUT_STRIP_TRAILING_WHITESPACE
 )
 
+# A cached build must report the revision it actually built. HEAD is local
+# to each worktree, while branch refs may live in the shared Git directory.
+if(GIT_COMMIT_HASH)
+	set(_revision_files HEAD)
+	if(NOT GIT_BRANCH STREQUAL "HEAD")
+		list(APPEND _revision_files "refs/heads/${GIT_BRANCH}" packed-refs)
+	endif()
+	foreach(_ref IN LISTS _revision_files)
+		execute_process(
+			COMMAND git rev-parse --git-path "${_ref}"
+			WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+			OUTPUT_VARIABLE _path
+			OUTPUT_STRIP_TRAILING_WHITESPACE
+		)
+		get_filename_component(_path "${_path}" ABSOLUTE BASE_DIR "${CMAKE_SOURCE_DIR}")
+		# Packing or updating a branch can remove or create its loose ref.
+		file(GLOB _existing CONFIGURE_DEPENDS "${_path}")
+		set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${_existing})
+	endforeach()
+endif()
+
 configure_file(include/darling-config.h.in include/darling-config.h)
 include_directories("${CMAKE_CURRENT_BINARY_DIR}/include")
 include_directories("${CMAKE_CURRENT_SOURCE_DIR}/include")
