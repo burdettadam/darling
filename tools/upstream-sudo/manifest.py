@@ -45,6 +45,7 @@ GUEST_DYLIBS = (
     '/usr/lib/system/libsystem_blocks.dylib',
     '/usr/lib/system/libsystem_c.dylib',
     '/usr/lib/system/libsystem_configuration.dylib',
+    '/usr/lib/system/libsystem_containermanager.dylib',
     '/usr/lib/system/libsystem_coreservices.dylib',
     '/usr/lib/system/libsystem_coretls.dylib',
     '/usr/lib/system/libsystem_darwin.dylib',

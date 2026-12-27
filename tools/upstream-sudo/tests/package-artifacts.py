@@ -494,6 +494,9 @@ class CandidateArchives(unittest.TestCase):
                 data = fixtures.image(*producer.manifest.STARTUP_LIBRARIES[relative.removeprefix('libexec/darling')])
             elif relative.endswith('/usr/lib/dyld'):
                 data = fixtures.image(kind=7)
+            elif relative == 'libexec/darling/usr/lib/libSystem.B.dylib':
+                data = fixtures.image('/usr/lib/system/libsystem_containermanager.dylib',
+                                      kind=6, install_name='/usr/lib/libSystem.B.dylib')
             else:
                 data = fixtures.image(kind=6, install_name=relative.removeprefix('libexec/darling'))
             mode = candidate.NATIVE_FILES.get(path, 0o755 if command else 0o644)
@@ -968,7 +971,8 @@ class CandidateArchives(unittest.TestCase):
         self.assertEqual(load.call_count, 2)
         self.assertEqual(receipt['candidate_set']['runtime_projection']['original_receipt_sha256'], self.original_digest)
         images = receipt['candidate_set']['runtime_projection']['guest_images']
-        self.assertEqual(len(images), 59)
+        self.assertEqual(len(images), 60)
+        self.assertIn('/usr/lib/system/libsystem_containermanager.dylib', images)
         self.assertIn('/usr/lib/libicucore.A.dylib', images)
         self.assertEqual(images['/bin/launchctl']['loads'], sorted([
             '/usr/lib/system/libxpc.dylib', '/usr/lib/libedit.3.dylib', '/usr/lib/libSystem.B.dylib',
