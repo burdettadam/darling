@@ -192,8 +192,9 @@ enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t se
 
 	for (;;)
 	{
-		if (faccessat(AT_FDCWD, path, F_OK, AT_EACCESS) == 0)
-			return LAUNCHER_SOCKET_READY;
+		// A socket path can outlive its server. Check the child after the
+		// lookup so an exit during the lookup also takes precedence.
+		bool present = faccessat(AT_FDCWD, path, F_OK, AT_EACCESS) == 0;
 		pid_t reaped;
 		do
 			reaped = waitpid(server, status, WNOHANG);
@@ -202,6 +203,8 @@ enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t se
 			return LAUNCHER_SOCKET_SERVER_EXITED;
 		if (reaped < 0)
 			return LAUNCHER_SOCKET_WAIT_FAILED;
+		if (present)
+			return LAUNCHER_SOCKET_READY;
 		if (watchInit && waited % 500 == 0 && launcherNonRootInitExited(server))
 			return LAUNCHER_SOCKET_INIT_EXITED;
 		if (waited >= waitMs)

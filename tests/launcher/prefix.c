@@ -271,6 +271,26 @@ static void test_wait_for_server_socket(void)
 	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 3);
 	CHECK(elapsedMs(&start) < 5000);
 
+	// A server can exit after binding the socket but before the next poll.
+	// Leave the exit status for the launcher, just like a failed startup.
+	child = fork();
+	CHECK(child >= 0);
+	if (child == 0)
+	{
+		struct sockaddr_un addr = { .sun_family = AF_UNIX };
+		strcpy(addr.sun_path, path);
+		int fd = socket(AF_UNIX, SOCK_STREAM, 0);
+		if (fd < 0 || bind(fd, (struct sockaddr*) &addr, sizeof(addr)) != 0)
+			_exit(1);
+		_exit(75);
+	}
+	siginfo_t info;
+	CHECK(waitid(P_PID, child, &info, WEXITED | WNOWAIT) == 0);
+	CHECK(access(path, F_OK) == 0);
+	CHECK(launcherWaitForServerSocket(path, child, 20000, &status, false) == LAUNCHER_SOCKET_SERVER_EXITED);
+	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 75);
+	CHECK(unlink(path) == 0);
+
 	// The server is killed by a signal.
 	child = fork();
 	CHECK(child >= 0);
