@@ -39,6 +39,12 @@ function(wrap_elf name elfname)
 	elseif (NOT IS_ABSOLUTE "${_wrap_elfname}" AND NOT EXISTS "${_wrap_elfname}")
 		get_filename_component(_wrap_elf_base "${_wrap_elfname}" NAME_WE)
 		string(REGEX REPLACE "^lib" "" _wrap_elf_libname "${_wrap_elf_base}")
+		# wrapgen reads a shared ELF image. An archive in an earlier
+		# development prefix must not hide the runtime library.
+		set(CMAKE_FIND_LIBRARY_SUFFIXES ".so")
+		if (_WRAP_ELF_${name}_PATH MATCHES "[.]a$")
+			unset(_WRAP_ELF_${name}_PATH CACHE)
+		endif ()
 		find_library(_WRAP_ELF_${name}_PATH NAMES ${_wrap_elf_libname} ${_wrap_elf_base} ${_wrap_elfname} NAMES_PER_DIR)
 		if (_WRAP_ELF_${name}_PATH)
 			set(_wrap_elfname "${_WRAP_ELF_${name}_PATH}")

@@ -945,6 +945,24 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 project = self.configure(body)
                 self.assertFalse(list((project.build / 'guest-metadata').glob('*.json')))
 
+    def test_wrapper_ignores_static_archive_in_earlier_search_directory(self):
+        body = self.wrapper_prelude() + """
+set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME custom)
+set(first "${CMAKE_CURRENT_BINARY_DIR}/static")
+set(second "${CMAKE_CURRENT_BINARY_DIR}/shared")
+file(WRITE "${first}/libwrapfixture.a" "")
+file(WRITE "${second}/libwrapfixture.so" "")
+set(CMAKE_LIBRARY_PATH "${first}" "${second}")
+set(_WRAP_ELF_cached_PATH "${first}/libwrapfixture.a" CACHE FILEPATH "")
+foreach(name IN ITEMS fresh cached)
+    wrap_elf(${name} libwrapfixture.so)
+    if(NOT _WRAP_ELF_${name}_PATH STREQUAL "${second}/libwrapfixture.so")
+        message(FATAL_ERROR "Expected shared library, got ${_WRAP_ELF_${name}_PATH}")
+    endif()
+endforeach()
+"""
+        self.configure(body)
+
     def test_wrapper_custom_destination_and_generated_source_keep_component(self):
         body = (self.wrapper_prelude() + 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME custom)\n'
                 'wrap_elf(guest-wrapper unused.so "System/Library/Frameworks/Example.framework/Versions/A/Libraries")\n')
