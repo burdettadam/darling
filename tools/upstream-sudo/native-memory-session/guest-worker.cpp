@@ -2,6 +2,7 @@
 // Fixture-only bridge. One owning native worker performs every wait and reply.
 #include <darlingserver/external-supervisor.hpp>
 #include <darlingserver/supervisor-endpoint.hpp>
+#include <darlingserver/supervisor-issued-standards.hpp>
 #include "supervisor-initial-image.hpp"
 #include <charconv>
 #include <cstring>
@@ -34,6 +35,7 @@ int digest(const char* text, SupervisorInitialImage::Digest& value) {
 }
 struct Capture { SupervisorCaptureBinding binding{}; Observer::HeldObservation held{}; struct stat memory{}; };
 struct Sample { Protocol::Response packet{}; Observer::HeldObservation held{}; };
+struct Escrow { SupervisorIssuedStandards::Frame packet{}; Observer::HeldObservation held{}; };
 struct Context {
     const pid_t pid = getpid(), tid = static_cast<pid_t>(syscall(SYS_gettid));
     uid_t uid; gid_t gid; pid_t parent = -1, child = -1;
@@ -48,6 +50,7 @@ struct Context {
     Observer::Generation resumed, held;
     Observer::HeldObservation events[2]{};
     Capture captures[2]{}; Sample samples[2]{};
+    Escrow escrow{}; unsigned escrowCount = 0;
     unsigned eventCount = 0, captureCount = 0, sampleCount = 0;
     Observer::ExecFailure failure{};
     SupervisorCaptureBinding binding{};
@@ -134,6 +137,13 @@ extern "C" ssize_t __wrap_sendmsg(int socket, const msghdr* message, int flags) 
         memcpy(&record.packet, bytes, sizeof(record.packet));
         if (int error = c->observer->heldObservation(record.held)) c->hookError = error;
         else ++c->sampleCount;
+    } else if (le32toh(format) == 6 && length == sizeof(SupervisorIssuedStandards::Frame)) {
+        if (c->escrowCount || rightsCount) c->hookError = -EPROTO;
+        else {
+            memcpy(&c->escrow.packet, bytes, sizeof(c->escrow.packet));
+            if (int error = c->observer->heldObservation(c->escrow.held)) c->hookError = error;
+            else ++c->escrowCount;
+        }
     }
     return result;
 }
@@ -206,7 +216,7 @@ extern "C" int nmg_bind(void* handle, int parent, int child, const char* manifes
         FD userNamespace(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC));
         if (userNamespace.fd() < 0) return -errno;
         ExternalSupervisor::MemoryLaunch memory{{c.uid, c.gid, {c.gid}, std::move(userNamespace), alias(c.procRoot.fd())},
-            alias(c.snapshot->descriptor()), mldr_initial_image_validate};
+            alias(c.snapshot->descriptor()), mldr_initial_image_validate, true};
         SupervisorEnrollment enrollment{};
         enrollment.nativeProcess = child;
         enrollment.manifest = selectedManifest;
@@ -312,7 +322,7 @@ extern "C" int nmg_replacement(void* handle) noexcept {
         if (int error = c.session->respondStandardsWithObserver(*c.observer, c.resumed, admit,
                 ExternalSupervisor::StandardMode::PreserveExisting, c.budget(), nullptr, &confirm)) return error;
         if (c.hookError) return c.hookError;
-        if (c.sampleCount != 2) return -ENOMSG;
+        if (c.sampleCount != 2 || c.escrowCount != 1) return -ENOMSG;
         c.session.reset();
         if (int error = outcome(c.observer->detach(c.budget(), confirm, c.loader.fd(), c.detachStatus))) return error;
         c.detached = true; c.phase = 7; return 0;
@@ -364,6 +374,15 @@ extern "C" int nmg_state(void* handle, void* buffer, size_t capacity) noexcept {
                   << ",\"rdev\":" << le64toh(v.specialDevice) << '}';
             }
             s << "]}";
+        }
+        s << "],\"escrows\":[";
+        if (c.escrowCount) {
+            const auto& r = c.escrow; const auto& b = r.packet;
+            s << "{\"format\":" << le32toh(b.format) << ",\"child_pid\":" << le32toh(b.nativeProcess)
+              << ",\"process_identity\":" << le64toh(b.processIdentity) << ",\"image_sequence\":" << le64toh(b.imageSequence)
+              << ",\"attempt\":" << le64toh(b.attempt) << ",\"plan_kind\":" << le32toh(b.planKind)
+              << ",\"open_mask\":" << le32toh(b.openMask) << ",\"generation\":" << r.held.generation
+              << ",\"wait_status\":" << r.held.waitStatus << '}';
         }
         s << "],\"failure\":";
         if (!c.failureObserved) s << "null";

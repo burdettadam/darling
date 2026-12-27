@@ -1749,7 +1749,7 @@ int main(int argc, char** argv) {
         }
         if (nativeSession) {
             before = descriptors();
-            okay(childGuard.prepareExecutionSupervisor(prepared, SupervisorMemoryMode::IndependentReadWrite),
+            okay(childGuard.prepareExecutionSupervisor(prepared, SupervisorMemoryMode::IndependentReadWrite, true),
                 "enroll ordinary child with independent native supervisor");
             const auto nativeChannels = added(descriptors(), before);
             require(nativeChannels.size() == 2, "native enrollment retains exactly two channels");
@@ -1758,7 +1758,7 @@ int main(int argc, char** argv) {
                     "native enrollment inventory consists of sockets");
             }
             memoryChannelReceipt += ",\"native_memory_channel_fds\":" + jsonNumbers(nativeChannels) +
-                ",\"native_supervisor_session\":true";
+                ",\"native_supervisor_session\":true,\"native_standard_escrow\":true";
             Config::setMldrPath(argv[14]);
         }
         dserver_system_config_t config{}; config.version = DSERVER_SYSTEM_CONFIG_VERSION; config.size = sizeof(config);

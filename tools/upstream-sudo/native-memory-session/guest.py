@@ -29,7 +29,8 @@ def require(value, message):
 
 
 def role_channels(actor, ready, raw):
-    require(ready.get('native_supervisor_session') is True and ready.get('host_pid') == actor.pid and
+    require(ready.get('native_supervisor_session') is True and ready.get('native_standard_escrow') is True and
+            ready.get('host_pid') == actor.pid and
             ready.get('launchd_pid') == actor.launchd_pid, 'native startup launch differs')
     descriptors = ready.get('native_memory_channel_fds')
     require(isinstance(descriptors, list) and len(descriptors) == len(set(descriptors)) == 2 and
@@ -49,6 +50,38 @@ def role_channels(actor, ready, raw):
         roles.append((observed[key], key[1]))
     require(roles[0] != roles[1], 'native channel roles alias')
     return tuple(roles)
+
+
+def validate_standard_escrow(raw, case):
+    escrows = raw['escrows']
+    require(isinstance(escrows, list) and len(escrows) == 1,
+            'native session did not issue exactly one standard-plan escrow')
+    observed = escrows[0]
+    fields = {'format', 'child_pid', 'process_identity', 'image_sequence', 'attempt',
+              'plan_kind', 'open_mask', 'generation', 'wait_status'}
+    require(isinstance(observed, dict) and set(observed) == fields and
+            all(type(observed[key]) is int for key in fields) and observed['format'] == 6,
+            'native standard-plan escrow receipt is incomplete or malformed')
+    admits = [sample for sample in raw['samples'] if sample['phase'] == 2]
+    require(len(admits) == 1 and len(raw['captures']) == 2,
+            'native standard-plan escrow lacks its unique Admit and replacement capture')
+    admit, capture = admits[0], raw['captures'][1]
+    require(all(observed[key] == admit[key] for key in
+                ('child_pid', 'process_identity', 'image_sequence', 'attempt')) and
+            all(observed[key] == capture[key] for key in ('child_pid', 'process_identity', 'image_sequence')) and
+            observed['generation'] == admit['generation'] == capture['generation'] and observed['generation'] > 0,
+            'native standard-plan escrow crossed its exact image or transaction')
+    # Verified ABI value from darlingserver/exec-startup.h:
+    # dserver_exec_standard_plan_preserve = 1. The mask comes from actual Admit rows.
+    require(observed['plan_kind'] == 1 and
+            observed['open_mask'] == sum(1 << slot for slot, row in enumerate(admit['slots']) if row['present']) and
+            observed['open_mask'] == (3 if case == f.contract.CLOSED_STDERR_CASE else 7),
+            'native standard-plan escrow differs from the preserved Admit descriptions')
+    status = observed['wait_status']
+    require(0 <= status <= 0xffffffff and os.WIFSTOPPED(status) and os.WSTOPSIG(status) == signal.SIGTRAP and
+            status >> 16 == 128,
+            'native standard-plan escrow was not issued at a held native generation')
+    return observed
 
 
 def request(capture):
@@ -131,6 +164,7 @@ def project(raw, actor, roles, outer, loader, readonly, completed, closed=False)
 def run(options):
     parser_case = options.case in f.contract.PARSER_CASES
     returning = options.case == f.contract.RETURNING_EXEC_CASE
+    closed_stderr = options.case == f.contract.CLOSED_STDERR_CASE
     result = dict(name=options.case, profile='native-supervisor-session', production_qualified=False)
     proc, unused_mount = f.backing.private_proc(result)
     prefix = Path(tempfile.mkdtemp(prefix='darling-server-prefix-', dir='/tmp'))
@@ -198,7 +232,11 @@ def run(options):
             inputs['image']['digest'], str(target), '1001', '1001', str(root), str(lower), str(prefix / 'mount'),
             '--initial-macho', str(loader), str(payload / 'runtime'), str(signed), signed_ref['sha256'], options.case,
             '--startup-pipe-streams', '--regular-file-read', '--directory-descriptions', '--directory-enumeration',
-            '--path-queries', '--ordinary-replacement', '--visudo-parser' if parser_case else '--ordinary-returning-exec']
+            '--path-queries', '--ordinary-replacement-closed-stderr' if closed_stderr else '--ordinary-replacement']
+        if parser_case:
+            command.append('--visudo-parser')
+        elif returning:
+            command.append('--ordinary-returning-exec')
         actor = f.InitialActor(command, native_snapshot_descriptor=worker.snapshot_fd())
         initial = actor.receive()
         require(initial['phase'] == 'instance' and initial['host_pid'] == actor.pid and
@@ -269,6 +307,7 @@ def run(options):
             ordinary_user_exec=parser_case, visudo_parser=parser_case, ordinary_returning_exec=returning)
         result['replacement_output'] = markers
         raw = worker.state()
+        result['issued_standard_escrow'] = validate_standard_escrow(raw, options.case)
         worker.close()  # Native ownership must end before Actor waits or cleanup.
         first, transport, slots, execution = project(raw, actor, roles, outer, loader_stat, readonly, worker.completed, closed=True)
         first['actor_channel_eof'] = channel_retired(actor.pid, roles[0][1])
@@ -346,7 +385,7 @@ def main():
     parser.add_argument('--probe', type=Path, default=f.contract.PAYLOAD / 'composefs-probe')
     parser.add_argument('--config', type=Path, default=f.contract.PAYLOAD / 'config-plist')
     options = parser.parse_args()
-    require(options.case in (f.contract.RETURNING_EXEC_CASE, *f.contract.PARSER_CASES),
+    require(options.case in (f.contract.RETURNING_EXEC_CASE, f.contract.CLOSED_STDERR_CASE, *f.contract.PARSER_CASES),
             'native profile requires an existing ordinary acceptance case')
     require((options.policy is not None) is (options.case in f.contract.PARSER_CASES),
             'parser profiles require their exact distribution policy input')

@@ -55,6 +55,18 @@ This mode is an ordinary returning-exec integration fixture, with privilege
 activation disabled. It does not authorize production callers or replace
 installed-supervisor, unchanged-sudo and restricted-credential qualification.
 
+Native-session fixtures additionally require ordinary Process-plan escrow.
+Process sends the exact aliases duplicated from its plan, and the supervisor
+retains them before acknowledging. The driver joins the actual held ACK to
+Admit, the image, attempt and native generation. Confirm must match those same
+descriptions. Production startup defaults remain unchanged; this transport
+rejects restricted repair plans and grants no credentials.
+
+`--case ordinary-replacement-closed-stderr` selects the existing closed-slot
+caller and target profiles. Ordinary execution preserves the closed stderr;
+its escrow mask is `3`, while the current parser and returning profiles use
+mask `7`. This is separate from the native service's repair controls above.
+
 `guest.py` also accepts `--case ordinary-visudo-parser` and
 `--case ordinary-visudo-invalid`. Supply the existing parser-profile signed
 caller, the pinned upstream `visudo` as replacement, and `--policy` pointing
