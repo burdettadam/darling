@@ -370,6 +370,12 @@ class Delivery(unittest.TestCase):
         (self.stage / 'usr/share/man/man8/sudo.8').unlink()
         self.assertIn('Unexpected staged link for /usr/share/man/man8/sudoedit.8', self.inspect()['blockers'])
 
+    def test_read_only_runtime_plugin_is_not_an_installed_plugin(self):
+        plugin = self.stage / 'usr/libexec/sudo/sudoers.so'
+        plugin.chmod(0o444)
+        self.assertIn('Unexpected staged mode for /usr/libexec/sudo/sudoers.so: 444',
+                      self.inspect()['blockers'])
+
     def test_visudo_requires_the_declared_executable_mode(self):
         (self.stage / 'usr/sbin/visudo').chmod(0o644)
         self.assertIn('Unexpected staged mode for /usr/sbin/visudo: 644', self.inspect()['blockers'])

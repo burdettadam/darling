@@ -378,8 +378,7 @@ def install_system_tools(work):
     require(delivery.inventory(source) == files, 'system stage changed after inspection')
     # Preserve the stage's non-executable modes on MH_BUNDLE modules.
     # Exclude sudo itself and the intercept/noexec injection libraries.
-    modes = dict.fromkeys(delivery.ORDINARY_IMAGES, 0o755)
-    modes.update({path[1:]: 0o644 for path in (delivery.POLICY_PLUGIN, *delivery.PLUGIN_BUNDLES)})
+    modes = delivery.ORDINARY_TOOL_MODES.copy()
     targets = {name: delivery.target_path(root, name) for name in modes}
     alias, relative = delivery.UTILITY_LINK
     link = delivery.target_path(root, alias)

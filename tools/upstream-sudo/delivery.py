@@ -35,6 +35,12 @@ ORDINARY_IMAGES = ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/visudo'
 PLUGIN_BUNDLES = ('/usr/libexec/sudo/audit_json.so', '/usr/libexec/sudo/group_file.so',
                   '/usr/libexec/sudo/system_group.so')
 PLUGIN_DYLIBS = ('/usr/libexec/sudo/sudo_intercept.so', '/usr/libexec/sudo/sudo_noexec.so')
+# Installed tools retain the upstream modes. The read-only runtime bundle
+# has a separate layout and must never supply installation metadata.
+ORDINARY_TOOL_MODES = {
+    **dict.fromkeys(ORDINARY_IMAGES, 0o755),
+    **{path[1:]: 0o644 for path in (POLICY_PLUGIN, *PLUGIN_BUNDLES)},
+}
 REQUIRED_IMAGES = ('usr/bin/sudo', *ORDINARY_IMAGES, POLICY_PLUGIN[1:],
                    *(path[1:] for path in (*PLUGIN_BUNDLES, *PLUGIN_DYLIBS)))
 REQUIRED_FILES = (*REQUIRED_IMAGES, 'etc/sudoers', 'etc/sudo.conf')
@@ -285,12 +291,10 @@ def inspect(stage, runtime, build, services):
             blockers.append(f'Missing system-layout regular file: /{name}')
     # Signing covers image bytes, not the modes or literal link targets
     # declared by darling_runtime_file_metadata.cmake.
-    expected_modes = {'usr/bin/sudo': 0o4755, 'etc/sudoers': 0o440}
-    for name in ORDINARY_IMAGES:
-        expected_modes[name] = 0o755
+    expected_modes = {'usr/bin/sudo': 0o4755, 'etc/sudoers': 0o440, **ORDINARY_TOOL_MODES}
     for name in files:
         if name.rpartition('/')[0] == 'usr/libexec/sudo' and name.endswith(('.so', '.la')):
-            expected_modes[name] = 0o644
+            expected_modes.setdefault(name, 0o644)
     for name, expected_mode in expected_modes.items():
         if name in files and files[name]['mode'] != expected_mode:
             blockers.append(f'Unexpected staged mode for /{name}: {files[name]["mode"]:o}')
