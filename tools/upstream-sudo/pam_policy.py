@@ -97,6 +97,16 @@ def expected_receipt(config):
     }
 
 
+def create_parents(root, path):
+    """Create shared package directories below a private stage, preserving existing modes."""
+    current = root
+    for part in path.relative_to(root).parts:
+        current /= part
+        if not current.exists():
+            current.mkdir(mode=0o755)
+            current.chmod(0o755)
+
+
 def stage_policy(stage, config, output):
     receipt = expected_receipt(config)
     targets = [plain_path(stage, name) for name in receipt['services']]
@@ -104,7 +114,7 @@ def stage_policy(stage, config, output):
         raise ValueError('Refusing an occupied production PAM stage or receipt path')
     data = policy_bytes()
     for path in targets:
-        path.parent.mkdir(parents=True, exist_ok=True)
+        create_parents(stage, path.parent)
         with path.open('xb') as stream:
             stream.write(data)
         path.chmod(0o644)

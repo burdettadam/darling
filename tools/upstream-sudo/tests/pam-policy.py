@@ -155,14 +155,23 @@ class Policy(unittest.TestCase):
             with mock.patch.object(pam_policy, 'POLICY', policy), self.assertRaises(ValueError):
                 self.prepare()
 
+    def test_existing_service_directory_keeps_its_mode(self):
+        directory = self.stage / 'etc/pam.d'
+        directory.mkdir(parents=True)
+        directory.chmod(0o750)
+        self.prepare()
+        self.assertEqual(directory.stat().st_mode & 0o7777, 0o750)
+
     def test_cli_stage_and_verify_supply_no_runtime_claim(self):
         command = [sys.executable, str(RECIPE / 'pam_policy.py'), 'stage',
                    '--stage', str(self.stage), '--config', str(self.config), '--receipt', str(self.receipt)]
         for action in ('stage', 'verify'):
             command[2] = action
-            result = subprocess.run(command, text=True, capture_output=True)
+            result = subprocess.run(command, text=True, capture_output=True, umask=0o077)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertFalse(json.loads(result.stdout)['authentication_qualified'])
+        for name in ('etc', 'etc/pam.d'):
+            self.assertEqual((self.stage / name).stat().st_mode & 0o7777, 0o755, name)
 
 
 if __name__ == '__main__':

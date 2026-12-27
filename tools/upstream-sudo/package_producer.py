@@ -22,6 +22,7 @@ import acceptance
 import delivery
 from delivery import target_path
 import manifest
+from pam_policy import create_parents
 
 RECIPE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('package_delivery_transaction', RECIPE / 'delivery-transaction.py')
@@ -154,15 +155,6 @@ def package_root(root, selected):
             any(root == path or path in root.parents or root in path.parents for path in protected)):
         raise ValueError('A separate DESTDIR package staging directory is required')
     return root
-
-
-def create_parents(root, path):
-    current = root
-    for part in path.relative_to(root).parts:
-        current /= part
-        if not current.exists():
-            current.mkdir()
-            current.chmod(0o755)
 
 
 def verify_payload(selected, root):
