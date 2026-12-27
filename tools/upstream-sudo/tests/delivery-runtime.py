@@ -68,6 +68,7 @@ class ResultsControls(unittest.TestCase):
         write(self.work, 'delivery-runtime/results/prerequisites.json', self.prior)
         files = {name[1:]: {'kind': 'file', 'mode': 0o4755 if name == '/usr/bin/sudo' else 0o755,
                            'sha256': hashlib.sha256(name.encode()).hexdigest()} for name in producer.SYSTEM_IMAGES}
+        files['etc/pam.d'] = {'kind': 'directory', 'mode': 0o755}
         files['etc/sudoers.d'] = {'kind': 'directory', 'mode': 0o750}
         files['var/db/sudo'] = {'kind': 'directory', 'mode': 0o711}
         files['var/db/sudo/lectured'] = {'kind': 'directory', 'mode': 0o700}
@@ -299,6 +300,15 @@ class ResultsControls(unittest.TestCase):
                 item[field] = old
         self.manifest['files'].pop()
         with self.assertRaises(ValueError):
+            producer.metadata_expectations(self.manifest, self.inventory)
+
+    def test_shared_pam_directory_is_required_in_stage(self):
+        files = self.inventory['files']
+        files.pop('etc/pam.d')
+        with self.assertRaisesRegex(ValueError, 'Expected staged directory /etc/pam.d with mode 0755'):
+            producer.metadata_expectations(self.manifest, self.inventory)
+        files['etc/pam.d'] = {'kind': 'directory', 'mode': 0o700}
+        with self.assertRaisesRegex(ValueError, 'Expected staged directory /etc/pam.d with mode 0755'):
             producer.metadata_expectations(self.manifest, self.inventory)
 
     def test_guest_sudo_configuration_is_in_required_metadata(self):

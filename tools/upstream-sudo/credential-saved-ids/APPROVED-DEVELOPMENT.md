@@ -336,3 +336,12 @@ compiled with UndefinedBehaviorSanitizer.
 The policy values, paired-ID transition rules, fixture and guest acceptance
 criteria are unchanged. This refresh applies only to the Server header and
 this review. It establishes development eligibility only.
+
+## Managed read-only I/O review, 27 December 2026
+
+XNU `29436c35` changes only the emulation CMake configuration. The new
+option defaults to off and groups existing read-only wrappers without the
+fixed-path test probe. It requires managed path stat and rejects credential
+token activation. Independent review confirmed that the paired-ID syscalls,
+saved-ID rules and guest expectations are unchanged. This refresh covers
+development inputs only. Runtime qualification remains open.
