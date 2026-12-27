@@ -25,6 +25,21 @@ it does not execute the Mach-O contents. This is protocol evidence. It does
 not qualify an installed supervisor, Darling native-worker integration,
 authenticated upstream sudo or restricted credential activation.
 
+The typed service repair controls are `repair`, `repair-wrong-null`,
+`repair-missing`, `repair-wrong-binding` and `repair-cancel`. The fixture owns
+three independent `/dev/null` descriptions before launch, retains their exact
+identities, and gives the controlled target explicit aliases. Stderr is closed
+before Admit; installation occurs after Admit. Confirm must match those exact
+issued descriptions; a separately opened null device with identical metadata
+must fail. Missing, misbound and cancelled authority also fails, and consumed
+authority cannot be replayed. These controls do not establish Process-plan
+provenance or restricted guest activation.
+
+CTest registers these controls and the preservation baseline under the
+`native-supervisor` label. Code 77 means a native prerequisite is unavailable,
+not qualification. The selected source for those protocol tests is the fixture
+source file itself; no Mach-O execution is claimed for that data.
+
 The optional `DARLING_INITIAL_MACHO_NATIVE_SESSION=ON` adapter builds
 `native-memory-guest-worker` and selects native enrollment in
 `initial-macho-test`. `guest.py` uses that shared library on one fixed native

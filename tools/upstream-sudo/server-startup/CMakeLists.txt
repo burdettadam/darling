@@ -3,6 +3,7 @@
 # No replacement Server, Process, Thread, duct-tape or generated RPC definitions.
 cmake_minimum_required(VERSION 3.20)
 project(darling_server_startup_native C CXX ASM)
+include(CTest)
 option(DARLING_INITIAL_MACHO_FIXTURE "Build the selected first-launch Mach-O fixture" OFF)
 option(DARLING_INITIAL_MACHO_PAIRED_MEMORY "Use independently held read/write owners in the Mach-O fixture" OFF)
 option(DARLING_INITIAL_MACHO_NATIVE_SESSION "Use the native session worker for the Mach-O fixture" OFF)
@@ -169,6 +170,17 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     endif()
     target_link_libraries(native-memory-session-test PRIVATE dserver_external_supervisor
         initial_macho_source "${OPENSSL_CRYPTO_LIBRARY}")
+    if(BUILD_TESTING)
+        # This protocol target retains but never executes the selected bytes.
+        set(native_control_source "${DARLING_CHECKOUT}/tools/upstream-sudo/native-memory-session/test.cpp")
+        file(SHA256 "${native_control_source}" native_control_sha256)
+        foreach(case standards repair repair-wrong-null repair-missing repair-wrong-binding repair-cancel)
+            add_test(NAME native_supervisor_memory_${case}
+                COMMAND native-memory-session-test "${native_control_source}" "${native_control_sha256}" "${case}")
+            set_tests_properties(native_supervisor_memory_${case} PROPERTIES
+                LABELS "native-supervisor;exec-native" SKIP_RETURN_CODE 77 TIMEOUT 60)
+        endforeach()
+    endif()
     if(DARLING_INITIAL_MACHO_NATIVE_SESSION)
         set_target_properties(dserver_external_supervisor initial_macho_source PROPERTIES POSITION_INDEPENDENT_CODE ON)
         add_library(native-memory-guest-worker SHARED
