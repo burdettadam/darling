@@ -30,6 +30,7 @@ extern "C" {
 extern "C" {
 #include "image_protection.h"
 }
+#include "../../../src/startup/supervisor-initial-image.hpp"
 #include "native-deallocation-observer.hpp"
 #include "native-submission-observer.hpp"
 #include <kern/cs_blobs.h>
@@ -715,34 +716,16 @@ StartupDirectories prefixDirectories(const char* lowerPath, const char* mountPat
 
 FD sealedImage(const char* source, const DeclarationGeneration& expected) {
     FD input(open(source, O_RDONLY | O_NOFOLLOW | O_CLOEXEC));
-    struct stat before{}, after{};
+    struct stat before{};
     require(input.fd() >= 0 && fstat(input.fd(), &before) == 0 && S_ISREG(before.st_mode) && before.st_uid == 0 &&
         (before.st_mode & 07777) == 0444 && before.st_size > 32 && before.st_size <= MLDR_INITIAL_IMAGE_MAX,
         "root-owned bounded initial image source");
-    const int snapshot = mldr_snapshot_image_bounded(input.fd(), MLDR_INITIAL_IMAGE_MAX);
-    require(snapshot >= 0, "own sealed initial image snapshot");
-    FD writable(snapshot);
-    uint8_t extra;
-    require(pread(input.fd(), &extra, 1, before.st_size) == 0 && fstat(input.fd(), &after) == 0 && before.st_dev == after.st_dev &&
-        before.st_ino == after.st_ino && before.st_size == after.st_size && before.st_mtim.tv_sec == after.st_mtim.tv_sec &&
-        before.st_mtim.tv_nsec == after.st_mtim.tv_nsec && before.st_ctim.tv_sec == after.st_ctim.tv_sec &&
-        before.st_ctim.tv_nsec == after.st_ctim.tv_nsec, "initial source stayed stable");
-    auto aliasPath = "/proc/self/fd/" + std::to_string(writable.fd());
-    FD readonly(open(aliasPath.c_str(), O_RDONLY | O_CLOEXEC));
-    okay(mldr_initial_image_validate(readonly.fd()), "production initial-image ownership validator");
-    writable = FD();
-    // Bind the digest to the sealed object actually passed to the loader.
-    std::vector<uint8_t> bytes(static_cast<size_t>(before.st_size));
-    size_t cursor = 0;
-    while (cursor < bytes.size()) {
-        auto count = read(readonly.fd(), bytes.data() + cursor, bytes.size() - cursor);
-        if (count < 0 && errno == EINTR) continue;
-        require(count > 0, "complete sealed image read"); cursor += static_cast<size_t>(count);
-    }
-    require(read(readonly.fd(), &extra, 1) == 0 && lseek(readonly.fd(), 0, SEEK_SET) == 0,
-        "exact initial snapshot length and offset");
-    DeclarationGeneration observed{};
-    require(SHA256(bytes.data(), bytes.size(), observed.data()) && observed == expected, "initial image matches bound source bytes");
+    std::optional<SupervisorInitialImage> snapshot;
+    okay(SupervisorInitialImage::prepare(input.fd(), expected, snapshot), "own verified initial image snapshot");
+    require(snapshot.has_value(), "prepared initial image owner");
+    // Only this test launch creates a descriptor that may cross exec.
+    FD readonly(fcntl(snapshot->descriptor(), F_DUPFD_CLOEXEC, 3));
+    require(readonly.fd() >= 3, "own initial image inheritance alias");
     require(fcntl(readonly.fd(), F_SETFD, 0) == 0, "transfer only owned image across first native exec");
     return readonly;
 }

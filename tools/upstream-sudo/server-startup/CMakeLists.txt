@@ -133,6 +133,17 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     add_library(initial_macho_source STATIC "${mldr_source}/initial_image.c"
         "${mldr_source}/image_protection.c")
     set_target_properties(initial_macho_source PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
+    add_executable(supervisor-initial-image-test
+        "${DARLING_CHECKOUT}/tests/mldr/supervisor_initial_image.cpp"
+        "${server_source}/src/utility.cpp")
+    target_include_directories(supervisor-initial-image-test PRIVATE
+        "${server_source}/internal-include" "${server_source}/include")
+    target_compile_features(supervisor-initial-image-test PRIVATE cxx_std_17)
+    target_compile_options(supervisor-initial-image-test PRIVATE -UNDEBUG)
+    if(NOT OPENSSL_INCLUDE_DIR STREQUAL "/usr/include")
+        target_include_directories(supervisor-initial-image-test PRIVATE "${OPENSSL_INCLUDE_DIR}")
+    endif()
+    target_link_libraries(supervisor-initial-image-test PRIVATE initial_macho_source "${OPENSSL_CRYPTO_LIBRARY}")
     # Observe only this test executable's completed native deallocations. The
     # production executable and shared Server translation units are unchanged.
     add_library(initial_macho_native_observer STATIC

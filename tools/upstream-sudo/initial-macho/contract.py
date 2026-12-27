@@ -374,7 +374,8 @@ def source_names():
           CONFIG_EXAMPLE, 'initial_macho_test.cpp', 'native-submission-observer.cpp', 'native-submission-observer.hpp')))) + (
         'THIRD-PARTY-NOTICES.md',
         '.github/workflows/initial-macho-vm.yaml',
-        *LOADER_SOURCES, 'src/startup/mldr/loader.h', 'src/startup/mldr/initial_image.h',
+        *LOADER_SOURCES, 'src/startup/supervisor-initial-image.hpp', 'tests/mldr/supervisor_initial_image.cpp',
+        'src/startup/mldr/loader.h', 'src/startup/mldr/initial_image.h',
         'src/startup/mldr/image_protection.h', 'src/startup/mldr/CMakeLists.txt',
         'tests/mldr/image_protection.c',
         'tests/mldr/initial_image.c', 'tests/mldr/exec_image.c',
