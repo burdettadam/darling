@@ -280,7 +280,6 @@ static bool _launchctl_startup_debugging = false;
 static bool _launchctl_overrides_db_changed = false;
 static CFMutableDictionaryRef _launchctl_overrides_db = NULL;
 
-static char *_launchctl_job_overrides_db_path;
 static char *_launchctl_managername = NULL;
 
 #if READ_JETSAM_DEFAULTS
@@ -2832,20 +2831,21 @@ load_and_unload_cmd(int argc, char *const argv[])
 	}
 
 	int dbfd = -1;
-	vproc_err_t verr = vproc_swap_string(NULL, VPROC_GSK_JOB_OVERRIDES_DB, NULL, &_launchctl_job_overrides_db_path);
+	char *dbpath = NULL;
+	vproc_err_t verr = vproc_swap_string(NULL, VPROC_GSK_JOB_OVERRIDES_DB, NULL, &dbpath);
 	if (verr) {
 		if (bootstrap_port) {
 			launchctl_log(LOG_ERR, "Could not get location of job overrides database: ppid/bootstrap: %d/0x%x", getppid(), bootstrap_port);
 		}
 	} else {
-		dbfd = open(_launchctl_job_overrides_db_path, O_RDONLY | O_EXLOCK | O_CREAT, S_IRUSR | S_IWUSR);
+		dbfd = open(dbpath, O_RDONLY | O_EXLOCK | O_CREAT, S_IRUSR | S_IWUSR);
 		if (dbfd != -1) {
-			_launchctl_overrides_db = (CFMutableDictionaryRef)CreateMyPropertyListFromFile(_launchctl_job_overrides_db_path);
+			_launchctl_overrides_db = (CFMutableDictionaryRef)CreateMyPropertyListFromFile(dbpath);
 			if (!_launchctl_overrides_db) {
 				_launchctl_overrides_db = CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
 			}
 		} else if (errno != EROFS) {
-			launchctl_log(LOG_ERR, "Could not open job overrides database at: %s: %d: %s", _launchctl_job_overrides_db_path, errno, strerror(errno));
+			launchctl_log(LOG_ERR, "Could not open job overrides database at: %s: %d: %s", dbpath, errno, strerror(errno));
 		}
 	}
 
@@ -2937,7 +2937,7 @@ load_and_unload_cmd(int argc, char *const argv[])
 			launchctl_log(LOG_ERR, "Try running `launchctl %s` as root for richer errors.", lus.load ? "bootstrap" : "bootout");
 		}
 		launch_data_free(lus.pass1);
-		return 0;
+		goto cleanup;
 	}
 
 	if (lus.load) {
@@ -2950,11 +2950,22 @@ load_and_unload_cmd(int argc, char *const argv[])
 	}
 
 	if (_launchctl_overrides_db_changed) {
-		WriteMyPropertyListToFile(_launchctl_overrides_db, _launchctl_job_overrides_db_path);
+		WriteMyPropertyListToFile(_launchctl_overrides_db, dbpath);
 	}
 
-	flock(dbfd, LOCK_UN);
-	close(dbfd);
+cleanup:
+	// Darling loads agents immediately after daemons in the same process.
+	// Even an empty pass must release its lock before the next open.
+	if (_launchctl_overrides_db) {
+		CFRelease(_launchctl_overrides_db);
+		_launchctl_overrides_db = NULL;
+	}
+	_launchctl_overrides_db_changed = false;
+	if (dbfd != -1) {
+		flock(dbfd, LOCK_UN);
+		close(dbfd);
+	}
+	free(dbpath);
 	return 0;
 }
 
