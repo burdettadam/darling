@@ -40,8 +40,7 @@ def build_view(source, output, bundle, owner):
     require((destination.st_uid, destination.st_gid) == owner and stat.S_IMODE(destination.st_mode) == 0o700
             and not contract.bounded_names(output, 1), 'projection requires an empty private destination')
     mount = contract.mount_id(source)
-    before = contract.inventory(source, owner, mount, contents=True)
-    contract.check_inventory(before, bundle, owner)
+    before = contract.builder_inventory(source, owner, mount, bundle)
     source_ids = {row['native'][:2] for row in before.values()}
     require(contract.identity(destination) not in source_ids, 'projection overlaps input')
     restricted, roots, crossing = coverage.projection_partition(bundle['entries'], bundle['envelope'])
@@ -49,7 +48,6 @@ def build_view(source, output, bundle, owner):
     public = dict(bundle)
     for key in ('entries', 'payloads', 'aliases'):
         public[key] = {p: row for p, row in bundle[key].items() if p not in restricted}
-    contract.check_descriptor_capacity(before, bundle['metadata'])
     builder = contract.Builder(output, owner)
     try:
         builder.directory('tree')

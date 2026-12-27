@@ -466,7 +466,9 @@ int main(void) {
         original = resource.getrlimit(resource.RLIMIT_NOFILE)
         try:
             resource.setrlimit(resource.RLIMIT_NOFILE, (64, original[1]))
-            result = self.rejected('descriptor capacity')
+            with mock.patch.object(publisher, 'inventory') as inventory:
+                result = self.rejected('descriptor capacity')
+                inventory.assert_not_called()
             self.assertEqual(resource.getrlimit(resource.RLIMIT_NOFILE), (64, original[1]))
             self.assertFalse(result['publication_attempted'])
             self.assertEqual(result['pending_cleanup'], 'not-created')

@@ -790,6 +790,16 @@ def check_descriptor_capacity(rows, metadata):
                           f'need {needed} slots including {pins} pins, soft limit {soft}')
 
 
+def builder_inventory(source, owner, mount, bundle):
+    # A valid tree must match every declaration plus its implicit root.
+    # Reject insufficient capacity before reading all payloads. Declarations
+    # only size the check, never substitute for the physical inventory.
+    check_descriptor_capacity({'': {'type': 'directory'}, **bundle['entries']}, bundle['metadata'])
+    before = inventory(source, owner, mount, contents=True)
+    check_inventory(before, bundle, owner)
+    return before
+
+
 def _publish(stage_path, store_path, native):
     trusted = native['kind'] == 'native-root-identity-mapped'
     owner = os.geteuid(), os.getegid()
@@ -815,12 +825,10 @@ def _publish(stage_path, store_path, native):
                 source_state = os.fstat(source)
                 require(stat.S_IMODE(source_state.st_mode) == 0o700 and (source_state.st_uid, source_state.st_gid) == owner and
                         mount_id(source) == mount_id(stage.fd), 'source tree is not a private same-mount staging tree')
-                before = inventory(source, owner, mount_id(source), contents=True)
-                check_inventory(before, bundle, owner)
+                before = builder_inventory(source, owner, mount_id(source), bundle)
                 receipt['native_root_protection_observed'] = trusted
                 source_ids = {tuple(row['native'][:2]) for row in before.values()}
                 require(identity(os.fstat(store.fd)) not in source_ids, 'store overlaps the complete input namespace')
-                check_descriptor_capacity(before, bundle['metadata'])
                 generation_id = secrets.token_hex(16)
                 require(ID.fullmatch(generation_id), 'generation identifier is invalid')
                 pending, final = '.pending-' + generation_id, 'generation-' + generation_id

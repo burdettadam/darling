@@ -27,10 +27,12 @@ class Coverage(unittest.TestCase):
         self.prefix = Path(self.tmp.name)
         self.tree = self.prefix / 'libexec/darling'
         self.tree.mkdir(mode=0o755, parents=True)
+        self.tree.chmod(0o755)
         self.metadata = self.prefix / 'share/darling/guest-metadata'
         self.metadata.mkdir(mode=0o755, parents=True)
         self.dir = self.tree / 'dir'
         self.dir.mkdir(mode=0o755)
+        self.dir.chmod(0o755)
         self.file = self.dir / 'file'
         self.file.write_bytes(b'payload')
         self.file.chmod(0o644)
