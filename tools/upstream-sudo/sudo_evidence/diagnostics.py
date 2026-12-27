@@ -5,6 +5,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
+from .build_profile import BuildProfile
 from .gate import junit_cases
 from .inventory import AUTHENTICATION_CASES, SERVER_CACHE
 
@@ -15,18 +16,11 @@ def server_build_notes(work, build_phase):
         return []
     try:
         # Only the digest is sealed. Never copy cache values into the report.
-        entries = (work / SERVER_CACHE).read_bytes().splitlines()
+        profile = BuildProfile(work / SERVER_CACHE)
     except OSError:
         return []
 
-    def cache_value(name, kind):
-        prefix = name + b":"
-        key = prefix + kind + b"="
-        matches = [line for line in entries if line.startswith(prefix)]
-        if len(matches) == 1 and matches[0].startswith(key):
-            return matches[0][len(key):]
-        return None
-
+    cache_value = profile.value
     notes = []
     composefs = cache_value(b"DARLING_COMPOSEFS_INSTALLATION_ROOT", b"PATH")
     if composefs == b"":
@@ -39,15 +33,7 @@ def server_build_notes(work, build_phase):
     root = cache_value(b"DARLING_LEGACY_GENERATION_ROOT", b"STRING")
     generation = cache_value(b"DARLING_LEGACY_GENERATION_ID", b"STRING")
     manifest = cache_value(b"DARLING_LEGACY_MANIFEST_SHA256", b"STRING")
-    managed_stat = cache_value(b"DARLING_MANAGED_PATH_STAT", b"BOOL")
-    held_metadata = cache_value(b"DARLING_HELD_PATH_METADATA", b"BOOL")
-    # Managed stat also enables descriptor metadata. Only name the narrower
-    # route when the full CLI cache explicitly rules out managed stat.
-    route = None
-    if managed_stat == b"ON":
-        route = "managed stat"
-    elif managed_stat == b"OFF" and held_metadata == b"ON":
-        route = "held descriptor metadata"
+    route = profile.stat_route()
     if root == generation == manifest == b"":
         notes.append("The CLI build left the protected legacy generation unset. "
                      "Indexed overlay ownership checks do not exercise protected legacy guest stat.")

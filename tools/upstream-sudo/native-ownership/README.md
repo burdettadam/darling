@@ -62,6 +62,13 @@ unavailability is a failure, not a skipped pass. No paid runner is introduced.
 
 ## Protected server enrollment
 
+The original CLI build must already include held descriptor metadata or
+managed stat. Check its configuration locally before staging an image with
+`python3 -IB tools/upstream-sudo/sudo_evidence/build_profile.py /path/to/CMakeCache.txt`.
+The image declaration option alone leaves guest lookups unchanged. Relinking
+the server preserves the configured route and cannot update an installed
+`libsystem_kernel`. A matching cache still requires live guest verification.
+
 The ordinary three-argument `build-generation-server.sh` invocation expects
 a build without supervisor enrollment. For a separately supervised run,
 append `--require-supervisor` to build both `darlingserver` and

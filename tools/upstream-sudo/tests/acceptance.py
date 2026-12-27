@@ -712,6 +712,26 @@ class LedgerControls(unittest.TestCase):
             cache.write_text(content)
             self.assertEqual(ledger.server_build_notes(self.work, passed), [])
 
+    def test_server_profile_requires_guest_support_before_relink(self):
+        check = Path(ledger.__file__).parent / "sudo_evidence/build_profile.py"
+        cache = self.work / ledger.SERVER_CACHE
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        managed = "DARLING_MANAGED_PATH_STAT:BOOL="
+        held = "DARLING_HELD_PATH_METADATA:BOOL=ON\n"
+        plan = "DARLING_GENERATE_CLI_IMAGE_DECLARATIONS:BOOL=ON\n"
+        for flags, expected in (
+                (managed + "OFF\nDARLING_HELD_PATH_METADATA:BOOL=OFF\n", 1),
+                (held, 1),
+                (managed + "OFF\n" + held * 2, 1),
+                (managed + "OFF\n" + held.replace(":BOOL", ":STRING"), 1),
+                (managed + "OFF\n" + held, 0),
+                (managed + "ON\nDARLING_HELD_PATH_METADATA:BOOL=OFF\n", 0)):
+            with self.subTest(flags=flags):
+                cache.write_text(plan + flags)
+                result = subprocess.run([sys.executable, "-IB", check, cache], capture_output=True)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                self.assertEqual(cache.read_text(), plan + flags)
+
     def test_server_profile_distinguishes_indexed_overlay_from_protected_legacy(self):
         keys = ("DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=",
                 "DARLING_LEGACY_GENERATION_ROOT:STRING=",

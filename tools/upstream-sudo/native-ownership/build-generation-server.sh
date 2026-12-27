@@ -21,10 +21,13 @@ build=${SUDO_DARLING_EXPERIMENT:?}/darling-build
 generation=$base/store/generation-$id
 server=$build/src/external/darlingserver/darlingserver
 [[ -f "$build/CMakeCache.txt" && -x "$server" && ! -L "$server" ]]
+# The installed libsystem_kernel is already part of the generation. Relinking
+# darlingserver alone cannot add the guest side of the ownership RPC.
+python3 -IB "$(dirname "$0")/../sudo_evidence/build_profile.py" "$build/CMakeCache.txt"
 # Reuse the production CMake checks and template. Leave the original host
 # install intact for the independent writable fixture tests.
 env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
-    cmake -S "${DARLING_SRC:?}" -B "$build" -DDARLING_HELD_PATH_METADATA=ON \
+    cmake -S "${DARLING_SRC:?}" -B "$build" \
         "${options[@]}" \
         -DDARLING_LEGACY_GENERATION_ROOT="$generation" \
         -DDARLING_LEGACY_GENERATION_ID="$id" \
