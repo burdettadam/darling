@@ -319,10 +319,14 @@ int main(int argc, char** argv) {
     ExternalSupervisor::MemoryLaunch memory{
         {1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))},
         alias(snapshot->descriptor()), mldr_initial_image_validate};
-    okay(ExternalSupervisor::prepareLaunch(manifest, caller, pin(caller).fd(), image.fd(),
+    // The fixture reports process creation separately from enrollment. Keep
+    // the launch record single-use through the full memory handoff.
+    std::optional<ExternalSupervisor::LaunchRecord> pending(ExternalSupervisor::LaunchRecord{
+        manifest, {caller, pin(caller), alias(image.fd())},
         {launch.server, 1001, 1001}, pin(launch.server), launch.target, pin(launch.target), alias(image.fd()),
-        session, alias(image.fd()), std::optional<ExternalSupervisor::MemoryLaunch>(std::move(memory))), "prepare launch");
-    okay(session->acceptEnrollment(listener.fd()), "accept enrollment");
+        alias(image.fd()), std::move(memory)});
+    okay(ExternalSupervisor::enrollLaunch(listener.fd(), pending, session), "enroll launch");
+    assert(session && !pending);
     assert(receiveValue<char>(reports[0]) == 'N');
     std::unique_ptr<Observer> observer;
     okay(session->prepareMemoryObserver(observer), "prepare observer");
