@@ -15,7 +15,7 @@ check_command() (
     test "$(readlink "$candidate/sudoedit")" = sudo
     cmp /trial/system-command/sudo "$candidate/sudo"
     for name in sudo sudoedit; do
-        expected_refusal "$log" \
+        expected_refusal --exact "$log" \
             "$name: $1/$name must be owned by uid 0 and have the setuid bit set" \
             "$1/$name" -V || exit 1
     done

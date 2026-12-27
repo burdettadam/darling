@@ -121,9 +121,14 @@ if allowed:
         if mode == 'loader-mixed':
             print('POLICY_COMMAND tag=allowed ruid=0 euid=0 rgid=0 egid=0')
         sys.exit(2 if mode == 'loader-wrong-status' else 1)
-    if mode in ('sudo-refusal', 'sudo-other-path'):
-        path = sys.argv[0] if mode == 'sudo-refusal' else '/other/sudo'
+    if mode in ('sudo-refusal', 'sudo-other-path', 'sudo-config', 'sudo-config-mixed', 'sudo-config-other'):
+        path = '/other/sudo' if mode == 'sudo-other-path' else sys.argv[0]
+        if mode.startswith('sudo-config'):
+            owner = 1002 if mode == 'sudo-config-other' else 1001
+            print(f'sudo: /etc/sudo.conf is owned by uid {owner}, should be 0')
         print(f'sudo: {path} must be owned by uid 0 and have the setuid bit set')
+        if mode == 'sudo-config-mixed':
+            print('POLICY_COMMAND tag=allowed ruid=0 euid=0 rgid=0 egid=0')
         sys.exit(1)
     if listing:
         print('wrong command' if mode == 'list-wrong-command' else ' '.join(target))
@@ -163,6 +168,8 @@ sys.exit(0 if mode == 'deny-success' else 127 if mode == 'deny-status' else 1)
         entry_failures = {
             "loader-refusal": "Darling reported an exec transition failure during the sudo invocation",
             "sudo-refusal": "upstream sudo rejected its executable ownership or setuid mode",
+            "sudo-config": "upstream sudo rejected configuration and executable ownership",
+            "sudo-config-mixed": generic, "sudo-config-other": generic,
             "loader-mixed": generic, "loader-wrong-status": generic, "sudo-other-path": generic,
         }
         for mode, case in (

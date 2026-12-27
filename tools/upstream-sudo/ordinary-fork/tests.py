@@ -40,6 +40,7 @@ class ForkTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             launcher = Path(directory) / 'launcher'
             launcher.write_text(r"""#!/bin/sh
+if [ -n "$EXTRA" ]; then echo "$EXTRA"; fi
 echo 'sudo: expected refusal'
 if [ "$RECORD" != missing ]; then
     echo "$RECORD" >"${6#/Volumes/SystemRoot}"
@@ -47,16 +48,24 @@ fi
 exit "$RESULT"
 """)
             launcher.chmod(0o755)
-            for status, record in [(1, '1'), (124, '1'), (2, '1'), (1, 'missing'), (1, '0'), (0, '1')]:
-                with self.subTest(status=status, record=record):
+            def run(status, record, exact, extra=''):
+                with self.subTest(status=status, record=record, exact=exact, extra=extra):
                     result = subprocess.run(['/bin/sh', '-ec', """
                         . ./expected-refusal.sh
                         guest() { /bin/sh ../contracts/run-contract.sh "$@"; }
-                        expected_refusal "$1/log" 'sudo: expected refusal' "$1/launcher" -V
-                    """, 'sh', directory], cwd=HERE, capture_output=True,
-                        env=dict(os.environ, RESULT=str(status), RECORD=record))
-                    self.assertEqual(result.returncode, 0 if (status, record) == (1, '1') else 1,
-                                     result.stdout + result.stderr)
+                        log=$1/log launcher=$1/launcher
+                        shift
+                        expected_refusal "$@" "$log" 'sudo: expected refusal' "$launcher" -V
+                    """, 'sh', directory, *(['--exact'] if exact else [])], cwd=HERE, capture_output=True,
+                        env=dict(os.environ, RESULT=str(status), RECORD=record, EXTRA=extra))
+                    passed = (status, record) == (1, '1') and not extra
+                    self.assertEqual(result.returncode, 0 if passed else 1, result.stdout + result.stderr)
+
+            for status, record in [(1, '1'), (124, '1'), (2, '1'), (1, 'missing'), (1, '0'), (0, '1')]:
+                for exact in (False, True):
+                    run(status, record, exact)
+            run(1, '1', True, 'sudo: /etc/sudo.conf is owned by uid 1000, should be 0')
+            run(1, '1', True, 'sudo: expected refusal')
 
     def test_system_recipe_requires_build_inputs_and_both_delivery_statuses(self):
         inspect = api['system_recipe_results']
