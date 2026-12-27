@@ -883,3 +883,53 @@ if (DARLING_EMU_DEFINITIONS)
 		target_compile_definitions(mldr_emu_callbacks_test PRIVATE ${DARLING_EMU_DEFINITIONS})
 	endif()
 endif()
+
+# Only share the identical host-test objects observed in the full-build
+# inventory. Production mldr and tests with emulation-specific definitions
+# keep their own compilation. Each original executable and CTest remains.
+option(MLDR_TEST_OBJECT_REUSE "Share identical MLDR host-test objects" OFF)
+if (MLDR_TEST_OBJECT_REUSE AND DARLING_EMU_GUESTS AND CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64")
+	function(mldr_share_test_source source)
+		get_filename_component(stem "${source}" NAME_WE)
+		set(object "mldr_test_object_${stem}")
+		list(GET ARGN 0 reference)
+		add_library(${object} OBJECT "${source}")
+		# Copy the exact common target compile context, refusing mismatches
+		# instead of silently changing any test's build flags.
+		foreach (property COMPILE_DEFINITIONS COMPILE_OPTIONS COMPILE_FLAGS INCLUDE_DIRECTORIES
+				COMPILE_FEATURES C_STANDARD C_STANDARD_REQUIRED C_EXTENSIONS
+				POSITION_INDEPENDENT_CODE INTERPROCEDURAL_OPTIMIZATION)
+			get_target_property(expected ${reference} ${property})
+			foreach (consumer IN LISTS ARGN)
+				get_target_property(actual ${consumer} ${property})
+				if (expected STREQUAL "expected-NOTFOUND")
+					if (NOT actual STREQUAL "actual-NOTFOUND")
+						message(FATAL_ERROR "Different MLDR test ${property}: ${consumer}")
+					endif()
+				elseif (NOT "${expected}" STREQUAL "${actual}")
+					message(FATAL_ERROR "Different MLDR test ${property}: ${consumer}")
+				endif()
+			endforeach()
+			if (NOT expected STREQUAL "expected-NOTFOUND")
+				set_property(TARGET ${object} PROPERTY ${property} "${expected}")
+			endif()
+		endforeach()
+		foreach (consumer IN LISTS ARGN)
+			get_target_property(sources ${consumer} SOURCES)
+			if (NOT source IN_LIST sources)
+				message(FATAL_ERROR "Missing MLDR test source ${source}: ${consumer}")
+			endif()
+			list(REMOVE_ITEM sources "${source}")
+			set_property(TARGET ${consumer} PROPERTY SOURCES "${sources}")
+			target_sources(${consumer} PRIVATE $<TARGET_OBJECTS:${object}>)
+		endforeach()
+	endfunction()
+	mldr_share_test_source(emu/emu_guest_alloc32.c
+		mldr_emu_hostobj32_test mldr_emu_lowheap32_test mldr_emu_lowheap32_ppc_test
+		mldr_emu_hostlib32_indeterminate_ptr_test mldr_emu_dlsym32_string_args_test)
+	mldr_share_test_source(emu/emu_lowheap32.c
+		mldr_emu_lowheap32_test mldr_emu_lowheap32_ppc_test
+		mldr_emu_hostlib32_indeterminate_ptr_test mldr_emu_dlsym32_string_args_test)
+	mldr_share_test_source(emu/emu_hostobj32.c
+		mldr_emu_hostobj32_test mldr_emu_hostlib32_indeterminate_ptr_test mldr_emu_dlsym32_string_args_test)
+endif()

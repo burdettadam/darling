@@ -39,7 +39,7 @@ case "$mode" in baseline|prepared|lean-debug|cache-cold|cache-warm) ;; *) exit 6
 tuning=${CI_FULL_TEST_TUNING:-standard}
 case "$tuning" in
     standard) ;;
-    warm-six|host-overlap|cost-priority|warm-six-overlap|warm-ninja|prep-overlap|metadata-grouping|metadata-shards|object-reuse) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
+    warm-six|host-overlap|cost-priority|warm-six-overlap|warm-ninja|prep-overlap|metadata-grouping|metadata-shards|object-reuse|object-reuse-extended) [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]] ;;
     *) exit 64 ;;
 esac
 printf 'CI_FULL_CONFIG mode=%s jobs=%s tuning=%s\n' "$mode" "$JOBS" "$tuning"
@@ -292,8 +292,11 @@ fi
 if [[ "$tuning" == metadata-shards && "$JOBS" -ge 4 ]]; then
     metadata_options+=(-DDARLING_CI_METADATA_TEST_SHARDS=ON)
 fi
-if [[ "$tuning" == object-reuse ]]; then
+if [[ "$tuning" == object-reuse || "$tuning" == object-reuse-extended ]]; then
     metadata_options+=(-DDSERVER_CREDENTIAL_FORK_TEST_OBJECT_REUSE=ON)
+fi
+if [[ "$tuning" == object-reuse-extended ]]; then
+    metadata_options+=(-DMLDR_TEST_OBJECT_REUSE=ON)
 fi
 printf 'CI_FULL_TUNING metadata_test_grouping=%s metadata_options=%s\n' "$metadata_test_grouping" "${metadata_options[*]}"
 # A warm Ninja experiment reuses only compiler objects, never a build
@@ -303,8 +306,7 @@ if [[ "$tuning" == warm-ninja && "$mode" == cache-warm ]]; then
     generator=Ninja
 fi
 printf 'CI_FULL_TUNING generator=%s cost_priority=%s\n' "$generator" "${#cost_options[@]}"
-run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
-    cmake -S "$DARLING_SRC" -B "$build" -G "$generator" \
+configure_args=(-G "$generator" \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
         -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS="$image_plan" -DDARLING_HELD_PATH_METADATA="$image_plan" \
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -312,7 +314,14 @@ run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXF
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE="$cache_flag" \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
         -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
-        "${debug_options[@]}" "${cost_options[@]}" "${metadata_options[@]}" "${inventory_options[@]}"
+        "${debug_options[@]}" "${cost_options[@]}" "${metadata_options[@]}" "${inventory_options[@]}")
+# Record the exact argument vector for the independent native-generation server.
+# NUL delimiting preserves spaces in flags without eval or shell re-parsing.
+if [[ "$image_plan" == ON ]]; then
+    (umask 077; printf '%s\0' "${configure_args[@]}" >"$work/results/native-cli-configure.args")
+fi
+run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
+    cmake -S "$DARLING_SRC" -B "$build" "${configure_args[@]}"
 # Join before the source build even if the assembler has already exited.
 # On earlier failure the EXIT trap drains it and preserves the failure.
 join_assembler

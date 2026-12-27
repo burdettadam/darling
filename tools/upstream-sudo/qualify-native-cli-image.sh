@@ -105,13 +105,13 @@ for relative in native-ownership/{generation-guest.sh,generation-mount.sh,protec
 done
 # The public tree and the protected input now both exist. Select them in
 # the actual server for the two read-only guest boots in this namespace.
-if ! timeout -s KILL 420 bash tools/upstream-sudo/native-ownership/build-generation-server.sh \
+if ! timeout -s KILL 900 bash tools/upstream-sudo/native-ownership/build-generation-server.sh \
     "$native" "$identifier" "$digest" >"$work/logs/native-cli-server.log" 2>&1; then
     tail -n 100 "$work/logs/native-cli-server.log"
     exit 1
 fi
 tail -n 1 "$work/logs/native-cli-server.log"
-sudo -n install -o 0 -g 0 -m 0755 "$work/darling-build/src/external/darlingserver/darlingserver" \
+sudo -n install -o 0 -g 0 -m 0755 "$work/native-generation-build/src/external/darlingserver/darlingserver" \
     "$native/program/darlingserver"
 sudo -n timeout -s KILL 480 unshare --mount --propagation private \
     /bin/bash "$native/program/generation-guest.sh" "$native" "$(id -u)" "$(id -g)" \
