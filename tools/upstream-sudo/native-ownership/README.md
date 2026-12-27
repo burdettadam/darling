@@ -64,8 +64,11 @@ unavailability is a failure, not a skipped pass. No paid runner is introduced.
 
 The ordinary three-argument `build-generation-server.sh` invocation expects
 a build without supervisor enrollment. For a separately supervised run,
-append `--require-supervisor` and provide the independent listener before
-startup. Use separate build directories. Reusing an enrolled cache for an
+append `--require-supervisor` to build both `darlingserver` and
+`dserver_external_supervisor`. Build the independent listener with that
+library and the generated `darlingserver/protected-legacy.hpp` from the
+same build directory. Start the listener before launching Darling.
+Use separate build directories. Reusing an enrolled cache for an
 ordinary run fails before linking. Enrollment grants no guest credentials.
 
 ## Native guest data volume

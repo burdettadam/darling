@@ -5,9 +5,12 @@ set -euo pipefail
 [[ $EUID != 0 ]]
 enrollment=0
 options=()
+targets=(darlingserver)
 if [[ $# == 4 && $4 == --require-supervisor ]]; then
     enrollment=1
     options+=(-DDARLING_LEGACY_SUPERVISOR_ENROLLMENT:BOOL=ON)
+    # The independent listener links this EXCLUDE_FROM_ALL target separately.
+    targets+=(dserver_external_supervisor)
 else
     [[ $# == 3 ]]
 fi
@@ -30,7 +33,7 @@ env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
 # cached enrollment requirement to run the ordinary two-boot fixture.
 header=${server%/*}/internal-include/darlingserver/protected-legacy.hpp
 grep -Fxq "#define DARLING_LEGACY_SUPERVISOR_ENROLLMENT $enrollment" "$header"
-cmake --build "$build" --target darlingserver --parallel "${JOBS:-2}"
+cmake --build "$build" --target "${targets[@]}" --parallel "${JOBS:-2}"
 [[ -f "$server" && ! -L "$server" && -x "$server" ]]
 LC_ALL=C grep -aFq -- "$generation" "$server"
 printf 'Built protected server for published CLI generation %s\n' "$id"
