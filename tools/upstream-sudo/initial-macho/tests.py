@@ -34,6 +34,48 @@ c = load('initial_contract_controls', HERE / 'contract.py')
 f = load('initial_fixture_controls', HERE / 'fixture.py')
 
 
+class StartupObservationControls(unittest.TestCase):
+    def test_execution_release_requires_observer_and_consumes_gate(self):
+        actor = object.__new__(f.InitialActor)
+        actor.pending = bytearray()
+        actor._native_exec_observer = None
+        actor.process = mock.Mock()
+        actor.process.stdin.fileno.return_value = 57
+        with mock.patch.object(f.os, 'write', return_value=1) as write:
+            with self.assertRaisesRegex(ValueError, 'completed startup'):
+                actor.release(b'H')
+            actor._startup_released = True
+            with self.assertRaisesRegex(ValueError, 'native observer'):
+                actor.release(b'H')
+            actor._native_exec_observer = object()
+            actor.pending = bytearray(b'unconsumed')
+            with self.assertRaisesRegex(ValueError, 'native observer'):
+                actor.release(b'H')
+            actor.pending.clear()
+            actor.release(b'H')
+            write.assert_called_once_with(57, b'H')
+            with self.assertRaisesRegex(ValueError, 'completed startup'):
+                actor.release(b'H')
+            with self.assertRaisesRegex(ValueError, 'one-shot'):
+                actor.release_startup_for_observation()
+
+    def test_observation_requires_exact_released_child(self):
+        expected = {'phase': 'startup-released', 'host_pid': 41, 'child_pid': 42}
+        for record in (expected, {**expected, 'child_pid': 43},
+                       {**expected, 'host_pid': 43}, {**expected, 'phase': 'server-ready'},
+                       {**expected, 'extra': True}):
+            actor = object.__new__(f.InitialActor)
+            actor.pid, actor.launchd_pid = 41, 42
+            actor.release = mock.Mock()
+            actor.receive = mock.Mock(return_value=record)
+            if record == expected:
+                actor.release_startup_for_observation()
+            else:
+                with self.assertRaisesRegex(ValueError, 'completed native startup'):
+                    actor.release_startup_for_observation()
+            actor.release.assert_called_once_with(b'G')
+
+
 class InitialReplyGateControls(unittest.TestCase):
     @unittest.skipUnless(shutil.which('c++'), 'native C++ compiler unavailable')
     def test_initial_refusal_gate_is_one_shot_and_fails_closed(self):

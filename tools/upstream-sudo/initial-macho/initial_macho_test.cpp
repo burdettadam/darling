@@ -771,6 +771,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
             require(descriptors() == expectedDescriptors, "stream installation closes temporary aliases");
         }
         expectByte(control, '.');
+        if (ordinaryReplacement) expectByte(control, 'H');
         // Only the selected coordinator can release this phase. No executable
         // or runtime FD alters the independently observed startup descriptor set.
         for (int index : {2, 5, 7}) {
@@ -1761,11 +1762,18 @@ int main(int argc, char** argv) {
         if (regularRead && (caseName == "unsigned" || caseName == "tampered"))
             require(NativeSubmissionObserver::armInitialReplyGate(childPid),
                 "arm one-shot native fixture gate before the original child is released");
+        okay(childGuard.allowReady(), "release original child only after actual Server readiness");
+        if (ordinaryReplacement) {
+            printf("{\"phase\":\"startup-released\",\"host_pid\":%d,\"child_pid\":%d}\n", serverPid, childPid);
+            fflush(stdout);
+            expectByte(STDIN_FILENO, 'H');
+            const char execute = 'H';
+            require(send(pair[0], &execute, 1, MSG_NOSIGNAL) == 1, "release fixture execution after native startup checks");
+        }
         std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, regularRead,
             ordinaryReplacement, closedStderr, contextLifecycle, inverseLifetime, refusalProfile, returningExec,
             selectedChildExec,
             std::move(pipePeers)).detach();
-        okay(childGuard.allowReady(), "release original child only after actual Server readiness");
         for (int descriptor : selectedDescriptors)
             require(close(descriptor) == 0, "retire Server copy of selected child channel");
         server->start(); throw std::runtime_error("actual Server loop returned");

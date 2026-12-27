@@ -101,6 +101,25 @@ def replacement_output(name):
 
 class InitialActor(startup.Actor):
     _last_returning_marker = None
+    _startup_released = False
+    _execution_released = False
+
+    def release(self, command):
+        if command != b'H':
+            return super().release(command)
+        require(self._startup_released and self._native_exec_observer is not None and
+                not self.pending, 'execution release requires completed startup and native observer')
+        require(os.write(self.process.stdin.fileno(), command) == 1, 'execution release write failed')
+        self._startup_released = False
+        self._execution_released = True
+
+    def release_startup_for_observation(self):
+        require(not self._startup_released and not self._execution_released, 'startup release is one-shot')
+        self.release(b'G')
+        require(self.receive() == {'phase': 'startup-released',
+                                  'host_pid': self.pid, 'child_pid': self.launchd_pid},
+                'replacement observer requires completed native startup release')
+        self._startup_released = True
 
     def diagnostics(self, *, collect_stderr=False):
         value = super().diagnostics(collect_stderr=collect_stderr)
@@ -1413,12 +1432,13 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         live = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], gc_parts, gc_images, retained=True)
         result['live_gc'] = reference(encoded(live)); result['live_generation_retained'] = True
         if replacement:
+            actor.release_startup_for_observation()
             native_exec_observer = actor.observe_native_execs(replacement_owner,
                 **({'terminal_refusal': True} if refused else
                    {'observe_exec_returns': True} if returning else {}))
             memory_owner.bind_native_exec_observer(actor, native_exec_observer)
             replacement_owner.bind_native_exec_observer(actor, native_exec_observer)
-        actor.release(b'G')
+        actor.release(b'H' if replacement else b'G')
         if memory_owner is not None:
             result['initial_image_memory_handoff'] = memory_owner.capture(actor)
             if replacement_owner is not None:
