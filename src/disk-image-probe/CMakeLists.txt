@@ -11,6 +11,11 @@ set_target_properties(darling-dmg-probe-elf PROPERTIES OUTPUT_NAME darling-dmg-p
     CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 target_compile_features(darling-dmg-probe-elf PRIVATE cxx_std_17)
 target_link_libraries(darling-dmg-probe-elf PRIVATE PkgConfig::DMG_BLKID)
+# blkid.pc advertises <blkid.h>, while the adapter includes <blkid/blkid.h>.
+# A staged host prefix may be outside the compiler's default search path.
+if(IS_ABSOLUTE "${DMG_BLKID_INCLUDEDIR}" AND EXISTS "${DMG_BLKID_INCLUDEDIR}/blkid/blkid.h")
+    target_include_directories(darling-dmg-probe-elf SYSTEM PRIVATE "${DMG_BLKID_INCLUDEDIR}")
+endif()
 set(snapshot_map "${dmg_source}/PartitionSnapshot.map")
 set_property(TARGET darling-dmg-probe-elf APPEND PROPERTY LINK_DEPENDS "${snapshot_map}")
 target_link_options(darling-dmg-probe-elf PRIVATE -Wl,--no-undefined "-Wl,--version-script=${snapshot_map}")

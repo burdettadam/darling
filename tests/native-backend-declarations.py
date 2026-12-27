@@ -45,6 +45,9 @@ class NativeBackendDeclarations(unittest.TestCase):
             (modules / "FindPkgConfig.cmake").write_text(
                 "function(pkg_check_modules prefix)\n"
                 "add_library(PkgConfig::DMG_BLKID INTERFACE IMPORTED)\n"
+                'set(root "${CMAKE_SOURCE_DIR}/host/include")\n'
+                'set(${prefix}_INCLUDEDIR "${root}" PARENT_SCOPE)\n'
+                'target_include_directories(PkgConfig::DMG_BLKID INTERFACE "${root}/blkid")\n'
                 "endfunction()\nset(PkgConfig_FOUND TRUE)\n")
             # CMakeLists are copied unchanged; the target's native fixture
             # sources are only inert stand-ins, not backend qualification.
@@ -58,7 +61,11 @@ class NativeBackendDeclarations(unittest.TestCase):
                     external = src / "src/external/darling-dmg/src"
                     external.mkdir(parents=True)
                     (external / "PartitionSnapshot.cpp").write_text("int snapshot_fixture() { return 7; }\n")
-                    (external / "native-partitions.cpp").write_text("int partition_fixture() { return 8; }\n")
+                    headers = src / "host/include/blkid"
+                    headers.mkdir(parents=True)
+                    (headers / "blkid.h").write_text("#define BLKID_FIXTURE 8\n")
+                    (external / "native-partitions.cpp").write_text(
+                        "#include <blkid/blkid.h>\nint partition_fixture() { return BLKID_FIXTURE; }\n")
                     (external / "PartitionSnapshot.map").write_text("{ global: *; };\n")
             body = [
                 "cmake_minimum_required(VERSION 3.14)",
