@@ -279,7 +279,13 @@ literal symlinks and declared hard links. It uses the same native modes as
 the verifier below. The original catalogs retain the guest UID, GID and
 mode. The image contains only the physical tree.
 
-This example uses Bash and erofs-utils 1.9.1. Run it from the repository
+For Composefs, use `--all-root` at image creation. The server's
+`immutableProjection` check requires native UID and GID zero on the backing
+objects, including directories and symlinks. Without this flag the tar
+import preserves the ordinary builder's IDs. The flag affects only the image.
+Keep the staging tree user-owned and retain the authored guest metadata.
+
+This example uses Bash and erofs-utils 1.7.1. Run it from the repository
 root with absolute paths. Use the tar stream only as image builder input.
 The tree can include absolute guest symlinks.
 
@@ -290,7 +296,7 @@ work=$(mktemp -d)
 extracted_tree="$work/extracted"
 python3 -I -B tools/install/stream-image-projection.py \
   --staging "$stage" --image-sha256 "$image_sha256" |
-  mkfs.erofs --tar=f -b 4096 -T 0 -x -1 --workers=1 "$work/cli.erofs"
+  mkfs.erofs --all-root --tar=f -b 4096 -T 0 -x -1 "$work/cli.erofs"
 fsck.erofs --extract="$extracted_tree" --no-preserve-owner --preserve-perms "$work/cli.erofs"
 python3 -I -B tools/install/verify-image-projection.py \
   --staging "$stage" --projection "$extracted_tree" --image-sha256 "$image_sha256"
@@ -300,7 +306,9 @@ Keep `pipefail` enabled. Rechecking the stage can fail after streaming has
 started. Reject the output if any step fails. Extract directly into a fresh
 location because the resulting directory is read-only. This rehearsal
 does not publish or select a generation, mount the image or admit guest
-ownership.
+ownership. Since extraction uses `--no-preserve-owner`, verify the native
+owners independently on the read-only mounted image. Compare the mounted
+Composefs tree to that same image before startup qualification.
 
 ## Check a read-only copy offline
 
