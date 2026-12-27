@@ -82,7 +82,9 @@ def inventory(root):
 
 
 def staged_directory_errors(files):
-    for name, mode in SYSTEM_DIRECTORIES.items():
+    # The CLI already owns pam.d. Check the package's copy without adding
+    # this shared directory to the transaction's sudo-owned directories.
+    for name, mode in {'etc/pam.d': 0o755, **SYSTEM_DIRECTORIES}.items():
         if files.get(name) != {'kind': 'directory', 'mode': mode}:
             yield f'Expected staged directory /{name} with mode {mode:04o}'
     if any(name.startswith('etc/sudoers.d/') for name in files):

@@ -574,6 +574,12 @@ class Delivery(unittest.TestCase):
         self.assertIn('--copied-runtime-root', result.stderr)
         self.assertEqual(list(copied.iterdir()), [])
 
+    def test_system_stage_requires_shared_pam_directory_mode(self):
+        directory = self.stage / 'etc/pam.d'
+        directory.chmod(0o700)
+        self.assertIn('Expected staged directory /etc/pam.d with mode 0755', self.inspect()['blockers'])
+        self.assertEqual(directory.stat().st_mode & 0o7777, 0o700)
+
     def test_system_stage_requires_the_declared_policy_directory(self):
         directory = self.stage / 'etc/sudoers.d'
         expected = 'Expected staged directory /etc/sudoers.d with mode 0750'
