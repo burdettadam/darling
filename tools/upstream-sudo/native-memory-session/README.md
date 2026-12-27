@@ -39,3 +39,12 @@ separate outcomes.
 This mode is an ordinary returning-exec integration fixture, with privilege
 activation disabled. It does not authorize production callers or replace
 installed-supervisor, unchanged-sudo and restricted-credential qualification.
+
+`guest.py` also accepts `--case ordinary-visudo-parser` and
+`--case ordinary-visudo-invalid`. Supply the existing parser-profile signed
+caller, the pinned upstream `visudo` as replacement, and `--policy` pointing
+to its unchanged `sudoers.dist`. The packaged runtime must include that same
+parser and its full import closure. The existing delivery inspector checks
+the closure before launch; the existing guest validators check valid input,
+syntax-error refusal, ordinary IDs, signing, descriptors and cleanup. These
+check-only cases do not authenticate users or authorize commands.

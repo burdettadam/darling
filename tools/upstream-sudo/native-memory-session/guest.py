@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actual returning-exec guest with one native supervisor/event owner.
+"""Actual ordinary guest benchmarks with one native supervisor/event owner.
 
 The native enrollment exterior is validated separately. Shared guest, capture,
 slot and exec-return joins retain their established strict validators. This
@@ -129,6 +129,8 @@ def project(raw, actor, roles, outer, loader, readonly, completed, closed=False)
 
 
 def run(options):
+    parser_case = options.case in f.contract.PARSER_CASES
+    returning = options.case == f.contract.RETURNING_EXEC_CASE
     result = dict(name=options.case, profile='native-supervisor-session', production_qualified=False)
     proc, unused_mount = f.backing.private_proc(result)
     prefix = Path(tempfile.mkdtemp(prefix='darling-server-prefix-', dir='/tmp'))
@@ -144,13 +146,35 @@ def run(options):
     require(replacement_ref['sha256'] == options.replacement_sha, 'replacement differs from independently selected bytes')
     commands = []
     payload = f.contract.PAYLOAD
-    fixture = authority.prepare(base, options.source_root, options.fixture_caller.read_bytes(), commands,
-        regular_file_read=True, directory_enumeration=True, path_queries=True, replacement_image=replacement,
-        installed_library=f.contract.installed_library(
+    if parser_case:
+        sys.path.insert(0, str(HERE.parent))
+        delivery = f.load('native_guest_delivery', HERE.parent / 'delivery.py')
+        problems = []
+        dependencies = delivery.inspect_dependencies([('runtime', payload / 'runtime')],
+            [f.contract.PARSER_TARGET['guest_path']], problems)
+        require(not problems, 'upstream parser runtime dependencies: ' + '; '.join(problems))
+        require(dependencies[f.contract.PARSER_TARGET['guest_path']]['sha256'] == replacement_ref['sha256'],
+                'runtime parser differs from independently selected replacement')
+        result['upstream_dependency_closure'] = dependencies
+        # Bind only this benchmark's five selected images. This is not a
+        # claim that the complete installed runtime cohort is qualified.
+        manifest = {'entries': {name: f.reference(f.contract.read_regular(payload / 'runtime' / name))
+                                for name in f.contract.STARTUP_IMAGES}}
+        library = f.contract.installed_images(
+            [dict(path=q, type='file' if q in f.contract.STARTUP_IMAGES else 'directory', uid=0, gid=0,
+                  mode='0755') for q in f.contract.STARTUP_PATHS], manifest, payload / 'runtime', application=True)
+        library = (library[0] + [dict(f.contract.PARSER_DIRECTORY)], library[1])
+        policy = f.contract.installed_policy(f.contract.read_regular(options.policy))
+    else:
+        library = f.contract.installed_library(
             [dict(path=q, type='file' if q == f.contract.SYSTEM_LIBRARY else 'directory', uid=0, gid=0,
                   mode='0755') for q in f.contract.SYSTEM_PATHS],
             (payload / 'runtime' / f.contract.SYSTEM_LIBRARY).read_bytes(),
-            f.reference((payload / 'runtime' / f.contract.SYSTEM_LIBRARY).read_bytes())),
+            f.reference((payload / 'runtime' / f.contract.SYSTEM_LIBRARY).read_bytes()))
+        policy = None
+    fixture = authority.prepare(base, options.source_root, options.fixture_caller.read_bytes(), commands,
+        regular_file_read=True, directory_enumeration=True, path_queries=True, replacement_image=replacement,
+        installed_library=library, installed_policy=policy, visudo_parser=parser_case,
         installed_config=f.contract.installed_config(
             [dict(path='etc', type='symlink', uid=0, gid=0, mode='0777', target='private/etc'),
              dict(path='private/etc', type='directory', uid=0, gid=0, mode='0755')], options.config.read_bytes()))
@@ -174,7 +198,7 @@ def run(options):
             inputs['image']['digest'], str(target), '1001', '1001', str(root), str(lower), str(prefix / 'mount'),
             '--initial-macho', str(loader), str(payload / 'runtime'), str(signed), signed_ref['sha256'], options.case,
             '--startup-pipe-streams', '--regular-file-read', '--directory-descriptions', '--directory-enumeration',
-            '--path-queries', '--ordinary-replacement', '--ordinary-returning-exec']
+            '--path-queries', '--ordinary-replacement', '--visudo-parser' if parser_case else '--ordinary-returning-exec']
         actor = f.InitialActor(command, native_snapshot_descriptor=worker.snapshot_fd())
         initial = actor.receive()
         require(initial['phase'] == 'instance' and initial['host_pid'] == actor.pid and
@@ -214,32 +238,35 @@ def run(options):
         worker.call('initial')
         first, unused_transport, unused_slots, unused_execution = project(worker.state(), actor, roles, outer,
             loader_stat, readonly, worker.completed)
-        controls = result['returning_exec_controls'] = {}
-        markers = result['replacement_output'] = []
-        controls['bind'] = actor.receive_returning_exec_stage(marker=f.RETURNING_EXEC_OUTPUT[0], seconds=10)
-        markers.append(f.RETURNING_EXEC_OUTPUT[0])
-        f.validate_returning_exec_stage(controls['bind'], 'returning-exec-bind', first)
-        worker.call('hold_failure')
-        actor.release_returning_exec(b'B')
-        controls['bind_sent'] = actor.receive_returning_exec_stage(seconds=5)
-        f.validate_returning_exec_stage(controls['bind_sent'], 'returning-exec-bind-sent', first)
-        worker.call('exec_failure')
-        controls['cancelled'] = actor.receive_returning_exec_stage(marker=f.RETURNING_EXEC_OUTPUT[1], seconds=10)
-        markers.append(f.RETURNING_EXEC_OUTPUT[1])
-        f.validate_returning_exec_controls(controls, first)
-        current = worker.state()
-        failure = dict(current['failure'])
-        failure.update(format=1, scope='owned-native-execve-error-return', actor_pid=actor.pid,
-            child_pid=actor.launchd_pid, tracer_pid=current['pid'], tracer_tid=current['tid'],
-            source_identity=current['source_identity'], source_executable=current['source_executable'],
-            outer_actor_pid=outer[0], outer_child_pid=outer[1], syscall_info_metadata_only=True,
-            guest_transaction_qualified=False)
-        result['native_exec_return_observation'] = failure
-        f.validate_native_exec_return(failure, controls, first)
-        actor.release_returning_exec(b'R')
+        markers = []
+        if returning:
+            controls = result['returning_exec_controls'] = {}
+            markers = result['replacement_output'] = []
+            controls['bind'] = actor.receive_returning_exec_stage(marker=f.RETURNING_EXEC_OUTPUT[0], seconds=10)
+            markers.append(f.RETURNING_EXEC_OUTPUT[0])
+            f.validate_returning_exec_stage(controls['bind'], 'returning-exec-bind', first)
+            worker.call('hold_failure')
+            actor.release_returning_exec(b'B')
+            controls['bind_sent'] = actor.receive_returning_exec_stage(seconds=5)
+            f.validate_returning_exec_stage(controls['bind_sent'], 'returning-exec-bind-sent', first)
+            worker.call('exec_failure')
+            controls['cancelled'] = actor.receive_returning_exec_stage(marker=f.RETURNING_EXEC_OUTPUT[1], seconds=10)
+            markers.append(f.RETURNING_EXEC_OUTPUT[1])
+            f.validate_returning_exec_controls(controls, first)
+            current = worker.state()
+            failure = dict(current['failure'])
+            failure.update(format=1, scope='owned-native-execve-error-return', actor_pid=actor.pid,
+                child_pid=actor.launchd_pid, tracer_pid=current['pid'], tracer_tid=current['tid'],
+                source_identity=current['source_identity'], source_executable=current['source_executable'],
+                outer_actor_pid=outer[0], outer_child_pid=outer[1], syscall_info_metadata_only=True,
+                guest_transaction_qualified=False)
+            result['native_exec_return_observation'] = failure
+            f.validate_native_exec_return(failure, controls, first)
+            actor.release_returning_exec(b'R')
         worker.call('replacement')
         observed, markers = actor.receive_replacement(name=options.case, prefix_markers=markers)
-        result['native'] = f.validate_native_replacement(observed, markers, name=options.case, ordinary_returning_exec=True)
+        result['native'] = f.validate_native_replacement(observed, markers, name=options.case,
+            ordinary_user_exec=parser_case, visudo_parser=parser_case, ordinary_returning_exec=returning)
         result['replacement_output'] = markers
         raw = worker.state()
         worker.close()  # Native ownership must end before Actor waits or cleanup.
@@ -254,7 +281,8 @@ def run(options):
         f.validate_replacement_capture(result['native'], transport)
         f.validate_replacement_standard_slots(slots, result['native'], transport, external, name=options.case)
         f.validate_native_exec_observation(execution, result['native'], first, transport, slots)
-        f.validate_returning_exec_row(result)
+        if returning:
+            f.validate_returning_exec_row(result)
         actor.kill_parent()
         terminal = actor.finish(-signal.SIGKILL)
         transport['actor_channel_eof'] = channel_retired(actor.pid, roles[1][1])
@@ -312,12 +340,16 @@ def main():
         parser.add_argument('--' + key, type=Path, required=True)
     parser.add_argument('--replacement-sha', required=True)
     parser.add_argument('--case', default=f.contract.RETURNING_EXEC_CASE)
+    parser.add_argument('--policy', type=Path, help='unchanged upstream sudoers.dist for parser profiles')
     parser.add_argument('--source-root', type=Path, default=HERE.parents[2])
     parser.add_argument('--mount-helper', type=Path, default=f.contract.PAYLOAD / 'mount-helper')
     parser.add_argument('--probe', type=Path, default=f.contract.PAYLOAD / 'composefs-probe')
     parser.add_argument('--config', type=Path, default=f.contract.PAYLOAD / 'config-plist')
     options = parser.parse_args()
-    require(options.case == f.contract.RETURNING_EXEC_CASE, 'native profile requires returning-exec acceptance')
+    require(options.case in (f.contract.RETURNING_EXEC_CASE, *f.contract.PARSER_CASES),
+            'native profile requires an existing ordinary acceptance case')
+    require((options.policy is not None) is (options.case in f.contract.PARSER_CASES),
+            'parser profiles require their exact distribution policy input')
     result = f.native.isolated(Path('/root'), {}, 1001, 1001,
         operation=lambda *unused: run(options), observation_seconds=180)
     print(json.dumps(result, sort_keys=True))

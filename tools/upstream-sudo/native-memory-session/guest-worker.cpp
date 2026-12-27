@@ -281,7 +281,7 @@ extern "C" int nmg_exec_failure(void* handle) noexcept {
 }
 extern "C" int nmg_replacement(void* handle) noexcept {
     return invoke(handle, [](Context& c) {
-        if (c.phase != 6) return -EINVAL;
+        if (c.phase != 4 && c.phase != 6) return -EINVAL;
         c.phase = -1;
         if (c.eventCount >= 2) return -EOVERFLOW;
         Observer::Generation event;
