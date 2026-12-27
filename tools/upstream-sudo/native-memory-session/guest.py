@@ -163,6 +163,8 @@ def project(raw, actor, roles, outer, loader, readonly, completed, closed=False)
 
 def run(options):
     parser_case = options.case in f.contract.PARSER_CASES
+    sudo_version = options.case == f.contract.SUDO_CASE
+    application = parser_case or sudo_version
     returning = options.case == f.contract.RETURNING_EXEC_CASE
     closed_stderr = options.case == f.contract.CLOSED_STDERR_CASE
     result = dict(name=options.case, profile='native-supervisor-session', production_qualified=False)
@@ -180,24 +182,44 @@ def run(options):
     require(replacement_ref['sha256'] == options.replacement_sha, 'replacement differs from independently selected bytes')
     commands = []
     payload = f.contract.PAYLOAD
-    if parser_case:
+    if application:
+        program = f.contract.SUDO_TARGET if sudo_version else f.contract.PARSER_TARGET
+        directory = f.contract.SUDO_DIRECTORY if sudo_version else f.contract.PARSER_DIRECTORY
         sys.path.insert(0, str(HERE.parent))
         delivery = f.load('native_guest_delivery', HERE.parent / 'delivery.py')
         problems = []
-        dependencies = delivery.inspect_dependencies([('runtime', payload / 'runtime')],
-            [f.contract.PARSER_TARGET['guest_path']], problems)
-        require(not problems, 'upstream parser runtime dependencies: ' + '; '.join(problems))
-        require(dependencies[f.contract.PARSER_TARGET['guest_path']]['sha256'] == replacement_ref['sha256'],
-                'runtime parser differs from independently selected replacement')
+        runtime = payload / 'runtime'
+        roots = [program['guest_path']]
+        if sudo_version:
+            plugin = '/usr/libexec/sudo/sudoers.so'
+            roots.append(plugin)
+            roots.extend('/' + name for name, mode in f.contract.PAM_PATHS.items() if mode != '0755')
+        dependencies = delivery.inspect_dependencies([('runtime', runtime)], roots, problems)
+        require(not problems, 'upstream application runtime dependencies: ' + '; '.join(problems))
+        require(dependencies[program['guest_path']]['sha256'] == replacement_ref['sha256'],
+                'runtime application differs from independently selected replacement')
         result['upstream_dependency_closure'] = dependencies
-        # Bind only this benchmark's five selected images. This is not a
+        # Bind the selected startup images and any required PAM inputs. This is not a
         # claim that the complete installed runtime cohort is qualified.
         manifest = {'entries': {name: f.reference(f.contract.read_regular(payload / 'runtime' / name))
                                 for name in f.contract.STARTUP_IMAGES}}
         library = f.contract.installed_images(
             [dict(path=q, type='file' if q in f.contract.STARTUP_IMAGES else 'directory', uid=0, gid=0,
                   mode='0755') for q in f.contract.STARTUP_PATHS], manifest, payload / 'runtime', application=True)
-        library = (library[0] + [dict(f.contract.PARSER_DIRECTORY)], library[1])
+        if sudo_version:
+            require(dependencies[plugin]['sha256'] == options.plugin_sha, 'policy plugin differs')
+            rows = [dict(path=name, type='directory' if mode == '0755' else 'file', uid=0, gid=0, mode=mode)
+                    for name, mode in sorted(f.contract.PAM_PATHS.items())]
+            for row in rows:
+                if row['type'] == 'file':
+                    name = row['path']
+                    raw = f.contract.read_regular(runtime / name)
+                    require(f.reference(raw)['sha256'] == dependencies['/' + name]['sha256'], 'PAM input changed')
+                    manifest['entries'][name] = dict(kind='file', mode=0o444, **f.reference(raw))
+            service = f.contract.read_regular(runtime / f.contract.PAM_SERVICE, 8192).decode()
+            rows, data = f.contract.pam_inputs(rows, service, manifest, runtime)
+            library = (library[0] + rows, {**library[1], **data})
+        library = (library[0] + [dict(directory)], library[1])
         policy = f.contract.installed_policy(f.contract.read_regular(options.policy))
     else:
         library = f.contract.installed_library(
@@ -208,7 +230,7 @@ def run(options):
         policy = None
     fixture = authority.prepare(base, options.source_root, options.fixture_caller.read_bytes(), commands,
         regular_file_read=True, directory_enumeration=True, path_queries=True, replacement_image=replacement,
-        installed_library=library, installed_policy=policy, visudo_parser=parser_case,
+        installed_library=library, installed_policy=policy, visudo_parser=parser_case, sudo_version=sudo_version,
         installed_config=f.contract.installed_config(
             [dict(path='etc', type='symlink', uid=0, gid=0, mode='0777', target='private/etc'),
              dict(path='private/etc', type='directory', uid=0, gid=0, mode='0755')], options.config.read_bytes()))
@@ -235,6 +257,8 @@ def run(options):
             '--path-queries', '--ordinary-replacement-closed-stderr' if closed_stderr else '--ordinary-replacement']
         if parser_case:
             command.append('--visudo-parser')
+        elif sudo_version:
+            command.append('--sudo-version')
         elif returning:
             command.append('--ordinary-returning-exec')
         actor = f.InitialActor(command, native_snapshot_descriptor=worker.snapshot_fd())
@@ -304,7 +328,8 @@ def run(options):
         worker.call('replacement')
         observed, markers = actor.receive_replacement(name=options.case, prefix_markers=markers)
         result['native'] = f.validate_native_replacement(observed, markers, name=options.case,
-            ordinary_user_exec=parser_case, visudo_parser=parser_case, ordinary_returning_exec=returning)
+            ordinary_user_exec=application, visudo_parser=parser_case, sudo_version=sudo_version,
+            ordinary_returning_exec=returning)
         result['replacement_output'] = markers
         raw = worker.state()
         result['issued_standard_escrow'] = validate_standard_escrow(raw, options.case)
@@ -378,17 +403,21 @@ def main():
     for key in ('library', 'replacement', 'fixture-caller'):
         parser.add_argument('--' + key, type=Path, required=True)
     parser.add_argument('--replacement-sha', required=True)
+    parser.add_argument('--plugin-sha', help='signed sudoers.so digest for ordinary sudo')
     parser.add_argument('--case', default=f.contract.RETURNING_EXEC_CASE)
-    parser.add_argument('--policy', type=Path, help='unchanged upstream sudoers.dist for parser profiles')
+    parser.add_argument('--policy', type=Path, help='unchanged upstream sudoers.dist for upstream application profiles')
     parser.add_argument('--source-root', type=Path, default=HERE.parents[2])
     parser.add_argument('--mount-helper', type=Path, default=f.contract.PAYLOAD / 'mount-helper')
     parser.add_argument('--probe', type=Path, default=f.contract.PAYLOAD / 'composefs-probe')
     parser.add_argument('--config', type=Path, default=f.contract.PAYLOAD / 'config-plist')
     options = parser.parse_args()
-    require(options.case in (f.contract.RETURNING_EXEC_CASE, f.contract.CLOSED_STDERR_CASE, *f.contract.PARSER_CASES),
+    require((options.plugin_sha is not None) is (options.case == f.contract.SUDO_CASE),
+            'only the sudo version profile requires a policy plugin digest')
+    require(options.case in (f.contract.RETURNING_EXEC_CASE, f.contract.CLOSED_STDERR_CASE,
+                             f.contract.SUDO_CASE, *f.contract.PARSER_CASES),
             'native profile requires an existing ordinary acceptance case')
-    require((options.policy is not None) is (options.case in f.contract.PARSER_CASES),
-            'parser profiles require their exact distribution policy input')
+    require((options.policy is not None) is (options.case in (f.contract.SUDO_CASE, *f.contract.PARSER_CASES)),
+            'upstream application profiles require their exact distribution policy input')
     result = f.native.isolated(Path('/root'), {}, 1001, 1001,
         operation=lambda *unused: run(options), observation_seconds=180)
     print(json.dumps(result, sort_keys=True))

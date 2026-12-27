@@ -75,3 +75,15 @@ parser and its full import closure. The existing delivery inspector checks
 the closure before launch; the existing guest validators check valid input,
 syntax-error refusal, ordinary IDs, signing, descriptors and cleanup. These
 check-only cases do not authenticate users or authorize commands.
+
+For `--case ordinary-sudo-version`, use the signed sudo-version caller
+(including `legacy-stat.c` and `-lpam`), the unchanged upstream sudo binary
+and its `--replacement-sha`, the same distribution policy, and `--plugin-sha`
+from the signing manifest for `usr/libexec/sudo/sudoers.so`. The runtime
+must supply the matching binary and plugin, the pinned sudo PAM service,
+and all three PAM modules. The runner checks their dependency closure
+before launch. The guest runs as UID 503 and GID 504 and checks the policy
+bundle, PAM service, hard links and both stat interfaces before exec.
+The selected guest sudo file is owned by 501:502 with mode 0755. Success
+requires the exact ownership refusal from `sudo -V` and exit status 1.
+This case provides no positive authentication or privileged execution evidence.
