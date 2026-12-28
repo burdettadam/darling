@@ -173,11 +173,13 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     if(BUILD_TESTING)
         # This protocol target retains but never executes the selected bytes.
         set(native_control_source "${DARLING_CHECKOUT}/tools/upstream-sudo/native-memory-session/test.cpp")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${native_control_source}")
         file(SHA256 "${native_control_source}" native_control_sha256)
         foreach(case standards repair repair-wrong-null repair-missing repair-wrong-binding repair-cancel)
             add_test(NAME native_supervisor_memory_${case}
                 COMMAND native-memory-session-test "${native_control_source}" "${native_control_sha256}" "${case}")
             set_tests_properties(native_supervisor_memory_${case} PROPERTIES
+                RESOURCE_LOCK darling_native_endpoint
                 LABELS "native-supervisor;exec-native" SKIP_RETURN_CODE 77 TIMEOUT 60)
         endforeach()
     endif()

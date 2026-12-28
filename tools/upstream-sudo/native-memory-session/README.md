@@ -4,6 +4,9 @@ Build `native-memory-session-test` in the existing native `server-startup`
 adapter configured with `DARLING_INITIAL_MACHO_FIXTURE=ON`. Run it only in the
 isolated Linux VM as the native supervisor, with
 `proc_mem.force_override=never` and the selected scope-2 tracing policy.
+The VM must have a private writable `/run` with no `/run/darling` directory.
+The test creates that directory exclusively and exercises the native endpoint
+with a fixture-owned launch record. It does not run the production service.
 
 ```sh
 native-memory-session-test SOURCE EXPECTED_SHA256 [CASE]

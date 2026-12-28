@@ -154,7 +154,7 @@ static void memoryChecks(const RetainedImageMemoryFixture::Image& image, pid_t t
     assert(RetainedImageMemoryFixture::read(image, report.address + report.page, &value, 1) == -EFAULT);
     assert(RetainedImageMemoryFixture::write(image, report.address + report.page, "X", 1) == -EFAULT);
 }
-static void serverMain(const char* directory, pid_t service, int source, int nativeGate,
+static void serverMain(pid_t service, int source, int nativeGate,
         int targetCommand, int targetCommandsWrite, int targetReportRead, int targetReportWrite, int rootReports,
         const std::array<int, 3>& issued) {
     pid_t target = fork(); assert(target >= 0);
@@ -174,14 +174,14 @@ static void serverMain(const char* directory, pid_t service, int source, int nat
     }
     assert(close(nativeGate) == 0 && close(targetReportWrite) == 0);
     sendValue(rootReports, Launch{getpid(), target});
-    FD dir(open(directory, O_PATH | O_DIRECTORY | O_CLOEXEC)); assert(dir.fd() >= 0);
-    FD node(openat(dir.fd(), SupervisorEndpoint::socketName, O_PATH | O_NOFOLLOW | O_CLOEXEC)); assert(node.fd() >= 0);
-    FD control;
-    okay(SupervisorEndpoint::connectPinned(node.fd(), control), "connect listener");
+    SupervisorEndpoint::NativeConnection connection;
+    okay(SupervisorEndpoint::connectNative(target, connection), "connect listener");
+    assert(connection.peer.pid == service && !connection.peer.uid && !connection.peer.gid);
     SupervisorEnrollment enrollment; enrollment.nativeProcess = target; enrollment.manifest.fill(7);
     FD initial, replacement;
-    okay(SupervisorTransport::enroll(control.fd(), {service, 0, 0}, enrollment, pin(target).fd(), initial, replacement), "enroll");
-    control = FD();
+    okay(SupervisorTransport::enroll(connection.control.fd(), connection.peer, enrollment,
+        pin(target).fd(), initial, replacement), "enroll");
+    connection = {};
     sendValue(rootReports, 'N'); // Launcher validation finished; native gate is still held.
     Report first = receiveValue<Report>(targetReportRead); sendValue(rootReports, first);
     auto old = RetainedImageMemoryFixture::capture(initial.fd(), {service, 0, 0}, target, 0);
@@ -282,10 +282,16 @@ int main(int argc, char** argv) {
     std::optional<SupervisorInitialImage> snapshot;
     okay(SupervisorInitialImage::prepare(source.fd(), digest, snapshot), "prepare selected initial image");
     FD image(open("/proc/self/exe", O_PATH | O_CLOEXEC)); assert(image.fd() >= 0);
-    char directory[] = "/tmp/darling-native-session.XXXXXX";
-    assert(mkdtemp(directory) && chmod(directory, 0755) == 0);
-    FD dir(open(directory, O_PATH | O_DIRECTORY | O_CLOEXEC)); assert(dir.fd() >= 0);
-    FD listener; okay(SupervisorEndpoint::listenAt(dir.fd(), 1001, listener), "listen");
+    // This isolated VM owns a fresh runtime directory. Never reuse a
+    // running service's directory or remove a pre-existing socket.
+    constexpr auto directory = "/run/darling";
+    if (mkdir(directory, 0755) || chmod(directory, 0755)) return 1;
+    FD dir, listener;
+    okay(SupervisorEndpoint::runtimeDirectory(dir), "pin runtime directory");
+    okay(SupervisorEndpoint::listenNative(1001, listener), "listen");
+    struct stat bound{};
+    assert(fstatat(dir.fd(), SupervisorEndpoint::socketName, &bound, AT_SYMLINK_NOFOLLOW) == 0);
+    assert(S_ISSOCK(bound.st_mode) && !bound.st_uid && bound.st_gid == 1001 && (bound.st_mode & 07777) == 0660);
     IssuedControl authority;
     std::array<int, 3> issuedNumbers{{-1, -1, -1}};
     if (repairCase()) for (size_t i = 0; i < issuedNumbers.size(); ++i) {
@@ -306,7 +312,7 @@ int main(int argc, char** argv) {
         assert(setgroups(0, nullptr) == 0 && setresgid(1001, 1001, 1001) == 0 &&
             setresuid(1001, 1001, 1001) == 0 && prctl(PR_SET_DUMPABLE, 1) == 0);
         pid_t server = fork(); assert(server >= 0);
-        if (!server) serverMain(directory, service, snapshot->descriptor(), start[0], commands[0],
+        if (!server) serverMain(service, snapshot->descriptor(), start[0], commands[0],
             commands[1], targetReports[0], targetReports[1], reports[1], issuedNumbers);
         assert(syscall(SYS_close_range, 3U, ~0U, 0) == 0);
         reap(server); _exit(0);
@@ -327,6 +333,11 @@ int main(int argc, char** argv) {
         alias(image.fd()), std::move(memory)});
     okay(pending.enroll(session), "enroll launch");
     assert(session && !pending);
+    std::optional<ExternalSupervisor> replaySession;
+    assert(pending.enroll(replaySession) == -EALREADY && !replaySession);
+    SupervisorEndpoint::NativeConnection retired;
+    assert(SupervisorEndpoint::connectNative(launch.target, retired) == -ECONNREFUSED);
+    assert(!retired.node && !retired.control);
     assert(receiveValue<char>(reports[0]) == 'N');
     std::unique_ptr<Observer> observer;
     okay(session->prepareMemoryObserver(observer), "prepare observer");
@@ -399,6 +410,9 @@ int main(int argc, char** argv) {
     assert(receiveValue<char>(reports[0]) == (failed ? 'F' : 'S'));
     assert(observer->retire().succeeded());
     reap(caller);
+    struct stat current{};
+    assert(fstatat(dir.fd(), SupervisorEndpoint::socketName, &current, AT_SYMLINK_NOFOLLOW) == 0);
+    assert(bound.st_dev == current.st_dev && bound.st_ino == current.st_ino);
     assert(unlinkat(dir.fd(), SupervisorEndpoint::socketName, 0) == 0 && rmdir(directory) == 0);
     alarm(0); return 0;
 }
