@@ -438,6 +438,12 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
     return value
 
 
+def validate_terminal_stderr(stderr, recorded):
+    require(reference(stderr.encode()) == {'bytes': recorded['stderr_bytes'],
+                                          'sha256': recorded['stderr_sha256']},
+            'independent stderr differs from the retired startup channel')
+
+
 def validate_native_initial_memory(value):
     fields = ('format', 'native_process', 'process_identity', 'image_sequence',
               'memory_descriptor', 'memory_device', 'memory_inode')
@@ -1616,10 +1622,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                     'negative initial image did not report its signing refusal')
         require('FAIL initial Mach-O' not in stderr, 'native initial fixture reported a failure')
         if streams:
-            recorded = result['native']['startup_streams']
-            require(reference(stderr.encode()) == {'bytes': recorded['stderr_bytes'],
-                                                  'sha256': recorded['stderr_sha256']},
-                    'independent stderr differs from the retired startup channel')
+            validate_terminal_stderr(stderr, result['native']['startup_streams'])
         result['terminal'] = {'returncode': terminal['returncode'], 'stderr': reference(stderr.encode()),
                               'child_reaped': True, 'parent_reaped': True}
         inputs['selector']['after'] = startup.selector_observation(inputs['installed'] / 'selection.json')

@@ -377,6 +377,7 @@ def run(options):
         actor = None
         require(result['all_children_reaped'] and terminal['terminal_stdout_empty'] and
                 'FAIL initial Mach-O' not in terminal['stderr'], 'native-session guest did not retire cleanly')
+        f.validate_terminal_stderr(terminal['stderr'], result['native']['startup_streams'])
         result.update(terminal=terminal, native_worker=raw, completed_native_calls=worker.completed)
         return result
     except BaseException as error:
