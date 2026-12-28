@@ -362,20 +362,15 @@ int main(int argc, char** argv) {
     assert(pending.retainCaller(getpid(), {}) == -ENODATA);
     auto wrong = identity();
     ++wrong.uid;
-    assert(pending.prepareDelivery(std::move(wrong), mldr_initial_image_validate, delivery) == -ESTALE);
-    assert(pending.prepareDelivery(identity(), nullptr, delivery) == -EINVAL && !delivery);
-    okay(pending.prepareDelivery(identity(), mldr_initial_image_validate, delivery), "prepare image delivery");
-    assert(fcntl(delivery.fd(), F_GETFD) == FD_CLOEXEC);
-    FD replay;
-    assert(pending.prepareDelivery(identity(), mldr_initial_image_validate, replay) == -EALREADY && !replay);
-    int callerPin = -1;
-    const pid_t caller = NativeChild::create(NativeChild::PidNamespace::Inherit, callerPin);
+    assert(pending.createCaller(std::move(wrong), mldr_initial_image_validate, delivery) == -ESTALE);
+    assert(pending.createCaller(identity(), nullptr, delivery) == -EINVAL && !delivery);
+    const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery);
     assert(caller >= 0);
     if (!caller) {
-        assert(callerPin == -1 && getppid() == service && getpid() != 1);
+        assert(!pending && pending.listener() == -1 && getppid() == service && getpid() != 1);
+        assert(fcntl(delivery.fd(), F_GETFD) == FD_CLOEXEC);
         // Deliver only the selected snapshot and required child/control ends.
         // The listener and the private pre-exec release remain service-owned.
-        pending.reset();
         snapshot.reset();
         for (int descriptor : {dir.fd(), image.fd(), source.fd(), start[1], reports[0],
                                serverLink.ends[0], targetLink.ends[0]})
@@ -390,9 +385,9 @@ int main(int argc, char** argv) {
         assert(syscall(SYS_close_range, 3U, ~0U, 0) == 0);
         reap(server); _exit(0);
     }
-    delivery = {};
-    assert(callerPin >= 0 && fcntl(callerPin, F_GETFD) == FD_CLOEXEC);
-    okay(pending.retainCaller(caller, FD(callerPin)), "retain direct caller");
+    assert(!delivery && !pending && pending.listener() >= 3);
+    assert(pending.retainCaller(caller, {}) == -EALREADY);
+    assert(pending.createCaller(identity(), mldr_initial_image_validate, delivery) == -EALREADY && !delivery);
     for (int descriptor : {start[0], commands[0], reports[1], targetReports[0], targetReports[1],
                            serverLink.ends[1], targetLink.ends[1]})
         assert(close(descriptor) == 0);
