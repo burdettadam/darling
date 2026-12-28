@@ -20,6 +20,7 @@ RECIPE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RECIPE))
 import package_artifacts as artifacts
 import package_baseline as baseline
+from pam_policy import create_parents
 
 
 class HistoricalBaseline(unittest.TestCase):
@@ -51,7 +52,8 @@ class HistoricalBaseline(unittest.TestCase):
         for name, depends in dependencies.items():
             root = self.root / name
             self.roots[name] = root
-            (root / 'DEBIAN').mkdir(parents=True)
+            root.mkdir()
+            create_parents(root, root / 'DEBIAN')
             (root / 'DEBIAN/control').write_text(
                 f'Package: {name}\nVersion: {self.version}\nArchitecture: amd64\nSource: darling\n'
                 f'Maintainer: Fixture <test@example.invalid>\nDescription: Synthetic archive control\nDepends: {depends}\n')
@@ -85,7 +87,7 @@ class HistoricalBaseline(unittest.TestCase):
     @staticmethod
     def put(root, name, contents, mode):
         path = root / name
-        path.parent.mkdir(parents=True, exist_ok=True)
+        create_parents(root, path.parent)
         path.write_bytes(contents)
         path.chmod(mode)
 

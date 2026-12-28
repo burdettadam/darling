@@ -44,6 +44,7 @@ class DebianArchives(unittest.TestCase):
             path.mkdir()
         (self.work / 'results').mkdir()
         self.stage = self.work / 'sudo-system-stage'
+        self.stage.mkdir()
         for name, content, mode in (
             ('usr/bin/sudo', b'synthetic signed sudo bytes\n', 0o4755),
             ('usr/sbin/visudo', b'synthetic signed visudo bytes\n', 0o755),
@@ -53,12 +54,13 @@ class DebianArchives(unittest.TestCase):
             ('etc/pam.d/sudo', b'auth required pam_fixture.so\n', 0o644),
             ('usr/share/sudo/file with spaces', b'archive name control\n', 0o644)):
             path = self.stage / name
-            path.parent.mkdir(parents=True, exist_ok=True)
+            producer.create_parents(self.stage, path.parent)
             path.write_bytes(content)
             path.chmod(mode)
         (self.stage / 'usr/bin/sudoedit').symlink_to('sudo')
         state = self.stage / 'var/db/sudo'
-        state.mkdir(parents=True)
+        producer.create_parents(self.stage, state.parent)
+        state.mkdir()
         state.chmod(0o700)
         files = delivery.inventory(self.stage)
         self.selected = {'format': 1, 'kind': 'sudo-cli-package-selection', 'package': 'darling-cli',
@@ -75,7 +77,7 @@ class DebianArchives(unittest.TestCase):
         self.package.mkdir()
         for name, value in files.items():
             source, target = self.stage / name, self.package / self.selected['destinations'][name]
-            target.parent.mkdir(parents=True, exist_ok=True)
+            producer.create_parents(self.package, target.parent)
             if value['kind'] == 'directory':
                 target.mkdir(exist_ok=True)
                 target.chmod(value['mode'])
@@ -85,7 +87,8 @@ class DebianArchives(unittest.TestCase):
                 shutil.copyfile(source, target)
                 target.chmod(value['mode'])
         control = self.package / 'DEBIAN'
-        control.mkdir()
+        # dpkg-deb requires a traversable control directory even under umask 077.
+        producer.create_parents(self.package, control)
         (control / 'control').write_text('Package: darling-cli\nVersion: 1.2.3-1\nArchitecture: all\n'
             'Maintainer: Fixture <fixture@example.invalid>\nDescription: Native archive control\n'
             'Depends: darling-system, darling-cli-gui-common, darling-cli-python2-common\n')
@@ -129,7 +132,7 @@ class DebianArchives(unittest.TestCase):
     def companion(self, name, *, kind='directory', mode=0o755):
         root = Path(tempfile.mkdtemp(prefix='companion-', dir=self.root))
         control = root / 'DEBIAN'
-        control.mkdir()
+        producer.create_parents(root, control)
         (control / 'control').write_text('Package: darling-system\nVersion: 1.2.3-1\nArchitecture: all\n'
             'Maintainer: Fixture <fixture@example.invalid>\nDescription: Companion archive control\n')
         target = root / name
@@ -544,7 +547,8 @@ class CandidateArchives(unittest.TestCase):
 
     def new_package(self, name, architecture='all', relationships=''):
         root = self.root / name
-        (root / 'DEBIAN').mkdir(parents=True)
+        root.mkdir()
+        producer.create_parents(root, root / 'DEBIAN')
         (root / 'DEBIAN/control').write_text('Package: ' + name + '\nVersion: 1.2.3-1\nSource: darling\n'
             'Architecture: ' + architecture + '\nMaintainer: Fixture <fixture@example.invalid>\n'
             'Description: Synthetic native candidate format control\n' + relationships)
