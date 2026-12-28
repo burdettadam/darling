@@ -157,6 +157,25 @@ static void test_restricted_empty(void)
 	free(env);
 }
 
+static void test_private_loader_environment(void)
+{
+	char* input[] = {
+		"__mldr_initial_image=1:10", "__mldr_initial_image=",
+		"__mldr_exec=stale", "__mldr_exec_fd=12",
+		"__mldr_exec_guest_path=1", "__mldr_exec_environment_fd=13",
+		"__mldr_initial_image_copy=keep", "__mldr_exec_fd_extra=keep", NULL
+	};
+	for (size_t i = 0; i < 6; ++i)
+		CHECK(!launcherGuestMayGet(input[i]));
+
+	char** env = launcherServerEnvironment(input, false);
+	CHECK(env && countOf(env) == 2 && env[0] == input[6] && env[1] == input[7]);
+	free(env);
+	env = launcherServerEnvironment(input, true);
+	CHECK(env && countOf(env) == 1 && !strcmp(env[0], LAUNCHER_SERVER_PATH));
+	free(env);
+}
+
 static void test_guest(void)
 {
 	CHECK(launcherGuestMayGet("HOME=/home/user"));
@@ -210,6 +229,7 @@ int main(void)
 	test_entry_names();
 	test_restricted();
 	test_restricted_empty();
+	test_private_loader_environment();
 	test_guest();
 	test_unrestricted();
 

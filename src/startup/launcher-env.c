@@ -20,6 +20,8 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <stdlib.h>
 #include <string.h>
 #include "launcher-env.h"
+#include "mldr/initial_image.h"
+#include <darlingserver/exec-startup.h>
 
 // What darlingserver reads from its environment, and why each is safe to take
 // from the invoking user:
@@ -81,10 +83,17 @@ bool launcherEnvEntryIs(const char* entry, const char* name)
 	return strncmp(entry, name, len) == 0 && entry[len] == '=';
 }
 
-// Read by the host dynamic loader.
-static const char* const hostLoaderVariables[] = {
+static const char* const privateLoaderVariables[] = {
+	// Read by the host dynamic loader.
 	"LD_LIBRARY_PATH",
 	"LD_PRELOAD",
+	// These describe one native exec. Only its sender can supply them
+	// together with the corresponding descriptors and transition.
+	MLDR_INITIAL_IMAGE_ENV_NAME,
+	DSERVER_EXEC_ENV_NAME,
+	DSERVER_EXEC_IMAGE_ENV_NAME,
+	DSERVER_EXEC_GUEST_PATH_ENV_NAME,
+	DSERVER_EXEC_ENVIRONMENT_ENV_NAME,
 };
 
 bool launcherGuestMayGet(const char* entry)
@@ -95,9 +104,9 @@ bool launcherGuestMayGet(const char* entry)
 	if (equals == NULL || equals == entry)
 		return false;
 
-	for (size_t i = 0; i < sizeof(hostLoaderVariables) / sizeof(hostLoaderVariables[0]); i++)
+	for (size_t i = 0; i < sizeof(privateLoaderVariables) / sizeof(privateLoaderVariables[0]); i++)
 	{
-		if (launcherEnvEntryIs(entry, hostLoaderVariables[i]))
+		if (launcherEnvEntryIs(entry, privateLoaderVariables[i]))
 			return false;
 	}
 	return true;

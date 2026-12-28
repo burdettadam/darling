@@ -386,7 +386,7 @@ launcher_test() {
 	shift 2
 	local srcs=()
 	for s in "$@"; do srcs+=("$root/src/startup/$s"); done
-	run_test "launcher_${name}_test" "$cc" "${cflags[@]}" "$root/tests/launcher/$test_src" "${srcs[@]}"
+	run_test "launcher_${name}_test" "$cc" "${cflags[@]}" "-I$root/src/external/darlingserver/include" "$root/tests/launcher/$test_src" "${srcs[@]}"
 	covered+=("tests/launcher/$test_src")
 }
 covered=()
