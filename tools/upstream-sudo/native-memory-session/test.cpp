@@ -321,11 +321,11 @@ int main(int argc, char** argv) {
         alias(snapshot->descriptor()), mldr_initial_image_validate};
     // The fixture reports process creation separately from enrollment. Keep
     // the launch record single-use through the full memory handoff.
-    std::optional<ExternalSupervisor::LaunchRecord> pending(ExternalSupervisor::LaunchRecord{
-        manifest, {caller, pin(caller), alias(image.fd())},
+    ExternalSupervisor::LaunchAuthority pending({
+        std::move(listener), manifest, {caller, pin(caller), alias(image.fd())},
         {launch.server, 1001, 1001}, pin(launch.server), launch.target, pin(launch.target), alias(image.fd()),
         alias(image.fd()), std::move(memory)});
-    okay(ExternalSupervisor::enrollLaunch(listener.fd(), pending, session), "enroll launch");
+    okay(pending.enroll(session), "enroll launch");
     assert(session && !pending);
     assert(receiveValue<char>(reports[0]) == 'N');
     std::unique_ptr<Observer> observer;
