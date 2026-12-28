@@ -2,6 +2,7 @@
 // Native service protocol integration only. The fixed sealed Mach-O is an
 // independently selected resource; this native target does not execute it.
 #include <darlingserver/external-supervisor.hpp>
+#include <darlingserver/native-child.hpp>
 #include <darlingserver/supervisor-endpoint.hpp>
 #include <darlingserver/supervisor-enrollment.hpp>
 #include <darlingserver/retained-image-memory.hpp>
@@ -309,8 +310,11 @@ int main(int argc, char** argv) {
         alias(snapshot->descriptor()), mldr_initial_image_validate};
     ExternalSupervisor::LaunchAuthority pending({std::move(listener), manifest, 1001, 1001,
         alias(image.fd()), alias(image.fd()), alias(image.fd()), std::move(memory)});
-    const pid_t caller = fork(); assert(caller >= 0);
+    int callerPin = -1;
+    const pid_t caller = NativeChild::create(NativeChild::PidNamespace::Inherit, callerPin);
+    assert(caller >= 0);
     if (!caller) {
+        assert(callerPin == -1 && getppid() == service && getpid() != 1);
         // Deliver only the selected snapshot and required child/control ends.
         // The listener and the private pre-exec release remain service-owned.
         pending.reset();
@@ -324,7 +328,8 @@ int main(int argc, char** argv) {
         assert(syscall(SYS_close_range, 3U, ~0U, 0) == 0);
         reap(server); _exit(0);
     }
-    okay(pending.retainCaller(caller, pin(caller)), "retain direct caller");
+    assert(callerPin >= 0 && fcntl(callerPin, F_GETFD) == FD_CLOEXEC);
+    okay(pending.retainCaller(caller, FD(callerPin)), "retain direct caller");
     for (int descriptor : {start[0], commands[0], reports[1], targetReports[0], targetReports[1]})
         assert(close(descriptor) == 0);
     Launch launch = receiveValue<Launch>(reports[0]);
