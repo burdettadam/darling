@@ -303,11 +303,18 @@ int main(int argc, char** argv) {
     int start[2], commands[2], reports[2], targetReports[2];
     for (int* fds : {start, commands, reports, targetReports}) assert(pipe2(fds, O_CLOEXEC) == 0);
     const pid_t service = getpid();
+    std::array<uint8_t, 32> manifest; manifest.fill(7);
+    ExternalSupervisor::MemoryLaunch memory{
+        {1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))},
+        alias(snapshot->descriptor()), mldr_initial_image_validate};
+    ExternalSupervisor::LaunchAuthority pending({std::move(listener), manifest, 1001, 1001,
+        alias(image.fd()), alias(image.fd()), alias(image.fd()), std::move(memory)});
     const pid_t caller = fork(); assert(caller >= 0);
     if (!caller) {
         // Deliver only the selected snapshot and required child/control ends.
         // The listener and the private pre-exec release remain service-owned.
-        for (int descriptor : {listener.fd(), dir.fd(), image.fd(), source.fd(), start[1], reports[0]})
+        pending.reset();
+        for (int descriptor : {dir.fd(), image.fd(), source.fd(), start[1], reports[0]})
             assert(close(descriptor) == 0);
         assert(setgroups(0, nullptr) == 0 && setresgid(1001, 1001, 1001) == 0 &&
             setresuid(1001, 1001, 1001) == 0 && prctl(PR_SET_DUMPABLE, 1) == 0);
@@ -321,16 +328,9 @@ int main(int argc, char** argv) {
         assert(close(descriptor) == 0);
     Launch launch = receiveValue<Launch>(reports[0]);
     std::optional<ExternalSupervisor> session;
-    std::array<uint8_t, 32> manifest; manifest.fill(7);
-    ExternalSupervisor::MemoryLaunch memory{
-        {1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))},
-        alias(snapshot->descriptor()), mldr_initial_image_validate};
-    // The fixture reports process creation separately from enrollment. Keep
-    // the launch record single-use through the full memory handoff.
-    ExternalSupervisor::LaunchAuthority pending({
-        std::move(listener), manifest, {caller, pin(caller), alias(image.fd())},
-        {launch.server, 1001, 1001}, pin(launch.server), launch.target, pin(launch.target), alias(image.fd()),
-        alias(image.fd()), std::move(memory)});
+    // Only the independently reported process identities arrive after fork.
+    okay(pending.bind({caller, launch.server, launch.target, pin(caller), pin(launch.server),
+        pin(launch.target)}), "bind launch processes");
     okay(pending.enroll(session), "enroll launch");
     assert(session && !pending);
     std::optional<ExternalSupervisor> replaySession;
