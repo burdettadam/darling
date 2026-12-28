@@ -168,7 +168,7 @@ static pid_t waitServer(pid_t server, int* status)
 	return result;
 }
 
-int launcherWaitForServerReady(int pipeFd, pid_t server, int exitWaitMs, int* status)
+int launcherWaitForServerReady(int pipeFd, pid_t server, int handle, int exitWaitMs, int* status)
 {
 	if (pipeFd < 0 || server <= 0 || exitWaitMs <= 0 || !status)
 	{
@@ -177,7 +177,6 @@ int launcherWaitForServerReady(int pipeFd, pid_t server, int exitWaitMs, int* st
 	}
 	// A helper can retain the write end after its parent exits. Watch the
 	// direct child independently and keep waitpid as the source of status.
-	int handle = launcherOpenProcessHandle(server);
 	struct pollfd watch[] = {{pipeFd, POLLIN, 0}, {handle, POLLIN, 0}};
 	struct timespec closedAt;
 	int result = -1;
@@ -211,6 +210,11 @@ int launcherWaitForServerReady(int pipeFd, pid_t server, int exitWaitMs, int* st
 			continue;
 		if (events < 0)
 			break;
+		if (watch[1].revents & POLLNVAL)
+		{
+			errno = EBADF;
+			break;
+		}
 		if (watch[1].revents || !watch[0].revents)
 			continue;
 		char byte;
@@ -232,10 +236,6 @@ int launcherWaitForServerReady(int pipeFd, pid_t server, int exitWaitMs, int* st
 			errno = EPROTO;
 		break;
 	}
-	int saved = errno;
-	if (handle >= 0)
-		close(handle);
-	errno = saved;
 	return result;
 }
 
@@ -265,10 +265,13 @@ bool launcherNonRootInitExited(pid_t server)
 	return exited;
 }
 
-enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t server, unsigned int waitMs, int* status, bool watchInit)
+enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t server, int handle, unsigned int waitMs, int* status, bool watchInit)
 {
-	const struct timespec pause = { .tv_sec = 0, .tv_nsec = 50 * 1000 * 1000 };
-	unsigned int waited = 0;
+	struct pollfd process = { .fd = handle, .events = POLLIN };
+	struct timespec start;
+	if (clock_gettime(CLOCK_MONOTONIC, &start) < 0)
+		return LAUNCHER_SOCKET_WAIT_FAILED;
+	long long nextInitCheck = 0;
 
 	for (;;)
 	{
@@ -282,12 +285,32 @@ enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t se
 			return LAUNCHER_SOCKET_WAIT_FAILED;
 		if (present)
 			return LAUNCHER_SOCKET_READY;
-		if (watchInit && waited % 500 == 0 && launcherNonRootInitExited(server))
-			return LAUNCHER_SOCKET_INIT_EXITED;
+		struct timespec now;
+		if (clock_gettime(CLOCK_MONOTONIC, &now) < 0)
+			return LAUNCHER_SOCKET_WAIT_FAILED;
+		long long waited = ((now.tv_sec - start.tv_sec) * 1000000000LL + now.tv_nsec - start.tv_nsec) / 1000000;
+		if (watchInit && waited >= nextInitCheck)
+		{
+			if (launcherNonRootInitExited(server))
+				return LAUNCHER_SOCKET_INIT_EXITED;
+			nextInitCheck = waited + 500;
+		}
 		if (waited >= waitMs)
 			return LAUNCHER_SOCKET_TIMED_OUT;
 
-		nanosleep(&pause, NULL);
-		waited += 50;
+		// A negative fd preserves timed socket checks on older kernels.
+		// A pidfd wakes us on exit, but only waitpid supplies child status.
+		int delay = waitMs - waited < 50 ? (int)(waitMs - waited) : 50;
+		if (poll(&process, 1, delay) < 0)
+		{
+			if (errno == EINTR)
+				continue;
+			return LAUNCHER_SOCKET_WAIT_FAILED;
+		}
+		if (process.revents & POLLNVAL)
+		{
+			errno = EBADF;
+			return LAUNCHER_SOCKET_WAIT_FAILED;
+		}
 	}
 }

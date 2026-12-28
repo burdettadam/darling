@@ -267,7 +267,7 @@ static void test_wait_for_server_socket(void)
 		_exit(3);
 	}
 	clock_gettime(CLOCK_MONOTONIC, &start);
-	CHECK(launcherWaitForServerSocket(path, child, 20000, &status, false) == LAUNCHER_SOCKET_SERVER_EXITED);
+	CHECK(launcherWaitForServerSocket(path, child, -1, 20000, &status, false) == LAUNCHER_SOCKET_SERVER_EXITED);
 	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 3);
 	CHECK(elapsedMs(&start) < 5000);
 
@@ -287,7 +287,7 @@ static void test_wait_for_server_socket(void)
 	siginfo_t info;
 	CHECK(waitid(P_PID, child, &info, WEXITED | WNOWAIT) == 0);
 	CHECK(access(path, F_OK) == 0);
-	CHECK(launcherWaitForServerSocket(path, child, 20000, &status, false) == LAUNCHER_SOCKET_SERVER_EXITED);
+	CHECK(launcherWaitForServerSocket(path, child, -1, 20000, &status, false) == LAUNCHER_SOCKET_SERVER_EXITED);
 	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 75);
 	CHECK(unlink(path) == 0);
 
@@ -300,7 +300,7 @@ static void test_wait_for_server_socket(void)
 		_exit(0);
 	}
 	CHECK(kill(child, SIGKILL) == 0);
-	CHECK(launcherWaitForServerSocket(path, child, 20000, &status, false) == LAUNCHER_SOCKET_SERVER_EXITED);
+	CHECK(launcherWaitForServerSocket(path, child, -1, 20000, &status, false) == LAUNCHER_SOCKET_SERVER_EXITED);
 	CHECK(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL);
 
 	// The socket file appears while the server keeps running.
@@ -315,7 +315,7 @@ static void test_wait_for_server_socket(void)
 		pause();
 		_exit(0);
 	}
-	CHECK(launcherWaitForServerSocket(path, child, 20000, &status, false) == LAUNCHER_SOCKET_READY);
+	CHECK(launcherWaitForServerSocket(path, child, -1, 20000, &status, false) == LAUNCHER_SOCKET_READY);
 	kill(child, SIGKILL);
 	waitpid(child, &status, 0);
 	unlink(path);
@@ -344,11 +344,11 @@ static void test_wait_for_server_socket(void)
 	close(release[0]);
 	if (child > 0)
 	{
-		CHECK(launcherWaitForServerSocket(path, child, 200, &status, false) == LAUNCHER_SOCKET_TIMED_OUT);
+		CHECK(launcherWaitForServerSocket(path, child, -1, 200, &status, false) == LAUNCHER_SOCKET_TIMED_OUT);
 		int handle = launcherOpenProcessHandle(child);
 		if (handle >= 0 && access("/proc/thread-self/children", R_OK) == 0)
 		{
-			CHECK(launcherWaitForServerSocket(path, child, 3000, &status, true) == LAUNCHER_SOCKET_INIT_EXITED);
+			CHECK(launcherWaitForServerSocket(path, child, -1, 3000, &status, true) == LAUNCHER_SOCKET_INIT_EXITED);
 			// A sibling launcher retrying the command cannot waitpid this server.
 			pid_t retry = fork();
 			CHECK(retry >= 0);
@@ -361,7 +361,7 @@ static void test_wait_for_server_socket(void)
 			}
 		}
 		else
-			CHECK(launcherWaitForServerSocket(path, child, 200, &status, true) == LAUNCHER_SOCKET_TIMED_OUT);
+			CHECK(launcherWaitForServerSocket(path, child, -1, 200, &status, true) == LAUNCHER_SOCKET_TIMED_OUT);
 		if (handle >= 0)
 			close(handle);
 		CHECK(waitpid(child, &status, WNOHANG) == 0);
@@ -382,7 +382,7 @@ static void test_wait_for_server_socket(void)
 		_exit(0);
 	}
 	clock_gettime(CLOCK_MONOTONIC, &start);
-	CHECK(launcherWaitForServerSocket(path, child, 300, &status, false) == LAUNCHER_SOCKET_TIMED_OUT);
+	CHECK(launcherWaitForServerSocket(path, child, -1, 300, &status, false) == LAUNCHER_SOCKET_TIMED_OUT);
 	CHECK(elapsedMs(&start) >= 300);
 	kill(child, SIGKILL);
 	waitpid(child, &status, 0);
@@ -390,7 +390,7 @@ static void test_wait_for_server_socket(void)
 	// A server that is not the caller's child cannot be waited for: an error at once, not a timeout.
 	clock_gettime(CLOCK_MONOTONIC, &start);
 	errno = 0;
-	CHECK(launcherWaitForServerSocket(path, getppid(), 20000, &status, false) == LAUNCHER_SOCKET_WAIT_FAILED);
+	CHECK(launcherWaitForServerSocket(path, getppid(), -1, 20000, &status, false) == LAUNCHER_SOCKET_WAIT_FAILED);
 	CHECK(errno == ECHILD);
 	CHECK(elapsedMs(&start) < 5000);
 
@@ -407,10 +407,13 @@ static void test_server_ready_pipe(void)
 		_exit(69);
 	// Retain a writer to model an inherited helper descriptor. Waiting
 	// for EOF alone would hang even though the server already exited.
+	int handle = launcherOpenProcessHandle(server);
 	alarm(5);
-	CHECK(launcherWaitForServerReady(fds[0], server, 5000, &status) == 0);
+	CHECK(launcherWaitForServerReady(fds[0], server, handle, 5000, &status) == 0);
 	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 69);
-	CHECK(launcherWaitForServerReady(fds[0], server, 5000, &status) == -1 && errno == ECHILD);
+	CHECK(launcherWaitForServerReady(fds[0], server, handle, 5000, &status) == -1 && errno == ECHILD);
+	if (handle >= 0)
+		CHECK(close(handle) == 0);
 	alarm(0);
 	close(fds[0]);
 	close(fds[1]);
@@ -430,13 +433,41 @@ static void test_server_ready_pipe(void)
 		_exit(read(release[0], &byte, 1) == 0 ? 0 : 1);
 	}
 	close(fds[1]);
-	CHECK(launcherWaitForServerReady(fds[0], server, 5000, &status) == 1);
-	CHECK(launcherWaitForServerReady(fds[0], server, 100, &status) == -1 && errno == ETIMEDOUT);
+	handle = launcherOpenProcessHandle(server);
+	CHECK(launcherWaitForServerReady(fds[0], server, handle, 5000, &status) == 1);
+	CHECK(launcherWaitForServerReady(fds[0], server, handle, 100, &status) == -1 && errno == ETIMEDOUT);
 	close(release[0]);
 	close(release[1]);
-	CHECK(launcherWaitForServerReady(fds[0], server, 5000, &status) == 0);
+	CHECK(launcherWaitForServerReady(fds[0], server, handle, 5000, &status) == 0);
 	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 0);
+	if (handle >= 0)
+		CHECK(close(handle) == 0);
 	close(fds[0]);
+
+	// A protected server can report prefix readiness and then fail enrollment.
+	CHECK(pipe(fds) == 0 && pipe(release) == 0);
+	server = fork();
+	CHECK(server >= 0);
+	if (server == 0)
+	{
+		close(release[1]);
+		alarm(5);
+		char byte;
+		if (write(fds[1], ".", 1) != 1 || read(release[0], &byte, 1) != 0)
+			_exit(2);
+		_exit(1);
+	}
+	close(fds[1]);
+	close(release[0]);
+	handle = launcherOpenProcessHandle(server);
+	CHECK(launcherWaitForServerReady(fds[0], server, handle, 5000, &status) == 1);
+	close(fds[0]);
+	close(release[1]);
+	CHECK(launcherWaitForServerSocket("/dev/null/missing", server, handle, 5000, &status, false)
+		== LAUNCHER_SOCKET_SERVER_EXITED);
+	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 1);
+	if (handle >= 0)
+		CHECK(close(handle) == 0);
 }
 
 int main(void)

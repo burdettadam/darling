@@ -698,15 +698,19 @@ int main(int argc, char ** argv)
 		restoreRootIds();
 		
 		setupWorkdir();
-		pidInit = spawnInitProcess();
+		int serverHandle;
+		pidInit = spawnInitProcess(&serverHandle);
 		putInitPid(pidInit);
 		
 		// Look for shellspawn's socket with the user's ids (access() checks the real uid, 0); nothing
 		// in the container can run without the server, so its exit ends the wait.
 		int serverStatus;
 		useInvokingIds();
-		enum launcher_socket_wait waited = launcherWaitForServerSocket(socketPath, pidInit, 60 * 1000, &serverStatus, g_mode == LAUNCHER_MODE_NONROOT);
+		enum launcher_socket_wait waited = launcherWaitForServerSocket(socketPath, pidInit, serverHandle,
+			60 * 1000, &serverStatus, g_mode == LAUNCHER_MODE_NONROOT);
 		int waitError = errno;
+		if (serverHandle >= 0)
+			close(serverHandle);
 		restoreRootIds();
 
 		if (waited == LAUNCHER_SOCKET_SERVER_EXITED)
@@ -1824,7 +1828,7 @@ static bool enterRootlessNamespaces(void)
 	return true;
 }
 
-pid_t spawnInitProcess(void)
+pid_t spawnInitProcess(int* serverHandle)
 {
 	pid_t pid;
 	int pipefd[2];
@@ -1896,15 +1900,19 @@ pid_t spawnInitProcess(void)
 		exit(1);
 	}
 
-	// Wait for the child to drop UID/GIDs and unshare stuff
+	// The prefix-ready byte precedes protected enrollment. Keep observing
+	// this direct child until shellspawn is ready, including across exec.
+	int handle = launcherOpenProcessHandle(pid);
 	close(pipefd[1]);
 	int status;
-	int got = launcherWaitForServerReady(pipefd[0], pid, 5000, &status);
+	int got = launcherWaitForServerReady(pipefd[0], pid, handle, 5000, &status);
 	int waitError = errno;
 	close(pipefd[0]);
 
 	if (got != 1)
 	{
+		if (handle >= 0)
+			close(handle);
 		// The server exits with EX_UNAVAILABLE if it cannot assemble the prefix in the selected filesystem mode
 		if (got < 0)
 		{
@@ -1912,10 +1920,11 @@ pid_t spawnInitProcess(void)
 			exit(1);
 		}
 		if (WIFEXITED(status) && WEXITSTATUS(status) == EX_UNAVAILABLE && chooseFsMode())
-			return spawnInitProcess();
+			return spawnInitProcess(serverHandle);
 		reportServerExit("while setting up the prefix", status);
 		exit(1);
 	}
+	*serverHandle = handle;
 
 	/*
 	snprintf(idmap, sizeof(idmap), "/proc/%d/uid_map", pid);

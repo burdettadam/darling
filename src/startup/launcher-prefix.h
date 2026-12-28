@@ -75,10 +75,11 @@ int launcherConnectUnixSocket(const struct sockaddr_un* addr, unsigned int waitM
 
 int launcherOpenProcessHandle(pid_t pid);
 
+// Both waits borrow the same server pidfd (-1 for waitpid fallback).
 // Borrow the startup pipe. Return 1 for the ready byte, 0 for a reaped
 // server (*status receives its wait status), or -1 with errno set.
 // exitWaitMs bounds only the wait for server exit after premature EOF.
-int launcherWaitForServerReady(int pipeFd, pid_t server, int exitWaitMs, int* status);
+int launcherWaitForServerReady(int pipeFd, pid_t server, int handle, int exitWaitMs, int* status);
 
 // Only a failure hint for a NonRoot server without a shellspawn socket.
 // False also covers an unknown child state. Never use this to replace a server.
@@ -98,6 +99,6 @@ enum launcher_socket_wait
 // Waits up to waitMs milliseconds for a file at path, as faccessat() with
 // AT_EACCESS sees it, while server, a child of the caller, is running. On
 // LAUNCHER_SOCKET_SERVER_EXITED *status holds the server's wait status.
-enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t server, unsigned int waitMs, int* status, bool watchInit);
+enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t server, int handle, unsigned int waitMs, int* status, bool watchInit);
 
 #endif

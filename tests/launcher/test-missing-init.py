@@ -25,7 +25,7 @@ for required in (
     "launcherFindPrefixServer(",
     "unlink(socketPath)",
     "setupWorkdir()",
-    "spawnInitProcess()",
+    "spawnInitProcess(&serverHandle)",
     "putInitPid(pidInit)",
 ):
     if required not in branch:
@@ -64,7 +64,7 @@ static void useInvokingIds(void) {}
 static void restoreRootIds(void) {}
 int unlink(const char *path) { (void)path; ++unlinks; return 0; }
 static void setupWorkdir(void) { ++setups; }
-static pid_t spawnInitProcess(void) { ++spawns; return 8002; }
+static pid_t spawnInitProcess(int *handle) { ++spawns; *handle = -1; return 8002; }
 static void putInitPid(pid_t pid) { (void)pid; ++pid_writes; }
 #include <errno.h>
 #include <stdlib.h>
@@ -72,8 +72,8 @@ static void putInitPid(pid_t pid) { (void)pid; ++pid_writes; }
 enum { LAUNCHER_MODE_NONROOT = 1, g_mode = LAUNCHER_MODE_NONROOT };
 enum launcher_socket_wait { LAUNCHER_SOCKET_READY, LAUNCHER_SOCKET_INIT_EXITED, LAUNCHER_SOCKET_SERVER_EXITED, LAUNCHER_SOCKET_TIMED_OUT, LAUNCHER_SOCKET_WAIT_FAILED };
 static enum launcher_socket_wait wait_result;
-static enum launcher_socket_wait launcherWaitForServerSocket(const char *path, pid_t server, unsigned int ms, int *status, bool watchInit) {
-    if (!watchInit) abort();
+static enum launcher_socket_wait launcherWaitForServerSocket(const char *path, pid_t server, int handle, unsigned int ms, int *status, bool watchInit) {
+    if (!watchInit || handle != -1) abort();
     (void)path; (void)server; (void)ms; *status = 0;
     if (wait_result == LAUNCHER_SOCKET_WAIT_FAILED) errno = ECHILD;
     return wait_result;
