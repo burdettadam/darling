@@ -78,7 +78,6 @@ extern "C" long __wrap_ptrace(int request, ...) {
     }
     return __real_ptrace(static_cast<enum __ptrace_request>(request), pid, address, data);
 }
-static FD pin(pid_t pid) { return FD(static_cast<int>(syscall(SYS_pidfd_open, pid, 0))); }
 static FD alias(int fd) { FD result(fcntl(fd, F_DUPFD_CLOEXEC, 20)); assert(result.fd() >= 20); return result; }
 static void okay(int error, const char* where) {
     if (error) { fprintf(stderr, "%s: %d\n", where, error); abort(); }
@@ -88,6 +87,38 @@ template<class T> static T receiveValue(int fd) { T value{}; assert(read(fd, &va
 static void reap(pid_t child) { int status; assert(waitpid(child, &status, 0) == child && WIFEXITED(status) && WEXITSTATUS(status) == 0); }
 struct Report { uintptr_t address; size_t page; dev_t device; ino_t inode; int access, seals; };
 struct Launch { pid_t server, target; };
+// Dedicated fixture links, separate from the enrollment socket. Each direct
+// parent reports its kernel-issued handle. The independent Launch report and
+// the supervisor's live ancestry and executable checks must still agree.
+struct ChildLink {
+    int ends[2];
+    ChildLink() {
+        assert(socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, ends) == 0);
+        const int enable = 1;
+        assert(setsockopt(ends[0], SOL_SOCKET, SO_PASSCRED, &enable, sizeof(enable)) == 0);
+    }
+    pid_t create(FD& lifetime) const {
+        int descriptor = -1;
+        pid_t pid = NativeChild::create(NativeChild::PidNamespace::Inherit, descriptor);
+        assert(pid >= 0);
+        if (pid) {
+            lifetime = FD(descriptor);
+            okay(sendSupervisorPacketN<1>(ends[1], &pid, sizeof(pid), &descriptor, 1), "send child handle");
+        }
+        assert(close(ends[1]) == 0);
+        return pid;
+    }
+    FD receive(pid_t parent, pid_t expected) const {
+        pollfd event{ends[0], POLLIN, 0};
+        assert(poll(&event, 1, 5000) == 1 && (event.revents & POLLIN));
+        pid_t pid = -1;
+        std::array<FD, 1> handles;
+        okay(receiveSupervisorPacketN(ends[0], {parent, 1001, 1001}, &pid, sizeof(pid), 1, handles),
+            "receive child handle");
+        assert(pid == expected && close(ends[0]) == 0);
+        return std::move(handles[0]);
+    }
+};
 static int targetMain() {
     assert(getuid() == 1001 && geteuid() == 1001 && getgid() == 1001);
     okay(mldr_initial_image_validate(10), "target initial source");
@@ -128,11 +159,11 @@ namespace DarlingServer {
 class RetainedImageMemoryFixture {
 public:
     using Image = std::shared_ptr<const RetainedImageMemory>;
-    static Image capture(int channel, ucred service, pid_t target, uint64_t sequence) {
+    static Image capture(int channel, ucred service, pid_t target, const FD& lifetime, uint64_t sequence) {
         Image image; bool sent = false;
         SupervisorCaptureBinding selected{sequence ? 2u : 1u, target, 42, sequence};
         auto result = RetainedImageMemory::exchangeCaptureOnChannel({}, channel, service, selected,
-            pin(target).fd(), image, sent, SupervisorMemoryMode::IndependentReadWrite);
+            lifetime.fd(), image, sent, SupervisorMemoryMode::IndependentReadWrite);
         assert(sent && result.succeeded() && image && image->_read);
         return image;
     }
@@ -157,8 +188,9 @@ static void memoryChecks(const RetainedImageMemoryFixture::Image& image, pid_t t
 }
 static void serverMain(pid_t service, int source, int nativeGate,
         int targetCommand, int targetCommandsWrite, int targetReportRead, int targetReportWrite, int rootReports,
-        const std::array<int, 3>& issued) {
-    pid_t target = fork(); assert(target >= 0);
+        const std::array<int, 3>& issued, const ChildLink& targetLink) {
+    FD targetPin;
+    pid_t target = targetLink.create(targetPin);
     if (!target) {
         assert(receiveValue<char>(nativeGate) == 'G');
         auto image = alias(source), command = alias(targetCommand), report = alias(targetReportWrite);
@@ -181,18 +213,18 @@ static void serverMain(pid_t service, int source, int nativeGate,
     SupervisorEnrollment enrollment; enrollment.nativeProcess = target; enrollment.manifest.fill(7);
     FD initial, replacement;
     okay(SupervisorTransport::enroll(connection.control.fd(), connection.peer, enrollment,
-        pin(target).fd(), initial, replacement), "enroll");
+        targetPin.fd(), initial, replacement), "enroll");
     connection = {};
     sendValue(rootReports, 'N'); // Launcher validation finished; native gate is still held.
     Report first = receiveValue<Report>(targetReportRead); sendValue(rootReports, first);
-    auto old = RetainedImageMemoryFixture::capture(initial.fd(), {service, 0, 0}, target, 0);
+    auto old = RetainedImageMemoryFixture::capture(initial.fd(), {service, 0, 0}, target, targetPin, 0);
     memoryChecks(old, target, first);
     pollfd eof{initial.fd(), POLLIN, 0}; assert(poll(&eof, 1, 2000) == 1);
     char byte; assert(recv(initial.fd(), &byte, 1, MSG_DONTWAIT) == 0);
     initial = FD(); sendValue(rootReports, '1');
     Report second = receiveValue<Report>(targetReportRead); sendValue(rootReports, second);
     assert(RetainedImageMemoryFixture::read(old, first.address, &byte, 1) == -ESRCH);
-    auto current = RetainedImageMemoryFixture::capture(replacement.fd(), {service, 0, 0}, target, 2);
+    auto current = RetainedImageMemoryFixture::capture(replacement.fd(), {service, 0, 0}, target, targetPin, 2);
     memoryChecks(current, target, second);
     old.reset(); current.reset();
     sendValue(rootReports, '2');
@@ -207,7 +239,7 @@ static void serverMain(pid_t service, int source, int nativeGate,
         okay(Protocol::encode(selected, request), "standard encode");
         SupervisorTransport::Reply reply; bool sent = false;
         auto outcome = SupervisorTransport::exchange({}, replacement.fd(), {service, 0, 0},
-            &request, sizeof(request), &response, sizeof(response), 0, pin(target).fd(), reply, sent);
+            &request, sizeof(request), &response, sizeof(response), 0, targetPin.fd(), reply, sent);
         if (outcome.stop == NativeWorkStop::Cancelled) return -ECANCELED;
         if (outcome.stop == NativeWorkStop::TimedOut) return -ETIMEDOUT;
         if (!outcome.succeeded()) return outcome.error;
@@ -302,6 +334,7 @@ int main(int argc, char** argv) {
         issuedNumbers[i] = authority.descriptions.slots[i].fd();
     }
     int start[2], commands[2], reports[2], targetReports[2];
+    ChildLink serverLink, targetLink;
     for (int* fds : {start, commands, reports, targetReports}) assert(pipe2(fds, O_CLOEXEC) == 0);
     const pid_t service = getpid();
     std::array<uint8_t, 32> manifest; manifest.fill(7);
@@ -318,25 +351,28 @@ int main(int argc, char** argv) {
         // Deliver only the selected snapshot and required child/control ends.
         // The listener and the private pre-exec release remain service-owned.
         pending.reset();
-        for (int descriptor : {dir.fd(), image.fd(), source.fd(), start[1], reports[0]})
+        for (int descriptor : {dir.fd(), image.fd(), source.fd(), start[1], reports[0],
+                               serverLink.ends[0], targetLink.ends[0]})
             assert(close(descriptor) == 0);
         assert(setgroups(0, nullptr) == 0 && setresgid(1001, 1001, 1001) == 0 &&
             setresuid(1001, 1001, 1001) == 0 && prctl(PR_SET_DUMPABLE, 1) == 0);
-        pid_t server = fork(); assert(server >= 0);
+        FD serverPin;
+        pid_t server = serverLink.create(serverPin);
         if (!server) serverMain(service, snapshot->descriptor(), start[0], commands[0],
-            commands[1], targetReports[0], targetReports[1], reports[1], issuedNumbers);
+            commands[1], targetReports[0], targetReports[1], reports[1], issuedNumbers, targetLink);
+        serverPin = {};
         assert(syscall(SYS_close_range, 3U, ~0U, 0) == 0);
         reap(server); _exit(0);
     }
     assert(callerPin >= 0 && fcntl(callerPin, F_GETFD) == FD_CLOEXEC);
     okay(pending.retainCaller(caller, FD(callerPin)), "retain direct caller");
-    for (int descriptor : {start[0], commands[0], reports[1], targetReports[0], targetReports[1]})
+    for (int descriptor : {start[0], commands[0], reports[1], targetReports[0], targetReports[1],
+                           serverLink.ends[1], targetLink.ends[1]})
         assert(close(descriptor) == 0);
     Launch launch = receiveValue<Launch>(reports[0]);
     std::optional<ExternalSupervisor> session;
-    // Only the independently reported process identities arrive after fork.
-    okay(pending.bind({launch.server, launch.target, pin(launch.server),
-        pin(launch.target)}), "bind launch processes");
+    okay(pending.bind({launch.server, launch.target, serverLink.receive(caller, launch.server),
+        targetLink.receive(launch.server, launch.target)}), "bind launch processes");
     okay(pending.enroll(session), "enroll launch");
     assert(session && !pending);
     std::optional<ExternalSupervisor> replaySession;
