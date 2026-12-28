@@ -733,7 +733,6 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected, int in
     // Only this test launch creates a descriptor that may cross exec.
     FD readonly(fcntl(snapshot->descriptor(), F_DUPFD_CLOEXEC, 3));
     require(readonly.fd() >= 3, "own initial image inheritance alias");
-    require(fcntl(readonly.fd(), F_SETFD, 0) == 0, "transfer only owned image across first native exec");
     return readonly;
 }
 
@@ -773,12 +772,11 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected, int in
         FD image = sealedImage(argv[16], digest(argv[17]), inheritedSnapshot);
         if (inheritedSnapshot >= 0) close(inheritedSnapshot);
         close(control);
-        auto carrier = std::string("1:") + std::to_string(image.fd());
         auto socketPath = std::string(argv[12]) + "/.darlingserver.sock";
         require(clearenv() == 0 && setenv("__mldr_sockpath", socketPath.c_str(), 1) == 0 &&
-            setenv("__mldr_DYLD_ROOT_PATH", argv[15], 1) == 0 &&
-            setenv(MLDR_INITIAL_IMAGE_ENV_NAME, carrier.c_str(), 1) == 0,
+            setenv("__mldr_DYLD_ROOT_PATH", argv[15], 1) == 0,
             "only explicit first-launch loader environment");
+        okay(SupervisorInitialImage::exportForLoader(image.fd()), "transfer owned image to loader");
         if (!selectedDescriptors.empty()) {
             require(selectedDescriptors.size() == 2, "exact selected child channel count");
             for (int descriptor : selectedDescriptors)

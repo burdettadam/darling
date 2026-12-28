@@ -10,6 +10,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <cstdio>
+#include <cstdlib>
 #include "mldr/initial_image.h"
 extern "C" {
 #include "mldr/image_protection.h"
@@ -33,6 +34,26 @@ public:
     int descriptor() const noexcept { return _image.fd(); }
     size_t size() const noexcept { return _size; }
     const Digest& digest() const noexcept { return _digest; }
+
+    // Single-threaded child only, after clearing the environment. Transfer a
+    // private alias, never the supervisor's retained descriptor.
+    static int exportForLoader(int alias) {
+        if (int error = mldr_initial_image_validate(alias)) return error;
+        const int flags = fcntl(alias, F_GETFD);
+        if (flags < 0) return -errno;
+        if (!(flags & FD_CLOEXEC)) return -EINVAL;
+        char value[sizeof("1:2147483647")];
+        const int length = snprintf(value, sizeof(value), "1:%d", alias);
+        if (length <= 0 || static_cast<size_t>(length) >= sizeof(value)) return -EINVAL;
+        if (getenv(MLDR_INITIAL_IMAGE_ENV_NAME)) return -EEXIST;
+        if (setenv(MLDR_INITIAL_IMAGE_ENV_NAME, value, 0)) return -errno;
+        if (fcntl(alias, F_SETFD, flags & ~FD_CLOEXEC)) {
+            const int error = -errno;
+            unsetenv(MLDR_INITIAL_IMAGE_ENV_NAME);
+            return error;
+        }
+        return 0;
+    }
 
     // Retain the same sealed object, without copying or changing its offset.
     // The launch owner supplies the independently selected content digest.

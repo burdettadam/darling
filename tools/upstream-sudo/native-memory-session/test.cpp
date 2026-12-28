@@ -119,17 +119,28 @@ struct ChildLink {
         return std::move(handles[0]);
     }
 };
-static int targetMain() {
+static int targetMain(bool initial) {
     assert(getuid() == 1001 && geteuid() == 1001 && getgid() == 1001);
-    okay(mldr_initial_image_validate(10), "target initial source");
-    struct stat source{}; assert(fstat(10, &source) == 0);
+    int image = -1;
+    bool present = false;
+    assert(mldr_initial_image_from_env(environ, &image, &present) && present == initial);
+    if (initial) {
+        assert(image == 10 && unsetenv(MLDR_INITIAL_IMAGE_ENV_NAME) == 0);
+    } else {
+        // The fixture keeps the same object for identity checks across exec.
+        // Only the first launch may receive the loader marker.
+        assert(image == -1);
+        image = 10;
+    }
+    okay(mldr_initial_image_validate(image), "target initial source");
+    struct stat source{}; assert(fstat(image, &source) == 0);
     size_t page = static_cast<size_t>(sysconf(_SC_PAGESIZE));
     auto* mapping = static_cast<char*>(mmap(nullptr, 2 * page, PROT_READ | PROT_WRITE,
         MAP_PRIVATE | MAP_ANONYMOUS, -1, 0));
     assert(mapping != MAP_FAILED && mprotect(mapping + page, page, PROT_NONE) == 0);
     memset(mapping, 'P', page);
     Report report{reinterpret_cast<uintptr_t>(mapping), page, source.st_dev, source.st_ino,
-        fcntl(10, F_GETFL) & O_ACCMODE, fcntl(10, F_GET_SEALS)};
+        fcntl(image, F_GETFL) & O_ACCMODE, fcntl(image, F_GET_SEALS)};
     sendValue(12, report);
     for (;;) {
         const char command = receiveValue<char>(11);
@@ -200,9 +211,11 @@ static void serverMain(pid_t service, int source, int nativeGate,
         if (repairCase()) for (size_t i = 0; i < issued.size(); ++i)
             assert(dup2(privateCopies[i].fd(), 13 + static_cast<int>(i)) == 13 + static_cast<int>(i));
         assert(syscall(SYS_close_range, 3U, ~0U, CLOSE_RANGE_CLOEXEC) == 0);
-        for (int fd : {10, 11, 12}) assert(fcntl(fd, F_SETFD, 0) == 0);
+        assert(clearenv() == 0);
+        okay(SupervisorInitialImage::exportForLoader(10), "export first image");
+        for (int fd : {11, 12}) assert(fcntl(fd, F_SETFD, 0) == 0);
         if (repairCase()) for (int fd : {13, 14, 15}) assert(fcntl(fd, F_SETFD, 0) == 0);
-        execl("/proc/self/exe", "native-memory-session", "--target", nullptr);
+        execl("/proc/self/exe", "native-memory-session", "--initial-target", nullptr);
         _exit(125);
     }
     assert(close(nativeGate) == 0 && close(targetReportWrite) == 0);
@@ -297,7 +310,8 @@ static void serverMain(pid_t service, int source, int nativeGate,
     _exit(0);
 }
 int main(int argc, char** argv) {
-    if (argc == 2 && !strcmp(argv[1], "--target")) return targetMain();
+    if (argc == 2 && !strcmp(argv[1], "--initial-target")) return targetMain(true);
+    if (argc == 2 && !strcmp(argv[1], "--target")) return targetMain(false);
     if (geteuid() || NativeImageMemory::nonforcingPolicy()) return 77;
     assert(argc == 3 || argc == 4); alarm(45);
     if (argc == 4) testCase = argv[3];
