@@ -73,6 +73,8 @@ bool launcherDirSocketPath(char* out, size_t size, int dirfd, const char* suffix
 // connected descriptor, or -1 with errno set.
 int launcherConnectUnixSocket(const struct sockaddr_un* addr, unsigned int waitMs);
 
+// Restore default SIGCHLD handling in the launcher and fork a waitable server.
+pid_t launcherForkServer(void);
 int launcherOpenProcessHandle(pid_t pid);
 
 // Both waits borrow the same server pidfd (-1 for waitpid fallback).

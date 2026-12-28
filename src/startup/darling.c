@@ -1863,11 +1863,11 @@ pid_t spawnInitProcess(int* serverHandle)
 		exit(1);
 	}
 
-	pid = fork();
+	pid = launcherForkServer();
 
 	if (pid < 0)
 	{
-		fprintf(stderr, "Cannot fork() to create darling-init: %s\n", strerror(errno));
+		fprintf(stderr, "Cannot start darling-init: %s\n", strerror(errno));
 		exit(1);
 	}
 

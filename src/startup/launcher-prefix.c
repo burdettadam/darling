@@ -21,6 +21,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <fcntl.h>
 #include <stdio.h>
 #include <poll.h>
+#include <signal.h>
 #include <sys/syscall.h>
 #include <string.h>
 #include <sys/socket.h>
@@ -145,6 +146,17 @@ int launcherConnectUnixSocket(const struct sockaddr_un* addr, unsigned int waitM
 		nanosleep(&pause, NULL);
 		waited += 20;
 	}
+}
+
+pid_t launcherForkServer(void)
+{
+	// SIG_IGN survives exec and makes Linux discard child exit status.
+	// Reset it before the server can exit, keeping the signal mask intact.
+	struct sigaction action = { .sa_handler = SIG_DFL };
+	sigemptyset(&action.sa_mask);
+	if (sigaction(SIGCHLD, &action, NULL) < 0)
+		return -1;
+	return fork();
 }
 
 // A handle that becomes readable when the process has exited, or -1 when the

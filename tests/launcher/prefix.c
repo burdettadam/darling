@@ -399,9 +399,14 @@ static void test_wait_for_server_socket(void)
 
 static void test_server_ready_pipe(void)
 {
-	int fds[2], status;
+	int fds[2], status = 0;
 	CHECK(pipe(fds) == 0);
-	pid_t server = fork();
+	// An ignored SIGCHLD survives exec of the CLI. The server's status
+	// must still reach the launcher so it can choose a filesystem retry.
+	struct sigaction ignored = { .sa_handler = SIG_IGN }, previous;
+	sigemptyset(&ignored.sa_mask);
+	CHECK(sigaction(SIGCHLD, &ignored, &previous) == 0);
+	pid_t server = launcherForkServer();
 	CHECK(server >= 0);
 	if (server == 0)
 		_exit(69);
@@ -412,6 +417,7 @@ static void test_server_ready_pipe(void)
 	CHECK(launcherWaitForServerReady(fds[0], server, handle, 5000, &status) == 0);
 	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 69);
 	CHECK(launcherWaitForServerReady(fds[0], server, handle, 5000, &status) == -1 && errno == ECHILD);
+	CHECK(sigaction(SIGCHLD, &previous, NULL) == 0);
 	if (handle >= 0)
 		CHECK(close(handle) == 0);
 	alarm(0);
