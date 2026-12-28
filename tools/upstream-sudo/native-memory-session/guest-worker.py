@@ -21,9 +21,8 @@ class NativeWorker:
             'nmg_create': [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32, ctypes.c_uint32,
                            ctypes.POINTER(pointer)],
             'nmg_snapshot_fd': [pointer],
-            'nmg_pin_loader': [pointer, ctypes.c_char_p, ctypes.c_char_p],
-            'nmg_bind': [pointer, ctypes.c_int, ctypes.c_int, ctypes.c_char_p,
-                         ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p],
+            'nmg_pin_launch': [pointer, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p],
+            'nmg_bind_pinned': [pointer, ctypes.c_int, ctypes.c_int],
             'nmg_state': [pointer, ctypes.c_void_p, ctypes.c_size_t],
             'nmg_close': [ctypes.POINTER(pointer)],
         }
@@ -64,18 +63,17 @@ class NativeWorker:
             raise RuntimeError('native worker snapshot is not a private retained descriptor')
         return descriptor
 
-    def bind(self, parent, child, manifest, server, loader, loader_sha):
+    def bind(self, parent, child):
         self._thread()
-        result = self.library.nmg_bind(self.context, parent, child, manifest.encode('ascii'),
-                                       os.fsencode(server), os.fsencode(loader), loader_sha.encode('ascii'))
+        result = self.library.nmg_bind_pinned(self.context, parent, child)
         self._result('bind', result)
         self.completed.append('bind')
 
-    def pin_loader(self, loader, expected):
+    def pin_launch(self, server, manifest, loader, expected):
         self._thread()
-        self._result('pin_loader', self.library.nmg_pin_loader(
-            self.context, os.fsencode(loader), expected.encode('ascii')))
-        self.completed.append('pin_loader')
+        self._result('pin_launch', self.library.nmg_pin_launch(
+            self.context, os.fsencode(server), manifest.encode('ascii'), os.fsencode(loader), expected.encode('ascii')))
+        self.completed.append('pin_launch')
 
     def state(self):
         self._thread()

@@ -118,7 +118,7 @@ def project(raw, actor, roles, outer, loader, readonly, completed, closed=False)
         request_credentials={'pid': actor.pid, 'uid': 1001, 'gid': 1001}, child_native_ids=[1001] * 4,
         memory_identity=first['memory_identity'], memory_access='write-only',
         source_uid=loader.st_uid, source_gid=loader.st_gid, source_mode=stat.S_IMODE(loader.st_mode),
-        source_retained_before_launch='pin_loader' in completed, post_exec_source_matched=captured,
+        source_retained_before_launch='pin_launch' in completed, post_exec_source_matched=captured,
         force_override_never=captured, original_child_pidfd_bound=captured, held_image_unchanged=captured,
         private_proc_readonly=readonly, one_response_sent=captured, supervisor_memory_retired=closed,
         supervisor_source_retired=closed, supervisor_channel_retired=closed,
@@ -270,7 +270,6 @@ def run(options):
     actor = None
     operation_error = None
     try:
-        worker.pin_loader(loader, loader_ref['sha256'])
         command = [str(payload / 'initial-macho-test'), '--installed', str(root / 'generation'),
             inputs['selection']['generation_id'], inputs['selection']['manifest_sha256'], str(image),
             inputs['image']['digest'], str(target), '1001', '1001', str(root), str(lower), str(prefix / 'mount'),
@@ -283,6 +282,7 @@ def run(options):
             command.append('--sudo-version')
         elif returning:
             command.append('--ordinary-returning-exec')
+        worker.pin_launch(command[0], inputs['selection']['manifest_sha256'], loader, loader_ref['sha256'])
         actor = f.InitialActor(command, native_snapshot_descriptor=worker.snapshot_fd())
         initial = actor.receive()
         require(initial['phase'] == 'instance' and initial['host_pid'] == actor.pid and
@@ -291,7 +291,7 @@ def run(options):
         selected = os.fstat(worker.snapshot_fd())
         instance = f.startup.instance_observation(actor, initial, 1001, 1001, f.startup.namespace_identity('self'),
             native_snapshot=(worker.snapshot_fd(), selected.st_dev, selected.st_ino))
-        worker.bind(actor.pid, actor.launchd_pid, inputs['selection']['manifest_sha256'], command[0], loader, loader_ref['sha256'])
+        worker.bind(actor.pid, actor.launchd_pid)
         actor.release(b'M')
         worker.call('enroll')
         ready = actor.receive(seconds=35)

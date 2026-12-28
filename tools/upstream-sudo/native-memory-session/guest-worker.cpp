@@ -36,12 +36,44 @@ int digest(const char* text, SupervisorInitialImage::Digest& value) {
 struct Capture { SupervisorCaptureBinding binding{}; Observer::HeldObservation held{}; struct stat memory{}; };
 struct Sample { Protocol::Response packet{}; Observer::HeldObservation held{}; };
 struct Escrow { SupervisorIssuedStandards::Frame packet{}; Observer::HeldObservation held{}; };
+// The fixture selects both executables before it starts the actor. Process
+// IDs supplied later cannot choose or replace either reference image.
+struct LaunchImage {
+    FD file;
+    struct stat selected{};
+    std::string path;
+
+    int fd() const { return file.fd(); }
+    static bool admitted(const struct stat& info) {
+        return S_ISREG(info.st_mode) && !info.st_uid && !info.st_gid &&
+            info.st_size > 0 && (info.st_mode & 0111) && !(info.st_mode & 07022);
+    }
+    int retain(const char* name) {
+        if (!name) return -EINVAL;
+        path = name;
+        file = FD(open(name, O_PATH | O_CLOEXEC | O_NOFOLLOW));
+        if (file.fd() < 0 || fstat(file.fd(), &selected)) return -errno;
+        return admitted(selected) ? 0 : -EPERM;
+    }
+    int recheck() const {
+        struct stat current{}, held{};
+        if (fstat(file.fd(), &held) || lstat(path.c_str(), &current)) return -errno;
+        if (current.st_dev != selected.st_dev || current.st_ino != selected.st_ino ||
+                held.st_size != selected.st_size ||
+                held.st_mtim.tv_sec != selected.st_mtim.tv_sec || held.st_mtim.tv_nsec != selected.st_mtim.tv_nsec ||
+                held.st_ctim.tv_sec != selected.st_ctim.tv_sec || held.st_ctim.tv_nsec != selected.st_ctim.tv_nsec)
+            return -ESTALE;
+        return admitted(current) && admitted(held) ? 0 : -EPERM;
+    }
+};
 struct Context {
     const pid_t pid = getpid(), tid = static_cast<pid_t>(syscall(SYS_gettid));
     uid_t uid; gid_t gid; pid_t parent = -1, child = -1;
     int phase = 0, hookError = 0, detachStatus = 0;
-    FD directory, listener, parentPin, childPin, server, loader, procRoot;
-    struct stat node{}, snapshotStat{}, loaderStat{}, bootstrap[2]{};
+    FD directory, listener, parentPin, childPin, procRoot;
+    LaunchImage server, loader;
+    SupervisorInitialImage::Digest manifest{};
+    struct stat node{}, snapshotStat{}, bootstrap[2]{};
     bool detached = false, enrolled = false, failureObserved = false;
     std::string loaderHash;
     std::optional<SupervisorInitialImage> snapshot;
@@ -169,62 +201,50 @@ extern "C" int nmg_create(const char* source, const char* hash, uint32_t uid, ui
 extern "C" int nmg_snapshot_fd(void* handle) noexcept {
     return invoke(handle, [](Context& c) { return c.snapshot->descriptor(); });
 }
-extern "C" int nmg_pin_loader(void* handle, const char* loader, const char* loaderHash) noexcept {
+extern "C" int nmg_pin_launch(void* handle, const char* server, const char* manifest,
+        const char* loader, const char* loaderHash) noexcept {
     return invoke(handle, [&](Context& c) {
-        if (c.phase || c.loader.fd() >= 0 || !loader) return -EINVAL;
+        if (c.phase || c.loader.file) return -EINVAL;
+        LaunchImage actor, retained;
+        if (int error = actor.retain(server)) return error;
+        if (int error = retained.retain(loader)) return error;
+        if (int error = digest(manifest, c.manifest)) return error;
         SupervisorInitialImage::Digest expected{};
         if (int error = digest(loaderHash, expected)) return error;
-        FD retained(open(loader, O_PATH | O_CLOEXEC | O_NOFOLLOW));
-        if (retained.fd() < 0) return -errno;
         FD readable(open(loader, O_RDONLY | O_CLOEXEC | O_NOFOLLOW));
         if (readable.fd() < 0) return -errno;
         std::optional<SupervisorInitialImage> checked;
         if (int error = SupervisorInitialImage::prepare(readable.fd(), expected, checked)) return error;
-        struct stat original{}, selected{};
-        if (fstat(retained.fd(), &selected) || fstat(readable.fd(), &original)) return -errno;
-        if (original.st_dev != selected.st_dev || original.st_ino != selected.st_ino) return -ESTALE;
-        if (!S_ISREG(selected.st_mode) || selected.st_uid || selected.st_gid ||
-                !(selected.st_mode & 0111) || (selected.st_mode & 07022)) return -EPERM;
-        c.loaderStat = selected; c.loaderHash = loaderHash; c.loader = std::move(retained);
+        struct stat original{};
+        if (fstat(readable.fd(), &original)) return -errno;
+        if (original.st_dev != retained.selected.st_dev || original.st_ino != retained.selected.st_ino) return -ESTALE;
+        c.loaderHash = loaderHash;
+        c.server = std::move(actor);
+        c.loader = std::move(retained);
         return 0;
     });
 }
-extern "C" int nmg_bind(void* handle, int parent, int child, const char* manifest,
-        const char* server, const char* loader, const char* loaderHash) noexcept {
+extern "C" int nmg_bind_pinned(void* handle, int parent, int child) noexcept {
     return invoke(handle, [&](Context& c) {
-        if (c.phase || parent <= 0 || child <= 0 || parent == child || !server || !loader) return -EINVAL;
-        if (c.loader.fd() < 0 || !loaderHash || c.loaderHash != loaderHash) return -ESTALE;
-        SupervisorInitialImage::Digest selectedManifest{};
-        if (int error = digest(manifest, selectedManifest)) return error;
+        if (c.phase || parent <= 0 || child <= 0 || parent == child) return -EINVAL;
+        if (!c.loader.file || !c.server.file) return -ESTALE;
+        c.phase = -1;
+        if (int error = c.server.recheck()) return error;
+        if (int error = c.loader.recheck()) return error;
         c.parentPin = pin(parent); if (c.parentPin.fd() < 0) return -errno;
         c.childPin = pin(child); if (c.childPin.fd() < 0) return -errno;
-        c.server = FD(open(server, O_PATH | O_CLOEXEC | O_NOFOLLOW));
-        if (c.server.fd() < 0) return -errno;
-        FD candidate(open(loader, O_PATH | O_CLOEXEC | O_NOFOLLOW));
-        if (candidate.fd() < 0) return -errno;
-        struct stat original{}, retainedNow{};
-        if (fstat(c.loader.fd(), &retainedNow) || fstat(candidate.fd(), &original)) return -errno;
-        if (original.st_dev != c.loaderStat.st_dev || original.st_ino != c.loaderStat.st_ino) return -ESTALE;
-        if (retainedNow.st_size != c.loaderStat.st_size ||
-                retainedNow.st_mtim.tv_sec != c.loaderStat.st_mtim.tv_sec || retainedNow.st_mtim.tv_nsec != c.loaderStat.st_mtim.tv_nsec ||
-                retainedNow.st_ctim.tv_sec != c.loaderStat.st_ctim.tv_sec || retainedNow.st_ctim.tv_nsec != c.loaderStat.st_ctim.tv_nsec) return -ESTALE;
-        const auto admitted = [](const struct stat& image) {
-            return S_ISREG(image.st_mode) && image.st_uid == 0 && image.st_gid == 0 &&
-                (image.st_mode & 0111) && !(image.st_mode & 07022);
-        };
-        if (!admitted(original) || !admitted(retainedNow)) return -EPERM;
         FD userNamespace(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC));
         if (userNamespace.fd() < 0) return -errno;
         ExternalSupervisor::MemoryLaunch memory{{c.uid, c.gid, {c.gid}, std::move(userNamespace), alias(c.procRoot.fd())},
             alias(c.snapshot->descriptor()), mldr_initial_image_validate, true};
         SupervisorEnrollment enrollment{};
         enrollment.nativeProcess = child;
-        enrollment.manifest = selectedManifest;
+        enrollment.manifest = c.manifest;
         c.session.emplace(ucred{parent, c.uid, c.gid}, enrollment, alias(c.parentPin.fd()),
             alias(c.childPin.fd()), alias(c.server.fd()), std::nullopt, alias(c.loader.fd()),
             std::optional<ExternalSupervisor::MemoryLaunch>(std::move(memory)));
         if (int error = c.session->status()) { c.session.reset(); return error; }
-        c.parent = parent; c.child = child; c.loaderHash = loaderHash; c.phase = 1;
+        c.parent = parent; c.child = child; c.phase = 1;
         return 0;
     });
 }
@@ -233,7 +253,8 @@ extern "C" int nmg_enroll(void* handle) noexcept {
         if (c.phase != 1) return -EINVAL;
         c.phase = -1;
         Observe observation(c);
-        if (int error = c.session->acceptEnrollment(c.listener.fd(), c.budget())) return error;
+        FD listener = std::move(c.listener);
+        if (int error = c.session->acceptEnrollment(listener.fd(), c.budget())) return error;
         if (c.hookError) return c.hookError;
         if (!c.enrolled) return -ENOMSG;
         c.phase = 2; return 0;
@@ -334,8 +355,8 @@ extern "C" int nmg_state(void* handle, void* buffer, size_t capacity) noexcept {
         std::ostringstream s;
         s << "{\"pid\":" << c.pid << ",\"tid\":" << c.tid << ",\"actor_pid\":" << c.parent
           << ",\"child_pid\":" << c.child << ",\"phase\":" << c.phase
-          << ",\"source_identity\":[" << c.loaderStat.st_dev << ',' << c.loaderStat.st_ino
-          << "],\"source_executable\":{\"bytes\":" << c.loaderStat.st_size << ",\"sha256\":\"" << c.loaderHash
+          << ",\"source_identity\":[" << c.loader.selected.st_dev << ',' << c.loader.selected.st_ino
+          << "],\"source_executable\":{\"bytes\":" << c.loader.selected.st_size << ",\"sha256\":\"" << c.loaderHash
           << "\"},\"snapshot_identity\":[" << c.snapshotStat.st_dev << ',' << c.snapshotStat.st_ino << "],\"bootstrap\":[";
         if (c.enrolled) for (unsigned i = 0; i < 2; ++i) {
             if (i) s << ',';
