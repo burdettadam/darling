@@ -345,3 +345,11 @@ fixed-path test probe. It requires managed path stat and rejects credential
 token activation. Independent review confirmed that the paired-ID syscalls,
 saved-ID rules and guest expectations are unchanged. This refresh covers
 development inputs only. Runtime qualification remains open.
+
+## Guest credential writer review, 27 December 2026
+
+Server `16ddad93` removes the unused collapsed-ID writer and its declaration.
+Independent review found no production callers. The host fixtures now use
+typed operations. The paired-ID rules and guest acceptance criteria are
+unchanged. Both linked server variants matched their previous SHA-256 hashes.
+This refresh covers development only. Guest qualification remains open.
