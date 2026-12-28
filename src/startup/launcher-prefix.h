@@ -77,7 +77,8 @@ int launcherOpenProcessHandle(pid_t pid);
 
 // Borrow the startup pipe. Return 1 for the ready byte, 0 for a reaped
 // server (*status receives its wait status), or -1 with errno set.
-int launcherWaitForServerReady(int pipeFd, pid_t server, int* status);
+// exitWaitMs bounds only the wait for server exit after premature EOF.
+int launcherWaitForServerReady(int pipeFd, pid_t server, int exitWaitMs, int* status);
 
 // Only a failure hint for a NonRoot server without a shellspawn socket.
 // False also covers an unknown child state. Never use this to replace a server.

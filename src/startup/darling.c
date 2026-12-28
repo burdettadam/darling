@@ -1880,7 +1880,7 @@ pid_t spawnInitProcess(void)
 	// Wait for the child to drop UID/GIDs and unshare stuff
 	close(pipefd[1]);
 	int status;
-	int got = launcherWaitForServerReady(pipefd[0], pid, &status);
+	int got = launcherWaitForServerReady(pipefd[0], pid, 5000, &status);
 	int waitError = errno;
 	close(pipefd[0]);
 

@@ -408,9 +408,9 @@ static void test_server_ready_pipe(void)
 	// Retain a writer to model an inherited helper descriptor. Waiting
 	// for EOF alone would hang even though the server already exited.
 	alarm(5);
-	CHECK(launcherWaitForServerReady(fds[0], server, &status) == 0);
+	CHECK(launcherWaitForServerReady(fds[0], server, 5000, &status) == 0);
 	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 69);
-	CHECK(launcherWaitForServerReady(fds[0], server, &status) == -1 && errno == ECHILD);
+	CHECK(launcherWaitForServerReady(fds[0], server, 5000, &status) == -1 && errno == ECHILD);
 	alarm(0);
 	close(fds[0]);
 	close(fds[1]);
@@ -424,14 +424,19 @@ static void test_server_ready_pipe(void)
 		close(release[1]);
 		alarm(5);
 		char byte;
-		_exit(write(fds[1], ".", 1) == 1 && read(release[0], &byte, 1) == 0 ? 0 : 1);
+		if (write(fds[1], ".", 1) != 1)
+			_exit(1);
+		close(fds[1]);
+		_exit(read(release[0], &byte, 1) == 0 ? 0 : 1);
 	}
 	close(fds[1]);
-	CHECK(launcherWaitForServerReady(fds[0], server, &status) == 1);
+	CHECK(launcherWaitForServerReady(fds[0], server, 5000, &status) == 1);
+	CHECK(launcherWaitForServerReady(fds[0], server, 100, &status) == -1 && errno == ETIMEDOUT);
 	close(release[0]);
 	close(release[1]);
+	CHECK(launcherWaitForServerReady(fds[0], server, 5000, &status) == 0);
+	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 0);
 	close(fds[0]);
-	CHECK(waitpid(server, &status, 0) == server && WIFEXITED(status) && WEXITSTATUS(status) == 0);
 }
 
 int main(void)

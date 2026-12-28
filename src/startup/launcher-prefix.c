@@ -159,18 +159,18 @@ int launcherOpenProcessHandle(pid_t pid)
 #endif
 }
 
-static pid_t waitServer(pid_t server, int* status, int flags)
+static pid_t waitServer(pid_t server, int* status)
 {
 	pid_t result;
 	do
-		result = waitpid(server, status, flags);
+		result = waitpid(server, status, WNOHANG);
 	while (result < 0 && errno == EINTR);
 	return result;
 }
 
-int launcherWaitForServerReady(int pipeFd, pid_t server, int* status)
+int launcherWaitForServerReady(int pipeFd, pid_t server, int exitWaitMs, int* status)
 {
-	if (pipeFd < 0 || server <= 0 || !status)
+	if (pipeFd < 0 || server <= 0 || exitWaitMs <= 0 || !status)
 	{
 		errno = EINVAL;
 		return -1;
@@ -179,16 +179,34 @@ int launcherWaitForServerReady(int pipeFd, pid_t server, int* status)
 	// direct child independently and keep waitpid as the source of status.
 	int handle = launcherOpenProcessHandle(server);
 	struct pollfd watch[] = {{pipeFd, POLLIN, 0}, {handle, POLLIN, 0}};
+	struct timespec closedAt;
 	int result = -1;
 	for (;;)
 	{
-		pid_t reaped = waitServer(server, status, WNOHANG);
+		pid_t reaped = waitServer(server, status);
 		if (reaped != 0)
 		{
 			result = reaped == server ? 0 : -1;
 			break;
 		}
-		int events = poll(watch, 2, handle < 0 ? 50 : -1);
+		int timeout = -1;
+		if (watch[0].fd < 0)
+		{
+			struct timespec now;
+			if (clock_gettime(CLOCK_MONOTONIC, &now) < 0)
+				break;
+			long long elapsed = (now.tv_sec - closedAt.tv_sec) * 1000000000LL
+				+ now.tv_nsec - closedAt.tv_nsec;
+			if (elapsed / 1000000 >= exitWaitMs)
+			{
+				errno = ETIMEDOUT;
+				break;
+			}
+			timeout = exitWaitMs - elapsed / 1000000;
+		}
+		if (handle < 0 && (timeout < 0 || timeout > 50))
+			timeout = 50;
+		int events = poll(watch, 2, timeout);
 		if (events < 0 && errno == EINTR)
 			continue;
 		if (events < 0)
@@ -200,8 +218,15 @@ int launcherWaitForServerReady(int pipeFd, pid_t server, int* status)
 		if (count < 0 && errno == EINTR)
 			continue;
 		if (!count)
-			result = waitServer(server, status, 0) == server ? 0 : -1;
-		else if (count == 1 && byte == '.')
+		{
+			// EOF can precede an ordinary exit. Preserve its status without
+			// waiting indefinitely for a live server that closed the pipe.
+			if (clock_gettime(CLOCK_MONOTONIC, &closedAt) < 0)
+				break;
+			watch[0].fd = -1;
+			continue;
+		}
+		if (count == 1 && byte == '.')
 			result = 1;
 		else if (count == 1)
 			errno = EPROTO;
@@ -250,7 +275,7 @@ enum launcher_socket_wait launcherWaitForServerSocket(const char* path, pid_t se
 		// A socket path can outlive its server. Check the child after the
 		// lookup so an exit during the lookup also takes precedence.
 		bool present = faccessat(AT_FDCWD, path, F_OK, AT_EACCESS) == 0;
-		pid_t reaped = waitServer(server, status, WNOHANG);
+		pid_t reaped = waitServer(server, status);
 		if (reaped == server)
 			return LAUNCHER_SOCKET_SERVER_EXITED;
 		if (reaped < 0)
