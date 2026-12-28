@@ -92,6 +92,9 @@ add_executable(darling darling.c launcher-env.c launcher-hostlink.c launcher-ids
 if(NOT "${DARLING_COMPOSEFS_INSTALLATION_ROOT}" STREQUAL "" OR NOT "${DARLING_LEGACY_GENERATION_ROOT}" STREQUAL "")
     target_compile_definitions(darling PRIVATE DARLING_PROTECTED_STARTUP=1)
 endif()
+if(NOT "${DARLING_COMPOSEFS_INSTALLATION_ROOT}" STREQUAL "")
+    target_compile_definitions(darling PRIVATE DARLING_COMPOSEFS_STARTUP=1)
+endif()
 # The launcher hands emulated programs to muvm on hosts whose pages are too large for the backend; the
 # compatibility-mode backend runs on the host's own pages and needs none of it.
 if (NOT DARLING_EMU_COMPAT32)

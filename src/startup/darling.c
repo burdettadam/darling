@@ -421,15 +421,22 @@ int main(int argc, char ** argv)
 #if defined(DARLING_PROTECTED_STARTUP)
 	// Joining an existing server does not start one. Probe without cleaning
 	// the pid file or repairing a stopped prefix on an unsupported launch.
-	const char* rootRequired = "The configured protected installation requires native Root mode\n";
-	if (!privilegedMode() && strcmp(argv[1], "shutdown") != 0)
+	const char* startError = NULL;
+	if (!privilegedMode())
+		startError = "The configured protected installation requires native Root mode\n";
+#if defined(DARLING_COMPOSEFS_STARTUP)
+	// installedSelection requires nonzero invoking IDs even in native Root mode.
+	else if (!g_originalUid || !g_originalGid)
+		startError = "The configured ComposeFS installation requires a nonzero invoking UID and GID\n";
+#endif
+	if (startError && strcmp(argv[1], "shutdown") != 0)
 	{
 		useInvokingIds();
 		pid_t running = initialized ? findInitProcess(false) : 0;
 		restoreRootIds();
 		if (!running)
 		{
-			fputs(rootRequired, stderr);
+			fputs(startError, stderr);
 			return 1;
 		}
 	}
@@ -646,9 +653,9 @@ int main(int argc, char ** argv)
 
 #if defined(DARLING_PROTECTED_STARTUP)
 	// The server observed before prefix maintenance may have exited.
-	if (!pidInit && !privilegedMode())
+	if (!pidInit && startError)
 	{
-		fputs(rootRequired, stderr);
+		fputs(startError, stderr);
 		return 1;
 	}
 #endif
