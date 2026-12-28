@@ -324,12 +324,13 @@ int main(int argc, char** argv) {
         assert(syscall(SYS_close_range, 3U, ~0U, 0) == 0);
         reap(server); _exit(0);
     }
+    okay(pending.retainCaller(caller, pin(caller)), "retain direct caller");
     for (int descriptor : {start[0], commands[0], reports[1], targetReports[0], targetReports[1]})
         assert(close(descriptor) == 0);
     Launch launch = receiveValue<Launch>(reports[0]);
     std::optional<ExternalSupervisor> session;
     // Only the independently reported process identities arrive after fork.
-    okay(pending.bind({caller, launch.server, launch.target, pin(caller), pin(launch.server),
+    okay(pending.bind({launch.server, launch.target, pin(launch.server),
         pin(launch.target)}), "bind launch processes");
     okay(pending.enroll(session), "enroll launch");
     assert(session && !pending);
