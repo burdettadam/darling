@@ -338,11 +338,22 @@ int main(int argc, char** argv) {
     for (int* fds : {start, commands, reports, targetReports}) assert(pipe2(fds, O_CLOEXEC) == 0);
     const pid_t service = getpid();
     std::array<uint8_t, 32> manifest; manifest.fill(7);
-    ExternalSupervisor::MemoryLaunch memory{
-        {1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))},
-        alias(snapshot->descriptor()), mldr_initial_image_validate};
     ExternalSupervisor::LaunchAuthority pending({std::move(listener), manifest, 1001, 1001,
-        alias(image.fd()), alias(image.fd()), alias(image.fd()), std::move(memory)});
+        alias(image.fd()), alias(image.fd()), alias(image.fd()), alias(snapshot->descriptor())});
+    auto identity = [] {
+        return NativeExecGenerationObserver::CaptureIdentity{
+            1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
+    };
+    FD delivery;
+    assert(pending.retainCaller(getpid(), {}) == -ENODATA);
+    auto wrong = identity();
+    ++wrong.uid;
+    assert(pending.prepareDelivery(std::move(wrong), mldr_initial_image_validate, delivery) == -ESTALE);
+    assert(pending.prepareDelivery(identity(), nullptr, delivery) == -EINVAL && !delivery);
+    okay(pending.prepareDelivery(identity(), mldr_initial_image_validate, delivery), "prepare image delivery");
+    assert(fcntl(delivery.fd(), F_GETFD) == FD_CLOEXEC);
+    FD replay;
+    assert(pending.prepareDelivery(identity(), mldr_initial_image_validate, replay) == -EALREADY && !replay);
     int callerPin = -1;
     const pid_t caller = NativeChild::create(NativeChild::PidNamespace::Inherit, callerPin);
     assert(caller >= 0);
@@ -351,6 +362,7 @@ int main(int argc, char** argv) {
         // Deliver only the selected snapshot and required child/control ends.
         // The listener and the private pre-exec release remain service-owned.
         pending.reset();
+        snapshot.reset();
         for (int descriptor : {dir.fd(), image.fd(), source.fd(), start[1], reports[0],
                                serverLink.ends[0], targetLink.ends[0]})
             assert(close(descriptor) == 0);
@@ -358,12 +370,13 @@ int main(int argc, char** argv) {
             setresuid(1001, 1001, 1001) == 0 && prctl(PR_SET_DUMPABLE, 1) == 0);
         FD serverPin;
         pid_t server = serverLink.create(serverPin);
-        if (!server) serverMain(service, snapshot->descriptor(), start[0], commands[0],
+        if (!server) serverMain(service, delivery.fd(), start[0], commands[0],
             commands[1], targetReports[0], targetReports[1], reports[1], issuedNumbers, targetLink);
         serverPin = {};
         assert(syscall(SYS_close_range, 3U, ~0U, 0) == 0);
         reap(server); _exit(0);
     }
+    delivery = {};
     assert(callerPin >= 0 && fcntl(callerPin, F_GETFD) == FD_CLOEXEC);
     okay(pending.retainCaller(caller, FD(callerPin)), "retain direct caller");
     for (int descriptor : {start[0], commands[0], reports[1], targetReports[0], targetReports[1],
