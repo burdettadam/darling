@@ -264,6 +264,72 @@ static void relaunchUnderMuvm(char** argv)
 // before anything else looks at the prefix, ids or a container.
 static int statusCommand(int argc, char** argv);
 
+static void preparePrefixForStartup(bool initialized)
+{
+	if (!initialized)
+	{
+		setupPrefix();
+		g_fixPermissions = true;
+		// A prefix a normal start made carries the marker too, so that `darling prefix detect` and a
+		// launcher can tell what made it without running `prefix update` first.
+		prefixAdoptMarker(prefix);
+		checkPrefixOwner();
+	}
+	ensureSystemAccounts();
+	ensureSystemDirLinks();
+	ensureZoneinfoLink();
+	ensureGlobalPreferences();
+	ensureSharedTmpModes();
+
+	// The host's Kerberos configuration is only visible in the guest when the launcher points the guest's
+	// /private/etc/krb5.conf at it. Do this before the server starts, so daemons and applications see the
+	// same file. A host without one keeps the guest's own file, if any. (The host sockets of CUPS and the
+	// Kerberos credential cache are linked by launchd jobs at boot: the container empties /var/run when it
+	// starts, so a link made here would not survive.)
+	if (getInitProcess() == 0)
+	{
+		bool krb5ConfigLinked;
+
+		useInvokingIds();
+		krb5ConfigLinked = launcherLinkHostKrb5Config(prefix, getenv("KRB5_CONFIG"));
+		restoreRootIds();
+
+		// $KRB5_CONFIG from the host names a host path, which is not the path
+		// guest programs should open. Name the mapped guest file instead.
+		if (krb5ConfigLinked)
+			setenv("KRB5_CONFIG", "/etc/krb5.conf", 1);
+	}
+
+	// The container's programs have the guest's HOME, so the PulseAudio client library cannot find the
+	// host user's server by itself on a host without XDG_RUNTIME_DIR. Name the host's locations for it.
+	{
+		struct launcher_pulse_env pulse;
+
+		useInvokingIds();
+		launcherFindPulse(getenv("HOME"), getenv("XDG_RUNTIME_DIR"), getenv("PULSE_SERVER"),
+			getenv("PULSE_RUNTIME_PATH"), getenv("PULSE_COOKIE"), &pulse);
+		restoreRootIds();
+		if (pulse.runtimePath[0] != '\0')
+			putenv(strdup(pulse.runtimePath));
+		if (pulse.cookie[0] != '\0')
+			putenv(strdup(pulse.cookie));
+	}
+
+#ifdef DARLING_ANDROID_HOST
+	// Android: the guest's /private/tmp is the host's temporary directory (TMPDIR, or the one named at
+	// build time), linked as the user. Without a usable one the prefix keeps its own directory.
+	{
+		const char* tmpDir;
+
+		useInvokingIds();
+		tmpDir = launcherChooseTmpDir(getenv("TMPDIR"), DARLING_ANDROID_TMPDIR, g_originalUid);
+		if (tmpDir != NULL)
+			launcherLinkPrefixTmp(prefix, tmpDir);
+		restoreRootIds();
+	}
+#endif
+}
+
 int main(int argc, char ** argv)
 {
 	pid_t pidInit;
@@ -415,6 +481,7 @@ int main(int argc, char ** argv)
 		}
 	}
 
+	bool shutdownRequested = strcmp(argv[1], "shutdown") == 0;
 	bool initialized = checkPrefixDir();
 	if (initialized)
 		checkPrefixOwner();
@@ -429,7 +496,7 @@ int main(int argc, char ** argv)
 	else if (!g_originalUid || !g_originalGid)
 		startError = "The configured ComposeFS installation requires a nonzero invoking UID and GID\n";
 #endif
-	if (startError && strcmp(argv[1], "shutdown") != 0)
+	if (startError && !shutdownRequested)
 	{
 		useInvokingIds();
 		pid_t running = initialized ? findInitProcess(false) : 0;
@@ -441,72 +508,11 @@ int main(int argc, char ** argv)
 		}
 	}
 #endif
-	if (!initialized)
-	{
-		setupPrefix();
-		g_fixPermissions = true;
-		// A prefix a normal start made carries the marker too, so that `darling prefix detect` and a
-		// launcher can tell what made it without running `prefix update` first.
-		prefixAdoptMarker(prefix);
-		checkPrefixOwner();
-	}
-	ensureSystemAccounts();
-	ensureSystemDirLinks();
-	ensureZoneinfoLink();
-	ensureGlobalPreferences();
-	ensureSharedTmpModes();
-
-	// The host's Kerberos configuration is only visible in the guest when the launcher points the guest's
-	// /private/etc/krb5.conf at it. Do this before the server starts, so daemons and applications see the
-	// same file. A host without one keeps the guest's own file, if any. (The host sockets of CUPS and the
-	// Kerberos credential cache are linked by launchd jobs at boot: the container empties /var/run when it
-	// starts, so a link made here would not survive.)
-	if (getInitProcess() == 0)
-	{
-		bool krb5ConfigLinked;
-
-		useInvokingIds();
-		krb5ConfigLinked = launcherLinkHostKrb5Config(prefix, getenv("KRB5_CONFIG"));
-		restoreRootIds();
-
-		// $KRB5_CONFIG from the host names a host path, which is not the path
-		// guest programs should open. Name the mapped guest file instead.
-		if (krb5ConfigLinked)
-			setenv("KRB5_CONFIG", "/etc/krb5.conf", 1);
-	}
-
-	// The container's programs have the guest's HOME, so the PulseAudio client library cannot find the
-	// host user's server by itself on a host without XDG_RUNTIME_DIR. Name the host's locations for it.
-	{
-		struct launcher_pulse_env pulse;
-
-		useInvokingIds();
-		launcherFindPulse(getenv("HOME"), getenv("XDG_RUNTIME_DIR"), getenv("PULSE_SERVER"),
-			getenv("PULSE_RUNTIME_PATH"), getenv("PULSE_COOKIE"), &pulse);
-		restoreRootIds();
-		if (pulse.runtimePath[0] != '\0')
-			putenv(strdup(pulse.runtimePath));
-		if (pulse.cookie[0] != '\0')
-			putenv(strdup(pulse.cookie));
-	}
-
-#ifdef DARLING_ANDROID_HOST
-	// Android: the guest's /private/tmp is the host's temporary directory (TMPDIR, or the one named at
-	// build time), linked as the user. Without a usable one the prefix keeps its own directory.
-	{
-		const char* tmpDir;
-
-		useInvokingIds();
-		tmpDir = launcherChooseTmpDir(getenv("TMPDIR"), DARLING_ANDROID_TMPDIR, g_originalUid);
-		if (tmpDir != NULL)
-			launcherLinkPrefixTmp(prefix, tmpDir);
-		restoreRootIds();
-	}
-#endif
-
+	if (!shutdownRequested)
+		preparePrefixForStartup(initialized);
 	pidInit = getInitProcess();
 
-	if (strcmp(argv[1], "shutdown") == 0)
+	if (shutdownRequested)
 	{
 		if (pidInit == 0)
 		{
