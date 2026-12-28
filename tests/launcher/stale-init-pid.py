@@ -15,7 +15,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("startup", type=pathlib.Path, help="src/startup")
 args = parser.parse_args()
 source = (args.startup / "darling.c").read_text()
-start = source.index("static pid_t findInitProcess(void)\n{")
+start = source.index("static pid_t findInitProcess(bool removeStale)\n{")
 end = source.index("\n}\n", start) + 3
 function = source[start:end]
 
@@ -110,7 +110,8 @@ int main(int argc, char **argv) {
         return 1;
     }
     writePid(server);
-    pid_t found = findInitProcess();
+    failed += findInitProcess(false) != server;
+    pid_t found = findInitProcess(true);
     bool kept = access(pidPath, F_OK) == 0;
     printf("%s running server: found=%d pidfile=%d\n", found == server && kept ? "PASS" : "FAIL", (int)found, kept);
     failed += !(found == server && kept);
@@ -119,7 +120,8 @@ int main(int argc, char **argv) {
         printf("FAIL cannot make the server a zombie\n");
         return 1;
     }
-    found = findInitProcess();
+    failed += findInitProcess(false) != 0 || access(pidPath, F_OK) != 0;
+    found = findInitProcess(true);
     kept = access(pidPath, F_OK) == 0;
     printf("%s zombie server: found=%d pidfile=%d\n", found == 0 && !kept ? "PASS" : "FAIL", (int)found, kept);
     failed += !(found == 0 && !kept);
@@ -133,7 +135,8 @@ int main(int argc, char **argv) {
         return 1;
     }
     writePid(other);
-    found = findInitProcess();
+    failed += findInitProcess(false) != 0 || access(pidPath, F_OK) != 0;
+    found = findInitProcess(true);
     kept = access(pidPath, F_OK) == 0;
     printf("%s server of another prefix: found=%d pidfile=%d\n", found == 0 && !kept ? "PASS" : "FAIL", (int)found, kept);
     failed += !(found == 0 && !kept);
@@ -151,7 +154,8 @@ int main(int argc, char **argv) {
         return 1;
     }
     writePid(linked);
-    found = findInitProcess();
+    failed += findInitProcess(false) != linked;
+    found = findInitProcess(true);
     kept = access(pidPath, F_OK) == 0;
     printf("%s server reached through a link: found=%d pidfile=%d\n", found == linked && kept ? "PASS" : "FAIL", (int)found, kept);
     failed += !(found == linked && kept);

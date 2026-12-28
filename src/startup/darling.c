@@ -110,6 +110,7 @@ static bool privilegedMode(void)
 }
 
 static void joinRootlessNamespaces(pid_t pid);
+static pid_t findInitProcess(bool removeStale);
 static bool lookUpLoginName(void);
 static bool resolveProgramArgument(int argc, char** argv);
 
@@ -367,24 +368,81 @@ int main(int argc, char ** argv)
 	if (strcmp(argv[1], "prefix") == 0)
 		return prefixCommand(argc, argv);
 
-	if (!checkPrefixDir())
+	int c;
+	while (1)
 	{
-#if defined(DARLING_PROTECTED_STARTUP)
-		// A new prefix needs a new server. Reject an unsupported launch
-		// before writing the prefix or its marker. The server checks again.
-		if (!privilegedMode() && argv[1][0] != '-' && strcmp(argv[1], "shutdown") != 0)
+		static struct option long_options[] =
 		{
-			fprintf(stderr, "The configured protected installation requires native Root mode\n");
+			{"help", 	no_argument, 0, 0},
+			{"version", no_argument, 0, 0},
+			{0, 		0, 			 0, 0}
+		};
+		int option_index = 0;
+
+		c = getopt_long(argc, argv, "+", long_options, &option_index);
+
+		if (c == -1)
+		{
+			break;
+		}
+
+		switch (c)
+		{
+			case 0:
+			if (strcmp(long_options[option_index].name, "help") == 0)
+			{
+				showHelp(argv[0]);
+				exit(EXIT_SUCCESS);
+			}
+			else if (strcmp(long_options[option_index].name, "version") == 0)
+			{
+				// `--version --json` prints the document `darling status --json` prints, so that a caller
+				// needs one parser and one call for both.
+				for (int i = 2; i < argc; ++i)
+				{
+					if (strcmp(argv[i], "--json") == 0)
+						return statusCommand(argc, argv);
+				}
+
+				showVersion(argv[0]);
+				exit(EXIT_SUCCESS);
+			}
+			break;
+			case '?':
+			break;
+			default:
+			abort();
+		}
+	}
+
+	bool initialized = checkPrefixDir();
+	if (initialized)
+		checkPrefixOwner();
+#if defined(DARLING_PROTECTED_STARTUP)
+	// Joining an existing server does not start one. Probe without cleaning
+	// the pid file or repairing a stopped prefix on an unsupported launch.
+	const char* rootRequired = "The configured protected installation requires native Root mode\n";
+	if (!privilegedMode() && strcmp(argv[1], "shutdown") != 0)
+	{
+		useInvokingIds();
+		pid_t running = initialized ? findInitProcess(false) : 0;
+		restoreRootIds();
+		if (!running)
+		{
+			fputs(rootRequired, stderr);
 			return 1;
 		}
+	}
 #endif
+	if (!initialized)
+	{
 		setupPrefix();
 		g_fixPermissions = true;
 		// A prefix a normal start made carries the marker too, so that `darling prefix detect` and a
 		// launcher can tell what made it without running `prefix update` first.
 		prefixAdoptMarker(prefix);
+		checkPrefixOwner();
 	}
-	checkPrefixOwner();
 	ensureSystemAccounts();
 	ensureSystemDirLinks();
 	ensureZoneinfoLink();
@@ -438,53 +496,6 @@ int main(int argc, char ** argv)
 		restoreRootIds();
 	}
 #endif
-
-	int c;
-	while (1)
-	{
-		static struct option long_options[] =
-		{
-			{"help", 	no_argument, 0, 0},
-			{"version", no_argument, 0, 0},
-			{0, 		0, 			 0, 0}
-		};
-		int option_index = 0;
-
-		c = getopt_long(argc, argv, "+", long_options, &option_index);
-
-		if (c == -1)
-		{
-			break;
-		}
-
-		switch (c)
-		{
-			case 0:
-			if (strcmp(long_options[option_index].name, "help") == 0)
-			{
-				showHelp(argv[0]);
-				exit(EXIT_SUCCESS);
-			}
-			else if (strcmp(long_options[option_index].name, "version") == 0)
-			{
-				// `--version --json` prints the document `darling status --json` prints, so that a caller
-				// needs one parser and one call for both.
-				for (int i = 2; i < argc; ++i)
-				{
-					if (strcmp(argv[i], "--json") == 0)
-						return statusCommand(argc, argv);
-				}
-
-				showVersion(argv[0]);
-				exit(EXIT_SUCCESS);
-			}
-			break;
-			case '?':
-			break;
-			default:
-			abort();
-		}
-	}
 
 	pidInit = getInitProcess();
 
@@ -633,6 +644,14 @@ int main(int argc, char ** argv)
 		return stopped && snapshotComplete ? 0 : 1;
 	}
 
+#if defined(DARLING_PROTECTED_STARTUP)
+	// The server observed before prefix maintenance may have exited.
+	if (!pidInit && !privilegedMode())
+	{
+		fputs(rootRequired, stderr);
+		return 1;
+	}
+#endif
 	// If prefix's init is not running, start it up
 	static const char initExitedMessage[] = "Container init exited before shellspawn started. Run 'darling shutdown' before retrying.";
 	char socketPath[4096 + sizeof(SHELLSPAWN_SOCKPATH)];
@@ -3073,7 +3092,7 @@ void ensureSharedTmpModes()
 	restoreRootIds();
 }
 
-static pid_t findInitProcess(void)
+static pid_t findInitProcess(bool removeStale)
 {
 	const char pidFile[] = "/.init.pid";
 	char* pidPath;
@@ -3095,8 +3114,7 @@ static pid_t findInitProcess(void)
 	if (fscanf(fp, "%d", &pid_i) != 1)
 	{
 		fclose(fp);
-		unlink(pidPath);
-		return 0;
+		goto stale;
 	}
 	fclose(fp);
 	pid = (pid_t) pid_i;
@@ -3104,8 +3122,7 @@ static pid_t findInitProcess(void)
 	// Does the process exist?
 	if (kill(pid, 0) == -1)
 	{
-		unlink(pidPath);
-		return 0;
+		goto stale;
 	}
 
 	// A server that has exited remains a zombie until its parent reaps it, and a
@@ -3123,8 +3140,7 @@ static pid_t findInitProcess(void)
 		record[length] = '\0';
 		if (launcherStatHasExited(record))
 		{
-			unlink(pidPath);
-			return 0;
+			goto stale;
 		}
 	}
 
@@ -3133,22 +3149,20 @@ static pid_t findInitProcess(void)
 	fp = fopen(procBuf, "r");
 	if (fp == NULL)
 	{
-		unlink(pidPath);
-		return 0;
+		goto stale;
 	}
 
 	if (fscanf(fp, "%ms", &exeBuf) != 1)
 	{
 		fclose(fp);
-		unlink(pidPath);
-		return 0;
+		goto stale;
 	}
 	fclose(fp);
 
 	if (strcmp(exeBuf, "darlingserver") != 0)
 	{
-		unlink(pidPath);
-		return 0;
+		free(exeBuf);
+		goto stale;
 	}
 	free(exeBuf);
 
@@ -3189,8 +3203,7 @@ static pid_t findInitProcess(void)
 
 			if (!sameDirectory)
 			{
-				unlink(pidPath);
-				return 0;
+				goto stale;
 			}
 		}
 	}
@@ -3202,8 +3215,7 @@ static pid_t findInitProcess(void)
 		fp = fopen(procBuf, "r");
 		if (fp == NULL)
 		{
-			unlink(pidPath);
-			return 0;
+			goto stale;
 		}
 
 		while (1)
@@ -3227,12 +3239,15 @@ static pid_t findInitProcess(void)
 
 		if (!uidMatch || !gidMatch)
 		{
-			unlink(pidPath);
-			return 0;
+			goto stale;
 		}
 	}
 
 	return pid;
+stale:
+	if (removeStale)
+		unlink(pidPath);
+	return 0;
 }
 
 pid_t getInitProcess()
@@ -3243,7 +3258,7 @@ pid_t getInitProcess()
 	// as the user. The /proc files read to confirm the pid are readable by the
 	// user as well.
 	useInvokingIds();
-	pid = findInitProcess();
+	pid = findInitProcess(true);
 	restoreRootIds();
 
 	return pid;
