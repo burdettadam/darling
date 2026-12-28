@@ -1900,8 +1900,8 @@ pid_t spawnInitProcess(int* serverHandle)
 		exit(1);
 	}
 
-	// The prefix-ready byte precedes protected enrollment. Keep observing
-	// this direct child until shellspawn is ready, including across exec.
+	// Supervised starts report prefix readiness only after enrollment.
+	// Keep observing the direct child until shellspawn is ready.
 	int handle = launcherOpenProcessHandle(pid);
 	close(pipefd[1]);
 	int status;

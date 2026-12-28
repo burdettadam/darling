@@ -444,7 +444,7 @@ static void test_server_ready_pipe(void)
 		CHECK(close(handle) == 0);
 	close(fds[0]);
 
-	// A protected server can report prefix readiness and then fail enrollment.
+	// A server can still exit after prefix readiness but before shellspawn.
 	CHECK(pipe(fds) == 0 && pipe(release) == 0);
 	server = fork();
 	CHECK(server >= 0);
