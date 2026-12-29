@@ -113,7 +113,7 @@ public:
         if (watch.attach(loop, request, 185s, receive, disconnect, this) < 0) return false;
         while (!lost && !watch.received()) {
             auto left = std::chrono::duration_cast<std::chrono::microseconds>(
-                request.retainedAt() + 4s - Clock::now()).count();
+                dispatchDeadline() - Clock::now()).count();
             if (left <= 0 || sd_event_run(loop, left) <= 0) return false;
         }
         return dispatchable();
@@ -121,8 +121,10 @@ public:
 
     void detach() { watch.reset(); }
 
+    Clock::time_point dispatchDeadline() const { return request.retainedAt() + 4s; }
+
     bool dispatchable() const {
-        return !lost && watch.live(1000, 1000) && Clock::now() < request.retainedAt() + 4s;
+        return !lost && watch.live(1000, 1000) && Clock::now() < dispatchDeadline();
     }
 
     bool notify(char value) const {
