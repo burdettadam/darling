@@ -356,7 +356,18 @@ int main(int argc, char** argv) {
     const pid_t service = getpid();
     std::array<uint8_t, 32> manifest; manifest.fill(7);
     const int watched = listener.fd();
-    ExternalSupervisor::LaunchAuthority pending(std::move(listener));
+    auto selection = [&](uid_t uid, gid_t gid) {
+        auto result = std::make_unique<SupervisorSelection>();
+        result->selection.generation.manifestDigest = manifest;
+        result->selection.launcherUid = uid;
+        result->selection.launcherGid = gid;
+        result->caller = alias(image.fd());
+        result->server = alias(image.fd());
+        result->loader = alias(image.fd());
+        result->initialImage = alias(snapshot->descriptor());
+        return result;
+    };
+    ExternalSupervisor::LaunchAuthority pending(std::move(listener), selection(1001, 1001));
     // Independent fixture connector. The listener is private to this attempt
     // and never carries an enrollment packet or a launch instruction.
     FD requestChannel;
@@ -393,19 +404,18 @@ int main(int argc, char** argv) {
         }
         requestChannel = FD(accept4(endpoint.fd(), nullptr, nullptr, SOCK_CLOEXEC));
         using Lifetime = SupervisorTransport::RequestLifetime;
-        auto select = [&](uid_t uid, gid_t gid, Lifetime request) {
-            return pending.begin({manifest, uid, gid, alias(image.fd()), alias(image.fd()),
-                alias(image.fd()), alias(snapshot->descriptor()), std::move(request)});
-        };
         const ucred peer{requester, 1001, 1001};
         Lifetime request, connection;
         okay(connection.retain(requestChannel.fd(), peer, Lifetime::Check::LifetimeOnly), "retain connection");
         okay(request.retain(requestChannel.fd(), peer, Lifetime::Check::OrdinaryIds), "retain ordinary requester");
-        assert(select(1001, 1001, {}) == -ENODATA);
-        assert(select(1001, 1001, std::move(connection)) == -EPERM);
-        assert(select(1002, 1001, request) == -EPERM && select(1001, 1002, request) == -EPERM);
+        assert(pending.begin({}) == -ENODATA);
+        assert(pending.begin(std::move(connection)) == -EPERM);
+        for (auto ids : {std::pair{1002, 1001}, std::pair{1001, 1002}}) {
+            ExternalSupervisor::LaunchAuthority other(alias(watched), selection(ids.first, ids.second));
+            assert(other.begin(request) == -EPERM && !other.hasInputs());
+        }
         assert(!pending.hasInputs() && pending.listener() == watched);
-        assert(!select(1001, 1001, std::move(request)));
+        assert(!pending.begin(std::move(request)));
     };
     begin();
     auto identity = [] {
