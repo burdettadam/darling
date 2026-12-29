@@ -58,12 +58,20 @@ It also checks policy parsing and the exact upstream sudo refusal.
 After `READY=1`, systemd runs `ExecStartPost` in a distinct mount namespace.
 That client must be refused even with identical read-only binds. Require
 the owner unit to reach `active/running`. Run `sh verify-owner.sh` from
-the outer VM check. It stops the owner, starts it again on the same prefix and
-checks for fresh owner and server PIDs. Preparation and check remain active
-after success. Both owner starts repeat the guest command and isolation
-check. Each stop requires both PIDs
-to disappear **and** systemd to report an inactive unit with a successful
-result. The unit uses `KillMode=mixed` for forced cleanup of remaining
+the outer VM check as the only controller of this unit. In the image,
+stage the script as `/trial/verify-owner.sh`, build `systemd/owner-job.c`
+with `cc -std=gnu11 -O2 owner-job.c -lsystemd -o owner-job` and install
+the binary at `/trial/owner-job` (0755). Create a root-only FIFO in the
+image at `/trial/request` (0600). Keep all three root-owned.
+
+The VM checker uses PID 1's private socket for the fixed ordinary unit.
+It rejects reuse of an active owner, disconnects during a fresh start,
+waits for cleanup and retries on the same prefix. Require distinct systemd
+invocations and fresh owner and server PIDs. Only the matching completed
+start job and active service count as success. Both completed starts repeat
+the guest command and isolation check. Preparation and check remain active.
+Each normal stop requires both PIDs to disappear and an inactive unit
+with a successful result. The unit uses `KillMode=mixed` for forced cleanup of remaining
 guest processes after the launcher exits. This checks service lifetime
 and isolation. A client in
 another unit cannot use this interface for normal guest commands.
