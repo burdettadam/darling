@@ -72,6 +72,12 @@ int main(int argc, char **argv)
     account_check(ordinary(), "expected ordinary guest identity");
     account_check(account_groups_read(&before), "read initial supplementary groups");
     if (failures) goto done;
+    /* This disposable guest installs only the primary GID. Directory
+     * memberships reported by id(1) are independent of the access list. */
+    if (argc == 2) {
+        account_check(before.count == 0, "ordinary guest starts without supplementary group grants");
+        if (failures) goto done;
+    }
     account_check(getpwuid_r(1000, &record, buffer, sizeof(buffer), &found) == 0 &&
         found && found->pw_name && !strcmp(found->pw_name, user) &&
         found->pw_uid == 1000 && found->pw_gid == 1000 &&

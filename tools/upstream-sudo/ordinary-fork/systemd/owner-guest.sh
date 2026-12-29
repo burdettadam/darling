@@ -4,6 +4,9 @@
 set -eu
 test -z "${NOTIFY_SOCKET+x}"
 test "$(/usr/bin/id -u):$(/usr/bin/id -g)" = 1000:1000
+# Require the same real/effective IDs and installed group list across
+# account lookup and cancelled PAM authentication before reporting ready.
+/Volumes/SystemRoot/trial/account --systemd >/dev/null
 policy=/Volumes/SystemRoot/trial/system-policy.dist
 parsed=$(/usr/sbin/visudo -c -f "$policy")
 test "$parsed" = "$policy: parsed OK"

@@ -20,8 +20,8 @@ Copy `ordinary@.service` and both instance drop-in directories to
 same read-only files. Place `ordinary.sh`, `owner-guest.sh`, `expected-refusal.sh`
 and `../contracts/run-contract.sh` in `/trial/` with mode 0644.
 As in the indexed check, put a copy of the staged `etc/sudoers.dist`
-in `/trial/system-policy.dist` (0644) and the signed `pam-tty` probe from
-`build.sh` in `/trial/pam-tty` (0755). The copy is parser input only.
+in `/trial/system-policy.dist` (0644). Install the signed `account` and
+`pam-tty` probes from `build.sh` in `/trial/` (0755). The copy is parser input only.
 Leave the installed policy permissions unchanged.
 Start `ordinary@owner.service` once. Its dependencies run preparation and
 check first. Require both to succeed with exit status zero. The check runs
@@ -46,8 +46,10 @@ The final owner unit starts the same prefix directly under PID 1.
 shellspawn inside that unit. The unit supplies the command and bounds its
 runtime with `TimeoutStartSec`. Only the owner notifies systemd, after a
 zero command exit and a live server check. The notification socket conveys
-no authorization. The guest script checks ordinary IDs, policy parsing and
-the exact upstream sudo refusal before readiness.
+no authorization. Before readiness the guest script verifies real and
+effective IDs, an empty installed supplementary group list for this fixture,
+and preservation of both across directory lookup and PAM cancellation.
+It also checks policy parsing and the exact upstream sudo refusal.
 
 After `READY=1`, systemd runs `ExecStartPost` in a distinct mount namespace.
 That client must be refused even with identical read-only binds. Require
