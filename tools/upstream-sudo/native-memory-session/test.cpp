@@ -399,7 +399,10 @@ int main(int argc, char** argv) {
             char command;
             auto count = read(client.fd(), &command, 1);
             if (count == 1) {
-                assert(command == 'D' && !shutdown(client.fd(), SHUT_WR));
+                if (command == 'S')
+                    sendValue(client.fd(), SupervisorTransport::RequestLifetime::startMarker);
+                else
+                    assert(command == 'D' && !shutdown(client.fd(), SHUT_WR));
                 count = read(client.fd(), &command, 1);
             }
             _exit(count == 0 ? 0 : 1);
@@ -477,13 +480,14 @@ int main(int argc, char** argv) {
         const auto expired = NativeWorkContext{}.withDeadline(NativeWorkContext::Clock::now());
         assert(pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, expired) == -ETIMEDOUT);
         assert(!delivery && pending.hasInputs() && pending.listener() == watched);
-        struct Stop { int error; bool disconnect; };
-        for (auto [expected, disconnect] : {Stop{-EMFILE, false}, Stop{-ECANCELED, false},
-                                            Stop{-ENOMEM, false}, Stop{-ECANCELED, true}}) {
+        struct Stop { int error; char command = 0; };
+        for (auto [expected, command] : {Stop{-EMFILE}, Stop{-ECANCELED}, Stop{-ENOMEM},
+                                         Stop{-ECANCELED, 'D'}, Stop{-ECANCELED, 'S'}}) {
             struct Watch final : ExternalSupervisor::LaunchAuthority::CallerWatch {
                 CallerWatch* delegate = nullptr;
                 FD lifetime;
-                int disconnectFd = -1;
+                int controlFd = -1;
+                char command = 0;
                 bool refuse = false, attempted = false, detached = false;
                 int attach(const ExternalSupervisor::LaunchAuthority& owner) noexcept override {
                     assert(!attempted);
@@ -493,10 +497,11 @@ int main(int argc, char** argv) {
                     if (delegate) {
                         if (int error = delegate->attach(owner)) return error;
                     }
-                    if (disconnectFd >= 0) {
-                        sendValue(disconnectFd, 'D');
-                        pollfd end{disconnectFd, POLLRDHUP, 0};
-                        assert(poll(&end, 1, 3000) == 1 && end.revents == POLLRDHUP);
+                    if (controlFd >= 0) {
+                        sendValue(controlFd, command);
+                        const short event = command == 'D' ? POLLRDHUP : POLLIN;
+                        pollfd end{controlFd, event, 0};
+                        assert(poll(&end, 1, 3000) == 1 && end.revents == event);
                     }
                     return 0;
                 }
@@ -512,7 +517,8 @@ int main(int argc, char** argv) {
             } watch;
             watch.delegate = reaper;
             watch.refuse = expected == -EMFILE;
-            if (disconnect) watch.disconnectFd = requestChannel.fd();
+            watch.command = command;
+            if (command) watch.controlFd = requestChannel.fd();
             // Observe only the gated caller. The requester is a separate child.
             NativeWorkContext stopAtRelease([&watch, &pending, expected = expected] {
                 if (!watch.lifetime) return false;
@@ -523,8 +529,8 @@ int main(int argc, char** argv) {
                 assert(!waitid(P_PIDFD, watch.lifetime.fd(), &status, WEXITED | WNOHANG | WNOWAIT));
                 assert(!status.si_pid);
                 if (expected == -ENOMEM) throw std::bad_alloc{};
-                // Only the retained request may cancel the disconnect case.
-                return watch.disconnectFd < 0;
+                // Only the retained request may cancel on disconnect or a second packet.
+                return watch.controlFd < 0;
             });
             const pid_t stopped = pending.createCaller(identity(), mldr_initial_image_validate,
                 delivery, false, stopAtRelease, &watch);
@@ -535,6 +541,10 @@ int main(int argc, char** argv) {
 #endif
             assert(stopped == expected && !delivery && !pending.hasInputs() && pending.listener() == watched);
             assert(waitpid(requester, nullptr, WNOHANG) == 0);
+            // The supervisor never consumed a second request. Drain only
+            // after retirement so the fixture peer still observes clean EOF.
+            if (command == 'S')
+                assert(receiveValue<char>(requestChannel.fd()) == SupervisorTransport::RequestLifetime::startMarker);
             finishRequest();
             assert(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
             begin();
