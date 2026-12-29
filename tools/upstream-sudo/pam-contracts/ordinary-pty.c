@@ -1,6 +1,8 @@
 /* Ordinary PTY accounting only. No authentication or credential changes. */
 #include <stdbool.h>
 #include <errno.h>
+#include <limits.h>
+#include <mach-o/dyld.h>
 #include <pwd.h>
 #include <security/pam_appl.h>
 #include <stdio.h>
@@ -20,6 +22,10 @@
  * inspect the live record without resetting that stream in the PAM caller. */
 static int observe_live_record(const char *terminal, struct utmpx *record, int slave)
 {
+    char executable[PATH_MAX];
+    uint32_t size = sizeof(executable);
+    if (_NSGetExecutablePath(executable, &size) || executable[0] != '/')
+        return -1;
     int report[2];
     if (pipe(report) != 0)
         return -1;
@@ -32,7 +38,7 @@ static int observe_live_record(const char *terminal, struct utmpx *record, int s
             close(report[1]);
         if (slave >= 0 && dup2(slave, STDIN_FILENO) < 0)
             _exit(31);
-        execl("/opt/pam-tty", "pam-tty", slave >= 0 ? "nested" : "observe",
+        execl(executable, "pam-tty", slave >= 0 ? "nested" : "observe",
               terminal, (char *)NULL);
         _exit(32);
     }
@@ -69,18 +75,25 @@ static int observe_live_record(const char *terminal, struct utmpx *record, int s
 static int check_session(const char *terminal, int slave)
 {
     struct utmpx before = {0}, opened = {0}, after = {0};
+    struct passwd entry, *account = NULL;
+    char buffer[4096];
+    if (getpwuid_r(getuid(), &entry, buffer, sizeof(buffer), &account) ||
+        !account || account->pw_uid != getuid() || !account->pw_name ||
+        !*account->pw_name || strlen(account->pw_name) >= sizeof(opened.ut_user))
+        return 20;
+    const char *user = account->pw_name;
     bool had_entry = active_accounting(terminal, &before);
     if (had_entry && before.ut_type != USER_PROCESS)
         return 20;
     const bool nested = slave < 0;
     if (nested && (!had_entry || before.ut_pid != getppid() ||
-                   strncmp(before.ut_user, "ubuntu", sizeof(before.ut_user)) != 0))
+                   strncmp(before.ut_user, user, sizeof(before.ut_user)) != 0))
         return 20;
 
     pam_handle_t *handle = NULL;
     int calls = 0;
     const struct pam_conv conversation = { reject_pam_prompt, &calls };
-    int status = pam_start("sudo", "ubuntu", &conversation, &handle);
+    int status = pam_start("sudo", user, &conversation, &handle);
     if (status != PAM_SUCCESS)
         return 21;
 
@@ -102,7 +115,7 @@ static int check_session(const char *terminal, int slave)
     int active = observe_live_record(terminal, &opened, slave);
     bool opened_expected = active == 1 && opened.ut_type == USER_PROCESS &&
                            opened.ut_pid == getpid() &&
-                           strncmp(opened.ut_user, "ubuntu", sizeof(opened.ut_user)) == 0;
+                           strncmp(opened.ut_user, user, sizeof(opened.ut_user)) == 0;
     status = pam_close_session(handle, 0);
     bool active_after = active_accounting(terminal, &after);
     bool closed_expected = had_entry ? active_after && same_accounting(&before, &after) :
