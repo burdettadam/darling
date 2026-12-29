@@ -357,9 +357,17 @@ int main(int argc, char** argv) {
     std::array<uint8_t, 32> manifest; manifest.fill(7);
     const int watched = listener.fd();
     ExternalSupervisor::LaunchAuthority pending(std::move(listener));
+    FD requestClient;
     auto begin = [&] {
+        int pair[2];
+        assert(!socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, pair));
+        requestClient = FD(pair[0]);
+        FD accepted(pair[1]);
+        SupervisorTransport::RequestLifetime request;
+        okay(request.retain(accepted.fd(), {getpid(), geteuid(), getegid()},
+            SupervisorTransport::RequestLifetime::Check::LifetimeOnly), "retain fixture request");
         assert(!pending.begin({manifest, 1001, 1001,
-            alias(image.fd()), alias(image.fd()), alias(image.fd()), alias(snapshot->descriptor())}));
+            alias(image.fd()), alias(image.fd()), alias(image.fd()), alias(snapshot->descriptor()), std::move(request)}));
     };
     begin();
     auto identity = [] {
@@ -389,7 +397,9 @@ int main(int argc, char** argv) {
         const auto expired = NativeWorkContext{}.withDeadline(NativeWorkContext::Clock::now());
         assert(pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, expired) == -ETIMEDOUT);
         assert(!delivery && pending.hasInputs() && pending.listener() == watched);
-        for (int expected : {-EMFILE, -ECANCELED, -ENOMEM}) {
+        struct Stop { int error; bool disconnect; };
+        for (auto [expected, disconnect] : {Stop{-EMFILE, false}, Stop{-ECANCELED, false},
+                                            Stop{-ENOMEM, false}, Stop{-ECANCELED, true}}) {
             struct Watch final : ExternalSupervisor::LaunchAuthority::CallerWatch {
                 CallerWatch* delegate = nullptr;
                 FD lifetime;
@@ -415,11 +425,15 @@ int main(int argc, char** argv) {
             watch.refuse = expected == -EMFILE;
             // This single-worker fixture has no other children. Observe the
             // gated child without consuming its exit or counting checkpoints.
-            NativeWorkContext stopAtRelease([expected] {
+            NativeWorkContext stopAtRelease([expected = expected, disconnect = disconnect, &requestClient] {
                 siginfo_t status{};
                 int result = waitid(P_ALL, 0, &status, WEXITED | WNOHANG | WNOWAIT);
                 assert((!result && !status.si_pid) || (result < 0 && errno == ECHILD));
                 if (!result && expected == -ENOMEM) throw std::bad_alloc{};
+                if (!result && disconnect) {
+                    assert(!shutdown(requestClient.fd(), SHUT_WR));
+                    return false; // Only the launch record can cancel this attempt.
+                }
                 return result == 0;
             });
             const pid_t stopped = pending.createCaller(identity(), mldr_initial_image_validate,
@@ -442,6 +456,7 @@ int main(int argc, char** argv) {
     const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, {}, reaper);
     assert(caller >= 0);
     if (!caller) {
+        requestClient = {};
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
         assert(!sourceWatch);
         sd_event_unref(loop);
