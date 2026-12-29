@@ -111,6 +111,7 @@ static bool privilegedMode(void)
 
 static void joinRootlessNamespaces(pid_t pid);
 static pid_t findInitProcess(bool removeStale);
+static pid_t lookupInitAsUser(bool removeStale);
 static bool lookUpLoginName(void);
 static bool resolveProgramArgument(int argc, char** argv);
 
@@ -264,6 +265,22 @@ static void relaunchUnderMuvm(char** argv)
 // before anything else looks at the prefix, ids or a container.
 static int statusCommand(int argc, char** argv);
 
+static void prepareClientEnvironment(void)
+{
+	// The container's programs have the guest's HOME, so the PulseAudio client library cannot find the
+	// host user's server by itself on a host without XDG_RUNTIME_DIR. Name the host's locations for it.
+	struct launcher_pulse_env pulse;
+
+	useInvokingIds();
+	launcherFindPulse(getenv("HOME"), getenv("XDG_RUNTIME_DIR"), getenv("PULSE_SERVER"),
+		getenv("PULSE_RUNTIME_PATH"), getenv("PULSE_COOKIE"), &pulse);
+	restoreRootIds();
+	if (pulse.runtimePath[0] != '\0')
+		putenv(strdup(pulse.runtimePath));
+	if (pulse.cookie[0] != '\0')
+		putenv(strdup(pulse.cookie));
+}
+
 static void preparePrefixForStartup(bool initialized)
 {
 	if (!initialized)
@@ -300,20 +317,7 @@ static void preparePrefixForStartup(bool initialized)
 			setenv("KRB5_CONFIG", "/etc/krb5.conf", 1);
 	}
 
-	// The container's programs have the guest's HOME, so the PulseAudio client library cannot find the
-	// host user's server by itself on a host without XDG_RUNTIME_DIR. Name the host's locations for it.
-	{
-		struct launcher_pulse_env pulse;
-
-		useInvokingIds();
-		launcherFindPulse(getenv("HOME"), getenv("XDG_RUNTIME_DIR"), getenv("PULSE_SERVER"),
-			getenv("PULSE_RUNTIME_PATH"), getenv("PULSE_COOKIE"), &pulse);
-		restoreRootIds();
-		if (pulse.runtimePath[0] != '\0')
-			putenv(strdup(pulse.runtimePath));
-		if (pulse.cookie[0] != '\0')
-			putenv(strdup(pulse.cookie));
-	}
+	prepareClientEnvironment();
 
 #ifdef DARLING_ANDROID_HOST
 	// Android: the guest's /private/tmp is the host's temporary directory (TMPDIR, or the one named at
@@ -498,19 +502,28 @@ int main(int argc, char ** argv)
 #endif
 	if (startError && !shutdownRequested)
 	{
-		useInvokingIds();
-		pid_t running = initialized ? findInitProcess(false) : 0;
-		restoreRootIds();
-		if (!running)
+		// A join-only client must not repair the prefix or remove a PID file.
+		// Recheck after client setup and never fall through to local startup.
+		pidInit = initialized ? lookupInitAsUser(false) : 0;
+		if (pidInit > 0)
+		{
+			prepareClientEnvironment();
+			if (lookupInitAsUser(false) != pidInit)
+				pidInit = 0;
+		}
+		if (pidInit <= 0)
 		{
 			fputs(startError, stderr);
 			return 1;
 		}
 	}
+	else
 #endif
-	if (!shutdownRequested)
-		preparePrefixForStartup(initialized);
-	pidInit = getInitProcess();
+	{
+		if (!shutdownRequested)
+			preparePrefixForStartup(initialized);
+		pidInit = getInitProcess();
+	}
 
 	if (shutdownRequested)
 	{
@@ -657,14 +670,6 @@ int main(int argc, char ** argv)
 		return stopped && snapshotComplete ? 0 : 1;
 	}
 
-#if defined(DARLING_PROTECTED_STARTUP)
-	// The server observed before prefix maintenance may have exited.
-	if (!pidInit && startError)
-	{
-		fputs(startError, stderr);
-		return 1;
-	}
-#endif
 	// If prefix's init is not running, start it up
 	static const char initExitedMessage[] = "Container init exited before shellspawn started. Run 'darling shutdown' before retrying.";
 	char socketPath[4096 + sizeof(SHELLSPAWN_SOCKPATH)];
@@ -3272,18 +3277,21 @@ stale:
 	return 0;
 }
 
-pid_t getInitProcess()
+static pid_t lookupInitAsUser(bool removeStale)
 {
 	pid_t pid;
 
-	// The pid file is in the user's prefix, and a stale one is removed; both
-	// as the user. The /proc files read to confirm the pid are readable by the
-	// user as well.
+	// Read the prefix and /proc as the invoking user, including any cleanup.
 	useInvokingIds();
-	pid = findInitProcess(true);
+	pid = findInitProcess(removeStale);
 	restoreRootIds();
 
 	return pid;
+}
+
+pid_t getInitProcess()
+{
+	return lookupInitAsUser(true);
 }
 
 // ----------------------------------------------------------------------------------------------
