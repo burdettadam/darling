@@ -549,14 +549,22 @@ int main(int argc, char** argv) {
     Launch launch = receiveValue<Launch>(reports[0]);
     std::optional<ExternalSupervisor> session;
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
-    SupervisorEvent::ListenerWatch enrollment(pending);
+    SupervisorEvent::ListenerWatch enrollment(pending, session);
     okay(enrollment.attach(loop), "watch enrollment listener");
 #else
     auto& enrollment = pending;
 #endif
     okay(pending.bind({launch.server, launch.target, serverLink.receive(caller, launch.server),
         targetLink.receive(launch.server, launch.target)}), "bind launch processes");
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+    const auto wait = std::chrono::duration_cast<std::chrono::microseconds>(SupervisorTransport::timeout);
+    assert(sd_event_run(loop, wait.count()) > 0);
+    auto enrolled = enrollment.takeResult();
+    assert(enrolled && !enrollment.takeResult());
+    okay(*enrolled, "enroll launch");
+#else
     okay(enrollment.enroll(session), "enroll launch");
+#endif
     finishRequest();
     assert(session && !pending);
     std::optional<ExternalSupervisor> replaySession;
