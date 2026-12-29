@@ -359,6 +359,28 @@ int main(int argc, char** argv) {
             1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
     };
     FD delivery;
+    if (!strcmp(testCase, "cancel")) {
+        const auto expired = NativeWorkContext{}.withDeadline(NativeWorkContext::Clock::now());
+        assert(pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, expired) == -ETIMEDOUT);
+        assert(!delivery && pending.listener() >= 0);
+        for (int expected : {-ECANCELED, -ENOMEM}) {
+            ExternalSupervisor::LaunchAuthority cancelled({alias(pending.listener()), manifest, 1001, 1001,
+                alias(image.fd()), alias(image.fd()), alias(image.fd()), alias(snapshot->descriptor())});
+            // This single-worker fixture has no other children. Observe the
+            // gated child without consuming its exit or counting checkpoints.
+            NativeWorkContext stopAtRelease([expected] {
+                siginfo_t status{};
+                int result = waitid(P_ALL, 0, &status, WEXITED | WNOHANG | WNOWAIT);
+                assert((!result && !status.si_pid) || (result < 0 && errno == ECHILD));
+                if (!result && expected == -ENOMEM) throw std::bad_alloc{};
+                return result == 0;
+            });
+            const pid_t stopped = cancelled.createCaller(identity(), mldr_initial_image_validate, delivery, false, stopAtRelease);
+            if (!stopped) _exit(125);
+            assert(stopped == expected && !delivery && cancelled.listener() == -1);
+            assert(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
+        }
+    }
     assert(pending.retainCaller(getpid(), {}) == -ENODATA);
     auto wrong = identity();
     ++wrong.uid;
