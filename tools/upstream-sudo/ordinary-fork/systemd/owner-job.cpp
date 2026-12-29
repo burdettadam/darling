@@ -3,13 +3,11 @@
 // service exclusively. No guest-supplied unit, command, identity or arguments.
 #include <systemd/sd-bus.h>
 #include <systemd/sd-event.h>
-#include <systemd/sd-login.h>
-#include <cstdlib>
+#include <darlingserver/supervisor-unit-owner.hpp>
 #include "owner-request.hpp"
 #ifdef DARLING_TEST_POLICY_OWNER
 #include "policy-owner.hpp"
 #endif
-#include <sys/syscall.h>
 #include <memory>
 #include <cstring>
 
@@ -118,10 +116,7 @@ struct Owner {
         return reply && sd_bus_message_read(reply.get(), "s", &actual) > 0 && !strcmp(actual, value);
     }
 
-    // Bind the ready indication to the invocation observed during that job.
-    sd_id128_t invocation{};
-    uint32_t pid = 0;
-    DarlingServer::FD process;
+    DarlingServer::SupervisorUnitOwner worker;
 
     bool readInvocation(const char* object, sd_id128_t& id) {
         auto reply = property(object, "InvocationID", "ay");
@@ -146,37 +141,16 @@ struct Owner {
             (wanted ? number && !strcmp(path, wanted) : !number);
     }
 
-    bool liveOwner() const {
-        using namespace DarlingServer;
-        // Check the service manager's MainPID against the unit observed
-        // from the pinned task, including after a cancelled start and retry.
-        char* observed = nullptr;
-        if (sd_pidfd_get_unit(process.fd(), &observed) < 0) return false;
-        std::unique_ptr<char, decltype(&std::free)> name(observed, std::free);
-        if (!name || strcmp(name.get(), unit)) return false;
-        NativePidfd::Info info{};
-        int current;
-        return !NativePidfd::readInfo(process.fd(), NativePidfd::pidMask | NativePidfd::credsMask, info)
-            && !NativePidfd::processId(info, current, 1)
-            && !NativePidfd::checkOrdinaryIds(info, pid, 1000, 1000)
-            && !processLifetimeStatus(process.fd());
-    }
-
     bool pinOwner(const char* object) {
         // MainPID is still zero during ExecStartPre. Keep processing client
         // cancellation and JobRemoved while waiting for PID 1 to spawn it.
         while (!done && !client.lost && Clock::now() < deadline) {
+            uint32_t pid;
             if (!mainPid(object, pid)) return false;
             if (pid) {
-                if (pid <= 1 || pid > INT_MAX) return false;
-                process = DarlingServer::FD(static_cast<int>(syscall(SYS_pidfd_open, pid, 0)));
-                // PID 1 can publish MainPID before the child finishes User=/Group=.
-                // Pin its lifetime here. Require all ordinary IDs at readiness.
-                int child;
-                return process.fd() >= 0 && readInvocation(object, invocation) &&
-                    jobMatches(object, expected) &&
-                    !DarlingServer::NativePidfd::query(process.fd(), child, 1) &&
-                    child == static_cast<int>(pid) && !DarlingServer::processLifetimeStatus(process.fd());
+                return !worker.pin(pid, [&](sd_id128_t& invocation) {
+                    return readInvocation(object, invocation) && jobMatches(object, expected);
+                });
             }
             if (sd_event_run(event, 50000) < 0) return false;
         }
@@ -187,8 +161,8 @@ struct Owner {
         sd_id128_t current{};
         uint32_t main;
         return state(object, "active") && state(object, "running", "SubState") &&
-            mainPid(object, main) && main == pid && readInvocation(object, current) &&
-            sd_id128_equal(invocation, current) && jobMatches(object, nullptr) && liveOwner();
+            mainPid(object, main) && readInvocation(object, current) && jobMatches(object, nullptr) &&
+            !worker.ready(unit, main, current, 1000, 1000);
     }
 
     bool runJob(const char* object) {
@@ -242,7 +216,7 @@ struct Owner {
         client.detach();
         stopping = true;
         deadline = Clock::now() + 45s;
-        return runJob(object) && state(object, "inactive") && client.reap() == 2 ? 2 : 1;
+        return runJob(object) && state(object, "inactive") && worker.drained() && client.reap() == 2 ? 2 : 1;
     }
 };
 }
