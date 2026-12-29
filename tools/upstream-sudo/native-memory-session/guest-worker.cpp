@@ -2,6 +2,7 @@
 // Fixture-only bridge. One owning native worker performs every wait and reply.
 #include <darlingserver/external-supervisor.hpp>
 #include <darlingserver/supervisor-endpoint.hpp>
+#include <darlingserver/supervisor-transport.hpp>
 #include <darlingserver/supervisor-issued-standards.hpp>
 #include "supervisor-initial-image.hpp"
 #include <charconv>
@@ -95,17 +96,10 @@ struct Context {
     NativeWorkContext budget() const {
         return NativeWorkContext{}.withDeadline(NativeWorkContext::Clock::now() + std::chrono::seconds(15));
     }
-    int input(int fd) const {
-        auto context = budget();
-        for (;;) {
-            if (int error = outcome(context.checkpoint())) return error;
-            pollfd wait[]{{fd, POLLIN, 0}, {parentPin.fd(), POLLIN, 0}, {childPin.fd(), POLLIN, 0}};
-            int count = poll(wait, 3, context.pollTimeoutMilliseconds());
-            if (count < 0) { if (errno == EINTR) continue; return -errno; }
-            if (wait[1].revents || wait[2].revents) return -ESRCH;
-            if (wait[0].revents & POLLIN) return 0;
-            if (wait[0].revents) return -EPIPE;
-        }
+    int input(int fd, const NativeWorkContext& context) const {
+        // Preserve the fixture's ESRCH outcome for either retired process.
+        return outcome(SupervisorTransport::waitCapture(context, fd, childPin.fd(),
+            -1, POLLIN, parentPin.fd()));
     }
 };
 int privateProc(Context& c) {
@@ -275,16 +269,17 @@ extern "C" int nmg_initial(void* handle) noexcept {
         // including every failure path. State and close remain available.
         c.phase = -1;
         if (c.eventCount >= 2) return -EOVERFLOW;
+        const auto budget = c.budget();
         Observer::Generation event;
-        if (int error = outcome(c.observer->waitExec(c.budget(), c.loader.fd(), event))) return error;
+        if (int error = outcome(c.observer->waitExec(budget, c.loader.fd(), event))) return error;
         if (int error = c.observer->heldObservation(c.events[c.eventCount])) return error;
         ++c.eventCount;
         if (int error = c.observer->resume(event)) return error;
         c.resumed = event;
-        if (int error = c.input(c.session->initial())) return error;
-        if (int error = outcome(c.observer->hold(c.budget(), c.resumed, c.loader.fd(), c.held))) return error;
+        if (int error = c.input(c.session->initial(), budget)) return error;
+        if (int error = outcome(c.observer->hold(budget, c.resumed, c.loader.fd(), c.held))) return error;
         Observe observation(c);
-        if (int error = c.session->respondInitialMemory(*c.observer, c.held, c.binding, c.budget())) return error;
+        if (int error = c.session->respondInitialMemory(*c.observer, c.held, c.binding, budget)) return error;
         if (c.hookError) return c.hookError;
         if (c.captureCount != 1) return -ENOMSG;
         if (int error = c.observer->resume(c.held)) return error;
@@ -315,21 +310,22 @@ extern "C" int nmg_replacement(void* handle) noexcept {
         if (c.phase != 4 && c.phase != 6) return -EINVAL;
         c.phase = -1;
         if (c.eventCount >= 2) return -EOVERFLOW;
+        const auto budget = c.budget();
         Observer::Generation event;
-        if (int error = outcome(c.observer->waitExec(c.budget(), c.loader.fd(), event))) return error;
+        if (int error = outcome(c.observer->waitExec(budget, c.loader.fd(), event))) return error;
         if (int error = c.observer->heldObservation(c.events[c.eventCount])) return error;
         ++c.eventCount;
         if (int error = c.observer->resume(event)) return error;
         c.resumed = event;
-        if (int error = c.input(c.session->replacement())) return error;
-        if (int error = outcome(c.observer->hold(c.budget(), c.resumed, c.loader.fd(), c.held))) return error;
+        if (int error = c.input(c.session->replacement(), budget)) return error;
+        if (int error = outcome(c.observer->hold(budget, c.resumed, c.loader.fd(), c.held))) return error;
         Observe observation(c);
-        if (int error = c.session->respondReplacementMemory(*c.observer, c.held, c.binding, c.budget())) return error;
+        if (int error = c.session->respondReplacementMemory(*c.observer, c.held, c.binding, budget)) return error;
         if (c.hookError) return c.hookError;
         if (c.captureCount != 2) return -ENOMSG;
         if (int error = c.observer->resume(c.held)) return error;
         c.resumed = c.held;
-        if (int error = c.input(c.session->replacement())) return error;
+        if (int error = c.input(c.session->replacement(), budget)) return error;
         Protocol::Request request{};
         const ssize_t length = recv(c.session->replacement(), &request, sizeof(request),
             MSG_PEEK | MSG_DONTWAIT | MSG_TRUNC);
@@ -341,11 +337,11 @@ extern "C" int nmg_replacement(void* handle) noexcept {
         if (!Protocol::validBinding(admit) || admit.phase != dserver_exec_startup_admit) return -EPROTO;
         Observer::Generation confirm;
         if (int error = c.session->respondStandardsWithObserver(*c.observer, c.resumed, admit,
-                ExternalSupervisor::StandardMode::PreserveExisting, c.budget(), nullptr, &confirm)) return error;
+                ExternalSupervisor::StandardMode::PreserveExisting, budget, nullptr, &confirm)) return error;
         if (c.hookError) return c.hookError;
         if (c.sampleCount != 2 || c.escrowCount != 1) return -ENOMSG;
         c.session.reset();
-        if (int error = outcome(c.observer->detach(c.budget(), confirm, c.loader.fd(), c.detachStatus))) return error;
+        if (int error = outcome(c.observer->detach(budget, confirm, c.loader.fd(), c.detachStatus))) return error;
         c.detached = true; c.phase = 7; return 0;
     });
 }
