@@ -21,16 +21,27 @@ bool siblingRejected(pid_t child, FD& lifetime) {
     return exited(sibling, other.fd());
 }
 
-bool launch(int executable, bool cancel) {
+enum class Action { Cancel, Status, Guest, Shutdown };
+
+bool launch(int executable, Action action) {
+    const bool cancel = action == Action::Cancel;
     NativeChild::Gate gate;
     FD lifetime;
     const auto child = gate.create(lifetime);
     if (child < 0) return false;
     if (!child) {
         gate.awaitRelease();
-        const char* args[] = {"darling", "status", "--json", nullptr};
-        char* env[] = {nullptr};
-        execveat(executable, "", const_cast<char* const*>(args), env, AT_EMPTY_PATH);
+        char name[] = "darling", status[] = "status", json[] = "--json", shutdown[] = "shutdown";
+        char run[] = "exec", shell[] = "/usr/libexec/darling/bin/sh";
+        char check[] = "/Volumes/SystemRoot/trial/owner-guest.sh";
+        char* inspect[] = {name, status, json, nullptr};
+        char* guest[] = {name, run, shell, check, nullptr};
+        char* stop[] = {name, shutdown, nullptr};
+        char home[] = "HOME=/var/lib/ordinary-worker", nonroot[] = "DARLING_NONROOT=1";
+        char prefix[] = "DPREFIX=/var/lib/ordinary-worker/prefix", path[] = "PATH=/usr/bin:/bin";
+        char* env[] = {home, nonroot, prefix, path, nullptr};
+        auto args = action == Action::Guest ? guest : action == Action::Shutdown ? stop : inspect;
+        execveat(executable, "", args, env, AT_EMPTY_PATH);
         _exit(126);
     }
     int error = NativeChild::verifyDirect(child, lifetime);
@@ -47,10 +58,14 @@ bool launch(int executable, bool cancel) {
 }
 }
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc != 1 && (argc != 2 || strcmp(argv[1], "guest"))) return 1;
     if (getuid() != 1000 || geteuid() != 1000 || getgid() != 1000 || getegid() != 1000 ||
         prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0) != 1) return 1;
     FD executable(open("/usr/bin/darling", O_PATH | O_NOFOLLOW | O_CLOEXEC));
-    if (executable.fd() < 0 || !launch(executable.fd(), true)) return 2;
-    return launch(executable.fd(), false) ? 0 : 3;
+    if (executable.fd() < 0 || !launch(executable.fd(), Action::Cancel)) return 2;
+    if (!launch(executable.fd(), Action::Status)) return 3;
+    if (argc == 1) return 0;
+    if (!launch(executable.fd(), Action::Guest)) return 4;
+    return launch(executable.fd(), Action::Shutdown) ? 0 : 5;
 }
