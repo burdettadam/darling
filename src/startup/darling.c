@@ -450,6 +450,30 @@ static int startLocalServer(const char* socketPath, pid_t* readyServer)
 	return 0;
 }
 
+#ifdef DARLING_NONROOT_NOTIFY
+// Run the unit's startup command in the owner's mount namespace. The
+// shellspawn client owns its terminal state and exits with the guest status.
+static bool runStartupCommand(pid_t server, const char** command)
+{
+	pid_t client = fork();
+	if (client < 0)
+		return false;
+	if (client == 0)
+	{
+		unsetenv("NOTIFY_SOCKET");
+		spawnBinary(command[0], command);
+		_exit(1);
+	}
+
+	int status;
+	if (TEMP_FAILURE_RETRY(waitpid(client, &status, 0)) != client ||
+		!WIFEXITED(status) || WEXITSTATUS(status) != 0)
+		return false;
+	// Never announce readiness for a server lost during command dispatch.
+	return TEMP_FAILURE_RETRY(waitpid(server, &status, WNOHANG)) == 0;
+}
+#endif
+
 int main(int argc, char ** argv)
 {
 	pid_t pidInit;
@@ -517,8 +541,18 @@ int main(int argc, char ** argv)
 #if defined(DARLING_PROTECTED_STARTUP)
 		return 1;
 #else
-		if (argc != 2 || joinOnly || g_mode != LAUNCHER_MODE_NONROOT || !g_originalUid || !g_originalGid)
+		if (joinOnly || g_mode != LAUNCHER_MODE_NONROOT || !g_originalUid || !g_originalGid)
 			return 1;
+		if (argc != 2)
+		{
+#ifdef DARLING_NONROOT_NOTIFY
+			const char* notify = getenv("NOTIFY_SOCKET");
+			if (!notify || !*notify || argc < 4 || strcmp(argv[2], "--") || argv[3][0] != '/')
+				return 1;
+#else
+			return 1;
+#endif
+		}
 #endif
 	}
 
@@ -856,6 +890,8 @@ int main(int argc, char ** argv)
 	if (foreground)
 	{
 #ifdef DARLING_NONROOT_NOTIFY
+		if (argc > 2 && !runStartupCommand(pidInit, (const char**) &argv[3]))
+			return 1;
 		// Only the main process may signal readiness, after the same socket
 		// and init checks used by an interactive launch.
 		if (getenv("NOTIFY_SOCKET") && sd_notify(1, "READY=1") <= 0)
@@ -1842,6 +1878,9 @@ void showHelp(const char* argv0)
 	fprintf(stderr, "\t%s shell [arguments...]\n", argv0);
 #if !defined(DARLING_PROTECTED_STARTUP)
 	fprintf(stderr, "\t%s --foreground (NonRoot only, supervise the server until exit)\n", argv0);
+#ifdef DARLING_NONROOT_NOTIFY
+	fprintf(stderr, "\t%s --foreground -- /guest/program [args...] (NonRoot systemd startup command)\n", argv0);
+#endif
 	fprintf(stderr, "\tSet DARLING_JOIN_ONLY=1 for NonRoot clients to refuse automatic startup.\n");
 #endif
 	fprintf(stderr, "\t%s exec <program-path> [arguments...]\n", argv0);

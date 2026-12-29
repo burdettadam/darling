@@ -17,7 +17,7 @@ Use account `ordinary` (UID 1000) and group `darling` (GID 1000).
 Copy `ordinary@.service` and both instance drop-in directories to
 `/usr/lib/systemd/system/`. In the image also copy the check instance's
 `ownership.conf` into `ordinary@owner.service.d/` so both units see the
-same read-only files. Place `ordinary.sh`, `expected-refusal.sh`
+same read-only files. Place `ordinary.sh`, `owner-guest.sh`, `expected-refusal.sh`
 and `../contracts/run-contract.sh` in `/trial/` with mode 0644.
 As in the indexed check, put a copy of the staged `etc/sudoers.dist`
 in `/trial/system-policy.dist` (0644) and the signed `pam-tty` probe from
@@ -41,8 +41,15 @@ identity, file modes and refusal. State is read-only throughout. Writable
 state, protected startup, authentication and privileged execution remain
 outside this check.
 
-The final owner unit starts the same prefix directly under PID 1. After
-`READY=1`, systemd runs `ExecStartPost` in a distinct mount namespace.
+The final owner unit starts the same prefix directly under PID 1.
+`--foreground -- /guest/program [args...]` runs one startup command through
+shellspawn inside that unit. The unit supplies the command and bounds its
+runtime with `TimeoutStartSec`. Only the owner notifies systemd, after a
+zero command exit and a live server check. The notification socket conveys
+no authorization. The guest script checks ordinary IDs, policy parsing and
+the exact upstream sudo refusal before readiness.
+
+After `READY=1`, systemd runs `ExecStartPost` in a distinct mount namespace.
 That client must be refused even with identical read-only binds. Require
 the owner unit to reach `active/running`. Run `sh verify-owner.sh` from
 the outer VM check. It stops the disposable unit and requires both PIDs
