@@ -7,6 +7,9 @@
 #include <locale.h>
 #include <unistd.h>
 #include "elfcalls.h"
+#ifdef __BIONIC__
+#include "android-shm.h"
+#endif
 #include "threads.h"
 #include "native_fork.h"
 #include "dlopen_host.h"
@@ -174,8 +177,13 @@ void elfcalls_make(struct elf_calls* calls)
 	*((void**)&calls->sem_close) = sem_close;
 	*((void**)&calls->sem_unlink) = sem_unlink;
 
+#ifdef __BIONIC__
+	calls->shm_open = mldr_shm_open;
+	calls->shm_unlink = mldr_shm_unlink;
+#else
 	*((void**)&calls->shm_open) = shm_open;
 	*((void**)&calls->shm_unlink) = shm_unlink;
+#endif
 
 	calls->dserver_socket_address = __dserver_socket_address;
 	calls->dserver_per_thread_socket = __darling_thread_rpc_socket;

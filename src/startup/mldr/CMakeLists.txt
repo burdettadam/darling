@@ -199,7 +199,29 @@ endif()
 target_compile_options(mldr PRIVATE -pthread)
 target_link_options(mldr PRIVATE -pthread)
 
-if (DARLING_ANDROID_HOST)
+# Native Android shells may report Linux as the target system. Match the
+# libc used by the C sources independently of the installation layout.
+include(CheckCSourceCompiles)
+check_c_source_compiles("
+#include <sys/types.h>
+#ifndef __BIONIC__
+#error not Bionic
+#endif
+int main(void) { return 0; }" MLDR_BIONIC)
+if (MLDR_BIONIC)
+	find_path(MLDR_UCONTEXT_INCLUDE_DIR libucontext/libucontext.h)
+	find_library(MLDR_UCONTEXT_LIBRARY ucontext)
+	if (NOT MLDR_UCONTEXT_INCLUDE_DIR OR NOT MLDR_UCONTEXT_LIBRARY)
+		message(FATAL_ERROR "Bionic mldr requires the base libucontext headers and library")
+	endif()
+	target_include_directories(mldr PRIVATE ${MLDR_UCONTEXT_INCLUDE_DIR})
+	target_link_libraries(mldr PRIVATE ${MLDR_UCONTEXT_LIBRARY})
+	set(DARLING_ANDROID_SHM_DIR "" CACHE PATH "Existing app-private directory reserved for Darling named shared memory")
+	target_sources(mldr PRIVATE elfcalls/android-shm.c)
+	target_compile_definitions(mldr PRIVATE DARLING_ANDROID_SHM_DIR="${DARLING_ANDROID_SHM_DIR}")
+endif()
+
+if (DARLING_ANDROID_HOST OR MLDR_BIONIC)
 	# Bionic has no separate librt; its POSIX semaphores come from a separate library where it is provided.
 	find_library(ANDROID_POSIX_SEMAPHORE_LIB android-posix-semaphore)
 	target_link_libraries(mldr PRIVATE -ldl mldr_dserver_rpc -lm)
@@ -218,6 +240,13 @@ endforeach()
 
 configure_file(darling.conf.in darling.conf @ONLY)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/darling.conf" DESTINATION lib/binfmt.d)
+
+if (NOT DARLING_CROSS_BUILD AND NOT MLDR_BIONIC)
+	add_executable(mldr_android_shm_test ${CMAKE_SOURCE_DIR}/tests/mldr/android-shm.c elfcalls/android-shm.c)
+	target_include_directories(mldr_android_shm_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/elfcalls)
+	target_compile_definitions(mldr_android_shm_test PRIVATE DARLING_ANDROID_SHM_DIR="${CMAKE_CURRENT_BINARY_DIR}/test-shm")
+	add_test(NAME mldr_android_shm COMMAND mldr_android_shm_test)
+endif()
 
 add_executable(mldr_socket_bitmap_test ${CMAKE_SOURCE_DIR}/tests/mldr/socket_bitmap.c socket_bitmap.c)
 target_include_directories(mldr_socket_bitmap_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

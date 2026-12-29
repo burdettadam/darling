@@ -28,6 +28,9 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <unistd.h>
 #include <sys/syscall.h>
 #include <ucontext.h>
+#ifdef __BIONIC__
+#include <libucontext/libucontext.h>
+#endif
 #include <sys/syscall.h>
 #include <sys/socket.h>
 #include <stdio.h>
@@ -402,7 +405,11 @@ static void* darling_thread_entry(void* p)
 	// across unrelated stacks. The context lives on the suspended host stack.
 	ucontext_t host_context;
 	t_host_context = &host_context;
+#ifdef __BIONIC__
+	if (libucontext_getcontext(&host_context) != 0)
+#else
 	if (getcontext(&host_context) != 0)
+#endif
 		abort();
 	if (!t_host_context)
 	{
@@ -570,8 +577,14 @@ int __darling_thread_terminate(void* stackaddr,
 		abort();
 	t_host_context = NULL;
 	// Restoring the entry mask would deliver guest signals after checkout.
+#ifdef __BIONIC__
+	// The base libucontext API preserves the current mask. Leave the
+	// signals blocked above in effect across the return to the host stack.
+	libucontext_setcontext(host);
+#else
 	host->uc_sigmask = all;
 	setcontext(host);
+#endif
 	abort();
 }
 
