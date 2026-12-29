@@ -86,6 +86,40 @@ rc=0
 timeout -k 2 5 darling --foreground || rc=$?
 test "$rc" = 1
 export DARLING_JOIN_ONLY=1
+
+# Wait for the Darwin program to install its handler before cancelling.
+# In non-PTY mode the CLI forwards the first interrupt as SIGTERM. Only
+# the guest handler can produce 42. A disconnected client is not success.
+ready=$(mktemp)
+darling exec /usr/libexec/darling/bin/sh -c '
+    trap "exit 42" TERM
+    echo ready
+    remaining=20
+    while test "$remaining" -gt 0; do
+        /bin/sleep 1
+        remaining=$((remaining - 1))
+    done
+    exit 43
+' </dev/null >"$ready" &
+client=$!
+remaining=30
+# SIGINT is bit 1 of Linux SigCgt. shellspawn can start the guest before
+# the launcher enters its forwarding loop, especially under emulation.
+while ! grep -qx ready "$ready" ||
+      ! grep -Eq '^SigCgt:.*[2367aAbBeEfF]$' "/proc/$client/status"; do
+    kill -0 "$client"
+    test "$remaining" -gt 0
+    remaining=$((remaining - 1))
+    sleep 1
+done
+kill -INT "$client"
+rc=0
+wait "$client" || rc=$?
+rm -f "$ready"
+test "$rc" = 42
+test "$(timeout -k 5 30 darling exec /usr/libexec/darling/bin/echo resumed)" = resumed
+test "$(cat "$DPREFIX/.init.pid")" = "$owned"
+
 timeout -k 5 100 darling shell /usr/bin/true
 identity=$(timeout -k 5 30 darling shell /usr/bin/id)
 printf '%s\n' "$identity" | grep -F 'uid=1000(ordinary) gid=1000('

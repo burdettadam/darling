@@ -31,7 +31,11 @@ It requires the launcher to reap the server and return 137 after shutdown.
 The preparation unit creates a stopped prefix. The check unit sees the
 original daemon definitions, policy, PAM files and plugins through read-only binds.
 This preserves ownership across the NonRoot copy without changing
-launchctl's checks. The guest must start shellspawn and refuse unchanged
+launchctl's checks. The check interrupts a non-PTY command after both
+the CLI and guest handlers are ready. It requires the guest trap's exit
+status, then runs a fresh command under the same server PID. This does
+not test replay after a lost reply or a privileged command.
+The guest must start shellspawn and refuse unchanged
 sudo with the exact non-setuid diagnostic. At ordinary IDs visudo must
 parse the distribution copy and report permission denied for the installed
 policy. The probe checks plugin interfaces and opens and closes the PAM
