@@ -377,12 +377,14 @@ int main(int argc, char** argv) {
         reap(requester);
         requester = -1;
     };
-    auto begin = [&] {
+    auto begin = [&](bool foreignSender = false) {
         assert(requester == -1 && !requestChannel);
         FD endpoint(socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0));
         sockaddr_un name{};
         name.sun_family = AF_UNIX;
         auto* address = reinterpret_cast<sockaddr*>(&name);
+        const int enabled = 1;
+        assert(!setsockopt(endpoint.fd(), SOL_SOCKET, SO_PASSCRED, &enabled, sizeof(enabled)));
         assert(!bind(endpoint.fd(), address, sizeof(sa_family_t)));
         socklen_t length = sizeof(name);
         assert(!getsockname(endpoint.fd(), address, &length) && !listen(endpoint.fd(), 1));
@@ -394,6 +396,20 @@ int main(int argc, char** argv) {
             assert(!setgroups(0, nullptr) && !setresgid(1001, 1001, 1001) && !setresuid(1001, 1001, 1001));
             FD client(socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0));
             assert(!connect(client.fd(), address, length));
+            assert(receiveValue<char>(client.fd()) == '?');
+            if (foreignSender) {
+                // A child process with the same ordinary IDs can inherit
+                // the socket. It is not the pinned connector.
+                const pid_t sender = fork();
+                assert(sender >= 0);
+                if (!sender) {
+                    sendValue(client.fd(), SupervisorTransport::RequestLifetime::startMarker);
+                    _exit(0);
+                }
+                reap(sender);
+            } else {
+                sendValue(client.fd(), SupervisorTransport::RequestLifetime::startMarker);
+            }
             char command;
             auto count = read(client.fd(), &command, 1);
             if (count == 1) {
@@ -415,8 +431,24 @@ int main(int argc, char** argv) {
             assert(other.begin(request) == -EPERM && !other.hasInputs());
         }
         assert(!pending.hasInputs() && pending.listener() == watched);
+        assert(pending.begin(request) == -EAGAIN && !pending.hasInputs());
+        sendValue(requestChannel.fd(), '?');
+        pollfd ready{requestChannel.fd(), POLLIN, 0};
+        assert(poll(&ready, 1, 2000) == 1 && ready.revents == POLLIN);
+        if (foreignSender) {
+            assert(pending.begin(request) == -EPROTO && !pending.hasInputs());
+            assert(pending.begin(request) == -EALREADY && !pending.hasInputs());
+            return;
+        }
+        auto duplicate = request;
         assert(!pending.begin(std::move(request)));
+        ExternalSupervisor::LaunchAuthority replay(alias(watched), selection(1001, 1001));
+        assert(replay.begin(duplicate) == -EALREADY && !replay.hasInputs());
     };
+    if (!strcmp(testCase, "cancel")) {
+        begin(true);
+        finishRequest();
+    }
     begin();
     auto identity = [] {
         return NativeExecGenerationObserver::CaptureIdentity{
