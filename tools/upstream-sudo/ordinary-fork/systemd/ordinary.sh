@@ -15,7 +15,7 @@ case "$1" in
     prepare)
         test ! -e "$DPREFIX" && test ! -L "$DPREFIX" || exit 1
         darling prefix create --prefix "$DPREFIX" --json >/dev/null
-        mkdir -p prefix/System/Library/LaunchDaemons prefix/Library/LaunchDaemons prefix/private/etc
+        mkdir -p prefix/System/Library/LaunchDaemons prefix/Library/LaunchDaemons prefix/private/etc prefix/usr/libexec/sudo
         # Reserve the file before systemd sets up the check unit's namespace.
         set -C
         : >prefix/private/etc/sudo.conf
@@ -28,7 +28,7 @@ test -d "$DPREFIX"
 test ! -L "$DPREFIX"
 test ! -e "$DPREFIX/.init.pid"
 image=/usr/libexec/darling
-for path in System/Library/LaunchDaemons Library/LaunchDaemons private/etc/sudo.conf; do
+for path in System/Library/LaunchDaemons Library/LaunchDaemons private/etc/sudo.conf usr/libexec/sudo; do
     test "$(stat -c %u:%g "$DPREFIX/$path")" = 0:0
     test "$DPREFIX/$path" -ef "$image/$path"
     grep -F " $DPREFIX/$path ro," /proc/self/mountinfo >/dev/null
@@ -52,3 +52,11 @@ test "$metadata" = "0:0:40755 $jobs
 1000:1000:100755 /usr/bin/sudo"
 expected_refusal --exact "$HOME/refusal" \
     'sudo: /usr/bin/sudo must be owned by uid 0 and have the setuid bit set' /usr/bin/sudo -V
+
+# The early refusal does not exercise the policy parser or load the bundles.
+cmp "$image/usr/sbin/visudo" "$DPREFIX/usr/sbin/visudo"
+policy=/Volumes/SystemRoot/trial/system-policy.dist
+parsed=$(guest /usr/sbin/visudo -c -f "$policy")
+test "$parsed" = "$policy: parsed OK"
+plugins=$(guest /Volumes/SystemRoot/trial/pam-tty system-bundles)
+test "$plugins" = 'SYSTEM_PLUGIN_ABI policy io audit audit_json group_file system_group'

@@ -13,14 +13,19 @@ Use account `ordinary` (UID 1000) and group `darling` (GID 1000).
 Copy `ordinary@.service` and its instance drop-in directory to
 `/usr/lib/systemd/system/`. Place `ordinary.sh`, `expected-refusal.sh`
 and `../contracts/run-contract.sh` in `/trial/` with mode 0644.
+As in the indexed check, put a copy of the staged `etc/sudoers.dist`
+in `/trial/system-policy.dist` (0644) and the signed `pam-tty` probe from
+`build.sh` in `/trial/pam-tty` (0755). The copy is parser input only.
+Leave the installed policy permissions unchanged.
 Start `ordinary@check.service` once. Require successful completion of
 both units and a zero exit status from the check.
 
 The preparation unit creates a stopped prefix. The check unit sees the
-original daemon definitions and configuration through read-only binds.
+original daemon definitions, configuration and plugin directory through read-only binds.
 This preserves ownership across the NonRoot copy without changing
 launchctl's checks. The guest must start shellspawn and refuse unchanged
-sudo with the exact non-setuid diagnostic. This does not qualify the
+sudo with the exact non-setuid diagnostic. The same guest runs visudo
+and checks the installed plugin interfaces at ordinary IDs. This does not qualify the
 protected supervisor, authentication or privileged execution.
 
 ## Managed fork profiles
