@@ -4,7 +4,7 @@
 # check sees the same inode through the unit's read-only bind mount.
 worker_cli() {
     test "$1" -gt 1 && test "$2" -gt 1 || return 1
-    test "/proc/$1/exe" -ef /trial/worker-child || return 1
+    test "/proc/$1/exe" -ef "${4-/trial/worker-child}" || return 1
     while read -r key value; do
         test "$key" = PPid: || continue
         test "$value" -gt 1 && test "/proc/$value/exe" -ef "$3" &&

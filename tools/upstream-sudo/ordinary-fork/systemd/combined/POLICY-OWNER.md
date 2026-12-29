@@ -44,3 +44,24 @@ notifying PID 1. The ordinary post-start check compares the running CLI
 with its read-only bind mount. The outer check independently compares it
 with the root-only source. Require both parent links, cancellation and
 full retirement before retry. This fixture grants no guest credentials.
+
+## Installed ordinary worker
+
+Use a separate CLI build with `COMPONENTS=cli`, `CMAKE_INSTALL_PREFIX=/usr`,
+`DSERVER_BUILD_ORDINARY_WORKER=ON` and `DARLING_NONROOT_NOTIFY=ON`.
+Build `darling` and `darling-ordinary-worker`. Stage the
+`darling-ordinary-worker` component with DESTDIR. This opt-in installation
+keeps the CLI in core_native and removes its set-ID mode. It installs no unit.
+
+Run `verify-worker.sh` with `check-parent.sh` in /trial in the deny-only
+VM. Keep its non-set-ID protected CLI at /usr/bin/darling. Place the staged
+ordinary CLI at /opt/ordinary/darling and the worker at its installed path.
+Use the ordinary template and native mounts without the vchroot override.
+For ordinary@installed, reuse the owner ownership and supervisor drop-ins,
+set Type=notify, NotifyAccess=main, RemainAfterExit=no, KillMode=mixed,
+TimeoutStopSec=35, WorkingDirectory=/var/lib/ordinary-worker and replace
+ExecStart with /usr/libexec/darling-ordinary-worker. For ordinary-protected,
+use the same sandbox without the native mounts, a private ordinary-protected
+state directory and matching working directory. The worker must refuse
+the protected CLI. The ordinary run requires a successful fixed Darwin
+/usr/bin/true before readiness. PID 1 starts these checks independently.

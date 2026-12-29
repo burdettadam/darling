@@ -92,7 +92,10 @@ add_executable(darling darling.c launcher-env.c launcher-hostlink.c launcher-ids
 if(NOT "${DARLING_COMPOSEFS_INSTALLATION_ROOT}" STREQUAL "" OR NOT "${DARLING_LEGACY_GENERATION_ROOT}" STREQUAL "")
     target_compile_definitions(darling PRIVATE DARLING_PROTECTED_STARTUP=1)
 else()
-    option(DARLING_NONROOT_NOTIFY "Notify systemd when a NonRoot foreground server is ready" OFF)
+    option(DARLING_NONROOT_NOTIFY "Notify systemd when a NonRoot foreground server is ready" ${DSERVER_BUILD_ORDINARY_WORKER})
+    if(DSERVER_BUILD_ORDINARY_WORKER AND NOT DARLING_NONROOT_NOTIFY)
+        message(FATAL_ERROR "The ordinary worker requires DARLING_NONROOT_NOTIFY")
+    endif()
     if(DARLING_NONROOT_NOTIFY)
         find_path(DSERVER_SYSTEMD_INCLUDE_DIR systemd/sd-daemon.h REQUIRED)
         find_library(DSERVER_SYSTEMD_LIBRARY systemd REQUIRED)
@@ -129,12 +132,21 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_BINARY_DIR}/src/external
 # an unprivileged launcher finds its installation prefix from <prefix>/<bindir>/darling
 file(RELATIVE_PATH darling_launcher_bindir "${CMAKE_INSTALL_PREFIX}" "${CMAKE_INSTALL_FULL_BINDIR}")
 target_compile_definitions(darling PRIVATE LAUNCHER_BINDIR=\"${darling_launcher_bindir}\")
-install(TARGETS darling DESTINATION ${CMAKE_INSTALL_BINDIR}
-    PERMISSIONS
-    OWNER_READ OWNER_WRITE OWNER_EXECUTE
-    GROUP_READ GROUP_EXECUTE
-    WORLD_READ WORLD_EXECUTE
-    SETUID)
+# An explicitly selected ordinary worker must find a non-set-ID CLI.
+# Leave the existing installation mode alone for all other configurations.
+if(DSERVER_BUILD_ORDINARY_WORKER)
+    install(TARGETS darling RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+    # Permit focused staging without removing the CLI from core_native.
+    install(TARGETS darling RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+        COMPONENT darling-ordinary-worker EXCLUDE_FROM_ALL)
+else()
+    install(TARGETS darling DESTINATION ${CMAKE_INSTALL_BINDIR}
+        PERMISSIONS
+        OWNER_READ OWNER_WRITE OWNER_EXECUTE
+        GROUP_READ GROUP_EXECUTE
+        WORLD_READ WORLD_EXECUTE
+        SETUID)
+endif()
 
 # Optional binfmt_misc handler for Mach-O files on the host. It is installed outside lib/binfmt.d so
 # that distributions which scan that directory do not enable it without the administrator's consent.
