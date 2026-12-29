@@ -2,6 +2,9 @@
 // Native service protocol integration only. The fixed sealed Mach-O is an
 // independently selected resource; this native target does not execute it.
 #include <darlingserver/external-supervisor.hpp>
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+#include <darlingserver/supervisor-event.hpp>
+#endif
 #include <darlingserver/native-child.hpp>
 #include <darlingserver/supervisor-endpoint.hpp>
 #include <darlingserver/supervisor-enrollment.hpp>
@@ -364,29 +367,51 @@ int main(int argc, char** argv) {
             1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
     };
     FD delivery;
+    ExternalSupervisor::LaunchAuthority::CallerWatch* reaper = nullptr;
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+    sigset_t signals, original;
+    sigemptyset(&signals);
+    sigaddset(&signals, SIGCHLD);
+    assert(!sigprocmask(SIG_BLOCK, &signals, &original));
+    sd_event* loop = nullptr;
+    sd_event_source* sourceWatch = nullptr;
+    assert(sd_event_new(&loop) >= 0);
+    pid_t expectedCaller = -1;
+    SupervisorEvent::CallerWatch childWatch(loop, sourceWatch,
+        [](sd_event_source* source, const siginfo_t* info, void* data) {
+            assert(info->si_pid == *static_cast<pid_t*>(data));
+            assert(info->si_code == CLD_EXITED && info->si_status == 0);
+            return sd_event_exit(sd_event_source_get_event(source), 0);
+        }, &expectedCaller);
+    reaper = &childWatch;
+#endif
     if (!strcmp(testCase, "cancel")) {
         const auto expired = NativeWorkContext{}.withDeadline(NativeWorkContext::Clock::now());
         assert(pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, expired) == -ETIMEDOUT);
         assert(!delivery && pending.hasInputs() && pending.listener() == watched);
         for (int expected : {-EMFILE, -ECANCELED, -ENOMEM}) {
             struct Watch final : ExternalSupervisor::LaunchAuthority::CallerWatch {
+                CallerWatch* delegate = nullptr;
                 FD lifetime;
                 bool refuse = false, attempted = false, detached = false;
                 int attach(const ExternalSupervisor::LaunchAuthority& owner) noexcept override {
                     assert(!attempted);
                     attempted = true;
                     if (refuse) return -EMFILE;
-                    return owner.copyCallerLifetime(lifetime);
+                    if (int error = owner.copyCallerLifetime(lifetime)) return error;
+                    return delegate ? delegate->attach(owner) : 0;
                 }
                 void rollback() noexcept override {
                     siginfo_t status{};
                     assert(!detached && lifetime);
                     assert(!waitid(P_PIDFD, lifetime.fd(), &status, WEXITED | WNOHANG | WNOWAIT));
                     assert(!status.si_pid);
+                    if (delegate) delegate->rollback();
                     lifetime = {};
                     detached = true;
                 }
             } watch;
+            watch.delegate = reaper;
             watch.refuse = expected == -EMFILE;
             // This single-worker fixture has no other children. Observe the
             // gated child without consuming its exit or counting checkpoints.
@@ -401,6 +426,9 @@ int main(int argc, char** argv) {
                 delivery, false, stopAtRelease, &watch);
             if (!stopped) _exit(125);
             assert(watch.attempted && !watch.lifetime && watch.detached == !watch.refuse);
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+            assert(!sourceWatch);
+#endif
             assert(stopped == expected && !delivery && !pending.hasInputs() && pending.listener() == watched);
             assert(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
             begin();
@@ -411,9 +439,14 @@ int main(int argc, char** argv) {
     ++wrong.uid;
     assert(pending.createCaller(std::move(wrong), mldr_initial_image_validate, delivery) == -ESTALE);
     assert(pending.createCaller(identity(), nullptr, delivery) == -EINVAL && !delivery);
-    const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery);
+    const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, {}, reaper);
     assert(caller >= 0);
     if (!caller) {
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+        assert(!sourceWatch);
+        sd_event_unref(loop);
+        assert(!sigprocmask(SIG_SETMASK, &original, nullptr));
+#endif
         assert(!pending && !pending.hasInputs() && pending.listener() == -1 && getppid() == service && getpid() != 1);
         assert(fcntl(delivery.fd(), F_GETFD) == FD_CLOEXEC);
         // Deliver only the selected snapshot and required child/control ends.
@@ -520,7 +553,19 @@ int main(int argc, char** argv) {
     const bool failed = result != 0;
     assert(receiveValue<char>(reports[0]) == (failed ? 'F' : 'S'));
     assert(observer->retire().succeeded());
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+    // Enrollment consumed the launch record. The pre-release watch must
+    // still own the direct child and collect its exit exactly once.
+    assert(sourceWatch);
+    expectedCaller = caller;
+    assert(sd_event_loop(loop) == 0);
+    assert(waitpid(caller, nullptr, WNOHANG) == -1 && errno == ECHILD);
+    sd_event_source_unref(sourceWatch);
+    sd_event_unref(loop);
+    assert(!sigprocmask(SIG_SETMASK, &original, nullptr));
+#else
     reap(caller);
+#endif
     struct stat current{};
     assert(fstatat(dir.fd(), SupervisorEndpoint::socketName, &current, AT_SYMLINK_NOFOLLOW) == 0);
     assert(bound.st_dev == current.st_dev && bound.st_ino == current.st_ino);
