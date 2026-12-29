@@ -31,21 +31,6 @@ static bool standardsActive = false, admitPublished = false;
 static unsigned sendAttempts = 0;
 static bool failResume = false;
 static bool repairCase() { return !strncmp(testCase, "repair", 6); }
-// Fixture-owned descriptions only. This does not model Process plan issuance
-// or authorize restricted guest startup.
-struct IssuedControl final : ExternalSupervisor::IssuedStandards {
-    SupervisorStandardProtocol::Binding expected{};
-    NativeStandardSnapshot descriptions;
-    bool spent = false;
-    int take(const SupervisorStandardProtocol::Binding& binding, NativeStandardSnapshot& output) noexcept override {
-        if (spent) return -EALREADY;
-        if (memcmp(&binding, &expected, sizeof(binding))) return -ESTALE;
-        if (!strcmp(testCase, "repair-missing")) return -ENODATA;
-        spent = true;
-        output = std::move(descriptions);
-        return 0;
-    }
-};
 static int nullControl(int descriptor, unsigned, void*) {
     struct stat actual{}, expected{};
     if (fstat(descriptor, &actual) || stat("/dev/null", &expected)) return -errno;
@@ -342,13 +327,13 @@ int main(int argc, char** argv) {
     struct stat bound{};
     assert(fstatat(dir.fd(), SupervisorEndpoint::socketName, &bound, AT_SYMLINK_NOFOLLOW) == 0);
     assert(S_ISSOCK(bound.st_mode) && !bound.st_uid && bound.st_gid == 1001 && (bound.st_mode & 07777) == 0660);
-    IssuedControl authority;
+    NativeStandardSnapshot controls;
     std::array<int, 3> issuedNumbers{{-1, -1, -1}};
     if (repairCase()) for (size_t i = 0; i < issuedNumbers.size(); ++i) {
         FD descriptor(open("/dev/null", O_RDWR | O_CLOEXEC));
         assert(descriptor.fd() >= 3);
-        okay(authority.descriptions.record(i, std::move(descriptor)), "retain independently issued control");
-        issuedNumbers[i] = authority.descriptions.slots[i].fd();
+        okay(controls.record(i, std::move(descriptor)), "retain independently issued control");
+        issuedNumbers[i] = controls.slots[i].fd();
     }
     int start[2], commands[2], reports[2], targetReports[2];
     ChildLink serverLink, targetLink;
@@ -651,8 +636,17 @@ int main(int argc, char** argv) {
     okay(observer->resume(secondHeld), "resume before standard exchange");
     auto resumed = secondHeld;
     SupervisorStandardProtocol::Binding standard{3, launch.target, 42, 2, 2, dserver_exec_startup_admit, 0};
-    authority.expected = standard;
-    if (!strcmp(testCase, "repair-wrong-binding")) ++authority.expected.attempt;
+    ExternalSupervisor::IssuedStandards authority;
+    if (repairCase() && strcmp(testCase, "repair-missing")) {
+        auto expected = standard;
+        if (!strcmp(testCase, "repair-wrong-binding")) {
+            ++expected.attempt;
+            assert(authority.retain(expected, std::move(controls)) == -EINVAL);
+            // A well-formed issue for a different attempt must still fail at Confirm.
+            ++expected.imageSequence;
+        }
+        okay(authority.retain(expected, std::move(controls)), "bind independently issued controls");
+    }
     std::thread otherStandards([&] {
         wrongWorker = session->respondStandardsWithObserver(*observer, resumed, standard,
             ExternalSupervisor::StandardMode::PreserveExisting);
@@ -673,7 +667,7 @@ int main(int argc, char** argv) {
     else if (!strcmp(testCase, "resume-fail")) assert(result == -ESRCH && !failResume);
     else if (!strcmp(testCase, "repair-wrong-null") || !strcmp(testCase, "repair-wrong-binding")) assert(result == -ESTALE);
     else if (!strcmp(testCase, "repair-missing")) assert(result == -ENODATA);
-    else if (!strcmp(testCase, "repair-cancel")) assert(result == -ECANCELED && !authority.spent);
+    else if (!strcmp(testCase, "repair-cancel")) assert(result == -ECANCELED && authority.pending() && !authority.taken());
     else {
         okay(result, "owned standards"); assert(admitPublished);
         if (!strcmp(testCase, "retry")) assert(sendAttempts == 3);
@@ -685,7 +679,10 @@ int main(int argc, char** argv) {
         NativeStandardSnapshot replay;
         if (!strcmp(testCase, "repair") || !strcmp(testCase, "repair-wrong-null"))
             assert(authority.take(standard, replay) == -EALREADY);
-        authority.descriptions = {};
+        authority.discard();
+        assert(authority.take(standard, replay) == -EALREADY);
+        assert(authority.retain(standard, {}) == -EALREADY);
+        controls = {};
     }
     const bool failed = result != 0;
     assert(receiveValue<char>(reports[0]) == (failed ? 'F' : 'S'));
