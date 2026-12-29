@@ -580,7 +580,7 @@ static int startLocalServer(const char* socketPath, pid_t* readyServer)
 #ifdef DARLING_NONROOT_NOTIFY
 static int runStartupCommand(pid_t server, const char** command)
 {
-	struct session_result result = launcherRunSession((struct session_command){
+	struct session_result result = launcherRunSession(server, (struct session_command){
 		.version = SESSION_COMMAND_VERSION,
 		.kind = SESSION_EXECUTE, .executable = command[0], .argv = command
 	});
