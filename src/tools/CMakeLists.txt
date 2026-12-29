@@ -57,4 +57,9 @@ if (COMPONENT_gui)
 	target_link_libraries(open CoreServices Foundation AppKit)
 	install(TARGETS open DESTINATION libexec/darling/usr/bin)
 	darling_declare_guest_metadata(PATH usr/bin/open TYPE file UID 0 GID 0 MODE 0755 COMPONENT gui)
+
+	# libdarlinguidebug and darling-uidebug: an inspector for AppKit applications, for developers
+	if (DARLING_BUILD_UIDEBUG)
+		add_subdirectory(darling-uidebug)
+	endif()
 endif()
