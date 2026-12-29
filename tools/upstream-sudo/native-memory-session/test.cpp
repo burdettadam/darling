@@ -482,8 +482,11 @@ int main(int argc, char** argv) {
             watch.refuse = expected == -EMFILE;
             if (disconnect) watch.disconnectFd = requestChannel.fd();
             // Observe only the gated caller. The requester is a separate child.
-            NativeWorkContext stopAtRelease([&watch, expected = expected] {
+            NativeWorkContext stopAtRelease([&watch, &pending, expected = expected] {
                 if (!watch.lifetime) return false;
+                std::optional<ExternalSupervisor> nested;
+                assert(pending.bind({}) == -EBUSY);
+                assert(pending.enroll(nested) == -EBUSY && !nested);
                 siginfo_t status{};
                 assert(!waitid(P_PIDFD, watch.lifetime.fd(), &status, WEXITED | WNOHANG | WNOWAIT));
                 assert(!status.si_pid);
