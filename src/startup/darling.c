@@ -47,6 +47,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <sysexits.h>
 #ifdef DARLING_NONROOT_NOTIFY
 #include <systemd/sd-daemon.h>
+#include "launcher-session.h"
 #endif
 #include <sys/auxv.h>
 #include "../shellspawn/shellspawn.h"
@@ -577,28 +578,18 @@ static int startLocalServer(const char* socketPath, pid_t* readyServer)
 }
 
 #ifdef DARLING_NONROOT_NOTIFY
-// Run the unit's startup command in the owner's mount namespace. The
-// shellspawn client owns its terminal state and exits with the guest status.
-static bool runStartupCommand(pid_t server, const char** command)
+static int runStartupCommand(pid_t server, const char** command)
 {
-	pid_t client = fork();
-	if (client < 0)
-		return false;
-	if (client == 0)
-	{
-		unsetenv("NOTIFY_SOCKET");
-		struct session_result result = session_execute((struct session_command){
-			.kind = SESSION_EXECUTE, .executable = command[0], .argv = command
-		});
-		exit(session_cli_status(result));
-	}
-
-	int status;
-	if (TEMP_FAILURE_RETRY(waitpid(client, &status, 0)) != client ||
-		!WIFEXITED(status) || WEXITSTATUS(status) != 0)
-		return false;
+	struct session_result result = launcherRunSession((struct session_command){
+		.version = SESSION_COMMAND_VERSION,
+		.kind = SESSION_EXECUTE, .executable = command[0], .argv = command
+	});
+	int code = session_cli_status(result);
+	if (code)
+		return code;
 	// Never announce readiness for a server lost during command dispatch.
-	return TEMP_FAILURE_RETRY(waitpid(server, &status, WNOHANG)) == 0;
+	int status;
+	return TEMP_FAILURE_RETRY(waitpid(server, &status, WNOHANG)) == 0 ? 0 : 1;
 }
 #endif
 
@@ -1081,8 +1072,12 @@ int main(int argc, char ** argv)
 	if (foreground)
 	{
 #ifdef DARLING_NONROOT_NOTIFY
-		if (argc > 2 && !runStartupCommand(pidInit, (const char**) &argv[3]))
-			return 1;
+		if (argc > 2)
+		{
+			int result = runStartupCommand(pidInit, (const char**) &argv[3]);
+			if (result)
+				return result;
+		}
 		// Only the main process may signal readiness, after the same socket
 		// and init checks used by an interactive launch.
 		if (getenv("NOTIFY_SOCKET") && sd_notify(1, "READY=1") <= 0)
@@ -1098,7 +1093,7 @@ int main(int argc, char ** argv)
 	if (!resolveProgramArgument(argc, argv))
 		return 1;
 
-	struct session_command command = { .kind = SESSION_LOGIN_SHELL };
+	struct session_command command = { .version = SESSION_COMMAND_VERSION, .kind = SESSION_LOGIN_SHELL };
 	if (strcmp(argv[1], "open") == 0)
 	{
 		command.kind = SESSION_EXECUTE;
@@ -2061,17 +2056,9 @@ struct session_result session_execute(struct session_command command)
 	const struct session_result notSent = { SESSION_NOT_DISPATCHED, 0 };
 	const char* const* argv = command.argv;
 	char* quoted = NULL;
-	if (command.kind == SESSION_EXECUTE)
-	{
-		if (!command.executable || !*command.executable || !argv || !argv[0])
-			return notSent;
-	}
-	else if (command.kind == SESSION_LOGIN_SHELL && !command.executable)
-	{
-		if (argv && argv[0] && !(quoted = quoteShellArguments(argv)))
-			return notSent;
-	}
-	else
+	if (!session_command_valid(command))
+		return notSent;
+	if (command.kind == SESSION_LOGIN_SHELL && argv && argv[0] && !(quoted = quoteShellArguments(argv)))
 		return notSent;
 
 	int sockfd = connectToShellspawn();
