@@ -3,6 +3,8 @@ Description=Disposable Darling ordinary guest check (%i)
 
 [Service]
 Type=oneshot
+# Preparation and checks belong to the prefix lifetime, not a single owner.
+RemainAfterExit=yes
 User=ordinary
 Group=darling
 StateDirectory=ordinary-worker

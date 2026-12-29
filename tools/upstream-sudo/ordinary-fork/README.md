@@ -23,7 +23,7 @@ As in the indexed check, put a copy of the staged `etc/sudoers.dist`
 in `/trial/system-policy.dist` (0644). Install the signed `account` and
 `pam-tty` probes from `build.sh` in `/trial/` (0755). The copy is parser input only.
 Leave the installed policy permissions unchanged.
-Start `ordinary@owner.service` once. Its dependencies run preparation and
+Start `ordinary@owner.service`. Its dependencies run preparation and
 check first. Require both to succeed with exit status zero. The check runs
 the foreground launcher and its join-only clients in one mount namespace.
 It requires the launcher to reap the server and return 137 after shutdown.
@@ -54,7 +54,10 @@ It also checks policy parsing and the exact upstream sudo refusal.
 After `READY=1`, systemd runs `ExecStartPost` in a distinct mount namespace.
 That client must be refused even with identical read-only binds. Require
 the owner unit to reach `active/running`. Run `sh verify-owner.sh` from
-the outer VM check. It stops the disposable unit and requires both PIDs
+the outer VM check. It stops the owner, starts it again on the same prefix and
+checks for fresh owner and server PIDs. Preparation and check remain active
+after success. Both owner starts repeat the guest command and isolation
+check. Each stop requires both PIDs
 to disappear **and** systemd to report an inactive unit with a successful
 result. The unit uses `KillMode=mixed` for forced cleanup of remaining
 guest processes after the launcher exits. This checks service lifetime
