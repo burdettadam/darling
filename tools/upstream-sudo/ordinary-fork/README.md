@@ -91,6 +91,28 @@ guest processes after the launcher exits. This checks service lifetime
 and isolation. A client in
 another unit cannot use this interface for normal guest commands.
 
+### Combined supervisor and ordinary guest check
+
+Use only in a disposable VM with both fixtures and a single ordinary
+account for UID 1000. Keep the installed binaries at their normal paths.
+Put the ordinary build of `darling`, `darlingserver`, `mldr` and `vchroot`
+in root-owned `/opt/ordinary` (0700). Under the system unit directory
+install `systemd/combined/native.conf` in `ordinary@.service.d/` and
+`systemd/combined/supervisor.conf` in `ordinary@owner.service.d/` (0644).
+Include the matching systemd user shutdown units, including `exit.target`
+and `systemd-exit.service`, for the login sessions.
+
+After the installed timeout check resumes polkit, run
+`sh /trial/verify-installed.sh` from the outer VM checker using the
+script in `systemd/combined/`. It requires the installed denial and
+challenge services and the fixture policy at `/challenge.policy`.
+It verifies separate native executables and loaders, checks that policy
+refusals leave the running guest intact, then stops the supervisor and
+requires a fresh owner on restart. Continue with `verify-owner.sh`.
+For the server-loss check compare the helper executable with
+`/opt/ordinary/darling` from outside the unit. These bindings exercise
+ordinary lifecycle only. They do not authorize protected execution.
+
 ## Managed fork profiles
 
 Request the `fork` or `birth` profile of Managed exec validation on Linux 7.3
