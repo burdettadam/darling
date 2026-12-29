@@ -352,8 +352,13 @@ int main(int argc, char** argv) {
     for (int* fds : {start, commands, reports, targetReports}) assert(pipe2(fds, O_CLOEXEC) == 0);
     const pid_t service = getpid();
     std::array<uint8_t, 32> manifest; manifest.fill(7);
-    ExternalSupervisor::LaunchAuthority pending({std::move(listener), manifest, 1001, 1001,
-        alias(image.fd()), alias(image.fd()), alias(image.fd()), alias(snapshot->descriptor())});
+    const int watched = listener.fd();
+    ExternalSupervisor::LaunchAuthority pending(std::move(listener));
+    auto begin = [&] {
+        assert(!pending.begin({manifest, 1001, 1001,
+            alias(image.fd()), alias(image.fd()), alias(image.fd()), alias(snapshot->descriptor())}));
+    };
+    begin();
     auto identity = [] {
         return NativeExecGenerationObserver::CaptureIdentity{
             1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
@@ -362,10 +367,8 @@ int main(int argc, char** argv) {
     if (!strcmp(testCase, "cancel")) {
         const auto expired = NativeWorkContext{}.withDeadline(NativeWorkContext::Clock::now());
         assert(pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, expired) == -ETIMEDOUT);
-        assert(!delivery && pending.listener() >= 0);
+        assert(!delivery && pending.hasInputs() && pending.listener() == watched);
         for (int expected : {-ECANCELED, -ENOMEM}) {
-            ExternalSupervisor::LaunchAuthority cancelled({alias(pending.listener()), manifest, 1001, 1001,
-                alias(image.fd()), alias(image.fd()), alias(image.fd()), alias(snapshot->descriptor())});
             // This single-worker fixture has no other children. Observe the
             // gated child without consuming its exit or counting checkpoints.
             NativeWorkContext stopAtRelease([expected] {
@@ -375,10 +378,11 @@ int main(int argc, char** argv) {
                 if (!result && expected == -ENOMEM) throw std::bad_alloc{};
                 return result == 0;
             });
-            const pid_t stopped = cancelled.createCaller(identity(), mldr_initial_image_validate, delivery, false, stopAtRelease);
+            const pid_t stopped = pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, stopAtRelease);
             if (!stopped) _exit(125);
-            assert(stopped == expected && !delivery && cancelled.listener() == -1);
+            assert(stopped == expected && !delivery && !pending.hasInputs() && pending.listener() == watched);
             assert(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
+            begin();
         }
     }
     assert(pending.retainCaller(getpid(), {}) == -ENODATA);
@@ -389,7 +393,7 @@ int main(int argc, char** argv) {
     const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery);
     assert(caller >= 0);
     if (!caller) {
-        assert(!pending && pending.listener() == -1 && getppid() == service && getpid() != 1);
+        assert(!pending && !pending.hasInputs() && pending.listener() == -1 && getppid() == service && getpid() != 1);
         assert(fcntl(delivery.fd(), F_GETFD) == FD_CLOEXEC);
         // Deliver only the selected snapshot and required child/control ends.
         // The listener and the private pre-exec release remain service-owned.
