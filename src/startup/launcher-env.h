@@ -36,7 +36,12 @@ bool launcherEnvEntryIs(const char* entry, const char* name);
 // every guest process, and dyld reads LD_LIBRARY_PATH as a library search path.
 // Private mldr image and exec state belongs to a single native launch and
 // cannot be inherited from the invoking shell.
+// bash's exported functions (BASH_FUNC_*) are dropped too.
 bool launcherGuestMayGet(const char* entry);
+
+// Whether a command run with DARLING_CLEAN_ENV gets the entry, among those
+// launcherGuestMayGet() accepts.
+bool launcherCleanEnvKeeps(const char* entry);
 
 // Builds the environment darlingserver is started with from `envp`.
 //

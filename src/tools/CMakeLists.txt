@@ -45,7 +45,7 @@ if (COMPONENT_cli)
 	endforeach()
 
 	target_link_libraries(sw_vers CoreFoundation)
-	target_link_libraries(system_profiler CoreFoundation)
+	target_link_libraries(system_profiler CoreFoundation IOKit)
 	target_link_libraries(derq CoreFoundation)
 	target_link_libraries(codesign CoreFoundation Security)
 endif()

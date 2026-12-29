@@ -52,6 +52,7 @@ static void initLoop(struct OpaqueEventLoopRef* loop, CFRunLoopRef runLoop)
 {
 	pthread_mutex_init(&loop->queue.lock, NULL);
 	loop->queue.loop = loop;
+	atomic_init(&loop->queue.posted, 0);
 	atomic_init(&loop->quitRequested, false);
 	loop->runLoop = (CFRunLoopRef) CFRetain(runLoop);
 
@@ -130,6 +131,11 @@ OSStatus QuitEventLoop(EventLoopRef inEventLoop)
 	atomic_store(&inEventLoop->quitRequested, true);
 	_HIWakeEventLoop(inEventLoop);
 	return noErr;
+}
+
+void _HIClearEventLoopQuit(void)
+{
+	atomic_store(&_HIEventLoopForCurrentThread()->quitRequested, false);
 }
 
 // Event poll functions
@@ -309,6 +315,37 @@ static OSStatus waitOnce(Boolean (*match)(EventRef, void*), void* info, bool pur
 	if (atomic_exchange(&loop->quitRequested, false))
 		return eventLoopQuitErr;
 	return eventLoopTimedOutErr;
+}
+
+// For the classic launcher (not an Apple API): waits this long, ending early only when an event is posted to the queue or a quit is
+// requested. It takes no event, and those already queued do not end it. A source that was handled does not end it: the reply to a
+// question to the window server fires the source of its connection without any event.
+void _HIWaitForNewEvent(EventTimeout seconds)
+{
+	struct OpaqueEventLoopRef* loop = _HIEventLoopForCurrentThread();
+	unsigned int posted = atomic_load(&loop->queue.posted);
+	EventTime deadline = _HICurrentTime() + seconds;
+	EventTime remaining = seconds;
+
+	_HIEventStreamWillWait(loop, kCFRunLoopDefaultMode);
+
+	do
+	{
+		bool flushPending = _HIWindowsFlushPorts();
+
+		_HIRunEventPollProcs(&loop->queue);
+		CFTimeInterval limit = remaining;
+		if (atomic_load(&loop->queue.posted) != posted || atomic_load(&loop->quitRequested))
+			limit = 0;
+		if (flushPending && limit > 0.02)
+			limit = 0.02;
+		CFRunLoopRunInMode(kCFRunLoopDefaultMode, limit, true);
+		_HIRunEventPollProcs(&loop->queue);
+
+		if (atomic_load(&loop->queue.posted) != posted || atomic_exchange(&loop->quitRequested, false))
+			return;
+		remaining = deadline - _HICurrentTime();
+	} while (remaining > 0);
 }
 
 OSStatus _HIReceiveNextEventMatchingWithOptions(HIEventMatchProc match, void* info, CFStringRef runLoopMode, EventTimeout timeout, OptionBits options, EventRef* outEvent)
@@ -522,6 +559,11 @@ void RunApplicationEventLoop(void)
 {
 	atomic_fetch_add(&g_applicationLoopsRunning, 1);
 	atomic_store(&g_applicationQuitRequested, false);
+	// QUIRK: a quit requested before the loop started (QuitApplicationEventLoop() or QuitEventLoop()) does not end it,
+	// although a RunCurrentEventLoop() or ReceiveNextEvent() call made instead would report it. Not documented.
+	// Evidence: black-box observation on Mac OS X 10.14.4 (i386) (tier 2).
+	// Test: tests/src/carbon_event_loop_quit.c
+	_HIClearEventLoopQuit();
 
 	while (!atomic_load(&g_applicationQuitRequested))
 	{

@@ -8,6 +8,7 @@
  */
 #define DARLING_CV_PACKED_FORMATS(X) \
  X(kCVPixelFormatType_8Indexed,1,1,8,8,1,false,false,false,false,NULL) \
+ X(kCVPixelFormatType_ARGB2101010LEPacked,1,4,32,10,1,true,true,false,false,NULL) \
  X(kCVPixelFormatType_32ARGB,1,4,32,8,1,true,true,false,false,NULL) \
  X(kCVPixelFormatType_32BGRA,1,4,32,8,1,true,true,false,false,NULL) \
  X(kCVPixelFormatType_32ABGR,1,4,32,8,1,true,true,false,false,NULL) \

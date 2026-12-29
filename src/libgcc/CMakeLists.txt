@@ -30,3 +30,9 @@ darling_declare_guest_metadata(PATH usr/lib/libgcc_s.dylib TYPE symlink UID 0 GI
 
 darling_install_guest_dylib(TARGET gcc_s NAME libgcc_s.1.dylib
 	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
+
+
+# its ppc slice is merged from src/external/libstdcxx (darling_ppc_merge()); here the link ends with it too
+if (DARLING_PPC)
+	darling_ppc_merge_after_link(gcc_s gcc_s_1)
+endif ()

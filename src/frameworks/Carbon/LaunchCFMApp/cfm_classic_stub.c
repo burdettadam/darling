@@ -3,9 +3,24 @@
    application, and cfm_main fails a file that is not a PEF container as it did before the back end existed. A test that
    defines its own classic_launch does not pull this one from the archive. */
 #include "classic_launch.h"
+#include "classic_ppcmem.h"
 
-int classic_launch(const char *path, const struct cfm_file *file, const struct cfm_host *host, FILE *err)
+int classic_ppc_application(const char *path, const struct cfm_host *host, struct classic_ppc_range *ppc, FILE *err)
 {
+	(void)path; (void)host; (void)ppc; (void)err;
+	return 0;
+}
+
+int classic_launch(const char *path, const struct cfm_file *file, const struct cfm_host *host, FILE *err,
+	struct classic_ppc_range *ppc)
+{
+	(void)ppc;
 	(void)path; (void)file; (void)host; (void)err;
 	return CLASSIC_LAUNCH_NOT_CLASSIC;
+}
+
+classic_ppcmem_fn classic_ppcmem_routine(const char *name)
+{
+	(void)name;
+	return NULL;
 }

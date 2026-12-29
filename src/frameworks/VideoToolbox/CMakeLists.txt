@@ -26,7 +26,9 @@ add_framework(VideoToolbox
 
     SOURCES
         src/VideoToolbox.m
+        src/VTLowLatencySuperResolutionScaler.m
         src/VTCompressionProperties.c
+        src/VTHEVCReferences.c
         src/VTDecompressionProperties.c
         src/VTPixelRotationSession.c
         src/VTPixelTransferProperties.c
@@ -34,6 +36,7 @@ add_framework(VideoToolbox
         src/VTFrameProcessor.m
         src/VTSessions.c
         src/VTCompressionSession.c
+        src/VTUtilities.c
 
     DEPENDENCIES
         system
@@ -41,6 +44,7 @@ add_framework(VideoToolbox
         Foundation
         CoreMedia
         CoreVideo
+        CoreGraphics
         avcodec
         avutil
         swscale

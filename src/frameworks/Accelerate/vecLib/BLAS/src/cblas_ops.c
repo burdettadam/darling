@@ -18,8 +18,8 @@
  */
 
 /*
- * Clean-room CBLAS single-precision implementations for cblas_sgemv and
- * cblas_ssyrk, exporting both standard and $NEWLAPACK symbols per the
+ * Clean-room CBLAS implementations for cblas_sgemv, cblas_ssyrk, cblas_daxpy,
+ * cblas_ddot and cblas_dgemm, exporting both standard and $NEWLAPACK symbols per the
  * public Xcode 26.3 macOS SDK vecLib cblas_new.h and Netlib CBLAS spec.
  */
 
@@ -389,7 +389,6 @@ void cblas_##prefix##gemm(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE ta, enum 
         fprintf(stderr, "vecLib BLAS: cblas_" #prefix "gemm requires the OpenBLAS backend\n"); \
 }
 GEMM_IMPL(s, float)
-GEMM_IMPL(d, double)
 #undef GEMM_IMPL
 
 /* Double-precision GEMV/SYRK were unimplemented; validate the public CBLAS
@@ -448,7 +447,6 @@ void cblas_##prefix##gemm_newlapack(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE
     cblas_##prefix##gemm(order,ta,tb,m,n,k,alpha,a,lda,b,ldb,beta,c,ldc); \
 }
 GEMM_NEW_ALIAS(s,float)
-GEMM_NEW_ALIAS(d,double)
 #undef GEMM_NEW_ALIAS
 
 void cblas_dgemv_newlapack(enum CBLAS_ORDER order, enum CBLAS_TRANSPOSE trans, int m, int n,
@@ -494,15 +492,15 @@ t cblas_##name##_newlapack params BLAS_NEWLAPACK_ASM(cblas_##name); \
 t cblas_##name##_newlapack params { return cblas_##name args; }
 
 #define CBLAS_LEVEL1_REAL(p,t) \
-CBLAS_LEVEL1_VOID(p##axpy, (int n,t alpha,const t *x,int incx,t *y,int incy), (n,alpha,x,incx,y,incy), (n<=0 || alpha==0 || !incx || !incy), (!x || !y)) \
 CBLAS_LEVEL1_VOID(p##copy, (int n,const t *x,int incx,t *y,int incy), (n,x,incx,y,incy), (n<=0 || !incx || !incy), (!x || !y)) \
 CBLAS_LEVEL1_VOID(p##swap, (int n,t *x,int incx,t *y,int incy), (n,x,incx,y,incy), (n<=0 || !incx || !incy), (!x || !y)) \
 CBLAS_LEVEL1_VOID(p##rot, (int n,t *x,int incx,t *y,int incy,t c,t s), (n,x,incx,y,incy,c,s), (n<=0 || !incx || !incy), (!x || !y)) \
 CBLAS_LEVEL1_VOID(p##rotg, (t *a,t *b,t *c,t *s), (a,b,c,s), (0), (!a || !b || !c || !s)) \
 CBLAS_LEVEL1_VOID(p##scal, (int n,t alpha,t *x,int incx), (n,alpha,x,incx), (n<=0 || incx<=0), (!x)) \
-CBLAS_LEVEL1_VALUE(p##dot, t, (int n,const t *x,int incx,const t *y,int incy), (n,x,incx,y,incy), 0, (n<=0 || !incx || !incy), (!x || !y)) \
 CBLAS_LEVEL1_VALUE(p##asum, t, (int n,const t *x,int incx), (n,x,incx), 0, (n<=0 || incx<=0), (!x)) \
 CBLAS_LEVEL1_VALUE(p##nrm2, t, (int n,const t *x,int incx), (n,x,incx), 0, (n<=0 || incx<=0), (!x))
+CBLAS_LEVEL1_VOID(saxpy, (int n,float alpha,const float *x,int incx,float *y,int incy), (n,alpha,x,incx,y,incy), (n<=0 || alpha==0 || !incx || !incy), (!x || !y))
+CBLAS_LEVEL1_VALUE(sdot, float, (int n,const float *x,int incx,const float *y,int incy), (n,x,incx,y,incy), 0, (n<=0 || !incx || !incy), (!x || !y))
 CBLAS_LEVEL1_REAL(s, float)
 CBLAS_LEVEL1_REAL(d, double)
 // Reuse the same provider/status/alias path for interleaved complex vectors.
@@ -528,3 +526,150 @@ CBLAS_LEVEL1_VALUE(sdsdot, float, (int n,float alpha,const float *x,int incx,con
 #undef CBLAS_LEVEL1_VALUE
 #undef CBLAS_LEVEL1_VOID
 #undef BLAS_ARGS
+
+static void daxpy_core(int N, double alpha, const double* X, int incX, double* Y, int incY)
+{
+	if (N <= 0 || alpha == 0.0 || !incX || !incY)
+		return;
+	if (!X || !Y) { blas_report_null_error("cblas_daxpy", "vector"); return; }
+	if (DA_TRY(daxpy, N, alpha, X, incX, Y, incY)) return;
+
+	const double* x = X + blas_vec_start(N, incX);
+	double* y = Y + blas_vec_start(N, incY);
+
+	for (int i = 0; i < N; ++i)
+		y[(ptrdiff_t)i * incY] += alpha * x[(ptrdiff_t)i * incX];
+}
+
+static double ddot_core(int N, const double* X, int incX, const double* Y, int incY)
+{
+	double sum = 0.0;
+
+	if (N <= 0 || !incX || !incY)
+		return 0.0;
+	if (!X || !Y) { blas_report_null_error("cblas_ddot", "vector"); return 0.0; }
+	if (DA_TRY(ddot, N, X, incX, Y, incY, &sum)) return sum;
+
+	const double* x = X + blas_vec_start(N, incX);
+	const double* y = Y + blas_vec_start(N, incY);
+
+	for (int i = 0; i < N; ++i)
+		sum += x[(ptrdiff_t)i * incX] * y[(ptrdiff_t)i * incY];
+	return sum;
+}
+
+static int dgemm_check(const char* param, int value, int valid)
+{
+	if (!valid)
+		blas_report_param_error("cblas_dgemm", param, value);
+	return valid;
+}
+
+static void dgemm_core(enum CBLAS_ORDER Order, enum CBLAS_TRANSPOSE TransA, enum CBLAS_TRANSPOSE TransB,
+                       int M, int N, int K, double alpha, const double* A, int lda,
+                       const double* B, int ldb, double beta, double* C, int ldc)
+{
+	if (!dgemm_check("Order", (int)Order, blas_valid_order(Order)) ||
+	    !dgemm_check("TransA", (int)TransA, blas_valid_trans(TransA)) ||
+	    !dgemm_check("TransB", (int)TransB, blas_valid_trans(TransB)) ||
+	    !dgemm_check("M", M, M >= 0) || !dgemm_check("N", N, N >= 0) || !dgemm_check("K", K, K >= 0))
+		return;
+
+	int row = Order == CblasRowMajor;
+	int ta = TransA != CblasNoTrans;
+	int tb = TransB != CblasNoTrans;
+
+	if (!dgemm_check("lda", lda, lda >= blas_max1(ta == row ? M : K)) ||
+	    !dgemm_check("ldb", ldb, ldb >= blas_max1(tb == row ? K : N)) ||
+	    !dgemm_check("ldc", ldc, ldc >= blas_max1(row ? N : M)))
+		return;
+	if (M == 0 || N == 0 || ((alpha == 0 || K == 0) && beta == 1))
+		return;
+	if (!C || (alpha != 0 && K && (!A || !B))) {
+		blas_report_null_error("cblas_dgemm", "matrix");
+		return;
+	}
+	if (alpha != 0 && K && DA_TRY(dgemm, Order, ta ? CblasTrans : CblasNoTrans,
+			tb ? CblasTrans : CblasNoTrans, M, N, K, alpha, A, lda, B, ldb, beta, C, ldc))
+		return;
+
+	/* C in row order is its transpose in column order: C' = op(B)' op(A)'. */
+	if (row)
+	{
+		const double* matrix = A;
+		int value = lda;
+		A = B, lda = ldb, B = matrix, ldb = value;
+		value = ta, ta = tb, tb = value;
+		value = M, M = N, N = value;
+	}
+
+	for (int j = 0; j < N; ++j)
+	{
+		double* c = C + (ptrdiff_t)j * ldc;
+
+		if (beta == 0.0)
+			for (int i = 0; i < M; ++i)
+				c[i] = 0.0;
+		else if (beta != 1.0)
+			for (int i = 0; i < M; ++i)
+				c[i] *= beta;
+		if (alpha == 0.0 || K == 0)
+			continue;
+
+		const double* b = tb ? B + j : B + (ptrdiff_t)j * ldb;
+		int incB = tb ? ldb : 1;
+
+		if (ta)
+			for (int i = 0; i < M; ++i)
+				c[i] += alpha * ddot_core(K, A + (ptrdiff_t)i * lda, 1, b, incB);
+		else
+			for (int l = 0; l < K; ++l)
+			{
+				double factor = alpha * b[(ptrdiff_t)l * incB];
+				for (int i = 0; i < M; ++i)
+					c[i] += factor * A[i + (ptrdiff_t)l * lda];
+			}
+	}
+}
+
+void cblas_daxpy(const int N, const double alpha, const double* X, const int incX, double* Y, const int incY)
+{
+	daxpy_core(N, alpha, X, incX, Y, incY);
+}
+
+void cblas_daxpy_newlapack(const int N, const double alpha, const double* X, const int incX, double* Y, const int incY) BLAS_NEWLAPACK_ASM(cblas_daxpy);
+
+void cblas_daxpy_newlapack(const int N, const double alpha, const double* X, const int incX, double* Y, const int incY)
+{
+	daxpy_core(N, alpha, X, incX, Y, incY);
+}
+
+double cblas_ddot(const int N, const double* X, const int incX, const double* Y, const int incY)
+{
+	return ddot_core(N, X, incX, Y, incY);
+}
+
+double cblas_ddot_newlapack(const int N, const double* X, const int incX, const double* Y, const int incY) BLAS_NEWLAPACK_ASM(cblas_ddot);
+
+double cblas_ddot_newlapack(const int N, const double* X, const int incX, const double* Y, const int incY)
+{
+	return ddot_core(N, X, incX, Y, incY);
+}
+
+void cblas_dgemm(const enum CBLAS_ORDER Order, const enum CBLAS_TRANSPOSE TransA, const enum CBLAS_TRANSPOSE TransB,
+                 const int M, const int N, const int K, const double alpha, const double* A, const int lda,
+                 const double* B, const int ldb, const double beta, double* C, const int ldc)
+{
+	dgemm_core(Order, TransA, TransB, M, N, K, alpha, A, lda, B, ldb, beta, C, ldc);
+}
+
+void cblas_dgemm_newlapack(const enum CBLAS_ORDER Order, const enum CBLAS_TRANSPOSE TransA, const enum CBLAS_TRANSPOSE TransB,
+                 const int M, const int N, const int K, const double alpha, const double* A, const int lda,
+                 const double* B, const int ldb, const double beta, double* C, const int ldc) BLAS_NEWLAPACK_ASM(cblas_dgemm);
+
+void cblas_dgemm_newlapack(const enum CBLAS_ORDER Order, const enum CBLAS_TRANSPOSE TransA, const enum CBLAS_TRANSPOSE TransB,
+                 const int M, const int N, const int K, const double alpha, const double* A, const int lda,
+                 const double* B, const int ldb, const double beta, double* C, const int ldc)
+{
+	dgemm_core(Order, TransA, TransB, M, N, K, alpha, A, lda, B, ldb, beta, C, ldc);
+}

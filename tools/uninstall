@@ -2,7 +2,7 @@
 
 # Remove one direct installation. An explicit prefix also keeps selection
 # stable when sudo starts a shell with a different PATH.
-# Usage: uninstall [INSTALL_PREFIX]
+# Usage: uninstall [INSTALL_PREFIX [BINDIR]]
 fail() {
 	printf '%s\n' "$*" >&2
 	exit 1
@@ -15,12 +15,12 @@ setting_enabled() {
 	return 1
 }
 
-[ "$#" -le 1 ] || fail "Usage: $0 [INSTALL_PREFIX]"
+[ "$#" -le 2 ] || fail "Usage: $0 [INSTALL_PREFIX [BINDIR]]"
 SCRIPT_PATH=$(readlink -f -- "$0") || fail "Cannot resolve uninstall script: $0"
 [ -f "$SCRIPT_PATH" ] || fail "Cannot locate uninstall script: $0"
 SCRIPT_DIR=${SCRIPT_PATH%/*}
 
-if [ "$#" -eq 1 ]
+if [ "$#" -ge 1 ]
 then
 	case "$1" in
 	/*) INSTALL_PREFIX=$(readlink -f -- "$1") || fail "Cannot resolve installation prefix: $1" ;;
@@ -41,10 +41,20 @@ case "$INSTALL_PREFIX" in
 *) fail "Installation prefix did not resolve to an absolute directory" ;;
 esac
 [ -d "$INSTALL_PREFIX" ] || fail "Installation prefix does not exist: $INSTALL_PREFIX"
-[ -f "$INSTALL_PREFIX/bin/darling" ] && [ -x "$INSTALL_PREFIX/bin/darling" ] ||
-	fail "No installed launcher at $INSTALL_PREFIX/bin/darling"
-SELECTED_LAUNCHER=$(readlink -f -- "$INSTALL_PREFIX/bin/darling") || fail "Cannot resolve installed launcher"
-[ "$SELECTED_LAUNCHER" = "$INSTALL_PREFIX/bin/darling" ] ||
+BIN_DIR=$INSTALL_PREFIX/bin
+if [ "$#" -eq 2 ]
+then
+    case "$2" in
+    "$INSTALL_PREFIX"/*) BIN_DIR=$2 ;;
+    *) fail "Program directory must be inside the selected installation" ;;
+    esac
+    canonical_bin=$(readlink -f -- "$BIN_DIR") || fail "Cannot resolve program directory"
+    [ "$canonical_bin" = "$BIN_DIR" ] || fail "Refusing redirected program directory"
+fi
+[ -f "$BIN_DIR/darling" ] && [ -x "$BIN_DIR/darling" ] ||
+	fail "No installed launcher at $BIN_DIR/darling"
+SELECTED_LAUNCHER=$(readlink -f -- "$BIN_DIR/darling") || fail "Cannot resolve installed launcher"
+[ "$SELECTED_LAUNCHER" = "$BIN_DIR/darling" ] ||
 	fail "Selected prefix redirects its launcher to another location"
 
 CURRENT_USER=$(whoami) || fail "Cannot identify the uninstall caller"
@@ -57,7 +67,7 @@ then
 		nonroot=1
 	else
 		printf '%s\n' "Uninstall must be run as root, invoking sudo"
-		exec sudo sh "$SCRIPT_PATH" "$INSTALL_PREFIX"
+		exec sudo sh "$SCRIPT_PATH" "$INSTALL_PREFIX" ${2:+"$BIN_DIR"}
 	fi
 fi
 
@@ -171,7 +181,7 @@ PY
 	fi
 fi
 
-"$SCRIPT_DIR/shutdown-user.sh" "$INSTALL_PREFIX" || {
+"$SCRIPT_DIR/shutdown-user.sh" "$INSTALL_PREFIX" ${2:+"$BIN_DIR/darling"} || {
 	status=$?
 	printf '%s\n' "Cannot stop the selected installation; nothing removed" >&2
 	exit "$status"
@@ -217,8 +227,8 @@ then
 	checked_remove find /lib/modules -name darling-mach.ko -delete
 fi
 checked_remove rm -f -- "$INSTALL_PREFIX/bin/darlingserver"
-checked_remove rm -f -- "$INSTALL_PREFIX/bin/darling-coredump"
-checked_remove rm -f -- "$INSTALL_PREFIX/bin/darling"
+checked_remove rm -f -- "$BIN_DIR/darling-coredump"
+checked_remove rm -f -- "$BIN_DIR/darling"
 if [ -d "$METADATA_DIR" ]
 then
 	printf '%s\n' "Installation removed; unlisted or unvalidated guest metadata retained at $METADATA_DIR"

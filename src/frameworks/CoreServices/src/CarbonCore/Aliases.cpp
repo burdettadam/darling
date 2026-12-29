@@ -32,14 +32,15 @@
 #include <CarbonCore/Files.h>
 #include <CarbonCore/MacMemory.h>
 #include <CarbonCore/Resources.h>
+#include <CoreFoundation/CoreFoundation.h>
 #include "FileManagerInternal.h"
 #include <sys/stat.h>
 #include <unistd.h>
 #include <climits>
-#include <climits>
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <vector>
 
 namespace {
 
@@ -181,6 +182,147 @@ bool parseAlias(AliasHandle alias, AliasBody* body, std::string* name, std::stri
 	return true;
 }
 
+struct ClassicAliasBody {
+	std::string targetName;
+	std::string carbonPath;
+	std::string posixPath;
+	int16_t levelsFrom;
+	int16_t levelsTo;
+};
+
+static uint16_t aliasBE16(const uint8_t* bytes)
+{
+	return (uint16_t)(((uint16_t)bytes[0] << 8) | bytes[1]);
+}
+
+// Classic Mac OS writes Mac OS Roman, macOS the name so and the path in UTF-8, other writers UTF-8 for both. Mac OS Roman
+// text that happens to be valid UTF-8 (rare, e.g. a curly apostrophe before an accented letter) is read as UTF-8.
+static std::string utf8OfAliasText(const uint8_t* bytes, size_t length)
+{
+	return isUTF8(bytes, length) ? std::string((const char*)bytes, length) : hfsNameToUTF8(bytes, length);
+}
+
+// QUIRK: ResolveAlias accepts the opaque version-2 Alias Manager records made by
+// classic Mac OS, including their relative from/to levels when the recorded volume
+// and absolute path no longer exist. The public API treats AliasRecord as opaque.
+// Evidence: the independently documented binary format and relative-level fields at
+// https://mac-alias.readthedocs.io/en/stable/ (tier 1 public write-up).
+// Test: carboncore_classic_alias_test.
+bool parseClassicAlias(AliasHandle alias, ClassicAliasBody* out)
+{
+	if (!alias || !*alias || !out)
+		return false;
+	const uint8_t* bytes = (const uint8_t*)*alias;
+	const Size handleSize = GetHandleSize((Handle)alias);
+	if (handleSize < 150)
+		return false;
+	const uint16_t recordSize = aliasBE16(bytes + 4);
+	if (recordSize < 150 || recordSize > (uint16_t)handleSize || aliasBE16(bytes + 6) != 2)
+		return false;
+	const size_t nameLength = bytes[50];
+	if (nameLength > 63)
+		return false;
+	out->targetName = utf8OfAliasText(bytes + 51, nameLength);
+	out->carbonPath.clear();
+	out->posixPath.clear();
+	out->levelsFrom = (int16_t)aliasBE16(bytes + 130);
+	out->levelsTo = (int16_t)aliasBE16(bytes + 132);
+	for (size_t offset = 150; offset + 4 <= recordSize; ) {
+		const int16_t tag = (int16_t)aliasBE16(bytes + offset);
+		const uint16_t length = aliasBE16(bytes + offset + 2);
+		offset += 4;
+		if (tag == -1)
+			return length == 0;
+		if (length > recordSize - offset)
+			return false;
+		if (tag == 2)
+			out->carbonPath = utf8OfAliasText(bytes + offset, length);
+		else if (tag == 18)
+			out->posixPath.assign((const char*)bytes + offset, length);
+		offset += ((size_t)length + 1) & ~(size_t)1;
+		if (offset > recordSize)
+			return false;
+	}
+	return true;
+}
+
+static bool resolveClassicPath(const std::string& path, FSRef* target)
+{
+	// zero bytes may end a stored path; one with more after it would cut the path short and name another item
+	return !path.empty() && path.find_first_not_of('\0', path.find('\0')) == std::string::npos && fsRefOfItem((const UInt8*)path.c_str(), target, NULL) == noErr;
+}
+
+static std::vector<std::string> carbonPathComponents(const std::string& path)
+{
+	std::vector<std::string> parts;
+	for (size_t offset = 0; offset <= path.size(); ) {
+		size_t colon = path.find(':', offset);
+		std::string part = path.substr(offset, colon == std::string::npos ? std::string::npos : colon - offset);
+		// the mac_alias library writes a zero byte after the colons between the names
+		if (!part.empty() && part[0] == '\0')
+			part.erase(0, 1);
+		if (!part.empty())
+			parts.push_back(part);
+		if (colon == std::string::npos)
+			break;
+		offset = colon + 1;
+	}
+	return parts;
+}
+
+static OSErr resolveClassicAlias(const FSRef* fromFile, const ClassicAliasBody& body, FSRef* target)
+{
+	const std::vector<std::string> parts = carbonPathComponents(body.carbonPath);
+	// "Volume:" alone names the root of the volume
+	if (parts.size() > 1 || (parts.size() == 1 && body.carbonPath.front() != ':' && body.carbonPath.find(':') != std::string::npos)) {
+		FSVolume volume;
+		if (fsVolumeByName(bsdNameOfHFSName(parts.front()), volume)) {
+			std::string absolute = volume.mountPoint;
+			for (size_t i = 1; i < parts.size(); i++)
+				absolute += "/" + bsdNameOfHFSName(parts[i]);
+			if (resolveClassicPath(absolute, target))
+				return noErr;
+		}
+	}
+
+	char sourceBytes[PATH_MAX];
+	std::string source;
+	if (fromFile && FSRefMakePath(fromFile, (UInt8*)sourceBytes, sizeof sourceBytes) == noErr)
+		source = sourceBytes;
+	if (!source.empty() && !body.posixPath.empty()) {
+		FSVolume volume;
+		if (fsVolumeForPath(source, volume)) {
+			std::string absolute = volume.mountPoint;
+			if (body.posixPath.front() != '/')
+				absolute += '/';
+			absolute += body.posixPath;
+			if (resolveClassicPath(absolute, target))
+				return noErr;
+		}
+	}
+
+	if (!source.empty() && body.levelsFrom >= 0 && body.levelsTo >= 0) {
+		std::string relative = source;
+		for (int i = 0; i < body.levelsFrom; i++) {
+			size_t slash = relative.find_last_of('/');
+			if (slash == std::string::npos)
+				return fnfErr;
+			relative = slash == 0 ? std::string("/") : relative.substr(0, slash);
+		}
+		if (body.levelsTo > 0 && (size_t)body.levelsTo <= parts.size()) {
+			for (size_t i = parts.size() - (size_t)body.levelsTo; i < parts.size(); i++)
+				relative += (relative == "/" ? "" : "/") + bsdNameOfHFSName(parts[i]);
+		} else if (body.levelsTo == 1 && !body.targetName.empty()) {
+			relative += (relative == "/" ? "" : "/") + bsdNameOfHFSName(body.targetName);
+		} else if (body.levelsTo != 0) {
+			return fnfErr;
+		}
+		if (resolveClassicPath(relative, target))
+			return noErr;
+	}
+	return fnfErr;
+}
+
 }
 
 OSErr FSNewAlias(const FSRef* fromFile, const FSRef* target, AliasHandle* inAlias)
@@ -237,10 +379,12 @@ OSErr FSResolveAlias(const FSRef* fromFile, AliasHandle alias, FSRef* target, Bo
 		*wasChanged = false;
 	if (!target)
 		return paramErr;
-	if (!parseAlias(alias, &body, &name, &volume, &path))
-		return paramErr;
-	OSStatus err = fsRefOfItem((const UInt8*) path.c_str(), target, NULL);
-	return err == noErr ? (OSErr) noErr : (OSErr) fnfErr;
+	if (parseAlias(alias, &body, &name, &volume, &path)) {
+		OSStatus err = fsRefOfItem((const UInt8*) path.c_str(), target, NULL);
+		return err == noErr ? (OSErr) noErr : (OSErr) fnfErr;
+	}
+	ClassicAliasBody classic;
+	return parseClassicAlias(alias, &classic) ? resolveClassicAlias(fromFile, classic, target) : (OSErr)paramErr;
 }
 
 // Records the item again in an existing alias, which is how an alias is brought up to date
@@ -278,7 +422,8 @@ Size GetAliasSize(AliasHandle alias)
 
 // --- Alias files ---
 //
-// An alias file is a file whose Finder flags have the alias bit; the alias record is its 'alis' resource with ID 0.
+// An alias file is a file whose Finder flags have the alias bit; it holds bookmark data, or (classic ones) has the
+// alias record as its 'alis' resource with ID 0.
 // A symbolic link counts as an alias file too, one whose target is the item the link names.
 
 namespace {
@@ -326,8 +471,9 @@ OSErr aliasFileKind(const FSRef* ref, bool* isAlias, bool* isLink)
 	OSErr err = FSGetCatalogInfo(ref, kFSCatInfoFinderInfo, &info, NULL, NULL, NULL);
 	if (err != noErr)
 		return err;
-	// the Finder flags of a file are the 2 bytes after the file type and the creator, big-endian
-	UInt16 flags = (UInt16) ((info.finderInfo[8] << 8) | info.finderInfo[9]);
+	// the Finder flags of a file are the 2 bytes after the file type and the creator
+	UInt16 flags;
+	memcpy(&flags, &info.finderInfo[8], sizeof(flags));
 	*isAlias = (flags & kFinderAliasFlag) != 0;
 	return noErr;
 }
@@ -345,6 +491,25 @@ OSErr followAliasFile(const FSRef* ref, bool isLink, FSRef* target, std::string*
 		return fsRefOfItem((const UInt8*) resolved, target, NULL) == noErr ? (OSErr) noErr : (OSErr) fnfErr;
 	}
 
+	// An alias file made by the Finder or CFURLWriteBookmarkDataToFile holds bookmark data
+	std::string aliasPath;
+	if (!pathOfRef(ref, &aliasPath))
+		return fnfErr;
+	CFURLRef fileURL = CFURLCreateFromFileSystemRepresentation(NULL, (const UInt8*) aliasPath.c_str(), aliasPath.size(), false);
+	CFDataRef bookmark = fileURL ? CFURLCreateBookmarkDataFromFile(NULL, fileURL, NULL) : NULL;
+	if (fileURL)
+		CFRelease(fileURL);
+	if (bookmark)
+	{
+		CFURLRef url = CFURLCreateByResolvingBookmarkData(NULL, bookmark, 0, NULL, NULL, NULL, NULL);
+		CFRelease(bookmark);
+		if (url == NULL)
+			return fnfErr;
+		Boolean made = CFURLGetFSRef(url, target);
+		CFRelease(url);
+		return made ? (OSErr) noErr : (OSErr) fnfErr;
+	}
+
 	// The alias record is the 'alis' resource 0 of the file
 	HFSUniStr255 forkName;
 	ResFileRefNum refNum;
@@ -354,7 +519,6 @@ OSErr followAliasFile(const FSRef* ref, bool isLink, FSRef* target, std::string*
 	OSErr err = FSOpenResourceFile(ref, forkName.length, forkName.unicode, fsRdPerm, &refNum);
 	if (err != noErr)
 		return eofErr;
-	UseResFile(refNum);
 	Handle record = Get1Resource('alis', 0);
 	if (record == NULL)
 	{
@@ -464,6 +628,41 @@ OSErr FSResolveAliasFile(FSRef* theRef, Boolean resolveAliasChains, Boolean* tar
 	return FSResolveAliasFileWithMountFlags(theRef, resolveAliasChains, targetIsFolder, wasAliased, 0);
 }
 
+// --- Matching ---
+
+// The only search is FSResolveAlias's: the recorded path, and the relative one of a classic record. Nothing
+// exhaustive or multiple-volume is searched and nothing mounted, so there is at most one match.
+//
+// QUIRK: observed by black-box test on macOS 10.14.4 and 26.7.3 (tier 2) with an item at its recorded path:
+// the call needs kARMSearch or kARMSearchMore, kARMSearchRelFirst alone is paramErr and nothing is written; the
+// filter is not called for that match; needsUpdate may be NULL and is false on 10.14.4, also when a file has
+// taken the place of a folder (26.7.3 reports true; the older behaviour is followed). A target that is gone is
+// fnfErr with a count of 0.
+// Test: tests/src/carboncore_match_alias.c
+OSStatus FSMatchAliasBulk(const FSRef* fromFile, unsigned long rulesMask, AliasHandle inAlias, short* aliasCount,
+	FSRef* aliasList, Boolean* needsUpdate, FSAliasFilterProcPtr aliasFilter, void* yourDataPtr)
+{
+	if (inAlias == NULL || aliasCount == NULL || aliasList == NULL || !(rulesMask & (kARMSearch | kARMSearchMore)))
+		return paramErr;
+	if (*aliasCount < 1)
+	{
+		*aliasCount = 0;
+		return paramErr;
+	}
+	*aliasCount = 0;
+	if (needsUpdate != NULL)
+		*needsUpdate = false;
+
+	FSRef match;
+	Boolean changed;
+	OSErr err = FSResolveAlias(fromFile, inAlias, &match, &changed);
+	if (err != noErr)
+		return err;
+	aliasList[0] = match;
+	*aliasCount = 1;
+	return noErr;
+}
+
 #ifndef __LP64__
 #include <CarbonCore/Aliases.h>
 
@@ -533,7 +732,7 @@ OSErr NewAliasMinimalFromFullPath(short fullPathLength, const void* fullPath, Co
     if (!fullPath || fullPathLength <= 0)
         return paramErr;
 
-    std::string hfs((const char*) fullPath, (size_t) fullPathLength);
+    std::string hfs = utf8OfAliasText((const uint8_t*) fullPath, (size_t) fullPathLength);
     size_t colon = hfs.find(':');
     // The volume comes first; Darling has the one, named like the startup volume
     std::string rest = colon == std::string::npos ? std::string() : hfs.substr(colon + 1);
@@ -544,14 +743,13 @@ OSErr NewAliasMinimalFromFullPath(short fullPathLength, const void* fullPath, Co
         size_t next = rest.find(':', pos);
         std::string part = rest.substr(pos, next == std::string::npos ? std::string::npos : next - pos);
         if (!part.empty())
-            path += (path.back() == '/' ? "" : "/") + part;
+            path += (path.back() == '/' ? "" : "/") + bsdNameOfHFSName(part);
         if (next == std::string::npos)
             break;
         pos = next + 1;
     }
     FSRef ref;
-    OSStatus status = fsRefOfItem((const UInt8*) path.c_str(), &ref, NULL);
-    if (status != noErr)
+    if (!resolveClassicPath(path, &ref))
         return fnfErr;
     return FSNewAliasMinimal(&ref, alias);
 }
@@ -564,17 +762,92 @@ OSErr FollowFinderAlias(const FSSpec* fromFile, AliasHandle alias, Boolean logon
 	return ResolveAlias(fromFile, alias, target, wasChanged);
 }
 
+// The FSSpec form of FSUpdateAlias (Inside Macintosh: Files, "Alias Manager"): the record is made again from the target.
+OSErr UpdateAlias(const FSSpec* fromFile, const FSSpec* target, AliasHandle alias, Boolean* wasChanged)
+{
+	FSRef targetRef, fromRef;
+	if (wasChanged)
+		*wasChanged = false;
+	if (!target)
+		return paramErr;
+	OSErr err = FSpMakeFSRef(target, &targetRef);
+	if (err == noErr && fromFile)
+		err = FSpMakeFSRef(fromFile, &fromRef);
+	return err != noErr ? err : FSUpdateAlias(fromFile ? &fromRef : nullptr, &targetRef, alias, wasChanged);
+}
+
 OSErr ResolveAlias(const FSSpec* fromFile, AliasHandle alias, FSSpec* target, Boolean* wasChanged)
 {
     FSRef targetRef;
     if (!target)
         return paramErr;
-    OSErr err = FSResolveAlias(NULL, alias, &targetRef, wasChanged);
+	FSRef sourceRef;
+	const FSRef* source = NULL;
+	if (fromFile) {
+		OSErr sourceErr = FSpMakeFSRef(fromFile, &sourceRef);
+		if (sourceErr != noErr)
+			return sourceErr;
+		source = &sourceRef;
+	}
+    OSErr err = FSResolveAlias(source, alias, &targetRef, wasChanged);
     if (err != noErr)
         return err;
     return FSGetCatalogInfo(&targetRef, kFSCatInfoNone, NULL, NULL, target, NULL);
 }
 
+
+// The classic match: FSMatchAliasBulk with file specifications. The filter is not called for the one match
+// (see FSMatchAliasBulk), so it is not passed on.
+OSErr MatchAlias(const FSSpec* fromFile, unsigned long rulesMask, AliasHandle alias, short* aliasCount,
+	FSSpecArrayPtr aliasList, Boolean* needsUpdate, AliasFilterUPP aliasFilter, void* yourDataPtr)
+{
+	(void) aliasFilter;
+	(void) yourDataPtr;
+	if (!aliasCount || !aliasList)
+		return paramErr;
+
+	FSRef fromRef;
+	if (fromFile)
+	{
+		OSErr err = FSpMakeFSRef(fromFile, &fromRef);
+		if (err != noErr)
+			return err;
+	}
+
+	FSRef match;
+	OSStatus status = FSMatchAliasBulk(fromFile ? &fromRef : NULL, rulesMask, alias, aliasCount, &match, needsUpdate, NULL, NULL);
+	if (status != noErr)
+		return (OSErr) status;
+	return FSGetCatalogInfo(&match, kFSCatInfoNone, NULL, NULL, &aliasList[0], NULL);
+}
+
+OSErr MatchAliasNoUI(const FSSpec* fromFile, unsigned long rulesMask, AliasHandle alias, short* aliasCount,
+	FSSpecArrayPtr aliasList, Boolean* needsUpdate, AliasFilterUPP aliasFilter, void* yourDataPtr)
+{
+	return MatchAlias(fromFile, rulesMask | kARMNoUI, alias, aliasCount, aliasList, needsUpdate, aliasFilter, yourDataPtr);
+}
+
+// QUIRK: the names of the parent folders, of the server and of the zone are empty. Not documented (the Alias
+// Manager reference describes parent names). Evidence: black-box observation on Mojave 10.14.4 i386 (tier 2);
+// an index below asiZoneName is paramErr and leaves the string alone.
+// Test: tests/src/carboncore_alias_info.c
+OSErr GetAliasInfo(const AliasHandle alias, AliasInfoType index, Str63 theString)
+{
+	HFSUniStr255 targetName, volumeName;
+	if (index < asiZoneName || !theString
+		|| FSCopyAliasInfo(alias, &targetName, &volumeName, NULL, NULL, NULL) != noErr)
+		return paramErr;
+
+	std::string text;
+	if (index == asiAliasName)
+		text = utf8ToHFSName(utf8FromUniStr(targetName));
+	else if (index == asiVolumeName)
+		text = utf8ToHFSName(utf8FromUniStr(volumeName));
+
+	theString[0] = (unsigned char) std::min<size_t>(text.size(), 63);
+	memcpy(theString + 1, text.data(), theString[0]);
+	return noErr;
+}
 
 OSErr IsAliasFile(const FSSpec* fileFSSpec, Boolean* aliasFileFlag, Boolean* folderFlag)
 {
@@ -585,27 +858,6 @@ OSErr IsAliasFile(const FSSpec* fileFSSpec, Boolean* aliasFileFlag, Boolean* fol
 	if (err != noErr)
 		return err;
 	return FSIsAliasFile(&ref, aliasFileFlag, folderFlag);
-}
-
-// Makes the FSSpec of an item that may not exist: the parent folder has to
-static OSErr specOfMissingItem(const std::string& path, FSSpec* spec)
-{
-	size_t slash = path.rfind('/');
-	if (slash == std::string::npos || slash + 1 >= path.size())
-		return paramErr;
-	std::string dir = slash == 0 ? "/" : path.substr(0, slash);
-	std::string leaf = path.substr(slash + 1);
-	FSRef dirRef;
-	FSCatalogInfo info;
-	Str255 name;
-
-	if (leaf.size() > 255 || fsRefOfItem((const UInt8*) dir.c_str(), &dirRef, NULL) != noErr)
-		return paramErr;
-	if (FSGetCatalogInfo(&dirRef, kFSCatInfoNodeID | kFSCatInfoVolume, &info, NULL, NULL, NULL) != noErr)
-		return paramErr;
-	name[0] = (unsigned char) leaf.size();
-	memcpy(name + 1, leaf.data(), leaf.size());
-	return FSMakeFSSpec(info.volume, info.nodeID, name, spec);
 }
 
 OSErr ResolveAliasFileWithMountFlags(FSSpec* theSpec, Boolean resolveAliasChains, Boolean* targetIsFolder,
@@ -629,8 +881,7 @@ OSErr ResolveAliasFileWithMountFlags(FSSpec* theSpec, Boolean resolveAliasChains
 	if (err == fnfErr && !missing.empty())
 	{
 		FSSpec named;
-		OSErr made = specOfMissingItem(missing, &named);
-		if (made == noErr || made == fnfErr)
+		if (fsSpecForPath(missing, &named) == noErr)
 			*theSpec = named;
 	}
 	return err;

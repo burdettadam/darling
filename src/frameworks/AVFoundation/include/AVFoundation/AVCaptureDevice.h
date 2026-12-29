@@ -28,6 +28,17 @@ typedef NS_ENUM(NSInteger, AVAuthorizationStatus) {
 	AVAuthorizationStatusAuthorized = 3,
 };
 
+typedef NS_ENUM(NSInteger, AVCaptureMicrophoneMode) {
+	AVCaptureMicrophoneModeStandard = 0,
+	AVCaptureMicrophoneModeWideSpectrum = 1,
+	AVCaptureMicrophoneModeVoiceIsolation = 2,
+};
+
+typedef NS_ENUM(NSInteger, AVCaptureSystemUserInterface) {
+	AVCaptureSystemUserInterfaceVideoEffects = 1,
+	AVCaptureSystemUserInterfaceMicrophoneModes = 2,
+};
+
 extern NSString *const AVCaptureDeviceTypeBuiltInWideAngleCamera;
 extern NSString *const AVCaptureDeviceTypeBuiltInTelephotoCamera;
 extern NSString *const AVCaptureDeviceTypeBuiltInUltraWideCamera;
@@ -45,6 +56,26 @@ extern NSString *const AVCaptureDeviceTypeDeskViewCamera;
 
 typedef NSString *AVCaptureDeviceType;
 
+typedef NSString * AVCaptureReactionType;
+typedef NSString * AVCaptureSceneMonitoringStatus;
+typedef NSString * AVSpatialCaptureDiscomfortReason;
+
+extern AVCaptureReactionType const AVCaptureReactionTypeBalloons API_AVAILABLE(macos(14.0));
+extern AVCaptureReactionType const AVCaptureReactionTypeConfetti API_AVAILABLE(macos(14.0));
+extern AVCaptureReactionType const AVCaptureReactionTypeFireworks API_AVAILABLE(macos(14.0));
+extern AVCaptureReactionType const AVCaptureReactionTypeHeart API_AVAILABLE(macos(14.0));
+extern AVCaptureReactionType const AVCaptureReactionTypeLasers API_AVAILABLE(macos(14.0));
+extern AVCaptureReactionType const AVCaptureReactionTypeRain API_AVAILABLE(macos(14.0));
+extern AVCaptureReactionType const AVCaptureReactionTypeThumbsDown API_AVAILABLE(macos(14.0));
+extern AVCaptureReactionType const AVCaptureReactionTypeThumbsUp API_AVAILABLE(macos(14.0));
+extern AVCaptureSceneMonitoringStatus const AVCaptureSceneMonitoringStatusNotEnoughLight API_AVAILABLE(macos(26.0));
+extern AVSpatialCaptureDiscomfortReason const AVSpatialCaptureDiscomfortReasonNotEnoughLight API_AVAILABLE(macos(15.0));
+extern AVSpatialCaptureDiscomfortReason const AVSpatialCaptureDiscomfortReasonSubjectTooClose API_AVAILABLE(macos(15.0));
+
+extern NSString *const AVCaptureDeviceSubjectAreaDidChangeNotification;
+// Passed for the ISO of a custom exposure to keep the current ISO.
+extern const float AVCaptureISOCurrent;
+
 @interface AVCaptureDevice : NSObject
 
 + (NSArray*)devices;
@@ -54,9 +85,18 @@ typedef NSString *AVCaptureDeviceType;
 + (AVAuthorizationStatus)authorizationStatusForMediaType:(AVMediaType)mediaType;
 + (void)requestAccessForMediaType:(AVMediaType)mediaType completionHandler:(void (^)(BOOL granted))handler;
 
+@property(class, readonly) AVCaptureMicrophoneMode preferredMicrophoneMode;
+@property(class, readonly) AVCaptureMicrophoneMode activeMicrophoneMode;
++ (void)showSystemUserInterface:(AVCaptureSystemUserInterface)systemUserInterface;
+
+@property(class, readonly) AVCaptureDevice *systemPreferredCamera;
+@property(class, retain, readwrite) AVCaptureDevice *userPreferredCamera;
+
 @property(nonatomic, readonly) NSString *uniqueID;
+@property(nonatomic, readonly) NSString *modelID;
 @property(nonatomic, readonly) AVCaptureDeviceType deviceType;
 @property(nonatomic, readonly) NSString *localizedName;
+@property(nonatomic, readonly, getter=isInUseByAnotherApplication) BOOL inUseByAnotherApplication;
 @property(nonatomic, readonly) NSArray<AVCaptureDeviceFormat *> *formats;
 @property(nonatomic, retain) AVCaptureDeviceFormat *activeFormat;
 

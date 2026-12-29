@@ -21,9 +21,11 @@
 #include <CoreFoundation/CFRuntime.h>
 #include <CoreVideo/CoreVideo.h>
 #include <CoreGraphics/CGColorSpace.h>
+#if !defined(__ppc__)
 #include <IOSurface/IOSurfaceRef.h>
 #include <mach/kern_return.h>
 #include <dispatch/dispatch.h>
+#endif
 #include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -36,6 +38,7 @@ static void poolBufferFinalized(CVPixelBufferPoolRef pool);
 static void pixelBufferFinalize(CFTypeRef cf)
 {
 	CVPixelBufferRef buffer = (CVPixelBufferRef) cf;
+#if !defined(__ppc__)
 	if (buffer->surface) {
 		if (buffer->lockCount > 0) {
 			// Released while still locked: give the surface's lock back.
@@ -43,7 +46,9 @@ static void pixelBufferFinalize(CFTypeRef cf)
 		}
 		CFRelease(buffer->surface);
 		buffer->surface = NULL;
-	} else if (buffer->ownsMemory) {
+	} else
+#endif
+	if (buffer->ownsMemory) {
 		free(buffer->memory);
 	} else if (buffer->releaseCallback) {
 		buffer->releaseCallback(buffer->releaseRefCon, buffer->memory);
@@ -72,13 +77,25 @@ static const CFRuntimeClass pixelBufferClass = {
 };
 
 static CFTypeID pixelBufferTypeID = _kCFRuntimeNotATypeID;
+#if defined(__ppc__)
+static pthread_once_t pixelBufferTypeOnce = PTHREAD_ONCE_INIT;
+
+static void registerPixelBufferType(void)
+{
+	pixelBufferTypeID = _CFRuntimeRegisterClass(&pixelBufferClass);
+}
+#endif
 
 CFTypeID CVPixelBufferGetTypeID(void)
 {
+#if defined(__ppc__)
+	pthread_once(&pixelBufferTypeOnce, registerPixelBufferType);
+#else
 	static dispatch_once_t once;
 	dispatch_once(&once, ^{
 		pixelBufferTypeID = _CFRuntimeRegisterClass(&pixelBufferClass);
 	});
+#endif
 	return pixelBufferTypeID;
 }
 
@@ -142,6 +159,7 @@ static Boolean numberFromAttributes(CFDictionaryRef attributes, CFStringRef key,
 	return true;
 }
 
+#if !defined(__ppc__)
 // The properties an IOSurface needs for the buffer: its size, format and the layout of its
 // planes, plus whatever the caller put under kCVPixelBufferIOSurfacePropertiesKey.
 static CFDictionaryRef createSurfaceProperties(CFDictionaryRef userProperties, const struct __CVBuffer* buffer,
@@ -214,6 +232,7 @@ static void layoutFromSurface(struct __CVBuffer* buffer, const struct __CVFormat
 		buffer->planes[i].offset = base ? (size_t) ((uint8_t*) IOSurfaceGetBaseAddressOfPlane(buffer->surface, i) - base) : 0;
 	}
 }
+#endif
 
 // Darling has no hardware that stores compressed pixel formats, so none is available.
 // macOS 26.7.3 on x86_64 answers the same way (test corevideo-compressed-pixel-format.c).
@@ -253,6 +272,7 @@ CVReturn CVPixelBufferCreate(CFAllocatorRef allocator, size_t width, size_t heig
 	memcpy(buffer->planes, planes, sizeof(planes));
 	buffer->dataSize = total;
 
+#if !defined(__ppc__)
 	CFTypeRef surfaceProperties = pixelBufferAttributes ? CFDictionaryGetValue(pixelBufferAttributes, kCVPixelBufferIOSurfacePropertiesKey) : NULL;
 	if (pixelBufferAttributes && CFDictionaryContainsKey(pixelBufferAttributes, kCVPixelBufferIOSurfacePropertiesKey)) {
 		// The key makes the buffer IOSurface-backed, also with an empty dictionary.
@@ -267,7 +287,9 @@ CVReturn CVPixelBufferCreate(CFAllocatorRef allocator, size_t width, size_t heig
 			return kCVReturnAllocationFailed;
 		}
 		layoutFromSurface(buffer, format);
-	} else {
+	} else
+#endif
+	{
 		if (posix_memalign((void**) &buffer->memory, 64, total) != 0 || buffer->memory == NULL) {
 			buffer->memory = NULL;
 			CFRelease(buffer);
@@ -281,6 +303,7 @@ CVReturn CVPixelBufferCreate(CFAllocatorRef allocator, size_t width, size_t heig
 	return kCVReturnSuccess;
 }
 
+#if !defined(__ppc__)
 CVReturn CVPixelBufferCreateWithIOSurface(CFAllocatorRef allocator, IOSurfaceRef surface,
 	CFDictionaryRef pixelBufferAttributes, CVPixelBufferRef* pixelBufferOut)
 {
@@ -311,6 +334,7 @@ IOSurfaceRef CVPixelBufferGetIOSurface(CVPixelBufferRef buffer)
 {
 	return buffer ? buffer->surface : NULL;
 }
+#endif
 
 CVReturn CVPixelBufferCreateWithBytes(CFAllocatorRef allocator, size_t width, size_t height, OSType pixelFormatType,
 	void* baseAddress, size_t bytesPerRow, CVPixelBufferReleaseBytesCallback releaseCallback, void* releaseRefCon,
@@ -398,6 +422,24 @@ OSType CVPixelBufferGetPixelFormatType(CVPixelBufferRef buffer)
 	return buffer ? buffer->pixelFormat : 0;
 }
 
+// CVOpenGLTexture and CVOpenGLESTexture embed struct __CVBuffer at offset 0 in Darling;
+// the 07r macOS probe directly checked CVPixelBuffer (BGRA/2vuy/420v) and NULL.
+OSType CVImageBufferGetPixelFormatType(CVImageBufferRef imageBuffer)
+{
+	if (!imageBuffer)
+		return 0;
+	CFTypeID typeID = CFGetTypeID(imageBuffer);
+	if (typeID == CVPixelBufferGetTypeID()
+		|| typeID == CVOpenGLTextureGetTypeID()
+#if !defined(__ppc__)
+		|| typeID == CVOpenGLESTextureGetTypeID())
+#else
+		)
+#endif
+		return imageBuffer->pixelFormat;
+	return 0;
+}
+
 size_t CVPixelBufferGetDataSize(CVPixelBufferRef buffer)
 {
 	return buffer ? buffer->dataSize : 0;
@@ -409,7 +451,11 @@ static uint8_t* lockedBase(CVPixelBufferRef buffer)
 	uint8_t* base = NULL;
 	pthread_mutex_lock(&buffer->lockMutex);
 	if (buffer->lockCount > 0)
+#if !defined(__ppc__)
 		base = buffer->surface ? IOSurfaceGetBaseAddress(buffer->surface) : buffer->memory;
+#else
+		base = buffer->memory;
+#endif
 	pthread_mutex_unlock(&buffer->lockMutex);
 	return base;
 }
@@ -477,9 +523,9 @@ CGSize CVImageBufferGetEncodedSize(CVImageBufferRef imageBuffer)
 	return (CGSize){(CGFloat)imageBuffer->width, (CGFloat)imageBuffer->height};
 }
 
-static bool cleanApertureValue(CFDictionaryRef aperture, CFStringRef key, double* out)
+static bool dictionaryNumber(CFDictionaryRef dictionary, CFStringRef key, double* out)
 {
-	CFTypeRef value = CFDictionaryGetValue(aperture, key);
+	CFTypeRef value = CFDictionaryGetValue(dictionary, key);
 	return value && CFGetTypeID(value) == CFNumberGetTypeID() && CFNumberGetValue(value, kCFNumberDoubleType, out);
 }
 
@@ -498,14 +544,35 @@ CGRect CVImageBufferGetCleanRect(CVImageBufferRef imageBuffer)
 		return full;
 
 	double width, height, horizontalOffset, verticalOffset;
-	if (!cleanApertureValue(attachment, kCVImageBufferCleanApertureWidthKey, &width) ||
-		!cleanApertureValue(attachment, kCVImageBufferCleanApertureHeightKey, &height) ||
-		!cleanApertureValue(attachment, kCVImageBufferCleanApertureHorizontalOffsetKey, &horizontalOffset) ||
-		!cleanApertureValue(attachment, kCVImageBufferCleanApertureVerticalOffsetKey, &verticalOffset))
+	if (!dictionaryNumber(attachment, kCVImageBufferCleanApertureWidthKey, &width) ||
+		!dictionaryNumber(attachment, kCVImageBufferCleanApertureHeightKey, &height) ||
+		!dictionaryNumber(attachment, kCVImageBufferCleanApertureHorizontalOffsetKey, &horizontalOffset) ||
+		!dictionaryNumber(attachment, kCVImageBufferCleanApertureVerticalOffsetKey, &verticalOffset))
 		return full;
 
 	return CGRectMake((encoded.width - width) / 2 + horizontalOffset,
 		(encoded.height - height) / 2 - verticalOffset, width, height);
+}
+
+// The display size is the clean rectangle's size in square pixels: its width is scaled by the
+// horizontal over the vertical spacing of the pixel aspect ratio attachment. An attachment without
+// both spacings, or with a zero spacing, leaves the width alone. Observed on macOS 26.7.3.
+CGSize CVImageBufferGetDisplaySize(CVImageBufferRef imageBuffer)
+{
+	if (!imageBuffer)
+		return (CGSize){0, 0};
+
+	CGSize size = CVImageBufferGetCleanRect(imageBuffer).size;
+	CFTypeRef attachment = CVBufferGetAttachment(imageBuffer, kCVImageBufferPixelAspectRatioKey, NULL);
+	if (!attachment || CFGetTypeID(attachment) != CFDictionaryGetTypeID())
+		return size;
+
+	double horizontal, vertical;
+	if (dictionaryNumber(attachment, kCVImageBufferPixelAspectRatioHorizontalSpacingKey, &horizontal) &&
+		dictionaryNumber(attachment, kCVImageBufferPixelAspectRatioVerticalSpacingKey, &vertical) &&
+		horizontal > 0 && vertical > 0)
+		size.width = size.width * horizontal / vertical;
+	return size;
 }
 
 // The first lock locks the IOSurface of an IOSurface-backed buffer, with the flags of that lock:
@@ -520,11 +587,13 @@ CVReturn CVPixelBufferLockBaseAddress(CVPixelBufferRef buffer, CVPixelBufferLock
 	CVReturn result = kCVReturnSuccess;
 	pthread_mutex_lock(&buffer->lockMutex);
 	if (buffer->lockCount == 0) {
+#if !defined(__ppc__)
 		if (buffer->surface) {
 			IOSurfaceLockOptions options = (flags & kCVPixelBufferLock_ReadOnly) ? kIOSurfaceLockReadOnly : 0;
 			if (IOSurfaceLock(buffer->surface, options, NULL) != KERN_SUCCESS)
 				result = kCVReturnError;
 		}
+#endif
 		if (result == kCVReturnSuccess)
 			buffer->lockFlags = flags;
 	}
@@ -543,7 +612,9 @@ CVReturn CVPixelBufferUnlockBaseAddress(CVPixelBufferRef buffer, CVPixelBufferLo
 	pthread_mutex_lock(&buffer->lockMutex);
 	if (buffer->lockCount == 0) {
 		result = kCVReturnError;
-	} else if (--buffer->lockCount == 0 && buffer->surface) {
+	} else
+#if !defined(__ppc__)
+	if (--buffer->lockCount == 0 && buffer->surface) {
 		Boolean lockedReadOnly = (buffer->lockFlags & kCVPixelBufferLock_ReadOnly) != 0;
 		if (IOSurfaceUnlock(buffer->surface, lockedReadOnly ? kIOSurfaceLockReadOnly : 0, NULL) != KERN_SUCCESS)
 			result = kCVReturnError;
@@ -556,11 +627,14 @@ CVReturn CVPixelBufferUnlockBaseAddress(CVPixelBufferRef buffer, CVPixelBufferLo
 		else if (lockedReadOnly != ((flags & kCVPixelBufferLock_ReadOnly) != 0))
 			result = kCVReturnError;
 	}
+#else
+		--buffer->lockCount;
+#endif
 	pthread_mutex_unlock(&buffer->lockMutex);
 	return result;
 }
 
-// ── CVBuffer Attachment Management ──
+// â”€â”€ CVBuffer Attachment Management â”€â”€
 
 // Attachments are kept in two dictionaries, by propagation mode. One lock covers every
 // buffer's attachments; they are touched rarely and briefly.
@@ -774,7 +848,7 @@ void CVBufferPropagateAttachments(CVBufferRef sourceBuffer, CVBufferRef destinat
 	CFRelease(propagating);
 }
 
-// ── Color space ──
+// â”€â”€ Color space â”€â”€
 
 CGColorSpaceRef CVImageBufferCreateColorSpaceFromAttachments(CFDictionaryRef attachments)
 {
@@ -798,7 +872,7 @@ CGColorSpaceRef CVImageBufferCreateColorSpaceFromAttachments(CFDictionaryRef att
 	return CGColorSpaceCreateDeviceRGB();
 }
 
-// ── Code point lookups ──
+// â”€â”€ Code point lookups â”€â”€
 //
 // The integer code points are those of ITU-T H.273. The string for a code point that has
 // no named constant is synthesised, see synthesizedString().
@@ -954,7 +1028,7 @@ int32_t CVYCbCrMatrixGetIntegerCodePointForString(CFStringRef yCbCrMatrixString)
 	return 2;
 }
 
-// ── CVPixelBufferPool ──
+// â”€â”€ CVPixelBufferPool â”€â”€
 
 struct __CVPixelBufferPool {
 	CFRuntimeBase runtimeBase;
@@ -984,13 +1058,25 @@ static const CFRuntimeClass pixelBufferPoolClass = {
 };
 
 static CFTypeID pixelBufferPoolTypeID = _kCFRuntimeNotATypeID;
+#if defined(__ppc__)
+static pthread_once_t pixelBufferPoolTypeOnce = PTHREAD_ONCE_INIT;
+
+static void registerPixelBufferPoolType(void)
+{
+	pixelBufferPoolTypeID = _CFRuntimeRegisterClass(&pixelBufferPoolClass);
+}
+#endif
 
 CFTypeID CVPixelBufferPoolGetTypeID(void)
 {
+#if defined(__ppc__)
+	pthread_once(&pixelBufferPoolTypeOnce, registerPixelBufferPoolType);
+#else
 	static dispatch_once_t once;
 	dispatch_once(&once, ^{
 		pixelBufferPoolTypeID = _CFRuntimeRegisterClass(&pixelBufferPoolClass);
 	});
+#endif
 	return pixelBufferPoolTypeID;
 }
 

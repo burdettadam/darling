@@ -201,11 +201,13 @@ with tempfile.TemporaryDirectory(prefix="uninstall-") as d:
     bindir = os.path.join(d, "bin")
     os.mkdir(tools)
     os.mkdir(bindir)
+    asked = os.path.join(d, "asked")
+    os.makedirs(os.path.join(d, "libexec/darling"))
     log = os.path.join(d, "removed")
     open(log, "w").close()
     stubs = {
         os.path.join(tools, "uninstall"): open(uninstall, encoding="utf-8").read(),
-        os.path.join(tools, "shutdown-user.sh"): "#!/bin/sh\nexit 1\n",
+        os.path.join(tools, "shutdown-user.sh"): f'#!/bin/sh\n: > "{asked}"\nexit 1\n',
         os.path.join(bindir, "whoami"): "#!/bin/sh\necho root\n",
         os.path.join(bindir, "darling"): "#!/bin/sh\nexit 0\n",
     }
@@ -219,7 +221,10 @@ with tempfile.TemporaryDirectory(prefix="uninstall-") as d:
     res = subprocess.run(["/bin/sh", os.path.join(tools, "uninstall")], env=env,
                          capture_output=True, text=True, timeout=20)
     removed = open(log, encoding="utf-8").read().splitlines()
-    if res.returncode == 0 or removed:
+    if not os.path.exists(asked):
+        print(f"FAIL [uninstall]: shutdown-user.sh was not called: {res.stdout}{res.stderr}")
+        failed = True
+    elif res.returncode == 0 or removed:
         print(f"FAIL [uninstall]: exit {res.returncode} after a failed shutdown, {len(removed)} removals"
               + (f" ({removed[0]!r} ...)" if removed else ""))
         failed = True

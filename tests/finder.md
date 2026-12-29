@@ -10,12 +10,13 @@ In-process tests, in the guest (`build/tmp/helpers/src-test.sh <mode> <file>`; e
 - `tests/src/finder_directory.m`: the folder model. Visible items (no names starting with `.`, nothing with
   `NSURLIsHiddenKey`), their order, and the errors for a missing or unreadable folder. It passes unchanged on macOS
   10.14.4 and 26.7.3; the order it checks is the one macOS gives.
-- `tests/src/finder_window.m` (needs a display): a window's title and size, its icon view's items and labels, selecting
-  items, switching to the list view and back (the selection stays), showing another folder (the view stays), the
-  history (back, forward, the enclosing folder with the folder it came from selected), opening the selection, a
-  folder of 2000 items (scrolling to the last one shows it), a window whose folder is removed closing, going to a
-  folder that can't be read (the window stays, with an alert sheet; a history entry whose folder has gone is
-  dropped), and nothing in a window pointing at its controller once that has gone. It passes unchanged on both Macs.
+- `tests/src/finder_window.m` (needs a display): a window's title and size, its icon view's items and labels,
+  selecting items, switching to the list view and back (the selection stays), showing another folder (the view stays),
+  the history (back, forward, the enclosing folder with the folder it came from selected), opening the selection,
+  going to a path (absolute, relative, with ~, a file, one that is not there), a folder of 2000 items (scrolling to
+  the last one shows it), a window whose folder is removed closing, going to a folder that can't be read (the window
+  stays, with an alert sheet; a history entry whose folder has gone is dropped), and nothing in a window pointing at
+  its controller once that has gone. It passes unchanged on both Macs.
 - `tests/src/finder_sidebar_width.m` (needs a display): the sidebar's width. Its divider cannot be dragged (not on the
   divider and not within the points beside it), a window of another size changes the items' width and not the
   sidebar's, and hiding and showing the sidebar (Command-Option-S) still works.
@@ -23,6 +24,30 @@ In-process tests, in the guest (`build/tmp/helpers/src-test.sh <mode> <file>`; e
   and a folder gives a window per folder with its files selected, and the folder's own window with nothing
   selected; revealing an item that appeared after its folder's window opened selects it there. It passes unchanged on
   both Macs.
+- `tests/src/finder_context_menu.m <new directory>` (needs a display): the context menus. A right-click is delivered to
+  the views' `menuForEvent:` (what a right-click or Control-click reaches) in the icon view and the list view: the
+  click selects an unselected item, keeps a selection it is inside, and clears the selection on the background. The
+  item menu is Open, Open With (files only; the applications LaunchServices offers, the default first with
+  "(default)", then Other…), Move to Trash, Get Info, Rename (one item), Compress "name" (or "Compress n Items"), Duplicate, Make Alias, Copy "name" (or "Copy n Items") and,
+  for an item that is not in the window's folder (an expanded folder's item in the list), Show in Enclosing Folder.
+  The background menu is New Folder, Get Info (of the folder), Paste Item (enabled when the pasteboard has files) and
+  the view styles, the current one checked. The test also performs Duplicate, Copy, Get Info, New Folder, as List and
+  Show in Enclosing Folder through the menu items.
+  Compress is done by Archive Utility (see `archive-utility.md`).
+- `tests/src/finder_alias.m <new directory>` (needs a display): Make Alias ("name alias", then "name alias 2", of a
+  file and a folder, resolved with `CFURLCreateByResolvingBookmarkData`), opening an alias (the original opens; an alias
+  whose original is gone is refused) and `FSResolveAliasFile` on it.
+- `tests/src/finder_get_info.m <new directory>` (needs a display): the Get Info panel (`FinderInfoPanelController`).
+  Name (editable: renaming in the panel renames the file, a name with a colon is refused with an alert and the old name
+  comes back), kind, size ("<on disk> on disk (<n> bytes)", for a folder "… for <n> items"), where, created,
+  modified, last opened; localized bundle version and copyright; classic `vers` version and product strings, `SIZE`
+  suggested/minimum/preferred memory in K for an `APPL`, and its stationery flag; the file type and creator rows only
+  for a file with Finder info (`com.apple.FinderInfo`); a plain file and a damaged resource fork add none of these rows;
+  the Finder comment (`com.apple.metadata:kMDItemFinderComment`, a binary property list; an empty comment removes it);
+  the permissions as nine boxes that call `chmod`, owner and group fields that call `chown` (an owner the user may not
+  give stays as it was), the Locked box (`chflags uchg`) where the file system takes the flag, and "Open with" with
+  Change All… (asks first; Continue sets the type's default handler with `LSSetDefaultRoleHandlerForContentType`).
+  Get Info on a selection opens one panel per item (File > Get Info is disabled with nothing selected; the background menu's Get Info shows the window's folder).
 - `tests/src/finder_open_without_application.m` (needs a display): opening an item that no application is set to open
   (`FinderAppDelegate openItem:inWindow:`) shows the alert macOS 10.14.4 shows: the message "There is no application
   set to open the document “sample.zzqq”.", its explanation, and the buttons Search App Store (the default), Cancel
@@ -97,9 +122,6 @@ File operations (plan 7c):
   renaming in the icon and the list view (commit, refusal with an alert, the extension question, cancelling); Move to
   Trash; what is enabled with nothing selected and in a read-only folder. It passes unchanged on 26.7.3; on 10.14.4,
   where the ssh session can't write any pasteboard, the copy and paste cases are skipped.
-- `tests/src/finder_get_info.m` (needs a display): the Get Info panel. Title, name, kind, size ("<formatted> (<n>
-  bytes)"), where and modified for a file; "Calculating…", then "<formatted> for <n> items" for a folder; one panel
-  per item; closing releases it. It passes unchanged on both Macs.
 - `tests/src/finder_drop.m <new directory> [<disk image>]` (needs a display): drops in the icon view. Which items take
   drops (folders, symbolic links to folders), the operation (Option copies, Command moves, otherwise a move within a
   volume and a copy across; nothing onto a read-only volume, into a dragged folder, or a move onto the items' own
@@ -154,7 +176,13 @@ The harness, `tests/finder.sh`, runs Finder through LaunchServices (`open` in th
 The drag cases place the windows (`xdotool windowmove`, `swaymsg move position`) and find an 800-point window's icons
 by the order of their names: the first icon row is 452 points up from the window's bottom edge, item *i* 263 + 115·*i*
 points from its left edge (measured up from the bottom, as Wayland windows have the menu bar on top). On Wayland they
-need `VIRTUAL_POINTER` (see the header of the script); Option is held with `wtype -M alt` for the whole drag.
+need `VIRTUAL_POINTER` (see the header of the script); Option is held with `wtype -M alt` for the whole drag. On X11
+Option is Alt, which xfwm4 takes for moving windows by default (`easy_click=Alt`): the script sets `easy_click` to
+`none` with `xfconf-query` while it runs and puts the old value back. On Wayland it tells sway to make the windows
+floating (sway keeps that rule until it is restarted): tiled windows have neither their own size nor a place.
+
+The paste and trash cases also check that the folder's items have the keyboard in a new window (Command-A selects
+them, not the sidebar's rows).
 
 ## Notes
 

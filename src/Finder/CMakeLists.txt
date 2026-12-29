@@ -11,6 +11,7 @@ add_compile_options(-nostdinc)
 set(Finder_sources
 	main.m
 	FinderAppDelegate.m
+	FinderContextMenu.m
 	FinderDirectory.m
 	FinderDrop.m
 	FinderDSStore.m
@@ -21,11 +22,12 @@ set(Finder_sources
 	FinderInfoPanelController.m
 	FinderItemActions.m
 	FinderListViewController.m
+	FinderTypeSelect.m
 	FinderOperationQueue.m
 	FinderSidebarController.m
 	FinderWindowController.m
 )
-add_darling_executable(Finder ${Finder_sources})
+add_darling_executable(Finder ${Finder_sources} FinderInfoResourceDecoder.c)
 set_source_files_properties(${Finder_sources} PROPERTIES COMPILE_FLAGS -fobjc-arc)
 target_link_libraries(Finder AppKit Foundation CoreServices ImageIO objc)
 

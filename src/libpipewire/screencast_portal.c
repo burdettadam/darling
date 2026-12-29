@@ -298,8 +298,11 @@ static int run_request(const struct darling_portal_api* api, DBusConnection* con
 		return DARLING_SCREENCAST_FAILED;
 	result = darling_portal_wait_response(api, connection, copy, response, response_data);
 	free(copy);
-	/* ScreenCast historically reports a missing response as unavailable. */
-	return result == DARLING_PORTAL_RESULT_FAILED ? DARLING_SCREENCAST_NOT_AVAILABLE : result;
+	/* A silent portal is unavailable during discovery. Once the session
+	 * exists, losing its portal is a failed operation. */
+	if (result == DARLING_PORTAL_RESULT_FAILED && strcmp(method, "CreateSession") == 0)
+		return DARLING_SCREENCAST_NOT_AVAILABLE;
+	return result;
 }
 
 static int run_session_request(const struct darling_portal_api* api, DBusConnection* connection,
@@ -527,7 +530,7 @@ int darling_screencast_session_create(const struct darling_screencast_portal_api
 {
 	const struct darling_portal_api common = screencast_api(api);
 	const struct darling_dbus* dbus;
-	const struct darling_screencast_config default_config = { 0, 0, 0, 0, NULL };
+	const struct darling_screencast_config default_config = { 0, 0, 0, 0, NULL, 0 };
 	struct darling_screencast_config chosen = default_config;
 	struct darling_screencast_session* session;
 	struct handle_context created = { 0 };
@@ -593,7 +596,11 @@ int darling_screencast_session_create(const struct darling_screencast_portal_api
 	}
 	{
 		struct method_context start = { append_start_options, NULL, session->handle, 1 };
-		result = run_request(&common, connection, "Start", append_session_options, &start,
+		struct darling_portal_api dialog = common;
+
+		if (chosen.dialog_timeout_ms > 0)
+			dialog.timeout_ms = chosen.dialog_timeout_ms;
+		result = run_request(&dialog, connection, "Start", append_session_options, &start,
 			on_started, &streams);
 	}
 	if (result != DARLING_SCREENCAST_OK || streams.count == 0)
@@ -628,6 +635,17 @@ fail:
 int darling_screencast_session_fd(const struct darling_screencast_session* session)
 {
 	return session ? session->fd : -1;
+}
+
+int darling_screencast_session_take_fd(struct darling_screencast_session* session)
+{
+	int fd = session->fd;
+
+	session->fd = -1;
+	if (fd < 0)
+		darling_portal_open_remote(&session->api, session->connection, SCREENCAST_INTERFACE,
+			session->handle, &fd);
+	return fd;
 }
 
 const struct darling_screencast_stream* darling_screencast_session_streams(

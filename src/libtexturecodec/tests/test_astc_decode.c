@@ -36,12 +36,17 @@ static void single(uint8_t *blk, uint32_t cem, const uint8_t *vals, uint32_t n,
 }
 
 /* Expected channel value straight from the formulas of 23.18.1. */
-static uint8_t lerp(uint32_t c0, uint32_t c1, uint32_t w, int srgb)
+static uint16_t lerp16(uint32_t c0, uint32_t c1, uint32_t w, int srgb)
 {
 	uint32_t a = srgb ? (c0 << 8 | 0x80) : (c0 << 8 | c0);
 	uint32_t b = srgb ? (c1 << 8 | 0x80) : (c1 << 8 | c1);
 
-	return (uint8_t)(((a * (64 - w) + b * w + 32) / 64) >> 8);
+	return (uint16_t)((a * (64 - w) + b * w + 32) / 64);
+}
+
+static uint8_t lerp(uint32_t c0, uint32_t c1, uint32_t w, int srgb)
+{
+	return (uint8_t)(lerp16(c0, c1, w, srgb) >> 8);
 }
 
 static const uint8_t wpat[16] = { 0, 1, 2, 3, 3, 2, 1, 0,
@@ -51,6 +56,7 @@ static const uint8_t wpat2[16] = { 3, 3, 0, 0, 1, 2, 3, 1,
 
 static void test_luminance(int srgb)
 {
+	uint16_t full[64];
 	uint8_t blk[16], out[64];
 	const uint8_t v[2] = { 10, 200 };
 	int i, err = 9;
@@ -58,8 +64,11 @@ static void test_luminance(int srgb)
 	single(blk, 0, v, 2, wpat, NULL, 0);
 	CHECK_EQ(dtc_astc_decode_block(blk, 4, 4, srgb, out, &err), DTC_OK);
 	CHECK_EQ(err, 0);
+	CHECK_EQ(dtc_astc_decode_block16(blk, 4, 4, srgb, full, &err), DTC_OK);
+	CHECK_EQ(err, 0);
 	for (i = 0; i < 16; i++) {
 		uint8_t l = lerp(10, 200, unq2[wpat[i]], srgb);
+		CHECK_EQ(full[4 * i], lerp16(10, 200, unq2[wpat[i]], srgb));
 
 		CHECK_EQ(out[4 * i], l);
 		CHECK_EQ(out[4 * i + 1], l);
@@ -258,6 +267,46 @@ static void test_arguments(void)
 	CHECK_EQ(dtc_astc_decode_block(blk, 3, 3, 0, out, NULL), DTC_E_ARG);
 }
 
+/* dtc_astc_decode_block16 gives the UNORM16 values whose top bytes the
+ * 8-bit decoder returns, and tells an illegal block from an HDR one. */
+static void test_block16(void)
+{
+	uint8_t blk[16], out8[64];
+	uint16_t out16[64];
+	const uint8_t v[2] = { 10, 200 };
+	int i, flags = 9;
+
+	single(blk, 0, v, 2, wpat, NULL, 0);
+	CHECK_EQ(dtc_astc_decode_block16(blk, 4, 4, 0, out16, &flags), DTC_OK);
+	CHECK_EQ(flags, 0);
+	CHECK_EQ(dtc_astc_decode_block(blk, 4, 4, 0, out8, NULL), DTC_OK);
+	for (i = 0; i < 64; i++)
+		CHECK_EQ(out16[i] >> 8, out8[i]);
+
+	memset(blk, 0, 16);
+	CHECK_EQ(dtc_astc_decode_block16(blk, 4, 4, 0, out16, &flags), DTC_OK);
+	CHECK_EQ(flags, DTC_BLOCK_ERROR);
+	CHECK_EQ(out16[0], 0xFFFF);
+	CHECK_EQ(out16[1], 0);
+
+	/* void-extent with D = 1: HDR */
+	memset(blk, 0xFF, 16);
+	blk[0] = 0xFC;
+	CHECK_EQ(dtc_astc_decode_block16(blk, 4, 4, 0, out16, &flags), DTC_OK);
+	CHECK_EQ(flags, DTC_BLOCK_HDR);
+	CHECK_EQ(dtc_astc_decode_block16(NULL, 4, 4, 0, out16, &flags), DTC_E_ARG);
+
+	/* DTC_COMPAT accepts what test_void_extent_compat accepts, values unconverted */
+	void_block(blk);
+	put(blk, 64, 16, 0xC000);
+	put(blk, 10, 2, 0);
+	CHECK_EQ(dtc_astc_decode_block16(blk, 4, 4, DTC_COMPAT, out16, &flags), DTC_OK);
+	CHECK_EQ(flags, 0);
+	CHECK_EQ(out16[0], 0xC000);
+	CHECK_EQ(dtc_astc_decode_block16(blk, 4, 4, 0, out16, &flags), DTC_OK);
+	CHECK_EQ(flags, DTC_BLOCK_ERROR);
+}
+
 int main(void)
 {
 	test_luminance(0);
@@ -270,5 +319,6 @@ int main(void)
 	test_hdr_partition_is_error_only_there();
 	test_infill_stays_in_grid();
 	test_arguments();
+	test_block16();
 	CHECK_DONE();
 }

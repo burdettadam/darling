@@ -124,12 +124,22 @@ enum {
 	kEventWindowGetMaximumSize = 82,
 	kEventWindowConstrain = 83,
 	kEventWindowHandleContentClick = 85,
+	kEventWindowTransitionStarted = 88,
+	kEventWindowTransitionCompleted = 89,
 	kEventWindowHandleActivate = 91,
 	kEventWindowHandleDeactivate = 92,
 	kEventWindowProxyBeginDrag = 128,
 	kEventWindowProxyEndDrag = 129,
 	kEventWindowFocusAcquired = 200,
 	kEventWindowFocusRelinquish = 201,
+	kEventWindowSheetOpening = 210,
+	kEventWindowSheetOpened = 211,
+	kEventWindowSheetClosing = 212,
+	kEventWindowSheetClosed = 213,
+	kEventWindowDrawerOpening = 220,
+	kEventWindowDrawerOpened = 221,
+	kEventWindowDrawerClosing = 222,
+	kEventWindowDrawerClosed = 223,
 	kEventWindowDefDrawFrame = 1000,
 	kEventWindowDrawFrame = 1000,
 	kEventWindowDefDrawPart = 1001,
@@ -202,6 +212,8 @@ enum {
 	kEventParamControlPart = 'cprt',
 	kEventParamControlPartBounds = 'cpbd',
 	kEventParamCGContextRef = 'cntx',
+	kEventParamGrafPort = 'graf',
+	kEventParamInitCollection = 'icol',
 	kEventParamControlRef = 'ctrl',
 	kEventParamControlRegion = 'crgn',
 	kEventParamControlResult = 'crsl',
@@ -234,6 +246,7 @@ enum {
 	typeEventRef = 'evrf',
 	typeEventTargetRef = 'etrg',
 	typeGrafPtr = 'graf',
+	typeCollection = 'cltn',
 	typeHIRect = 'hirc',
 	typeHIShapeRef = 'shap',
 	typeHISize = 'hisz',
@@ -298,6 +311,18 @@ enum {
 	kMouseParamsDragInitiation = 'drag'
 };
 OSStatus HIMouseTrackingGetParameters(OSType inSelector, EventTime* outTime, HISize* outDistance);
+
+#ifndef __LP64__
+CFStringRef CreateTypeStringWithOSType(OSType inType);
+#endif
+// Whether the event asks to cancel: the Escape key, or Command-period
+Boolean IsUserCancelEventRef(EventRef event);
+
+#ifndef __LP64__
+typedef struct OpaqueToolboxObjectClassRef* ToolboxObjectClassRef;
+OSStatus RegisterToolboxObjectClass(CFStringRef inClassID, ToolboxObjectClassRef inBaseClass, ItemCount inNumEvents, const EventTypeSpec* inEventList, EventHandlerUPP inEventHandler, void* inEventHandlerData, ToolboxObjectClassRef* outClassRef);
+OSStatus UnregisterToolboxObjectClass(ToolboxObjectClassRef inClassRef);
+#endif
 
 OSStatus EnableSecureEventInput(void);
 OSStatus DisableSecureEventInput(void);

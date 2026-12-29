@@ -19,6 +19,13 @@ enum classic_status classic_map(const struct classic_host *host, uint64_t limit,
 #define CLASSIC_IDENT_OFFSET 0x400u
 #define CLASSIC_IDENT_SIZE 0x100u
 #define CLASSIC_NATIVE_OFFSET 0x500u
+/* The ROM header fields the identity block carries, at their offsets from the address ROMBase holds (Inside Macintosh volume V, Compatibility
+   Guidelines: the ROM version word is the word at ROMBase + 8), and the Darling text after them. */
+#define CLASSIC_IDENT_ROM_VERSION_AT 8u
+#define CLASSIC_IDENT_TEXT_AT 0x10u
+
+/* The ROM version of the machine a CPU model stands for (Gestalt 'romv' and the word at ROMBase + 8); GUESS C27 */
+uint16_t classic_rom_version(enum classic_model model);
 
 /* The bytes the stub page needs for nstubs stubs: the dispatcher region, the identity block, the stubs and one readable
    word after the last stub. */
@@ -37,6 +44,8 @@ struct classic_code0 {
 };
 
 /* Reads SIZE (warning through the host, filling the SIZE fields of img) and CODE 0, before anything is mapped. */
+/* the warning about the SIZE resource's addressing flag, once the mode is chosen (classic_world.c) */
+void classic_warn_addressing(const struct classic_host *host, const struct classic_options *opt, const struct classic_image *img);
 enum classic_status classic_read_size(const struct classic_host *host, const struct classic_res *res, struct classic_image *img,
 	struct classic_error *err);
 enum classic_status classic_read_code0(const struct classic_res *res, struct classic_code0 *c, struct classic_error *err);
@@ -45,11 +54,11 @@ enum classic_status classic_read_code0(const struct classic_res *res, struct cla
 enum classic_status classic_build_world(const struct classic_host *host, const struct classic_options *opt,
 	const struct classic_code0 *c, struct classic_image *img, struct classic_error *err);
 
-/* One member of cfrg 0 (Mac OS Runtime Architectures Listing 1-3): the architecture at 0, usage at 22, locator kind at 23, and
+/* One member of cfrg 0 (Mac OS Runtime Architectures Listing 1-3): the architecture at 0, update level at 7, usage at 22, locator kind at 23, and
    the locator's first and second words at 24 and 28, which for a resource locator are the resource type and ID (GUESS C70). */
 struct classic_cfrg_member {
 	uint32_t arch;
-	uint8_t usage, where;
+	uint8_t update, usage, where;
 	uint32_t type;
 	uint32_t id;
 };
@@ -73,8 +82,9 @@ enum classic_status classic_lowmem_init(struct classic_image *img, const struct 
 	struct classic_error *err);
 
 /* Writes the initial values of the low-memory globals of a PowerPC (PEF) classic process into block, which is the memory at
-   address 0 (CLASSIC_LOWMEM_SIZE bytes, zeroed): CurApName (app_name, at most 31 bytes), ROM85 and SysEvtMask. */
-enum classic_status classic_lowmem_fill_process(uint8_t *block, const char *app_name, struct classic_error *err);
+   address 0 (CLASSIC_LOWMEM_SIZE bytes, zeroed): CurApName (app_name, at most 31 bytes), CurApRefNum (app_refnum), ROM85 and SysEvtMask. */
+enum classic_status classic_lowmem_fill_process(uint8_t *block, const char *app_name, int16_t app_refnum,
+	struct classic_error *err);
 /* Sets SoundBase (0x266), the pointer to the main sound buffer of the Sound Driver (370 words that classic programs fill with samples, or
    with silence, directly), to the guest address buffer */
 enum classic_status classic_lowmem_set_sound_base(uint8_t *block, uint32_t buffer, struct classic_error *err);

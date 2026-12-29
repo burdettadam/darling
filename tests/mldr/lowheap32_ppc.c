@@ -71,6 +71,7 @@ int __mldr_native_fork_child_pidfd(int parent_channel) { (void)parent_channel; r
 int __mldr_native_fork_cancel_child_handle(int parent_channel) { (void)parent_channel; return -1; }
 void __mldr_socket_bitmap_postfork_child(void) {}
 const char* __mldr_selected_runtime_root(void) { return NULL; }
+int __mldr_memory_written(const void* address, size_t length) { (void)address; (void)length; return -1; }
 
 static int failures;
 static void check(int ok, const char* what)

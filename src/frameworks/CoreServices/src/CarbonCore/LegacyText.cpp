@@ -20,6 +20,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 // Calls of the Script Manager, the Text Encoding Converter and the Unicode utilities of Classic that Apple's libraries
 // still bind to.
 
+#include <CarbonCore/MixedModeCallable.h>
 #include <CarbonCore/MacErrors.h>
 #include <CarbonCore/Script.h>
 #include <CarbonCore/TextCommon.h>
@@ -39,18 +40,6 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 static const TextEncodingBase kLastMacScriptBase = 32;
 
 extern "C" {
-
-// The Script Manager variables are the fixed values of GetScriptVariable: the call can store nothing, and says so
-// (deprecated since Mac OS X 10.4; the verbs are not supported on 64-bit Mac OS X either: inference).
-EXPORT OSErr SetScriptVariable(short script, short selector, long param)
-{
-	return paramErr;
-}
-
-EXPORT OSErr SetScriptManagerVariable(short selector, long param)
-{
-	return paramErr;
-}
 
 EXPORT OSStatus GetScriptInfoFromTextEncoding(TextEncoding iEncoding, ScriptCode* oTextScriptID, LangCode* oTextLanguageID)
 {
@@ -275,7 +264,7 @@ EXPORT OSStatus UCTypeSelectFindItem(UCTypeSelectRef ref, UInt32 listSize, void*
 	{
 		CFStringRef item = nullptr;
 		UCTypeSelectOptions options = 0;
-		if (!userUPP(i, listDataPtr, refcon, &item, &options) || !item)
+		if (!_MixedModeCallableProc(userUPP)(i, listDataPtr, refcon, &item, &options) || !item)
 			break;
 		any = true;
 		CFRetain(item);

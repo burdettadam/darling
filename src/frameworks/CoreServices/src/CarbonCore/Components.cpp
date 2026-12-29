@@ -17,15 +17,11 @@ You should have received a copy of the GNU General Public License
 along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+#include <CarbonCore/MixedModeCallable.h>
 #include <CarbonCore/Components.h>
 #include <CarbonCore/MacErrors.h>
 #include <CarbonCore/MacMemory.h>
 #include "ComponentManager.h"
-
-static int verbose = 0;
-__attribute__((constructor)) static void initme(void) {
-    verbose = getenv("STUB_VERBOSE") != NULL;
-}
 
 Component FindNextComponent(Component prev, ComponentDescription* desc)
 {
@@ -61,7 +57,9 @@ OSErr OpenADefaultComponent(OSType componentType, OSType componentSubType, Compo
 	if (!c)
 	{
 		*ci = nullptr;
-		return invalidComponentID;
+		// cantFindHandler, not invalidComponentID: black-box observation of macOS 10.14.4, for an unknown type and
+		// for an unknown subtype of a known type
+		return cantFindHandler;
 	}
 
 	return OpenAComponent(c, ci);
@@ -92,8 +90,10 @@ ComponentInstance OpenComponent(Component comp)
 
 ComponentInstance OpenDefaultComponent(OSType componentType, OSType componentSubType)
 {
-    if (verbose) puts("STUB: OpenDefaultComponent called");
-	return nullptr;
+	ComponentInstance ci = nullptr;
+	if (OpenADefaultComponent(componentType, componentSubType, &ci) != noErr)
+		return nullptr;
+	return ci;
 }
 
 OSErr CloseComponent(ComponentInstance inst)
@@ -124,12 +124,12 @@ void DisposeComponentRoutineUPP(ComponentRoutineUPP userUPP)
 
 ComponentResult InvokeComponentRoutineUPP(ComponentParameters* cp, Handle componentStorage, ComponentRoutineUPP userUPP)
 {
-	return userUPP(cp, componentStorage);
+	return _MixedModeCallableProc(userUPP)(cp, componentStorage);
 }
 
-// The arguments of a request in the order of the routine's parameters. On 32-bit machines params holds paramSize bytes of
-// arguments, a long each, the last argument first (Components.h); on 64-bit ones params[0] is the instance and the arguments
-// follow in order.
+// The arguments of a request in the order of the routine's parameters. paramSize counts their bytes, a long each, without the
+// instance (Inside Macintosh: More Macintosh Toolbox, chapter 6). On 32-bit machines params holds them last first, followed by the
+// instance; on 64-bit ones params[0] is the instance and the arguments follow in order.
 static int requestArguments(const ComponentParameters* params, long* args, int max)
 {
 	int count = params->paramSize / (int) sizeof(long);
@@ -157,7 +157,7 @@ static ComponentResult callWithArguments(ProcPtr func, bool withStorage, Handle 
 	requestArguments(params, a + n, kMax - n);
 	// Every argument is a long, so a call with all of them passes the ones the routine takes, in its registers or on the stack
 	typedef ComponentResult (*Routine)(long, long, long, long, long, long, long, long, long, long, long, long, long, long, long);
-	return ((Routine) func)(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12], a[13], a[14]);
+	return _MixedModeCallableProc((Routine) func)(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12], a[13], a[14]);
 }
 
 ComponentResult CallComponentFunction(ComponentParameters* params, ProcPtr func)
@@ -244,9 +244,10 @@ ComponentResult CallComponentCanDo(ComponentInstance ci, SInt16 ftnNumber)
 {
 	ComponentParameters* params = (ComponentParameters*) alloca(sizeof(ComponentParameters) + sizeof(long));
 
+	// one parameter, the request code (paramSize does not count the instance)
 	params->flags = 0;
 	params->what = kComponentCanDoSelect;
-	params->paramSize = sizeof(long) * 2;
+	params->paramSize = sizeof(long);
 
 #if __LP64__
 	params->params[0] = long(ci);
@@ -334,4 +335,81 @@ void DisposeComponentFunctionUPP(ComponentFunctionUPP userUPP)
 Component GetComponentIDFromComponentInstance(ComponentInstance inst)
 {
 	return ComponentManager::instance()->componentID(inst);
+}
+
+Component CaptureComponent(Component capturedComponent, Component capturingComponent)
+{
+	(void) capturingComponent;
+	return ComponentManager::instance()->capture(capturedComponent);
+}
+
+OSErr UncaptureComponent(Component aComponent)
+{
+	return (OSErr) ComponentManager::instance()->uncapture(aComponent);
+}
+
+long ComponentSetTarget(ComponentInstance ci, ComponentInstance target)
+{
+	return ComponentManager::instance()->setTarget(ci, target);
+}
+
+ComponentResult DelegateComponentCall(ComponentParameters* originalParams, ComponentInstance delegateComponentInstance)
+{
+	return ComponentManager::instance()->delegate(originalParams, delegateComponentInstance);
+}
+
+long ComponentFunctionImplemented(ComponentInstance ci, SInt16 ftnNumber)
+{
+	// the answer to the can-do request is 1 or 0; a bad instance gives a negative error
+	return CallComponentCanDo(ci, ftnNumber) > 0;
+}
+
+long GetComponentVersion(ComponentInstance ci)
+{
+	return ComponentManager::instance()->version(ci);
+}
+
+long GetComponentListModSeed(void)
+{
+	return ComponentManager::instance()->listSeed();
+}
+
+OSErr GetComponentInstanceError(ComponentInstance aComponentInstance)
+{
+	return ComponentManager::instance()->takeError(aComponentInstance);
+}
+
+void SetComponentInstanceError(ComponentInstance aComponentInstance, OSErr theError)
+{
+	ComponentManager::instance()->setError(aComponentInstance, theError);
+}
+
+OSErr GetComponentIconSuite(Component aComponent, Handle* iconSuite)
+{
+	ComponentManager::ComponentData cmd;
+
+	if (!iconSuite)
+		return paramErr;
+	*iconSuite = nullptr;
+	return (OSErr) ComponentManager::instance()->componentData(aComponent, &cmd);
+}
+
+Component RegisterComponentResource(Handle cr, SInt16 global)
+{
+	(void) cr;
+	(void) global;
+	return nullptr;
+}
+
+long RegisterComponentResourceFile(ResFileRefNum resRefNum, SInt16 global)
+{
+	(void) global;
+	ResFileRefNum previous = CurResFile();
+	UseResFile(resRefNum);
+	OSErr err = ResError();
+	if (err != noErr)
+		return err;
+	ResourceCount count = Count1Resources('thng');
+	UseResFile(previous);
+	return count == 0 ? 0 : invalidComponentID;
 }

@@ -62,6 +62,9 @@ pid_t getInitProcess(void);
 // in the prefix. Returns nonzero if a mode was chosen; exits if none was.
 int chooseFsMode(void);
 
+int lockPrefix(void);
+int lockContainerStart(void);
+void unlockContainerStart(int fd);
 void mapUids(pid_t pid);
 
 void spawnLaunchd(void);
@@ -72,6 +75,7 @@ void ensureSystemAccounts(void);
 void writeAccountFiles(void);
 void ensureSystemDirLinks(void);
 void ensureZoneinfoLink(void);
+void ensureLocaltimeLink(void);
 void ensureGlobalPreferences(void);
 void ensureSharedTmpModes(void);
 

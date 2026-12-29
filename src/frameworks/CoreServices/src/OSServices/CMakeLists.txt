@@ -23,10 +23,11 @@ add_framework(OSServices
 		OTOptions.c
 
 	DEPENDENCIES
+		CarbonCore
 		CoreFoundation
 		system
 )
 
 if (DARLING_PPC)
-	darling_ppc_framework(OSServices PARENT CoreServices SOURCES Power.c OTUtils.c OTEngine.c OTEndpoint.c OTInet.c OTOptions.c LIBRARIES CoreFoundation)
+	darling_ppc_framework(OSServices PARENT CoreServices SOURCES Power.c OTUtils.c OTEngine.c OTEndpoint.c OTInet.c OTOptions.c LIBRARIES CoreFoundation CarbonCore)
 endif ()

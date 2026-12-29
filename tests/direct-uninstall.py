@@ -257,6 +257,23 @@ class DirectUninstall(unittest.TestCase):
         self.assertTrue((f.prefix / 'bin/darling').exists())
         self.assertNotIn('Uninstall complete', result.stdout)
 
+    def test_custom_program_directory_is_bound_to_installation(self):
+        f = self.fixture
+        custom = f.prefix / 'programs'
+        custom.mkdir()
+        for name in ('darling', 'darling-coredump'):
+            (f.prefix / 'bin' / name).rename(custom / name)
+        redirect = f.prefix / 'redirect'
+        redirect.symlink_to(f.other / 'bin')
+        for path in (f.other / 'bin', redirect, f.prefix / '..' / 'other' / 'bin'):
+            self.assertNotEqual(f.run(f.prefix, path).returncode, 0)
+            self.assertFalse(f.actions())
+        result = f.run(f.prefix, custom)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(['shutdown-user.sh', [str(f.prefix), str(custom / 'darling')]], f.events())
+        for path in (custom / 'darling', custom / 'darling-coredump', f.prefix / 'bin/darlingserver'):
+            self.assertIn(['rm', ['-f', '--', str(path)]], f.events())
+
     def test_sudo_reexecution_keeps_selected_installation_under_changed_path(self):
         f = self.fixture
         result = f.run(DARLING_ROOTLESS='0')

@@ -35,6 +35,10 @@ enum {
 };
 
 OSErr UpdateSystemActivity(UInt8 activity);
+void AutoSleepControl(Boolean enableSleep);
+#ifndef __LP64__
+short PMSelectorCount(void);
+#endif
 
 #ifdef __cplusplus
 }

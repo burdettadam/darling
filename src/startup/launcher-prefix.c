@@ -148,6 +148,34 @@ int launcherConnectUnixSocket(const struct sockaddr_un* addr, unsigned int waitM
 	}
 }
 
+bool launcherPrefixSocketAnswers(const char* prefix, const char* suffix, unsigned int waitMs)
+{
+	struct sockaddr_un addr;
+	int prefixfd, sockfd;
+
+	prefixfd = open(prefix, O_PATH | O_DIRECTORY | O_CLOEXEC);
+	if (prefixfd < 0)
+		return false;
+
+	memset(&addr, 0, sizeof(addr));
+	addr.sun_family = AF_UNIX;
+	if (!launcherDirSocketPath(addr.sun_path, sizeof(addr.sun_path), prefixfd, suffix))
+	{
+		close(prefixfd);
+		return false;
+	}
+
+	// The path names the socket through this descriptor, so it stays open until the connection is
+	// made (as in connectToShellspawn()).
+	sockfd = launcherConnectUnixSocket(&addr, waitMs);
+	close(prefixfd);
+	if (sockfd < 0)
+		return false;
+
+	close(sockfd);
+	return true;
+}
+
 pid_t launcherForkServer(void)
 {
 	// SIG_IGN survives exec and makes Linux discard child exit status.

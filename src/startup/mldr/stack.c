@@ -88,8 +88,14 @@ void elfcalls_make(struct elf_calls* calls);
 #if defined(MLDR_ARM64_APPLEP) || defined(MLDR_EMULATED_ARM64_APPLEP)
 #define MLDR_TSD_SLOT_KEY "darling_tsd_slot_offset="
 #define MLDR_TSD_SLOT_SIZE (sizeof(MLDR_TSD_SLOT_KEY) + 2 * sizeof(unsigned long))
+// Present, set to 1, when the PAC keys are off for this process (mldr turned
+// them off, or the emulated CPU has them off), the same key name XNU's kernel
+// uses for dyld.
+#define MLDR_PTRAUTH_KEY "ptrauth_disabled=1"
+#define MLDR_PTRAUTH_SIZE sizeof(MLDR_PTRAUTH_KEY)
 #else
 #define MLDR_TSD_SLOT_SIZE 0
+#define MLDR_PTRAUTH_SIZE 0
 #endif
 
 #ifdef MLDR_ARM64_APPLEP
@@ -98,22 +104,34 @@ void elfcalls_make(struct elf_calls* calls);
 // C library has no registered rseq area. dyld uses it for the CPU number reads
 // of a macOS shared cache.
 #define MLDR_RSEQ_CPU_KEY "darling_rseq_cpu_offset="
-// Present, set to 1, when mldr turned the PAC keys off for this process, the
-// same key name XNU's kernel uses for dyld.
-#define MLDR_PTRAUTH_KEY "ptrauth_disabled=1"
 #define MLDR_APPLEP_COUNT 8
 #define MLDR_RSEQ_CPU_SIZE (sizeof(MLDR_RSEQ_CPU_KEY) + 2 * sizeof(unsigned long))
-#define MLDR_PTRAUTH_SIZE sizeof(MLDR_PTRAUTH_KEY)
 uintptr_t __darling_arm64_tsd_slot_offset(void);
 bool __darling_arm64_rseq_cpu_offset(intptr_t* offset);
 #else
 #if defined(MLDR_EMULATED_ARM64_APPLEP)
-#define MLDR_APPLEP_COUNT 6
+// An emulated thread's CPU number is in its thread pointer page
+// (EMU_ARM64_RSEQ_CPU_OFFSET), so the guest reads it without a system call.
+#define MLDR_RSEQ_CPU_KEY "darling_rseq_cpu_offset="
+#define MLDR_RSEQ_CPU_SIZE (sizeof(MLDR_RSEQ_CPU_KEY) + 2 * sizeof(unsigned long))
+#define MLDR_APPLEP_COUNT 8
 #else
 #define MLDR_APPLEP_COUNT 5
-#endif
 #define MLDR_RSEQ_CPU_SIZE 0
-#define MLDR_PTRAUTH_SIZE 0
+#endif
+#endif
+
+#if defined(GEN_64BIT)
+// libmalloc puts allocations of up to 256 bytes into its nano zone when the kernel passes this string (XNU does for a
+// process spawned with _POSIX_SPAWN_NANO_ALLOCATOR; the environment variable MallocNanoZone still overrides it). 64-bit
+// macOS enables the nano zone for apps, and arm64 macOS for command-line programs too, so every 64-bit process gets it.
+// 32-bit libmalloc has no nano zone.
+#define MLDR_NANO_KEY "MallocNanoZone=1"
+#define MLDR_NANO_SIZE sizeof(MLDR_NANO_KEY)
+#define MLDR_NANO_COUNT 1
+#else
+#define MLDR_NANO_SIZE 0
+#define MLDR_NANO_COUNT 0
 #endif
 
 static struct elf_calls _elfcalls;
@@ -173,6 +191,10 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 #if defined(MLDR_ARM64_APPLEP) || defined(MLDR_EMULATED_ARM64_APPLEP)
 	char __user* tsd_slot_user = NULL;
 #endif
+#ifdef MLDR_EMULATED_ARM64_APPLEP
+	char* emulated_rseq_cpu_user = NULL;
+	char* emulated_ptrauth_user = NULL;
+#endif
 #ifdef MLDR_ARM64_APPLEP
 	char __user* rseq_cpu_user = NULL;
 	intptr_t rseq_cpu_offset = 0;
@@ -181,9 +203,9 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	const bool executable_hashes = lr->executable_cdhash[0] != '\0';
 	const size_t cdhash_size = sizeof(EXECUTABLE_CDHASH) - 1 + sizeof(lr->executable_cdhash);
 	const size_t boothash_size = sizeof(EXECUTABLE_BOOTHASH) - 1 + sizeof(lr->executable_boothash);
-	const size_t applep_count = MLDR_APPLEP_COUNT + (executable_hashes ? 2 : 0);
+	const size_t applep_count = MLDR_APPLEP_COUNT + MLDR_NANO_COUNT + (executable_hashes ? 2 : 0);
 	size_t applep_index = 0;
-	char __user* applep_contents[MLDR_APPLEP_COUNT + 2] = {0};
+	char __user* applep_contents[MLDR_APPLEP_COUNT + MLDR_NANO_COUNT + 2] = {0};
 
 #define user_long_count(_val) (((_val) + (sizeof(user_long_t) - 1)) / sizeof(user_long_t))
 
@@ -243,8 +265,9 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	// `argc`-count pointers for arguments (+1 for NULL)
 	// `envc`-count pointers for env vars (+1 for NULL)
 	// applep_count pointers for applep arguments (already includes NULL)
-	const size_t optional_string_size = MLDR_TSD_SLOT_SIZE + MLDR_ELFCALLS_SIZE_SIZE + MLDR_RSEQ_CPU_SIZE + MLDR_PTRAUTH_SIZE;
-	sp -= 1 + 1 + (lr->argc + 1) + (lr->envc + 1) + MLDR_APPLEP_COUNT +
+	const size_t optional_string_size = MLDR_TSD_SLOT_SIZE + MLDR_ELFCALLS_SIZE_SIZE + MLDR_RSEQ_CPU_SIZE + MLDR_PTRAUTH_SIZE +
+		MLDR_NANO_SIZE;
+	sp -= 1 + 1 + (lr->argc + 1) + (lr->envc + 1) + MLDR_APPLEP_COUNT + MLDR_NANO_COUNT +
 		user_long_count(exepath_len + sizeof(EXECUTABLE_PATH) + sizeof(kernfd) + sizeof(elfcalls) +
 			optional_string_size);
 	if (executable_hashes) {
@@ -263,7 +286,7 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 
 	unsigned long elfcalls_value;
 #if defined(GEN_32BIT) && DARLING_EMU_GUEST32
-	advertised_elfcalls_size = (offsetof(struct elf_calls, selected_runtime_root_contract) / sizeof(void*)) * sizeof(uint32_t);
+	advertised_elfcalls_size = (offsetof(struct elf_calls, reserved_upstream_hwcap) / sizeof(void*)) * sizeof(uint32_t);
 	// _elfcalls holds 64-bit host function pointers, which a 32-bit guest cannot call: the guest gets a table of
 	// 32-bit pointers to guest stubs that reach the same functions (emu_elfcalls32.h).
 	if (lr->cputype == CPU_TYPE_POWERPC)
@@ -275,7 +298,7 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 #if defined(GEN_64BIT) && DARLING_EMU_GUEST_X86_64
 	if (lr->emulated_x86_64) {
 		target_elfcalls = emu_elfcalls_get_trampoline_table(&_elfcalls);
-		advertised_elfcalls_size = offsetof(struct elf_calls, selected_runtime_root_contract);
+		advertised_elfcalls_size = offsetof(struct elf_calls, reserved_upstream_hwcap);
 	}
 #endif
 	#if defined(GEN_64BIT) && DARLING_EMU_GUEST_ARM64
@@ -303,6 +326,12 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	if (lr->emulated_arm64 && lr->has_dylinker) {
 		tsd_slot_user = metadata_cursor - MLDR_TSD_SLOT_SIZE;
 		snprintf(tsd_slot_user, MLDR_TSD_SLOT_SIZE, MLDR_TSD_SLOT_KEY "%lx", EMU_ARM64_TSD_SLOT_OFFSET);
+		emulated_rseq_cpu_user = tsd_slot_user - MLDR_RSEQ_CPU_SIZE;
+		snprintf(emulated_rseq_cpu_user, MLDR_RSEQ_CPU_SIZE, MLDR_RSEQ_CPU_KEY "%lx", EMU_ARM64_RSEQ_CPU_OFFSET);
+		if (lr->ptrauth_disabled) {
+			emulated_ptrauth_user = emulated_rseq_cpu_user - MLDR_PTRAUTH_SIZE;
+			memcpy(emulated_ptrauth_user, MLDR_PTRAUTH_KEY, MLDR_PTRAUTH_SIZE);
+		}
 	}
 #endif
 #endif
@@ -331,6 +360,18 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 		applep_contents[applep_index++] = rseq_cpu_user;
 	if (ptrauth_user)
 		applep_contents[applep_index++] = ptrauth_user;
+#elif defined(MLDR_EMULATED_ARM64_APPLEP)
+	if (emulated_rseq_cpu_user) {
+		applep_contents[applep_index++] = emulated_rseq_cpu_user;
+		if (emulated_ptrauth_user)
+			applep_contents[applep_index++] = emulated_ptrauth_user;
+	}
+#endif
+#if defined(GEN_64BIT)
+	// below the other optional strings
+	char __user* nano_user = elfcalls_user - optional_string_size;
+	memcpy(nano_user, MLDR_NANO_KEY, MLDR_NANO_SIZE);
+	applep_contents[applep_index++] = nano_user;
 #endif
 	if (executable_hashes) {
 		char* cdhash_user = elfcalls_user - optional_string_size - cdhash_size;
@@ -434,3 +475,6 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 #undef MLDR_ELFCALLS_SIZE_SIZE
 #undef MLDR_RSEQ_CPU_SIZE
 #undef MLDR_PTRAUTH_SIZE
+#undef MLDR_NANO_KEY
+#undef MLDR_NANO_SIZE
+#undef MLDR_NANO_COUNT

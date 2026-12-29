@@ -16,6 +16,9 @@ and UNORM16 rounding, and the error report. Cropped blocks and potential
 magenta errors require metadata to distinguish legal magenta from malformed
 blocks and HDR partitions. ImageIO uses that report to blank invalid images.
 
+The 16-bit block API uses Arm block metadata for interpolation before byte conversion.
+It distinguishes malformed blocks and HDR texels, preserving UNORM16 void extents.
+
 Run `make test` here or `ctest -R texturecodec` in the Darling build.
 The fork's ASTC workflow also checks pixel and error-count parity against
 a historical checkout, benchmarks identical stripped host harnesses and

@@ -31,6 +31,10 @@
 #include "stack.c"
 #pragma GCC diagnostic pop
 
+_Static_assert(offsetof(struct elf_calls, memory_written) == 36 * sizeof(void*), "upstream callback index");
+_Static_assert(offsetof(struct arm64_elf_calls, guest_hwcap) == 38 * sizeof(void*), "ARM64 callback index");
+_Static_assert(offsetof(struct elf_calls, native_fork_with_child_handle) == 39 * sizeof(void*), "native fork index");
+_Static_assert(offsetof(struct elf_calls, selected_runtime_root_contract) >= sizeof(struct arm64_elf_calls), "native only");
 static unsigned checks, failures;
 #define CHECK(value, label) do { ++checks; if (!(value)) { ++failures; \
     printf("FAIL: %s\n", label); } else printf("PASS: %s\n", label); } while (0)
@@ -97,15 +101,15 @@ static void run_case(bool emulated, bool dylinker, bool big_endian, struct load_
     lr.cputype = big_endian ? CPU_TYPE_POWERPC : CPU_TYPE_X86;
     lr.emulated_ppc = big_endian; lr.emulated_i386 = !big_endian;
     setup_stack32("/guest/program", &lr);
-    size_t expected_size = 36 * sizeof(uint32_t);
-    size_t expected_count = 4;
+    size_t expected_size = 37 * sizeof(uint32_t);
+    size_t expected_tsd = 0, expected_rseq = 0;
 #else
     lr.emulated_arm64 = emulated;
     setup_stack64("/guest/program", &lr);
     size_t expected_size = emulated ? (dylinker ? sizeof(struct arm64_elf_calls) : 0) : sizeof(struct elf_calls);
-    size_t expected_count = 4 + (emulated && dylinker);
+    size_t expected_tsd = emulated && dylinker, expected_rseq = expected_tsd;
 #if defined(__aarch64__)
-    expected_count = 5;
+    expected_tsd = 1; expected_rseq = 0;
 #endif
 #endif
     const void* stack = (const void*)(uintptr_t)lr.stack_top;
@@ -118,6 +122,8 @@ static void run_case(bool emulated, bool dylinker, bool big_endian, struct load_
     CHECK(vector_matches(stack, cursor, big_endian, input.envp, input.envc, (uintptr_t)memory + size),
         "environment order and terminator survive stack construction");
     cursor += input.envc + 1;
+    const size_t expected_count = 4 + !MLDR_METADATA_32 + expected_tsd + expected_rseq;
+    size_t nanos = 0, rseq = 0;
     size_t count = 0, sizes = 0, tsds = 0, paths = 0;
     bool size_matches = false, tsd_matches = false;
     uintptr_t pointer;
@@ -140,12 +146,15 @@ static void run_case(bool emulated, bool dylinker, bool big_endian, struct load_
 #endif
         }
         if (!strcmp(value, "executable_path=/guest/program")) ++paths;
+        if (!strcmp(value, "MallocNanoZone=1")) ++nanos;
+        if (!strncmp(value, "darling_rseq_cpu_offset=", 24)) ++rseq;
         ++count;
     }
     CHECK(pointer == 0 && count == expected_count, "Apple vector is packed and terminates at its selected extent");
     CHECK(sizes == 1 && size_matches, "one size entry describes the actual native or guest callback table");
     CHECK(paths == 1, "guest executable metadata remains independent of the native runtime root");
-    CHECK(tsds == expected_count - 4 && (!tsds || tsd_matches), "table size and optional TSD strings remain distinct and intact");
+    CHECK(nanos == !MLDR_METADATA_32 && rseq == expected_rseq, "nano zone and CPU metadata match guest architecture");
+    CHECK(tsds == expected_tsd && (!tsds || tsd_matches), "table size and optional TSD strings remain distinct and intact");
     munmap(memory, size);
 }
 
