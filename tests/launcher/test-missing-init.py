@@ -12,11 +12,10 @@ parser.add_argument("--run", action="store_true", help="compile and run the gene
 args = parser.parse_args()
 source = args.source.read_text()
 relaunch_pos = source.index("relaunchUnderMuvm(argv);")
-unset_nonroot_pos = source.index('unsetenv("DARLING_NONROOT");')
-unset_rootless_pos = source.index('unsetenv("DARLING_ROOTLESS");')
 select_prefix_pos = source.index("darlingSelectPrefix(")
-if not (relaunch_pos < unset_nonroot_pos < select_prefix_pos and relaunch_pos < unset_rootless_pos < select_prefix_pos):
-    raise SystemExit("DARLING_NONROOT/DARLING_ROOTLESS must remain set across relaunchUnderMuvm and be unset before darlingSelectPrefix")
+for setting in ("DARLING_NONROOT", "DARLING_ROOTLESS", "DARLING_JOIN_ONLY"):
+    if not relaunch_pos < source.index(f'unsetenv("{setting}");') < select_prefix_pos:
+        raise SystemExit(f"{setting} must survive relaunchUnderMuvm and be unset before darlingSelectPrefix")
 start = source.index("static const char initExitedMessage[]")
 end = source.index("\nint main(", start)
 branch = source[start:end]

@@ -47,6 +47,21 @@ guest() { /bin/sh /trial/run-contract.sh /usr/bin/darling "$@"; }
 . /trial/expected-refusal.sh
 stop() { timeout -k 5 35 darling shutdown; }
 trap 'stop || exit 1' EXIT
+darling --foreground &
+owner=$!
+remaining=90
+while ! test -S "$DPREFIX/var/run/shellspawn.sock"; do
+    kill -0 "$owner"
+    test "$remaining" -gt 0
+    remaining=$((remaining - 1))
+    sleep 1
+done
+owned=$(cat "$DPREFIX/.init.pid")
+grep -Eq "^PPid:[[:space:]]+$owner$" "/proc/$owned/status"
+rc=0
+timeout -k 2 5 darling --foreground || rc=$?
+test "$rc" = 1
+export DARLING_JOIN_ONLY=1
 timeout -k 5 100 darling shell /usr/bin/true
 identity=$(timeout -k 5 30 darling shell /usr/bin/id)
 printf '%s\n' "$identity" | grep -F 'uid=1000(ordinary) gid=1000('
@@ -95,10 +110,19 @@ expected_refusal --exact "$HOME/policy-refusal" \
 # server to disappear and the same prefix to start a new server.
 prefix_id=$(stat -c %d:%i "$DPREFIX")
 server=$(cat "$DPREFIX/.init.pid")
+test "$server" = "$owned"
 test "$server" -gt 1
 test -d "/proc/$server"
 stop
+rc=0
+wait "$owner" || rc=$?
+test "$rc" = 137
 test ! -d "/proc/$server"
+rc=0
+timeout -k 5 30 darling shell /usr/bin/true || rc=$?
+test "$rc" = 1
+test "$(cat "$DPREFIX/.init.pid")" = "$server"
+unset DARLING_JOIN_ONLY
 timeout -k 5 100 darling shell /usr/bin/true
 test "$(stat -c %d:%i "$DPREFIX")" = "$prefix_id"
 restarted=$(cat "$DPREFIX/.init.pid")

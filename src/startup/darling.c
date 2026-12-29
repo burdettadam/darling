@@ -339,9 +339,7 @@ static void putInitPid(pid_t pidInit);
 
 static const char initExitedMessage[] = "Container init exited before shellspawn started. Run 'darling shutdown' before retrying.";
 
-// Own all local launch attempts through shellspawn readiness. Joining an
-// existing server and dispatching a guest command never call this path.
-static int startLocalServer(const char* socketPath, pid_t* readyServer)
+static int checkStoppedPrefix(void)
 {
 	pid_t liveServer = 0;
 	int scan = launcherFindPrefixServer("/proc", prefix, g_originalUid,
@@ -377,6 +375,15 @@ static int startLocalServer(const char* socketPath, pid_t* readyServer)
 			(int)orphanedInit, prefix);
 		return 1;
 	}
+
+	return 0;
+}
+
+// Recheck after prefix preparation, immediately before taking over sockets.
+static int startLocalServer(const char* socketPath, pid_t* readyServer)
+{
+	if (checkStoppedPrefix())
+		return 1;
 
 	// A stale socket in the user's prefix; remove it as the user, so that a
 	// prefix path changed under us cannot make root remove anything else.
@@ -500,6 +507,18 @@ int main(int argc, char ** argv)
 	g_originalUid = g_invokingIds.uid;
 	g_originalGid = g_invokingIds.gid;
 
+	const bool foreground = strcmp(argv[1], "--foreground") == 0;
+	const bool joinOnly = g_mode == LAUNCHER_MODE_NONROOT && launcherSettingEnabled(getenv("DARLING_JOIN_ONLY"));
+	if (foreground)
+	{
+#if defined(DARLING_PROTECTED_STARTUP)
+		return 1;
+#else
+		if (argc != 2 || joinOnly || g_mode != LAUNCHER_MODE_NONROOT || !g_originalUid || !g_originalGid)
+			return 1;
+#endif
+	}
+
 	// darlingserver must start with real root ids, and creating namespaces needs
 	// them as well. From here on the launcher is fully root, so every step that
 	// acts on a path or file the user controls switches to the user's ids first.
@@ -514,6 +533,7 @@ int main(int argc, char ** argv)
 #endif
 	unsetenv("DARLING_NONROOT");
 	unsetenv("DARLING_ROOTLESS");
+	unsetenv("DARLING_JOIN_ONLY");
 
 	enum darling_prefix_error prefixError;
 	prefix = darlingSelectPrefix(getenv("DPREFIX"), getenv("DARLING_PROFILE"),
@@ -545,7 +565,7 @@ int main(int argc, char ** argv)
 		return prefixCommand(argc, argv);
 
 	int c;
-	while (1)
+	while (!foreground)
 	{
 		static struct option long_options[] =
 		{
@@ -595,16 +615,20 @@ int main(int argc, char ** argv)
 	bool initialized = checkPrefixDir();
 	if (initialized)
 		checkPrefixOwner();
+	// A foreground owner must never adopt a server or maintain a live prefix.
+	if (foreground && ((initialized && lookupInitAsUser(false) != 0) || checkStoppedPrefix()))
+		return 1;
+	const char* startError = joinOnly ? "" : NULL;
 #if defined(DARLING_PROTECTED_STARTUP)
 	// Joining an existing server does not start one. Probe without cleaning
 	// the pid file or repairing a stopped prefix on an unsupported launch.
-	const char* startError = NULL;
 	if (!privilegedMode())
 		startError = "The configured protected installation requires native Root mode\n";
 #if defined(DARLING_COMPOSEFS_STARTUP)
 	// installedSelection requires nonzero invoking IDs even in native Root mode.
 	else if (!g_originalUid || !g_originalGid)
 		startError = "The configured ComposeFS installation requires a nonzero invoking UID and GID\n";
+#endif
 #endif
 	if (startError && !shutdownRequested)
 	{
@@ -624,7 +648,6 @@ int main(int argc, char ** argv)
 		}
 	}
 	else
-#endif
 	{
 		if (!shutdownRequested)
 			preparePrefixForStartup(initialized);
@@ -777,6 +800,8 @@ int main(int argc, char ** argv)
 	}
 
 	char socketPath[4096 + sizeof(SHELLSPAWN_SOCKPATH)];
+	if (foreground && pidInit != 0)
+		return 1;
 	snprintf(socketPath, sizeof(socketPath), "%s" SHELLSPAWN_SOCKPATH, prefix);
 	if (pidInit == 0 && startLocalServer(socketPath, &pidInit))
 		return 1;
@@ -821,6 +846,17 @@ int main(int argc, char ** argv)
 	{
 		fprintf(stderr, "%s\n", initExitedMessage);
 		return 1;
+	}
+
+	// The service manager owns the process group. Only command clients
+	// connect to shellspawn and take control of a terminal.
+	if (foreground)
+	{
+		int status;
+		if (TEMP_FAILURE_RETRY(waitpid(pidInit, &status, 0)) != pidInit)
+			return 1;
+		return WIFEXITED(status) ? WEXITSTATUS(status) :
+			WIFSIGNALED(status) ? 128 + WTERMSIG(status) : 1;
 	}
 
 	if (!resolveProgramArgument(argc, argv))
@@ -1795,6 +1831,10 @@ void showHelp(const char* argv0)
 	fprintf(stderr, "Usage:\n");
 	fprintf(stderr, "\t%s <program-path> [arguments...]\n", argv0);
 	fprintf(stderr, "\t%s shell [arguments...]\n", argv0);
+#if !defined(DARLING_PROTECTED_STARTUP)
+	fprintf(stderr, "\t%s --foreground (NonRoot only, supervise the server until exit)\n", argv0);
+	fprintf(stderr, "\tSet DARLING_JOIN_ONLY=1 for NonRoot clients to refuse automatic startup.\n");
+#endif
 	fprintf(stderr, "\t%s exec <program-path> [arguments...]\n", argv0);
 	fprintf(stderr, "\t%s open [-a application] <file>...\n", argv0);
 	fprintf(stderr, "\t%s prefix <create|update|delete|detect> [--prefix DIRECTORY] [--json]\n", argv0);
