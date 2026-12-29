@@ -368,7 +368,26 @@ int main(int argc, char** argv) {
         const auto expired = NativeWorkContext{}.withDeadline(NativeWorkContext::Clock::now());
         assert(pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, expired) == -ETIMEDOUT);
         assert(!delivery && pending.hasInputs() && pending.listener() == watched);
-        for (int expected : {-ECANCELED, -ENOMEM}) {
+        for (int expected : {-EMFILE, -ECANCELED, -ENOMEM}) {
+            struct Watch final : ExternalSupervisor::LaunchAuthority::CallerWatch {
+                FD lifetime;
+                bool refuse = false, attempted = false, detached = false;
+                int attach(const ExternalSupervisor::LaunchAuthority& owner) noexcept override {
+                    assert(!attempted);
+                    attempted = true;
+                    if (refuse) return -EMFILE;
+                    return owner.copyCallerLifetime(lifetime);
+                }
+                void rollback() noexcept override {
+                    siginfo_t status{};
+                    assert(!detached && lifetime);
+                    assert(!waitid(P_PIDFD, lifetime.fd(), &status, WEXITED | WNOHANG | WNOWAIT));
+                    assert(!status.si_pid);
+                    lifetime = {};
+                    detached = true;
+                }
+            } watch;
+            watch.refuse = expected == -EMFILE;
             // This single-worker fixture has no other children. Observe the
             // gated child without consuming its exit or counting checkpoints.
             NativeWorkContext stopAtRelease([expected] {
@@ -378,8 +397,10 @@ int main(int argc, char** argv) {
                 if (!result && expected == -ENOMEM) throw std::bad_alloc{};
                 return result == 0;
             });
-            const pid_t stopped = pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, stopAtRelease);
+            const pid_t stopped = pending.createCaller(identity(), mldr_initial_image_validate,
+                delivery, false, stopAtRelease, &watch);
             if (!stopped) _exit(125);
+            assert(watch.attempted && !watch.lifetime && watch.detached == !watch.refuse);
             assert(stopped == expected && !delivery && !pending.hasInputs() && pending.listener() == watched);
             assert(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
             begin();
