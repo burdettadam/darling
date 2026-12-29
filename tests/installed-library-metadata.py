@@ -906,7 +906,7 @@ class InstalledLibraryMetadata(unittest.TestCase):
         for call in commands(source, 'install'):
             if '${ZSH_MODULE_DIR}' in call:
                 modules.update(re.findall(r'\bzmod_\w+', call))
-        self.assertEqual(len(modules), 35)
+        self.assertEqual(len(modules), 36)
         body = ('include(darling_runtime_library_metadata)\n'
                 'foreach(module IN ITEMS swift zsh)\n'
                 'file(MAKE_DIRECTORY external/${module})\n'
@@ -916,7 +916,7 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 'add_custom_target(${t})\nendforeach()\ndarling_declare_runtime_library_metadata()\n')
         system = self.fixture.catalog(self.configure(body).build, 'system')
         overlays = ('Accelerate', 'QuartzCore', 'simd')
-        self.assertEqual(len(system), 40 + 43 - len(overlays))
+        self.assertEqual(len(system), 41 + 43 - len(overlays))
         for name in overlays:
             self.assertNotIn('usr/lib/swift/libswift' + name + '.dylib', system)
         # Check the full prebuilt set independently against the pinned producer.
@@ -927,11 +927,11 @@ class InstalledLibraryMetadata(unittest.TestCase):
         enabled = self.fixture.catalog(self.configure(selected + body).build, 'system')
         self.assertEqual(set(enabled) - set(system),
                          {'usr/lib/swift/libswift' + name + '.dylib' for name in overlays})
-        self.assertEqual(len(enabled), 40 + 43)
+        self.assertEqual(len(enabled), 41 + 43)
         for path in set(enabled) - set(system):
             self.assertEqual(enabled[path]['mode'], '0755')
-        for subpath in ('param/private.so', 'net/tcp.so', 'net/socket.so', 'zle.so'):
-            self.assertEqual(system['usr/lib/zsh/5.7.1/zsh/' + subpath]['mode'], '0644')
+        for subpath in ('param/private.so', 'net/tcp.so', 'net/socket.so', 'watch.so', 'zle.so'):
+            self.assertEqual(system['usr/lib/zsh/5.9/zsh/' + subpath]['mode'], '0644')
         self.assertEqual(system['usr/lib/swift/libswiftCompatibilitySpan.dylib']['target'], 'libswiftCore.dylib')
         self.assertEqual(system['usr/lib/swift/libswiftCore.dylib']['type'], 'file')
         self.assertEqual(system['usr/lib/swift/libswiftWebKit.dylib']['mode'], '0755')

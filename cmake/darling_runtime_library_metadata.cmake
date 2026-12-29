@@ -20,11 +20,11 @@ function(_darling_aliases component producer directory target)
 endfunction()
 
 function(_darling_zsh_modules)
-    set(root usr/lib/zsh/5.7.1/zsh)
-    _darling_runtime_dirs(system usr/lib/zsh usr/lib/zsh/5.7.1 "${root}" "${root}/net" "${root}/param")
+    set(root usr/lib/zsh/5.9/zsh)
+    _darling_runtime_dirs(system usr/lib/zsh usr/lib/zsh/5.9 "${root}" "${root}/net" "${root}/param")
     foreach(module IN ITEMS attr cap clone compctl complete complist computil curses datetime
             deltochar example files langinfo mapfile mathfunc nearcolor newuser parameter regex
-            rlimits sched stat system termcap terminfo zftp zle zleparameter zprof zpty zselect zutil)
+            rlimits sched stat system termcap terminfo watch zftp zle zleparameter zprof zpty zselect zutil)
         _darling_runtime_target(system "zmod_${module}" "${root}/${module}.so" 0644)
     endforeach()
     _darling_runtime_target(system zmod_param_private "${root}/param/private.so" 0644)

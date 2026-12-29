@@ -30,11 +30,11 @@ POLICY = {'directory': {'uid': 0, 'gid': 0, 'mode': '0755'},
 FAMILIES = {
     'vim': ('https://github.com/darlinghq/darling-vim.git',
             ('runtime/autoload', 'runtime/colors', 'runtime/compiler', 'runtime/doc',
-             'runtime/ftplugin', 'runtime/indent', 'runtime/keymap', 'runtime/lang',
-             'runtime/macros', 'runtime/plugin', 'runtime/print', 'runtime/spell',
+             'runtime/ftplugin', 'runtime/import', 'runtime/indent', 'runtime/keymap', 'runtime/lang',
+             'runtime/macros', 'runtime/pack', 'runtime/plugin', 'runtime/print', 'runtime/spell',
              'runtime/syntax', 'runtime/tutor')),
     'zsh-shared': ('https://github.com/darlinghq/darling-zsh.git',
-                   ('gen/install-this/usr/share/zsh/5.7.1/functions', 'zsh/Doc/help')),
+                   ('gen/install-this/usr/share/zsh/5.9/functions', 'zsh/Doc/help')),
     'libc-locales': ('https://github.com/burdettadam/darling-Libc.git',
                      ('darling/assets/locale',)),
     'curl-manuals': ('https://github.com/darlinghq/darling-curl.git',
@@ -242,7 +242,9 @@ def load_inventory(filename, family):
                 and not any(name == root or name.startswith(root + '/') for root in roots),
                 'duplicate or overlapping bound source')
         sources[name] = entry
-    require(0 < len(sources) <= ENTRY_LIMIT and sum(entry.get('size', 0) for entry in sources.values()) <= TOTAL_LIMIT,
+    # Vim 9.1 binds 4,260 tree entries and 24 inputs, with 4,283 guest paths.
+    source_limit, output_limit = (4284, 4283) if family == 'vim' else (ENTRY_LIMIT, ENTRY_LIMIT)
+    require(0 < len(sources) <= source_limit and sum(entry.get('size', 0) for entry in sources.values()) <= TOTAL_LIMIT,
             'source inventory exceeds its bound')
     exclusions = value['excluded_sources']
     expected_exclusions = ['zsh/Doc/help/.cvsignore', 'zsh/Doc/help/.distfiles'] if family == 'zsh-shared' else []
@@ -269,7 +271,7 @@ def load_inventory(filename, family):
         expected_ancestors = BASE_ANCESTORS + COMMAND_MANUAL_ANCESTORS[family]
     require(ancestors == expected_ancestors, 'unknown shared ancestor policy')
     alias_rule = value['alias_rule']
-    expected_alias = {'source': 'zsh/Doc/help.txt', 'destination': 'usr/share/zsh/5.7.1/help'} if family == 'zsh-shared' else None
+    expected_alias = {'source': 'zsh/Doc/help.txt', 'destination': 'usr/share/zsh/5.9/help'} if family == 'zsh-shared' else None
     if family == 'groff-static':
         # These literal aliases are bound to the exact CMake producer input.
         # The actual-producer test exercises its unchanged InstallSymlink calls.
@@ -278,7 +280,7 @@ def load_inventory(filename, family):
         expected_alias = {'source': 'CMakeLists.txt', 'aliases': MISC_ALIASES}
     require(alias_rule == expected_alias, 'unsupported alias producer')
     outputs = value['outputs']
-    require(isinstance(outputs, list) and 0 < len(outputs) <= ENTRY_LIMIT, 'output count exceeds its bound')
+    require(isinstance(outputs, list) and 0 < len(outputs) <= output_limit, 'output count exceeds its bound')
     names, used = {}, set()
     for entry in outputs:
         require(isinstance(entry, dict) and entry.get('type') in POLICY, 'unsupported output kind')

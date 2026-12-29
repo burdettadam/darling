@@ -56,8 +56,8 @@ class CctoolsMetadata(unittest.TestCase):
         # Use the root's actual selected-output hook. The archived predecessor
         # installs the same files but has no hook or cctools declarations.
         source = (SOURCE_ROOT / 'src/CMakeLists.txt').read_text()
-        start = source.index('add_subdirectory(external/cctools)\n')
-        start += len('add_subdirectory(external/cctools)\n')
+        start = source.index('add_subdirectory(cctools-compat)\n')
+        start += len('add_subdirectory(cctools-compat)\n')
         return source[start:source.index('\n#', start)] + '\n'
 
     def body(self, *, complete=False, cli=False, late='', policy=True):
@@ -93,6 +93,11 @@ class CctoolsMetadata(unittest.TestCase):
         producers = destination + '\n'
         for directory in ('misc', 'otool', 'man', 'libmacho'):
             producers += 'add_subdirectory(' + literal(CCTOOLS / directory) + ' ' + directory + ')\n'
+        # The guest libtool also adds a Mach-O-only helper via target_sources.
+        # As for its main source, the host fixture uses the native object above.
+        producers += ('set_source_files_properties(' + literal(CCTOOLS / 'darling/make_obj_file.c')
+                      + ' TARGET_DIRECTORY libtool_cctools_misc PROPERTIES HEADER_FILE_ONLY TRUE)\n')
+        producers += 'add_subdirectory(' + literal(ROOT / 'src/cctools-compat') + ' cctools-compat)\n'
         result = prelude + directories + producers + (self.integration() if policy else '')
         if cli:
             result += ('set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli)\nadd_subdirectory('
@@ -133,6 +138,10 @@ class CctoolsMetadata(unittest.TestCase):
             name = Path(path).name
             folder = 'man' if path.endswith('.1') else 'libmacho' if name.endswith('.dylib') else 'otool' if name == 'otool' else 'misc'
             source = CCTOOLS / folder / name if folder == 'man' else project.build / folder / name
+            if name.split('.')[0] in ('checksyms', 'indr', 'cmpdylib', 'pagestuff', 'redo_prebinding',
+                                       'seg_addr_table', 'check_dylib', 'seg_hack'):
+                source = (ROOT / 'src/external/cctools-port/cctools/man' / name if folder == 'man'
+                          else project.build / 'cctools-compat' / name)
             expected_bytes[path] = source.read_bytes()
             if folder != 'man':
                 source.chmod(0o600)  # Native source modes must not author guest modes.

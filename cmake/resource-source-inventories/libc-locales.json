@@ -3,7 +3,7 @@
   "kind": "darling-resource-source-inventory",
   "family": "libc-locales",
   "source_repository": "https://github.com/burdettadam/darling-Libc.git",
-  "source_commit": "5271e83b47c4fa3bee59986bf2f2a3c7ed41e17d",
+  "source_commit": "665f3d6078abc519e4459deefd2d8f3cdb810fc4",
   "policy": {
     "directory": {
       "uid": 0,
@@ -24,11 +24,24 @@
   "trees": [
     {
       "path": "darling/assets/locale",
-      "git_tree": "66106aa9901bcc1ba69d55ad2a3ff4fd4e8d02ed",
+      "git_tree": "c82456ee8935ff7d023c6cb72662fdb54df25915",
       "entries": [
         {
           "path": "",
           "type": "directory"
+        },
+        {
+          "path": "C.UTF-8",
+          "type": "directory"
+        },
+        {
+          "path": "C.UTF-8/LC_CTYPE",
+          "type": "symlink",
+          "git_mode": "120000",
+          "git_blob": "ffd19f76b3a2f4474a30d3e7a4ebaa6d4e7eb3aa",
+          "sha256": "cf91fd48f667940844135808c6d8c06b0fc377f48851d4cea8737dfe28191349",
+          "size": 17,
+          "target": "../UTF-8/LC_CTYPE"
         },
         {
           "path": "UTF-8",
@@ -38,9 +51,17 @@
           "path": "UTF-8/LC_CTYPE",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "b17dd82283510566ab4f0b730a65ee4d41132ef2",
-          "sha256": "e6c4ece07e036c5d38f180caa3862fcd236ce93b166f91483e9f47ed0ad98afd",
-          "size": 81360
+          "git_blob": "cd638e957c3d433b3e472f81ba3c9e71ab681f82",
+          "sha256": "ccd247a25746f39ea886709a2d5ce2d082c3d6741da2375b073dfd37482171fa",
+          "size": 56653
+        },
+        {
+          "path": "UTF-8/UNICODE-LICENSE.txt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "56da58912807030b451a4700687d5bd02c72d6ed",
+          "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+          "size": 1995
         },
         {
           "path": "af_ZA",
@@ -306,11 +327,12 @@
         },
         {
           "path": "am_ET.UTF-8/LC_CTYPE",
-          "type": "file",
-          "git_mode": "100644",
-          "git_blob": "f26936fcba85ea17d485cff273bae1cf426c14cf",
-          "sha256": "52cbd7ab47fbdc785a2f34e0fe53b78d15e32df114456ca40d2b65c62a809946",
-          "size": 3280
+          "type": "symlink",
+          "git_mode": "120000",
+          "git_blob": "ffd19f76b3a2f4474a30d3e7a4ebaa6d4e7eb3aa",
+          "sha256": "cf91fd48f667940844135808c6d8c06b0fc377f48851d4cea8737dfe28191349",
+          "size": 17,
+          "target": "../UTF-8/LC_CTYPE"
         },
         {
           "path": "am_ET.UTF-8/LC_MESSAGES",
@@ -12566,23 +12588,33 @@
       "path": "CMakeLists.txt",
       "type": "file",
       "git_mode": "100644",
-      "git_blob": "071fc693aab3097ba8648f91d1e4a672658eef9a",
-      "sha256": "ead22d0c05dbb8f844a5073e4c9ba9d2957b1815d0c83a7529f56ad5fd944917",
-      "size": 10448
+      "git_blob": "047dd415af7d479f18ff56958c7529cbb4a964ee",
+      "sha256": "39e4f6820ccf5e98c69d5bbae0ba74483e89a8cd92f69bc2ae362db71a953c20",
+      "size": 10070
     },
     {
       "path": "locale/CMakeLists.txt",
       "type": "file",
       "git_mode": "100644",
-      "git_blob": "f89e5bda0466ef11a332ff5fec253925b3bb6997",
-      "sha256": "456e2f77920cd70bde125373c0bf390da04f0fc2438c8f3a20e0b571bea1fe70",
-      "size": 2138
+      "git_blob": "ec69098890d7cb1abeed479c75f7409f4da13b2e",
+      "sha256": "97d4769362ec37c8362f3ab55ffdad2b2ee0c97481de4c649acc512a7991e5fc",
+      "size": 2189
     }
   ],
   "outputs": [
     {
       "path": "usr/share/locale",
       "type": "directory"
+    },
+    {
+      "path": "usr/share/locale/C.UTF-8",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/locale/C.UTF-8/LC_CTYPE",
+      "type": "symlink",
+      "source": "darling/assets/locale/C.UTF-8/LC_CTYPE",
+      "target": "../UTF-8/LC_CTYPE"
     },
     {
       "path": "usr/share/locale/UTF-8",
@@ -12592,6 +12624,11 @@
       "path": "usr/share/locale/UTF-8/LC_CTYPE",
       "type": "file",
       "source": "darling/assets/locale/UTF-8/LC_CTYPE"
+    },
+    {
+      "path": "usr/share/locale/UTF-8/UNICODE-LICENSE.txt",
+      "type": "file",
+      "source": "darling/assets/locale/UTF-8/UNICODE-LICENSE.txt"
     },
     {
       "path": "usr/share/locale/af_ZA",
@@ -12782,8 +12819,9 @@
     },
     {
       "path": "usr/share/locale/am_ET.UTF-8/LC_CTYPE",
-      "type": "file",
-      "source": "darling/assets/locale/am_ET.UTF-8/LC_CTYPE"
+      "type": "symlink",
+      "source": "darling/assets/locale/am_ET.UTF-8/LC_CTYPE",
+      "target": "../UTF-8/LC_CTYPE"
     },
     {
       "path": "usr/share/locale/am_ET.UTF-8/LC_MESSAGES",

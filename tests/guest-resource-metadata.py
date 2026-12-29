@@ -26,12 +26,12 @@ ROOT = Path(__file__).resolve().parents[1]
 POLICY_ROOT = Path(os.environ.get('DARLING_RESOURCE_POLICY_SOURCE_ROOT', ROOT)).resolve()
 SOURCE_ROOT = Path(os.environ.get('DARLING_RESOURCE_SOURCE_ROOT', ROOT / 'src/external')).resolve()
 FAMILIES = {
-    'vim': ('vim', 'vim', 'cli_python_common', 2017),
-    'zsh-shared': ('zsh', 'zsh', 'system', 1259),
-    'libc-locales': ('libc', 'libc/locale', 'core', 1683),
+    'vim': ('vim', 'vim', 'cli_python_common', 4283),
+    'zsh-shared': ('zsh', 'zsh', 'system', 1315),
+    'libc-locales': ('libc', 'libc/locale', 'core', 1686),
     'curl-manuals': ('curl', 'curl', 'cli', 497),
     'groff-static': ('groff', 'groff', 'cli', 404),
-    'file-magic': ('file', 'file/file', 'cli', 325),
+    'file-magic': ('file', 'file/file', 'cli', 339),
     'pcre-manuals': ('pcre', 'pcre', 'cli', 51),
     'system-resources': ('files', 'files', 'system', 352),
 }
@@ -260,7 +260,7 @@ class ResourceMetadata(unittest.TestCase):
         self.assertEqual(native_snapshot(current / 'libexec/darling'), native)
         catalog = self.records(current)
         inventory = INVENTORIES['libc-locales']
-        self.assertEqual(len(inventory['outputs']), 1683)
+        self.assertEqual(len(inventory['outputs']), 1686)
         self.assertEqual(set(catalog), set(ALL_PARENTS) | {row['path'] for row in inventory['outputs']})
         for row in inventory['outputs']:
             entry = catalog[row['path']]
@@ -285,7 +285,7 @@ class ResourceMetadata(unittest.TestCase):
         self.assertFalse((omitted / 'libexec/darling/usr/share/locale').exists())
         self.assertFalse(any(name.startswith('usr/share/locale') for name in self.records(omitted)))
 
-    def test_actual_producers_keep_native_outputs_and_complete_6605_entries(self):
+    def test_actual_producers_keep_native_outputs_and_complete_8944_entries(self):
         self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')
         baseline = self.configure(policy=False)
         previous = self.fixture.install(baseline)
@@ -296,7 +296,7 @@ class ResourceMetadata(unittest.TestCase):
             self.assertEqual(len(inventory['outputs']), FAMILIES[family][3])
             expected.update((entry['path'], entry) for entry in inventory['outputs'])
             components.update((entry['path'], FAMILIES[family][2]) for entry in inventory['outputs'])
-        self.assertEqual(len(expected), 6605)
+        self.assertEqual(len(expected), 8944)
         self.assertEqual(set(native), set(expected), 'the unchanged producer namespace differs from the authored family')
         project = self.configure(complete=True)
         for component in (None, 'core', 'system', 'cli_python_common', 'cli', 'unrelated'):
@@ -323,7 +323,7 @@ class ResourceMetadata(unittest.TestCase):
                     plan = project.build / 'guest-image/declarations.json'
                     completed = self.stage(destination, 'completed')
                     receipt = envelope.complete(completed, plan, 'a' * 32)
-                    self.assertEqual(receipt['entry_count'], 6605)
+                    self.assertEqual(receipt['entry_count'], 8944)
                     for flag in envelope.contract.FALSE_QUALIFICATIONS:
                         self.assertIs(receipt[flag], False)
                     for kind in ('extra', 'bytes', 'link'):
@@ -347,7 +347,7 @@ class ResourceMetadata(unittest.TestCase):
     def test_vim_caller_component_and_disabled_family_selection(self):
         alternate = self.configure(families=('vim',), vim_component='caller_component')
         destination = self.fixture.install(alternate, 'caller_component')
-        self.assertEqual(len(self.fixture.catalog(destination, 'caller_component', installed=True)), 2017)
+        self.assertEqual(len(self.fixture.catalog(destination, 'caller_component', installed=True)), 4283)
         self.assertFalse((destination / 'share/darling/guest-metadata/cli.json').exists())
         no_exec = self.configure(families=('libc-locales', 'file-magic', 'curl-manuals'), no_executables=True)
         destination = self.fixture.install(no_exec)
@@ -361,15 +361,15 @@ class ResourceMetadata(unittest.TestCase):
     def test_explicit_script_policy_is_independent_of_native_permissions(self):
         project = self.configure(families=('groff-static', 'zsh-shared'))
         script = project.source / 'src/external/groff/gen/usr/bin/nroff'
-        function = project.source / 'src/external/zsh/gen/install-this/usr/share/zsh/5.7.1/functions/_sudo'
+        function = project.source / 'src/external/zsh/gen/install-this/usr/share/zsh/5.9/functions/_sudo'
         script.chmod(0o600)
         function.chmod(0o700)
         destination = self.fixture.install(project)
         records = self.records(destination)
         self.assertEqual(records['usr/bin/nroff']['mode'], '0755')
-        self.assertEqual(stat.S_IMODE((destination / 'libexec/darling/usr/bin/nroff').stat().st_mode), 0o600)
-        self.assertEqual(records['usr/share/zsh/5.7.1/functions/_sudo']['mode'], '0644')
-        self.assertEqual(stat.S_IMODE((destination / 'libexec/darling/usr/share/zsh/5.7.1/functions/_sudo').stat().st_mode), 0o644)
+        self.assertEqual(stat.S_IMODE((destination / 'libexec/darling/usr/bin/nroff').stat().st_mode), 0o755)
+        self.assertEqual(records['usr/share/zsh/5.9/functions/_sudo']['mode'], '0644')
+        self.assertEqual(stat.S_IMODE((destination / 'libexec/darling/usr/share/zsh/5.9/functions/_sudo').stat().st_mode), 0o644)
         actual_scripts = {name for name, entry in records.items() if entry['type'] == 'file' and entry['mode'] == '0755'}
         self.assertEqual(actual_scripts, EXECUTABLES)
 
@@ -545,7 +545,7 @@ class ResourceMetadata(unittest.TestCase):
                 self.assertFalse((directory / project.prefix.relative_to('/') / 'libexec/darling/usr/share/vim').exists())
                 # The selected core family must not read broken Vim inputs.
                 destination = self.fixture.install(project, 'core')
-                self.assertEqual(len(self.records(destination)), len(ALL_PARENTS) + 1683)
+                self.assertEqual(len(self.records(destination)), len(ALL_PARENTS) + 1686)
         item.write_bytes(original)
 
     def test_changed_inventory_or_verifier_refuses_selected_install(self):
