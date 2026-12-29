@@ -82,8 +82,10 @@ These fixture replies describe only the fixed ordinary service job.
 
 The checker rejects reuse of an active owner, disconnects during a fresh start,
 waits for cleanup and retries on the same prefix. Require distinct systemd
-invocations and fresh owner and server PIDs. Only the matching completed
-start job and active service count as success. Both completed starts repeat
+invocations and fresh owner and server PIDs. During the matching start
+job the requester pins the main process and records the invocation ID.
+Completion requires the same live child of PID 1 with ordinary IDs, an
+unchanged invocation, an active running unit and no queued job. Both completed starts repeat
 the guest command and isolation check. Preparation and check remain active.
 Each normal stop requires both PIDs to disappear and an inactive unit
 with a successful result. The unit uses `KillMode=mixed` for forced cleanup of remaining

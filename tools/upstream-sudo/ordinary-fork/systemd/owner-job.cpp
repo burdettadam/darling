@@ -4,6 +4,7 @@
 #include <systemd/sd-bus.h>
 #include <systemd/sd-event.h>
 #include "owner-request.hpp"
+#include <sys/syscall.h>
 #include <memory>
 #include <cstring>
 
@@ -94,20 +95,88 @@ struct Owner {
         return reply;
     }
 
-    Message property(const char* object, const char* name, const char* type) {
+    Message property(const char* object, const char* name, const char* type,
+                     const char* interface = "org.freedesktop.systemd1.Unit") {
         auto reply = call(object, "org.freedesktop.DBus.Properties", "Get", "ss",
-            "org.freedesktop.systemd1.Unit", name);
+            interface, name);
         if (reply && sd_bus_message_enter_container(reply.get(), 'v', type) <= 0) reply.reset();
         return reply;
     }
 
-    bool state(const char* object, const char* value) {
-        auto reply = property(object, "ActiveState", "s");
+    bool state(const char* object, const char* value, const char* name = "ActiveState") {
+        auto reply = property(object, name, "s");
         const char* actual;
         return reply && sd_bus_message_read(reply.get(), "s", &actual) > 0 && !strcmp(actual, value);
     }
 
-    bool runJob() {
+    // Bind the ready indication to the invocation observed during that job.
+    sd_id128_t invocation{};
+    uint32_t pid = 0;
+    DarlingServer::FD process;
+
+    bool readInvocation(const char* object, sd_id128_t& id) {
+        auto reply = property(object, "InvocationID", "ay");
+        const void* bytes;
+        size_t size;
+        if (!reply || sd_bus_message_read_array(reply.get(), 'y', &bytes, &size) <= 0 ||
+            size != sizeof(id)) return false;
+        memcpy(&id, bytes, size);
+        return !sd_id128_is_null(id);
+    }
+
+    bool mainPid(const char* object, uint32_t& value) {
+        auto reply = property(object, "MainPID", "u", "org.freedesktop.systemd1.Service");
+        return reply && sd_bus_message_read(reply.get(), "u", &value) > 0;
+    }
+
+    bool jobMatches(const char* object, const char* wanted) {
+        auto job = property(object, "Job", "(uo)");
+        const char* path;
+        uint32_t number;
+        return job && sd_bus_message_read(job.get(), "(uo)", &number, &path) > 0 &&
+            (wanted ? number && !strcmp(path, wanted) : !number);
+    }
+
+    bool liveOwner() const {
+        using namespace DarlingServer;
+        NativePidfd::Info info{};
+        int current;
+        return !NativePidfd::readInfo(process.fd(), NativePidfd::pidMask | NativePidfd::credsMask, info)
+            && !NativePidfd::processId(info, current, 1)
+            && !NativePidfd::checkOrdinaryIds(info, pid, 1000, 1000)
+            && !processLifetimeStatus(process.fd());
+    }
+
+    bool pinOwner(const char* object) {
+        // MainPID is still zero during ExecStartPre. Keep processing client
+        // cancellation and JobRemoved while waiting for PID 1 to spawn it.
+        while (!done && !client.lost && Clock::now() < deadline) {
+            if (!mainPid(object, pid)) return false;
+            if (pid) {
+                if (pid <= 1 || pid > INT_MAX) return false;
+                process = DarlingServer::FD(static_cast<int>(syscall(SYS_pidfd_open, pid, 0)));
+                // PID 1 can publish MainPID before the child finishes User=/Group=.
+                // Pin its lifetime here. Require all ordinary IDs at readiness.
+                int child;
+                return process.fd() >= 0 && readInvocation(object, invocation) &&
+                    jobMatches(object, expected) &&
+                    !DarlingServer::NativePidfd::query(process.fd(), child, 1) &&
+                    child == static_cast<int>(pid) && !DarlingServer::processLifetimeStatus(process.fd());
+            }
+            if (sd_event_run(event, 50000) < 0) return false;
+        }
+        return false;
+    }
+
+    bool ready(const char* object) {
+        sd_id128_t current{};
+        uint32_t main;
+        return state(object, "active") && state(object, "running", "SubState") &&
+            mainPid(object, main) && main == pid && readInvocation(object, current) &&
+            sd_id128_equal(invocation, current) && jobMatches(object, nullptr) && liveOwner();
+    }
+
+    bool runJob(const char* object) {
         for (auto& entry : early) entry = {};
         done = 0;
         collecting = true;
@@ -117,6 +186,7 @@ struct Owner {
         if (ok && !stopping) {
             ok = client.notify(Trial::pending);
             deadline = Clock::now() + 180s;
+            if (ok) ok = pinOwner(object);
         }
         if (ok) {
             for (auto& entry : early) {
@@ -151,7 +221,7 @@ struct Owner {
             return client.notify(Trial::busy) && client.reap() == 3 ? 3 : 1;
         if (!state(object, "inactive") || !client.dispatchable()) return 1;
 
-        if (runJob() && state(object, "active") && client.notify(Trial::complete) &&
+        if (runJob(object) && ready(object) && client.notify(Trial::complete) &&
             client.reap() == 0) return 0;
 
         // A lost StartUnit reply does not prove PID 1 rejected the request.
@@ -159,7 +229,7 @@ struct Owner {
         client.detach();
         stopping = true;
         deadline = Clock::now() + 45s;
-        return runJob() && state(object, "inactive") && client.reap() == 2 ? 2 : 1;
+        return runJob(object) && state(object, "inactive") && client.reap() == 2 ? 2 : 1;
     }
 };
 }
