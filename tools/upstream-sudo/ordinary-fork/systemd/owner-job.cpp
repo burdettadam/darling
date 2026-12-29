@@ -3,7 +3,7 @@
 // service exclusively. No guest-supplied unit, command, identity or arguments.
 #include <systemd/sd-bus.h>
 #include <systemd/sd-event.h>
-#include <poll.h>
+#include "owner-request.hpp"
 #include <sys/stat.h>
 #include <unistd.h>
 #include <stdint.h>
@@ -23,7 +23,7 @@ struct job {
 
 static int removed(sd_bus_message *message, void *data, sd_bus_error *error) {
     (void)error;
-    struct job *job = data;
+    auto *job = static_cast<struct job *>(data);
     const char *path, *name, *result;
     uint32_t id;
     if (sd_bus_message_read(message, "uoss", &id, &path, &name, &result) > 0 &&
@@ -36,11 +36,6 @@ static int disconnected(sd_event_source *source, int fd, uint32_t events, void *
     (void)source; (void)fd; (void)events;
     *(int *)data = 1;
     return 0;
-}
-
-static int connected(void) {
-    struct pollfd client = { .fd = STDIN_FILENO, .events = POLLIN };
-    return poll(&client, 1, 0) == 0;
 }
 
 static int submit(struct job *job, const char *method, const char *mode) {
@@ -65,7 +60,7 @@ static int await(struct job *job, const int *cancel, unsigned seconds) {
         if (sd_event_now(job->event, CLOCK_MONOTONIC, &now) < 0 || now >= deadline ||
             sd_event_run(job->event, deadline - now) <= 0) return 0;
     }
-    return job->done == 1 && (!cancel || (!*cancel && connected()));
+    return job->done == 1 && (!cancel || !*cancel);
 }
 
 static int state(sd_bus *bus, const char *object, const char *expected) {
@@ -77,15 +72,18 @@ static int state(sd_bus *bus, const char *object, const char *expected) {
     return ok;
 }
 
-int main(void) {
-    struct job job = {0};
+int main(int argc, char **argv) {
+    if (argc == 2 && !strcmp(argv[1], "request")) return Trial::client();
+    if (argc != 1) return 1;
+    Trial::Requester client;
+    struct job job{};
     sd_bus_message *loaded = NULL, *queued = NULL;
-    sd_event_source *watch = NULL;
+    sd_event_source *watch = NULL, *process = NULL;
     const char *object, *pending_path;
     uint32_t pending;
     struct stat st;
     int cancel = 0, status = 1;
-    if (fstat(STDIN_FILENO, &st) || !S_ISFIFO(st.st_mode) || !connected() ||
+    if (fstat(STDIN_FILENO, &st) || !S_ISFIFO(st.st_mode) || Trial::cancelled() || !client.begin() ||
         sd_event_new(&job.event) < 0 || sd_bus_new(&job.bus) < 0 ||
         sd_bus_set_address(job.bus, "unix:path=/run/systemd/private") < 0 ||
         sd_bus_set_method_call_timeout(job.bus, 3000000) < 0 ||
@@ -98,24 +96,30 @@ int main(void) {
             "Job", NULL, &queued, "(uo)") < 0 ||
         sd_bus_message_read(queued, "(uo)", &pending, &pending_path) <= 0) goto out;
     if (pending || state(job.bus, object, "active")) {
-        status = 3;
+        if (client.notify(Trial::busy) && client.reap() == 3) status = 3;
         goto out;
     }
     if (!state(job.bus, object, "inactive") ||
-        sd_event_add_io(job.event, &watch, STDIN_FILENO, EPOLLIN, disconnected, &cancel) < 0 ||
-        !connected()) goto out;
+        sd_event_add_io(job.event, &watch, client.request.channel(), EPOLLIN | EPOLLRDHUP,
+            disconnected, &cancel) < 0 ||
+        sd_event_add_io(job.event, &process, client.request.process(), EPOLLIN,
+            disconnected, &cancel) < 0 ||
+        !client.dispatchable()) goto out;
 
     // A lost StartUnit reply does not prove PID 1 rejected the request.
     // Only this disposable fixture has exclusive authority over the unit.
-    if (submit(&job, "StartUnit", "fail") && await(&job, &cancel, 180) &&
-        state(job.bus, object, "active") && connected()) {
+    if (submit(&job, "StartUnit", "fail") && client.notify(Trial::pending) &&
+        await(&job, &cancel, 180) &&
+        state(job.bus, object, "active") && client.notify(Trial::complete) && client.reap() == 0) {
         status = 0;
     } else {
         watch = sd_event_source_unref(watch);
+        process = sd_event_source_unref(process);
         if (submit(&job, "StopUnit", "replace") && await(&job, NULL, 45) &&
-            state(job.bus, object, "inactive") && cancel) status = 2;
+            state(job.bus, object, "inactive") && client.reap() == 2) status = 2;
     }
 out:
+    sd_event_source_unref(process);
     sd_event_source_unref(watch);
     sd_bus_message_unref(queued);
     sd_bus_message_unref(loaded);

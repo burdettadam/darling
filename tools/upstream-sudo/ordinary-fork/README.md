@@ -59,13 +59,28 @@ After `READY=1`, systemd runs `ExecStartPost` in a distinct mount namespace.
 That client must be refused even with identical read-only binds. Require
 the owner unit to reach `active/running`. Run `sh verify-owner.sh` from
 the outer VM check as the only controller of this unit. In the image,
-stage the script as `/trial/verify-owner.sh`, build `systemd/owner-job.c`
-with `cc -std=gnu11 -O2 owner-job.c -lsystemd -o owner-job` and install
-the binary at `/trial/owner-job` (0755). Create a root-only FIFO in the
-image at `/trial/request` (0600). Keep all three root-owned.
+stage the script as `/trial/verify-owner.sh`, the binary below as
+`/trial/owner-job` (0755) and util-linux `/usr/bin/setpriv` with its
+runtime libraries. Create a root-only FIFO at `/trial/request` (0600).
+Keep the directory and these files root-owned. Build from the repository
+root with libsystemd development headers and the pinned server checkout.
 
-The VM checker uses PID 1's private socket for the fixed ordinary unit.
-It rejects reuse of an active owner, disconnects during a fresh start,
+```sh
+server=src/external/darlingserver
+c++ -std=gnu++17 -O2 -ffunction-sections -Wl,--gc-sections \
+    -I"$server/internal-include" -I"$server/include" \
+    tools/upstream-sudo/ordinary-fork/systemd/owner-job.cpp \
+    "$server/src/utility.cpp" -lsystemd -o owner-job
+```
+
+The VM checker starts a direct ordinary child using setpriv before opening
+PID 1's private socket. Only this child reads the FIFO for cancellation.
+The supervisor transport pins the connecting process and socket under
+`/trial` and checks the UID, GID and single marker. The client allows four
+seconds for dispatch and waits separately for completion without resending.
+These fixture replies describe only the fixed ordinary service job.
+
+The checker rejects reuse of an active owner, disconnects during a fresh start,
 waits for cleanup and retries on the same prefix. Require distinct systemd
 invocations and fresh owner and server PIDs. Only the matching completed
 start job and active service count as success. Both completed starts repeat
