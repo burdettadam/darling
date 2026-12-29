@@ -6,8 +6,9 @@ Use [systemd](systemd/) only in a fresh, disposable, networkless Linux VM.
 Stage the standard NonRoot CLI and verified upstream payload in the VM
 image with all set-ID bits cleared. Keep the installed files root-owned.
 Check that both LaunchDaemons directories contain only regular plists
-without group or world write access and compare `private/etc/sudo.conf`
-with the staged configuration before boot.
+without group or world write access. Before boot compare `sudo.conf`,
+`sudoers`, `sudoers.dist` and `pam.d/sudo` in the image's `private/etc`
+with their staged counterparts.
 
 Use account `ordinary` (UID 1000) and group `darling` (GID 1000).
 Copy `ordinary@.service` and its instance drop-in directory to
@@ -21,11 +22,13 @@ Start `ordinary@check.service` once. Require successful completion of
 both units and a zero exit status from the check.
 
 The preparation unit creates a stopped prefix. The check unit sees the
-original daemon definitions, configuration and plugin directory through read-only binds.
+original daemon definitions, policy, PAM files and plugins through read-only binds.
 This preserves ownership across the NonRoot copy without changing
 launchctl's checks. The guest must start shellspawn and refuse unchanged
-sudo with the exact non-setuid diagnostic. The same guest runs visudo
-and checks the installed plugin interfaces at ordinary IDs. This does not qualify the
+sudo with the exact non-setuid diagnostic. At ordinary IDs visudo must
+parse the distribution copy and report permission denied for the installed
+policy. The probe checks plugin interfaces and opens and closes the PAM
+service without dispatching a facility or accepting prompts. This does not qualify the
 protected supervisor, authentication or privileged execution.
 
 ## Managed fork profiles

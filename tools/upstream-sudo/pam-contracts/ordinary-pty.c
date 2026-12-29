@@ -143,6 +143,8 @@ int main(int argc, char **argv)
 {
     if (getuid() != 1000 || geteuid() != 1000 || getgid() != 1000 || getegid() != 1000)
         return 10;
+    if (argc == 2 && !strcmp(argv[1], "system-policy"))
+        return check_pam_service();
     if (argc == 2 && (!strcmp(argv[1], "dependencies") || !strcmp(argv[1], "system-bundles"))) {
         const bool system_layout = !strcmp(argv[1], "system-bundles");
         const char *policy = system_layout ? "/usr/libexec/sudo/sudoers.so" : "/opt/sudo-upstream/libexec/sudo/sudoers.so";
