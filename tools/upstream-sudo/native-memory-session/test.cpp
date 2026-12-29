@@ -377,7 +377,8 @@ int main(int argc, char** argv) {
         reap(requester);
         requester = -1;
     };
-    auto begin = [&](bool foreignSender = false) {
+    enum class Intake { Normal, ForeignSender, Discard };
+    auto begin = [&](Intake mode = Intake::Normal) {
         assert(requester == -1 && !requestChannel);
         FD endpoint(socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0));
         sockaddr_un name{};
@@ -397,7 +398,7 @@ int main(int argc, char** argv) {
             FD client(socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0));
             assert(!connect(client.fd(), address, length));
             assert(receiveValue<char>(client.fd()) == '?');
-            if (foreignSender) {
+            if (mode == Intake::ForeignSender) {
                 // A child process with the same ordinary IDs can inherit
                 // the socket. It is not the pinned connector.
                 const pid_t sender = fork();
@@ -435,18 +436,32 @@ int main(int argc, char** argv) {
         sendValue(requestChannel.fd(), '?');
         pollfd ready{requestChannel.fd(), POLLIN, 0};
         assert(poll(&ready, 1, 2000) == 1 && ready.revents == POLLIN);
-        if (foreignSender) {
+        if (mode == Intake::ForeignSender) {
             assert(pending.begin(request) == -EPROTO && !pending.hasInputs());
             assert(pending.begin(request) == -EALREADY && !pending.hasInputs());
             return;
         }
         auto duplicate = request;
-        assert(!pending.begin(std::move(request)));
+        ExternalSupervisor::LaunchAuthority::StartIntent intent(pending);
+        assert(intent.begin() == -ENODATA);
+        assert(!intent.receive(request) && !pending.hasInputs());
+        assert(intent.request().retainedAt() == request.retainedAt());
+        assert(intent.receive(duplicate) == -EBUSY);
+        if (mode == Intake::Discard) {
+            intent.discard();
+            assert(intent.begin() == -ENODATA && !pending.hasInputs());
+            assert(intent.receive(duplicate) == -EALREADY && !pending.hasInputs());
+            return;
+        }
+        assert(!intent.begin());
+        assert(intent.begin() == -ENODATA);
         ExternalSupervisor::LaunchAuthority replay(alias(watched), selection(1001, 1001));
         assert(replay.begin(duplicate) == -EALREADY && !replay.hasInputs());
     };
     if (!strcmp(testCase, "cancel")) {
-        begin(true);
+        begin(Intake::ForeignSender);
+        finishRequest();
+        begin(Intake::Discard);
         finishRequest();
     }
     begin();
