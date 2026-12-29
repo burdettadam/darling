@@ -17,15 +17,16 @@ unset_rootless_pos = source.index('unsetenv("DARLING_ROOTLESS");')
 select_prefix_pos = source.index("darlingSelectPrefix(")
 if not (relaunch_pos < unset_nonroot_pos < select_prefix_pos and relaunch_pos < unset_rootless_pos < select_prefix_pos):
     raise SystemExit("DARLING_NONROOT/DARLING_ROOTLESS must remain set across relaunchUnderMuvm and be unset before darlingSelectPrefix")
-start = source.index("\t// If prefix's init is not running, start it up")
-end = source.index("\n\t// A container belongs to the mode that started it", start)
+start = source.index("static const char initExitedMessage[]")
+end = source.index("\nint main(", start)
 branch = source[start:end]
+if "if (pidInit == 0 && startLocalServer(socketPath, &pidInit))" not in source[end:]:
+    raise SystemExit("only a stopped prefix may start a local server")
 for required in (
-    "if (pidInit == 0)",
     "launcherFindPrefixServer(",
     "unlink(socketPath)",
     "setupWorkdir()",
-    "spawnInitProcess(&serverHandle)",
+    "spawnServerAttempt(&serverHandle, &status)",
     "putInitPid(pidInit)",
 ):
     if required not in branch:
@@ -36,6 +37,8 @@ header = r"""
 #include <fcntl.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <sysexits.h>
+#include <sys/wait.h>
 #include <sys/types.h>
 #include <unistd.h>
 #define INSTALL_PREFIX "/opt/darling"
@@ -64,7 +67,16 @@ static void useInvokingIds(void) {}
 static void restoreRootIds(void) {}
 int unlink(const char *path) { (void)path; ++unlinks; return 0; }
 static void setupWorkdir(void) { ++setups; }
-static pid_t spawnInitProcess(int *handle) { ++spawns; *handle = -1; return 8002; }
+static int unavailable, retries;
+static pid_t spawnServerAttempt(int *handle, int *status) {
+    ++spawns;
+    if (unavailable) { --unavailable; *status = EX_UNAVAILABLE << 8; return 0; }
+    *handle = -1;
+    return 8002;
+}
+#ifndef DARLING_PROTECTED_STARTUP
+static int chooseFsMode(void) { ++retries; return 1; }
+#endif
 static void putInitPid(pid_t pid) { (void)pid; ++pid_writes; }
 #include <errno.h>
 #include <stdlib.h>
@@ -80,10 +92,13 @@ static enum launcher_socket_wait launcherWaitForServerSocket(const char *path, p
 }
 static int server_exit_reports;
 static void reportServerExit(const char *when, int status) { (void)when; (void)status; ++server_exit_reports; }
-static int startup(pid_t pidInit) {
 """
 tail = r"""
-    return 0;
+static int startup(pid_t pidInit) {
+    pid_t ready = -1;
+    int rc = pidInit ? 0 : startLocalServer("/synthetic-prefix" SHELLSPAWN_SOCKPATH, &ready);
+    if (!pidInit && ready != (rc ? -1 : 8002)) abort();
+    return rc;
 }
 static int check(const char *label, int scan, pid_t live, int expected_rc, int expected_mutations) {
     orphan_result = 0;
@@ -119,6 +134,9 @@ int main(void) {
     failed += check("missing-or-invalid-pidfile/live-server", 1, 8001, 1, 0);
     failed += check("inspection-error", -1, 0, 1, 0);
     failed += check("verified-no-server", 0, 0, 0, 4);
+    orphan_result = -1;
+    unlinks = setups = spawns = pid_writes = 0;
+    failed += startup(0) != 1 || unlinks || setups || spawns || pid_writes;
     // a container whose darlingserver exited must not be started over
     int expected_rc = 1;
     scan_result = 0; detected_server = 0; orphan_result = 1;
@@ -133,6 +151,14 @@ int main(void) {
     failed += check_wait("socket-timed-out", LAUNCHER_SOCKET_TIMED_OUT, 0, "Timed out waiting for shellspawn");
     failed += check_wait("server-wait-failed", LAUNCHER_SOCKET_WAIT_FAILED, 0, "Cannot wait for darlingserver");
     failed += check_wait("socket-ready", LAUNCHER_SOCKET_READY, 0, NULL);
+    unavailable = 1;
+#ifdef DARLING_PROTECTED_STARTUP
+    failed += check("protected-terminal", 0, 0, 1, 3);
+    failed += retries != 0 || spawns != 1 || pid_writes != 0;
+#else
+    failed += check("ordinary-backend-retry", 0, 0, 0, 5);
+    failed += retries != 1 || spawns != 2 || pid_writes != 1;
+#endif
     return failed ? 1 : 0;
 }
 """
@@ -142,5 +168,6 @@ with tempfile.TemporaryDirectory(prefix="darling-missing-init-") as tmp:
     binary = pathlib.Path(tmp) / "missing-init-test"
     generated.write_text(code)
     if args.run:
-        subprocess.run(["cc", "-std=c11", "-Wall", "-Werror", str(generated), "-o", str(binary)], check=True)
-        raise SystemExit(subprocess.run([str(binary)]).returncode)
+        for flags in ([], ["-DDARLING_PROTECTED_STARTUP=1"]):
+            subprocess.run(["cc", "-std=c11", "-Wall", "-Werror", *flags, str(generated), "-o", str(binary)], check=True)
+            subprocess.run([str(binary)], check=True)

@@ -334,6 +334,112 @@ static void preparePrefixForStartup(bool initialized)
 #endif
 }
 
+static pid_t spawnServerAttempt(int* serverHandle, int* status);
+static void putInitPid(pid_t pidInit);
+
+static const char initExitedMessage[] = "Container init exited before shellspawn started. Run 'darling shutdown' before retrying.";
+
+// Own all local launch attempts through shellspawn readiness. Joining an
+// existing server and dispatching a guest command never call this path.
+static int startLocalServer(const char* socketPath, pid_t* readyServer)
+{
+	pid_t liveServer = 0;
+	int scan = launcherFindPrefixServer("/proc", prefix, g_originalUid,
+		g_serverPath, &liveServer);
+	if (scan < 0)
+	{
+		fprintf(stderr, "Cannot inspect existing Darling servers; refusing to reinitialize %s.\n", prefix);
+		return 1;
+	}
+	if (scan > 0)
+	{
+		fprintf(stderr,
+			"darlingserver %d is still running for %s but its .init.pid is missing or invalid; refusing to start a second server.\n"
+			"If another Darling is starting this prefix, retry shortly; otherwise stop darlingserver %d before retrying.\n",
+			(int)liveServer, prefix, (int)liveServer);
+		return 1;
+	}
+
+	// A container left behind by a darlingserver that exited owns the
+	// prefix's sockets; starting another one would take them over.
+	pid_t orphanedInit = 0;
+	useInvokingIds();
+	scan = launcherFindOrphanedInit("/proc", prefix, g_originalUid,
+		g_mldrPath, &orphanedInit);
+	restoreRootIds();
+	if (scan < 0)
+		return 1;
+	if (scan > 0)
+	{
+		fprintf(stderr,
+			"launchd %d is still running for %s but its darlingserver has exited.\n"
+			"Run 'darling shutdown' to stop it before starting the container again.\n",
+			(int)orphanedInit, prefix);
+		return 1;
+	}
+
+	// A stale socket in the user's prefix; remove it as the user, so that a
+	// prefix path changed under us cannot make root remove anything else.
+	useInvokingIds();
+	unlink(socketPath);
+	restoreRootIds();
+
+	setupWorkdir();
+	int serverHandle = -1, status;
+	pid_t pidInit;
+	for (;;)
+	{
+		pidInit = spawnServerAttempt(&serverHandle, &status);
+		if (pidInit > 0)
+			break;
+		if (pidInit < 0)
+			return 1;
+		// A protected installation has a fixed filesystem contract. Failure
+		// cannot authorize writing a different backend into its prefix.
+#ifndef DARLING_PROTECTED_STARTUP
+		if (WIFEXITED(status) && WEXITSTATUS(status) == EX_UNAVAILABLE && chooseFsMode())
+			continue;
+#endif
+		reportServerExit("while setting up the prefix", status);
+		return 1;
+	}
+	// Publish the server for concurrent-start and shutdown detection.
+	// Only the socket wait below establishes readiness for dispatch.
+	putInitPid(pidInit);
+
+	// Look for shellspawn's socket with the user's ids (access() checks the real uid, 0); nothing
+	// in the container can run without the server, so its exit ends the wait.
+	int serverStatus;
+	useInvokingIds();
+	enum launcher_socket_wait waited = launcherWaitForServerSocket(socketPath, pidInit, serverHandle,
+		60 * 1000, &serverStatus, g_mode == LAUNCHER_MODE_NONROOT);
+	int waitError = errno;
+	if (serverHandle >= 0)
+		close(serverHandle);
+	restoreRootIds();
+
+	if (waited == LAUNCHER_SOCKET_SERVER_EXITED)
+	{
+		reportServerExit("before shellspawn started in the container", serverStatus);
+		fprintf(stderr, "A launchd of this container may still be running; run 'darling shutdown' before trying again.\n");
+		return 1;
+	}
+	if (waited == LAUNCHER_SOCKET_WAIT_FAILED)
+	{
+		fprintf(stderr, "Cannot wait for darlingserver: %s\n", strerror(waitError));
+		return 1;
+	}
+	if (waited != LAUNCHER_SOCKET_READY)
+	{
+		fprintf(stderr, "%s\n", waited == LAUNCHER_SOCKET_INIT_EXITED
+			? initExitedMessage
+			: "Timed out waiting for shellspawn in container");
+		return 1;
+	}
+	*readyServer = pidInit;
+	return 0;
+}
+
 int main(int argc, char ** argv)
 {
 	pid_t pidInit;
@@ -670,86 +776,10 @@ int main(int argc, char ** argv)
 		return stopped && snapshotComplete ? 0 : 1;
 	}
 
-	// If prefix's init is not running, start it up
-	static const char initExitedMessage[] = "Container init exited before shellspawn started. Run 'darling shutdown' before retrying.";
 	char socketPath[4096 + sizeof(SHELLSPAWN_SOCKPATH)];
 	snprintf(socketPath, sizeof(socketPath), "%s" SHELLSPAWN_SOCKPATH, prefix);
-	if (pidInit == 0)
-	{
-		pid_t liveServer = 0;
-		int scan = launcherFindPrefixServer("/proc", prefix, g_originalUid,
-			g_serverPath, &liveServer);
-		if (scan < 0)
-		{
-			fprintf(stderr, "Cannot inspect existing Darling servers; refusing to reinitialize %s.\n", prefix);
-			return 1;
-		}
-		if (scan > 0)
-		{
-			fprintf(stderr,
-				"darlingserver %d is still running for %s but its .init.pid is missing or invalid; refusing to start a second server.\n"
-				"If another Darling is starting this prefix, retry shortly; otherwise stop darlingserver %d before retrying.\n",
-				(int)liveServer, prefix, (int)liveServer);
-			return 1;
-		}
-
-		// A container left behind by a darlingserver that exited owns the
-		// prefix's sockets; starting another one would take them over.
-		pid_t orphanedInit = 0;
-		useInvokingIds();
-		scan = launcherFindOrphanedInit("/proc", prefix, g_originalUid,
-			g_mldrPath, &orphanedInit);
-		restoreRootIds();
-		if (scan > 0)
-		{
-			fprintf(stderr,
-				"launchd %d is still running for %s but its darlingserver has exited.\n"
-				"Run 'darling shutdown' to stop it before starting the container again.\n",
-				(int)orphanedInit, prefix);
-			return 1;
-		}
-
-		// A stale socket in the user's prefix; remove it as the user, so that a
-		// prefix path changed under us cannot make root remove anything else.
-		useInvokingIds();
-		unlink(socketPath);
-		restoreRootIds();
-		
-		setupWorkdir();
-		int serverHandle;
-		pidInit = spawnInitProcess(&serverHandle);
-		putInitPid(pidInit);
-		
-		// Look for shellspawn's socket with the user's ids (access() checks the real uid, 0); nothing
-		// in the container can run without the server, so its exit ends the wait.
-		int serverStatus;
-		useInvokingIds();
-		enum launcher_socket_wait waited = launcherWaitForServerSocket(socketPath, pidInit, serverHandle,
-			60 * 1000, &serverStatus, g_mode == LAUNCHER_MODE_NONROOT);
-		int waitError = errno;
-		if (serverHandle >= 0)
-			close(serverHandle);
-		restoreRootIds();
-
-		if (waited == LAUNCHER_SOCKET_SERVER_EXITED)
-		{
-			reportServerExit("before shellspawn started in the container", serverStatus);
-			fprintf(stderr, "A launchd of this container may still be running; run 'darling shutdown' before trying again.\n");
-			return 1;
-		}
-		if (waited == LAUNCHER_SOCKET_WAIT_FAILED)
-		{
-			fprintf(stderr, "Cannot wait for darlingserver: %s\n", strerror(waitError));
-			return 1;
-		}
-		if (waited != LAUNCHER_SOCKET_READY)
-		{
-			fprintf(stderr, "%s\n", waited == LAUNCHER_SOCKET_INIT_EXITED
-				? initExitedMessage
-				: "Timed out waiting for shellspawn in container");
-			return 1;
-		}
-	}
+	if (pidInit == 0 && startLocalServer(socketPath, &pidInit))
+		return 1;
 
 	// A container belongs to the mode that started it. Talking to the shellspawn of one started in
 	// another mode would give a shell with the wrong ids and mounts, so refuse and ask to stop it.
@@ -1846,7 +1876,48 @@ static bool enterRootlessNamespaces(void)
 	return true;
 }
 
-pid_t spawnInitProcess(int* serverHandle)
+// The server child owns only the write end of the readiness pipe.
+static _Noreturn void execServer(int writer)
+{
+	char uid_str[21];
+	char gid_str[21];
+	char pipefd_str[21];
+
+	snprintf(uid_str, sizeof(uid_str), "%d", g_originalUid);
+	snprintf(gid_str, sizeof(gid_str), "%d", g_originalGid);
+	snprintf(pipefd_str, sizeof(pipefd_str), "%d", writer);
+
+	if (g_mode == LAUNCHER_MODE_ROOTLESS && !enterRootlessNamespaces())
+		_exit(1);
+
+	// An unprivileged launcher may run from anywhere; darlingserver is told where the system image is.
+	// (A privileged launcher never passes this: darlingserver ignores it for root.)
+	if (!privilegedMode() && strcmp(g_libexecPath, INSTALL_PREFIX "/libexec/darling") != 0)
+		setenv("DARLING_LIBEXEC_PATH", g_libexecPath, 1);
+
+	// This exec runs darlingserver as full root. When another user started
+	// us setuid, the kernel marked our own exec secure (AT_SECURE) and the C
+	// library ignored the dangerous loader variables, but darlingserver's
+	// exec is not marked secure. So it gets only the variables it needs, and
+	// a fixed PATH, so that the helpers it runs as root, such as
+	// fuse-overlayfs, never come from the user's directories.
+	char* const serverArgv[] = { "darlingserver", prefix, uid_str, gid_str, pipefd_str, g_fixPermissions ? "1" : "0", NULL };
+	char** serverEnv = launcherServerEnvironment(environ, getauxval(AT_SECURE) != 0);
+	if (!serverEnv)
+	{
+		fprintf(stderr, "Cannot set up the environment for darlingserver\n");
+		_exit(1);
+	}
+
+	execve(g_serverPath, serverArgv, serverEnv);
+
+	fprintf(stderr, "Failed to start darlingserver\n");
+	_exit(1);
+}
+
+// One waitable child per attempt. A zero result means that the child was
+// reaped and its status is available. Only a ready server transfers a handle.
+static pid_t spawnServerAttempt(int* serverHandle, int* status)
 {
 	pid_t pid;
 	int pipefd[2];
@@ -1854,7 +1925,7 @@ pid_t spawnInitProcess(int* serverHandle)
 	if (pipe(pipefd) == -1)
 	{
 		fprintf(stderr, "Cannot create a pipe for synchronization: %s\n", strerror(errno));
-		exit(1);
+		return -1;
 	}
 
 	// The SysV IPC namespace stays shared with the host: native X11 clients in
@@ -1865,7 +1936,7 @@ pid_t spawnInitProcess(int* serverHandle)
 	if (privilegedMode() && unshare(CLONE_NEWUTS) != 0)
 	{
 		fprintf(stderr, "Cannot unshare the UTS namespace to create darling-init: %s\n", strerror(errno));
-		exit(1);
+		goto failed;
 	}
 
 	pid = launcherForkServer();
@@ -1873,109 +1944,39 @@ pid_t spawnInitProcess(int* serverHandle)
 	if (pid < 0)
 	{
 		fprintf(stderr, "Cannot start darling-init: %s\n", strerror(errno));
-		exit(1);
+		goto failed;
 	}
 
 	if (pid == 0)
 	{
-		// The child
-
-		char uid_str[21];
-		char gid_str[21];
-		char pipefd_str[21];
-
-		snprintf(uid_str, sizeof(uid_str), "%d", g_originalUid);
-		snprintf(gid_str, sizeof(gid_str), "%d", g_originalGid);
-		snprintf(pipefd_str, sizeof(pipefd_str), "%d", pipefd[1]);
-
 		close(pipefd[0]);
-
-		if (g_mode == LAUNCHER_MODE_ROOTLESS && !enterRootlessNamespaces())
-			exit(1);
-
-		// An unprivileged launcher may run from anywhere; darlingserver is told where the system image is.
-		// (A privileged launcher never passes this: darlingserver ignores it for root.)
-		if (!privilegedMode() && strcmp(g_libexecPath, INSTALL_PREFIX "/libexec/darling") != 0)
-			setenv("DARLING_LIBEXEC_PATH", g_libexecPath, 1);
-
-		// This exec runs darlingserver as full root. When another user started
-		// us setuid, the kernel marked our own exec secure (AT_SECURE) and the C
-		// library ignored the dangerous loader variables, but darlingserver's
-		// exec is not marked secure. So it gets only the variables it needs, and
-		// a fixed PATH, so that the helpers it runs as root, such as
-		// fuse-overlayfs, never come from the user's directories.
-		char* const serverArgv[] = { "darlingserver", prefix, uid_str, gid_str, pipefd_str, g_fixPermissions ? "1" : "0", NULL };
-		char** serverEnv = launcherServerEnvironment(environ, getauxval(AT_SECURE) != 0);
-		if (!serverEnv)
-		{
-			fprintf(stderr, "Cannot set up the environment for darlingserver\n");
-			exit(1);
-		}
-
-		execve(g_serverPath, serverArgv, serverEnv);
-
-		fprintf(stderr, "Failed to start darlingserver\n");
-		exit(1);
+		execServer(pipefd[1]);
 	}
 
 	// Supervised starts report prefix readiness only after enrollment.
 	// Keep observing the direct child until shellspawn is ready.
 	int handle = launcherOpenProcessHandle(pid);
 	close(pipefd[1]);
-	int status;
-	int got = launcherWaitForServerReady(pipefd[0], pid, handle, 5000, &status);
+	int got = launcherWaitForServerReady(pipefd[0], pid, handle, 5000, status);
 	int waitError = errno;
 	close(pipefd[0]);
 
 	if (got != 1)
 	{
+		if (got < 0)
+			fprintf(stderr, "Cannot wait for darlingserver: %s\n", strerror(waitError));
 		if (handle >= 0)
 			close(handle);
-		// The server exits with EX_UNAVAILABLE if it cannot assemble the prefix in the selected filesystem mode
-		if (got < 0)
-		{
-			fprintf(stderr, "Cannot wait for darlingserver: %s\n", strerror(waitError));
-			exit(1);
-		}
-		if (WIFEXITED(status) && WEXITSTATUS(status) == EX_UNAVAILABLE && chooseFsMode())
-			return spawnInitProcess(serverHandle);
-		reportServerExit("while setting up the prefix", status);
-		exit(1);
+		errno = waitError;
+		return got;
 	}
 	*serverHandle = handle;
-
-	/*
-	snprintf(idmap, sizeof(idmap), "/proc/%d/uid_map", pid);
-
-	file = fopen(idmap, "w");
-	if (file != NULL)
-	{
-		fprintf(file, "0 %d 1\n", g_originalUid); // all users map to our user on the outside
-		fclose(file);
-	}
-	else
-	{
-		fprintf(stderr, "Cannot set uid_map for the init process: %s\n", strerror(errno));
-	}
-
-	snprintf(idmap, sizeof(idmap), "/proc/%d/gid_map", pid);
-
-	file = fopen(idmap, "w");
-	if (file != NULL)
-	{
-		fprintf(file, "0 %d 1\n", g_originalGid); // all groups map to our group on the outside
-		fclose(file);
-	}
-	else
-	{
-		fprintf(stderr, "Cannot set gid_map for the init process: %s\n", strerror(errno));
-	}
-	*/
-
-	// Here's where we resume the child
-	// if we enable user namespaces
-
 	return pid;
+
+failed:
+	close(pipefd[0]);
+	close(pipefd[1]);
+	return -1;
 }
 
 #define FSMODE_FILE "/.darling-fsmode"
@@ -2471,7 +2472,7 @@ int chooseFsMode(void)
 	return 1;
 }
 
-void putInitPid(pid_t pidInit)
+static void putInitPid(pid_t pidInit)
 {
 	const char pidFile[] = "/.init.pid";
 	char* pidPath;
@@ -2483,15 +2484,18 @@ void putInitPid(pid_t pidInit)
 
 	useInvokingIds();
 	fp = fopen(pidPath, "w");
+	int error = fp ? 0 : errno;
+	if (fp)
+	{
+		if (fprintf(fp, "%d", (int) pidInit) < 0)
+			error = errno ? errno : EIO;
+		if (fclose(fp) != 0 && !error)
+			error = errno ? errno : EIO;
+	}
 	restoreRootIds();
 
-	if (fp == NULL)
-	{
-		fprintf(stderr, "Cannot write out PID of the init process: %s\n", strerror(errno));
-		return;
-	}
-	fprintf(fp, "%d", (int) pidInit);
-	fclose(fp);
+	if (error)
+		fprintf(stderr, "Cannot write out PID of the init process: %s\n", strerror(error));
 }
 
 char* defaultPrefixPath(void)
