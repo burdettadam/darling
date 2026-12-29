@@ -801,8 +801,15 @@ int main(int argc, char ** argv)
 	if (initialized)
 		checkPrefixOwner();
 	// A foreground owner must never adopt a server or maintain a live prefix.
-	if (foreground && ((initialized && lookupInitAsUser(false) != 0) || checkStoppedPrefix()))
-		return 1;
+	if (foreground)
+	{
+		// A stopped owner leaves its PID file behind. Only a confirmed exit
+		// may proceed to the independent server and orphan checks. Cleanup
+		// still belongs to the locked startup path below.
+		pid_t previous = initialized ? lookupInitAsUser(false) : 0;
+		if ((previous != 0 && previous != -ESRCH) || checkStoppedPrefix())
+			return 1;
+	}
 	if (startError && !shutdownRequested)
 	{
 		// A join-only client must not repair the prefix or remove a PID file.
@@ -3701,6 +3708,8 @@ static pid_t findInitProcess(bool removeStale)
 	// Does the process exist?
 	if (kill(pid, 0) == -1)
 	{
+		if (!removeStale && errno == ESRCH)
+			return -ESRCH;
 		goto stale;
 	}
 
@@ -3719,6 +3728,8 @@ static pid_t findInitProcess(bool removeStale)
 		record[length] = '\0';
 		if (launcherStatHasExited(record))
 		{
+			if (!removeStale)
+				return -ESRCH;
 			goto stale;
 		}
 	}
@@ -3729,7 +3740,7 @@ static pid_t findInitProcess(bool removeStale)
 	if (fp == NULL)
 	{
 		forgetExitedInit(pid, pidPath, procBuf, removeStale);
-		return removeStale ? 0 : -1;
+		return removeStale ? 0 : -ESRCH;
 	}
 
 	if (fscanf(fp, "%ms", &exeBuf) != 1)
@@ -3796,7 +3807,7 @@ static pid_t findInitProcess(bool removeStale)
 		if (fp == NULL)
 		{
 			forgetExitedInit(pid, pidPath, procBuf, removeStale);
-			return removeStale ? 0 : -1;
+			return removeStale ? 0 : -ESRCH;
 		}
 
 		while (1)

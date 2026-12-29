@@ -148,7 +148,7 @@ static int checkUnreadable(const char *label, const char *name, int error, bool 
             g_originalUid = getuid();
             g_originalGid = getgid();
         }
-        _exit(findInitProcess() == 0 ? 0 : 2);
+        _exit(findInitProcess(true) == 0 ? 0 : 2);
     }
     int status = 0;
     bool exited = waitpid(child, &status, 0) == child && WIFEXITED(status);
@@ -172,8 +172,11 @@ static int checkStale(const char *label, const char *content) {
         printf("FAIL cannot fork\n");
         return 1;
     }
-    if (child == 0)
-        _exit(findInitProcess() == 0 ? 0 : 2);
+    if (child == 0) {
+        if (findInitProcess(false) != -1 || access(pidPath, F_OK) != 0)
+            _exit(3);
+        _exit(findInitProcess(true) == 0 ? 0 : 2);
+    }
     int status = 0;
     bool exited = waitpid(child, &status, 0) == child && WIFEXITED(status);
     int code = exited ? WEXITSTATUS(status) : -1;
@@ -210,12 +213,16 @@ int main(int argc, char **argv) {
         printf("FAIL cannot make the server a zombie\n");
         return 1;
     }
-    failed += findInitProcess(false) != 0 || access(pidPath, F_OK) != 0;
+    failed += findInitProcess(false) != -ESRCH || access(pidPath, F_OK) != 0;
     found = findInitProcess(true);
     kept = access(pidPath, F_OK) == 0;
     printf("%s zombie server: found=%d pidfile=%d\n", found == 0 && !kept ? "PASS" : "FAIL", (int)found, kept);
     failed += !(found == 0 && !kept);
     waitpid(server, NULL, 0);
+    writePid(server);
+    failed += findInitProcess(false) != -ESRCH || access(pidPath, F_OK) != 0;
+    failed += findInitProcess(true) != 0 || access(pidPath, F_OK) == 0;
+    failed += findInitProcess(false) != 0;
 
     /* A prefix copied while its container ran: the pid file is the original's,
        so it names a live server, but one started for another directory. */
@@ -225,7 +232,7 @@ int main(int argc, char **argv) {
         return 1;
     }
     writePid(other);
-    failed += findInitProcess(false) != 0 || access(pidPath, F_OK) != 0;
+    failed += findInitProcess(false) != -1 || access(pidPath, F_OK) != 0;
     found = findInitProcess(true);
     kept = access(pidPath, F_OK) == 0;
     printf("%s server of another prefix: found=%d pidfile=%d\n", found == 0 && !kept ? "PASS" : "FAIL", (int)found, kept);
