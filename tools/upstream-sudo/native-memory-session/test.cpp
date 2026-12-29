@@ -473,9 +473,15 @@ int main(int argc, char** argv) {
         assert(close(descriptor) == 0);
     Launch launch = receiveValue<Launch>(reports[0]);
     std::optional<ExternalSupervisor> session;
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+    SupervisorEvent::ListenerWatch enrollment(pending);
+    okay(enrollment.attach(loop), "watch enrollment listener");
+#else
+    auto& enrollment = pending;
+#endif
     okay(pending.bind({launch.server, launch.target, serverLink.receive(caller, launch.server),
         targetLink.receive(launch.server, launch.target)}), "bind launch processes");
-    okay(pending.enroll(session), "enroll launch");
+    okay(enrollment.enroll(session), "enroll launch");
     assert(session && !pending);
     std::optional<ExternalSupervisor> replaySession;
     assert(pending.enroll(replaySession) == -EALREADY && !replaySession);
