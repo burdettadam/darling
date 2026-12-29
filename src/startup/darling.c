@@ -120,6 +120,9 @@ static bool privilegedMode(void)
 static void joinRootlessNamespaces(pid_t pid);
 static pid_t findInitProcess(bool removeStale);
 static pid_t lookupInitAsUser(bool removeStale);
+#ifdef DARLING_SUPERVISED_START
+extern void launcherRequestStart(uid_t uid, gid_t gid);
+#endif
 static bool lookUpLoginName(void);
 static bool resolveProgramArgument(int argc, char** argv);
 
@@ -805,6 +808,13 @@ int main(int argc, char ** argv)
 		// A join-only client must not repair the prefix or remove a PID file.
 		// Recheck after client setup and never fall through to local startup.
 		pidInit = initialized ? lookupInitAsUser(false) : 0;
+#ifdef DARLING_SUPERVISED_START
+		// Only an ordinary cold shell request may contact the start endpoint.
+		// A lost join race must never be converted into a new start.
+		if (pidInit == 0 && !joinOnly && g_mode == LAUNCHER_MODE_NONROOT &&
+			strcmp(argv[1], "shell") == 0)
+			launcherRequestStart(g_originalUid, g_originalGid);
+#endif
 		if (pidInit > 0)
 		{
 			prepareClientEnvironment();
@@ -3671,9 +3681,10 @@ static pid_t findInitProcess(bool removeStale)
 	strcpy(pidPath, prefix);
 	strcat(pidPath, pidFile);
 
+	// A read-only probe distinguishes a missing PID file from a failed check.
 	fp = fopen(pidPath, "r");
 	if (fp == NULL)
-		return 0;
+		return (removeStale || errno == ENOENT) ? 0 : -1;
 
 	if (fscanf(fp, "%d", &pid_i) != 1)
 	{
@@ -3685,10 +3696,7 @@ static pid_t findInitProcess(bool removeStale)
 
 	// kill() takes 0 and negative numbers as process groups.
 	if (pid <= 0)
-	{
-		unlink(pidPath);
-		return 0;
-	}
+		goto stale;
 
 	// Does the process exist?
 	if (kill(pid, 0) == -1)
@@ -3721,7 +3729,7 @@ static pid_t findInitProcess(bool removeStale)
 	if (fp == NULL)
 	{
 		forgetExitedInit(pid, pidPath, procBuf, removeStale);
-		return 0;
+		return removeStale ? 0 : -1;
 	}
 
 	if (fscanf(fp, "%ms", &exeBuf) != 1)
@@ -3788,7 +3796,7 @@ static pid_t findInitProcess(bool removeStale)
 		if (fp == NULL)
 		{
 			forgetExitedInit(pid, pidPath, procBuf, removeStale);
-			return 0;
+			return removeStale ? 0 : -1;
 		}
 
 		while (1)
@@ -3820,7 +3828,7 @@ static pid_t findInitProcess(bool removeStale)
 stale:
 	if (removeStale)
 		unlink(pidPath);
-	return 0;
+	return removeStale ? 0 : -1;
 }
 
 static pid_t lookupInitAsUser(bool removeStale)

@@ -103,6 +103,12 @@ else()
 endif()
 if(NOT "${DARLING_COMPOSEFS_INSTALLATION_ROOT}" STREQUAL "")
     target_compile_definitions(darling PRIVATE DARLING_COMPOSEFS_STARTUP=1)
+    if(DARLING_COMPOSEFS_EXEC_SUPERVISOR)
+        target_sources(darling PRIVATE launcher-supervisor.cpp)
+        set_target_properties(darling PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES)
+        target_link_libraries(darling dserver_external_supervisor)
+        target_compile_definitions(darling PRIVATE DARLING_SUPERVISED_START=1)
+    endif()
 endif()
 # The launcher hands emulated programs to muvm on hosts whose pages are too large for the backend; the
 # compatibility-mode backend runs on the host's own pages and needs none of it.
