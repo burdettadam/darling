@@ -3,9 +3,7 @@
 // Its P/F replies are private to the fixture, never installed CLI results.
 #pragma once
 #include "owner-request.hpp"
-#include <darlingserver/supervisor-event.hpp>
-#include <systemd/sd-daemon.h>
-#include <sys/prctl.h>
+#include <darlingserver/supervisor-service.hpp>
 
 namespace Trial {
 inline int policyClient() {
@@ -20,21 +18,15 @@ class PolicyRequester final : public Requester {
     int result = 1;
 public:
     bool begin(sd_event* loop) {
-        if (prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0) != 1) return false;
-        std::unique_ptr<const SupervisorSelection> selected;
-        if (loadSupervisorInstallation(selected) || !selected->selection.matchesLauncher(1000, 1000))
-            return false;
-        FD listener;
-        if (Endpoint::listenNative(1000, listener)) return false;
-        owner.emplace(std::move(listener), std::move(selected));
-        std::optional<ExternalSupervisor> session;
-        SupervisorEvent::ListenerWatch enrollment(*owner, session);
-        SupervisorEvent::StartWatch start(*owner);
-        if (enrollment.attach(loop) < 0 || start.attach(loop, 1000) < 0 ||
-            sd_notify(1, "READY=1") <= 0) return false;
-        const auto handoff = enrollment.run(Clock::now() + 30s, &start);
+        gid_t group;
+        if (SupervisorService::openInstallation(owner, group) || group != 1000) return false;
+        ExternalSupervisor::LaunchAuthority::StartIntent expected(*owner);
+        if (!expected.selection() || !expected.selection()->matchesLauncher(1000, 1000)) return false;
+        SupervisorService::Intake intake(*owner);
+        if (intake.attach(loop, group)) return false;
+        const auto handoff = intake.next(Clock::now() + 30s);
         if (handoff.outcome != SupervisorEvent::ListenerWatch::Outcome::Prepared ||
-            handoff.status || session || *owner || owner->observePrepared(request)) return false;
+            handoff.status || *owner || owner->observePrepared(request)) return false;
         return watch.follow(loop, request, 1000, 1000, 185s, disconnect, static_cast<Requester*>(this)) >= 0;
     }
 
