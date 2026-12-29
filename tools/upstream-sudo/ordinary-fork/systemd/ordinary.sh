@@ -80,6 +80,7 @@ test "$parsed" = "$policy: parsed OK"
 plugins=$(guest /Volumes/SystemRoot/trial/pam-tty system-bundles)
 test "$plugins" = 'SYSTEM_PLUGIN_ABI policy io audit audit_json group_file system_group'
 guest /Volumes/SystemRoot/trial/pam-tty system-policy
+guest /Volumes/SystemRoot/trial/account --systemd
 guest /Volumes/SystemRoot/trial/pam-tty
 expected_refusal --exact "$HOME/policy-refusal" \
     'visudo: unable to open /etc/sudoers: Permission denied' /usr/sbin/visudo -c -f /etc/sudoers

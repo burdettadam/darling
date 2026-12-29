@@ -31,6 +31,11 @@ int main(int argc, char **argv)
         printf("ENTRY_PROGRAM %d\n", entry);
         return 0;
     }
+    const char *user = "ubuntu";
+    if (argc == 2 && !strcmp(argv[1], "--systemd"))
+        user = "ordinary";
+    else if (argc != 1)
+        return 2;
     struct account_groups before = {0}, after = {0};
     struct passwd record, *found = NULL;
     char buffer[32768];
@@ -38,12 +43,12 @@ int main(int argc, char **argv)
     account_check(account_groups_read(&before), "read initial supplementary groups");
     if (failures) goto done;
     account_check(getpwuid_r(1000, &record, buffer, sizeof(buffer), &found) == 0 &&
-        found && found->pw_name && !strcmp(found->pw_name, "ubuntu") &&
+        found && found->pw_name && !strcmp(found->pw_name, user) &&
         found->pw_uid == 1000 && found->pw_gid == 1000 &&
         found->pw_dir && found->pw_dir[0] == '/' && found->pw_shell && found->pw_shell[0] == '/',
         "numeric lookup returns the ordinary guest user with absolute home and shell");
     if (!failures)
-        account_directory_user("ubuntu", 1000, 1000, record.pw_dir, record.pw_shell);
+        account_directory_user(user, 1000, 1000, record.pw_dir, record.pw_shell);
     account_check(ordinary(), "directory queries preserve caller IDs");
     account_check(account_groups_read(&after) && account_groups_equal(&before, &after),
         "directory queries preserve supplementary groups");
@@ -55,8 +60,8 @@ int main(int argc, char **argv)
     found = NULL;
     account_check(getpwnam_r(missing, &record, buffer, sizeof(buffer), &found) == 0 && found == NULL,
         "the reserved unknown account is absent");
-    if (!failures && account_transaction(&failures, "sudo", "ubuntu", "ubuntu", PAM_SUCCESS))
-        account_transaction(&failures, "sudo", missing, "ubuntu", PAM_USER_UNKNOWN);
+    if (!failures && account_transaction(&failures, "sudo", user, user, PAM_SUCCESS))
+        account_transaction(&failures, "sudo", missing, user, PAM_USER_UNKNOWN);
     account_groups_free(&after);
     account_check(ordinary(), "PAM account checks preserve caller IDs");
     account_check(account_groups_read(&after) && account_groups_equal(&before, &after),
