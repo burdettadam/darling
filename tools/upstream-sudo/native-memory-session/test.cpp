@@ -298,6 +298,15 @@ static void serverMain(pid_t service, int source, int nativeGate,
     _exit(0);
 }
 int main(int argc, char** argv) {
+    if (argc == 2 && !strcmp(argv[1], "--ordinary-caller")) {
+        assert(getuid() == 1001 && geteuid() == 1001 && getgid() == 1001 && getegid() == 1001);
+        assert(getgroups(0, nullptr) == 0 && prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0) == 1);
+        int image = -1;
+        bool present = false;
+        assert(mldr_initial_image_from_env(environ, &image, &present) && present);
+        assert(!mldr_initial_image_validate(image));
+        return 0;
+    }
     if (argc == 2 && !strcmp(argv[1], "--initial-target")) return targetMain(true);
     if (argc == 2 && !strcmp(argv[1], "--target")) return targetMain(false);
     if (geteuid() || NativeImageMemory::nonforcingPolicy()) return 77;
@@ -363,8 +372,9 @@ int main(int argc, char** argv) {
         requester = -1;
     };
     enum class Intake { Normal, ForeignSender, Discard };
-    auto begin = [&](Intake mode = Intake::Normal) {
-        assert(requester == -1 && !requestChannel);
+    auto begin = [&](ExternalSupervisor::LaunchAuthority& owner, Intake mode = Intake::Normal) {
+        const int originalListener = owner.listener();
+        assert(originalListener >= 3 && requester == -1 && !requestChannel);
         FD endpoint(socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0));
         sockaddr_un name{};
         name.sun_family = AF_UNIX;
@@ -413,32 +423,32 @@ int main(int argc, char** argv) {
         Lifetime request, connection;
         okay(connection.retain(requestChannel.fd(), peer, Lifetime::Check::LifetimeOnly), "retain connection");
         okay(request.retain(requestChannel.fd(), peer, Lifetime::Check::OrdinaryIds), "retain ordinary requester");
-        assert(pending.begin({}) == -ENODATA);
-        assert(pending.begin(std::move(connection)) == -EPERM);
+        assert(owner.begin({}) == -ENODATA);
+        assert(owner.begin(std::move(connection)) == -EPERM);
         for (auto ids : {std::pair{1002, 1001}, std::pair{1001, 1002}}) {
             ExternalSupervisor::LaunchAuthority other(alias(watched), selection(ids.first, ids.second));
             assert(other.begin(request) == -EPERM && !other.hasInputs());
         }
-        assert(!pending.hasInputs() && pending.listener() == watched);
-        assert(pending.begin(request) == -EAGAIN && !pending.hasInputs());
+        assert(!owner.hasInputs() && owner.listener() == originalListener);
+        assert(owner.begin(request) == -EAGAIN && !owner.hasInputs());
         sendValue(requestChannel.fd(), '?');
         pollfd ready{requestChannel.fd(), POLLIN, 0};
         assert(poll(&ready, 1, 2000) == 1 && ready.revents == POLLIN);
         if (mode == Intake::ForeignSender) {
-            assert(pending.begin(request) == -EPROTO && !pending.hasInputs());
-            assert(pending.begin(request) == -EALREADY && !pending.hasInputs());
+            assert(owner.begin(request) == -EPROTO && !owner.hasInputs());
+            assert(owner.begin(request) == -EALREADY && !owner.hasInputs());
             return;
         }
         auto duplicate = request;
-        ExternalSupervisor::LaunchAuthority::StartIntent intent(pending);
+        ExternalSupervisor::LaunchAuthority::StartIntent intent(owner);
         assert(intent.begin() == -ENODATA);
-        assert(!intent.receive(request) && !pending.hasInputs());
+        assert(!intent.receive(request) && !owner.hasInputs());
         assert(intent.request().retainedAt() == request.retainedAt());
         assert(intent.receive(duplicate) == -EBUSY);
         if (mode == Intake::Discard) {
             intent.discard();
-            assert(intent.begin() == -ENODATA && !pending.hasInputs());
-            assert(intent.receive(duplicate) == -EALREADY && !pending.hasInputs());
+            assert(intent.begin() == -ENODATA && !owner.hasInputs());
+            assert(intent.receive(duplicate) == -EALREADY && !owner.hasInputs());
             return;
         }
         assert(!intent.begin());
@@ -447,17 +457,16 @@ int main(int argc, char** argv) {
         assert(replay.begin(duplicate) == -EALREADY && !replay.hasInputs());
     };
     if (!strcmp(testCase, "cancel")) {
-        begin(Intake::ForeignSender);
+        begin(pending, Intake::ForeignSender);
         finishRequest();
-        begin(Intake::Discard);
+        begin(pending, Intake::Discard);
         finishRequest();
     }
-    begin();
     auto identity = [] {
         return NativeExecGenerationObserver::CaptureIdentity{
             1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
     };
-    FD delivery;
+    ExternalSupervisor::LaunchAuthority::CallerDelivery delivery;
     ExternalSupervisor::LaunchAuthority::CallerWatch* reaper = nullptr;
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
     sigset_t signals, original;
@@ -476,6 +485,36 @@ int main(int argc, char** argv) {
         }, &expectedCaller);
     reaper = &childWatch;
 #endif
+    if (!strcmp(testCase, "cancel")) {
+        // Execute the selected native caller without a pathname. This
+        // short-lived caller never enrolls. Its exit must permit a retry.
+        auto selected = selection(1001, 1001);
+        // Neither unrelated pin can execute the caller probe.
+        selected->server = FD(open("/dev/null", O_PATH | O_CLOEXEC));
+        selected->loader = FD(open("/dev/zero", O_PATH | O_CLOEXEC));
+        assert(selected->server && selected->loader);
+        ExternalSupervisor::LaunchAuthority isolated(alias(watched), std::move(selected));
+        begin(isolated);
+        const pid_t probe = isolated.createCaller(identity(), mldr_initial_image_validate, delivery);
+        assert(probe >= 0);
+        if (!probe) {
+            assert(!prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
+            assert(!setgroups(0, nullptr) && !setresgid(1001, 1001, 1001) && !setresuid(1001, 1001, 1001));
+            assert(!syscall(SYS_close_range, 3U, ~0U, CLOSE_RANGE_CLOEXEC));
+            assert(!clearenv() && !SupervisorInitialImage::exportForLoader(delivery.initialImage.fd()));
+            char name[] = "memory-session", mode[] = "--ordinary-caller";
+            char* arguments[] = {name, mode, nullptr};
+            execveat(delivery.executable.fd(), "", arguments, environ, AT_EMPTY_PATH);
+            _exit(126);
+        }
+        assert(!delivery);
+        reap(probe);
+        assert(isolated.retireIfStopped() == -ESRCH && !isolated.hasInputs());
+        finishRequest();
+        begin(isolated, Intake::Discard);
+        finishRequest();
+    }
+    begin(pending);
     if (!strcmp(testCase, "cancel")) {
         const auto expired = NativeWorkContext{}.withDeadline(NativeWorkContext::Clock::now());
         assert(pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, expired) == -ETIMEDOUT);
@@ -547,7 +586,7 @@ int main(int argc, char** argv) {
                 assert(receiveValue<char>(requestChannel.fd()) == SupervisorTransport::RequestLifetime::startMarker);
             finishRequest();
             assert(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
-            begin();
+            begin(pending);
         }
     }
     assert(pending.retainCaller(getpid(), {}) == -ENODATA);
@@ -565,7 +604,10 @@ int main(int argc, char** argv) {
         assert(!sigprocmask(SIG_SETMASK, &original, nullptr));
 #endif
         assert(!pending && !pending.hasInputs() && pending.listener() == -1 && getppid() == service && getpid() != 1);
-        assert(fcntl(delivery.fd(), F_GETFD) == FD_CLOEXEC);
+        assert(fcntl(delivery.initialImage.fd(), F_GETFD) == FD_CLOEXEC);
+        assert(fcntl(delivery.executable.fd(), F_GETFD) == FD_CLOEXEC);
+        assert((fcntl(delivery.executable.fd(), F_GETFL) & O_PATH) != 0);
+        delivery.executable = {};
         // Deliver only the selected snapshot and required child/control ends.
         // The listener and the private pre-exec release remain service-owned.
         snapshot.reset();
@@ -576,7 +618,7 @@ int main(int argc, char** argv) {
             setresuid(1001, 1001, 1001) == 0 && prctl(PR_SET_DUMPABLE, 1) == 0);
         FD serverPin;
         pid_t server = serverLink.create(serverPin);
-        if (!server) serverMain(service, delivery.fd(), start[0], commands[0],
+        if (!server) serverMain(service, delivery.initialImage.fd(), start[0], commands[0],
             commands[1], targetReports[0], targetReports[1], reports[1], issuedNumbers, targetLink);
         serverPin = {};
         assert(syscall(SYS_close_range, 3U, ~0U, 0) == 0);
