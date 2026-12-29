@@ -62,9 +62,8 @@ function(_darling_periodic_files)
         private/etc/periodic/weekly private/etc/periodic/monthly)
     _darling_runtime_data(system private/etc newsyslog.conf)
     _darling_runtime_data(system private/etc/defaults periodic.conf)
-    _darling_runtime_data(system private/etc/periodic/daily 110.clean-tmps 130.clean-msgs 140.clean-rwho
-        199.clean-fax 310.accounting 400.status-disks 420.status-network 430.status-rwho 999.local)
-    _darling_runtime_data(system private/etc/periodic/monthly 199.rotate-fax 200.accounting 999.local)
+    _darling_runtime_data(system private/etc/periodic/daily 999.local)
+    _darling_runtime_data(system private/etc/periodic/monthly 999.local)
     _darling_runtime_data(system private/etc/periodic/weekly 999.local)
     # crontabs installs periodic.sh via FILES and renames it to periodic.
     _darling_runtime_data(system usr/sbin periodic)

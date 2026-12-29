@@ -28,7 +28,7 @@ int main(void)
 
 	for (size_t c = 0; c < sizeof(cases) / sizeof(cases[0]); ++c) {
 		char* env[6];
-		struct load_results lr = {0};
+		struct load_results lr = { .envp = env };
 
 		memcpy(env, cases[c].in, sizeof(env));
 		environ = env;

@@ -366,7 +366,7 @@ static int inherited_root(uintptr_t unused)
 	reset_variant();
 	write_image("sysroot/dyld"); // an executable, so refused as a dynamic linker once it is opened
 	g_v.dylinker = "/dyld";
-	load32(open_image("image.macho"), false, &lr);
+	load32(open_image("image.macho"), 0, false, &lr);
 	return 0;
 }
 

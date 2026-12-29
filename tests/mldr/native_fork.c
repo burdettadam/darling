@@ -26,7 +26,9 @@
 #include "elfcalls/native_fork.h"
 
 _Static_assert(offsetof(struct arm64_elf_calls, guest_hwcap) ==
-	offsetof(struct elf_calls, selected_runtime_root) + sizeof(void*), "keep the ARM64 callback offset");
+	38 * sizeof(void*), "keep the ARM64 callback offset");
+_Static_assert(offsetof(struct arm64_elf_calls, guest_hwcap) ==
+	offsetof(struct elf_calls, reserved_guest_hwcap), "native table reserves the ARM64 callback slot");
 _Static_assert(sizeof(struct arm64_elf_calls) == offsetof(struct elf_calls, native_fork_with_child_handle),
 	"emulated table must end before the native fork callbacks");
 

@@ -991,7 +991,7 @@ target_link_options(mldr_layout_retry_test PRIVATE -Wl,--gc-sections)
 add_test(NAME mldr_layout_retry COMMAND mldr_layout_retry_test)
 set_tests_properties(mldr_layout_retry PROPERTIES TIMEOUT 15)
 
-add_executable(mldr_special_env_test ${CMAKE_SOURCE_DIR}/tests/mldr/special_env.c dylinker_path.c fat_slice.c)
+add_executable(mldr_special_env_test ${CMAKE_SOURCE_DIR}/tests/mldr/special_env.c dylinker_path.c fat_slice.c initial_image.c)
 add_dependencies(mldr_special_env_test generate_dserver_rpc_wrappers rtsig_h)
 target_include_directories(mldr_special_env_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_options(mldr_special_env_test PRIVATE -ffunction-sections -fdata-sections)
