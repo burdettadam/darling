@@ -3,7 +3,8 @@
 ## Local systemd startup check
 
 Use [systemd](systemd/) only in a fresh, disposable, networkless Linux VM.
-Stage the standard NonRoot CLI and verified upstream payload in the VM
+Build the NonRoot CLI with `-DDARLING_NONROOT_NOTIFY=ON` and libsystemd.
+Stage it and the verified upstream payload in the VM
 image with all set-ID bits cleared. Keep the installed files root-owned.
 Check that both LaunchDaemons directories contain only regular plists
 without group or world write access. Before boot compare `sudo.conf`,
@@ -13,15 +14,19 @@ under `private/var/db/sudo` and `private/var/run/sudo`, including the empty
 `lectured` subdirectory. Never mount live host sudo state.
 
 Use account `ordinary` (UID 1000) and group `darling` (GID 1000).
-Copy `ordinary@.service` and its instance drop-in directory to
-`/usr/lib/systemd/system/`. Place `ordinary.sh`, `expected-refusal.sh`
+Copy `ordinary@.service` and both instance drop-in directories to
+`/usr/lib/systemd/system/`. In the image also copy the check instance's
+`ownership.conf` into `ordinary@owner.service.d/` so both units see the
+same read-only files. Place `ordinary.sh`, `expected-refusal.sh`
 and `../contracts/run-contract.sh` in `/trial/` with mode 0644.
 As in the indexed check, put a copy of the staged `etc/sudoers.dist`
 in `/trial/system-policy.dist` (0644) and the signed `pam-tty` probe from
 `build.sh` in `/trial/pam-tty` (0755). The copy is parser input only.
 Leave the installed policy permissions unchanged.
-Start `ordinary@check.service` once. Require successful completion of
-both units and a zero exit status from the check.
+Start `ordinary@owner.service` once. Its dependencies run preparation and
+check first. Require both to succeed with exit status zero. The check runs
+the foreground launcher and its join-only clients in one mount namespace.
+It requires the launcher to reap the server and return 137 after shutdown.
 
 The preparation unit creates a stopped prefix. The check unit sees the
 original daemon definitions, policy, PAM files and plugins through read-only binds.
@@ -35,6 +40,17 @@ the check requires a new server on the same prefix with the same guest
 identity, file modes and refusal. State is read-only throughout. Writable
 state, protected startup, authentication and privileged execution remain
 outside this check.
+
+The final owner unit starts the same prefix directly under PID 1. After
+`READY=1`, systemd runs `ExecStartPost` in a distinct mount namespace.
+That client must be refused even with identical read-only binds. Require
+the owner unit to reach `active/running`. Run `sh verify-owner.sh` from
+the outer VM check. It stops the disposable unit and requires both PIDs
+to disappear **and** systemd to report an inactive unit with a successful
+result. The unit uses `KillMode=mixed` for forced cleanup of remaining
+guest processes after the launcher exits. This checks service lifetime
+and isolation. A client in
+another unit cannot use this interface for normal guest commands.
 
 ## Managed fork profiles
 

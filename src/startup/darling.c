@@ -44,6 +44,9 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <pwd.h>
 #include <sys/wait.h>
 #include <sysexits.h>
+#ifdef DARLING_NONROOT_NOTIFY
+#include <systemd/sd-daemon.h>
+#endif
 #include <sys/auxv.h>
 #include "../shellspawn/shellspawn.h"
 #include "darling.h"
@@ -852,6 +855,12 @@ int main(int argc, char ** argv)
 	// connect to shellspawn and take control of a terminal.
 	if (foreground)
 	{
+#ifdef DARLING_NONROOT_NOTIFY
+		// Only the main process may signal readiness, after the same socket
+		// and init checks used by an interactive launch.
+		if (getenv("NOTIFY_SOCKET") && sd_notify(1, "READY=1") <= 0)
+			return 1;
+#endif
 		int status;
 		if (TEMP_FAILURE_RETRY(waitpid(pidInit, &status, 0)) != pidInit)
 			return 1;
@@ -1942,6 +1951,8 @@ static _Noreturn void execServer(int writer)
 	// a fixed PATH, so that the helpers it runs as root, such as
 	// fuse-overlayfs, never come from the user's directories.
 	char* const serverArgv[] = { "darlingserver", prefix, uid_str, gid_str, pipefd_str, g_fixPermissions ? "1" : "0", NULL };
+	// Keep the service manager's notification endpoint in the launcher.
+	unsetenv("NOTIFY_SOCKET");
 	char** serverEnv = launcherServerEnvironment(environ, getauxval(AT_SECURE) != 0);
 	if (!serverEnv)
 	{

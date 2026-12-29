@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Disposable VM only. Both units run as the same ordinary account.
+# Disposable VM only. All three units run as the same ordinary account.
 set -eu
 export HOME=/var/lib/ordinary-worker DARLING_NONROOT=1
 export DPREFIX="$HOME/prefix"
@@ -27,13 +27,12 @@ case "$1" in
             : >"prefix/private/etc/$name"
         done
         exit 0 ;;
-    check) ;;
+    owner|isolated|check) ;;
     *) exit 2 ;;
 esac
 
 test -d "$DPREFIX"
 test ! -L "$DPREFIX"
-test ! -e "$DPREFIX/.init.pid"
 image=/usr/libexec/darling
 for path in System/Library/LaunchDaemons Library/LaunchDaemons private/etc/sudo.conf usr/libexec/sudo \
     private/etc/sudoers private/etc/sudoers.dist private/etc/sudoers.d private/etc/pam.d usr/lib/pam \
@@ -43,6 +42,31 @@ for path in System/Library/LaunchDaemons Library/LaunchDaemons private/etc/sudo.
     grep -F " $DPREFIX/$path ro," /proc/self/mountinfo >/dev/null
 done
 
+case "$1" in
+    owner)
+        test -f "$HOME/restart-refusal"
+        test ! -d "/proc/$(cat "$DPREFIX/.init.pid")"
+        exit 0 ;;
+    isolated)
+        # systemd constructs a separate mount namespace for ExecStartPost.
+        # Identical read-only files do not permit joining across it.
+        test -S "$DPREFIX/var/run/shellspawn.sock"
+        server=$(cat "$DPREFIX/.init.pid")
+        test "$MAINPID" -gt 1
+        grep -Eq '^PPid:[[:space:]]+1$' "/proc/$MAINPID/status"
+        grep -Eq "^PPid:[[:space:]]+$MAINPID$" "/proc/$server/status"
+        test "/proc/$MAINPID/ns/mnt" -ef "/proc/$server/ns/mnt"
+        test ! /proc/self/ns/mnt -ef "/proc/$server/ns/mnt"
+        rc=0
+        DARLING_JOIN_ONLY=1 timeout -k 5 30 darling shell /usr/bin/true 2>"$HOME/isolated" || rc=$?
+        test "$rc" = 1
+        grep -F "The Darling container of $DPREFIX (process $server) was started in another mode" "$HOME/isolated" >/dev/null
+        test "$(cat "$DPREFIX/.init.pid")" = "$server"
+        test -d "/proc/$server"
+        exit 0 ;;
+esac
+
+test ! -e "$DPREFIX/.init.pid"
 guest() { /bin/sh /trial/run-contract.sh /usr/bin/darling "$@"; }
 . /trial/expected-refusal.sh
 stop() { timeout -k 5 35 darling shutdown; }
