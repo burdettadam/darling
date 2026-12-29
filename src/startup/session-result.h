@@ -10,6 +10,7 @@ enum session_outcome {
 	SESSION_LEGACY_STATUS,
 	SESSION_EXITED,
 	SESSION_SIGNALED,
+	SESSION_NOT_DISPATCHED,
 };
 
 struct session_result {

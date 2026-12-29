@@ -50,7 +50,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #endif
 #include <sys/auxv.h>
 #include "../shellspawn/shellspawn.h"
-#include "session-result.h"
+#include "session-command.h"
 #include "darling.h"
 #include "darling-config.h"
 #include "launcher-env.h"
@@ -584,8 +584,10 @@ static bool runStartupCommand(pid_t server, const char** command)
 	if (client == 0)
 	{
 		unsetenv("NOTIFY_SOCKET");
-		spawnBinary(command[0], command);
-		_exit(1);
+		struct session_result result = session_execute((struct session_command){
+			.kind = SESSION_EXECUTE, .executable = command[0], .argv = command
+		});
+		exit(session_cli_status(result));
 	}
 
 	int status;
@@ -1079,30 +1081,25 @@ int main(int argc, char ** argv)
 	if (!resolveProgramArgument(argc, argv))
 		return 1;
 
+	struct session_command command = { .kind = SESSION_LOGIN_SHELL };
 	if (strcmp(argv[1], "open") == 0)
 	{
-		// The guest's open(1) (argv[1] is "open"), on the files resolveProgramArgument() named in the guest
-		spawnBinary("/usr/bin/open", (const char**) &argv[1]);
+		command.kind = SESSION_EXECUTE;
+		command.executable = "/usr/bin/open";
+		command.argv = (const char* const*)&argv[1];
 	}
-	else if (strcmp(argv[1], "shell") == 0)
+	else if (strcmp(argv[1], "exec") == 0)
 	{
-		// Spawn the shell
-		if (argc > 2)
-			spawnShell((const char**) &argv[2]);
-		else
-			spawnShell(NULL);
+		command.kind = SESSION_EXECUTE;
+		command.executable = argv[2];
+		command.argv = (const char* const*)&argv[2];
 	}
 	else
 	{
-		int argvIndex = strcmp(argv[1], "exec") == 0 ? 2 : 1;
-
-		if (argvIndex == 2)
-			spawnBinary(argv[argvIndex], (const char**) &argv[argvIndex]);
-		else
-			spawnShell((const char**) &argv[argvIndex]);
+		int first = strcmp(argv[1], "shell") == 0 ? 2 : 1;
+		command.argv = (const char* const*)&argv[first];
 	}
-
-	return 0;
+	return session_cli_status(session_execute(command));
 }
 
 // `darling remove-workdir`: removes the prefix's overlay work directory ("<prefix>.workdir"), which
@@ -1862,7 +1859,7 @@ int connectToShellspawn(void)
 	if (prefixfd == -1)
 	{
 		fprintf(stderr, "Cannot open the prefix %s: %s\n", prefix, strerror(errno));
-		exit(1);
+		return -1;
 	}
 
 	memset(&addr, 0, sizeof(addr));
@@ -1870,18 +1867,19 @@ int connectToShellspawn(void)
 	if (!launcherDirSocketPath(addr.sun_path, sizeof(addr.sun_path), prefixfd, SHELLSPAWN_SOCKPATH))
 	{
 		fprintf(stderr, "Cannot build the shellspawn socket path\n");
-		exit(1);
+		close(prefixfd);
+		return -1;
 	}
 
 	// The launcher waits only for the socket file to appear, and shellspawn
 	// creates it before it listens.
 	sockfd = launcherConnectUnixSocket(&addr, 10000);
+	close(prefixfd);
 	if (sockfd == -1)
 	{
 		fprintf(stderr, "Error connecting to shellspawn in the container (%s" SHELLSPAWN_SOCKPATH "): %s\n", prefix, strerror(errno));
-		exit(1);
+		return -1;
 	}
-	close(prefixfd);
 
 	return sockfd;
 }
@@ -2013,79 +2011,80 @@ void setupFDs(int fds[3], int* master)
 		fds[2] = STDERR_FILENO;
 }
 
-void spawnGo(int sockfd, int fds[3], int master)
+static char* quoteShellArguments(const char* const* argv)
 {
+	// Each argument contributes two quotes and a separator (or the final NUL).
+	size_t length = 0;
+	for (size_t i = 0; argv[i]; ++i)
+	{
+		size_t escaped = escapeQuotes(NULL, argv[i]);
+		if (escaped > SIZE_MAX - 3 || length > SIZE_MAX - 3 - escaped)
+			return NULL;
+		length += escaped + 3;
+	}
+
+	char* buffer = malloc(length);
+	if (!buffer)
+		return NULL;
+	char* to = buffer;
+	for (size_t i = 0; argv[i]; ++i)
+	{
+		if (i)
+			*to++ = ' ';
+		*to++ = '\'';
+		to += escapeQuotes(to, argv[i]);
+		*to++ = '\'';
+	}
+	*to = 0;
+	return buffer;
+}
+
+struct session_result session_execute(struct session_command command)
+{
+	const struct session_result notSent = { SESSION_NOT_DISPATCHED, 0 };
+	const char* const* argv = command.argv;
+	char* quoted = NULL;
+	if (command.kind == SESSION_EXECUTE)
+	{
+		if (!command.executable || !*command.executable || !argv || !argv[0])
+			return notSent;
+	}
+	else if (command.kind == SESSION_LOGIN_SHELL && !command.executable)
+	{
+		if (argv && argv[0] && !(quoted = quoteShellArguments(argv)))
+			return notSent;
+	}
+	else
+		return notSent;
+
+	int sockfd = connectToShellspawn();
+	if (sockfd < 0)
+	{
+		free(quoted);
+		return notSent;
+	}
+	setupShellspawnEnv(sockfd);
+	if (command.kind == SESSION_EXECUTE)
+	{
+		pushShellspawnCommand(sockfd, SHELLSPAWN_SETEXEC, command.executable);
+		for (; *argv; ++argv)
+			pushShellspawnCommand(sockfd, SHELLSPAWN_ADDARG, *argv);
+	}
+	else if (quoted)
+	{
+		pushShellspawnCommand(sockfd, SHELLSPAWN_ADDARG, "-c");
+		pushShellspawnCommand(sockfd, SHELLSPAWN_ADDARG, quoted);
+		free(quoted);
+	}
+
+	int fds[3], master;
+	setupWorkingDir(sockfd);
+	setupIDs(sockfd);
+	setupFDs(fds, &master);
 	pushShellspawnCommand(sockfd, SHELLSPAWN_REQUEST_RESULT, NULL);
 	pushShellspawnCommandFDs(sockfd, SHELLSPAWN_GO, fds);
 	close(fds[0]);
-
-	exit(session_cli_status(shellLoop(sockfd, master)));
-}
-
-void spawnShell(const char** argv)
-{
-	size_t total_len = 0;
-	int count;
-	int sockfd;
-	char* buffer;
-	int fds[3], master;
-
-	if (argv != NULL)
-	{
-		for (count = 0; argv[count] != NULL; count++)
-			total_len += escapeQuotes(NULL, argv[count]);
-
-		buffer = malloc(total_len + count*3);
-
-		char *to = buffer;
-		for (int i = 0; argv[i] != NULL; i++)
-		{
-			if (to != buffer)
-				to = stpcpy(to, " ");
-			to = stpcpy(to, "'");
-			to += escapeQuotes(to, argv[i]);
-			to = stpcpy(to, "'");
-		}
-	}
-	else
-		buffer = NULL;
-
-	sockfd = connectToShellspawn();
-
-	setupShellspawnEnv(sockfd);
-
-	// Push shell arguments
-	if (buffer != NULL)
-	{
-		pushShellspawnCommand(sockfd, SHELLSPAWN_ADDARG, "-c");
-		pushShellspawnCommand(sockfd, SHELLSPAWN_ADDARG, buffer);
-
-		free(buffer);
-	}
-
-	setupWorkingDir(sockfd);
-	setupIDs(sockfd);
-	setupFDs(fds, &master);
-	spawnGo(sockfd, fds, master);
-}
-
-void spawnBinary(const char* binary, const char** argv)
-{
-	int fds[3], master;
-	int sockfd;
-
-	sockfd = connectToShellspawn();
-	setupShellspawnEnv(sockfd);
-
-	pushShellspawnCommand(sockfd, SHELLSPAWN_SETEXEC, binary);
-
-	for (; *argv != NULL; ++argv)
-		pushShellspawnCommand(sockfd, SHELLSPAWN_ADDARG, *argv);
-
-	setupWorkingDir(sockfd);
-	setupIDs(sockfd);
-	setupFDs(fds, &master);
-	spawnGo(sockfd, fds, master);
+	return shellLoop(sockfd, master);
 }
 
 void showHelp(const char* argv0)
