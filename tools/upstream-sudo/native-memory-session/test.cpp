@@ -357,17 +357,55 @@ int main(int argc, char** argv) {
     std::array<uint8_t, 32> manifest; manifest.fill(7);
     const int watched = listener.fd();
     ExternalSupervisor::LaunchAuthority pending(std::move(listener));
-    FD requestClient;
+    // Independent fixture connector. The listener is private to this attempt
+    // and never carries an enrollment packet or a launch instruction.
+    FD requestChannel;
+    pid_t requester = -1;
+    auto finishRequest = [&] {
+        requestChannel = {};
+        reap(requester);
+        requester = -1;
+    };
     auto begin = [&] {
-        int pair[2];
-        assert(!socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, pair));
-        requestClient = FD(pair[0]);
-        FD accepted(pair[1]);
-        SupervisorTransport::RequestLifetime request;
-        okay(request.retain(accepted.fd(), {getpid(), geteuid(), getegid()},
-            SupervisorTransport::RequestLifetime::Check::LifetimeOnly), "retain fixture request");
-        assert(!pending.begin({manifest, 1001, 1001,
-            alias(image.fd()), alias(image.fd()), alias(image.fd()), alias(snapshot->descriptor()), std::move(request)}));
+        assert(requester == -1 && !requestChannel);
+        FD endpoint(socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0));
+        sockaddr_un name{};
+        name.sun_family = AF_UNIX;
+        auto* address = reinterpret_cast<sockaddr*>(&name);
+        assert(!bind(endpoint.fd(), address, sizeof(sa_family_t)));
+        socklen_t length = sizeof(name);
+        assert(!getsockname(endpoint.fd(), address, &length) && !listen(endpoint.fd(), 1));
+        requester = fork();
+        assert(requester >= 0);
+        if (!requester) {
+            alarm(45);
+            assert(!syscall(SYS_close_range, 3U, ~0U, 0));
+            assert(!setgroups(0, nullptr) && !setresgid(1001, 1001, 1001) && !setresuid(1001, 1001, 1001));
+            FD client(socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0));
+            assert(!connect(client.fd(), address, length));
+            char command;
+            auto count = read(client.fd(), &command, 1);
+            if (count == 1) {
+                assert(command == 'D' && !shutdown(client.fd(), SHUT_WR));
+                count = read(client.fd(), &command, 1);
+            }
+            _exit(count == 0 ? 0 : 1);
+        }
+        requestChannel = FD(accept4(endpoint.fd(), nullptr, nullptr, SOCK_CLOEXEC));
+        using Lifetime = SupervisorTransport::RequestLifetime;
+        auto select = [&](uid_t uid, gid_t gid, Lifetime request) {
+            return pending.begin({manifest, uid, gid, alias(image.fd()), alias(image.fd()),
+                alias(image.fd()), alias(snapshot->descriptor()), std::move(request)});
+        };
+        const ucred peer{requester, 1001, 1001};
+        Lifetime request, connection;
+        okay(connection.retain(requestChannel.fd(), peer, Lifetime::Check::LifetimeOnly), "retain connection");
+        okay(request.retain(requestChannel.fd(), peer, Lifetime::Check::OrdinaryIds), "retain ordinary requester");
+        assert(select(1001, 1001, {}) == -ENODATA);
+        assert(select(1001, 1001, std::move(connection)) == -EPERM);
+        assert(select(1002, 1001, request) == -EPERM && select(1001, 1002, request) == -EPERM);
+        assert(!pending.hasInputs() && pending.listener() == watched);
+        assert(!select(1001, 1001, std::move(request)));
     };
     begin();
     auto identity = [] {
@@ -403,13 +441,22 @@ int main(int argc, char** argv) {
             struct Watch final : ExternalSupervisor::LaunchAuthority::CallerWatch {
                 CallerWatch* delegate = nullptr;
                 FD lifetime;
+                int disconnectFd = -1;
                 bool refuse = false, attempted = false, detached = false;
                 int attach(const ExternalSupervisor::LaunchAuthority& owner) noexcept override {
                     assert(!attempted);
                     attempted = true;
                     if (refuse) return -EMFILE;
                     if (int error = owner.copyCallerLifetime(lifetime)) return error;
-                    return delegate ? delegate->attach(owner) : 0;
+                    if (delegate) {
+                        if (int error = delegate->attach(owner)) return error;
+                    }
+                    if (disconnectFd >= 0) {
+                        sendValue(disconnectFd, 'D');
+                        pollfd end{disconnectFd, POLLRDHUP, 0};
+                        assert(poll(&end, 1, 3000) == 1 && end.revents == POLLRDHUP);
+                    }
+                    return 0;
                 }
                 void rollback() noexcept override {
                     siginfo_t status{};
@@ -423,18 +470,16 @@ int main(int argc, char** argv) {
             } watch;
             watch.delegate = reaper;
             watch.refuse = expected == -EMFILE;
-            // This single-worker fixture has no other children. Observe the
-            // gated child without consuming its exit or counting checkpoints.
-            NativeWorkContext stopAtRelease([expected = expected, disconnect = disconnect, &requestClient] {
+            if (disconnect) watch.disconnectFd = requestChannel.fd();
+            // Observe only the gated caller. The requester is a separate child.
+            NativeWorkContext stopAtRelease([&watch, expected = expected] {
+                if (!watch.lifetime) return false;
                 siginfo_t status{};
-                int result = waitid(P_ALL, 0, &status, WEXITED | WNOHANG | WNOWAIT);
-                assert((!result && !status.si_pid) || (result < 0 && errno == ECHILD));
-                if (!result && expected == -ENOMEM) throw std::bad_alloc{};
-                if (!result && disconnect) {
-                    assert(!shutdown(requestClient.fd(), SHUT_WR));
-                    return false; // Only the launch record can cancel this attempt.
-                }
-                return result == 0;
+                assert(!waitid(P_PIDFD, watch.lifetime.fd(), &status, WEXITED | WNOHANG | WNOWAIT));
+                assert(!status.si_pid);
+                if (expected == -ENOMEM) throw std::bad_alloc{};
+                // Only the retained request may cancel the disconnect case.
+                return watch.disconnectFd < 0;
             });
             const pid_t stopped = pending.createCaller(identity(), mldr_initial_image_validate,
                 delivery, false, stopAtRelease, &watch);
@@ -444,6 +489,8 @@ int main(int argc, char** argv) {
             assert(!sourceWatch);
 #endif
             assert(stopped == expected && !delivery && !pending.hasInputs() && pending.listener() == watched);
+            assert(waitpid(requester, nullptr, WNOHANG) == 0);
+            finishRequest();
             assert(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
             begin();
         }
@@ -456,7 +503,7 @@ int main(int argc, char** argv) {
     const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, {}, reaper);
     assert(caller >= 0);
     if (!caller) {
-        requestClient = {};
+        requestChannel = {};
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
         assert(!sourceWatch);
         sd_event_unref(loop);
@@ -497,6 +544,7 @@ int main(int argc, char** argv) {
     okay(pending.bind({launch.server, launch.target, serverLink.receive(caller, launch.server),
         targetLink.receive(launch.server, launch.target)}), "bind launch processes");
     okay(enrollment.enroll(session), "enroll launch");
+    finishRequest();
     assert(session && !pending);
     std::optional<ExternalSupervisor> replaySession;
     assert(pending.enroll(replaySession) == -EALREADY && !replaySession);
