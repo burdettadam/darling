@@ -56,8 +56,14 @@ enum launcher_mode launcherSelectMode(bool privileged, const char* nonRoot, cons
 
 bool launcherInstallPrefix(enum launcher_mode mode, const char* compiledPrefix, const char* exePath, char* out, size_t size)
 {
+#ifdef DSERVER_ANDROID_APP
+	static const char suffix[] = "/libdarling.so";
+	if (mode != LAUNCHER_MODE_NONROOT)
+		return false;
+	compiledPrefix = NULL; // Never fall back to installed binaries for an APK.
+#else
 	static const char suffix[] = "/" LAUNCHER_BINDIR "/darling";
-	const char* chosen = compiledPrefix;
+#endif
 	size_t length;
 
 	if (mode != LAUNCHER_MODE_ROOT && exePath != NULL && exePath[0] == '/')
@@ -75,10 +81,12 @@ bool launcherInstallPrefix(enum launcher_mode mode, const char* compiledPrefix, 
 		}
 	}
 
-	length = strlen(chosen);
+	if (!compiledPrefix)
+		return false;
+	length = strlen(compiledPrefix);
 	if (length >= size)
 		return false;
-	memcpy(out, chosen, length + 1);
+	memcpy(out, compiledPrefix, length + 1);
 	return true;
 }
 

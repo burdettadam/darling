@@ -593,6 +593,21 @@ static int runStartupCommand(pid_t server, const char** command)
 }
 #endif
 
+static bool launcherImagePath(const char* installPrefix, char* path, size_t size)
+{
+#ifdef DSERVER_ANDROID_APP
+	(void) installPrefix;
+	const char* image = getenv("DARLING_LIBEXEC_PATH");
+	if (!image || image[0] != '/' || strlen(image) >= size)
+		return false;
+	memcpy(path, image, strlen(image) + 1);
+	return true;
+#else
+	int n = snprintf(path, size, "%s/libexec/darling", installPrefix);
+	return n >= 0 && (size_t)n < size;
+#endif
+}
+
 int main(int argc, char ** argv)
 {
 	pid_t pidInit;
@@ -636,9 +651,15 @@ int main(int argc, char ** argv)
 
 		exePath[len > 0 ? len : 0] = '\0';
 		if (!launcherInstallPrefix(g_mode, INSTALL_PREFIX, len > 0 ? exePath : NULL, installPrefix, sizeof(installPrefix))
+			|| !launcherImagePath(installPrefix, g_libexecPath, sizeof(g_libexecPath))
+#ifdef DSERVER_ANDROID_APP
+			|| len >= (ssize_t)sizeof(exePath) - 1
+			|| snprintf(g_serverPath, sizeof(g_serverPath), "%s/libdarlingserver.so", installPrefix) >= (int)sizeof(g_serverPath)
+			|| snprintf(g_mldrPath, sizeof(g_mldrPath), "%s/libmldr.so", installPrefix) >= (int)sizeof(g_mldrPath))
+#else
 			|| snprintf(g_serverPath, sizeof(g_serverPath), "%s/bin/darlingserver", installPrefix) >= (int) sizeof(g_serverPath)
-			|| snprintf(g_libexecPath, sizeof(g_libexecPath), "%s/libexec/darling", installPrefix) >= (int) sizeof(g_libexecPath)
 			|| snprintf(g_mldrPath, sizeof(g_mldrPath), "%s/usr/libexec/darling/mldr", g_libexecPath) >= (int) sizeof(g_mldrPath))
+#endif
 		{
 			fprintf(stderr, "The installation path is too long.\n");
 			return 1;
@@ -2553,9 +2574,9 @@ static int statusCommand(int argc, char** argv)
 
 	if (launcherInstallPrefix(mode, INSTALL_PREFIX, exePath[0] == '/' ? exePath : NULL, installPrefix, sizeof(installPrefix)))
 	{
-		snprintf(libexecPath, sizeof(libexecPath), "%s/libexec/darling", installPrefix);
 		facts.installPrefix = installPrefix;
-		facts.libexecPath = libexecPath;
+		if (launcherImagePath(installPrefix, libexecPath, sizeof(libexecPath)))
+			facts.libexecPath = libexecPath;
 	}
 
 	if (stat(exePath, &st) == 0)
@@ -2575,7 +2596,7 @@ static int statusCommand(int argc, char** argv)
 		facts.modeReason = "DARLING_ROOTLESS";
 	else if (mode == LAUNCHER_MODE_NONROOT)
 		facts.modeReason = "default-nonroot";
-	else if (LAUNCHER_DEFAULT_NONROOT && exePath[0] == '/' && access(installPrefix, W_OK) == 0)
+	else if (LAUNCHER_DEFAULT_NONROOT && facts.installPrefix && exePath[0] == '/' && access(installPrefix, W_OK) == 0)
 		facts.modeReason = "user-owned-install";
 	else
 		facts.modeReason = "none";

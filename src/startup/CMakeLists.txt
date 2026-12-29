@@ -429,3 +429,21 @@ if (Python3_Interpreter_FOUND)
 endif()
 
 add_subdirectory(mldr)
+
+if (DSERVER_ANDROID_APP)
+	target_compile_definitions(darling PRIVATE DSERVER_ANDROID_APP=1)
+	# Keep normal install names intact. PackageManager extracts these executable
+	# files together when the APK uses android:extractNativeLibs="true".
+	set(apk_native_dir "${CMAKE_BINARY_DIR}/jniLibs/arm64-v8a")
+	if (NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$" OR NOT MLDR_BIONIC)
+		message(FATAL_ERROR "The Android app currently requires ARM64 Bionic")
+	endif()
+	add_custom_target(darling_android_native
+		COMMAND ${CMAKE_COMMAND} -E make_directory "${apk_native_dir}"
+		DEPENDS darling darlingserver mldr)
+	foreach(program IN ITEMS darling darlingserver mldr)
+		add_custom_command(TARGET darling_android_native POST_BUILD
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different
+				"$<TARGET_FILE:${program}>" "${apk_native_dir}/lib${program}.so" VERBATIM)
+	endforeach()
+endif()
