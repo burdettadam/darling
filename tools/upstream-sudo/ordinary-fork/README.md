@@ -8,7 +8,9 @@ image with all set-ID bits cleared. Keep the installed files root-owned.
 Check that both LaunchDaemons directories contain only regular plists
 without group or world write access. Before boot compare `sudo.conf`,
 `sudoers`, `sudoers.dist` and `pam.d/sudo` in the image's `private/etc`
-with their staged counterparts.
+with their staged counterparts. Use only the empty staged state directories
+under `private/var/db/sudo` and `private/var/run/sudo`, including the empty
+`lectured` subdirectory. Never mount live host sudo state.
 
 Use account `ordinary` (UID 1000) and group `darling` (GID 1000).
 Copy `ordinary@.service` and its instance drop-in directory to
@@ -28,8 +30,11 @@ launchctl's checks. The guest must start shellspawn and refuse unchanged
 sudo with the exact non-setuid diagnostic. At ordinary IDs visudo must
 parse the distribution copy and report permission denied for the installed
 policy. The probe checks plugin interfaces and opens and closes the PAM
-service without dispatching a facility or accepting prompts. This does not qualify the
-protected supervisor, authentication or privileged execution.
+service without dispatching a facility or accepting prompts. After shutdown
+the check requires a new server on the same prefix with the same guest
+identity, file modes and refusal. State is read-only throughout. Writable
+state, protected startup, authentication and privileged execution remain
+outside this check.
 
 ## Managed fork profiles
 

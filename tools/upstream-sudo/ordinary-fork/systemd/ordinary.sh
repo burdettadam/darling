@@ -17,6 +17,7 @@ case "$1" in
         darling prefix create --prefix "$DPREFIX" --json >/dev/null
         mkdir -p prefix/System/Library/LaunchDaemons prefix/Library/LaunchDaemons prefix/private/etc prefix/usr/libexec/sudo
         mkdir -p prefix/private/etc/sudoers.d prefix/private/etc/pam.d prefix/usr/lib/pam
+        mkdir -p prefix/private/var/db/sudo prefix/private/var/run/sudo
         # Reserve mount points before systemd sets up the check unit's namespace.
         set -C
         for name in sudo.conf sudoers sudoers.dist; do
@@ -32,7 +33,8 @@ test ! -L "$DPREFIX"
 test ! -e "$DPREFIX/.init.pid"
 image=/usr/libexec/darling
 for path in System/Library/LaunchDaemons Library/LaunchDaemons private/etc/sudo.conf usr/libexec/sudo \
-    private/etc/sudoers private/etc/sudoers.dist private/etc/sudoers.d private/etc/pam.d usr/lib/pam; do
+    private/etc/sudoers private/etc/sudoers.dist private/etc/sudoers.d private/etc/pam.d usr/lib/pam \
+    private/var/db/sudo private/var/run/sudo; do
     test "$(stat -c %u:%g "$DPREFIX/$path")" = 0:0
     test "$DPREFIX/$path" -ef "$image/$path"
     grep -F " $DPREFIX/$path ro," /proc/self/mountinfo >/dev/null
@@ -40,7 +42,8 @@ done
 
 guest() { /bin/sh /trial/run-contract.sh /usr/bin/darling "$@"; }
 . /trial/expected-refusal.sh
-trap 'timeout -k 5 35 darling shutdown || exit 1' EXIT
+stop() { timeout -k 5 35 darling shutdown; }
+trap 'stop || exit 1' EXIT
 timeout -k 5 100 darling shell /usr/bin/true
 identity=$(timeout -k 5 30 darling shell /usr/bin/id)
 printf '%s\n' "$identity" | grep -F 'uid=1000(ordinary) gid=1000('
@@ -48,19 +51,26 @@ cmp "$image/usr/bin/sudo" "$DPREFIX/usr/bin/sudo"
 test "$(stat -c '%u:%g:%a' "$DPREFIX/usr/bin/sudo")" = 1000:1000:755
 test "$(readlink "$DPREFIX/usr/bin/sudoedit")" = sudo
 
-jobs=/System/Library/LaunchDaemons
-metadata=$(guest /usr/bin/stat -f '%u:%g:%p %N' "$jobs" "$jobs/org.darlinghq.shellspawn.plist" \
-    /etc/sudo.conf /etc/sudoers /etc/sudoers.dist /etc/sudoers.d /etc/pam.d/sudo /usr/bin/sudo)
-test "$metadata" = "0:0:40755 $jobs
+check_installation() {
+    jobs=/System/Library/LaunchDaemons
+    metadata=$(guest /usr/bin/stat -f '%u:%g:%p %N' "$jobs" "$jobs/org.darlinghq.shellspawn.plist" \
+        /etc/sudo.conf /etc/sudoers /etc/sudoers.dist /etc/sudoers.d /etc/pam.d/sudo \
+        /var/db/sudo /var/db/sudo/lectured /var/run/sudo /usr/bin/sudo)
+    test "$metadata" = "0:0:40755 $jobs
 0:0:100644 $jobs/org.darlinghq.shellspawn.plist
 0:0:100644 /etc/sudo.conf
 0:0:100440 /etc/sudoers
 0:0:100440 /etc/sudoers.dist
 0:0:40750 /etc/sudoers.d
 0:0:100644 /etc/pam.d/sudo
+0:0:40711 /var/db/sudo
+0:0:40700 /var/db/sudo/lectured
+0:0:40711 /var/run/sudo
 1000:1000:100755 /usr/bin/sudo"
-expected_refusal --exact "$HOME/refusal" \
-    'sudo: /usr/bin/sudo must be owned by uid 0 and have the setuid bit set' /usr/bin/sudo -V
+    expected_refusal --exact "$HOME/$1" \
+        'sudo: /usr/bin/sudo must be owned by uid 0 and have the setuid bit set' /usr/bin/sudo -V
+}
+check_installation refusal
 
 # The early refusal does not exercise the policy parser or load the bundles.
 cmp "$image/usr/sbin/visudo" "$DPREFIX/usr/sbin/visudo"
@@ -72,3 +82,20 @@ test "$plugins" = 'SYSTEM_PLUGIN_ABI policy io audit audit_json group_file syste
 guest /Volumes/SystemRoot/trial/pam-tty system-policy
 expected_refusal --exact "$HOME/policy-refusal" \
     'visudo: unable to open /etc/sudoers: Permission denied' /usr/sbin/visudo -c -f /etc/sudoers
+
+# A stale pid file is not proof of a running server. Require the original
+# server to disappear and the same prefix to start a new server.
+prefix_id=$(stat -c %d:%i "$DPREFIX")
+server=$(cat "$DPREFIX/.init.pid")
+test "$server" -gt 1
+test -d "/proc/$server"
+stop
+test ! -d "/proc/$server"
+timeout -k 5 100 darling shell /usr/bin/true
+test "$(stat -c %d:%i "$DPREFIX")" = "$prefix_id"
+restarted=$(cat "$DPREFIX/.init.pid")
+test "$restarted" -gt 1
+test "$restarted" != "$server"
+test -d "/proc/$restarted"
+test "$(timeout -k 5 30 darling shell /usr/bin/id)" = "$identity"
+check_installation restart-refusal
