@@ -48,11 +48,23 @@ HEADER = r"""
 #include <termios.h>
 #include <unistd.h>
 #include "shellspawn.h"
+#include "session-result.h"
 """
 program = (HEADER
            + between("static void pushShellspawnCommandData(", "static void pushShellspawnCommand(")
            + between("static void restoreTermios(void);\nstatic int _shSockfd", "// Glibc openpty() fails")
-           + "int main(int argc, char** argv) { shellLoop(atoi(argv[1]), atoi(argv[2])); return 99; }\n")
+           + r"""
+int main(int argc, char** argv) {
+    struct session_result result = shellLoop(atoi(argv[1]), atoi(argv[2]));
+    const char *names[] = {
+        [SESSION_UNKNOWN] = "unknown", [SESSION_TRANSPORT_LOST] = "lost",
+        [SESSION_LEGACY_STATUS] = "legacy", [SESSION_EXITED] = "exit", [SESSION_SIGNALED] = "signal",
+    };
+    if (argc > 3 && (strcmp(names[result.outcome], argv[3]) || result.value != atoi(argv[4])))
+        return 99;
+    return session_cli_status(result);
+}
+""")
 
 STATUS = 7
 CASE_SECONDS = 40
@@ -76,8 +88,8 @@ class Launcher:
         os.set_blocking(self.stdout_write, stdout_blocking)
         self.proc = None
 
-    def start(self):
-        self.proc = subprocess.Popen([binary, str(self.socket.fileno()), str(self.master)], stdin=self.stdin_read,
+    def start(self, *expected):
+        self.proc = subprocess.Popen([binary, str(self.socket.fileno()), str(self.master), *map(str, expected)], stdin=self.stdin_read,
                                      stdout=self.stdout_write, pass_fds=(self.socket.fileno(), self.master))
         os.close(self.stdout_write)
         return self
@@ -132,6 +144,53 @@ def same(got, sent, what):
 
 def ended(launcher):
     assert launcher.proc.wait(5) == STATUS, f"exit status {launcher.proc.returncode}, expected {STATUS}"
+
+
+def input_closed(launcher):
+    launcher.start("exit", 7)
+    os.close(launcher.stdin)
+    launcher.stdin = os.open(os.devnull, os.O_RDONLY)
+    write_all(launcher.slave, b"final")
+    launcher.shellspawn.sendall(struct.pack("i", 0x100 + 7))
+    same(launcher.output(), b"final", "output after stdin EOF")
+    ended(launcher)
+
+
+def fragmented_status(launcher):
+    launcher.start("legacy", STATUS)
+    data = struct.pack("i", STATUS)
+    launcher.shellspawn.sendall(data[:1])
+    # Keep the terminal live while the result is incomplete.
+    time.sleep(0.1)
+    write_all(launcher.stdin, b"x")
+    same(launcher.guest_reads(1), b"x", "input while awaiting status")
+    launcher.shellspawn.sendall(data[1:])
+    ended(launcher)
+
+
+def signaled_status(launcher):
+    launcher.start("signal", 15)
+    launcher.shellspawn.sendall(struct.pack("i", 0x200 + 15))
+    assert launcher.proc.wait(timeout=3) == 143
+
+
+def exited_status(launcher):
+    launcher.start("exit", 143)
+    launcher.shellspawn.sendall(struct.pack("i", 0x100 + 143))
+    assert launcher.proc.wait(timeout=3) == 143
+
+
+def unknown_status(launcher):
+    launcher.start("unknown", 0)
+    launcher.shellspawn.sendall(struct.pack("i", 0x300))
+    assert launcher.proc.wait(timeout=3) == 1
+
+
+def truncated_status(launcher):
+    launcher.start("lost", 0)
+    launcher.shellspawn.sendall(b"\0")
+    launcher.shellspawn.shutdown(socket.SHUT_WR)
+    assert launcher.proc.wait(timeout=3) == 1
 
 
 def nonblocking_stdout(launcher):
@@ -264,10 +323,11 @@ with tempfile.TemporaryDirectory() as work:
     source.write_text(program)
     binary = str(pathlib.Path(work, "shell-loop"))
     subprocess.run([args.cc, "-std=gnu11", "-O2", "-D_GNU_SOURCE", f"-I{args.source.resolve().parent.parent / 'shellspawn'}",
-                    str(source), "-o", binary], check=True)
+                    f"-I{args.source.resolve().parent}", str(source), "-o", binary], check=True)
     # each case in its own process, so that one that hangs cannot hide the others
     context = multiprocessing.get_context("fork")
-    for case in (nonblocking_stdout, interrupted_write, busy_guest_input, guest_blocked_on_output,
+    for case in (input_closed, fragmented_status, truncated_status, signaled_status, exited_status, unknown_status,
+                 nonblocking_stdout, interrupted_write, busy_guest_input, guest_blocked_on_output,
                  queued_output_at_exit, signals_after_exit, writer_left_behind):
         print(f"RUN {case.__name__}", flush=True)
         process = context.Process(target=run, args=(case,))

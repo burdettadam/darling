@@ -50,6 +50,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #endif
 #include <sys/auxv.h>
 #include "../shellspawn/shellspawn.h"
+#include "session-result.h"
 #include "darling.h"
 #include "darling-config.h"
 #include "launcher-env.h"
@@ -1620,8 +1621,22 @@ static void drainOutput(int master)
 	}
 }
 
-static void shellLoop(int sockfd, int master)
+static struct session_result shellspawnResult(int reply)
 {
+	if (reply >= 0 && reply <= 255)
+		return (struct session_result){SESSION_LEGACY_STATUS, reply};
+	if (reply >= SHELLSPAWN_EXITED && reply < SHELLSPAWN_EXITED + 256)
+		return (struct session_result){SESSION_EXITED, reply - SHELLSPAWN_EXITED};
+	if (reply > SHELLSPAWN_SIGNALED && reply < SHELLSPAWN_SIGNALED + 128)
+		return (struct session_result){SESSION_SIGNALED, reply - SHELLSPAWN_SIGNALED};
+	return (struct session_result){SESSION_UNKNOWN, 0};
+}
+
+static struct session_result shellLoop(int sockfd, int master)
+{
+	int reply;
+	size_t received = 0;
+	bool inputOpen = true;
 	struct sigaction sa;
 	struct pollfd pfds[3];
 	const int fdcount = (master != -1) ? 3 : 1; // do we do pty proxying?
@@ -1661,16 +1676,15 @@ static void shellLoop(int sockfd, int master)
 
 		// Read no more input until the guest has taken what there is. Waiting for that in write()
 		// instead could deadlock with a guest that is itself waiting for its output to be read.
-		pfds[1].fd = inputStart < inputEnd ? -1 : STDIN_FILENO;
+		pfds[1].fd = inputOpen && inputStart == inputEnd ? STDIN_FILENO : -1;
 		pfds[2].events = inputStart < inputEnd ? POLLIN | POLLOUT : POLLIN;
 
 		if (poll(pfds, fdcount, -1) < 0)
 		{
-			if (errno != EINTR)
-			{
-				perror("poll");
-				break;
-			}
+			if (errno == EINTR)
+				continue;
+			perror("poll");
+			return (struct session_result){SESSION_TRANSPORT_LOST, 0};
 		}
 
 		if (pfds[2].revents & POLLIN)
@@ -1685,27 +1699,20 @@ static void shellLoop(int sockfd, int master)
 			while (rd == sizeof(buf));
 		}
 
+		// Losing host input does not establish how the guest command ended.
+		// Retire the descriptor so a persistent hangup cannot spin the loop.
 		if (pfds[1].revents & POLLIN)
 		{
-			int rd = 0;
-
-			if (ioctl(STDIN_FILENO, FIONREAD, &rd) < 0) {
-				perror("ioctl");
-				exit(1);
-			}
-			if (rd > sizeof(input)) {
-				rd = sizeof(input);
-			}
-			rd = read(STDIN_FILENO, input, rd);
+			ssize_t rd = read(STDIN_FILENO, input, sizeof(input));
 			if (rd > 0) {
 				inputStart = 0;
-				inputEnd = rd;
+				inputEnd = (size_t)rd;
 			}
-			else if (rd == 0 || (errno != EAGAIN && errno != EINTR)) {
-				perror("read");
-				exit(1);
-			}
+			else if (rd == 0 || (errno != EAGAIN && errno != EINTR))
+				inputOpen = false;
 		}
+		else if (pfds[1].revents & (POLLHUP | POLLERR | POLLNVAL))
+			inputOpen = false;
 
 		if (inputStart < inputEnd)
 		{
@@ -1717,15 +1724,24 @@ static void shellLoop(int sockfd, int master)
 				inputStart = inputEnd;
 		}
 
-		if (pfds[0].revents & (POLLHUP | POLLIN))
+		if (pfds[0].revents & (POLLHUP | POLLIN | POLLERR | POLLNVAL))
 		{
-			int exitStatus;
-			
-			if (read(sockfd, &exitStatus, sizeof(int)) != sizeof(int))
-				exitStatus = 1;
+			// SOCK_STREAM may split even a single int. Keep servicing the pty
+			// between fragments and never interpret a partial reply.
+			ssize_t n = read(sockfd, (char*)&reply + received, sizeof(reply) - received);
+			if (n < 0 && (errno == EINTR || (errno == EAGAIN &&
+					!(pfds[0].revents & (POLLHUP | POLLERR | POLLNVAL)))))
+				continue;
+			if (n > 0) {
+				received += (size_t)n;
+				if (received < sizeof(reply))
+					continue;
+			}
 			if (master != -1)
 				drainOutput(master);
-			exit(exitStatus);
+			if (received != sizeof(reply))
+				return (struct session_result){SESSION_TRANSPORT_LOST, 0};
+			return shellspawnResult(reply);
 		}
 	}
 }
@@ -1999,14 +2015,11 @@ void setupFDs(int fds[3], int* master)
 
 void spawnGo(int sockfd, int fds[3], int master)
 {
+	pushShellspawnCommand(sockfd, SHELLSPAWN_REQUEST_RESULT, NULL);
 	pushShellspawnCommandFDs(sockfd, SHELLSPAWN_GO, fds);
 	close(fds[0]);
 
-	shellLoop(sockfd, master);
-	
-	if (master != -1)
-		close(master);
-	close(sockfd);
+	exit(session_cli_status(shellLoop(sockfd, master)));
 }
 
 void spawnShell(const char** argv)

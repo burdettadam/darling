@@ -37,6 +37,14 @@ enum {
 	SHELLSPAWN_SETUIDGID, // set virtual uid and gid
 	SHELLSPAWN_SETEXEC, // set the executable to spawn (instead of a shell). must be given before any ADDARG commands.
 	SHELLSPAWN_CLEARENV, // drop the environment inherited by shellspawn. must be given before any SETENV commands.
+	SHELLSPAWN_REQUEST_RESULT, // optional zero-length request before GO, ignored by legacy peers
+};
+
+// Keep the single native int reply. Untagged values 0..255 are legacy CLI statuses.
+enum {
+	SHELLSPAWN_EXITED = 0x100,
+	SHELLSPAWN_SIGNALED = 0x200,
+	SHELLSPAWN_UNKNOWN = 0x300,
 };
 
 struct __attribute__((packed)) shellspawn_cmd

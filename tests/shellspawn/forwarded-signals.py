@@ -184,6 +184,8 @@ int main(int argc, char *argv[]) {
     }
     const char *mode = argv[1];
     const char *job_bin = argv[2];
+    int check_result = argc == 5;
+    int expected = check_result ? atoi(argv[4]) : 0;
 
     int sv[2];
     if (socketpair(AF_UNIX, SOCK_STREAM, 0, sv) < 0) {
@@ -238,28 +240,38 @@ int main(int argc, char *argv[]) {
     // ADDARG -> argv[0]
     send_cmd(sv[0], SHELLSPAWN_ADDARG, job_bin, strlen(job_bin) + 1);
 
+    if (check_result) {
+        send_cmd(sv[0], SHELLSPAWN_ADDARG, "-c", 3);
+        send_cmd(sv[0], SHELLSPAWN_ADDARG, argv[3], strlen(argv[3]) + 1);
+        if (!strcmp(mode, "typed"))
+            send_cmd(sv[0], SHELLSPAWN_REQUEST_RESULT, NULL, 0);
+    }
+
     int fds_to_send[3] = { in_fd, out_fd, err_fd };
     send_go(sv[0], fds_to_send);
     close(in_fd);
     close(out_fd);
     close(err_fd);
 
-    // Wait for the foreground job in job_helper to signal readiness
-    char line[64];
-    memset(line, 0, sizeof(line));
-    ssize_t n = read(client_out_fd, line, sizeof(line) - 1);
-    if (n <= 0 || strstr(line, "READY") == NULL) {
-        fprintf(stderr, "Foreground job never became ready (read %zd: '%s')\n", n, line);
-        kill(sp_pid, SIGKILL);
-        return 1;
+    if (!check_result) {
+        // Wait for the foreground job in job_helper to signal readiness
+        char line[64];
+        memset(line, 0, sizeof(line));
+        ssize_t n = read(client_out_fd, line, sizeof(line) - 1);
+        if (n <= 0 || strstr(line, "READY") == NULL) {
+            fprintf(stderr, "Foreground job never became ready (read %zd: '%s')\n", n, line);
+            kill(sp_pid, SIGKILL);
+            return 1;
+        }
+
+        // Give it 50ms to settle in foreground
+        usleep(50000);
+
+        // Send SHELLSPAWN_SIGNAL (LINUX_SIGINT = 2)
+        int linux_sig = 2; // SIGINT
+        send_cmd(sv[0], SHELLSPAWN_SIGNAL, &linux_sig, sizeof(linux_sig));
+
     }
-
-    // Give it 50ms to settle in foreground
-    usleep(50000);
-
-    // Send SHELLSPAWN_SIGNAL (LINUX_SIGINT = 2)
-    int linux_sig = 2; // SIGINT
-    send_cmd(sv[0], SHELLSPAWN_SIGNAL, &linux_sig, sizeof(linux_sig));
 
     // Wait for shellspawn to report child exit status
     int wstatus = -1;
@@ -272,10 +284,10 @@ int main(int argc, char *argv[]) {
 
     waitpid(sp_pid, NULL, 0);
 
-    if (wstatus == 0) {
+    if (wstatus == expected) {
         return 0; // Success!
     } else {
-        fprintf(stderr, "Exit code was %d (expected 0)\n", wstatus);
+        fprintf(stderr, "Exit code was %d (expected %d)\n", wstatus, expected);
         return 2;
     }
 }
@@ -315,3 +327,10 @@ int main(int argc, char *argv[]) {
         sys.exit(1)
 
     print("PASS: shellspawn forwarded signals reached foreground process group in both TTY and non-TTY modes")
+
+    # Identical shell statuses must retain distinct causes when requested.
+    for mode, command, expected in (("legacy", "exit 143", 143),
+                                    ("legacy", "kill -TERM $$", 143),
+                                    ("typed", "exit 143", 0x100 + 143),
+                                    ("typed", "kill -TERM $$", 0x200 + 15)):
+        subprocess.run([harness_bin, mode, "/bin/sh", command, str(expected)], check=True, timeout=5)

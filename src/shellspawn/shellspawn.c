@@ -227,6 +227,7 @@ void spawnShell(int fd)
 	int wstatus = 0;
 
 	bool read_cmds = true;
+	bool typed_result = false;
 
 	for (size_t i = 0; i < sizeof(sessionVariables) / sizeof(sessionVariables[0]); i++)
 		unsetenv(sessionVariables[i]);
@@ -327,6 +328,12 @@ void spawnShell(int fd)
 				}
 				break;
 			}
+			case SHELLSPAWN_REQUEST_RESULT:
+				free(param);
+				if (cmd.data_length != 0)
+					goto err;
+				typed_result = true;
+				break;
 			case SHELLSPAWN_GO:
 			{
 				struct cmsghdr *cmptr = CMSG_FIRSTHDR(&msg);
@@ -519,8 +526,7 @@ void spawnShell(int fd)
 		}
 		else if (wpid < 0 && errno != EINTR)
 		{
-			wstatus = 0;
-			goto done_reaped;
+			goto unknown_status;
 		}
 
 		int pret = poll(pfd_in, 1, 50);
@@ -591,23 +597,34 @@ void spawnShell(int fd)
 		}
 	}
 
-done:
-	// Reap the child
-	if (waitpid(shell_pid, &wstatus, 0) != shell_pid)
+	// Reap the child even if the client disconnected.
+	while (waitpid(shell_pid, &wstatus, 0) != shell_pid)
 	{
-		wstatus = 0;
+		if (errno != EINTR)
+			goto unknown_status;
 	}
 
 done_reaped:
 	if (WIFEXITED(wstatus))
-		wstatus = WEXITSTATUS(wstatus);
+		wstatus = (typed_result ? SHELLSPAWN_EXITED : 0) + WEXITSTATUS(wstatus);
 	else if (WIFSIGNALED(wstatus))
-		wstatus = 128 + WTERMSIG(wstatus);
+		wstatus = (typed_result ? SHELLSPAWN_SIGNALED : 128) + WTERMSIG(wstatus);
 	else
-		wstatus = 0;
-	
-	// Report exit code back to the client
-	write(fd, &wstatus, sizeof(int));
+	{
+unknown_status:
+		// Never turn a lost wait status into successful execution.
+		wstatus = typed_result ? SHELLSPAWN_UNKNOWN : 1;
+	}
+
+	for (size_t sent = 0; sent < sizeof(wstatus); )
+	{
+		ssize_t n = write(fd, (const char*)&wstatus + sent, sizeof(wstatus) - sent);
+		if (n < 0 && errno == EINTR)
+			continue;
+		if (n <= 0)
+			break;
+		sent += (size_t)n;
+	}
 
 	if (DBG) printf("Shell terminated with exit code %d\n", wstatus);
 	close(fd);
