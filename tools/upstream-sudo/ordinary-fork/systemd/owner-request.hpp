@@ -3,7 +3,7 @@
 // the fixed probe. A request is never a production startup grant.
 #pragma once
 #include <darlingserver/supervisor-endpoint.hpp>
-#include <darlingserver/supervisor-request-lifetime.hpp>
+#include <darlingserver/supervisor-request-watch.hpp>
 #include <darlingserver/supervisor-transport.hpp>
 #include <sys/wait.h>
 #include <signal.h>
@@ -60,8 +60,19 @@ inline int client() {
 class Requester {
     pid_t child = -1;
     int outcome = 1;
-public:
     Request request;
+    SupervisorEvent::RequestWatch watch;
+
+    static int receive(const Request& peer, void*) {
+        return peer.receiveOrdinaryMarker(Request::startMarker);
+    }
+
+    static void disconnect(void* data) {
+        static_cast<Requester*>(data)->lost = true;
+    }
+
+public:
+    bool lost = false;
     Requester() = default;
     Requester(const Requester&) = delete;
     ~Requester() {
@@ -83,7 +94,7 @@ public:
         return outcome;
     }
 
-    bool begin() {
+    bool begin(sd_event* loop) {
         FD directory(open("/trial", O_DIRECTORY | O_PATH | O_NOFOLLOW | O_CLOEXEC)), listener, socket;
         if (Endpoint::listenAt(directory.fd(), 1000, listener, purpose)) return false;
         child = fork();
@@ -99,16 +110,23 @@ public:
         if (unlinkat(directory.fd(), Endpoint::nameFor(purpose), 0) || !accepted) return false;
         ucred peer{child, 1000, 1000};
         if (request.retain(socket.fd(), peer, Request::Check::OrdinaryIds)) return false;
-        pollfd marker{request.channel(), POLLIN, 0};
-        return poll(&marker, 1, 4000) == 1 && !request.receiveOrdinaryMarker(Request::startMarker);
+        if (watch.attach(loop, request, 185s, receive, disconnect, this) < 0) return false;
+        while (!lost && !watch.received()) {
+            auto left = std::chrono::duration_cast<std::chrono::microseconds>(
+                request.retainedAt() + 4s - Clock::now()).count();
+            if (left <= 0 || sd_event_run(loop, left) <= 0) return false;
+        }
+        return dispatchable();
     }
 
+    void detach() { watch.reset(); }
+
     bool dispatchable() const {
-        return !request.checkOrdinary(1000, 1000) && Clock::now() < request.retainedAt() + 4s;
+        return !lost && watch.live(1000, 1000) && Clock::now() < request.retainedAt() + 4s;
     }
 
     bool notify(char value) const {
-        return (value == complete ? !request.checkOrdinary(1000, 1000) : dispatchable()) &&
+        return (value == complete ? !lost && watch.live(1000, 1000) : dispatchable()) &&
             send(request.channel(), &value, 1, MSG_NOSIGNAL | MSG_DONTWAIT) == 1;
     }
 };
