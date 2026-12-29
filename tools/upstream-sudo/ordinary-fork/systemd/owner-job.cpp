@@ -3,7 +3,12 @@
 // service exclusively. No guest-supplied unit, command, identity or arguments.
 #include <systemd/sd-bus.h>
 #include <systemd/sd-event.h>
+#include <systemd/sd-login.h>
+#include <cstdlib>
 #include "owner-request.hpp"
+#ifdef DARLING_TEST_POLICY_OWNER
+#include "policy-owner.hpp"
+#endif
 #include <sys/syscall.h>
 #include <memory>
 #include <cstring>
@@ -17,7 +22,11 @@ constexpr char root[] = "/org/freedesktop/systemd1";
 constexpr char unit[] = "ordinary@owner.service";
 
 struct Owner {
+#ifdef DARLING_TEST_POLICY_OWNER
+    Trial::PolicyRequester client;
+#else
     Trial::Requester client;
+#endif
     sd_event* event = nullptr;
     sd_bus* bus = nullptr;
     bool stopping = false;
@@ -139,6 +148,12 @@ struct Owner {
 
     bool liveOwner() const {
         using namespace DarlingServer;
+        // Check the service manager's MainPID against the unit observed
+        // from the pinned task, including after a cancelled start and retry.
+        char* observed = nullptr;
+        if (sd_pidfd_get_unit(process.fd(), &observed) < 0) return false;
+        std::unique_ptr<char, decltype(&std::free)> name(observed, std::free);
+        if (!name || strcmp(name.get(), unit)) return false;
         NativePidfd::Info info{};
         int current;
         return !NativePidfd::readInfo(process.fd(), NativePidfd::pidMask | NativePidfd::credsMask, info)
@@ -201,9 +216,7 @@ struct Owner {
     }
 
     int run() {
-        struct stat st;
-        if (fstat(STDIN_FILENO, &st) || !S_ISFIFO(st.st_mode) || Trial::cancelled() ||
-            sd_event_new(&event) < 0 || !client.begin(event) || sd_bus_new(&bus) < 0 ||
+        if (sd_event_new(&event) < 0 || !client.begin(event) || sd_bus_new(&bus) < 0 ||
             sd_bus_set_address(bus, "unix:path=/run/systemd/private") < 0 ||
             sd_bus_set_method_call_timeout(bus, 3000000) < 0 || sd_bus_start(bus) < 0 ||
             sd_bus_attach_event(bus, event, 0) < 0 ||
@@ -235,7 +248,11 @@ struct Owner {
 }
 
 int main(int argc, char** argv) {
+#ifdef DARLING_TEST_POLICY_OWNER
+    if (argc == 2 && !strcmp(argv[1], "request")) return Trial::policyClient();
+#else
     if (argc == 2 && !strcmp(argv[1], "request")) return Trial::client();
+#endif
     if (argc != 1) return 1;
     return Owner{}.run();
 }

@@ -25,6 +25,30 @@ inline bool cancelled() {
     return poll(&control, 1, 0) != 0;
 }
 
+inline int exchange(FD& socket, ucred peer, bool (*stop)()) {
+    // Only the first reply has the dispatch deadline. Never replay the
+    // marker, even if the completion packet is lost.
+    const auto start = Clock::now();
+    const auto work = NativeWorkContext{}.withCancellation(stop);
+    bool sent = false;
+    char answer = 0;
+    Transport::Reply reply;
+    auto result = Transport::exchange(work.withDeadline(start + 4s), socket.fd(), peer,
+        &Request::startMarker, 1, &answer, 1, 0, -1, reply, sent);
+    if (!result.succeeded()) return stop() ? 2 : 1;
+    if (answer == busy) return 3;
+    if (answer != pending) return 1;
+
+    const auto finish = work.withDeadline(start + 185s);
+    if (!Transport::waitCapture(finish, socket.fd(), -1, reply.peer.fd(), POLLIN).succeeded())
+        return stop() ? 2 : 1;
+    std::array<FD, 1> none;
+    if (receiveSupervisorPacketN(socket.fd(), peer, &answer, 1, 0, none) ||
+        answer != complete || Transport::supervisorStatus(reply.peer.fd())) return 1;
+    if (!finish.checkpoint().succeeded()) return stop() ? 2 : 1;
+    return 0;
+}
+
 inline int client() {
     if (getuid() != 1000 || getgid() != 1000) return 1;
     FD directory(open("/trial", O_DIRECTORY | O_PATH | O_NOFOLLOW | O_CLOEXEC));
@@ -34,32 +58,13 @@ inline int client() {
     if (Endpoint::connectPinned(node.fd(), socket) || readChannelPeer(socket.fd(), peer) ||
         peer.pid != getppid() || peer.uid || peer.gid) return 1;
 
-    // Only the first reply has the dispatch deadline. Never replay the
-    // marker, even if the completion packet is lost.
-    const auto start = Clock::now();
-    const auto work = NativeWorkContext{}.withCancellation(cancelled);
-    bool sent = false;
-    char answer = 0;
-    Transport::Reply reply;
-    auto result = Transport::exchange(work.withDeadline(start + 4s), socket.fd(), peer,
-        &Request::startMarker, 1, &answer, 1, 0, -1, reply, sent);
-    if (!result.succeeded()) return cancelled() ? 2 : 1;
-    if (answer == busy) return 3;
-    if (answer != pending) return 1;
-
-    const auto finish = work.withDeadline(start + 185s);
-    if (!Transport::waitCapture(finish, socket.fd(), -1, reply.peer.fd(), POLLIN).succeeded())
-        return cancelled() ? 2 : 1;
-    std::array<FD, 1> none;
-    if (receiveSupervisorPacketN(socket.fd(), peer, &answer, 1, 0, none) ||
-        answer != complete || Transport::supervisorStatus(reply.peer.fd())) return 1;
-    if (!finish.checkpoint().succeeded()) return cancelled() ? 2 : 1;
-    return 0;
+    return exchange(socket, peer, cancelled);
 }
 
 class Requester {
     pid_t child = -1;
     int outcome = 1;
+protected:
     Request request;
     SupervisorEvent::RequestWatch watch;
 
@@ -95,6 +100,8 @@ public:
     }
 
     bool begin(sd_event* loop) {
+        struct stat st;
+        if (fstat(STDIN_FILENO, &st) || !S_ISFIFO(st.st_mode) || cancelled()) return false;
         FD directory(open("/trial", O_DIRECTORY | O_PATH | O_NOFOLLOW | O_CLOEXEC)), listener, socket;
         if (Endpoint::listenAt(directory.fd(), 1000, listener, purpose)) return false;
         child = fork();
