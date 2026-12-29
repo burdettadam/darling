@@ -557,9 +557,14 @@ int main(int argc, char** argv) {
     okay(pending.bind({launch.server, launch.target, serverLink.receive(caller, launch.server),
         targetLink.receive(launch.server, launch.target)}), "bind launch processes");
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
-    const auto wait = std::chrono::duration_cast<std::chrono::microseconds>(SupervisorTransport::timeout);
-    assert(sd_event_run(loop, wait.count()) > 0);
-    auto enrolled = enrollment.takeResult();
+    const auto end = NativeWorkContext::Clock::now() + SupervisorTransport::timeout;
+    std::optional<int> enrolled;
+    do {
+        const auto remaining = std::chrono::duration_cast<std::chrono::microseconds>(
+            end - NativeWorkContext::Clock::now());
+        assert(remaining.count() > 0 && sd_event_run(loop, remaining.count()) > 0);
+        enrolled = enrollment.takeResult();
+    } while (!enrolled);
     assert(enrolled && !enrollment.takeResult());
     okay(*enrolled, "enroll launch");
 #else
