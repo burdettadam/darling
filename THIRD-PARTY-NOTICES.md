@@ -254,3 +254,11 @@ organisation: `main` is the upstream history, `master` is upstream plus Darling'
   32-bit PowerPC library `/System/Library/Frameworks/Quesa.framework`, which PowerPC programs that import the
   QuickDraw 3D library are bound to (`DARLING_PPC` only). The GLU tessellation sources of Mesa, the samples and
   the other platforms in the Quesa repository are not built.
+
+## Optional Mach-O reader for the Linux host loader
+
+Enabling DARLING_MLDR_RUST_MACHO statically links the following unvendored dependencies. Retain their licence texts and copyright notices when distributing a linked build. The default C build does not link these components.
+
+- [Burdettie OS, burdettie-macho-core and burdettie-macho-ffi](https://github.com/burdettadam/burdettie-os/tree/1afdda44c76f9a698bf6181b3cf12cb358254dd0/crates), revision 1afdda44c76f9a698bf6181b3cf12cb358254dd0, [MIT](https://github.com/burdettadam/burdettie-os/blob/1afdda44c76f9a698bf6181b3cf12cb358254dd0/LICENSE-MIT) or Apache-2.0. The project licence files do not name a separate copyright holder.
+- [object 0.41.1](https://github.com/gimli-rs/object/tree/7b4437848e7a6fb622a1437a756ad56eeffb17b9), revision 7b4437848e7a6fb622a1437a756ad56eeffb17b9, [MIT](https://github.com/gimli-rs/object/blob/7b4437848e7a6fb622a1437a756ad56eeffb17b9/LICENSE-MIT) or Apache-2.0. Copyright (c) 2015 The Gimli Developers.
+- [memchr 2.8.0](https://github.com/BurntSushi/memchr/tree/886ca4ca4820297191c6e9f7b023dc356f31a4d1), revision 886ca4ca4820297191c6e9f7b023dc356f31a4d1, [MIT](https://github.com/BurntSushi/memchr/blob/886ca4ca4820297191c6e9f7b023dc356f31a4d1/LICENSE-MIT) or Unlicense. Copyright (c) 2015 Andrew Gallant.

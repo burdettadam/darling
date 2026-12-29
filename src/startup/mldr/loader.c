@@ -15,6 +15,9 @@
 
 #include "loader.h"
 #include "exec_policy.h"
+#ifdef MLDR_RUST_MACHO
+#include "rust_image.h"
+#endif
 #if defined(GEN_64BIT) && DARLING_EMU_GUEST_ARM64
 #include "emu/arm64/emu_arm64.h"
 #endif
@@ -82,6 +85,7 @@ static void* compatible_mmap(void *addr, size_t length, int prot, int flags, int
 
 #include <sys/stat.h>
 
+#ifndef MLDR_RUST_MACHO
 // Checks of a 32-bit guest image that the guest-memory pass makes before it maps anything, so that a malformed file fails with a
 // message instead of a fault in the loader: the load commands lie within the file, every command fits in the
 // commands' size, a segment command is complete, and no segment reaches past 4 GiB or past the end of the file.
@@ -146,6 +150,7 @@ static void mldr_check_commands32(const uint8_t* cmds, uint32_t ncmds, uint32_t 
 		p += lc->cmdsize;
 	}
 }
+#endif
 #else
 #define LOADER_MMAP(...) compatible_mmap(__VA_ARGS__)
 #define LOADER_MUNMAP(...) munmap(__VA_ARGS__)
@@ -216,6 +221,51 @@ struct mldr_segment_info {
 	bool subpage_fallback;
 };
 
+#ifdef MLDR_RUST_MACHO
+// Propagate this marker with the permission union. Only pages touched by
+// anonymous copy mappings need their temporary write permission finalized.
+#define MLDR_COPY_PAGE (UINT32_C(1) << 31)
+struct mldr_protection_plan {
+	struct bm_run_v1 runs[2 * BM_MAX_SEGMENTS];
+	size_t count;
+};
+
+static void mldr_finalize_pages(struct mldr_protection_plan* plan,
+		const struct mldr_segment_info* segs, size_t count)
+{
+	struct bm_run_v1 input[BM_MAX_SEGMENTS];
+	if (count > BM_MAX_SEGMENTS)
+		exit(1);
+	for (size_t i = 0; i < count; i++) {
+		input[i] = (struct bm_run_v1) {
+			.start = segs[i].map_start, .end = segs[i].map_end,
+			.bits = (uint32_t)segs[i].useprot | (segs[i].subpage_fallback ? MLDR_COPY_PAGE : 0),
+		};
+	}
+	if (bm_protections_v1(input, count, plan->runs, 2 * BM_MAX_SEGMENTS, &plan->count) != BM_OK) {
+		fputs("Invalid Mach-O protection intervals\n", stderr);
+		exit(1);
+	}
+	for (size_t i = 0; i < plan->count; i++) {
+		const struct bm_run_v1* run = &plan->runs[i];
+		if ((run->bits & MLDR_COPY_PAGE) &&
+		    mprotect((void*)run->start, run->end - run->start, run->bits & ~MLDR_COPY_PAGE)) {
+			fprintf(stderr, "Cannot mprotect Mach-O pages at %p: %s\n", (void*)run->start, strerror(errno));
+			exit(1);
+		}
+	}
+}
+
+static int mldr_run_prot(const struct mldr_protection_plan* plan, uintptr_t page)
+{
+	for (size_t i = 0; i < plan->count; i++) {
+		const struct bm_run_v1* run = &plan->runs[i];
+		if (run->start <= page && page < run->end)
+			return run->bits & ~MLDR_COPY_PAGE;
+	}
+	return PROT_NONE;
+}
+#else
 static inline int mldr_page_union_prot(uintptr_t pg, size_t host_ps, const struct mldr_segment_info* segs, size_t num_segs) {
 	int union_prot = 0;
 	for (size_t j = 0; j < num_segs; j++) {
@@ -228,6 +278,7 @@ static inline int mldr_page_union_prot(uintptr_t pg, size_t host_ps, const struc
 	return union_prot;
 }
 
+#endif
 #endif /* MLDR_SEGMENT_INFO_DEFINED */
 
 #ifndef MLDR_MMAP_MIN_ADDR_HINT_DEFINED
@@ -338,7 +389,7 @@ static void mldr_rewrite_section_full(uint32_t* insns, size_t count, bool subpag
 
 	if (!subpage_fallback && mprotect((void*) first_page, end - first_page, PROT_READ | PROT_WRITE) != 0)
 	{
-		fprintf(stderr, "mldr: cannot make %s,%s writable to rewrite thread register reads at %p: %s\n",
+		fprintf(stderr, "mldr: cannot make %.16s,%.16s writable to rewrite thread register reads at %p: %s\n",
 			segname, sectname, (void*) first_page, strerror(errno));
 		exit(1);
 	}
@@ -353,7 +404,7 @@ static void mldr_rewrite_section_full(uint32_t* insns, size_t count, bool subpag
 
 	if (!subpage_fallback && mprotect((void*) first_page, end - first_page, useprot) != 0)
 	{
-		fprintf(stderr, "mldr: cannot restore the protection of %s,%s at %p: %s\n",
+		fprintf(stderr, "mldr: cannot restore the protection of %.16s,%.16s at %p: %s\n",
 			segname, sectname, (void*) first_page, strerror(errno));
 		exit(1);
 	}
@@ -521,7 +572,7 @@ static void mldr_rewrite_tsd_reads(int fd, off_t file_offset, bool subpage_fallb
 
 			if (!subpage_fallback && mprotect((void*) batch_start, batch_end - batch_start, PROT_READ | PROT_WRITE) != 0)
 			{
-				fprintf(stderr, "mldr: cannot make %s,%s writable to rewrite thread register reads at %p: %s\n",
+				fprintf(stderr, "mldr: cannot make %.16s,%.16s writable to rewrite thread register reads at %p: %s\n",
 					seg->segname, sect->sectname, (void*) batch_start, strerror(errno));
 				exit(1);
 			}
@@ -547,7 +598,7 @@ static void mldr_rewrite_tsd_reads(int fd, off_t file_offset, bool subpage_fallb
 
 			if (!subpage_fallback && mprotect((void*) batch_start, batch_end - batch_start, useprot) != 0)
 			{
-				fprintf(stderr, "mldr: cannot restore the protection of %s,%s at %p: %s\n",
+				fprintf(stderr, "mldr: cannot restore the protection of %.16s,%.16s at %p: %s\n",
 					seg->segname, sect->sectname, (void*) batch_start, strerror(errno));
 				exit(1);
 			}
@@ -593,7 +644,22 @@ static void mldr_rewrite_tsd_reads(int fd, off_t file_offset, bool subpage_fallb
 #   error See above
 #endif
 
+#ifdef MLDR_RUST_MACHO
+#ifdef GEN_64BIT
+#define LOAD_SLICE load64_slice
+#else
+#define LOAD_SLICE load32_slice
+#endif
+static void LOAD_SLICE(int, bool, struct load_results*, const struct mldr_fat_slice*);
 void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
+{
+	LOAD_SLICE(fd, expect_dylinker, lr, NULL);
+}
+static void LOAD_SLICE(int fd, bool expect_dylinker, struct load_results* lr,
+                       const struct mldr_fat_slice* selected)
+#else
+void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
+#endif
 {
 	struct MACH_HEADER_STRUCT header;
 	uint8_t* cmds;
@@ -603,10 +669,22 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 	uintptr_t mmapSize = 0;
 	bool pie = false;
 	off_t fat_offset;
+#ifdef MLDR_RUST_MACHO
+	struct MACH_HEADER_STRUCT probe;
+#else
 	void* tmp_map_base = NULL;
+#endif
 	const int source_fd = fd;
 
 	fat_offset = lseek(fd, 0, SEEK_CUR);
+#ifdef MLDR_RUST_MACHO
+	// The first architecture probe also has to fit the selected slice.
+	if (selected && (fat_offset < 0 || (uint64_t)fat_offset != selected->offset ||
+	                 selected->size < sizeof(header))) {
+		fputs("Invalid Mach-O slice header extent\n", stderr);
+		exit(1);
+	}
+#endif
 
 	if (!expect_dylinker)
 	{
@@ -615,6 +693,9 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 			fprintf(stderr, "Cannot read the mach header.\n");
 			exit(1);
 		}
+#ifdef MLDR_RUST_MACHO
+		probe = header;
+#endif
 #if defined(GEN_64BIT)
 		if (header.cputype != MLDR_NATIVE_CPU_TYPE64 && !mldr_emulated_cputype64(header.cputype))
 		{
@@ -665,6 +746,13 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 		fprintf(stderr, "Cannot read the mach header.\n");
 		exit(1);
 	}
+#ifdef MLDR_RUST_MACHO
+	if (!expect_dylinker && memcmp(&probe, &header, sizeof(header))) {
+		fputs("Mach-O header changed during admission\n", stderr);
+		exit(1);
+	}
+	const struct MACH_HEADER_STRUCT raw_header = header;
+#endif
 #if defined(GEN_32BIT) && DARLING_EMU_GUEST32
 	// a PowerPC image is big-endian
 	const bool swapped = header.magic == MH_CIGAM;
@@ -691,7 +779,9 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 		fprintf(stderr, "Unsupported 32-bit Mach-O cputype: 0x%x\n", header.cputype);
 		exit(1);
 	}
+#ifndef MLDR_RUST_MACHO
 	const uint64_t slice_size = mldr_check_extent32(fd, fat_offset, header.sizeofcmds);
+#endif
 #endif
 
 	if (header.filetype != (expect_dylinker ? MH_DYLINKER : MH_EXECUTE))
@@ -699,6 +789,17 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 		fprintf(stderr, "Found unexpected Mach-O file type: %u\n", header.filetype);
 		exit(1);
 	}
+
+#ifdef MLDR_RUST_MACHO
+	struct mldr_image_view view = mldr_read_image(fd, fat_offset, selected, &raw_header,
+		sizeof(header), header.ncmds, header.sizeofcmds, header.cputype,
+#if defined(GEN_32BIT) && DARLING_EMU_GUEST32
+		swapped,
+#else
+		false,
+#endif
+		mldr_get_macho_page_size(header.cputype));
+#endif
 
 	// before any segment is mapped, so that they get the executable-data mode
 	if (header.filetype == MH_EXECUTE)
@@ -708,6 +809,9 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 			(header.cpusubtype & ~CPU_SUBTYPE_MASK) == CPU_SUBTYPE_ARM64E;
 	}
 
+#ifdef MLDR_RUST_MACHO
+	cmds = view.bytes + sizeof(header);
+#else
 	const size_t tmp_host_ps = mldr_get_host_page_size();
 	const off_t tmp_off_aligned = (off_t)((uintptr_t)fat_offset & ~(tmp_host_ps - 1));
 	const size_t tmp_off_delta = (size_t)((uintptr_t)fat_offset - (uintptr_t)tmp_off_aligned);
@@ -726,17 +830,28 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 	}
 
 	cmds = (void*)((char*)tmp_map_base + tmp_off_delta + sizeof(header));
+#endif
 #if defined(GEN_32BIT) && DARLING_EMU_GUEST32
 	if (swapped && !mldr_macho_swap_commands32(cmds, header.ncmds, header.sizeofcmds))
 	{
 		fprintf(stderr, "The load commands of the big-endian Mach-O image are malformed.\n");
 		exit(1);
 	}
+#ifndef MLDR_RUST_MACHO
 	mldr_check_commands32(cmds, header.ncmds, header.sizeofcmds, slice_size);
+#endif
 #endif
 
 	if ((header.filetype == MH_EXECUTE && header.flags & MH_PIE) || header.filetype == MH_DYLINKER)
 	{
+#ifdef MLDR_RUST_MACHO
+		uintptr_t base = view.image.base;
+		mmapSize = view.image.span;
+		if (mmapSize == 0) {
+			fputs("Mach-O image has no mappable range\n", stderr);
+			exit(1);
+		}
+#else
 		uintptr_t base = -1;
 
 		// Go through all SEGMENT_COMMAND commands to get the total continuous range required.
@@ -745,7 +860,7 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 			struct SEGMENT_STRUCT* seg = (struct SEGMENT_STRUCT*) &cmds[p];
 
 			// Load commands are always sorted, so this will get us the maximum address.
-			if (seg->cmd == SEGMENT_COMMAND && strcmp(seg->segname, "__PAGEZERO") != 0 && seg->vmsize != 0)
+			if (seg->cmd == SEGMENT_COMMAND && strncmp(seg->segname, "__PAGEZERO", sizeof(seg->segname)) != 0 && seg->vmsize != 0)
 			{
 				if (base == -1)
 				{
@@ -760,6 +875,7 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 			p += seg->cmdsize;
 		}
 
+#endif
 		void* mmap_hint = (void*) base;
 		size_t reservation_size = mmapSize;
 #if defined(GEN_64BIT) && DARLING_EMU_GUEST_ARM64
@@ -868,6 +984,9 @@ no_slide:;
 	{
 		struct load_command* lc;
 
+#ifdef MLDR_RUST_MACHO
+		p = view.offsets[i];
+#endif
 		lc = (struct load_command*) &cmds[p];
 
 		switch (lc->cmd)
@@ -891,7 +1010,7 @@ no_slide:;
 #endif
 
 				// Skip zero-vmsize segments (e.g. __DWARF), __PAGEZERO or any unmapped zero-address segment
-				if (seg->vmsize == 0 || strcmp(seg->segname, "__PAGEZERO") == 0 || (seg->vmaddr == 0 && useprot == 0))
+				if (seg->vmsize == 0 || strncmp(seg->segname, "__PAGEZERO", sizeof(seg->segname)) == 0 || (seg->vmaddr == 0 && useprot == 0))
 				{
 					if (seg->vmaddr + slide + seg->vmsize > lr->vm_addr_max)
 						lr->vm_addr_max = seg->vmaddr + slide + seg->vmsize;
@@ -903,6 +1022,27 @@ no_slide:;
 
 				const size_t host_ps = mldr_get_host_page_size();
 				const size_t page_sz = mldr_get_macho_page_size(header.cputype);
+#ifdef MLDR_RUST_MACHO
+				const struct bm_request_v1 request = {
+					.address = seg_addr, .size = seg->vmsize,
+					.offset = seg->fileoff, .file_size = seg->filesize,
+					.slice_size = view.slice_size, .slice_offset = fat_offset,
+					.host_page = host_ps, .tail_alignment = header.cputype == CPU_TYPE_ARM64 ? page_sz : 1,
+				};
+				struct bm_layout_v1 plan;
+				if (bm_layout_v1(&request, sizeof(request), &plan, sizeof(plan)) != BM_OK ||
+				    plan.page_end > UINTPTR_MAX || plan.file_offset > INT64_MAX ||
+				    (view.image.width == 32 && plan.end > (UINT64_C(1) << 32)) ||
+				    (pie && (plan.page_start < view.image.base + slide ||
+				             plan.page_end - (view.image.base + slide) > mmapSize))) {
+					fprintf(stderr, "Invalid mapping for Mach-O segment %.16s\n", seg->segname);
+					exit(1);
+				}
+				const off_t file_offset = plan.file_offset;
+				const uintptr_t seg_end = plan.end;
+				const uintptr_t map_start = plan.page_start, map_end = plan.page_end;
+				const bool subpage_fallback = plan.copy;
+#else
 				const off_t file_offset = (off_t)(seg->fileoff + fat_offset);
 				const uintptr_t seg_end = (header.cputype == CPU_TYPE_ARM64)
 					? mldr_page_roundup(seg_addr + seg->vmsize, page_sz)
@@ -911,6 +1051,7 @@ no_slide:;
 				const uintptr_t map_end = mldr_page_roundup(seg_end, host_ps);
 				const bool subpage_fallback = ((seg_addr & (host_ps - 1)) != 0) ||
 					((seg->filesize > 0) && (((uintptr_t)file_offset & (host_ps - 1)) != 0));
+#endif
 
 #if defined(GEN_64BIT) && DARLING_EMU_GUEST_ARM64
 				if (lr->emulated_arm64)
@@ -946,7 +1087,7 @@ no_slide:;
 						if (rv == (void*)MAP_FAILED)
 						{
 							int err = errno;
-							fprintf(stderr, "Cannot mmap segment %s at %p: %s\n", seg->segname, (void*)seg_addr, strerror(err));
+							fprintf(stderr, "Cannot mmap segment %.16s at %p: %s\n", seg->segname, (void*)seg_addr, strerror(err));
 							mldr_explain_mmap_failure(err, seg_addr);
 							exit(1);
 						}
@@ -956,35 +1097,46 @@ no_slide:;
 						// zeros (start of __bss/__thread_bss), as the XNU loader guarantees.
 						if (seg->filesize < seg->vmsize)
 						{
+#ifdef MLDR_RUST_MACHO
+							const uintptr_t tail = plan.zero_start, tail_end = plan.zero_end;
+#else
 							uintptr_t tail = seg_addr + seg->filesize;
 							uintptr_t tail_end = mldr_page_roundup(tail, host_ps);
 							if (tail_end > seg_end)
 								tail_end = seg_end;
+#endif
 							if (tail_end > tail)
 							{
 								uintptr_t tail_pg = tail & ~(host_ps - 1);
-								if (!(useprot & PROT_WRITE))
-									mprotect((void*)tail_pg, host_ps, useprot | PROT_WRITE);
+								if (!(useprot & PROT_WRITE) && mprotect((void*)tail_pg, host_ps, useprot | PROT_WRITE)) {
+									perror("Cannot make Mach-O zero-fill page writable");
+									exit(1);
+								}
 								memset((void*)tail, 0, tail_end - tail);
-								if (!(useprot & PROT_WRITE))
-									mprotect((void*)tail_pg, host_ps, useprot);
+								if (!(useprot & PROT_WRITE) && mprotect((void*)tail_pg, host_ps, useprot)) {
+									perror("Cannot restore Mach-O zero-fill page protection");
+									exit(1);
+								}
 							}
 						}
 					}
 
 					// 2. Map the remaining BSS/anonymous pages (if any) beyond the file-backed pages.
-					size_t file_pages = seg->filesize > 0 ? mldr_page_roundup(seg->filesize, host_ps) : 0;
-					if (seg_end > seg_addr + file_pages)
+#ifdef MLDR_RUST_MACHO
+					const uintptr_t bss_addr = plan.anonymous_start;
+#else
+					const uintptr_t bss_addr = seg_addr + mldr_page_roundup(seg->filesize, host_ps);
+#endif
+					if (map_end > bss_addr)
 					{
-						uintptr_t bss_addr = seg_addr + file_pages;
-						size_t bss_size = mldr_page_roundup(seg_end - (seg_addr + file_pages), host_ps);
+						const size_t bss_size = map_end - bss_addr;
 
 						rv = LOADER_MMAP((void*)bss_addr, bss_size, useprot,
 								MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED_NOREPLACE, -1, 0);
 						if (rv == (void*)MAP_FAILED)
 						{
 							int err = errno;
-							fprintf(stderr, "Cannot mmap bss for segment %s at %p: %s\n", seg->segname, (void*)bss_addr, strerror(err));
+							fprintf(stderr, "Cannot mmap bss for segment %.16s at %p: %s\n", seg->segname, (void*)bss_addr, strerror(err));
 							mldr_explain_mmap_failure(err, bss_addr);
 							exit(1);
 						}
@@ -1012,14 +1164,14 @@ no_slide:;
 							if (!covered_by_prior_segment)
 							{
 								int err = errno;
-								fprintf(stderr, "Cannot mmap anonymous page for %s at %p: %s\n",
+								fprintf(stderr, "Cannot mmap anonymous page for %.16s at %p: %s\n",
 									seg->segname, (void*)pg, strerror(err));
 								mldr_explain_mmap_failure(err, pg);
 								exit(1);
 							}
 							if (mprotect((void*)pg, host_ps, PROT_READ | PROT_WRITE) != 0)
 							{
-								fprintf(stderr, "Cannot mprotect shared page for %s at %p: %s\n",
+								fprintf(stderr, "Cannot mprotect shared page for %.16s at %p: %s\n",
 									seg->segname, (void*)pg, strerror(errno));
 								exit(1);
 							}
@@ -1027,7 +1179,7 @@ no_slide:;
 						else if (rv == (void*)MAP_FAILED)
 						{
 							int err = errno;
-							fprintf(stderr, "Cannot mmap anonymous page for %s at %p: %s\n",
+							fprintf(stderr, "Cannot mmap anonymous page for %.16s at %p: %s\n",
 								seg->segname, (void*)pg, strerror(err));
 							mldr_explain_mmap_failure(err, pg);
 							exit(1);
@@ -1045,7 +1197,7 @@ no_slide:;
 							{
 								if (n < 0 && errno == EINTR)
 									continue;
-								fprintf(stderr, "Cannot pread segment %s: %s\n", seg->segname,
+								fprintf(stderr, "Cannot pread segment %.16s: %s\n", seg->segname,
 									n < 0 ? strerror(errno) : "unexpected EOF");
 								exit(1);
 							}
@@ -1056,8 +1208,12 @@ no_slide:;
 
 					if (seg->filesize < seg->vmsize)
 					{
+#ifdef MLDR_RUST_MACHO
+						const uintptr_t tail = plan.zero_start, tail_end = plan.zero_end;
+#else
 						uintptr_t tail = seg_addr + seg->filesize;
 						uintptr_t tail_end = seg_end;
+#endif
 						if (tail_end > tail)
 						{
 							memset((void*)tail, 0, tail_end - tail);
@@ -1079,11 +1235,12 @@ no_slide:;
 				if (seg->vmaddr + slide + seg->vmsize > lr->vm_addr_max)
 					lr->vm_addr_max = seg->vmaddr + slide + seg->vmsize;
 
-				if (strcmp(SEG_DATA, seg->segname) == 0)
+				if (strncmp(SEG_DATA, seg->segname, sizeof(seg->segname)) == 0)
 				{
 					// Look for section named __all_image_info for GDB integration
 					struct SECTION_STRUCT* sect = (struct SECTION_STRUCT*) (seg+1);
-					struct SECTION_STRUCT* end = (struct SECTION_STRUCT*) (&cmds[p + lc->cmdsize]);
+					size_t available = seg->cmdsize < sizeof(*seg) ? 0 : (seg->cmdsize - sizeof(*seg)) / sizeof(*sect);
+					struct SECTION_STRUCT* end = sect + (seg->nsects < available ? seg->nsects : available);
 
 					while (sect < end)
 					{
@@ -1177,6 +1334,10 @@ no_slide:;
 					entryPoint = thread_command_data[2 + 10];
 				}
 #elif defined(GEN_32BIT)
+				if (lc->cmdsize < 15 * sizeof(uint32_t)) {
+					fputs("Truncated i386 LC_UNIXTHREAD command\n", stderr);
+					exit(1);
+				}
 				entryPoint = ((uint32_t*) lc)[14];
 #endif
 				entryPoint += slide;
@@ -1272,11 +1433,17 @@ no_slide:;
 				break;
 		}
 
+#ifndef MLDR_RUST_MACHO
 		p += lc->cmdsize;
+#endif
 	}
 
 	// Pass 2: Apply exact union protections on all pages touched by subpage_fallback
 	const size_t host_ps = mldr_get_host_page_size();
+#ifdef MLDR_RUST_MACHO
+	struct mldr_protection_plan protections;
+	mldr_finalize_pages(&protections, segs, num_segs);
+#else
 	for (size_t i = 0; i < num_segs; i++)
 	{
 		if (!segs[i].subpage_fallback)
@@ -1306,6 +1473,7 @@ no_slide:;
 			}
 		}
 	}
+#endif
 
 	// Pass 3: Seal read-only segments if requested (code_signing_gate())
 	if (lr->seal_images)
@@ -1328,7 +1496,11 @@ no_slide:;
 
 			for (uintptr_t pg = start_pg; pg < end_pg; pg += host_ps)
 			{
+#ifdef MLDR_RUST_MACHO
+				int prot = mldr_run_prot(&protections, pg);
+#else
 				int prot = mldr_page_union_prot(pg, host_ps, segs, num_segs);
+#endif
 				bool already_sealed = false;
 				for (size_t prev = 0; prev < i; prev++)
 				{
@@ -1340,8 +1512,7 @@ no_slide:;
 					uintptr_t prev_end_pg = mldr_page_roundup(segs[prev].seg_addr + segs[prev].filesize, host_ps);
 					if (pg >= segs[prev].map_start && pg < prev_end_pg)
 					{
-						int prev_prot = mldr_page_union_prot(pg, host_ps, segs, num_segs);
-						if ((prev_prot & PROT_READ) && !(prev_prot & PROT_WRITE))
+						if ((prot & PROT_READ) && !(prot & PROT_WRITE))
 						{
 							already_sealed = true;
 							break;
@@ -1391,8 +1562,13 @@ no_slide:;
 	if (entryPoint && !lr->entry_point)
 		lr->entry_point = entryPoint;
 
+#ifdef MLDR_RUST_MACHO
+	free(view.offsets);
+	free(view.bytes);
+#else
 	if (tmp_map_base)
 		munmap(tmp_map_base, tmp_map_len);
+#endif
 
 	// the image was mapped from a snapshot (code_signing_gate()); the mappings keep it alive
 	if (fd != source_fd)
@@ -1400,6 +1576,7 @@ no_slide:;
 }
 
 
+#undef LOAD_SLICE
 #undef FUNCTION_NAME
 #undef SEGMENT_STRUCT
 #undef SEGMENT_COMMAND

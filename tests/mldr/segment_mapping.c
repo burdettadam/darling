@@ -74,8 +74,19 @@ bool __darling_arm64_rseq_cpu_offset(intptr_t* offset)
 }
 #endif
 
+#ifdef MLDR_RUST_MACHO
+static int backing_fd = -1;
+#endif
+
 static int code_signing_gate(int fd, uint64_t image_offset, struct load_results* lr)
 {
+#ifdef MLDR_RUST_MACHO
+	if (backing_fd >= 0) {
+		if (lseek(backing_fd, image_offset, SEEK_SET) != (off_t)image_offset)
+			exit(2);
+		return backing_fd;
+	}
+#endif
 	(void) image_offset; (void) lr;
 	return fd;
 }
@@ -268,6 +279,49 @@ static bool all_bytes(const uint8_t* p, size_t length, uint8_t value)
 			return false;
 	return true;
 }
+
+#ifdef MLDR_RUST_MACHO
+// A slice starting partway through a host page forces the copy path on
+// ordinary 4 KiB hosts. Bytes past the slice are present in the outer file.
+enum slice_case { SLICE_OK, SLICE_HEADER, SLICE_SHORT, SLICE_CHANGED };
+static enum slice_case slice_case;
+static void test_bounded_slice(void)
+{
+	const uint32_t offset = 256;
+	const uint32_t length = slice_case == SLICE_HEADER ? 16 :
+		(slice_case == SLICE_SHORT ? UNIT : UNIT + 16);
+	struct fixture thin, fat;
+	fixture_init(&thin, MH_EXECUTE, MH_PIE, 2 * UNIT);
+	add_segment(&thin, "__TEXT", IMAGE_BASE, UNIT, 0, UNIT, VM_PROT_READ);
+	add_segment(&thin, "__DATA", IMAGE_BASE + UNIT, UNIT, UNIT, 16, VM_PROT_READ | VM_PROT_WRITE);
+	memset(thin.bytes + UNIT, FILE_BYTE, 16);
+	memset(thin.bytes + UNIT + 16, TRAILING_BYTE, UNIT - 16);
+
+	fixture_init(&fat, 0, 0, offset + 2 * UNIT);
+	const uint32_t row[] = { 0xcafebabe, 1, TEST_CPU, 0, offset, length, 8 };
+	memcpy(fat.bytes, row, sizeof(row));
+	memcpy(fat.bytes + offset, thin.bytes, thin.size);
+	struct mldr_fat_slice selected = { offset, length, TEST_CPU, 0 };
+	int fd = fixture_file(&fat);
+	// As in a signed launch, the gate returns a distinct backing file.
+	// Only the selected row changes in the negative control.
+	if (slice_case == SLICE_CHANGED)
+		fat.bytes[20]--;
+	backing_fd = fixture_file(&fat);
+	if (lseek(fd, offset, SEEK_SET) != offset)
+		exit(2);
+	struct load_results lr = {0};
+	load64_slice(fd, false, &lr, &selected);
+	if (slice_case != SLICE_OK || !lr.mh)
+		exit(2);
+	const uint8_t* data = (const uint8_t*)lr.mh + UNIT;
+	check(all_bytes(data, 16, FILE_BYTE), "slice-relative copy starts at the requested file offset");
+	check(all_bytes(data + 16, UNIT - 16, 0), "the copied segment tail excludes adjacent file bytes");
+	close(fd);
+	free(thin.bytes);
+	free(fat.bytes);
+}
+#endif
 
 // An executable with __PAGEZERO, __TEXT, a __DATA segment whose zero-filled
 // part spans pages and ends in a partial page, __LINKEDIT, and a zero-vmsize
@@ -1138,6 +1192,16 @@ static void run(void (*test)(void), const char* name)
 int main(void)
 {
 	run(test_executable, "executable");
+#ifdef MLDR_RUST_MACHO
+	slice_case = SLICE_OK;
+	run(test_bounded_slice, "unaligned valid slice");
+	slice_case = SLICE_HEADER;
+	run_expect(test_bounded_slice, "header beyond selected slice refused", 1);
+	slice_case = SLICE_SHORT;
+	run_expect(test_bounded_slice, "segment beyond selected slice refused", 1);
+	slice_case = SLICE_CHANGED;
+	run_expect(test_bounded_slice, "different backing row refused", 1);
+#endif
 	run(test_dylinker, "dylinker");
 	run(test_subpage_isolated_rw, "subpage isolated rw");
 	run(test_subpage_isolated_rx, "subpage isolated rx");

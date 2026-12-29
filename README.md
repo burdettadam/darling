@@ -72,6 +72,10 @@ For a list of community packages, see the [Community Packages](https://docs.darl
 
 For build instructions, visit [Darling Docs](https://docs.darlinghq.org/build-instructions.html).
 
+### Optional Rust Mach-O reader
+
+The default mldr build needs no Rust toolchain. The [host reader experiment](src/startup/mldr/RUST_MACHO.md) uses Cargo, Rust 1.93 or newer and a pinned Burdettie OS checkout. Its independent C and Rust comparison can run without a guest installation.
+
 ### Swift toolchain (Combine.framework and the other Swift overlays)
 
 `Combine.framework` and the other Swift SDK overlays (`libswiftFoundation`, `libswiftDispatch`, CryptoKit and more) are built from the `src/external/swift` submodule with a Linux Swift toolchain. Without one, CMake configures with a warning, skips all of them, and the install has no `/System/Library/Frameworks/Combine.framework`: applications that link Combine then fail to start with `Library not loaded: /System/Library/Frameworks/Combine.framework/Versions/A/Combine`.
