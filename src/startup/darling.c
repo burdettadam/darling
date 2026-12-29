@@ -122,7 +122,7 @@ static void joinRootlessNamespaces(pid_t pid);
 static pid_t findInitProcess(bool removeStale);
 static pid_t lookupInitAsUser(bool removeStale);
 #ifdef DARLING_SUPERVISED_START
-extern void launcherRequestStart(uid_t uid, gid_t gid);
+extern struct session_result launcherRequestStart(uid_t uid, gid_t gid);
 #endif
 static bool lookUpLoginName(void);
 static bool resolveProgramArgument(int argc, char** argv);
@@ -811,7 +811,17 @@ int main(int argc, char ** argv)
 		// A lost join race must never be converted into a new start.
 		if (pidInit == 0 && !joinOnly && g_mode == LAUNCHER_MODE_NONROOT &&
 			strcmp(argv[1], "shell") == 0)
-			launcherRequestStart(g_originalUid, g_originalGid);
+		{
+			struct session_result start = launcherRequestStart(g_originalUid, g_originalGid);
+			if (start.outcome == SESSION_DENIED)
+				startError = "The supervisor denied the Darling startup request\n";
+			else if (start.outcome == SESSION_AUTHENTICATION_REQUIRED)
+				startError = "The supervisor requires authentication for Darling startup\n";
+			else if (start.outcome == SESSION_TRANSPORT_LOST)
+				startError = "The Darling startup request ended without a confirmed result\n";
+			else
+				startError = "The Darling startup request could not be sent\n";
+		}
 #endif
 		if (pidInit > 0)
 		{
