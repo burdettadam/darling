@@ -27,7 +27,7 @@ case "$1" in
             : >"prefix/private/etc/$name"
         done
         exit 0 ;;
-    owner|isolated|check) ;;
+    owner|isolated|isolated-worker|check) ;;
     *) exit 2 ;;
 esac
 
@@ -47,14 +47,19 @@ case "$1" in
         test -f "$HOME/restart-refusal"
         test ! -d "/proc/$(cat "$DPREFIX/.init.pid")"
         exit 0 ;;
-    isolated)
+    isolated|isolated-worker)
         # systemd constructs a separate mount namespace for ExecStartPost.
         # Identical read-only files do not permit joining across it.
         test -S "$DPREFIX/var/run/shellspawn.sock"
         server=$(cat "$DPREFIX/.init.pid")
         test "$MAINPID" -gt 1
         grep -Eq '^PPid:[[:space:]]+1$' "/proc/$MAINPID/status"
-        grep -Eq "^PPid:[[:space:]]+$MAINPID$" "/proc/$server/status"
+        if test "$1" = isolated-worker; then
+            . /trial/check-parent.sh
+            worker_cli "$MAINPID" "$server" /usr/bin/darling >/dev/null
+        else
+            grep -Eq "^PPid:[[:space:]]+$MAINPID$" "/proc/$server/status"
+        fi
         test "/proc/$MAINPID/ns/mnt" -ef "/proc/$server/ns/mnt"
         test ! /proc/self/ns/mnt -ef "/proc/$server/ns/mnt"
         rc=0

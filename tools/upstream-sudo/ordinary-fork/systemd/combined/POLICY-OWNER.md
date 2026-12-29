@@ -29,3 +29,18 @@ readiness. This checks the ordinary account, cancelled authentication,
 visudo and refusal by non-set-ID sudo. PID 1 owns the CLI and the CLI owns
 the server. This cannot establish protected enrollment or authorize
 privileged execution.
+
+## Gated ordinary worker
+
+For the worker run, keep the same observer-only image and add
+`worker.conf` to `ordinary@owner.service.d` after `owner.conf`. Link
+`worker-child.cpp` with the external supervisor library and libsystemd.
+Install it as `/trial/worker-child` and copy `check-parent.sh` to
+`/trial`. Run `/bin/sh /trial/verify-policy.sh worker` in the outer check.
+
+PID 1 now owns the worker. The worker pins its direct CLI child and
+checks the child's readiness message, identities and executable before
+notifying PID 1. The ordinary post-start check compares the running CLI
+with its read-only bind mount. The outer check independently compares it
+with the root-only source. Require both parent links, cancellation and
+full retirement before retry. This fixture grants no guest credentials.

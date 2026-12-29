@@ -5,6 +5,13 @@
 set -eu
 svc=darling-exec-supervisor.service
 unit=ordinary@owner.service
+mode=${1-direct}
+case "$mode" in
+    direct) ;;
+    worker) . /trial/check-parent.sh ;;
+    *) exit 1 ;;
+esac
+
 check_observer() {
     pid=$(systemctl show -p MainPID --value "$svc")
     test "$pid" -gt 1
@@ -25,7 +32,12 @@ start_guest() {
     owner=$(systemctl show -p MainPID --value "$unit")
     test "$owner" -gt 1
     server=$(cat /var/lib/ordinary-worker/prefix/.init.pid)
-    test "/proc/$owner/exe" -ef /opt/ordinary/darling
+    if test "$mode" = worker; then
+        cli=$(worker_cli "$owner" "$server" /opt/ordinary/darling)
+    else
+        cli=$owner
+    fi
+    test "/proc/$cli/exe" -ef /opt/ordinary/darling
     test "/proc/$server/exe" -ef /opt/ordinary/darlingserver
     test "/proc/$owner/root$image" -ef "$image"
     test -f /var/lib/ordinary-worker/refusal
@@ -47,14 +59,21 @@ while test "$i" -lt 200; do
     interrupted=$(systemctl show -p MainPID --value "$unit")
     if test "$interrupted" -gt 1; then
         child=$(cat /var/lib/ordinary-worker/prefix/.init.pid 2>/dev/null || :)
-        if test -n "$child" && test -d "/proc/$child" &&
-           grep -Eq "^PPid:[[:space:]]+$interrupted$" "/proc/$child/status"; then break; fi
+        if test -n "$child" && test -d "/proc/$child"; then
+            if test "$mode" = worker; then
+                interrupted_cli=$(worker_cli "$interrupted" "$child" /opt/ordinary/darling) && break
+            elif grep -Eq "^PPid:[[:space:]]+$interrupted$" "/proc/$child/status"; then
+                interrupted_cli=$interrupted
+                break
+            fi
+        fi
     fi
     sleep 0.1
 done
 test "$interrupted" -gt 1
 test "$child" -gt 1
-grep -Eq "^PPid:[[:space:]]+$interrupted$" "/proc/$child/status"
+test "$interrupted_cli" -gt 1
+grep -Eq "^PPid:[[:space:]]+$interrupted_cli$" "/proc/$child/status"
 test "$(systemctl show -p ActiveState --value "$unit")" = activating
 cancelled=$(systemctl show -p InvocationID --value "$unit")
 test -n "$cancelled"
@@ -72,6 +91,7 @@ test "$(systemctl show -p ExecMainCode --value "$svc")" = 1
 test "$(systemctl show -p ExecMainStatus --value "$svc")" = 2
 test "$(systemctl show -p ActiveState --value "$unit")" = inactive
 test ! -d "/proc/$interrupted"
+test ! -d "/proc/$interrupted_cli"
 test ! -d "/proc/$child"
 
 systemctl start "$svc"
@@ -79,8 +99,10 @@ check_observer
 start_guest
 test "$(systemctl show -p InvocationID --value "$unit")" != "$cancelled"
 test "$owner" != "$interrupted"
+test "$cli" != "$interrupted_cli"
 test "$server" != "$child"
 systemctl stop "$svc"
 test ! -d "/proc/$owner"
+test ! -d "/proc/$cli"
 test ! -d "/proc/$server"
 test ! -e /run/darling
