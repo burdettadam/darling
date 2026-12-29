@@ -130,7 +130,15 @@ class Runner:
         if self.started or not self.stopped:
             raise RuntimeError('A new prefix may start only after verified shutdown')
         self.current_prefix, self.started, self.stopped = prefix, True, False
-        self.guest(label + '-start', prefix, ['/usr/bin/id'], kind='start')
+        # Keep the original id output. Numeric queries also catch a successful
+        # start with different real and effective IDs, regardless of name lookup.
+        self.guest(label + '-start', prefix, ['/bin/sh', '-c', """
+            /usr/bin/id &&
+            real_uid=$(/usr/bin/id -ru) && [ "$real_uid" = "$1" ] &&
+            effective_uid=$(/usr/bin/id -u) && [ "$effective_uid" = "$1" ] &&
+            real_gid=$(/usr/bin/id -rg) && [ "$real_gid" = "$2" ] &&
+            effective_gid=$(/usr/bin/id -g) && [ "$effective_gid" = "$2" ]
+        """, 'sh', str(self.execution['host_uid']), str(self.execution['host_gid'])], kind='start')
 
     def stop(self, label, *, required=True):
         prefix = self.current_prefix

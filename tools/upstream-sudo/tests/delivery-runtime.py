@@ -444,6 +444,30 @@ class RunnerControls(unittest.TestCase):
         self.assertEqual(options['timeout'], 75)
         self.assertEqual(options['env']['DPREFIX'], str(self.runner.prefixes['fresh']))
 
+    def test_start_checks_real_and_effective_ids(self):
+        self.runner.stopped = True
+        self.runner.execution.update(host_uid=503, host_gid=504)
+        with self.quiet():
+            self.runner.start('first', self.runner.prefixes['fresh'])
+        command = self.calls[0][0][2:]
+        # Exercise the guest shell predicate with controlled id responses.
+        command[2] = """
+            fake_id() {
+                case "$1" in
+                    "") return 0 ;;
+                    -u|-ru) value=503 ;;
+                    -g|-rg) value=504 ;;
+                    *) return 2 ;;
+                esac
+                if [ "$1" = "$WRONG" ]; then value=0; fi
+                echo "$value"
+            }
+        """ + command[2].replace('/usr/bin/id', 'fake_id')
+        for wrong in ('', '-ru', '-u', '-rg', '-g'):
+            with self.subTest(wrong=wrong):
+                result = subprocess.run(command, env={'WRONG': wrong}, check=False)
+                self.assertEqual(result.returncode == 0, not wrong)
+
     def test_cli_refuses_local_guest_execution(self):
         environment = dict(os.environ)
         environment.pop('GITHUB_ACTIONS', None)
