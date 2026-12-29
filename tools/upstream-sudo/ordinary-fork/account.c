@@ -23,6 +23,36 @@ static bool ordinary(void)
     return getuid() == 1000 && geteuid() == 1000 && getgid() == 1000 && getegid() == 1000;
 }
 
+/* Cancel at the first hidden prompt. Never collect or supply a response. */
+static int cancel_prompt(int count, const struct pam_message **messages,
+    struct pam_response **responses, void *data)
+{
+    unsigned *calls = data;
+    ++*calls;
+    if (responses) *responses = NULL;
+    account_check(responses && count == 1 && messages && messages[0] &&
+        messages[0]->msg_style == PAM_PROMPT_ECHO_OFF, "sudo requests one hidden prompt");
+    return PAM_CONV_ERR;
+}
+
+static void check_cancelled_authentication(const char *user)
+{
+    unsigned calls = 0;
+    struct pam_conv conversation = {cancel_prompt, &calls};
+    pam_handle_t *handle = NULL;
+    int status = pam_start("sudo", user, &conversation, &handle);
+    account_check(status == PAM_SUCCESS && handle, "open the installed sudo service for cancellation");
+    if (status != PAM_SUCCESS || !handle) return;
+    status = pam_set_item(handle, PAM_RUSER, user);
+    account_check(status == PAM_SUCCESS, "record the ordinary caller for cancellation");
+    if (status == PAM_SUCCESS) {
+        status = pam_authenticate(handle, PAM_DISALLOW_NULL_AUTHTOK);
+        account_check(status == PAM_AUTH_ERR, "OpenDirectory denies cancelled authentication");
+    }
+    account_check(pam_end(handle, status) == PAM_SUCCESS, "close the cancelled transaction");
+    account_check(calls == 1, "cancellation ends the conversation without retry");
+}
+
 int main(int argc, char **argv)
 {
     if (argc == 2 && !strcmp(argv[1], "--entry")) {
@@ -55,6 +85,14 @@ int main(int argc, char **argv)
     printf("FORK_DIRECTORY checks=%u failures=%u\n", checks, failures);
     if (failures) goto done;
 
+    if (argc == 2) {
+        check_cancelled_authentication(user);
+        account_groups_free(&after);
+        account_check(ordinary(), "cancelled authentication preserves caller IDs");
+        account_check(account_groups_read(&after) && account_groups_equal(&before, &after),
+            "cancelled authentication preserves installed groups");
+        if (failures) goto done;
+    }
     unsigned start = checks;
     const char *missing = "darling-sudo-test-absent";
     found = NULL;
