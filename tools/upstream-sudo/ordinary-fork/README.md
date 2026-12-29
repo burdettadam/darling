@@ -1,5 +1,30 @@
 # Ordinary CLI fork diagnostic
 
+## Local systemd startup check
+
+Use [systemd](systemd/) only in a fresh, disposable, networkless Linux VM.
+Stage the standard NonRoot CLI and verified upstream payload in the VM
+image with all set-ID bits cleared. Keep the installed files root-owned.
+Check that both LaunchDaemons directories contain only regular plists
+without group or world write access and compare `private/etc/sudo.conf`
+with the staged configuration before boot.
+
+Use account `ordinary` (UID 1000) and group `darling` (GID 1000).
+Copy `ordinary@.service` and its instance drop-in directory to
+`/usr/lib/systemd/system/`. Place `ordinary.sh`, `expected-refusal.sh`
+and `../contracts/run-contract.sh` in `/trial/` with mode 0644.
+Start `ordinary@check.service` once. Require successful completion of
+both units and a zero exit status from the check.
+
+The preparation unit creates a stopped prefix. The check unit sees the
+original daemon definitions and configuration through read-only binds.
+This preserves ownership across the NonRoot copy without changing
+launchctl's checks. The guest must start shellspawn and refuse unchanged
+sudo with the exact non-setuid diagnostic. This does not qualify the
+protected supervisor, authentication or privileged execution.
+
+## Managed fork profiles
+
 Request the `fork` or `birth` profile of Managed exec validation on Linux 7.3
 on `burdettadam/darling` branch `work/sudo-managed-exec`. A push on that
 branch can also request it with `[ci ordinary-fork]` or `[ci ordinary-birth]`. The job requires

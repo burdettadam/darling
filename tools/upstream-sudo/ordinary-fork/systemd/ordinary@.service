@@ -1,0 +1,27 @@
+[Unit]
+Description=Disposable Darling ordinary guest check (%i)
+
+[Service]
+Type=oneshot
+User=ordinary
+Group=darling
+StateDirectory=ordinary-worker
+StateDirectoryMode=0700
+UMask=0077
+LimitNOFILE=65536
+TimeoutStartSec=180
+KillMode=control-group
+ExecStart=/bin/sh /trial/ordinary.sh %i
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
