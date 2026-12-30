@@ -123,6 +123,7 @@ static pid_t findInitProcess(bool removeStale);
 static pid_t lookupInitAsUser(bool removeStale);
 #ifdef DARLING_SUPERVISED_START
 extern struct session_result launcherRequestStart(uid_t uid, gid_t gid);
+extern struct session_result launcherRequestInteractiveStart(uid_t uid, gid_t gid);
 extern int launcherWaitSupervised(const char* report, const char* pin, const char* pipe, const char* gate);
 extern int launcherSupervisedOwner(const char* first, const char* second);
 #ifdef DARLING_QUALIFY_UNIT_OWNER
@@ -696,6 +697,14 @@ int main(int argc, char ** argv)
 
 	const bool foreground = strcmp(argv[1], "--foreground") == 0;
 	const bool joinOnly = g_mode == LAUNCHER_MODE_NONROOT && launcherSettingEnabled(getenv("DARLING_JOIN_ONLY"));
+#if defined(DARLING_SUPERVISED_START) && defined(DARLING_PROTECTED_STARTUP)
+	const bool authenticateStart = !strcmp(argv[1], "--authenticate-start");
+	if (authenticateStart && (argc != 2 || joinOnly || privilege != LAUNCHER_UNPRIVILEGED ||
+			g_mode != LAUNCHER_MODE_NONROOT || !g_originalUid || !g_originalGid))
+		return 1;
+#else
+	const bool authenticateStart = false;
+#endif
 	if (foreground)
 	{
 #if defined(DARLING_PROTECTED_STARTUP)
@@ -762,7 +771,7 @@ int main(int argc, char ** argv)
 		return prefixCommand(argc, argv);
 
 	int c;
-	while (!foreground)
+	while (!foreground && !authenticateStart)
 	{
 		static struct option long_options[] =
 		{
@@ -848,12 +857,15 @@ int main(int argc, char ** argv)
 		// Recheck after client setup and never fall through to local startup.
 		pidInit = initialized ? lookupInitAsUser(false) : 0;
 #ifdef DARLING_SUPERVISED_START
-		// Only an ordinary cold shell request may contact the start endpoint.
+		// Explicit interaction is a cold start only. Never join an existing session.
+		if (authenticateStart && pidInit != 0) return 1;
 		// A lost join race must never be converted into a new start.
 		if (pidInit == 0 && !joinOnly && g_mode == LAUNCHER_MODE_NONROOT &&
-			strcmp(argv[1], "shell") == 0)
+			(authenticateStart || strcmp(argv[1], "shell") == 0))
 		{
-			struct session_result start = launcherRequestStart(g_originalUid, g_originalGid);
+			struct session_result start = authenticateStart ?
+				launcherRequestInteractiveStart(g_originalUid, g_originalGid) :
+				launcherRequestStart(g_originalUid, g_originalGid);
 			if (start.outcome == SESSION_DENIED)
 				startError = "The supervisor denied the Darling startup request\n";
 			else if (start.outcome == SESSION_AUTHENTICATION_REQUIRED)
@@ -2152,6 +2164,9 @@ void showHelp(const char* argv0)
 	fprintf(stderr, "Usage:\n");
 	fprintf(stderr, "\t%s <program-path> [arguments...]\n", argv0);
 	fprintf(stderr, "\t%s shell [arguments...]\n", argv0);
+#if defined(DARLING_SUPERVISED_START) && defined(DARLING_PROTECTED_STARTUP)
+	fprintf(stderr, "\t%s --authenticate-start (request startup authentication only)\n", argv0);
+#endif
 #if !defined(DARLING_PROTECTED_STARTUP)
 	fprintf(stderr, "\t%s --foreground (NonRoot only, supervise the server until exit)\n", argv0);
 #ifdef DARLING_NONROOT_NOTIFY

@@ -230,7 +230,7 @@ extern "C" int launcherSupervisedUnit(const char* first, const char* second) try
 } catch (...) { return 1; }
 #endif
 
-extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
+static session_result requestStart(uid_t uid, gid_t gid, bool interactive) {
 	const session_result unsent{SESSION_NOT_DISPATCHED, 0};
 	uid_t real, effective, saved;
 	gid_t group, effectiveGroup, savedGroup;
@@ -242,12 +242,16 @@ extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 	SupervisorEndpoint::NativeConnection peer;
 	if (SupervisorEndpoint::connectStart(peer)) return unsent;
 	using Request = SupervisorTransport::RequestLifetime;
-	const char marker = Request::startMarker;
+	const char marker = interactive ? Request::interactiveStart : Request::startMarker;
 	// The supervisor may close immediately after its final packet. Validate
 	// the sender, exact frame and absence of rights before reporting denial.
 	// No reply grants permission to start a server or join a prefix.
 	const auto start = NativeWorkContext::Clock::now();
-	const auto budget = NativeWorkContext{}.withDeadline(start + std::chrono::seconds(4));
+	// Only explicit interaction permits a policy prompt. Never reconnect or
+	// turn a challenge into a second request.
+	const auto wait = std::chrono::seconds(4) +
+		(interactive ? Request::authenticationWindow : std::chrono::seconds::zero());
+	const auto budget = NativeWorkContext{}.withDeadline(start + wait);
 	SupervisorTransport::Reply reply;
 	bool started = false;
 	char answer = 0;
@@ -257,12 +261,14 @@ extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 	if (status.succeeded()) {
 		if (answer == Request::startDenied) return {SESSION_DENIED, 0};
 		if (answer == Request::startChallenge) return {SESSION_AUTHENTICATION_REQUIRED, 0};
-		if (answer == Request::workerPending || answer == Request::enrollmentPending) {
+		if ((!interactive && answer == Request::workerPending) || answer == Request::enrollmentPending) {
 			// One pending frame, one final frame on the original connection.
 			// Direct enrollment cannot publish an ordinary probe result.
 			const bool worker = answer == Request::workerPending;
 			const auto limit = worker ? Request::workerBudget : SupervisorTransport::timeout;
-			const auto finish = NativeWorkContext{}.withDeadline(start + limit);
+			// Interactive enrollment begins only after the affirmative policy reply.
+			const auto origin = interactive ? NativeWorkContext::Clock::now() : start;
+			const auto finish = NativeWorkContext{}.withDeadline(origin + limit);
 			std::array<FD, 1> none;
 			if (SupervisorTransport::waitCapture(finish, peer.control.fd(), -1,
 					reply.peer.fd(), POLLIN).succeeded() &&
@@ -274,4 +280,12 @@ extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 		}
 	}
 	return {SESSION_TRANSPORT_LOST, 0};
+}
+
+extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
+	return requestStart(uid, gid, false);
+}
+
+extern "C" session_result launcherRequestInteractiveStart(uid_t uid, gid_t gid) {
+	return requestStart(uid, gid, true);
 }
