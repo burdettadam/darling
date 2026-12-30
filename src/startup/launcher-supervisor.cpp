@@ -50,17 +50,68 @@ extern "C" pid_t launcherCloneServer(int* handle) {
 	return cloneServer(handle, nullptr);
 }
 
+static int parseHandle(const char* text) {
+	int fd = -1;
+	const char* end = text + strlen(text);
+	auto result = std::from_chars(text, end, fd);
+	return result.ec == std::errc{} && result.ptr == end && fd >= 3 ? fd : -1;
+}
+
+static int waitForServer(FD reader, pid_t pid, FD lifetime) {
+	const int handle = lifetime.fd();
+	int status = 0;
+	const int ready = launcherWaitForOwnedServer(reader.fd(), pid, handle, 30000, &status);
+	reader = {};
+	if (ready < 0) {
+		NativeChild::killAndReap(pid, handle);
+		return 1;
+	}
+	if (!ready) return WIFEXITED(status) && WEXITSTATUS(status) ? WEXITSTATUS(status) : 1;
+	pid_t ended;
+	do { ended = waitpid(pid, &status, 0); } while (ended < 0 && errno == EINTR);
+	return ended == pid && WIFEXITED(status) ? WEXITSTATUS(status) : 1;
+}
+
+// The trusted setup worker cloned the server before dropping its own
+// IDs and execing this CLI. Exec preserves parentage. Report only a
+// live direct child on the private service channel, never a PID from argv.
+extern "C" int launcherWaitSupervised(const char* report, const char* pin, const char* pipe, const char* gate) try {
+	const int channel = parseHandle(report), handle = parseHandle(pin), input = parseHandle(pipe);
+	const int release = parseHandle(gate);
+	if (release < 3 || release == channel || release == handle || release == input ||
+			channel < 3 || handle < 3 || input < 3 || channel == handle || channel == input || handle == input)
+		return 1;
+	const pid_t service = getppid();
+	StartupBirthReport birth;
+	FD lifetime(handle), reader(input);
+	NativeChild::Gate serverGate;
+	if (serverGate.inheritWriter(FD(release))) return 1;
+	if (birth.recover(FD(channel), service) || launcherPrepareServerFork() ||
+			prctl(PR_SET_PDEATHSIG, SIGKILL) || getppid() != service) return 1;
+	std::string state;
+	if (!SupervisorRecord::ordinaryState(state)) return 1;
+	FD directory(open(".", O_DIRECTORY | O_RDONLY | O_CLOEXEC));
+	if (!directory || flock(directory.fd(), LOCK_EX | LOCK_NB)) return 1;
+	struct stat info{};
+	int flags = fcntl(input, F_GETFL);
+	if (flags < 0 || (flags & (O_ACCMODE | O_PATH | O_NONBLOCK)) != O_RDONLY ||
+			fstat(input, &info) || !S_ISFIFO(info.st_mode)) return 1;
+	pid_t pid;
+	if (fcntl(handle, F_SETFD, FD_CLOEXEC) || fcntl(input, F_SETFD, FD_CLOEXEC) ||
+			NativePidfd::query(handle, pid, getpid()) || NativeChild::verifyDirect(pid, lifetime) ||
+			std::move(birth).send(pid, handle)) return 1;
+	if (serverGate.release([&] {
+		return getppid() == service ? NativeChild::verifyDirect(pid, lifetime) : -ESTALE;
+	})) return 1;
+	serverGate.close();
+	return waitForServer(std::move(reader), pid, std::move(lifetime));
+} catch (...) { return 1; }
+
 // A supervised foreground owner has no shell command, credential or
 // filesystem selection arguments. Both endpoints must originate from its
 // live root parent. Never retry a refused launch as a local CLI invocation.
 extern "C" int launcherSupervisedOwner(const char* first, const char* second) try {
-	auto parse = [](const char* text) {
-		int fd = -1;
-		const char* end = text + strlen(text);
-		auto result = std::from_chars(text, end, fd);
-		return result.ec == std::errc{} && result.ptr == end && fd >= 3 ? fd : -1;
-	};
-	const int server = parse(first), child = parse(second);
+	const int server = parseHandle(first), child = parseHandle(second);
 	if (server < 0 || child < 0 || server == child) return 1;
 	Delivery delivery;
 	const pid_t service = getppid();
@@ -99,17 +150,7 @@ extern "C" int launcherSupervisedOwner(const char* first, const char* second) tr
 	FD lifetime(handle);
 	writer = {};
 	delivery = {};
-	int status = 0;
-	const int ready = launcherWaitForOwnedServer(reader.fd(), pid, handle, 30000, &status);
-	reader = {};
-	if (ready < 0) {
-		NativeChild::killAndReap(pid, handle);
-		return 1;
-	}
-	if (!ready) return WIFEXITED(status) && WEXITSTATUS(status) ? WEXITSTATUS(status) : 1;
-	pid_t ended;
-	do { ended = waitpid(pid, &status, 0); } while (ended < 0 && errno == EINTR);
-	return ended == pid && WIFEXITED(status) ? WEXITSTATUS(status) : 1;
+	return waitForServer(std::move(reader), pid, std::move(lifetime));
 } catch (...) { return 1; }
 
 extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {

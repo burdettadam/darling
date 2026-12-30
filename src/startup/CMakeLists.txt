@@ -135,13 +135,14 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_BINARY_DIR}/src/external
 # an unprivileged launcher finds its installation prefix from <prefix>/<bindir>/darling
 file(RELATIVE_PATH darling_launcher_bindir "${CMAKE_INSTALL_PREFIX}" "${CMAKE_INSTALL_FULL_BINDIR}")
 target_compile_definitions(darling PRIVATE LAUNCHER_BINDIR=\"${darling_launcher_bindir}\")
-# An explicitly selected ordinary worker must find a non-set-ID CLI.
-# Leave the existing installation mode alone for all other configurations.
-if(DSERVER_BUILD_ORDINARY_WORKER)
+# Both supervisor-owned CLI paths require a non-set-ID executable.
+if(DSERVER_BUILD_ORDINARY_WORKER OR DARLING_COMPOSEFS_OBSERVED_STARTUP)
     install(TARGETS darling RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-    # Permit focused staging without removing the CLI from core_native.
-    install(TARGETS darling RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-        COMPONENT darling-ordinary-worker EXCLUDE_FROM_ALL)
+    if(DSERVER_BUILD_ORDINARY_WORKER)
+        # Permit focused staging without removing the CLI from core_native.
+        install(TARGETS darling RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+            COMPONENT darling-ordinary-worker EXCLUDE_FROM_ALL)
+    endif()
 else()
     install(TARGETS darling DESTINATION ${CMAKE_INSTALL_BINDIR}
         PERMISSIONS

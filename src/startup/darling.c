@@ -123,6 +123,7 @@ static pid_t findInitProcess(bool removeStale);
 static pid_t lookupInitAsUser(bool removeStale);
 #ifdef DARLING_SUPERVISED_START
 extern struct session_result launcherRequestStart(uid_t uid, gid_t gid);
+extern int launcherWaitSupervised(const char* report, const char* pin, const char* pipe, const char* gate);
 extern int launcherSupervisedOwner(const char* first, const char* second);
 #endif
 static bool lookUpLoginName(void);
@@ -634,6 +635,9 @@ int main(int argc, char ** argv)
 	// between the unprivileged modes (see launcherSelectMode()).
 	enum launcher_privilege privilege = launcherClassifyPrivilege(geteuid() == 0, getauxval(AT_SECURE) != 0, hasCapabilities());
 #ifdef DARLING_SUPERVISED_START
+	if (!strcmp(argv[1], "--supervised-wait"))
+		return argc == 6 && privilege == LAUNCHER_UNPRIVILEGED ?
+			launcherWaitSupervised(argv[2], argv[3], argv[4], argv[5]) : 1;
 	// Only the supervisor-owned CLI receives both private report sockets.
 	// This entry never switches identities or enters a guest namespace.
 	if (!strcmp(argv[1], "--supervised-start"))
