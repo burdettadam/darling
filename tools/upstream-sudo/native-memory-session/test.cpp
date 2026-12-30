@@ -1289,13 +1289,18 @@ int main(int argc, char** argv) {
     if (direct) request = direct->workContext();
 #endif
     Observer::Generation firstExec, firstHeld;
-    assert(observer->waitExec(request, image.fd(), firstExec).succeeded());
+    if (repairEscrow()) {
+        okay(session->waitLoaderExec(*observer, firstExec, request), "selected loader");
+        Observer::Generation replay;
+        assert(session->waitLoaderExec(*observer, replay, request) == -EALREADY);
+    } else assert(observer->waitExec(request, image.fd(), firstExec).succeeded());
     okay(observer->resume(firstExec), "resume initial exec");
     const Report first = receiveValue<Report>(reports[0]);
     struct stat sealed{}; assert(fstat(snapshot->descriptor(), &sealed) == 0);
     assert(first.device == sealed.st_dev && first.inode == sealed.st_ino && first.access == O_RDONLY);
     assert(first.seals == fcntl(snapshot->descriptor(), F_GET_SEALS));
-    assert(observer->hold(request, firstExec, image.fd(), firstHeld).succeeded());
+    if (repairEscrow()) okay(session->holdForMemoryRequest(*observer, firstExec, firstHeld, request), "memory request");
+    else assert(observer->hold(request, firstExec, image.fd(), firstHeld).succeeded());
     SupervisorCaptureBinding binding;
     int wrongWorker = 0;
     std::thread other([&] { wrongWorker = session->respondInitialMemory(*observer, firstHeld, binding, request); }); other.join();
@@ -1305,11 +1310,21 @@ int main(int argc, char** argv) {
     assert(receiveValue<char>(reports[0]) == '1');
     sendValue(commands[1], 'E'); okay(observer->resume(firstHeld), "resume to replacement");
     Observer::Generation secondExec, secondHeld;
-    assert(observer->waitExec(request, image.fd(), secondExec).succeeded());
+    if (repairEscrow()) {
+        okay(session->waitLoaderExec(*observer, secondExec, request), "selected loader");
+        Observer::Generation replay;
+        assert(session->waitLoaderExec(*observer, replay, request) == -EALREADY);
+    } else assert(observer->waitExec(request, image.fd(), secondExec).succeeded());
     okay(observer->resume(secondExec), "resume replacement exec");
+    if (repairEscrow()) {
+        Observer::Generation refused;
+        assert(session->holdForMemoryRequest(*observer, firstExec, refused, request) == -ESTALE);
+        assert(session->holdForMemoryRequest(*observer, secondExec, secondExec, request) == -EINVAL);
+    }
     const Report second = receiveValue<Report>(reports[0]);
     assert(second.device == sealed.st_dev && second.inode == sealed.st_ino && second.access == O_RDONLY && second.seals == first.seals);
-    assert(observer->hold(request, secondExec, image.fd(), secondHeld).succeeded());
+    if (repairEscrow()) okay(session->holdForMemoryRequest(*observer, secondExec, secondHeld, request), "memory request");
+    else assert(observer->hold(request, secondExec, image.fd(), secondHeld).succeeded());
     okay(session->respondReplacementMemory(*observer, secondHeld, binding, request), "replacement response");
     assert(binding.replacementFor(launch.target, 42) && binding.imageSequence == 2);
     assert(receiveValue<char>(reports[0]) == '2');
