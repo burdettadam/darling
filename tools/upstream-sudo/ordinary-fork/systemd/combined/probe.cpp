@@ -15,8 +15,11 @@ public:
 	int run() {
 		sigset_t blocked;
 		sigemptyset(&blocked);
-		sigaddset(&blocked, SIGCHLD);
+		// An unrelated inherited block must survive both launches.
+		sigaddset(&blocked, SIGUSR1);
 		if (sigprocmask(SIG_BLOCK, &blocked, nullptr)) return 10;
+		sigset_t original;
+		if (sigprocmask(SIG_BLOCK, nullptr, &original)) return 10;
 		gid_t group;
 		if (start(group) || group != 1000) return 11;
 		for (int exitCode : {0, 41, 42}) {
@@ -45,9 +48,15 @@ public:
 						profile->groups.size() != 2 || profile->groups[0] != 1000 || profile->groups[1] != 4243 ||
 						profile->procRoot.fd() < 3 || profile->userNamespace.fd() < 3)
 					_exit(43);
+				sigset_t inherited;
+				if (sigprocmask(SIG_BLOCK, nullptr, &inherited)) _exit(45);
+				for (int signal : {SIGTERM, SIGINT, SIGCHLD, SIGUSR1})
+					if (sigismember(&inherited, signal) != sigismember(&original, signal)) _exit(46);
 				_exit(exitCode);
 			}
 			if (pid < 0 || delivery) return 14;
+			sigset_t parent;
+			if (sigprocmask(SIG_BLOCK, nullptr, &parent) || sigismember(&parent, SIGCHLD) != 1) return 20;
 			siginfo_t status{};
 			if (caller.wait(status) || status.si_pid != pid || status.si_code != CLD_EXITED ||
 					status.si_status != exitCode) return 15;
