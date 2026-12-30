@@ -13,6 +13,9 @@ enum session_outcome {
 	SESSION_NOT_DISPATCHED,
 	SESSION_DENIED,
 	SESSION_AUTHENTICATION_REQUIRED,
+	// Only the worker's fixed ordinary readiness command ran. Never
+	// report a requested shell command as completed on this evidence.
+	SESSION_ORDINARY_READY,
 };
 
 struct session_result {

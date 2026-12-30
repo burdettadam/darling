@@ -1,0 +1,8 @@
+# Disposable VM only. Accessible only to the host supervisor account.
+[Socket]
+ListenSequentialPacket=/run/darling-ordinary.sock
+Accept=yes
+MaxConnections=1
+SocketMode=0600
+PassCredentials=yes
+RemoveOnStop=yes

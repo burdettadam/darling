@@ -65,3 +65,20 @@ use the same sandbox without the native mounts, a private ordinary-protected
 state directory and matching working directory. The worker must refuse
 the protected CLI. The ordinary run requires a successful fixed Darwin
 /usr/bin/true before readiness. PID 1 starts these checks independently.
+
+### Socket-activated ordinary readiness
+
+In the disposable VM, install darling-ordinary.socket and the matching
+template with the owner ownership and native mount drop-ins above. Start
+the socket before testing. With the installed supervisor --ordinary-probe,
+check denial and challenge with zero accepted connections. Keep the
+installed policy and service defaults unchanged outside this test.
+
+For the separate affirmative fixture, link probe.cpp with the protected
+launcher-supervisor.cpp and the same installation and supervisor objects
+as the policy observer. Use /trial/probe retry as the observer and
+/trial/probe client as ordinary-probe.service under the ordinary-start
+caller. Start ordinary@prepare, then run /bin/sh /trial/verify-activation.sh.
+The interrupted activation must drain before a fresh guest starts under
+the same observer. Readiness only certifies the fixed ordinary command.
+The CLI still returns failure for a requested shell command.

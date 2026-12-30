@@ -838,6 +838,8 @@ int main(int argc, char ** argv)
 				startError = "The supervisor denied the Darling startup request\n";
 			else if (start.outcome == SESSION_AUTHENTICATION_REQUIRED)
 				startError = "The supervisor requires authentication for Darling startup\n";
+			else if (start.outcome == SESSION_ORDINARY_READY)
+				return 1; // No command was dispatched or join authorized.
 			else if (start.outcome == SESSION_TRANSPORT_LOST)
 				startError = "The Darling startup request ended without a confirmed result\n";
 			else

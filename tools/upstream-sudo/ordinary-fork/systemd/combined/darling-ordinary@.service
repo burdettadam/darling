@@ -1,0 +1,31 @@
+# Disposable VM only. Use the prepared ordinary prefix and read-only mounts.
+[Unit]
+BindsTo=darling-exec-supervisor.service
+After=darling-exec-supervisor.service
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/libexec/darling-ordinary-worker --activated
+User=ordinary
+Group=darling
+StateDirectory=ordinary-worker
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/ordinary-worker
+LimitNOFILE=65536
+UMask=0077
+TimeoutStartSec=180
+TimeoutStopSec=35
+KillMode=control-group
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes

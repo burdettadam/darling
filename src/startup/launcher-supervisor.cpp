@@ -22,8 +22,8 @@ extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 	// The supervisor may close immediately after its final packet. Validate
 	// the sender, exact frame and absence of rights before reporting denial.
 	// No reply grants permission to start a server or join a prefix.
-	const auto budget = NativeWorkContext{}.withDeadline(
-		NativeWorkContext::Clock::now() + std::chrono::seconds(4));
+	const auto start = NativeWorkContext::Clock::now();
+	const auto budget = NativeWorkContext{}.withDeadline(start + std::chrono::seconds(4));
 	SupervisorTransport::Reply reply;
 	bool started = false;
 	char answer = 0;
@@ -33,6 +33,17 @@ extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 	if (status.succeeded()) {
 		if (answer == Request::startDenied) return {SESSION_DENIED, 0};
 		if (answer == Request::startChallenge) return {SESSION_AUTHENTICATION_REQUIRED, 0};
+		if (answer == Request::workerPending) {
+			// Continue on the original pinned connection. Never resend the
+			// start marker or accept rights from an ordinary worker probe.
+			const auto finish = NativeWorkContext{}.withDeadline(start + Request::workerBudget);
+			std::array<FD, 1> none;
+			if (SupervisorTransport::waitCapture(finish, peer.control.fd(), -1,
+					reply.peer.fd(), POLLIN).succeeded() &&
+					!receiveSupervisorPacketN(peer.control.fd(), peer.peer, &answer, 1, 0, none) &&
+					answer == Request::workerReady && !SupervisorTransport::supervisorStatus(reply.peer.fd()) &&
+					finish.checkpoint().succeeded()) return {SESSION_ORDINARY_READY, 0};
+		}
 	}
 	return {SESSION_TRANSPORT_LOST, 0};
 }
