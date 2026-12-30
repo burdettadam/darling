@@ -57,6 +57,11 @@ Run `verify-worker.sh` with `check-parent.sh` in /trial in the deny-only
 VM. Keep its non-set-ID protected CLI at /usr/bin/darling. Place the staged
 ordinary CLI at /opt/ordinary/darling and the worker at its installed path.
 Use the ordinary template and native mounts without the vchroot override.
+The worker pins the installed CLI and server before launch. At readiness
+the CLI must have exactly one direct server child. The activated worker
+checks the same server pidfd, parent, ordinary IDs and executable again
+after the systemd notification barrier. These checks apply only within
+the ordinary unit and cannot authorize protected enrollment.
 For ordinary@installed, reuse the owner ownership and supervisor drop-ins,
 set Type=notify, NotifyAccess=main, RemainAfterExit=no, KillMode=mixed,
 TimeoutStopSec=35, WorkingDirectory=/var/lib/ordinary-worker and replace
