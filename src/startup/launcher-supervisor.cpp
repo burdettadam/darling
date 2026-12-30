@@ -1,23 +1,39 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <darlingserver/supervisor-endpoint.hpp>
 #include <darlingserver/native-child-gate.hpp>
+#include <darlingserver/native-inherited-fds.hpp>
 #include <darlingserver/supervisor-request-lifetime.hpp>
 #include <darlingserver/supervisor-transport.hpp>
 #include "session-result.h"
+#include <darlingserver/external-supervisor.hpp>
+#include <darlingserver/supervisor-record.hpp>
+#include <charconv>
+#include <linux/close_range.h>
+#include <sys/file.h>
+extern "C" {
+#include "launcher-prefix.h"
+}
 
 using namespace DarlingServer;
 
 // Supervised starts keep the creation handle for the entire readiness
 // wait. A failed pin must never fall back to reopening the numeric PID.
-extern "C" pid_t launcherCloneServer(int* handle) {
+using Delivery = ExternalSupervisor::LaunchAuthority::CallerDelivery;
+static pid_t cloneServer(int* handle, Delivery* delivery) {
 	NativeChild::Gate gate;
 	FD lifetime;
 	const pid_t child = gate.create(lifetime);
 	if (!child) {
+		if (delivery) delivery->server = {};
 		gate.awaitRelease();
 		return 0;
 	}
-	int error = child < 0 ? child : gate.release([&] {
+	int error = child < 0 ? child : NativeChild::verifyDirect(child, lifetime);
+	if (!error && delivery) {
+		error = NativePidfd::checkDirectIdentity(lifetime.fd(), getpid(), child, getuid(), getgid());
+		if (!error) error = std::move(delivery->server).send(child, lifetime.fd());
+	}
+	if (!error) error = gate.release([&] {
 		return NativeChild::verifyDirect(child, lifetime);
 	});
 	if (error) {
@@ -29,6 +45,72 @@ extern "C" pid_t launcherCloneServer(int* handle) {
 	*handle = lifetime.extract();
 	return child;
 }
+
+extern "C" pid_t launcherCloneServer(int* handle) {
+	return cloneServer(handle, nullptr);
+}
+
+// A supervised foreground owner has no shell command, credential or
+// filesystem selection arguments. Both endpoints must originate from its
+// live root parent. Never retry a refused launch as a local CLI invocation.
+extern "C" int launcherSupervisedOwner(const char* first, const char* second) try {
+	auto parse = [](const char* text) {
+		int fd = -1;
+		const char* end = text + strlen(text);
+		auto result = std::from_chars(text, end, fd);
+		return result.ec == std::errc{} && result.ptr == end && fd >= 3 ? fd : -1;
+	};
+	const int server = parse(first), child = parse(second);
+	if (server < 0 || child < 0 || server == child) return 1;
+	Delivery delivery;
+	const pid_t service = getppid();
+	if (delivery.recoverReports(FD(server), FD(child)) || !closeInheritedRanges(server, child)) return 1;
+	std::string state;
+	if (!SupervisorRecord::ordinaryState(state) || launcherPrepareServerFork() ||
+			prctl(PR_SET_PDEATHSIG, SIGKILL) || service != getppid()) return 1;
+	FD executable;
+	struct stat info{};
+	if (SupervisorRecord::pinServer(executable, info) || (info.st_mode & (S_ISUID | S_ISGID))) return 1;
+	FD directory(open(".", O_DIRECTORY | O_RDONLY | O_CLOEXEC));
+	if (!directory || flock(directory.fd(), LOCK_EX | LOCK_NB)) return 1;
+	int pipes[2];
+	if (pipe2(pipes, O_CLOEXEC)) return 1;
+	FD reader(pipes[0]), writer(pipes[1]);
+	if (moveAboveStdio(writer) || moveAboveStdio(executable)) return 1;
+	auto uid = std::to_string(getuid()), gid = std::to_string(getgid());
+	auto readiness = std::to_string(writer.fd());
+	const pid_t owner = getpid();
+	int handle = -1;
+	pid_t pid = cloneServer(&handle, &delivery);
+	if (pid < 0) return 1;
+	if (!pid) {
+		if (prctl(PR_SET_PDEATHSIG, SIGKILL) || owner != getppid() ||
+				syscall(SYS_close_range, 3U, ~0U, CLOSE_RANGE_CLOEXEC)) _exit(126);
+		FD report;
+		if (delivery.child.passToExec(service, report) || fcntl(writer.fd(), F_SETFD, 0)) _exit(126);
+		auto channel = std::to_string(report.fd());
+		char name[] = "darlingserver", noRepair[] = "0", path[] = "PATH=/usr/bin:/bin";
+		char* arguments[]{name, state.data(), uid.data(), gid.data(), readiness.data(), noRepair, channel.data(), nullptr};
+		char* environment[]{path, nullptr};
+		execveat(executable.fd(), "", arguments, environment, AT_EMPTY_PATH);
+		_exit(126);
+	}
+	executable = {};
+	FD lifetime(handle);
+	writer = {};
+	delivery = {};
+	int status = 0;
+	const int ready = launcherWaitForOwnedServer(reader.fd(), pid, handle, 30000, &status);
+	reader = {};
+	if (ready < 0) {
+		NativeChild::killAndReap(pid, handle);
+		return 1;
+	}
+	if (!ready) return WIFEXITED(status) && WEXITSTATUS(status) ? WEXITSTATUS(status) : 1;
+	pid_t ended;
+	do { ended = waitpid(pid, &status, 0); } while (ended < 0 && errno == EINTR);
+	return ended == pid && WIFEXITED(status) ? WEXITSTATUS(status) : 1;
+} catch (...) { return 1; }
 
 extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 	const session_result unsent{SESSION_NOT_DISPATCHED, 0};

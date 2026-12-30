@@ -123,6 +123,7 @@ static pid_t findInitProcess(bool removeStale);
 static pid_t lookupInitAsUser(bool removeStale);
 #ifdef DARLING_SUPERVISED_START
 extern struct session_result launcherRequestStart(uid_t uid, gid_t gid);
+extern int launcherSupervisedOwner(const char* first, const char* second);
 #endif
 static bool lookUpLoginName(void);
 static bool resolveProgramArgument(int argc, char** argv);
@@ -632,6 +633,13 @@ int main(int argc, char ** argv)
 	// Whether the launcher has root's power decides the mode; the environment only chooses
 	// between the unprivileged modes (see launcherSelectMode()).
 	enum launcher_privilege privilege = launcherClassifyPrivilege(geteuid() == 0, getauxval(AT_SECURE) != 0, hasCapabilities());
+#ifdef DARLING_SUPERVISED_START
+	// Only the supervisor-owned CLI receives both private report sockets.
+	// This entry never switches identities or enters a guest namespace.
+	if (!strcmp(argv[1], "--supervised-start"))
+		return argc == 4 && privilege == LAUNCHER_UNPRIVILEGED ?
+			launcherSupervisedOwner(argv[2], argv[3]) : 1;
+#endif
 	if (privilege == LAUNCHER_PRIVILEGED_NOT_ROOT)
 	{
 		fprintf(stderr, "darling was started with privileges, but not as root (installed set-group-ID or with file capabilities,\n"

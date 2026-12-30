@@ -73,7 +73,8 @@ bool launcherDirSocketPath(char* out, size_t size, int dirfd, const char* suffix
 // connected descriptor, or -1 with errno set.
 int launcherConnectUnixSocket(const struct sockaddr_un* addr, unsigned int waitMs);
 
-// Restore default SIGCHLD handling in the launcher and fork a waitable server.
+// Restore default SIGCHLD handling before creating a waitable server.
+int launcherPrepareServerFork(void);
 // The parent owns the returned handle until readiness or rollback.
 // Supervised starts require the original handle from process creation.
 pid_t launcherForkServer(int* handle);
@@ -84,6 +85,8 @@ int launcherOpenProcessHandle(pid_t pid);
 // server (*status receives its wait status), or -1 with errno set.
 // exitWaitMs bounds only the wait for server exit after premature EOF.
 int launcherWaitForServerReady(int pipeFd, pid_t server, int handle, int exitWaitMs, int* status);
+// A supervised owner bounds the entire readiness wait, including open pipes.
+int launcherWaitForOwnedServer(int pipeFd, pid_t server, int handle, int exitWaitMs, int* status);
 
 // Only a failure hint for a NonRoot server without a shellspawn socket.
 // False also covers an unknown child state. Never use this to replace a server.

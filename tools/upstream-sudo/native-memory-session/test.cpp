@@ -361,7 +361,53 @@ static int nativeStage(char** argv, bool caller) {
     reap(server);
     return 0;
 }
+// Installed binaries. Ordinary ComposeFS startup must refuse before init.
+static int installedOwner() {
+    alarm(20);
+    assert(!getuid() && !prctl(PR_SET_CHILD_SUBREAPER, 1));
+    int server[2], init[2], enable = 1;
+    for (int* link : {server, init}) {
+        assert(!socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, link));
+        assert(!setsockopt(link[0], SOL_SOCKET, SO_PASSCRED, &enable, sizeof(enable)));
+    }
+    int handle;
+    const pid_t service = getpid();
+    const pid_t caller = NativeChild::create(NativeChild::PidNamespace::Inherit, handle);
+    assert(caller >= 0);
+    if (!caller) {
+        assert(!setgroups(0, nullptr) && !setresgid(1001,1001,1001) && !setresuid(1001,1001,1001));
+        assert(!prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
+        assert(!chdir("/var/lib/owner-test") && !clearenv());
+        assert(!setenv("STATE_DIRECTORY", "/var/lib/owner-test", 1));
+        assert(!syscall(SYS_close_range, 3U, ~0U, CLOSE_RANGE_CLOEXEC));
+        FD first, second;
+        assert(!BirthReport{FD(server[1])}.passToExec(service, first));
+        assert(!BirthReport{FD(init[1])}.passToExec(service, second));
+        auto a = std::to_string(first.fd()), b = std::to_string(second.fd());
+        execl("/usr/bin/darling", "darling", "--supervised-start", a.c_str(), b.c_str(), nullptr);
+        _exit(126);
+    }
+    FD lifetime(handle);
+    close(server[1]);
+    close(init[1]);
+    std::array<FD,1> pins;
+    pid_t daemon = -1;
+    pollfd pending{server[0], POLLIN, 0};
+    assert(poll(&pending, 1, 10000) == 1);
+    okay(receiveSupervisorPacketN(server[0], {caller,1001,1001}, &daemon,
+        sizeof(daemon), 1, pins), "ordinary owner birth");
+    assert(daemon > 1 && daemon != caller && daemon != service);
+    int status;
+    assert(waitpid(caller, &status, 0) == caller && WIFEXITED(status) && WEXITSTATUS(status) == EX_OSERR);
+    assert(processLifetimeStatus(pins[0].fd()) == -ESRCH);
+    char byte;
+    assert(recv(init[0], &byte, 1, MSG_DONTWAIT) == 0);
+    assert(waitpid(-1, &status, WNOHANG) == -1 && errno == ECHILD);
+    return 0;
+}
+
 int main(int argc, char** argv) {
+    if (argc == 2 && !strcmp(argv[1], "--installed-owner")) return installedOwner();
     if (argc == 15 && !strcmp(argv[1], "--caller-stage")) return nativeStage(argv, true);
     if (argc == 15 && !strcmp(argv[1], "--server-stage")) return nativeStage(argv, false);
     if (argc == 2 && !strcmp(argv[1], "--ordinary-caller")) {

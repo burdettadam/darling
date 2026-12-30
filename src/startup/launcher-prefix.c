@@ -180,14 +180,19 @@ bool launcherPrefixSocketAnswers(const char* prefix, const char* suffix, unsigne
 extern pid_t launcherCloneServer(int* handle);
 #endif
 
-pid_t launcherForkServer(int* handle)
+int launcherPrepareServerFork(void)
 {
-	*handle = -1;
 	// SIG_IGN survives exec and makes Linux discard child exit status.
 	// Reset it before the server can exit, keeping the signal mask intact.
 	struct sigaction action = { .sa_handler = SIG_DFL };
 	sigemptyset(&action.sa_mask);
-	if (sigaction(SIGCHLD, &action, NULL) < 0)
+	return sigaction(SIGCHLD, &action, NULL);
+}
+
+pid_t launcherForkServer(int* handle)
+{
+	*handle = -1;
+	if (launcherPrepareServerFork() < 0)
 		return -1;
 #ifdef DARLING_SUPERVISED_START
 	return launcherCloneServer(handle);
@@ -220,7 +225,7 @@ static pid_t waitServer(pid_t server, int* status)
 	return result;
 }
 
-int launcherWaitForServerReady(int pipeFd, pid_t server, int handle, int exitWaitMs, int* status)
+static int waitForServerReady(int pipeFd, pid_t server, int handle, int exitWaitMs, int* status, bool bounded)
 {
 	if (pipeFd < 0 || server <= 0 || exitWaitMs <= 0 || !status)
 	{
@@ -230,7 +235,9 @@ int launcherWaitForServerReady(int pipeFd, pid_t server, int handle, int exitWai
 	// A helper can retain the write end after its parent exits. Watch the
 	// direct child independently and keep waitpid as the source of status.
 	struct pollfd watch[] = {{pipeFd, POLLIN, 0}, {handle, POLLIN, 0}};
-	struct timespec closedAt;
+	struct timespec started;
+	if (bounded && clock_gettime(CLOCK_MONOTONIC, &started) < 0)
+		return -1;
 	int result = -1;
 	for (;;)
 	{
@@ -241,13 +248,13 @@ int launcherWaitForServerReady(int pipeFd, pid_t server, int handle, int exitWai
 			break;
 		}
 		int timeout = -1;
-		if (watch[0].fd < 0)
+		if (bounded || watch[0].fd < 0)
 		{
 			struct timespec now;
 			if (clock_gettime(CLOCK_MONOTONIC, &now) < 0)
 				break;
-			long long elapsed = (now.tv_sec - closedAt.tv_sec) * 1000000000LL
-				+ now.tv_nsec - closedAt.tv_nsec;
+			long long elapsed = (now.tv_sec - started.tv_sec) * 1000000000LL
+				+ now.tv_nsec - started.tv_nsec;
 			if (elapsed / 1000000 >= exitWaitMs)
 			{
 				errno = ETIMEDOUT;
@@ -277,7 +284,7 @@ int launcherWaitForServerReady(int pipeFd, pid_t server, int handle, int exitWai
 		{
 			// EOF can precede an ordinary exit. Preserve its status without
 			// waiting indefinitely for a live server that closed the pipe.
-			if (clock_gettime(CLOCK_MONOTONIC, &closedAt) < 0)
+			if (!bounded && clock_gettime(CLOCK_MONOTONIC, &started) < 0)
 				break;
 			watch[0].fd = -1;
 			continue;
@@ -289,6 +296,16 @@ int launcherWaitForServerReady(int pipeFd, pid_t server, int handle, int exitWai
 		break;
 	}
 	return result;
+}
+
+int launcherWaitForServerReady(int pipeFd, pid_t server, int handle, int exitWaitMs, int* status)
+{
+	return waitForServerReady(pipeFd, server, handle, exitWaitMs, status, false);
+}
+
+int launcherWaitForOwnedServer(int pipeFd, pid_t server, int handle, int exitWaitMs, int* status)
+{
+	return waitForServerReady(pipeFd, server, handle, exitWaitMs, status, true);
 }
 
 // In NonRoot mode the server forks launchd on its main thread after

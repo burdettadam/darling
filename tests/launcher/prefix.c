@@ -516,9 +516,12 @@ static void test_server_ready_pipe(void)
 		close(fds[1]);
 		_exit(read(release[0], &byte, 1) == 0 ? 0 : 1);
 	}
-	close(fds[1]);
 	handle = launcherOpenProcessHandle(server);
 	CHECK(launcherWaitForServerReady(fds[0], server, handle, 5000, &status) == 1);
+	// The retained writer keeps this pipe open. The supervised owner
+	// still has a deadline, independent of the existing EOF grace period.
+	CHECK(launcherWaitForOwnedServer(fds[0], server, handle, 100, &status) == -1 && errno == ETIMEDOUT);
+	close(fds[1]);
 	CHECK(launcherWaitForServerReady(fds[0], server, handle, 100, &status) == -1 && errno == ETIMEDOUT);
 	close(release[0]);
 	close(release[1]);
