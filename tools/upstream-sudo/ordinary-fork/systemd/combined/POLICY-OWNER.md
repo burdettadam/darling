@@ -82,3 +82,11 @@ caller. Start ordinary@prepare, then run /bin/sh /trial/verify-activation.sh.
 The interrupted activation must drain before a fresh guest starts under
 the same observer. Readiness only certifies the fixed ordinary command.
 The CLI still returns failure for a requested shell command.
+
+For service recovery, repeat from a fresh disposable prefix with the installed
+darling-exec-supervisor --ordinary-probe under the same unit restrictions.
+Keep /trial/probe client as the ordinary requester. Run
+/bin/sh /trial/verify-activation.sh --service-stop. The first client must
+fail while startup is in progress. The original service and its worker tree
+must retire before a new service instance can start a fresh ordinary guest.
+Neither path enables protected enrollment.
