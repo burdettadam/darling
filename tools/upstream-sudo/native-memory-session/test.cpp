@@ -1193,8 +1193,11 @@ int main(int argc, char** argv) {
 #endif
     assert(pending.bind({}) == -EPERM);
     pid_t serverPid = -1, childPid = -1;
+    std::unique_ptr<Observer> observer;
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
-    const auto handoff = enrollment.enrollReported(serverPid, childPid);
+    const auto handoff = enrollment.enrollReported(serverPid, childPid,
+        repairEscrow() ? &observer : nullptr);
+    assert(bool(observer) == repairEscrow());
     assert(handoff.outcome == SupervisorEvent::ListenerWatch::Outcome::Enrolled);
     okay(handoff.status, "enroll launch");
     assert(!enrollment.takeResult());
@@ -1212,8 +1215,11 @@ int main(int argc, char** argv) {
     assert(SupervisorEndpoint::connectNative(launch.target, retired) == -ECONNREFUSED);
     assert(!retired.node && !retired.control);
     if (!repairEscrow()) assert(receiveValue<char>(reports[0]) == 'N');
-    std::unique_ptr<Observer> observer;
-    okay(session->prepareMemoryObserver(observer), "prepare observer");
+    if (!observer) {
+        if (repairEscrow()) assert(session->runtimeStatus() == -EAGAIN);
+        okay(session->prepareMemoryObserver(observer), "prepare observer");
+    }
+    assert(!session->awaitingObserver());
     if (repairEscrow()) {
         assert(receiveValue<char>(reports[0]) == 'N');
         finishRequest();
