@@ -462,9 +462,9 @@ static void serverMain(pid_t service, int source, int nativeGate,
     std::array<FD, 3> pipeRights;
     auto exchange = [&](Protocol::Binding selected, Protocol::Slots& slots) {
         Protocol::Request request{}; Protocol::Response response{};
-        okay(Protocol::encode(selected, request), "standard encode");
         SupervisorTransport::Reply reply; bool sent = false;
         const bool incoming = pipeIssue() && selected.phase == dserver_exec_startup_admit;
+        okay(Protocol::encode(selected, request, incoming), "standard encode");
         auto outcome = SupervisorTransport::exchange({}, replacement.fd(), {service, 0, 0},
             &request, sizeof(request), &response, sizeof(response), incoming ? 3 : 0, targetPin.fd(), reply, sent,
             incoming ? SupervisorTransport::ReplyKind::StartupStandards : SupervisorTransport::ReplyKind::ExistingProtocol);
