@@ -105,7 +105,7 @@ SOURCE_NAMES = tuple(sorted(set(shared.controller.SOURCE_NAMES + shared.VM_SOURC
     MODULE + '/' + name for name in (
         'run.py', 'fixture.py', 'README.md', 'vm-run.py', 'vm-prepare.py',
         'vm-guest.py', 'vm-init.sh', 'probe/Cargo.toml', 'probe/Cargo.lock', 'probe/src/main.rs',
-        'probe/src/kernel.rs', 'probe/src/lib.rs', 'probe/src/bin/darling-composefs-mount.rs',
+        'probe/src/kernel.rs', 'probe/src/lib.rs', 'probe/src/preflight.rs', 'probe/src/bin/darling-composefs-mount.rs',
         'probe/CLI.md', 'probe/MOUNT-HELPER.md', 'dependency.py', 'test-dependency-contract.py',
         'patches/composefs-source-fd.json', 'patches/composefs-source-fd.patch', 'patches/LICENSE-MIT.composefs',
     )) + ('.github/workflows/composefs-backing-vm.yaml', 'THIRD-PARTY-NOTICES.md'))))

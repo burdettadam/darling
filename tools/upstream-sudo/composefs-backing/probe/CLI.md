@@ -147,3 +147,24 @@ Direct support dependencies are anyhow (MIT OR Apache-2.0),
 libc (MIT OR Apache-2.0), rustix (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR
 MIT), serde_json (MIT OR Apache-2.0), and Tokio (MIT). The lockfile fixes the
 transitive dependency graph for the recorded build.
+
+## Supervisor installation preflight
+
+The optional Linux supervisor build can verify the selected backing objects
+before opening its listeners. In the same isolated checkout prepared by
+`dependency.stage`, use the config from `dependency.cargo_config` and the
+committed lockfile. From the probe directory run
+
+```sh
+cargo rustc --locked --release --lib --features installation-preflight \
+    --config "$COMPOSEFS_PATCH_CONFIG" --crate-type staticlib
+```
+
+Pass the absolute path to the resulting `release/libcomposefs_probe.a` as
+`-DDSERVER_COMPOSEFS_PREFLIGHT_LIBRARY=...` when configuring the supervisor.
+The default build omits this step. The archive reads the measured image by
+descriptor and returns only its referenced object digests. The service checks
+ownership, fs-verity and readability before readiness. Its 60-second budget is
+checked between operations. The systemd startup timeout still applies.
+Enrollment repeats the full generation checks under the existing request
+deadline. No authorization or writable state is cached.

@@ -53,6 +53,23 @@ pub fn inspect_file(file: &File) -> Result<Value> {
     kernel::verity_observation(file)
 }
 
+fn check_metadata(bytes: &[u8]) -> Result<usize> {
+    let image = Image::open_max_size(bytes, MAX_IMAGE_BYTES as usize)?.restrict_to_composefs()?;
+    ensure!(
+        image.header.composefs_version.get() == 1,
+        "actual image format is not V1"
+    );
+    ensure!(
+        image.block_size == 4096,
+        "actual EROFS block size is not 4096"
+    );
+    image.fsck_metadata().context("checking image metadata")?;
+    Ok(image.block_size)
+}
+
+#[cfg(feature = "installation-preflight")]
+mod preflight;
+
 pub fn verified_image(repo: &Repo, digest: &Sha256HashValue) -> Result<Value> {
     let (fd, verified) = repo
         .open_digest(digest)
@@ -79,21 +96,12 @@ pub fn verified_image(repo: &Repo, digest: &Sha256HashValue) -> Result<Value> {
         bytes.len() as u64 <= MAX_IMAGE_BYTES,
         "image grew beyond bound"
     );
-    let image = Image::open_max_size(&bytes, MAX_IMAGE_BYTES as usize)?.restrict_to_composefs()?;
-    ensure!(
-        image.header.composefs_version.get() == 1,
-        "actual image format is not V1"
-    );
-    ensure!(
-        image.block_size == 4096,
-        "actual EROFS block size is not 4096"
-    );
-    image.fsck_metadata().context("checking image metadata")?;
+    let block_size = check_metadata(&bytes)?;
     Ok(json!({
         "digest": digest.to_hex(),
         "size": bytes.len(),
         "verity": verity,
-        "format": {"composefs_version": 1, "erofs_block_size": image.block_size},
+        "format": {"composefs_version": 1, "erofs_block_size": block_size},
     }))
 }
 

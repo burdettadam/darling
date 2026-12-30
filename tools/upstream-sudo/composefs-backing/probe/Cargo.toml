@@ -8,6 +8,9 @@ publish = false
 [workspace]
 resolver = "2"
 
+[features]
+installation-preflight = []
+
 [dependencies]
 anyhow = "1.0"
 # The bounded build stages this exact commit and applies the hash-bound source-FD
