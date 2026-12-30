@@ -578,8 +578,13 @@ int main(int argc, char** argv) {
         finishRequest();
     }
     auto identity = [&] {
-        return NativeExecGenerationObserver::CaptureIdentity{
+        NativeExecGenerationObserver::CaptureIdentity profile{
             1001, 1001, groups, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
+        if (!strcmp(testCase, "cancel")) {
+            profile.procRoot = FD(open("/proc", O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+            assert(profile.procRoot.fd() >= 0);
+        }
+        return profile;
     };
     ExternalSupervisor::LaunchAuthority::CallerDelivery delivery;
     if (!strcmp(testCase, "owner-retry")) {
