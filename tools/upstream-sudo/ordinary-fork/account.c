@@ -81,8 +81,9 @@ int main(int argc, char **argv)
     account_check(getpwuid_r(1000, &record, buffer, sizeof(buffer), &found) == 0 &&
         found && found->pw_name && !strcmp(found->pw_name, user) &&
         found->pw_uid == 1000 && found->pw_gid == 1000 &&
+        found->pw_passwd && !strcmp(found->pw_passwd, "*") &&
         found->pw_dir && found->pw_dir[0] == '/' && found->pw_shell && found->pw_shell[0] == '/',
-        "numeric lookup returns the ordinary guest user with absolute home and shell");
+        "numeric lookup returns the ordinary guest user with masked password and absolute home and shell");
     if (!failures)
         account_directory_user(user, 1000, 1000, record.pw_dir, record.pw_shell);
     account_check(ordinary(), "directory queries preserve caller IDs");
@@ -94,7 +95,12 @@ int main(int argc, char **argv)
     if (argc == 2) {
         check_cancelled_authentication(user);
         account_groups_free(&after);
-        account_check(ordinary(), "cancelled authentication preserves caller IDs");
+        found = NULL;
+        account_check(ordinary() &&
+            getpwnam_r(user, &record, buffer, sizeof(buffer), &found) == 0 &&
+            found && found->pw_uid == 1000 && found->pw_gid == 1000 &&
+            found->pw_passwd && !strcmp(found->pw_passwd, "*"),
+            "cancelled authentication preserves caller IDs and the masked public account");
         account_check(account_groups_read(&after) && account_groups_equal(&before, &after),
             "cancelled authentication preserves installed groups");
         if (failures) goto done;
