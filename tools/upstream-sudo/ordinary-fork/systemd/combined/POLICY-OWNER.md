@@ -60,8 +60,11 @@ Use the ordinary template and native mounts without the vchroot override.
 The worker pins the installed CLI and server before launch. At readiness
 the CLI must have exactly one direct server child. The activated worker
 checks the same server pidfd, parent, ordinary IDs and executable again
-after the systemd notification barrier. These checks apply only within
-the ordinary unit and cannot authorize protected enrollment.
+after the systemd notification barrier. Before replying to the requester,
+the supervisor independently checks the worker, CLI and server against
+the same systemd unit, ordinary IDs and parent chain using pidfds. The
+worker still performs the executable comparisons. Neither check authorizes
+protected enrollment.
 For ordinary@installed, reuse the owner ownership and supervisor drop-ins,
 set Type=notify, NotifyAccess=main, RemainAfterExit=no, KillMode=mixed,
 TimeoutStopSec=35, WorkingDirectory=/var/lib/ordinary-worker and replace
