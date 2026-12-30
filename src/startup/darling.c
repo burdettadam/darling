@@ -125,6 +125,9 @@ static pid_t lookupInitAsUser(bool removeStale);
 extern struct session_result launcherRequestStart(uid_t uid, gid_t gid);
 extern int launcherWaitSupervised(const char* report, const char* pin, const char* pipe, const char* gate);
 extern int launcherSupervisedOwner(const char* first, const char* second);
+#ifdef DARLING_QUALIFY_UNIT_OWNER
+extern int launcherSupervisedUnit(const char* first, const char* second);
+#endif
 #endif
 static bool lookUpLoginName(void);
 static bool resolveProgramArgument(int argc, char** argv);
@@ -640,6 +643,11 @@ int main(int argc, char ** argv)
 			launcherWaitSupervised(argv[2], argv[3], argv[4], argv[5]) : 1;
 	// Only the supervisor-owned CLI receives both private report sockets.
 	// This entry never switches identities or enters a guest namespace.
+#ifdef DARLING_QUALIFY_UNIT_OWNER
+	if (!strcmp(argv[1], "--supervised-unit"))
+		return argc == 4 && privilege == LAUNCHER_UNPRIVILEGED ?
+			launcherSupervisedUnit(argv[2], argv[3]) : 1;
+#endif
 	if (!strcmp(argv[1], "--supervised-start"))
 		return argc == 4 && privilege == LAUNCHER_UNPRIVILEGED ?
 			launcherSupervisedOwner(argv[2], argv[3]) : 1;

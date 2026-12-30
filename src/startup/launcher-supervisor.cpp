@@ -8,6 +8,9 @@
 #include <darlingserver/external-supervisor.hpp>
 #include <darlingserver/supervisor-record.hpp>
 #include <charconv>
+#ifdef DARLING_QUALIFY_UNIT_OWNER
+#include <systemd/sd-login.h>
+#endif
 #include <linux/close_range.h>
 #include <sys/file.h>
 extern "C" {
@@ -19,7 +22,7 @@ using namespace DarlingServer;
 // Supervised starts keep the creation handle for the entire readiness
 // wait. A failed pin must never fall back to reopening the numeric PID.
 using Delivery = ExternalSupervisor::LaunchAuthority::CallerDelivery;
-static pid_t cloneServer(int* handle, Delivery* delivery) {
+static pid_t cloneServer(int* handle, Delivery* delivery, int confirmation = -1) {
 	NativeChild::Gate gate;
 	FD lifetime;
 	const pid_t child = gate.create(lifetime);
@@ -33,6 +36,26 @@ static pid_t cloneServer(int* handle, Delivery* delivery) {
 		error = NativePidfd::checkDirectIdentity(lifetime.fd(), getpid(), child, getuid(), getgid());
 		if (!error) error = std::move(delivery->server).send(child, lifetime.fd());
 	}
+#ifdef DARLING_QUALIFY_UNIT_OWNER
+	// The qualification child must never leave its private creation gate.
+	// Only an authenticated abort distinguishes a completed birth check
+	// from a malformed packet, timeout or transport failure.
+	if (!error && confirmation >= 0) {
+		ucred peer{};
+		std::array<FD, 1> none;
+		char marker;
+		pollfd pending{confirmation, POLLIN | POLLRDHUP, 0};
+		const bool aborted = !readChannelPeer(confirmation, peer) && !peer.uid && !peer.gid &&
+			poll(&pending, 1, 3000) == 1 && pending.revents == POLLIN &&
+			!receiveSupervisorPacketN(confirmation, peer, &marker, 1, 0, none) && marker == 'A' &&
+			!NativeChild::verifyDirect(child, lifetime);
+		gate.close();
+		NativeChild::killAndReap(child, lifetime.fd());
+		return aborted ? -2 : -1;
+	}
+#else
+	(void)confirmation;
+#endif
 	if (!error) error = gate.release([&] {
 		return NativeChild::verifyDirect(child, lifetime);
 	});
@@ -108,17 +131,12 @@ extern "C" int launcherWaitSupervised(const char* report, const char* pin, const
 } catch (...) { return 1; }
 
 // A supervised foreground owner has no shell command, credential or
-// filesystem selection arguments. Both endpoints must originate from its
-// live root parent. Never retry a refused launch as a local CLI invocation.
-extern "C" int launcherSupervisedOwner(const char* first, const char* second) try {
-	const int server = parseHandle(first), child = parseHandle(second);
-	if (server < 0 || child < 0 || server == child) return 1;
-	Delivery delivery;
-	const pid_t service = getppid();
-	if (delivery.recoverReports(FD(server), FD(child)) || !closeInheritedRanges(server, child)) return 1;
+// filesystem selection arguments. The direct entry authenticates both
+// endpoints against the live root parent. Never retry a refused launch as a local CLI invocation.
+static int runSupervisedOwner(Delivery& delivery, pid_t service, pid_t parent, int confirmation = -1) {
 	std::string state;
 	if (!SupervisorRecord::ordinaryState(state) || launcherPrepareServerFork() ||
-			prctl(PR_SET_PDEATHSIG, SIGKILL) || service != getppid()) return 1;
+			prctl(PR_SET_PDEATHSIG, SIGKILL) || parent != getppid()) return 1;
 	FD executable;
 	struct stat info{};
 	if (SupervisorRecord::pinServer(executable, info) || (info.st_mode & (S_ISUID | S_ISGID))) return 1;
@@ -132,7 +150,10 @@ extern "C" int launcherSupervisedOwner(const char* first, const char* second) tr
 	auto readiness = std::to_string(writer.fd());
 	const pid_t owner = getpid();
 	int handle = -1;
-	pid_t pid = cloneServer(&handle, &delivery);
+	pid_t pid = cloneServer(&handle, &delivery, confirmation);
+#ifdef DARLING_QUALIFY_UNIT_OWNER
+	if (confirmation >= 0) return pid == -2 ? 75 : 1;
+#endif
 	if (pid < 0) return 1;
 	if (!pid) {
 		if (prctl(PR_SET_PDEATHSIG, SIGKILL) || owner != getppid() ||
@@ -151,7 +172,54 @@ extern "C" int launcherSupervisedOwner(const char* first, const char* second) tr
 	writer = {};
 	delivery = {};
 	return waitForServer(std::move(reader), pid, std::move(lifetime));
+}
+
+extern "C" int launcherSupervisedOwner(const char* first, const char* second) try {
+	const int server = parseHandle(first), child = parseHandle(second);
+	if (server < 0 || child < 0 || server == child) return 1;
+	Delivery delivery;
+	const pid_t service = getppid();
+	if (delivery.recoverReports(FD(server), FD(child)) || !closeInheritedRanges(server, child)) return 1;
+	return runSupervisedOwner(delivery, service, service);
 } catch (...) { return 1; }
+
+#ifdef DARLING_QUALIFY_UNIT_OWNER
+// Separate qualification entry. The worker is the CLI parent, never
+// the report authority. Only the installed service may confirm this pair.
+extern "C" int launcherSupervisedUnit(const char* first, const char* second) try {
+	const int a = parseHandle(first), b = parseHandle(second);
+	if (a < 3 || b < 3 || a == b || !closeInheritedRanges(a, b)) return 1;
+	const pid_t parent = getppid();
+	if (parent <= 1 || prctl(PR_SET_PDEATHSIG, SIGKILL) || parent != getppid()) return 1;
+	ucred service{};
+	FD supervisor;
+	if (readChannelPeer(a, service) || service.pid <= 1 || service.uid || service.gid ||
+		SupervisorTransport::pinExpectedChannelPeer(a, service, supervisor)) return 2;
+	char* name = nullptr;
+	int supervisorPid;
+	if (NativePidfd::query(supervisor.fd(), supervisorPid, 1) || supervisorPid != service.pid ||
+		sd_pidfd_get_unit(supervisor.fd(), &name) < 0) return 2;
+	std::unique_ptr<char, decltype(&free)> unit(name, free);
+	if (!unit || strcmp(name, "darling-exec-supervisor.service")) return 2;
+	Delivery delivery;
+	if (delivery.server.recover(FD(a), service.pid) || delivery.child.recover(FD(b), service.pid) ||
+		SupervisorTransport::channelPairStatus(a, b, service) ||
+		SupervisorTransport::prepareChannel(a, service)) return 3;
+	if (SupervisorTransport::supervisorStatus(supervisor.fd()) || sendSupervisorPacket(a, "R", 1)) return 4;
+	const auto budget = NativeWorkContext{}.withDeadline(NativeWorkContext::Clock::now() + std::chrono::seconds(3));
+	std::array<FD, 2> pins;
+	char marker;
+	if (!SupervisorTransport::waitCapture(budget, a, supervisor.fd(), -1, POLLIN, -1, b).succeeded() ||
+		receiveSupervisorPacketN(a, service, &marker, 1, 2, pins) || marker != 'B') return 5;
+	if (NativePidfd::checkDirectIdentity(pins[0].fd(), 1, parent, getuid(), getgid()) ||
+		NativePidfd::checkDirectIdentity(pins[1].fd(), parent, getpid(), getuid(), getgid()) ||
+		processLifetimeStatus(pins[0].fd()) || processLifetimeStatus(pins[1].fd()) ||
+		parent != getppid() || SupervisorTransport::channelPairStatus(a, b, service)) return 6;
+	FD confirmation(fcntl(a, F_DUPFD_CLOEXEC, 3));
+	if (!confirmation) return 7;
+	return runSupervisedOwner(delivery, service.pid, parent, confirmation.fd());
+} catch (...) { return 1; }
+#endif
 
 extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 	const session_result unsent{SESSION_NOT_DISPATCHED, 0};
