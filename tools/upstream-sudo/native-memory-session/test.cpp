@@ -16,6 +16,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstdarg>
+#include <string>
 #include <thread>
 #include <grp.h>
 #include <linux/close_range.h>
@@ -277,7 +278,88 @@ static void serverMain(pid_t service, int source, int nativeGate,
     assert(waitpid(target, &status, 0) == target && WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL);
     _exit(0);
 }
+// Only the native VM fixture transports its test pipes in argv. The two
+// executable boundaries use the production report and initial-image helpers.
+using TestPipes = std::array<int, 9>;
+[[noreturn]] static void execStage(int executable, pid_t service, int source, const TestPipes& pipes,
+        BirthReport* server, BirthReport& child) {
+    assert(!syscall(SYS_close_range, 3U, ~0U, CLOSE_RANGE_CLOEXEC));
+    assert(!clearenv());
+    okay(SupervisorInitialImage::exportForLoader(source), "pass initial image");
+    FD first, second;
+    if (server) {
+        assert(server->passToExec(getpid(), first) == -EPERM && !first);
+        okay(server->passToExec(service, first), "pass server report");
+    }
+    okay(child.passToExec(service, second), "pass child report");
+    std::vector<std::string> args{"memory-session", server ? "--caller-stage" : "--server-stage",
+        testCase, std::to_string(service), std::to_string(first.fd()), std::to_string(second.fd())};
+    for (int fd : pipes) {
+        if (fd >= 0) assert(fd >= 3 && !fcntl(fd, F_SETFD, 0));
+        args.push_back(std::to_string(fd));
+    }
+    std::vector<char*> values;
+    for (auto& arg : args) values.push_back(arg.data());
+    values.push_back(nullptr);
+    execveat(executable, "", values.data(), environ, AT_EMPTY_PATH);
+    _exit(126);
+}
+static int nativeStage(char** argv, bool caller) {
+    assert(getuid() == 1001 && geteuid() == 1001 && getgid() == 1001 && getegid() == 1001);
+    testCase = argv[2];
+    auto number = [](const char* text) {
+        int value;
+        auto end = text + strlen(text);
+        auto result = std::from_chars(text, end, value);
+        assert(result.ec == std::errc{} && result.ptr == end);
+        return value;
+    };
+    pid_t service = number(argv[3]);
+    int first = number(argv[4]), second = number(argv[5]);
+    assert(service > 1 && (caller ? service == getppid() && first >= 3 : first == -1));
+    assert(second >= 3 && second != first);
+    ExternalSupervisor::LaunchAuthority::CallerDelivery delivery;
+    if (caller) {
+        FD duplicate(fcntl(first, F_DUPFD, 3)), other(fcntl(first, F_DUPFD, 3));
+        assert(duplicate && other);
+        assert(delivery.recoverReports(std::move(duplicate), std::move(other)) == -EINVAL && !delivery);
+        okay(delivery.recoverReports(FD(first), FD(second)), "recover report pair");
+        assert(fcntl(first, F_GETFD) == FD_CLOEXEC);
+    } else {
+        okay(delivery.child.recover(FD(second), service), "recover child report");
+    }
+    assert(fcntl(second, F_GETFD) == FD_CLOEXEC);
+    int source = -1;
+    bool present = false;
+    assert(mldr_initial_image_from_env(environ, &source, &present) && present);
+    assert(!unsetenv(MLDR_INITIAL_IMAGE_ENV_NAME) && !mldr_initial_image_validate(source));
+    assert(!fcntl(source, F_SETFD, FD_CLOEXEC));
+    TestPipes pipes;
+    for (size_t i = 0; i < pipes.size(); ++i) {
+        pipes[i] = number(argv[6 + i]);
+        if (pipes[i] >= 0) assert(!fcntl(pipes[i], F_SETFD, FD_CLOEXEC));
+    }
+    if (!caller) {
+        serverMain(service, source, pipes[0], pipes[1], pipes[2], pipes[3], pipes[4], pipes[5],
+            {pipes[6], pipes[7], pipes[8]}, std::move(delivery.child));
+        return 1;
+    }
+    FD serverPin;
+    pid_t server = createReported(std::move(delivery.server), serverPin);
+    if (!server) {
+        FD executable(open("/proc/self/exe", O_PATH | O_CLOEXEC));
+        assert(executable);
+        execStage(executable.fd(), service, source, pipes, nullptr, delivery.child);
+    }
+    serverPin = {};
+    delivery.child = {};
+    assert(!syscall(SYS_close_range, 3U, ~0U, 0));
+    reap(server);
+    return 0;
+}
 int main(int argc, char** argv) {
+    if (argc == 15 && !strcmp(argv[1], "--caller-stage")) return nativeStage(argv, true);
+    if (argc == 15 && !strcmp(argv[1], "--server-stage")) return nativeStage(argv, false);
     if (argc == 2 && !strcmp(argv[1], "--ordinary-caller")) {
         assert(getuid() == 1001 && geteuid() == 1001 && getgid() == 1001 && getegid() == 1001);
         assert(getgroups(0, nullptr) == 0 && prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0) == 1);
@@ -601,7 +683,6 @@ int main(int argc, char** argv) {
         assert(fcntl(delivery.initialImage.fd(), F_GETFD) == FD_CLOEXEC);
         assert(fcntl(delivery.executable.fd(), F_GETFD) == FD_CLOEXEC);
         assert((fcntl(delivery.executable.fd(), F_GETFL) & O_PATH) != 0);
-        delivery.executable = {};
         // Deliver only the selected snapshot and required child/control ends.
         // The listener and the private pre-exec release remain service-owned.
         snapshot.reset();
@@ -609,13 +690,9 @@ int main(int argc, char** argv) {
             assert(close(descriptor) == 0);
         assert(setgroups(groups.size(), groups.data()) == 0 && setresgid(1001, 1001, 1001) == 0 &&
             setresuid(1001, 1001, 1001) == 0 && prctl(PR_SET_DUMPABLE, 1) == 0);
-        FD serverPin;
-        pid_t server = createReported(std::move(delivery.server), serverPin);
-        if (!server) serverMain(service, delivery.initialImage.fd(), start[0], commands[0],
-            commands[1], targetReports[0], targetReports[1], reports[1], issuedNumbers, std::move(delivery.child));
-        serverPin = {};
-        assert(syscall(SYS_close_range, 3U, ~0U, 0) == 0);
-        reap(server); _exit(0);
+        execStage(delivery.executable.fd(), service, delivery.initialImage.fd(),
+            {start[0], commands[0], commands[1], targetReports[0], targetReports[1], reports[1],
+             issuedNumbers[0], issuedNumbers[1], issuedNumbers[2]}, &delivery.server, delivery.child);
     }
     assert(!delivery && !pending && pending.listener() >= 3);
     assert(pending.retainCaller(caller, {}) == -EALREADY);
