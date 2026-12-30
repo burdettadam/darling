@@ -83,6 +83,16 @@ The interrupted activation must drain before a fresh guest starts under
 the same observer. Readiness only certifies the fixed ordinary command.
 The CLI still returns failure for a requested shell command.
 
+For the direct child check, include src/startup/mldr when compiling
+probe.cpp. Use /trial/probe direct under the same observer restrictions
+and preparation policy. Run /trial/probe withdrawn twice through the
+ordinary client unit. Require both clients to succeed, the original
+observer PID after the first request, and a clean observer exit with
+status zero after the second. Require zero worker connections and removal
+of /run/darling. Transport loss alone cannot establish success. Each
+native child exits immediately without executing a command or changing
+credentials. This check does not establish guest enrollment.
+
 For the supplementary group check, use /trial/probe groups as observer.
 Start with the same fresh fixture, before verify-activation.sh. Define
 an unused group unassigned (4242) with no members in the disposable VM.

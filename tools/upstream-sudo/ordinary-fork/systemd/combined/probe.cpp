@@ -1,12 +1,53 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Disposable affirmative-policy VM only. No protected enrollment.
 #include <darlingserver/guest-runtime.hpp>
+#include <darlingserver/runtime-caller.hpp>
+#include "initial_image.h"
 #include "session-result.h"
 
 extern "C" session_result launcherRequestStart(uid_t, gid_t);
 using namespace DarlingServer;
 
+// Disposable service only. Exercise direct ownership without executing
+// anything in the child, assigning credentials or reporting guest readiness.
+class DirectTrial final : public SupervisorService::RuntimeIntake {
+public:
+	int run() {
+		sigset_t blocked;
+		sigemptyset(&blocked);
+		sigaddset(&blocked, SIGCHLD);
+		if (sigprocmask(SIG_BLOCK, &blocked, nullptr)) return 10;
+		gid_t group;
+		if (start(group) || group != 1000) return 11;
+		for (int exitCode : {41, 42}) {
+			if (prepare(SupervisorService::Clock::now() + std::chrono::seconds(60))) return 12;
+			auto scope = intake->claimCaller();
+			if (!scope || intake->claimCaller()) return 13;
+			SupervisorEvent::RuntimeCaller caller(loop.get());
+			SupervisorService::Authority::CallerDelivery delivery;
+			NativeExecGenerationObserver::CaptureIdentity profile{
+				1000, 1000, {1000}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
+			const pid_t pid = owner->createCaller(std::move(profile), mldr_initial_image_validate,
+				delivery, false, {}, &caller);
+			if (!pid) _exit(exitCode);
+			if (pid < 0 || delivery) return 14;
+			siginfo_t status{};
+			if (caller.wait(status) || status.si_pid != pid || status.si_code != CLD_EXITED ||
+					status.si_status != exitCode) return 15;
+			if (waitpid(pid, nullptr, WNOHANG) != -1 || errno != ECHILD) return 16;
+			if (intake->collectCaller() != -ESRCH || owner->hasInputs()) return 17;
+		}
+		return 0;
+	}
+};
+
 int main(int argc, char** argv) {
+	if (argc == 2 && !strcmp(argv[1], "direct")) return DirectTrial().run();
+	if (argc == 2 && !strcmp(argv[1], "withdrawn")) {
+		if (getuid() != 1000 || getgid() != 1000) return 1;
+		const auto result = launcherRequestStart(getuid(), getgid());
+		return result.outcome == SESSION_TRANSPORT_LOST && session_cli_status(result) == 1 ? 0 : 2;
+	}
 	if (argc == 2 && !strcmp(argv[1], "client")) {
 		if (getuid() != 1000 || getgid() != 1000) return 1;
 		const auto result = launcherRequestStart(getuid(), getgid());
