@@ -8,7 +8,7 @@
 #include <darlingserver/exec-standard-plan.hpp>
 #include <darlingserver/filesystem-process-state.hpp>
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
-#include <darlingserver/runtime-caller.hpp>
+#include <darlingserver/guest-runtime.hpp>
 #endif
 #include <darlingserver/native-child.hpp>
 #include <darlingserver/supervisor-endpoint.hpp>
@@ -794,7 +794,29 @@ int main(int argc, char** argv) {
         result->initialImage = alias(snapshot->descriptor());
         return result;
     };
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+    // The fixture supplies installation pins and admits a synthetic request.
+    // Exercise the service's own caller, watch and observer for escrow.
+    struct Runtime final : SupervisorService::RuntimeIntake {
+        using Caller = DirectCaller;
+        auto& install(FD socket, std::unique_ptr<const SupervisorSelection> pins) {
+            return owner.emplace(std::move(socket), std::move(pins));
+        }
+        void listen(const std::vector<gid_t>& groups) {
+            expectedGroups = groups;
+            sd_event* event = nullptr;
+            assert(sd_event_new(&event) >= 0);
+            loop.reset(event);
+            intake.emplace(*owner);
+            okay(intake->listen(event, 1001), "attach runtime");
+            running = true;
+        }
+    } runtime;
+    auto& pending = runtime.install(std::move(listener), selection(1001, 1001));
+    std::optional<Runtime::Caller> direct;
+#else
     ExternalSupervisor::LaunchAuthority pending(std::move(listener), selection(1001, 1001));
+#endif
     // Independent fixture connector. The listener is private to this attempt
     // and never carries an enrollment packet or a launch instruction.
     FD requestChannel;
@@ -1173,7 +1195,16 @@ int main(int argc, char** argv) {
     assert(pending.createCaller(std::move(mismatch), mldr_initial_image_validate, delivery) == -ESTALE);
     assert(!delivery && pending.hasInputs());
     assert(pending.createCaller(identity(), nullptr, delivery) == -EINVAL && !delivery);
-    const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery, repairEscrow(), {}, reaper);
+    pid_t caller;
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+    if (repairEscrow()) {
+        runtime.listen(groups);
+        direct.emplace(runtime, Runtime::Caller::Profile::Observed);
+        assert(*direct && !direct->observedSession() && !direct->enrolledObserver());
+        caller = direct->create(mldr_initial_image_validate, delivery);
+    } else
+#endif
+        caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery, repairEscrow(), {}, reaper);
     assert(caller >= 0);
     if (!caller) {
         requestChannel = {};
@@ -1203,27 +1234,34 @@ int main(int argc, char** argv) {
     for (int descriptor : {start[0], commands[0], reports[1], targetReports[0], targetReports[1]})
         assert(close(descriptor) == 0);
     Launch launch = receiveValue<Launch>(reports[0]);
-    std::optional<ExternalSupervisor> session;
-#ifdef DSERVER_TEST_SUPERVISOR_EVENT
-    SupervisorEvent::ListenerWatch enrollment(pending, session);
-    okay(enrollment.attach(loop), "watch enrollment listener");
-#else
-    auto& enrollment = pending;
-#endif
+    std::optional<ExternalSupervisor> local;
+    ExternalSupervisor* session = nullptr;
+    std::unique_ptr<Observer> detached;
+    Observer* observer = nullptr;
     assert(pending.bind({}) == -EPERM);
     pid_t serverPid = -1, childPid = -1;
-    std::unique_ptr<Observer> observer;
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
-    const auto handoff = enrollment.enrollReported(serverPid, childPid,
-        repairEscrow() ? &observer : nullptr);
-    assert(bool(observer) == repairEscrow());
-    assert(handoff.outcome == SupervisorEvent::ListenerWatch::Outcome::Enrolled);
-    okay(handoff.status, "enroll launch");
-    assert(!enrollment.takeResult());
+    if (direct) {
+        siginfo_t unused{};
+        assert(direct->wait(unused) == -EBUSY);
+        okay(direct->enroll(serverPid, childPid), "enroll observed caller");
+        assert(direct->enroll() == -ENODATA);
+        session = direct->observedSession();
+        observer = direct->enrolledObserver();
+        assert(observer);
+    } else {
+        SupervisorEvent::ListenerWatch enrollment(pending, local);
+        okay(enrollment.attach(loop), "watch enrollment listener");
+        const auto handoff = enrollment.enrollReported(serverPid, childPid);
+        assert(handoff.outcome == SupervisorEvent::ListenerWatch::Outcome::Enrolled);
+        okay(handoff.status, "enroll launch");
+        assert(!enrollment.takeResult());
+    }
 #else
     okay(pending.bindReported(serverPid, childPid), "bind launch processes");
-    okay(enrollment.enroll(session), "enroll launch");
+    okay(pending.enroll(local), "enroll launch");
 #endif
+    if (local) session = &*local;
     assert(serverPid == launch.server && childPid == launch.target);
     assert(pending.bindReported(serverPid, childPid) == -EALREADY);
     if (!repairEscrow()) finishRequest();
@@ -1236,36 +1274,43 @@ int main(int argc, char** argv) {
     if (!repairEscrow()) assert(receiveValue<char>(reports[0]) == 'N');
     if (!observer) {
         if (repairEscrow()) assert(session->runtimeStatus() == -EAGAIN);
-        okay(session->prepareMemoryObserver(observer), "prepare observer");
+        okay(session->prepareMemoryObserver(detached), "prepare observer");
+        observer = detached.get();
     }
     assert(!session->awaitingObserver());
     if (repairEscrow()) {
         assert(receiveValue<char>(reports[0]) == 'N');
+#ifndef DSERVER_TEST_SUPERVISOR_EVENT
         finishRequest();
+#endif
     } else sendValue(start[1], 'G');
+    NativeWorkContext request;
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+    if (direct) request = direct->workContext();
+#endif
     Observer::Generation firstExec, firstHeld;
-    assert(observer->waitExec({}, image.fd(), firstExec).succeeded());
+    assert(observer->waitExec(request, image.fd(), firstExec).succeeded());
     okay(observer->resume(firstExec), "resume initial exec");
     const Report first = receiveValue<Report>(reports[0]);
     struct stat sealed{}; assert(fstat(snapshot->descriptor(), &sealed) == 0);
     assert(first.device == sealed.st_dev && first.inode == sealed.st_ino && first.access == O_RDONLY);
     assert(first.seals == fcntl(snapshot->descriptor(), F_GET_SEALS));
-    assert(observer->hold({}, firstExec, image.fd(), firstHeld).succeeded());
+    assert(observer->hold(request, firstExec, image.fd(), firstHeld).succeeded());
     SupervisorCaptureBinding binding;
     int wrongWorker = 0;
-    std::thread other([&] { wrongWorker = session->respondInitialMemory(*observer, firstHeld, binding); }); other.join();
+    std::thread other([&] { wrongWorker = session->respondInitialMemory(*observer, firstHeld, binding, request); }); other.join();
     assert(wrongWorker == -EPERM);
-    okay(session->respondInitialMemory(*observer, firstHeld, binding), "initial response");
+    okay(session->respondInitialMemory(*observer, firstHeld, binding, request), "initial response");
     assert(binding.initialFor(launch.target) && binding.processIdentity == 42);
     assert(receiveValue<char>(reports[0]) == '1');
     sendValue(commands[1], 'E'); okay(observer->resume(firstHeld), "resume to replacement");
     Observer::Generation secondExec, secondHeld;
-    assert(observer->waitExec({}, image.fd(), secondExec).succeeded());
+    assert(observer->waitExec(request, image.fd(), secondExec).succeeded());
     okay(observer->resume(secondExec), "resume replacement exec");
     const Report second = receiveValue<Report>(reports[0]);
     assert(second.device == sealed.st_dev && second.inode == sealed.st_ino && second.access == O_RDONLY && second.seals == first.seals);
-    assert(observer->hold({}, secondExec, image.fd(), secondHeld).succeeded());
-    okay(session->respondReplacementMemory(*observer, secondHeld, binding), "replacement response");
+    assert(observer->hold(request, secondExec, image.fd(), secondHeld).succeeded());
+    okay(session->respondReplacementMemory(*observer, secondHeld, binding, request), "replacement response");
     assert(binding.replacementFor(launch.target, 42) && binding.imageSequence == 2);
     assert(receiveValue<char>(reports[0]) == '2');
     okay(observer->resume(secondHeld), "resume before standard exchange");
@@ -1293,7 +1338,7 @@ int main(int argc, char** argv) {
     assert(session->respondStandardsWithObserver(*observer, resumed, standard,
         ExternalSupervisor::StandardMode::ObserveOnly, {}, nullptr, &confirm) == -EINVAL);
     standardsActive = true; failResume = !strcmp(testCase, "resume-fail");
-    NativeWorkContext context([] { return (!strcmp(testCase, "cancel") || !strcmp(testCase, "repair-cancel")) && admitPublished; });
+    auto context = request.withCancellation([] { return (!strcmp(testCase, "cancel") || !strcmp(testCase, "repair-cancel")) && admitPublished; });
     // The responder consumes a ready Admit once. The loader can still be
     // arranging its original descriptors when the previous stop resumes.
     pollfd readyAdmit{session->replacement(), POLLIN, 0};
@@ -1328,7 +1373,7 @@ int main(int argc, char** argv) {
         }
         Observer::Generation finalHold;
         if (lateIssue() || pipeIssue()) {
-            int status = session->holdRepairForCompletion(*observer, standard, authority, finalHold);
+            int status = session->holdRepairForCompletion(*observer, standard, authority, finalHold, request);
             if (changedAfterConfirm() || denied() || lostAck()) {
                 if (lostAck()) assert(status == -EPIPE);
                 else if (denied()) assert(status == -EPIPE || status == -EPROTO || status == -ECONNRESET);
@@ -1341,7 +1386,7 @@ int main(int argc, char** argv) {
                 okay(session->verifyHeldRepair(*observer, standard, authority), "completion recheck");
             }
         } else {
-            assert(observer->hold({}, resumed, image.fd(), finalHold).succeeded());
+            assert(observer->hold(request, resumed, image.fd(), finalHold).succeeded());
             if (repairCase()) assert(session->verifyHeldRepair(*observer, standard, authority) == -ESTALE);
         }
         if (!changedAfterConfirm() && !denied() && !lostAck()) okay(observer->resume(finalHold), "resume after standards verification");
@@ -1357,18 +1402,29 @@ int main(int argc, char** argv) {
     }
     const bool failed = result != 0;
     assert(receiveValue<char>(reports[0]) == (failed ? 'F' : 'S'));
-    assert(observer->retire().succeeded());
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
-    // Enrollment consumed the launch record. The pre-release watch must
-    // still own the direct child and collect its exit exactly once.
-    assert(sourceWatch);
-    expectedCaller = caller;
-    assert(sd_event_loop(loop) == 0);
+    if (direct) {
+        siginfo_t status{};
+        okay(direct->wait(status), "retire observed caller");
+        assert(status.si_pid == caller && status.si_code == CLD_EXITED && !status.si_status);
+        assert(!direct->observedSession() && !direct->enrolledObserver());
+        assert(direct->wait(status) == -ENODATA);
+        context = {};
+        request = {};
+        finishRequest();
+        assert(!unlinkat(dir.fd(), "start.sock", 0));
+    } else {
+        assert(observer->retire().succeeded());
+        assert(sourceWatch);
+        expectedCaller = caller;
+        assert(sd_event_loop(loop) == 0);
+        sd_event_source_unref(sourceWatch);
+    }
     assert(waitpid(caller, nullptr, WNOHANG) == -1 && errno == ECHILD);
-    sd_event_source_unref(sourceWatch);
     sd_event_unref(loop);
     assert(!sigprocmask(SIG_SETMASK, &original, nullptr));
 #else
+    assert(observer->retire().succeeded());
     reap(caller);
 #endif
     if (pipeIssue()) {
