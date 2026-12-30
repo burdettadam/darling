@@ -79,6 +79,11 @@ class SelectionPublication(unittest.TestCase):
         resume = contract.json_input(selection.writable_inventory(raw, manifest, resume=names, **args))
         self.assertEqual(resume['resume'], names)
         self.assertNotIn('seed', resume)
+        committed = contract.json_input(selection.writable_inventory(raw, manifest, resume='committed', **args))
+        self.assertEqual(committed['resume'], 'committed')
+        self.assertNotIn('seed', committed)
+        with self.assertRaises(ValueError):
+            selection.writable_inventory(raw, manifest, resume='unknown', **args)
         for change in (dict(guest_device=101), dict(volume_id=choice['volume_id']),
                        dict(resume=names * 2), dict(resume=names + ['outside']),
                        dict(mount='private/var'), dict(generation='0' * 64)):

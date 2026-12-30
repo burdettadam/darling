@@ -104,8 +104,9 @@ def writable_inventory(selection_bytes, manifest_bytes, *, mount, volume_id, gen
     """Encode the independently pinned writable.json input without activating it.
 
     Supply the exact trusted selection and generation bytes. Only the empty
-    declared directory is seeded. Resume takes a complete parent-first list
-    from trusted storage, never replacement metadata or a guest directory walk.
+    declared directory is seeded. Use resume='committed' for the clean
+    protected writer snapshot or supply a complete parent-first list from
+    trusted storage. Neither mode accepts replacement ownership metadata.
     """
     require = contract.require
     require(isinstance(selection_bytes, bytes) and len(selection_bytes) <= MAX_SELECTION,
@@ -141,6 +142,8 @@ def writable_inventory(selection_bytes, manifest_bytes, *, mount, volume_id, gen
                 mount=mount, volume_id=volume_id, generation=generation, guest_activation=False, **reporting)
     if resume is None:
         plan['seed'] = covered
+    elif resume == 'committed':
+        plan['resume'] = 'committed'
     else:
         require(isinstance(resume, list) and 0 < len(resume) <= contract.MAX_ENTRIES + 1 and
                 resume[0] == mount, 'expected a complete bounded resume inventory')
