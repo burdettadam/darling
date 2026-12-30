@@ -35,6 +35,13 @@ def extend_catalog(metadata, declarations, additions, tree):
     require(rows.keys() & extra.keys() == {'usr/bin/sudo'}, 'unexpected CLI declaration collision')
     rows.update(extra)
     catalog['entries'] = list(rows.values())
+    seal_catalog(metadata, declarations, catalog, tree)
+    return extra
+
+
+def seal_catalog(metadata, declarations, catalog, tree):
+    parser = contract.producer()
+    cli = metadata / 'cli.json'
     cli.write_text(json.dumps(catalog, separators=(',', ':')) + '\n', encoding='ascii')
     generation = metadata / 'generation.manifest'
     hashes = parser.manifest_entries(generation.read_bytes())
@@ -43,7 +50,14 @@ def extend_catalog(metadata, declarations, additions, tree):
                           ''.join(f'{digest} {name}\n' for name, digest in hashes.items()), encoding='ascii')
     declarations['declarations_sha256'] = delivery.digest(generation)
     parser.produce(tree, metadata, declarations['declarations_sha256'])
-    return extra
+
+
+def restore_owner_execute(tree, rows):
+    # Envelope storage is private (0600). Expose only the authored owner
+    # execute bit to the dependency inspector on this verified copy.
+    for row in rows:
+        if row['type'] == 'file' and int(row['mode'], 8) & 0o100:
+            (tree / row['path']).chmod(0o700, follow_symlinks=False)
 
 
 def compose(prefix, plan, stage, build, output):
@@ -58,12 +72,9 @@ def compose(prefix, plan, stage, build, output):
         authored = plan.read_bytes()
         envelope.complete(base, plan, secrets.token_hex(16), from_prefix=prefix)
         require(plan.read_bytes() == authored, 'base declarations changed')
-        # Envelope storage is private (0600). Expose only the authored owner
-        # execute bit to the dependency inspector on this verified copy.
-        for catalog in (base / 'metadata').glob('*.json'):
-            for row in contract.json_input(catalog.read_bytes())['entries']:
-                if row['type'] == 'file' and int(row['mode'], 8) & 0o100:
-                    (base / 'tree' / row['path']).chmod(0o700, follow_symlinks=False)
+        rows = (row for catalog in (base / 'metadata').glob('*.json')
+                for row in contract.json_input(catalog.read_bytes())['entries'])
+        restore_owner_execute(base / 'tree', rows)
         inspected = delivery.inspect(stage, base / 'tree', build, ['sudo'])
         require(not inspected['blockers'], str(inspected['blockers']))
         subprocess.run(['cmake', '-S', HERE, '-B', work / 'catalog'], check=True, stdout=subprocess.DEVNULL)

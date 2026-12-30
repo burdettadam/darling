@@ -35,3 +35,23 @@ Run ordinary@check.service in the isolated systemd fixture. An ordinary
 sudo refusal is required. This does not qualify protected startup, password
 authentication, or privileged installation. A protected supervisor needs
 its own matching authenticated selection and initial executable.
+
+## Isolated credential candidate
+
+Keep the ordinary refusal image intact. On private nosuid storage, use the
+original system stage, its build directory and the independently recorded
+digests of the ordinary envelope and successful system inspection.
+
+```sh
+python3 -IB credential-candidate.py --ordinary "$work/image" \
+    --image-sha256 "$digest" --stage "$stage" --build "$build" \
+    --inspection "$inspection" --inspection-sha256 "$inspection_digest" \
+    --output "$work/credential-image"
+```
+
+The new envelope has a fresh staging ID. Only the guest declaration for
+`usr/bin/sudo` changes from 0755 to 4755. The tool prints the envelope digest
+after checking all payloads and native modes. Use only with the disposable
+VM publisher and a new selection. The candidate remains unadmitted.
+Publication, activation, authenticated execution and cleanup each need
+separate evidence. Keep the production provider disabled.
