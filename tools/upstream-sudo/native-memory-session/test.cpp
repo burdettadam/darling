@@ -3,7 +3,7 @@
 // independently selected resource; this native target does not execute it.
 #include <darlingserver/external-supervisor.hpp>
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
-#include <darlingserver/supervisor-event.hpp>
+#include <darlingserver/runtime-caller.hpp>
 #endif
 #include <darlingserver/native-child.hpp>
 #include <darlingserver/supervisor-endpoint.hpp>
@@ -600,32 +600,63 @@ int main(int argc, char** argv) {
         // Once released the caller is owned by its reaper. Cancel a live
         // request before either birth report, then reuse the same listener.
         begin(owner);
-        const pid_t released = owner.createCaller(identity(), mldr_initial_image_validate, delivery);
-        assert(released >= 0);
-        if (!released) {
-            assert(!prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
-            assert(!setgroups(0, nullptr) && !setresgid(1001,1001,1001) && !setresuid(1001,1001,1001));
-            sendValue(reports[1], 'A');
-            pause();
-            _exit(1);
-        }
-        assert(receiveValue<char>(reports[0]) == 'A');
+        ExternalSupervisor::LaunchAuthority::CallerWatch* releaseWatch = nullptr;
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+        sigset_t blocked, saved;
+        sigemptyset(&blocked);
+        sigaddset(&blocked, SIGCHLD);
+        assert(!sigprocmask(SIG_BLOCK, &blocked, &saved));
+        sd_event* loop = nullptr;
+        assert(sd_event_new(&loop) >= 0);
+        SupervisorEvent::RuntimeCaller releasedWatch(loop);
+        releaseWatch = &releasedWatch;
+#endif
+        auto release = [&](ExternalSupervisor::LaunchAuthority::CallerWatch* watch, bool earlyExit) {
+            const pid_t pid = owner.createCaller(identity(), mldr_initial_image_validate, delivery, false, {}, watch);
+            assert(pid >= 0);
+            if (!pid) {
+                assert(!prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
+                assert(!setgroups(0, nullptr) && !setresgid(1001,1001,1001) && !setresuid(1001,1001,1001));
+                sendValue(reports[1], 'A');
+                if (earlyExit) _exit(0);
+                pause();
+                _exit(1);
+            }
+            assert(receiveValue<char>(reports[0]) == 'A');
+            return pid;
+        };
+        const pid_t released = release(releaseWatch, false);
         FD retained;
         okay(owner.copyCallerLifetime(retained), "pin released caller");
-        sendValue(requestChannel.fd(), 'D');
-        pollfd disconnect{requestChannel.fd(), POLLRDHUP, 0};
-        assert(poll(&disconnect, 1, 2000) == 1 && (disconnect.revents & POLLRDHUP));
+        auto disconnectRequest = [&] {
+            sendValue(requestChannel.fd(), 'D');
+            pollfd disconnect{requestChannel.fd(), POLLRDHUP, 0};
+            assert(poll(&disconnect, 1, 2000) == 1 && (disconnect.revents & POLLRDHUP));
+        };
+        disconnectRequest();
         pid_t launcher = -1, target = -1;
         assert(owner.bindReported(launcher, target) == -ECANCELED);
         assert(launcher == -1 && target == -1 && !processLifetimeStatus(retained.fd()));
         assert(owner.retireIfStopped() == -ECANCELED && !owner.hasInputs());
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+        siginfo_t cancelled{};
+        assert(releasedWatch.wait(cancelled) == -ECANCELED && !cancelled.si_pid);
+        assert(releasedWatch.wait(cancelled) == -ENODATA);
+        assert(waitpid(released, nullptr, WNOHANG) == -1 && errno == ECHILD);
+#else
         NativeChild::killAndReap(released, retained.fd());
+#endif
         assert(processLifetimeStatus(retained.fd()) == -ESRCH);
         finishRequest();
         assert(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
         for (bool ordinary : {false, true}) {
             begin(owner);
-            const pid_t caller = owner.createCaller(identity(), mldr_initial_image_validate, delivery);
+            ExternalSupervisor::LaunchAuthority::CallerWatch* watch = nullptr;
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+            SupervisorEvent::RuntimeCaller attempt(loop);
+            watch = &attempt;
+#endif
+            const pid_t caller = owner.createCaller(identity(), mldr_initial_image_validate, delivery, false, {}, watch);
             assert(caller >= 0);
             if (!caller) {
                 assert(!prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
@@ -638,15 +669,47 @@ int main(int argc, char** argv) {
                 _exit(0);
             }
             assert(!delivery);
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+            siginfo_t status{};
+            assert(!attempt.wait(status) && status.si_pid == caller && status.si_code == CLD_EXITED);
+            assert(status.si_status == (ordinary ? EX_OSERR : 0));
+            assert(waitpid(caller, nullptr, WNOHANG) == -1 && errno == ECHILD);
+#else
             int status;
             assert(waitpid(caller, &status, 0) == caller && WIFEXITED(status));
             assert(WEXITSTATUS(status) == (ordinary ? EX_OSERR : 0));
+#endif
             pid_t server = -1, init = -1;
             assert(owner.bindReported(server, init) == -ESRCH && server == -1 && init == -1);
             assert(owner.bindReported(server, init) == -EALREADY);
             assert(owner.retireIfStopped() == -ESRCH && !owner.hasInputs());
             finishRequest();
         }
+#ifdef DSERVER_TEST_SUPERVISOR_EVENT
+        begin(owner);
+        // Reap the child through sd-event, then lose the requester before
+        // wait can publish that otherwise successful exit.
+        SupervisorEvent::RuntimeCaller raced(loop);
+        const pid_t exited = release(&raced, true);
+        assert(sd_event_run(loop, 2000000) > 0);
+        assert(waitpid(exited, nullptr, WNOHANG) == -1 && errno == ECHILD);
+        disconnectRequest();
+        siginfo_t stale{};
+        assert(raced.wait(stale) == -ECANCELED && !stale.si_pid);
+        assert(owner.retireIfStopped() == -ECANCELED && !owner.hasInputs());
+        finishRequest();
+        begin(owner);
+        SupervisorEvent::RuntimeCaller stopping(loop);
+        const pid_t live = release(&stopping, false);
+        assert(sd_event_exit(loop, 0) >= 0);
+        siginfo_t stopped{};
+        assert(stopping.wait(stopped) == -ESHUTDOWN && !stopped.si_pid);
+        assert(waitpid(live, nullptr, WNOHANG) == -1 && errno == ECHILD);
+        assert(owner.retireIfStopped() == -ESRCH && !owner.hasInputs());
+        finishRequest();
+        sd_event_unref(loop);
+        assert(!sigprocmask(SIG_SETMASK, &saved, nullptr));
+#endif
         assert(!unlinkat(dir.fd(), SupervisorEndpoint::socketName, 0) && !rmdir(directory));
         return 0;
     }
