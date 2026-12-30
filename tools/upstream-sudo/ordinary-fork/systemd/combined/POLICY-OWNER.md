@@ -89,10 +89,13 @@ the disposable VM's group database. Use /trial/probe direct under the
 same observer restrictions and preparation policy. Each child checks
 the expected account, both groups (1000 and 4243), and the service's
 procfs and user namespace descriptors before exiting. These are launch
-expectations only. Run /trial/probe withdrawn twice through the ordinary
-client unit. Require both clients to succeed, the original
-observer PID after the first request, and a clean observer exit with
-status zero after the second. Require zero worker connections and removal
+expectations only. Run /trial/probe withdrawn three times through the
+ordinary client unit. The first request forces rejection after image
+validation and must leave no child or prepared inputs. The next two
+requests exercise normal child retirement. Require all three clients to
+succeed, the original observer PID after each of the first two requests,
+and a clean observer exit with status zero after the third.
+Require zero worker connections and removal
 of /run/darling. Transport loss alone cannot establish success. Each
 native child exits immediately without executing a command or changing
 credentials. Restore the original group database after the observer exits

@@ -19,12 +19,25 @@ public:
 		if (sigprocmask(SIG_BLOCK, &blocked, nullptr)) return 10;
 		gid_t group;
 		if (start(group) || group != 1000) return 11;
-		for (int exitCode : {41, 42}) {
+		for (int exitCode : {0, 41, 42}) {
 			if (prepare(SupervisorService::Clock::now() + std::chrono::seconds(60))) return 12;
 			auto scope = intake->claimCaller();
 			if (!scope || intake->claimCaller()) return 13;
 			SupervisorEvent::RuntimeCaller caller(loop.get());
 			SupervisorService::Authority::CallerDelivery delivery;
+			if (!exitCode) {
+				// Reject only after the real image validator has succeeded.
+				static bool verified = false;
+				auto refuse = [](int fd) {
+					verified = mldr_initial_image_validate(fd) == 0;
+					return verified ? -EBADMSG : -EPROTO;
+				};
+				const pid_t denied = createPreparedCaller(refuse, delivery, caller);
+				if (!denied) _exit(44);
+				if (!verified || denied != -EBADMSG || delivery || delivery.profile || owner->hasInputs()) return 18;
+				if (waitpid(-1, nullptr, WNOHANG) != -1 || errno != ECHILD) return 19;
+				continue;
+			}
 			const pid_t pid = createPreparedCaller(mldr_initial_image_validate, delivery, caller);
 			if (!pid) {
 				const auto& profile = delivery.profile;
