@@ -350,6 +350,9 @@ int main(int argc, char** argv) {
         reap(requester);
         requester = -1;
     };
+    // Exercise empty and nonempty installed group lists across the same
+    // connector, launch and post-exec identity checks.
+    const std::vector<gid_t> groups = repairCase() ? std::vector<gid_t>{1002, 1003} : std::vector<gid_t>{};
     enum class Intake { Normal, ForeignSender, Discard };
     auto begin = [&](ExternalSupervisor::LaunchAuthority& owner, Intake mode = Intake::Normal) {
         const int originalListener = owner.listener();
@@ -368,7 +371,7 @@ int main(int argc, char** argv) {
         if (!requester) {
             alarm(45);
             assert(!syscall(SYS_close_range, 3U, ~0U, 0));
-            assert(!setgroups(0, nullptr) && !setresgid(1001, 1001, 1001) && !setresuid(1001, 1001, 1001));
+            assert(!setgroups(groups.size(), groups.data()) && !setresgid(1001, 1001, 1001) && !setresuid(1001, 1001, 1001));
             FD client(socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0));
             assert(!connect(client.fd(), address, length));
             assert(receiveValue<char>(client.fd()) == '?');
@@ -441,9 +444,9 @@ int main(int argc, char** argv) {
         begin(pending, Intake::Discard);
         finishRequest();
     }
-    auto identity = [] {
+    auto identity = [&] {
         return NativeExecGenerationObserver::CaptureIdentity{
-            1001, 1001, {}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
+            1001, 1001, groups, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
     };
     ExternalSupervisor::LaunchAuthority::CallerDelivery delivery;
     ExternalSupervisor::LaunchAuthority::CallerWatch* reaper = nullptr;
@@ -579,6 +582,11 @@ int main(int argc, char** argv) {
     auto wrong = identity();
     ++wrong.uid;
     assert(pending.createCaller(std::move(wrong), mldr_initial_image_validate, delivery) == -ESTALE);
+    auto mismatch = identity();
+    if (mismatch.groups.empty()) mismatch.groups.push_back(1002);
+    else mismatch.groups.back() = 1004;
+    assert(pending.createCaller(std::move(mismatch), mldr_initial_image_validate, delivery) == -ESTALE);
+    assert(!delivery && pending.hasInputs());
     assert(pending.createCaller(identity(), nullptr, delivery) == -EINVAL && !delivery);
     const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, {}, reaper);
     assert(caller >= 0);
@@ -599,7 +607,7 @@ int main(int argc, char** argv) {
         snapshot.reset();
         for (int descriptor : {dir.fd(), image.fd(), source.fd(), start[1], reports[0]})
             assert(close(descriptor) == 0);
-        assert(setgroups(0, nullptr) == 0 && setresgid(1001, 1001, 1001) == 0 &&
+        assert(setgroups(groups.size(), groups.data()) == 0 && setresgid(1001, 1001, 1001) == 0 &&
             setresuid(1001, 1001, 1001) == 0 && prctl(PR_SET_DUMPABLE, 1) == 0);
         FD serverPin;
         pid_t server = createReported(std::move(delivery.server), serverPin);
