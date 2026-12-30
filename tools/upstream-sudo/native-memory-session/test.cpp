@@ -7,6 +7,7 @@
 #endif
 #include <darlingserver/native-child.hpp>
 #include <darlingserver/supervisor-endpoint.hpp>
+#include <darlingserver/supervisor-record.hpp>
 #include <darlingserver/supervisor-enrollment.hpp>
 #include <darlingserver/retained-image-memory.hpp>
 #include "supervisor-initial-image.hpp"
@@ -424,7 +425,7 @@ int main(int argc, char** argv) {
     if (geteuid() || NativeImageMemory::nonforcingPolicy()) return 77;
     assert(argc == 3 || argc == 4); alarm(45);
     if (argc == 4) testCase = argv[3];
-    assert(!strcmp(testCase, "standards") || !strcmp(testCase, "retry") || !strcmp(testCase, "queued-exec") ||
+    assert(!strcmp(testCase, "owner-retry") || !strcmp(testCase, "standards") || !strcmp(testCase, "retry") || !strcmp(testCase, "queued-exec") ||
         !strcmp(testCase, "cancel") || !strcmp(testCase, "resume-fail") || !strcmp(testCase, "repair") ||
         !strcmp(testCase, "repair-wrong-null") || !strcmp(testCase, "repair-missing") ||
         !strcmp(testCase, "repair-wrong-binding") || !strcmp(testCase, "repair-cancel"));
@@ -581,6 +582,69 @@ int main(int argc, char** argv) {
             1001, 1001, groups, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
     };
     ExternalSupervisor::LaunchAuthority::CallerDelivery delivery;
+    if (!strcmp(testCase, "owner-retry")) {
+        // Use actual installed pins and the same request/launch authority
+        // across a refused host identity and a fresh ordinary dispatch.
+        FD state(open("/var/lib/owner-test", O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+        assert(state);
+        auto installed = selection(1001, 1001);
+        struct stat info{};
+        okay(SupervisorRecord::pinCaller(installed->caller, info), "pin installed CLI");
+        okay(SupervisorRecord::pinServer(installed->server, info), "pin installed server");
+        ExternalSupervisor::LaunchAuthority owner(alias(watched), std::move(installed));
+        // Once released the caller is owned by its reaper. Cancel a live
+        // request before either birth report, then reuse the same listener.
+        begin(owner);
+        const pid_t released = owner.createCaller(identity(), mldr_initial_image_validate, delivery);
+        assert(released >= 0);
+        if (!released) {
+            assert(!prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
+            assert(!setgroups(0, nullptr) && !setresgid(1001,1001,1001) && !setresuid(1001,1001,1001));
+            sendValue(reports[1], 'A');
+            pause();
+            _exit(1);
+        }
+        assert(receiveValue<char>(reports[0]) == 'A');
+        FD retained;
+        okay(owner.copyCallerLifetime(retained), "pin released caller");
+        sendValue(requestChannel.fd(), 'D');
+        pollfd disconnect{requestChannel.fd(), POLLRDHUP, 0};
+        assert(poll(&disconnect, 1, 2000) == 1 && (disconnect.revents & POLLRDHUP));
+        pid_t launcher = -1, target = -1;
+        assert(owner.bindReported(launcher, target) == -ECANCELED);
+        assert(launcher == -1 && target == -1 && !processLifetimeStatus(retained.fd()));
+        assert(owner.retireIfStopped() == -ECANCELED && !owner.hasInputs());
+        NativeChild::killAndReap(released, retained.fd());
+        assert(processLifetimeStatus(retained.fd()) == -ESRCH);
+        finishRequest();
+        assert(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
+        for (bool ordinary : {false, true}) {
+            begin(owner);
+            const pid_t caller = owner.createCaller(identity(), mldr_initial_image_validate, delivery);
+            assert(caller >= 0);
+            if (!caller) {
+                assert(!prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
+                if (ordinary) {
+                    assert(!setgroups(0, nullptr) && !setresgid(1001,1001,1001) && !setresuid(1001,1001,1001));
+                }
+                int error = std::move(delivery).execOrdinaryOwner(state.fd());
+                assert(!ordinary && error == -EPERM && !delivery);
+                assert(std::move(delivery).execOrdinaryOwner(state.fd()) == -ENODATA);
+                _exit(0);
+            }
+            assert(!delivery);
+            int status;
+            assert(waitpid(caller, &status, 0) == caller && WIFEXITED(status));
+            assert(WEXITSTATUS(status) == (ordinary ? EX_OSERR : 0));
+            pid_t server = -1, init = -1;
+            assert(owner.bindReported(server, init) == -ESRCH && server == -1 && init == -1);
+            assert(owner.bindReported(server, init) == -EALREADY);
+            assert(owner.retireIfStopped() == -ESRCH && !owner.hasInputs());
+            finishRequest();
+        }
+        assert(!unlinkat(dir.fd(), SupervisorEndpoint::socketName, 0) && !rmdir(directory));
+        return 0;
+    }
     ExternalSupervisor::LaunchAuthority::CallerWatch* reaper = nullptr;
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
     sigset_t signals, original;
