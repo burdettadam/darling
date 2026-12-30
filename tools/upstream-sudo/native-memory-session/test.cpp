@@ -3,6 +3,7 @@
 // independently selected resource; this native target does not execute it.
 #include "guest-credential-fixture.h"
 #include <darlingserver/exec-transaction.hpp>
+#include <darlingserver/exec-supervisor.hpp>
 #include <darlingserver/external-supervisor.hpp>
 #include <darlingserver/exec-standard-plan.hpp>
 #include <darlingserver/filesystem-process-state.hpp>
@@ -212,6 +213,7 @@ public:
     std::shared_ptr<ReplacementImageMemoryCapture> capture;
     std::shared_ptr<FD> lifetime;
     Image current;
+    std::shared_ptr<const ExecSupervisor> inspector;
     std::shared_ptr<const NativeNull> device;
     std::shared_ptr<const SupervisorStandardObservation> observed;
     std::shared_ptr<const ExecStandardPlan> plan;
@@ -224,25 +226,26 @@ public:
             true, true, SupervisorMemoryMode::IndependentReadWrite, true), "prepare replacement");
         okay(capture->bindInitial(initial), "bind initial");
         okay(capture->capture({2, target, 42, 2}, lifetime->fd(), current), "capture replacement");
+        std::shared_ptr<const ExecSupervisor> local;
+        assert(ExecSupervisor::capture(lifetime, target, 42, 2, local) == -EPERM && !local);
     }
 
     // The native fixture supplies a task container, image metadata and policy
     // decision. Use the actual credential backend, escrow and transaction.
     void complete(const SupervisorStandardProtocol::Binding& binding) {
         struct Metadata { uint32_t uid = 0, gid = 0, mode = 04755; };
-        struct Supervisor {
-            ExecActivation::Gate gate;
-            int verify(const ExecActivation& activation, const std::shared_ptr<const ExecStandardPlan>& p) const {
-                return activation.owns(gate) && p ? p->verifySourceFlags() : -ESTALE;
-            }
+        struct Confirmation {
+            std::shared_ptr<const ExecStandardPlan> plan;
+            std::shared_ptr<FD> lifetime;
+            std::shared_ptr<const SupervisorStandardObservation> supervisor;
         };
         struct Selection {
             std::optional<dtape_exec_credential_plan_t> credentialPlan;
             std::shared_ptr<const Metadata> executable = std::make_shared<Metadata>();
             Image image;
             std::shared_ptr<const ExecStandardPlan> standardPlan;
-            std::shared_ptr<const SupervisorStandardObservation> standardConfirmation;
-            std::shared_ptr<Supervisor> supervisor = std::make_shared<Supervisor>();
+            std::shared_ptr<const Confirmation> standardConfirmation;
+            std::shared_ptr<const ExecSupervisor> supervisor;
             std::shared_ptr<BlockingCancellationDomain> blockingDomain = std::make_shared<BlockingCancellationDomain>();
         };
         dtape_task_t task{};
@@ -254,9 +257,10 @@ public:
         const auto uid = geteuid();
         const auto gid = getegid();
         auto selected = std::make_shared<Selection>();
+        selected->supervisor = inspector;
         selected->image = current;
         selected->standardPlan = plan;
-        selected->standardConfirmation = receipt;
+        selected->standardConfirmation = std::make_shared<Confirmation>(Confirmation{plan, lifetime, receipt});
         {
             ExecCredentialBackend backend(&task);
             okay(backend.prepare(*selected->executable, dtape_exec_credential_policy_trusted_set_id,
@@ -267,12 +271,18 @@ public:
         auto table = std::make_shared<Filesystem::ProcessState>();
         okay(tx.admit(true, table, selected, {}, domain), "bind fixture task");
         okay(tx.verifySources(), "check issued sources");
+        assert(tx.commit(&task, [] { abort(); return 0; }, [] { abort(); }) == -EPERM);
+        assert(task.notifications == notifications && task.credentials.effective_uid == 501);
         checkExpiredCapture(binding);
+        ReplacementImageMemoryCapture::RepairScope rejected;
+        assert(capture->exchangeRepairStop(rejected, false, {}, binding, current, lifetime, plan, observed).error == -ESTALE);
         ReplacementImageMemoryCapture::RepairScope probe;
         auto stale = binding;
         ++stale.attempt;
         ++stale.imageSequence;
-        assert(capture->exchangeRepairStop(probe, false, {}, stale, current, lifetime, plan).error == -ESTALE);
+        assert(capture->exchangeRepairStop(probe, false, {}, stale, current, lifetime, plan, receipt).error == -ESTALE);
+        assert(tx.withRepairStop({}, *capture, stale, current, lifetime,
+            [] { abort(); return 0; }).error == -ESTALE);
         bool reached = false, applied = false;
         auto result = tx.withRepairStop({}, *capture, binding, current, lifetime, [&]() -> int {
             reached = true;
@@ -298,8 +308,8 @@ public:
             assert(!task.xnu_task.sec_token.val[0] && !task.xnu_task.audit_token.val[1] &&
                 task.xnu_task.audit_token.val[3] == 501);
             if (!lostAck()) {
-                assert(capture->exchangeRepairStop(probe, false, {}, binding, current, lifetime, plan).error == -EALREADY);
-                assert(capture->exchangeRepairStop(probe, true, {}, binding, current, lifetime, plan).error == -EALREADY);
+                assert(capture->exchangeRepairStop(probe, false, {}, binding, current, lifetime, plan, receipt).error == -EALREADY);
+                assert(capture->exchangeRepairStop(probe, true, {}, binding, current, lifetime, plan, receipt).error == -EALREADY);
             }
             tx.finishPublication();
         }
@@ -312,13 +322,22 @@ public:
         ReplacementImageMemoryCapture::RepairScope probe;
         auto saved = capture->_capture.image;
         capture->_capture.image.reset();
-        assert(capture->exchangeRepairStop(probe, false, {}, binding, current, lifetime, plan).error == -ESTALE);
+        assert(capture->exchangeRepairStop(probe, false, {}, binding, current, lifetime, plan, receipt).error == -ESTALE);
         capture->_capture.image = saved;
     }
 
     void admit(const SupervisorStandardProtocol::Binding& binding) {
         assert(capture->observeStandards({}, binding, current, lifetime->fd(), observed, true).succeeded());
         assert(observed->slots() == SupervisorStandardProtocol::Slots{});
+        auto execPin = std::make_shared<FD>(alias(lifetime->fd()));
+        okay(ExecSupervisor::bindEscrow(execPin, binding.nativeProcess, binding.processIdentity,
+            binding.attempt, capture, lifetime, inspector), "bind observed replacement");
+        assert(!inspector->matchesEscrow(*capture, binding, execPin));
+        assert(inspector->beforeIssue(delivered) == -EOPNOTSUPP);
+        okay(inspector->beforeEscrowIssue(*capture, binding, lifetime, current, observed, delivered), "closed issue");
+        delivered[1] = alias(lifetime->fd());
+        assert(inspector->beforeEscrowIssue(*capture, binding, lifetime, current, observed, delivered) == -ESTALE);
+        delivered[1] = {};
         auto table = std::make_shared<Filesystem::ExecStandardDescriptors>();
         table->_session = std::make_shared<Filesystem::ProcessState>();
         table->_session->attachment = table->_attachment = 1;
