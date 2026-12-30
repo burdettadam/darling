@@ -35,8 +35,9 @@ static bool standardsActive = false, admitPublished = false;
 static unsigned sendAttempts = 0;
 static bool failResume = false;
 static bool repairCase() { return !strncmp(testCase, "repair", 6); }
+static bool pipeIssue() { return !strcmp(testCase, "repair-pipes"); }
 static bool lateIssue() { return !strcmp(testCase, "repair-issued"); }
-static bool repairEscrow() { return lateIssue() || !strcmp(testCase, "repair-escrow") || !strcmp(testCase, "repair-escrow-wrong-null"); }
+static bool repairEscrow() { return pipeIssue() || lateIssue() || !strcmp(testCase, "repair-escrow") || !strcmp(testCase, "repair-escrow-wrong-null"); }
 static int nullControl(int descriptor, unsigned, void*) {
     struct stat actual{}, expected{};
     if (fstat(descriptor, &actual) || stat("/dev/null", &expected)) return -errno;
@@ -122,8 +123,8 @@ static int targetMain(bool initial) {
     for (;;) {
         const char command = receiveValue<char>(11);
         if (command == 'P') { sendValue(12, 'P'); continue; }
-        if (command == 'A') {
-            for (int i : {0, 1, 2}) assert(!close(i));
+        if (command == 'A' || command == 'B') {
+            if (command == 'A') for (int i : {0, 1, 2}) assert(!close(i));
             for (int i : {13, 14, 15}) assert(fcntl(i, F_GETFD) == -1 && errno == EBADF);
             int enable = 1;
             assert(!setsockopt(11, SOL_SOCKET, SO_PASSCRED, &enable, sizeof(enable)));
@@ -131,9 +132,9 @@ static int targetMain(bool initial) {
             continue;
         }
         if (command == 'C') { assert(close(STDERR_FILENO) == 0); sendValue(12, 'C'); continue; }
-        if (command == 'I' || command == 'W' || command == 'D') {
+        if (command == 'I' || command == 'W' || command == 'D' || command == 'T') {
             int owned[]{13, 14, 15};
-            if (command == 'D') {
+            if (command == 'D' || command == 'T') {
                 pollfd wait{11, POLLIN, 0};
                 assert(poll(&wait, 1, 2000) == 1);
                 std::array<FD, 3> received;
@@ -149,9 +150,21 @@ static int targetMain(bool initial) {
                 assert(wrong >= 0);
                 if (wrong != 15) { assert(dup2(wrong, 15) == 15); close(wrong); }
             }
-            okay(dserver_native_standard_install_owned(owned, 7, nullControl, nullptr), "install fixture-issued descriptions");
+            auto pipeControl = [](int fd, unsigned i, void*) -> int {
+                struct stat a{}, b{};
+                if (fstat(fd, &a) || fstat(i, &b)) return -errno;
+                if (!S_ISFIFO(a.st_mode) || a.st_dev != b.st_dev || a.st_ino != b.st_ino ||
+                    !NativePipe::sameEndpointFlags(fcntl(i, F_GETFL), fcntl(fd, F_GETFL))) return -ESTALE;
+                return dserver_native_standard_verify_alias(fd, i) == -ESTALE ? 0 : -ESTALE;
+            };
+            okay(dserver_native_standard_install_owned(owned, 7, command == 'T' ? +pipeControl : nullControl, nullptr),
+                "install fixture-issued descriptions");
             char value;
-            assert(read(0, &value, 1) == 0 && write(1, "o", 1) == 1 && write(2, "e", 1) == 1);
+            if (command == 'T') {
+                assert(!dserver_native_standard_verify_alias(1, 2));
+                assert(read(0, &value, 1) == 1 && value == 'p');
+                assert(write(1, "o", 1) == 1 && write(2, "e", 1) == 1);
+            } else assert(read(0, &value, 1) == 0 && write(1, "o", 1) == 1 && write(2, "e", 1) == 1);
             sendValue(12, 'I');
             continue;
         }
@@ -256,16 +269,17 @@ static void serverMain(pid_t service, int source, int nativeGate,
         assert(receiveValue<char>(targetCommand) == '.');
         assert(receiveValue<char>(nativeGate) == 'G');
         auto image = alias(source), command = alias(targetCommand), report = alias(targetReportWrite);
+        if (pipeIssue()) for (int i : {0, 1, 2}) assert(dup2(issued[i], i) == i);
         std::array<FD, 3> privateCopies;
-        if (repairCase() && !lateIssue()) for (size_t i = 0; i < issued.size(); ++i) privateCopies[i] = alias(issued[i]);
+        if (repairCase() && !lateIssue() && !pipeIssue()) for (size_t i = 0; i < issued.size(); ++i) privateCopies[i] = alias(issued[i]);
         assert(dup2(image.fd(), 10) == 10 && dup2(command.fd(), 11) == 11 && dup2(report.fd(), 12) == 12);
-        if (repairCase() && !lateIssue()) for (size_t i = 0; i < issued.size(); ++i)
+        if (repairCase() && !lateIssue() && !pipeIssue()) for (size_t i = 0; i < issued.size(); ++i)
             assert(dup2(privateCopies[i].fd(), 13 + static_cast<int>(i)) == 13 + static_cast<int>(i));
         assert(syscall(SYS_close_range, 3U, ~0U, CLOSE_RANGE_CLOEXEC) == 0);
         assert(clearenv() == 0);
         okay(SupervisorInitialImage::exportForLoader(10), "export first image");
         for (int fd : {11, 12}) assert(fcntl(fd, F_SETFD, 0) == 0);
-        if (repairCase() && !lateIssue()) for (int fd : {13, 14, 15}) assert(fcntl(fd, F_SETFD, 0) == 0);
+        if (repairCase() && !lateIssue() && !pipeIssue()) for (int fd : {13, 14, 15}) assert(fcntl(fd, F_SETFD, 0) == 0);
         execl("/proc/self/exe", "native-memory-session", "--initial-target", nullptr);
         _exit(125);
     }
@@ -299,17 +313,21 @@ static void serverMain(pid_t service, int source, int nativeGate,
     old.reset(); current.reset();
     sendValue(rootReports, '2');
     if (repairCase()) {
-        sendValue(targetCommandsWrite, lateIssue() ? 'A' : 'C');
+        sendValue(targetCommandsWrite, pipeIssue() ? 'B' : lateIssue() ? 'A' : 'C');
         assert(receiveValue<char>(targetReportRead) == 'C');
     }
     using Protocol = SupervisorStandardProtocol;
     Protocol::Binding standard{3, target, 42, 2, 2, dserver_exec_startup_admit, 0};
+    std::array<FD, 3> pipeRights;
     auto exchange = [&](Protocol::Binding selected, Protocol::Slots& slots) {
         Protocol::Request request{}; Protocol::Response response{};
         okay(Protocol::encode(selected, request), "standard encode");
         SupervisorTransport::Reply reply; bool sent = false;
+        const bool incoming = pipeIssue() && selected.phase == dserver_exec_startup_admit;
         auto outcome = SupervisorTransport::exchange({}, replacement.fd(), {service, 0, 0},
-            &request, sizeof(request), &response, sizeof(response), 0, targetPin.fd(), reply, sent);
+            &request, sizeof(request), &response, sizeof(response), incoming ? 3 : 0, targetPin.fd(), reply, sent,
+            incoming ? SupervisorTransport::ReplyKind::StartupStandards : SupervisorTransport::ReplyKind::ExistingProtocol);
+        if (incoming) pipeRights = std::move(reply.streams);
         if (outcome.stop == NativeWorkStop::Cancelled) return -ECANCELED;
         if (outcome.stop == NativeWorkStop::TimedOut) return -ETIMEDOUT;
         if (!outcome.succeeded()) return outcome.error;
@@ -321,11 +339,14 @@ static void serverMain(pid_t service, int source, int nativeGate,
         closed.admit(standard);
         admit = closed.observed->slots();
     } else okay(exchange(standard, admit), "standard Admit");
-    if (repairCase()) assert(!admit[2].present);
+    if (pipeIssue()) {
+        for (const auto& slot : admit) assert(slot.present && S_ISFIFO(slot.mode));
+    } else if (repairCase()) assert(!admit[2].present);
     if (repairEscrow() && !lateIssue()) {
         SupervisorIssuedStandards::Frame request{}, ack{};
         okay(SupervisorIssuedStandards::encodeRepair(standard, request), "encode repair");
         auto rights = issued;
+        if (pipeIssue()) for (size_t i = 0; i < rights.size(); ++i) rights[i] = pipeRights[i].fd();
         FD wrong;
         if (!strcmp(testCase, "repair-escrow-wrong-null")) {
             wrong = FD(open("/dev/null", O_RDWR | O_CLOEXEC));
@@ -364,9 +385,10 @@ static void serverMain(pid_t service, int source, int nativeGate,
             if (record.find("\nState:\tt") != std::string_view::npos) break;
             assert(NativeWorkContext::Clock::now() < limit); (void)poll(nullptr, 0, 1);
         }
-    } else if (lateIssue()) {
-        const int rights[] = {closed.delivered[0].fd(), closed.delivered[1].fd(), closed.delivered[2].fd()};
-        sendValue(targetCommandsWrite, 'D');
+    } else if (lateIssue() || pipeIssue()) {
+        auto& sources = pipeIssue() ? pipeRights : closed.delivered;
+        const int rights[] = {sources[0].fd(), sources[1].fd(), sources[2].fd()};
+        sendValue(targetCommandsWrite, pipeIssue() ? 'T' : 'D');
         okay(sendSupervisorPacket3(targetCommandsWrite, "D", 1, rights, 3), "deliver issued descriptions");
         assert(receiveValue<char>(targetReportRead) == 'I');
     } else if (repairCase() && strcmp(testCase, "repair-cancel")) {
@@ -395,7 +417,9 @@ static void serverMain(pid_t service, int source, int nativeGate,
     }
     else {
         okay(confirmation, "standard Confirm");
-        if (repairCase()) {
+        if (pipeIssue()) {
+            for (const auto& slot : confirm) assert(slot.present && S_ISFIFO(slot.mode) && !slot.descriptorFlags);
+        } else if (repairCase()) {
             for (const auto& slot : confirm) assert(slot.present && S_ISCHR(slot.mode) && !slot.descriptorFlags);
         } else assert(admit == confirm);
     }
@@ -571,17 +595,25 @@ int main(int argc, char** argv) {
     struct stat bound{};
     assert(fstatat(dir.fd(), SupervisorEndpoint::socketName, &bound, AT_SYMLINK_NOFOLLOW) == 0);
     assert(S_ISSOCK(bound.st_mode) && !bound.st_uid && bound.st_gid == 1001 && (bound.st_mode & 07777) == 0660);
+    std::array<std::shared_ptr<NativePipe>, 3> grants{};
+    FD inputPeer, outputPeer, input, output;
     NativeStandardSnapshot controls;
     std::array<int, 3> issuedNumbers{{-1, -1, -1}};
-    if (repairCase() && !lateIssue()) for (size_t i = 0; i < issuedNumbers.size(); ++i) {
+    if (repairCase() && !lateIssue() && !pipeIssue()) for (size_t i = 0; i < issuedNumbers.size(); ++i) {
         FD descriptor(open("/dev/null", O_RDWR | O_CLOEXEC));
         assert(descriptor.fd() >= 3);
         okay(controls.record(i, std::move(descriptor)), "retain independently issued control");
         issuedNumbers[i] = controls.slots[i].fd();
     }
+    if (pipeIssue()) {
+        grants[0] = NativePipe::create(input, inputPeer);
+        grants[1] = grants[2] = NativePipe::create(outputPeer, output);
+        issuedNumbers = {input.fd(), output.fd(), output.fd()};
+        sendValue(inputPeer.fd(), 'p');
+    }
     int start[2], commands[2], reports[2], targetReports[2];
     for (int* fds : {start, commands, reports, targetReports}) {
-        if (fds == commands && lateIssue()) assert(!socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, fds));
+        if (fds == commands && (lateIssue() || pipeIssue())) assert(!socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, fds));
         else assert(pipe2(fds, O_CLOEXEC) == 0);
     }
     const pid_t service = getpid();
@@ -1067,8 +1099,9 @@ int main(int argc, char** argv) {
     okay(observer->resume(secondHeld), "resume before standard exchange");
     auto resumed = secondHeld;
     SupervisorStandardProtocol::Binding standard{3, launch.target, 42, 2, 2, dserver_exec_startup_admit, 0};
-    ExternalSupervisor::IssuedStandards authority;
-    if (repairCase() && !lateIssue() && strcmp(testCase, "repair-missing")) {
+    input = {}; output = {};
+    ExternalSupervisor::IssuedStandards authority(grants);
+    if (repairCase() && !lateIssue() && !pipeIssue() && strcmp(testCase, "repair-missing")) {
         auto expected = standard;
         if (!strcmp(testCase, "repair-wrong-binding")) {
             ++expected.attempt;
@@ -1090,7 +1123,7 @@ int main(int argc, char** argv) {
     standardsActive = true; failResume = !strcmp(testCase, "resume-fail");
     NativeWorkContext context([] { return (!strcmp(testCase, "cancel") || !strcmp(testCase, "repair-cancel")) && admitPublished; });
     const int result = session->respondStandardsWithObserver(*observer, resumed, standard,
-        lateIssue() ? ExternalSupervisor::StandardMode::IssueAllClosed :
+        (lateIssue() || pipeIssue()) ? ExternalSupervisor::StandardMode::IssueStartupStreams :
         repairCase() ? ExternalSupervisor::StandardMode::RepairClosed : ExternalSupervisor::StandardMode::PreserveExisting,
         context, repairCase() ? &authority : nullptr, repairCase() ? &confirm : nullptr);
     standardsActive = false;
@@ -1147,6 +1180,14 @@ int main(int argc, char** argv) {
 #else
     reap(caller);
 #endif
+    if (pipeIssue()) {
+        assert(receiveValue<char>(outputPeer.fd()) == 'o');
+        assert(receiveValue<char>(outputPeer.fd()) == 'e');
+        char byte;
+        assert(!read(outputPeer.fd(), &byte, 1));
+        assert(signal(SIGPIPE, SIG_IGN) != SIG_ERR);
+        assert(write(inputPeer.fd(), "x", 1) == -1 && errno == EPIPE);
+    }
     struct stat current{};
     assert(fstatat(dir.fd(), SupervisorEndpoint::socketName, &current, AT_SYMLINK_NOFOLLOW) == 0);
     assert(bound.st_dev == current.st_dev && bound.st_ino == current.st_ino);
