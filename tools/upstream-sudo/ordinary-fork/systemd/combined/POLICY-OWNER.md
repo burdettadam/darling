@@ -63,8 +63,12 @@ checks the same server pidfd, parent, ordinary IDs and executable again
 after the systemd notification barrier. Before replying to the requester,
 the supervisor independently checks the worker, CLI and server against
 the same systemd unit, ordinary IDs and parent chain using pidfds. The
-worker still performs the executable comparisons. Neither check authorizes
-protected enrollment.
+worker still performs the executable comparisons. Install the activated
+worker and supervisor together. The worker sends exactly two pidfds with
+its readiness byte, CLI first and server second. The supervisor compares
+both with independently opened handles. Mixed versions reject readiness.
+Matching lifetimes do not prove an executable stayed unchanged across
+exec or authorize protected enrollment.
 For ordinary@installed, reuse the owner ownership and supervisor drop-ins,
 set Type=notify, NotifyAccess=main, RemainAfterExit=no, KillMode=mixed,
 TimeoutStopSec=35, WorkingDirectory=/var/lib/ordinary-worker and replace
