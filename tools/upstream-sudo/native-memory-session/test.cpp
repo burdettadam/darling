@@ -83,6 +83,9 @@ static pid_t createReported(BirthReport report, FD& lifetime) {
     assert(pid >= 0);
     if (pid) {
         lifetime = FD(descriptor);
+        assert(!NativePidfd::checkDirectIdentity(descriptor, getpid(), pid, getuid(), getgid()));
+        assert(NativePidfd::checkDirectIdentity(descriptor, getppid(), pid, getuid(), getgid()) == -ESTALE);
+        assert(NativePidfd::checkDirectIdentity(descriptor, getpid(), pid, 1002, getgid()) == -EPERM);
         okay(std::move(report).send(pid, descriptor), "send child handle");
         assert(std::move(report).send(pid, descriptor) == -EBADF);
     }
