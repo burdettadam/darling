@@ -176,15 +176,27 @@ bool launcherPrefixSocketAnswers(const char* prefix, const char* suffix, unsigne
 	return true;
 }
 
-pid_t launcherForkServer(void)
+#ifdef DARLING_SUPERVISED_START
+extern pid_t launcherCloneServer(int* handle);
+#endif
+
+pid_t launcherForkServer(int* handle)
 {
+	*handle = -1;
 	// SIG_IGN survives exec and makes Linux discard child exit status.
 	// Reset it before the server can exit, keeping the signal mask intact.
 	struct sigaction action = { .sa_handler = SIG_DFL };
 	sigemptyset(&action.sa_mask);
 	if (sigaction(SIGCHLD, &action, NULL) < 0)
 		return -1;
-	return fork();
+#ifdef DARLING_SUPERVISED_START
+	return launcherCloneServer(handle);
+#else
+	pid_t child = fork();
+	if (child > 0)
+		*handle = launcherOpenProcessHandle(child);
+	return child;
+#endif
 }
 
 // A handle that becomes readable when the process has exited, or -1 when the

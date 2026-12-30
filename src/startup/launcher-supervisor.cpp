@@ -1,10 +1,34 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <darlingserver/supervisor-endpoint.hpp>
+#include <darlingserver/native-child-gate.hpp>
 #include <darlingserver/supervisor-request-lifetime.hpp>
 #include <darlingserver/supervisor-transport.hpp>
 #include "session-result.h"
 
 using namespace DarlingServer;
+
+// Supervised starts keep the creation handle for the entire readiness
+// wait. A failed pin must never fall back to reopening the numeric PID.
+extern "C" pid_t launcherCloneServer(int* handle) {
+	NativeChild::Gate gate;
+	FD lifetime;
+	const pid_t child = gate.create(lifetime);
+	if (!child) {
+		gate.awaitRelease();
+		return 0;
+	}
+	int error = child < 0 ? child : gate.release([&] {
+		return NativeChild::verifyDirect(child, lifetime);
+	});
+	if (error) {
+		gate.close();
+		if (child > 0) NativeChild::killAndReap(child, lifetime.fd());
+		errno = -error;
+		return -1;
+	}
+	*handle = lifetime.extract();
+	return child;
+}
 
 extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 	const session_result unsent{SESSION_NOT_DISPATCHED, 0};

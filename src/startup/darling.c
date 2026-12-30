@@ -2297,7 +2297,8 @@ static pid_t spawnServerAttempt(int* serverHandle, int* status)
 		goto failed;
 	}
 
-	pid = launcherForkServer();
+	int handle;
+	pid = launcherForkServer(&handle);
 
 	if (pid < 0)
 	{
@@ -2313,7 +2314,6 @@ static pid_t spawnServerAttempt(int* serverHandle, int* status)
 
 	// Supervised starts report prefix readiness only after enrollment.
 	// Keep observing the direct child until shellspawn is ready.
-	int handle = launcherOpenProcessHandle(pid);
 	close(pipefd[1]);
 	int got = launcherWaitForServerReady(pipefd[0], pid, handle, 5000, status);
 	int waitError = errno;

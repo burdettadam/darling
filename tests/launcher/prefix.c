@@ -481,13 +481,16 @@ static void test_server_ready_pipe(void)
 	struct sigaction ignored = { .sa_handler = SIG_IGN }, previous;
 	sigemptyset(&ignored.sa_mask);
 	CHECK(sigaction(SIGCHLD, &ignored, &previous) == 0);
-	pid_t server = launcherForkServer();
+	int handle = -1;
+	pid_t server = launcherForkServer(&handle);
 	CHECK(server >= 0);
 	if (server == 0)
 		_exit(69);
 	// Retain a writer to model an inherited helper descriptor. Waiting
 	// for EOF alone would hang even though the server already exited.
-	int handle = launcherOpenProcessHandle(server);
+#ifdef DARLING_SUPERVISED_START
+	CHECK(handle >= 3 && fcntl(handle, F_GETFD) == FD_CLOEXEC);
+#endif
 	alarm(5);
 	CHECK(launcherWaitForServerReady(fds[0], server, handle, 5000, &status) == 0);
 	CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 69);

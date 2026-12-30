@@ -329,7 +329,8 @@ static int nativeStage(char** argv, bool caller) {
         okay(delivery.recoverReports(FD(first), FD(second)), "recover report pair");
         assert(fcntl(first, F_GETFD) == FD_CLOEXEC);
     } else {
-        okay(delivery.child.recover(FD(second), service), "recover child report");
+        okay(delivery.child.inherit(FD(second)), "inherit child report");
+        assert(!checkReportPeer(delivery.child.channel.fd(), service));
     }
     assert(fcntl(second, F_GETFD) == FD_CLOEXEC);
     int source = -1;

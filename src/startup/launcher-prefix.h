@@ -74,7 +74,9 @@ bool launcherDirSocketPath(char* out, size_t size, int dirfd, const char* suffix
 int launcherConnectUnixSocket(const struct sockaddr_un* addr, unsigned int waitMs);
 
 // Restore default SIGCHLD handling in the launcher and fork a waitable server.
-pid_t launcherForkServer(void);
+// The parent owns the returned handle until readiness or rollback.
+// Supervised starts require the original handle from process creation.
+pid_t launcherForkServer(int* handle);
 int launcherOpenProcessHandle(pid_t pid);
 
 // Both waits borrow the same server pidfd (-1 for waitpid fallback).
