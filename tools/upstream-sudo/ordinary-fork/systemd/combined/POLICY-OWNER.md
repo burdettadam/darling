@@ -84,14 +84,20 @@ the same observer. Readiness only certifies the fixed ordinary command.
 The CLI still returns failure for a requested shell command.
 
 For the direct child check, include src/startup/mldr when compiling
-probe.cpp. Use /trial/probe direct under the same observer restrictions
-and preparation policy. Run /trial/probe withdrawn twice through the
-ordinary client unit. Require both clients to succeed, the original
+probe.cpp. Before starting the observer, add trial:x:4243:ordinary to
+the disposable VM's group database. Use /trial/probe direct under the
+same observer restrictions and preparation policy. Each child checks
+the expected account, both groups (1000 and 4243), and the service's
+procfs and user namespace descriptors before exiting. These are launch
+expectations only. Run /trial/probe withdrawn twice through the ordinary
+client unit. Require both clients to succeed, the original
 observer PID after the first request, and a clean observer exit with
 status zero after the second. Require zero worker connections and removal
 of /run/darling. Transport loss alone cannot establish success. Each
 native child exits immediately without executing a command or changing
-credentials. This check does not establish guest enrollment.
+credentials. Restore the original group database after the observer exits
+and before starting the next service. This check does not establish guest
+enrollment.
 
 For the supplementary group check, use /trial/probe groups as observer.
 Start with the same fresh fixture, before verify-activation.sh. Define

@@ -25,11 +25,15 @@ public:
 			if (!scope || intake->claimCaller()) return 13;
 			SupervisorEvent::RuntimeCaller caller(loop.get());
 			SupervisorService::Authority::CallerDelivery delivery;
-			NativeExecGenerationObserver::CaptureIdentity profile{
-				1000, 1000, {1000}, FD(open("/proc/self/ns/user", O_RDONLY | O_CLOEXEC))};
-			const pid_t pid = owner->createCaller(std::move(profile), mldr_initial_image_validate,
-				delivery, false, {}, &caller);
-			if (!pid) _exit(exitCode);
+			const pid_t pid = createPreparedCaller(mldr_initial_image_validate, delivery, caller);
+			if (!pid) {
+				const auto& profile = delivery.profile;
+				if (!profile || profile->uid != 1000 || profile->gid != 1000 ||
+						profile->groups.size() != 2 || profile->groups[0] != 1000 || profile->groups[1] != 4243 ||
+						profile->procRoot.fd() < 3 || profile->userNamespace.fd() < 3)
+					_exit(43);
+				_exit(exitCode);
+			}
 			if (pid < 0 || delivery) return 14;
 			siginfo_t status{};
 			if (caller.wait(status) || status.si_pid != pid || status.si_code != CLD_EXITED ||
