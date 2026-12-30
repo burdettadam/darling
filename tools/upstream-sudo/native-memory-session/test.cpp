@@ -380,9 +380,9 @@ static void serverMain(pid_t service, int source, int nativeGate,
     FD targetPin;
     pid_t target = createReported(std::move(targetLink), targetPin);
     if (!target) {
-        // The launcher releases startup before the observer permits exec.
+        // Escrow launches have only the production readiness gate.
         assert(receiveValue<char>(targetCommand) == '.');
-        assert(receiveValue<char>(nativeGate) == 'G');
+        if (!repairEscrow()) assert(receiveValue<char>(nativeGate) == 'G');
         auto image = alias(source), command = alias(targetCommand), report = alias(targetReportWrite);
         if (pipeIssue()) for (int i : {0, 1, 2}) assert(dup2(issued[i], i) == i);
         std::array<FD, 3> privateCopies;
@@ -405,13 +405,20 @@ static void serverMain(pid_t service, int source, int nativeGate,
     assert(connection.peer.pid == service && !connection.peer.uid && !connection.peer.gid);
     SupervisorEnrollment enrollment; enrollment.nativeProcess = target; enrollment.manifest.fill(7);
     FD initial, replacement;
+    const bool escrow = repairEscrow();
     okay(SupervisorTransport::enroll(connection.control.fd(), connection.peer, enrollment,
-        targetPin.fd(), initial, replacement), "enroll");
+        targetPin.fd(), initial, replacement, escrow), "enroll");
+    if (escrow) {
+        okay(ExecNativeObservers::inspect(targetPin.fd()), "unobserved before gate");
+        okay(SupervisorTransport::awaitObserver(connection.control.fd(), connection.peer, targetPin.fd()),
+            "observer before startup release");
+        assert(ExecNativeObservers::inspect(targetPin.fd()) == -EPERM);
+    }
     sendValue(targetCommandsWrite, '.');
     okay(sendSupervisorPacket(connection.control.fd(), &supervisorChildReleased,
         sizeof(supervisorChildReleased)), "confirm startup release");
     connection = {};
-    sendValue(rootReports, 'N'); // The observer still owns the separate exec gate.
+    sendValue(rootReports, 'N');
     Report first = receiveValue<Report>(targetReportRead); sendValue(rootReports, first);
     auto old = RetainedImageMemoryFixture::capture(initial.fd(), {service, 0, 0}, target, targetPin, 0);
     memoryChecks(old, target, first);
@@ -1186,29 +1193,31 @@ int main(int argc, char** argv) {
 #endif
     assert(pending.bind({}) == -EPERM);
     pid_t serverPid = -1, childPid = -1;
-    okay(pending.bindReported(serverPid, childPid), "bind launch processes");
-    assert(serverPid == launch.server && childPid == launch.target);
-    assert(pending.bindReported(serverPid, childPid) == -EALREADY);
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
-    const auto handoff = enrollment.run(NativeWorkContext::Clock::now() + SupervisorTransport::timeout +
-        std::chrono::seconds(1));
+    const auto handoff = enrollment.enrollReported(serverPid, childPid);
     assert(handoff.outcome == SupervisorEvent::ListenerWatch::Outcome::Enrolled);
     okay(handoff.status, "enroll launch");
     assert(!enrollment.takeResult());
 #else
+    okay(pending.bindReported(serverPid, childPid), "bind launch processes");
     okay(enrollment.enroll(session), "enroll launch");
 #endif
-    finishRequest();
+    assert(serverPid == launch.server && childPid == launch.target);
+    assert(pending.bindReported(serverPid, childPid) == -EALREADY);
+    if (!repairEscrow()) finishRequest();
     assert(session && !pending);
     std::optional<ExternalSupervisor> replaySession;
     assert(pending.enroll(replaySession) == -EALREADY && !replaySession);
     SupervisorEndpoint::NativeConnection retired;
     assert(SupervisorEndpoint::connectNative(launch.target, retired) == -ECONNREFUSED);
     assert(!retired.node && !retired.control);
-    assert(receiveValue<char>(reports[0]) == 'N');
+    if (!repairEscrow()) assert(receiveValue<char>(reports[0]) == 'N');
     std::unique_ptr<Observer> observer;
     okay(session->prepareMemoryObserver(observer), "prepare observer");
-    sendValue(start[1], 'G');
+    if (repairEscrow()) {
+        assert(receiveValue<char>(reports[0]) == 'N');
+        finishRequest();
+    } else sendValue(start[1], 'G');
     Observer::Generation firstExec, firstHeld;
     assert(observer->waitExec({}, image.fd(), firstExec).succeeded());
     okay(observer->resume(firstExec), "resume initial exec");
