@@ -33,6 +33,7 @@ static bool standardsActive = false, admitPublished = false;
 static unsigned sendAttempts = 0;
 static bool failResume = false;
 static bool repairCase() { return !strncmp(testCase, "repair", 6); }
+static bool repairEscrow() { return !strcmp(testCase, "repair-escrow") || !strcmp(testCase, "repair-escrow-wrong-null"); }
 static int nullControl(int descriptor, unsigned, void*) {
     struct stat actual{}, expected{};
     if (fstat(descriptor, &actual) || stat("/dev/null", &expected)) return -errno;
@@ -239,7 +240,35 @@ static void serverMain(pid_t service, int source, int nativeGate,
     Protocol::Slots admit{}, confirm{};
     okay(exchange(standard, admit), "standard Admit");
     if (repairCase()) assert(!admit[2].present);
-    const bool repairFailure = repairCase() && strcmp(testCase, "repair");
+    if (repairEscrow()) {
+        SupervisorIssuedStandards::Frame request{}, ack{};
+        okay(SupervisorIssuedStandards::encodeRepair(standard, request), "encode repair");
+        auto rights = issued;
+        FD wrong;
+        if (!strcmp(testCase, "repair-escrow-wrong-null")) {
+            wrong = FD(open("/dev/null", O_RDWR | O_CLOEXEC));
+            assert(wrong.fd() >= 3);
+            rights[2] = wrong.fd();
+        }
+        SupervisorTransport::Reply reply;
+        bool started = false;
+        const auto outcome = SupervisorTransport::exchange({}, replacement.fd(), {service, 0, 0},
+            &request, sizeof(request), &ack, sizeof(ack), 0, targetPin.fd(), reply, started,
+            SupervisorTransport::ReplyKind::IssuedStandards, rights.data(), rights.size());
+        assert(started);
+        if (wrong) {
+            assert(!outcome.succeeded() && (outcome.error == -EPIPE || outcome.error == -ECONNRESET ||
+                (outcome.error == -EPROTO && SupervisorTransport::channelShutdownStatus(replacement.fd()) != 0)));
+            replacement = FD();
+            sendValue(rootReports, 'F');
+            int status;
+            assert(waitpid(target, &status, 0) == target && WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL);
+            _exit(0);
+        }
+        assert(outcome.succeeded());
+        okay(SupervisorIssuedStandards::validateRepair(ack, standard), "verify repair acknowledgment");
+    }
+    const bool repairFailure = repairCase() && strcmp(testCase, "repair") && !repairEscrow();
     const bool failure = repairFailure || !strcmp(testCase, "queued-exec") || !strcmp(testCase, "cancel") || !strcmp(testCase, "resume-fail");
     if (!strcmp(testCase, "queued-exec")) {
         sendValue(targetCommandsWrite, 'R');
@@ -433,7 +462,7 @@ int main(int argc, char** argv) {
     assert(!strcmp(testCase, "owner-retry") || !strcmp(testCase, "standards") || !strcmp(testCase, "retry") || !strcmp(testCase, "queued-exec") ||
         !strcmp(testCase, "cancel") || !strcmp(testCase, "resume-fail") || !strcmp(testCase, "repair") ||
         !strcmp(testCase, "repair-wrong-null") || !strcmp(testCase, "repair-missing") ||
-        !strcmp(testCase, "repair-wrong-binding") || !strcmp(testCase, "repair-cancel"));
+        !strcmp(testCase, "repair-wrong-binding") || !strcmp(testCase, "repair-cancel") || repairEscrow());
     SupervisorInitialImage::Digest digest{};
     assert(strlen(argv[2]) == digest.size() * 2);
     for (size_t i = 0; i < digest.size(); ++i) {
@@ -857,7 +886,7 @@ int main(int argc, char** argv) {
     assert(pending.createCaller(std::move(mismatch), mldr_initial_image_validate, delivery) == -ESTALE);
     assert(!delivery && pending.hasInputs());
     assert(pending.createCaller(identity(), nullptr, delivery) == -EINVAL && !delivery);
-    const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery, false, {}, reaper);
+    const pid_t caller = pending.createCaller(identity(), mldr_initial_image_validate, delivery, repairEscrow(), {}, reaper);
     assert(caller >= 0);
     if (!caller) {
         requestChannel = {};
@@ -977,6 +1006,7 @@ int main(int argc, char** argv) {
     else if (!strcmp(testCase, "cancel")) assert(result == -ECANCELED);
     else if (!strcmp(testCase, "resume-fail")) assert(result == -ESRCH && !failResume);
     else if (!strcmp(testCase, "repair-wrong-null") || !strcmp(testCase, "repair-wrong-binding")) assert(result == -ESTALE);
+    else if (!strcmp(testCase, "repair-escrow-wrong-null")) assert(result == -ESTALE && authority.taken());
     else if (!strcmp(testCase, "repair-missing")) assert(result == -ENODATA);
     else if (!strcmp(testCase, "repair-cancel")) assert(result == -ECANCELED && authority.pending() && !authority.taken());
     else {
