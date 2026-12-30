@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Disposable affirmative-policy VM only. No protected enrollment.
 #include <darlingserver/guest-runtime.hpp>
-#include <darlingserver/runtime-caller.hpp>
 #include "initial_image.h"
 #include "session-result.h"
 
@@ -24,9 +23,8 @@ public:
 		if (start(group) || group != 1000) return 11;
 		for (int exitCode : {0, 41, 42}) {
 			if (prepare(SupervisorService::Clock::now() + std::chrono::seconds(60))) return 12;
-			auto scope = intake->claimCaller();
-			if (!scope || intake->claimCaller()) return 13;
-			SupervisorEvent::RuntimeCaller caller(loop.get());
+			DirectCaller caller(*this);
+			if (!caller || DirectCaller(*this)) return 13;
 			SupervisorService::Authority::CallerDelivery delivery;
 			if (!exitCode) {
 				// Reject only after the real image validator has succeeded.
@@ -35,13 +33,13 @@ public:
 					verified = mldr_initial_image_validate(fd) == 0;
 					return verified ? -EBADMSG : -EPROTO;
 				};
-				const pid_t denied = createPreparedCaller(refuse, delivery, caller);
+				const pid_t denied = caller.create(refuse, delivery);
 				if (!denied) _exit(44);
 				if (!verified || denied != -EBADMSG || delivery || delivery.profile || owner->hasInputs()) return 18;
 				if (waitpid(-1, nullptr, WNOHANG) != -1 || errno != ECHILD) return 19;
 				continue;
 			}
-			const pid_t pid = createPreparedCaller(mldr_initial_image_validate, delivery, caller);
+			const pid_t pid = caller.create(mldr_initial_image_validate, delivery);
 			if (!pid) {
 				const auto& profile = delivery.profile;
 				if (!profile || profile->uid != 1000 || profile->gid != 1000 ||
@@ -61,7 +59,7 @@ public:
 			if (caller.wait(status) || status.si_pid != pid || status.si_code != CLD_EXITED ||
 					status.si_status != exitCode) return 15;
 			if (waitpid(pid, nullptr, WNOHANG) != -1 || errno != ECHILD) return 16;
-			if (intake->collectCaller() != -ESRCH || owner->hasInputs()) return 17;
+			if (owner->hasInputs() || caller.wait(status) != -ENODATA) return 17;
 		}
 		return 0;
 	}
