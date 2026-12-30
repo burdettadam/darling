@@ -2,6 +2,8 @@
 // Native service protocol integration only. The fixed sealed Mach-O is an
 // independently selected resource; this native target does not execute it.
 #include <darlingserver/external-supervisor.hpp>
+#include <darlingserver/exec-standard-plan.hpp>
+#include <darlingserver/filesystem-process-state.hpp>
 #ifdef DSERVER_TEST_SUPERVISOR_EVENT
 #include <darlingserver/runtime-caller.hpp>
 #endif
@@ -33,7 +35,8 @@ static bool standardsActive = false, admitPublished = false;
 static unsigned sendAttempts = 0;
 static bool failResume = false;
 static bool repairCase() { return !strncmp(testCase, "repair", 6); }
-static bool repairEscrow() { return !strcmp(testCase, "repair-escrow") || !strcmp(testCase, "repair-escrow-wrong-null"); }
+static bool lateIssue() { return !strcmp(testCase, "repair-issued"); }
+static bool repairEscrow() { return lateIssue() || !strcmp(testCase, "repair-escrow") || !strcmp(testCase, "repair-escrow-wrong-null"); }
 static int nullControl(int descriptor, unsigned, void*) {
     struct stat actual{}, expected{};
     if (fstat(descriptor, &actual) || stat("/dev/null", &expected)) return -errno;
@@ -119,9 +122,27 @@ static int targetMain(bool initial) {
     for (;;) {
         const char command = receiveValue<char>(11);
         if (command == 'P') { sendValue(12, 'P'); continue; }
+        if (command == 'A') {
+            for (int i : {0, 1, 2}) assert(!close(i));
+            for (int i : {13, 14, 15}) assert(fcntl(i, F_GETFD) == -1 && errno == EBADF);
+            int enable = 1;
+            assert(!setsockopt(11, SOL_SOCKET, SO_PASSCRED, &enable, sizeof(enable)));
+            sendValue(12, 'C');
+            continue;
+        }
         if (command == 'C') { assert(close(STDERR_FILENO) == 0); sendValue(12, 'C'); continue; }
-        if (command == 'I' || command == 'W') {
+        if (command == 'I' || command == 'W' || command == 'D') {
             int owned[]{13, 14, 15};
+            if (command == 'D') {
+                pollfd wait{11, POLLIN, 0};
+                assert(poll(&wait, 1, 2000) == 1);
+                std::array<FD, 3> received;
+                char tag;
+                okay(receiveSupervisorPacket3(11, {getppid(), getuid(), getgid()}, &tag, 1, 3, received),
+                    "receive issued descriptions");
+                assert(tag == 'D');
+                for (size_t i = 0; i < received.size(); ++i) owned[i] = received[i].extract();
+            }
             if (command == 'W') {
                 assert(close(15) == 0);
                 const int wrong = open("/dev/null", O_RDWR | O_CLOEXEC);
@@ -141,6 +162,60 @@ static int targetMain(bool initial) {
     }
 }
 namespace DarlingServer {
+class NativeNullFixture {
+public:
+    static int capture(std::shared_ptr<const NativeNull>& output) { return NativeNull::capture(output); }
+};
+
+// Only the guest table and startup owner are modeled for the closed-slot case.
+class Process {
+public:
+    using Image = std::shared_ptr<const RetainedImageMemory>;
+    std::shared_ptr<ReplacementImageMemoryCapture> capture;
+    std::shared_ptr<FD> lifetime;
+    Image current;
+    std::shared_ptr<const NativeNull> device;
+    std::shared_ptr<const SupervisorStandardObservation> observed;
+    std::shared_ptr<const ExecStandardPlan> plan;
+    std::array<FD, 3> delivered;
+
+    void attach(FD channel, ucred peer, pid_t target, const FD& pin, const Image& initial) {
+        lifetime = std::make_shared<FD>(alias(pin.fd()));
+        okay(NativeNullFixture::capture(device), "pin server null device");
+        okay(ReplacementImageMemoryCapture::prepare(target, std::move(channel), peer, capture,
+            true, true, SupervisorMemoryMode::IndependentReadWrite, true), "prepare replacement");
+        okay(capture->bindInitial(initial), "bind initial");
+        okay(capture->capture({2, target, 42, 2}, lifetime->fd(), current), "capture replacement");
+    }
+
+    void admit(const SupervisorStandardProtocol::Binding& binding) {
+        assert(capture->observeStandards({}, binding, current, lifetime->fd(), observed, true).succeeded());
+        assert(observed->slots() == SupervisorStandardProtocol::Slots{});
+        auto table = std::make_shared<Filesystem::ExecStandardDescriptors>();
+        table->_session = std::make_shared<Filesystem::ProcessState>();
+        table->_session->attachment = table->_attachment = 1;
+        table->_process = binding.processIdentity;
+        table->_image = binding.imageSequence;
+        table->_attempt = binding.attempt;
+        auto bound = *table;
+        bound._image = 0;
+        okay(ExecStandardPlan::prepare(ExecStandardPlan::Mode::RepairClosed, table, observed,
+            lifetime, device, {}, plan, &bound), "prepare closed slots");
+        okay(plan->issueRepair(bound, device, delivered), "issue closed slots");
+        assert(capture->escrowStandards({}, binding, current, lifetime, plan, delivered, &bound, device).succeeded());
+    }
+
+    void confirm(const SupervisorStandardProtocol::Binding& binding, SupervisorStandardProtocol::Slots& slots) {
+        std::shared_ptr<const SupervisorStandardObservation> receipt;
+        okay(capture->observeStandards(binding, current, lifetime->fd(), receipt), "confirm closed slots");
+        slots = receipt->slots();
+        Filesystem::ExecStandardDescriptors::Observation sample{};
+        for (size_t i = 0; i < delivered.size(); ++i)
+            okay(NativeStandardMetadata::read(delivered[i].fd(), 0, sample.slots[i]), "issued metadata");
+        assert(Filesystem::ExecStandardDescriptors::matchesSupervisor(sample, slots));
+        okay(plan->verifyAliases(delivered), "verify retained aliases");
+    }
+};
 class RetainedImageMemoryFixture {
 public:
     using Image = std::shared_ptr<const RetainedImageMemory>;
@@ -182,15 +257,15 @@ static void serverMain(pid_t service, int source, int nativeGate,
         assert(receiveValue<char>(nativeGate) == 'G');
         auto image = alias(source), command = alias(targetCommand), report = alias(targetReportWrite);
         std::array<FD, 3> privateCopies;
-        if (repairCase()) for (size_t i = 0; i < issued.size(); ++i) privateCopies[i] = alias(issued[i]);
+        if (repairCase() && !lateIssue()) for (size_t i = 0; i < issued.size(); ++i) privateCopies[i] = alias(issued[i]);
         assert(dup2(image.fd(), 10) == 10 && dup2(command.fd(), 11) == 11 && dup2(report.fd(), 12) == 12);
-        if (repairCase()) for (size_t i = 0; i < issued.size(); ++i)
+        if (repairCase() && !lateIssue()) for (size_t i = 0; i < issued.size(); ++i)
             assert(dup2(privateCopies[i].fd(), 13 + static_cast<int>(i)) == 13 + static_cast<int>(i));
         assert(syscall(SYS_close_range, 3U, ~0U, CLOSE_RANGE_CLOEXEC) == 0);
         assert(clearenv() == 0);
         okay(SupervisorInitialImage::exportForLoader(10), "export first image");
         for (int fd : {11, 12}) assert(fcntl(fd, F_SETFD, 0) == 0);
-        if (repairCase()) for (int fd : {13, 14, 15}) assert(fcntl(fd, F_SETFD, 0) == 0);
+        if (repairCase() && !lateIssue()) for (int fd : {13, 14, 15}) assert(fcntl(fd, F_SETFD, 0) == 0);
         execl("/proc/self/exe", "native-memory-session", "--initial-target", nullptr);
         _exit(125);
     }
@@ -216,12 +291,15 @@ static void serverMain(pid_t service, int source, int nativeGate,
     initial = FD(); sendValue(rootReports, '1');
     Report second = receiveValue<Report>(targetReportRead); sendValue(rootReports, second);
     assert(RetainedImageMemoryFixture::read(old, first.address, &byte, 1) == -ESRCH);
-    auto current = RetainedImageMemoryFixture::capture(replacement.fd(), {service, 0, 0}, target, targetPin, 2);
+    Process closed;
+    if (lateIssue()) closed.attach(std::move(replacement), {service, 0, 0}, target, targetPin, old);
+    auto current = lateIssue() ? closed.current :
+        RetainedImageMemoryFixture::capture(replacement.fd(), {service, 0, 0}, target, targetPin, 2);
     memoryChecks(current, target, second);
     old.reset(); current.reset();
     sendValue(rootReports, '2');
     if (repairCase()) {
-        sendValue(targetCommandsWrite, 'C');
+        sendValue(targetCommandsWrite, lateIssue() ? 'A' : 'C');
         assert(receiveValue<char>(targetReportRead) == 'C');
     }
     using Protocol = SupervisorStandardProtocol;
@@ -238,9 +316,13 @@ static void serverMain(pid_t service, int source, int nativeGate,
         assert(sent); return Protocol::decode(request, response, slots);
     };
     Protocol::Slots admit{}, confirm{};
-    okay(exchange(standard, admit), "standard Admit");
+    if (lateIssue()) {
+        for (int fd : issued) assert(fd == -1);
+        closed.admit(standard);
+        admit = closed.observed->slots();
+    } else okay(exchange(standard, admit), "standard Admit");
     if (repairCase()) assert(!admit[2].present);
-    if (repairEscrow()) {
+    if (repairEscrow() && !lateIssue()) {
         SupervisorIssuedStandards::Frame request{}, ack{};
         okay(SupervisorIssuedStandards::encodeRepair(standard, request), "encode repair");
         auto rights = issued;
@@ -282,6 +364,11 @@ static void serverMain(pid_t service, int source, int nativeGate,
             if (record.find("\nState:\tt") != std::string_view::npos) break;
             assert(NativeWorkContext::Clock::now() < limit); (void)poll(nullptr, 0, 1);
         }
+    } else if (lateIssue()) {
+        const int rights[] = {closed.delivered[0].fd(), closed.delivered[1].fd(), closed.delivered[2].fd()};
+        sendValue(targetCommandsWrite, 'D');
+        okay(sendSupervisorPacket3(targetCommandsWrite, "D", 1, rights, 3), "deliver issued descriptions");
+        assert(receiveValue<char>(targetReportRead) == 'I');
     } else if (repairCase() && strcmp(testCase, "repair-cancel")) {
         sendValue(targetCommandsWrite, !strcmp(testCase, "repair-wrong-null") ? 'W' : 'I');
         assert(receiveValue<char>(targetReportRead) == 'I');
@@ -290,7 +377,8 @@ static void serverMain(pid_t service, int source, int nativeGate,
         assert(receiveValue<char>(targetReportRead) == 'P');
     }
     standard.phase = dserver_exec_startup_confirm;
-    const int confirmation = exchange(standard, confirm);
+    if (lateIssue()) closed.confirm(standard, confirm);
+    const int confirmation = lateIssue() ? 0 : exchange(standard, confirm);
     if (failure) {
         bool closedPacketStream = false;
         if (confirmation == -EPROTO) {
@@ -485,14 +573,17 @@ int main(int argc, char** argv) {
     assert(S_ISSOCK(bound.st_mode) && !bound.st_uid && bound.st_gid == 1001 && (bound.st_mode & 07777) == 0660);
     NativeStandardSnapshot controls;
     std::array<int, 3> issuedNumbers{{-1, -1, -1}};
-    if (repairCase()) for (size_t i = 0; i < issuedNumbers.size(); ++i) {
+    if (repairCase() && !lateIssue()) for (size_t i = 0; i < issuedNumbers.size(); ++i) {
         FD descriptor(open("/dev/null", O_RDWR | O_CLOEXEC));
         assert(descriptor.fd() >= 3);
         okay(controls.record(i, std::move(descriptor)), "retain independently issued control");
         issuedNumbers[i] = controls.slots[i].fd();
     }
     int start[2], commands[2], reports[2], targetReports[2];
-    for (int* fds : {start, commands, reports, targetReports}) assert(pipe2(fds, O_CLOEXEC) == 0);
+    for (int* fds : {start, commands, reports, targetReports}) {
+        if (fds == commands && lateIssue()) assert(!socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, fds));
+        else assert(pipe2(fds, O_CLOEXEC) == 0);
+    }
     const pid_t service = getpid();
     std::array<uint8_t, 32> manifest; manifest.fill(7);
     const int watched = listener.fd();
@@ -977,7 +1068,7 @@ int main(int argc, char** argv) {
     auto resumed = secondHeld;
     SupervisorStandardProtocol::Binding standard{3, launch.target, 42, 2, 2, dserver_exec_startup_admit, 0};
     ExternalSupervisor::IssuedStandards authority;
-    if (repairCase() && strcmp(testCase, "repair-missing")) {
+    if (repairCase() && !lateIssue() && strcmp(testCase, "repair-missing")) {
         auto expected = standard;
         if (!strcmp(testCase, "repair-wrong-binding")) {
             ++expected.attempt;
@@ -999,6 +1090,7 @@ int main(int argc, char** argv) {
     standardsActive = true; failResume = !strcmp(testCase, "resume-fail");
     NativeWorkContext context([] { return (!strcmp(testCase, "cancel") || !strcmp(testCase, "repair-cancel")) && admitPublished; });
     const int result = session->respondStandardsWithObserver(*observer, resumed, standard,
+        lateIssue() ? ExternalSupervisor::StandardMode::IssueAllClosed :
         repairCase() ? ExternalSupervisor::StandardMode::RepairClosed : ExternalSupervisor::StandardMode::PreserveExisting,
         context, repairCase() ? &authority : nullptr, repairCase() ? &confirm : nullptr);
     standardsActive = false;
