@@ -200,6 +200,12 @@ function(darling_declare_sudo_installation_metadata producer)
     # Upstream system layout, with etc and var under their physical guest
     # paths. These entries describe the initial install, never live state.
     darling_declare_guest_metadata(PATH usr/bin/sudo TYPE file UID 0 GID 0 MODE 4755 COMPONENT cli)
+    darling_declare_sudo_policy_metadata()
+endfunction()
+
+# Shared by the qualified provider and the isolated non-set-ID image.
+# Each caller must declare its own entry point with its own mode.
+function(darling_declare_sudo_policy_metadata)
     _darling_cli_link(usr/bin/sudoedit sudo)
     _darling_runtime_data(cli private/etc pam.d/sudo sudo.conf sudo_logsrvd.conf)
     foreach(name IN ITEMS sudoers sudoers.dist)
