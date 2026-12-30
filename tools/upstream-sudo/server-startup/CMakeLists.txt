@@ -162,7 +162,12 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     add_executable(native-memory-session-test
         "${DARLING_CHECKOUT}/tools/upstream-sudo/native-memory-session/test.cpp"
         "${server_source}/src/retained-image-memory.cpp")
-    target_include_directories(native-memory-session-test PRIVATE "${DARLING_CHECKOUT}/src/startup")
+    # The pthread task container is confined to this native fixture.
+    target_sources(native-memory-session-test PRIVATE "${server_source}/duct-tape/src/task-credentials.c")
+    target_include_directories(native-memory-session-test BEFORE PRIVATE
+        "${server_source}/tests/host/credentials-stubs" "${server_source}/tests/host"
+        "${DARLING_CHECKOUT}/src/startup")
+    target_include_directories(native-memory-session-test SYSTEM PRIVATE "${server_source}/duct-tape/include")
     if(TARGET darling-exec-supervisor)
         target_compile_definitions(native-memory-session-test PRIVATE DSERVER_TEST_SUPERVISOR_EVENT=1)
         target_include_directories(native-memory-session-test PRIVATE ${DSERVER_SYSTEMD_INCLUDE_DIR})

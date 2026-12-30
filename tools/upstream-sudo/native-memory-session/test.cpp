@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Native service protocol integration only. The fixed sealed Mach-O is an
 // independently selected resource; this native target does not execute it.
+#include "guest-credential-fixture.h"
+#include <darlingserver/exec-transaction.hpp>
 #include <darlingserver/external-supervisor.hpp>
 #include <darlingserver/exec-standard-plan.hpp>
 #include <darlingserver/filesystem-process-state.hpp>
@@ -28,6 +30,14 @@
 #include <sys/uio.h>
 #include <sys/wait.h>
 
+const security_token_t KERNEL_SECURITY_TOKEN = {{0, 1}};
+const audit_token_t KERNEL_AUDIT_TOKEN = {{0}};
+extern "C" void dtape_sq_task_tokens_changed(dtape_task_t* task) {
+    assert(!pthread_mutex_trylock(&task->xnu_task.lock));
+    ++task->notifications;
+    assert(!pthread_mutex_unlock(&task->xnu_task.lock));
+}
+
 using namespace DarlingServer;
 using Observer = NativeExecGenerationObserver;
 static const char* testCase = "standards";
@@ -37,7 +47,9 @@ static bool failResume = false;
 static bool repairCase() { return !strncmp(testCase, "repair", 6); }
 static bool pipeIssue() { return !strcmp(testCase, "repair-pipes"); }
 static bool changedAfterConfirm() { return !strcmp(testCase, "repair-issued-changed"); }
-static bool lateIssue() { return changedAfterConfirm() || !strcmp(testCase, "repair-issued"); }
+static bool denied() { return !strcmp(testCase, "repair-issued-denied"); }
+static bool lostAck() { return !strcmp(testCase, "repair-issued-lost-ack"); }
+static bool lateIssue() { return lostAck() || denied() || changedAfterConfirm() || !strcmp(testCase, "repair-issued"); }
 static bool repairEscrow() { return pipeIssue() || lateIssue() || !strcmp(testCase, "repair-escrow") || !strcmp(testCase, "repair-escrow-wrong-null"); }
 static int nullControl(int descriptor, unsigned, void*) {
     struct stat actual{}, expected{};
@@ -50,6 +62,12 @@ static int nullControl(int descriptor, unsigned, void*) {
 }
 extern "C" ssize_t __real_sendmsg(int, const msghdr*, int);
 extern "C" ssize_t __wrap_sendmsg(int socket, const msghdr* message, int flags) {
+    if (lostAck() && message->msg_iovlen == 1 &&
+            message->msg_iov[0].iov_len == sizeof(SupervisorIssuedStandards::Frame)) {
+        uint32_t format;
+        memcpy(&format, message->msg_iov[0].iov_base, sizeof(format));
+        if (le32toh(format) == 11) { errno = EPIPE; return -1; }
+    }
     bool admit = standardsActive && message->msg_iovlen == 1 &&
         message->msg_iov[0].iov_len == SupervisorStandardProtocol::responseSize;
     if (admit) {
@@ -208,11 +226,93 @@ public:
         okay(capture->capture({2, target, 42, 2}, lifetime->fd(), current), "capture replacement");
     }
 
+    // The native fixture supplies a task container, image metadata and policy
+    // decision. Use the actual credential backend, escrow and transaction.
+    void complete(const SupervisorStandardProtocol::Binding& binding) {
+        struct Metadata { uint32_t uid = 0, gid = 0, mode = 04755; };
+        struct Supervisor {
+            ExecActivation::Gate gate;
+            int verify(const ExecActivation& activation, const std::shared_ptr<const ExecStandardPlan>& p) const {
+                return activation.owns(gate) && p ? p->verifySourceFlags() : -ESTALE;
+            }
+        };
+        struct Selection {
+            std::optional<dtape_exec_credential_plan_t> credentialPlan;
+            std::shared_ptr<const Metadata> executable = std::make_shared<Metadata>();
+            Image image;
+            std::shared_ptr<const ExecStandardPlan> standardPlan;
+            std::shared_ptr<const SupervisorStandardObservation> standardConfirmation;
+            std::shared_ptr<Supervisor> supervisor = std::make_shared<Supervisor>();
+            std::shared_ptr<BlockingCancellationDomain> blockingDomain = std::make_shared<BlockingCancellationDomain>();
+        };
+        dtape_task_t task{};
+        assert(!pthread_mutex_init(&task.xnu_task.lock, nullptr));
+        task.saved_pid = 42;
+        dtape_task_initialize_credentials(&task, nullptr);
+        fixture_drop_ids(&task, 501, 20);
+        const unsigned notifications = task.notifications;
+        const auto uid = geteuid();
+        const auto gid = getegid();
+        auto selected = std::make_shared<Selection>();
+        selected->image = current;
+        selected->standardPlan = plan;
+        selected->standardConfirmation = receipt;
+        {
+            ExecCredentialBackend backend(&task);
+            okay(backend.prepare(*selected->executable, dtape_exec_credential_policy_trusted_set_id,
+                selected->credentialPlan.emplace()), "plan fixture credentials");
+        }
+        ExecTransaction<Filesystem::ProcessState, Selection, ExecStandardPlan> tx;
+        auto domain = std::make_shared<BlockingCancellationDomain>();
+        auto table = std::make_shared<Filesystem::ProcessState>();
+        okay(tx.admit(true, table, selected, {}, domain), "bind fixture task");
+        okay(tx.verifySources(), "check issued sources");
+        checkExpiredCapture(binding);
+        ReplacementImageMemoryCapture::RepairScope probe;
+        auto stale = binding;
+        ++stale.attempt;
+        ++stale.imageSequence;
+        assert(capture->exchangeRepairStop(probe, false, {}, stale, current, lifetime, plan).error == -ESTALE);
+        bool reached = false, applied = false;
+        auto result = tx.withRepairStop({}, *capture, binding, current, lifetime, [&]() -> int {
+            reached = true;
+            if (int error = tx.admit(true, table, selected, {}, domain)) return error;
+            if (int error = tx.commit(&task, [] { return denied() ? -EPERM : 0; }, [&] { applied = true; }))
+                return error;
+            assert(tx.needsPublication() && task.notifications == notifications);
+            return tx.publishCredentials(&task);
+        });
+        assert(reached == !changedAfterConfirm());
+        assert(task.credentials.real_uid == 501 && task.credentials.real_gid == 20);
+        if (denied() || changedAfterConfirm()) {
+            assert(!result.succeeded() && !applied && task.notifications == notifications);
+            if (denied()) assert(result.error == -EPERM);
+            assert(task.credentials.effective_uid == 501 && task.credentials.saved_uid == 501);
+            capture.reset();
+        } else {
+            assert(result.succeeded() == !lostAck() && applied && task.notifications == notifications + 1);
+            assert(tx.commit(&task, [] { abort(); return 0; }, [] { abort(); }) == -ESTALE);
+            assert(tx.publishCredentials(&task) == -ESTALE && task.notifications == notifications + 1);
+            assert(!task.credentials.effective_uid && !task.credentials.saved_uid && task.credentials_tainted);
+            assert(task.credentials.effective_gid == 20 && task.credentials.saved_gid == 20);
+            assert(!task.xnu_task.sec_token.val[0] && !task.xnu_task.audit_token.val[1] &&
+                task.xnu_task.audit_token.val[3] == 501);
+            if (!lostAck()) {
+                assert(capture->exchangeRepairStop(probe, false, {}, binding, current, lifetime, plan).error == -EALREADY);
+                assert(capture->exchangeRepairStop(probe, true, {}, binding, current, lifetime, plan).error == -EALREADY);
+            }
+            tx.finishPublication();
+        }
+        assert(uid == geteuid() && gid == getegid());
+        assert(!pthread_mutex_destroy(&task.xnu_task.lock));
+    }
+
     void checkExpiredCapture(const SupervisorStandardProtocol::Binding& binding) {
         // Keep both old receipts alive while the channel's current capture changes.
+        ReplacementImageMemoryCapture::RepairScope probe;
         auto saved = capture->_capture.image;
         capture->_capture.image.reset();
-        assert(capture->requestRepairStop({}, binding, current, lifetime, plan).error == -ESTALE);
+        assert(capture->exchangeRepairStop(probe, false, {}, binding, current, lifetime, plan).error == -ESTALE);
         capture->_capture.image = saved;
     }
 
@@ -444,23 +544,18 @@ static void serverMain(pid_t service, int source, int nativeGate,
         assert(receiveValue<char>(targetReportRead) == command);
         standard.phase = dserver_exec_startup_admit;
         if (lateIssue()) {
-            closed.checkExpiredCapture(standard);
-            auto stale = standard;
-            ++stale.imageSequence;
-            ++stale.attempt;
-            assert(closed.capture->requestRepairStop({}, stale, closed.current, closed.lifetime, closed.plan).error == -ESTALE);
-            auto result = closed.capture->requestRepairStop({}, standard, closed.current, closed.lifetime, closed.plan);
-            if (changedAfterConfirm()) assert(!result.succeeded());
-            else {
-                assert(result.succeeded());
-                assert(closed.capture->requestRepairStop({}, standard, closed.current, closed.lifetime, closed.plan).error == -EALREADY);
-            }
+            closed.complete(standard);
         } else {
             SupervisorIssuedStandards::Frame request{}, expected{}, response{};
             okay(SupervisorIssuedStandards::completion(standard, request, expected), "encode completion");
             SupervisorTransport::Reply reply;
             bool sent = false;
             auto outcome = SupervisorTransport::exchange({}, replacement.fd(), {service, 0, 0},
+                &request, sizeof(request), &response, sizeof(response), 0, targetPin.fd(), reply, sent);
+            assert(outcome.succeeded() && sent && !memcmp(&response, &expected, sizeof(response)));
+            okay(SupervisorIssuedStandards::publication(standard, request, expected), "encode publication");
+            sent = false;
+            outcome = SupervisorTransport::exchange({}, replacement.fd(), {service, 0, 0},
                 &request, sizeof(request), &response, sizeof(response), 0, targetPin.fd(), reply, sent);
             assert(outcome.succeeded() && sent && !memcmp(&response, &expected, sizeof(response)));
         }
@@ -1200,8 +1295,10 @@ int main(int argc, char** argv) {
         Observer::Generation finalHold;
         if (lateIssue() || pipeIssue()) {
             int status = session->holdRepairForCompletion(*observer, standard, authority, finalHold);
-            if (changedAfterConfirm()) {
-                assert(status == -ESTALE);
+            if (changedAfterConfirm() || denied() || lostAck()) {
+                if (lostAck()) assert(status == -EPIPE);
+                else if (denied()) assert(status == -EPIPE || status == -EPROTO || status == -ECONNRESET);
+                else assert(status == -ESTALE);
                 assert(session->verifyHeldRepair(*observer, standard, authority) == -ESTALE);
             } else {
                 okay(status, "completion stop");
@@ -1213,7 +1310,7 @@ int main(int argc, char** argv) {
             assert(observer->hold({}, resumed, image.fd(), finalHold).succeeded());
             if (repairCase()) assert(session->verifyHeldRepair(*observer, standard, authority) == -ESTALE);
         }
-        if (!changedAfterConfirm()) okay(observer->resume(finalHold), "resume after standards verification");
+        if (!changedAfterConfirm() && !denied() && !lostAck()) okay(observer->resume(finalHold), "resume after standards verification");
     }
     if (repairCase()) {
         NativeStandardSnapshot replay;
