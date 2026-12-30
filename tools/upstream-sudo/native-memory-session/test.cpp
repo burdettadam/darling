@@ -986,11 +986,18 @@ int main(int argc, char** argv) {
             // Successful repair must leave the same confirmed generation stopped
             // until its owner explicitly continues it. Admit cannot release it.
             assert(observer->resume(resumed) == -ESTALE);
+            auto stale = standard;
+            ++stale.attempt;
+            ++stale.imageSequence;
+            assert(session->verifyHeldRepair(*observer, stale, authority) == -ESTALE);
+            okay(session->verifyHeldRepair(*observer, standard, authority), "verify held repair");
             okay(observer->resume(confirm), "resume confirmed repair");
+            assert(session->verifyHeldRepair(*observer, standard, authority) == -ESTALE);
             resumed = confirm;
         }
         Observer::Generation finalHold;
         assert(observer->hold({}, resumed, image.fd(), finalHold).succeeded());
+        if (repairCase()) assert(session->verifyHeldRepair(*observer, standard, authority) == -ESTALE);
         okay(observer->resume(finalHold), "resume after standards verification");
     }
     if (repairCase()) {
