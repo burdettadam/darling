@@ -139,16 +139,20 @@ extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 	if (status.succeeded()) {
 		if (answer == Request::startDenied) return {SESSION_DENIED, 0};
 		if (answer == Request::startChallenge) return {SESSION_AUTHENTICATION_REQUIRED, 0};
-		if (answer == Request::workerPending) {
-			// Continue on the original pinned connection. Never resend the
-			// start marker or accept rights from an ordinary worker probe.
-			const auto finish = NativeWorkContext{}.withDeadline(start + Request::workerBudget);
+		if (answer == Request::workerPending || answer == Request::enrollmentPending) {
+			// One pending frame, one final frame on the original connection.
+			// Direct enrollment cannot publish an ordinary probe result.
+			const bool worker = answer == Request::workerPending;
+			const auto limit = worker ? Request::workerBudget : SupervisorTransport::timeout;
+			const auto finish = NativeWorkContext{}.withDeadline(start + limit);
 			std::array<FD, 1> none;
 			if (SupervisorTransport::waitCapture(finish, peer.control.fd(), -1,
 					reply.peer.fd(), POLLIN).succeeded() &&
 					!receiveSupervisorPacketN(peer.control.fd(), peer.peer, &answer, 1, 0, none) &&
-					answer == Request::workerReady && !SupervisorTransport::supervisorStatus(reply.peer.fd()) &&
-					finish.checkpoint().succeeded()) return {SESSION_ORDINARY_READY, 0};
+					!SupervisorTransport::supervisorStatus(reply.peer.fd()) && finish.checkpoint().succeeded()) {
+				if (worker && answer == Request::workerReady) return {SESSION_ORDINARY_READY, 0};
+				if (!worker && answer == Request::startDenied) return {SESSION_DENIED, 0};
+			}
 		}
 	}
 	return {SESSION_TRANSPORT_LOST, 0};

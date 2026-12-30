@@ -50,6 +50,9 @@ public:
 				if (sigprocmask(SIG_BLOCK, nullptr, &inherited)) _exit(45);
 				for (int signal : {SIGTERM, SIGINT, SIGCHLD, SIGUSR1})
 					if (sigismember(&inherited, signal) != sigismember(&original, signal)) _exit(46);
+				// Stay live past both the policy window and the CLI's first
+				// reply timeout. Only the pending handoff keeps both peers.
+				if (exitCode == 41 && sleep(5)) _exit(47);
 				_exit(exitCode);
 			}
 			if (pid < 0 || delivery) return 14;
