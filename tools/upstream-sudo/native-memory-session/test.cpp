@@ -36,7 +36,8 @@ static unsigned sendAttempts = 0;
 static bool failResume = false;
 static bool repairCase() { return !strncmp(testCase, "repair", 6); }
 static bool pipeIssue() { return !strcmp(testCase, "repair-pipes"); }
-static bool lateIssue() { return !strcmp(testCase, "repair-issued"); }
+static bool changedAfterConfirm() { return !strcmp(testCase, "repair-issued-changed"); }
+static bool lateIssue() { return changedAfterConfirm() || !strcmp(testCase, "repair-issued"); }
 static bool repairEscrow() { return pipeIssue() || lateIssue() || !strcmp(testCase, "repair-escrow") || !strcmp(testCase, "repair-escrow-wrong-null"); }
 static int nullControl(int descriptor, unsigned, void*) {
     struct stat actual{}, expected{};
@@ -122,6 +123,12 @@ static int targetMain(bool initial) {
     sendValue(12, report);
     for (;;) {
         const char command = receiveValue<char>(11);
+        if (command == 'X') {
+            FD replacement(open("/dev/null", O_RDWR | O_CLOEXEC));
+            assert(replacement && dup2(replacement.fd(), 2) == 2);
+            sendValue(12, 'X');
+            continue;
+        }
         if (command == 'P') { sendValue(12, 'P'); continue; }
         if (command == 'A' || command == 'B') {
             if (command == 'A') for (int i : {0, 1, 2}) assert(!close(i));
@@ -201,6 +208,14 @@ public:
         okay(capture->capture({2, target, 42, 2}, lifetime->fd(), current), "capture replacement");
     }
 
+    void checkExpiredCapture(const SupervisorStandardProtocol::Binding& binding) {
+        // Keep both old receipts alive while the channel's current capture changes.
+        auto saved = capture->_capture.image;
+        capture->_capture.image.reset();
+        assert(capture->requestRepairStop({}, binding, current, lifetime, plan).error == -ESTALE);
+        capture->_capture.image = saved;
+    }
+
     void admit(const SupervisorStandardProtocol::Binding& binding) {
         assert(capture->observeStandards({}, binding, current, lifetime->fd(), observed, true).succeeded());
         assert(observed->slots() == SupervisorStandardProtocol::Slots{});
@@ -218,8 +233,8 @@ public:
         assert(capture->escrowStandards({}, binding, current, lifetime, plan, delivered, &bound, device).succeeded());
     }
 
+    std::shared_ptr<const SupervisorStandardObservation> receipt;
     void confirm(const SupervisorStandardProtocol::Binding& binding, SupervisorStandardProtocol::Slots& slots) {
-        std::shared_ptr<const SupervisorStandardObservation> receipt;
         okay(capture->observeStandards(binding, current, lifetime->fd(), receipt), "confirm closed slots");
         slots = receipt->slots();
         Filesystem::ExecStandardDescriptors::Observation sample{};
@@ -423,7 +438,35 @@ static void serverMain(pid_t service, int source, int nativeGate,
             for (const auto& slot : confirm) assert(slot.present && S_ISCHR(slot.mode) && !slot.descriptorFlags);
         } else assert(admit == confirm);
     }
-    replacement = FD(); sendValue(rootReports, failure ? 'F' : 'S');
+    if (!failure && (lateIssue() || pipeIssue())) {
+        const char command = changedAfterConfirm() ? 'X' : 'P';
+        sendValue(targetCommandsWrite, command);
+        assert(receiveValue<char>(targetReportRead) == command);
+        standard.phase = dserver_exec_startup_admit;
+        if (lateIssue()) {
+            closed.checkExpiredCapture(standard);
+            auto stale = standard;
+            ++stale.imageSequence;
+            ++stale.attempt;
+            assert(closed.capture->requestRepairStop({}, stale, closed.current, closed.lifetime, closed.plan).error == -ESTALE);
+            auto result = closed.capture->requestRepairStop({}, standard, closed.current, closed.lifetime, closed.plan);
+            if (changedAfterConfirm()) assert(!result.succeeded());
+            else {
+                assert(result.succeeded());
+                assert(closed.capture->requestRepairStop({}, standard, closed.current, closed.lifetime, closed.plan).error == -EALREADY);
+            }
+        } else {
+            SupervisorIssuedStandards::Frame request{}, expected{}, response{};
+            okay(SupervisorIssuedStandards::completion(standard, request, expected), "encode completion");
+            SupervisorTransport::Reply reply;
+            bool sent = false;
+            auto outcome = SupervisorTransport::exchange({}, replacement.fd(), {service, 0, 0},
+                &request, sizeof(request), &response, sizeof(response), 0, targetPin.fd(), reply, sent);
+            assert(outcome.succeeded() && sent && !memcmp(&response, &expected, sizeof(response)));
+        }
+    }
+    if (!pipeIssue()) replacement = FD();
+    sendValue(rootReports, failure ? 'F' : 'S');
     int status;
     assert(waitpid(target, &status, 0) == target && WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL);
     _exit(0);
@@ -1122,6 +1165,10 @@ int main(int argc, char** argv) {
         ExternalSupervisor::StandardMode::ObserveOnly, {}, nullptr, &confirm) == -EINVAL);
     standardsActive = true; failResume = !strcmp(testCase, "resume-fail");
     NativeWorkContext context([] { return (!strcmp(testCase, "cancel") || !strcmp(testCase, "repair-cancel")) && admitPublished; });
+    // The responder consumes a ready Admit once. The loader can still be
+    // arranging its original descriptors when the previous stop resumes.
+    pollfd readyAdmit{session->replacement(), POLLIN, 0};
+    assert(poll(&readyAdmit, 1, 2000) == 1 && readyAdmit.revents == POLLIN);
     const int result = session->respondStandardsWithObserver(*observer, resumed, standard,
         (lateIssue() || pipeIssue()) ? ExternalSupervisor::StandardMode::IssueStartupStreams :
         repairCase() ? ExternalSupervisor::StandardMode::RepairClosed : ExternalSupervisor::StandardMode::PreserveExisting,
@@ -1151,9 +1198,22 @@ int main(int argc, char** argv) {
             resumed = confirm;
         }
         Observer::Generation finalHold;
-        assert(observer->hold({}, resumed, image.fd(), finalHold).succeeded());
-        if (repairCase()) assert(session->verifyHeldRepair(*observer, standard, authority) == -ESTALE);
-        okay(observer->resume(finalHold), "resume after standards verification");
+        if (lateIssue() || pipeIssue()) {
+            int status = session->holdRepairForCompletion(*observer, standard, authority, finalHold);
+            if (changedAfterConfirm()) {
+                assert(status == -ESTALE);
+                assert(session->verifyHeldRepair(*observer, standard, authority) == -ESTALE);
+            } else {
+                okay(status, "completion stop");
+                Observer::Generation replay;
+                assert(session->holdRepairForCompletion(*observer, standard, authority, replay) == -ESTALE);
+                okay(session->verifyHeldRepair(*observer, standard, authority), "completion recheck");
+            }
+        } else {
+            assert(observer->hold({}, resumed, image.fd(), finalHold).succeeded());
+            if (repairCase()) assert(session->verifyHeldRepair(*observer, standard, authority) == -ESTALE);
+        }
+        if (!changedAfterConfirm()) okay(observer->resume(finalHold), "resume after standards verification");
     }
     if (repairCase()) {
         NativeStandardSnapshot replay;
