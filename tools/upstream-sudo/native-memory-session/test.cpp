@@ -176,6 +176,8 @@ static void serverMain(pid_t service, int source, int nativeGate,
     FD targetPin;
     pid_t target = createReported(std::move(targetLink), targetPin);
     if (!target) {
+        // The launcher releases startup before the observer permits exec.
+        assert(receiveValue<char>(targetCommand) == '.');
         assert(receiveValue<char>(nativeGate) == 'G');
         auto image = alias(source), command = alias(targetCommand), report = alias(targetReportWrite);
         std::array<FD, 3> privateCopies;
@@ -200,8 +202,11 @@ static void serverMain(pid_t service, int source, int nativeGate,
     FD initial, replacement;
     okay(SupervisorTransport::enroll(connection.control.fd(), connection.peer, enrollment,
         targetPin.fd(), initial, replacement), "enroll");
+    sendValue(targetCommandsWrite, '.');
+    okay(sendSupervisorPacket(connection.control.fd(), &supervisorChildReleased,
+        sizeof(supervisorChildReleased)), "confirm startup release");
     connection = {};
-    sendValue(rootReports, 'N'); // Launcher validation finished; native gate is still held.
+    sendValue(rootReports, 'N'); // The observer still owns the separate exec gate.
     Report first = receiveValue<Report>(targetReportRead); sendValue(rootReports, first);
     auto old = RetainedImageMemoryFixture::capture(initial.fd(), {service, 0, 0}, target, targetPin, 0);
     memoryChecks(old, target, first);
@@ -959,14 +964,14 @@ int main(int argc, char** argv) {
     }); otherStandards.join(); assert(wrongWorker == -EPERM);
     assert(session->respondStandardsWithObserver(*observer, resumed, standard,
         ExternalSupervisor::StandardMode::PreserveExisting, {}, nullptr, &resumed) == -EINVAL);
-    Observer::Generation unusedConfirm;
+    Observer::Generation confirm;
     assert(session->respondStandardsWithObserver(*observer, resumed, standard,
-        ExternalSupervisor::StandardMode::ObserveOnly, {}, nullptr, &unusedConfirm) == -EINVAL);
+        ExternalSupervisor::StandardMode::ObserveOnly, {}, nullptr, &confirm) == -EINVAL);
     standardsActive = true; failResume = !strcmp(testCase, "resume-fail");
     NativeWorkContext context([] { return (!strcmp(testCase, "cancel") || !strcmp(testCase, "repair-cancel")) && admitPublished; });
     const int result = session->respondStandardsWithObserver(*observer, resumed, standard,
         repairCase() ? ExternalSupervisor::StandardMode::RepairClosed : ExternalSupervisor::StandardMode::PreserveExisting,
-        context, repairCase() ? &authority : nullptr);
+        context, repairCase() ? &authority : nullptr, repairCase() ? &confirm : nullptr);
     standardsActive = false;
     if (!strcmp(testCase, "queued-exec")) assert(result == -ESTALE);
     else if (!strcmp(testCase, "cancel")) assert(result == -ECANCELED);
@@ -977,6 +982,13 @@ int main(int argc, char** argv) {
     else {
         okay(result, "owned standards"); assert(admitPublished);
         if (!strcmp(testCase, "retry")) assert(sendAttempts == 3);
+        if (repairCase()) {
+            // Successful repair must leave the same confirmed generation stopped
+            // until its owner explicitly continues it. Admit cannot release it.
+            assert(observer->resume(resumed) == -ESTALE);
+            okay(observer->resume(confirm), "resume confirmed repair");
+            resumed = confirm;
+        }
         Observer::Generation finalHold;
         assert(observer->hold({}, resumed, image.fd(), finalHold).succeeded());
         okay(observer->resume(finalHold), "resume after standards verification");
