@@ -121,8 +121,17 @@ extern "C" int launcherWaitSupervised(const char* report, const char* pin, const
 			fstat(input, &info) || !S_ISFIFO(info.st_mode)) return 1;
 	pid_t pid;
 	if (fcntl(handle, F_SETFD, FD_CLOEXEC) || fcntl(input, F_SETFD, FD_CLOEXEC) ||
-			NativePidfd::query(handle, pid, getpid()) || NativeChild::verifyDirect(pid, lifetime) ||
-			std::move(birth).send(pid, handle)) return 1;
+			NativePidfd::query(handle, pid, getpid()) || NativeChild::verifyDirect(pid, lifetime)) return 1;
+	// The waiting CLI skips normal prefix setup. Create its two siblings
+	// only after the permanent identity drop, relative to the locked state
+	// directory. The server independently pins both before mounting.
+	for (const char* name : {"prefix", "prefix.workdir"}) {
+		if (mkdirat(directory.fd(), name, 0700) && errno != EEXIST) return 1;
+		struct stat entry{};
+		if (fstatat(directory.fd(), name, &entry, AT_SYMLINK_NOFOLLOW) ||
+				!S_ISDIR(entry.st_mode) || entry.st_uid != getuid() || (entry.st_mode & 0022)) return 1;
+	}
+	if (std::move(birth).send(pid, handle)) return 1;
 	if (serverGate.release([&] {
 		return getppid() == service ? NativeChild::verifyDirect(pid, lifetime) : -ESTALE;
 	})) return 1;
