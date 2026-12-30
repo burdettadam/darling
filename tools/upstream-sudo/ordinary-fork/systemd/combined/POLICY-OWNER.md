@@ -83,6 +83,18 @@ The interrupted activation must drain before a fresh guest starts under
 the same observer. Readiness only certifies the fixed ordinary command.
 The CLI still returns failure for a requested shell command.
 
+For the supplementary group check, use /trial/probe groups as observer.
+Start with the same fresh fixture, before verify-activation.sh. Define
+an unused group unassigned (4242) with no members in the disposable VM.
+Copy ordinary-probe.service to ordinary-group.service and add
+SupplementaryGroups=unassigned under [Service] in the copy only. Run it
+once. Require client exit 2, zero accepted worker connections and the
+same live observer. The observer requires a withdrawn request with ESTALE
+before it accepts the cancellation and retry sequence above. Run
+verify-activation.sh unchanged. Restart the service after changes to the
+host account database. The NSS snapshot only checks for mismatches and
+never supplies credentials to a guest.
+
 For service recovery, repeat from a fresh disposable prefix with the installed
 darling-exec-supervisor --ordinary-probe under the same unit restrictions.
 Keep /trial/probe client as the ordinary requester. Run
