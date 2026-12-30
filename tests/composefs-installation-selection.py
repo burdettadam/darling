@@ -58,6 +58,35 @@ class SelectionPublication(unittest.TestCase):
         self.choice = selection.authored('a' * 32, contract.digest(self.manifest_path.read_bytes()),
                                         'c' * 64, 'd' * 32, contract.digest(self.helper.read_bytes()), 4201, 4202)
 
+    def test_writable_inventory_binds_exact_selector_and_empty_mount(self):
+        # Byte-format controls only. No native publication or admission.
+        directory = dict(path='private/var/run/state', type='directory', uid=0, gid=0, mode='0711')
+        manifest = contract.encoded(dict(self.manifest, kind='darling-installed-image-generation',
+                                         native_root_protection_observed=True, development_untrusted=False,
+                                         entries=[directory]))
+        choice = dict(self.choice, format=2, manifest_sha256=contract.digest(manifest),
+                      guest_device=101, guest_stat_source='backing-observation',
+                      guest_stat_flags=0, guest_stat_generation=0)
+        raw = contract.encoded(choice)
+        args = dict(mount=directory['path'], volume_id='e' * 32, generation='f' * 64,
+                    guest_device=102, guest_stat_source='backing-observation',
+                    guest_stat_flags=0, guest_stat_generation=0)
+        seed = contract.json_input(selection.writable_inventory(raw, manifest, **args))
+        self.assertEqual(seed['seed'], [directory])
+        self.assertEqual(seed['selection_sha256'], contract.digest(raw))
+        self.assertIs(seed['guest_activation'], False)
+        names = [args['mount'], args['mount'] + '/entry']
+        resume = contract.json_input(selection.writable_inventory(raw, manifest, resume=names, **args))
+        self.assertEqual(resume['resume'], names)
+        self.assertNotIn('seed', resume)
+        for change in (dict(guest_device=101), dict(volume_id=choice['volume_id']),
+                       dict(resume=names * 2), dict(resume=names + ['outside']),
+                       dict(mount='private/var'), dict(generation='0' * 64)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                selection.writable_inventory(raw, manifest, **dict(args, **change))
+        with self.assertRaises(ValueError):
+            selection.writable_inventory(raw, manifest + b' ', **args)
+
     def publish(self, **arguments):
         return selection.publish_development_component(self.root, self.choice, **arguments)
 

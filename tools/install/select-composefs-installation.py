@@ -41,6 +41,18 @@ class SelectionError(ValueError):
         self.receipt = receipt
 
 
+def _reporting(guest_device, guest_stat_source, guest_stat_flags, guest_stat_generation):
+    contract.require(type(guest_device) is int and 0 < guest_device <= 2147483647,
+                     'guest_device must be an explicit positive signed 32-bit value')
+    contract.require(guest_stat_source == 'backing-observation',
+                     'guest_stat_source must explicitly select backing-observation')
+    for name, value in (('guest_stat_flags', guest_stat_flags), ('guest_stat_generation', guest_stat_generation)):
+        contract.require(type(value) is int and 0 <= value <= 4294967295,
+                         name + ' must be an explicit uint32 reporting value')
+    return dict(guest_device=guest_device, guest_stat_source=guest_stat_source,
+                guest_stat_flags=guest_stat_flags, guest_stat_generation=guest_stat_generation)
+
+
 def authored(generation_id, manifest_sha256, image_fsverity_sha256, volume_id,
              helper_sha256, launcher_uid, launcher_gid, *, guest_device=None,
              guest_stat_source=None, guest_stat_flags=None, guest_stat_generation=None):
@@ -62,15 +74,7 @@ def authored(generation_id, manifest_sha256, image_fsverity_sha256, volume_id,
                 'launcher_uid': launcher_uid, 'launcher_gid': launcher_gid, 'guest_activation': False}
     reporting = (guest_device, guest_stat_source, guest_stat_flags, guest_stat_generation)
     if any(value is not None for value in reporting):
-        contract.require(type(guest_device) is int and 0 < guest_device <= 2147483647,
-                         'guest_device must be an explicit positive signed 32-bit value')
-        contract.require(guest_stat_source == 'backing-observation',
-                         'guest_stat_source must explicitly select backing-observation')
-        for name, value in (('guest_stat_flags', guest_stat_flags), ('guest_stat_generation', guest_stat_generation)):
-            contract.require(type(value) is int and 0 <= value <= 4294967295,
-                             name + ' must be an explicit uint32 reporting value')
-        selected.update(format=2, guest_device=guest_device, guest_stat_source=guest_stat_source,
-                        guest_stat_flags=guest_stat_flags, guest_stat_generation=guest_stat_generation)
+        selected.update(format=2, **_reporting(*reporting))
     return selected
 
 
@@ -92,6 +96,64 @@ def validated_choice(value):
         **({name: value[name] for name in reporting} if value['format'] == 2 else {}))
     contract.require(selected['format'] == value['format'], 'format 2 requires a complete reporting policy')
     return selected
+
+
+def writable_inventory(selection_bytes, manifest_bytes, *, mount, volume_id, generation,
+                       guest_device, guest_stat_source, guest_stat_flags, guest_stat_generation,
+                       resume=None):
+    """Encode the independently pinned writable.json input without activating it.
+
+    Supply the exact trusted selection and generation bytes. Only the empty
+    declared directory is seeded. Resume takes a complete parent-first list
+    from trusted storage, never replacement metadata or a guest directory walk.
+    """
+    require = contract.require
+    require(isinstance(selection_bytes, bytes) and len(selection_bytes) <= MAX_SELECTION,
+            'expected bounded selector bytes')
+    selected = validated_choice(contract.json_input(selection_bytes))
+    require(selected['format'] == 2, 'writable mounts require image reporting')
+    require(isinstance(manifest_bytes, bytes) and len(manifest_bytes) <= contract.MAX_METADATA and
+            contract.digest(manifest_bytes) == selected['manifest_sha256'], 'wrong generation manifest')
+    manifest = contract.json_input(manifest_bytes)
+    require(isinstance(manifest, dict) and type(manifest.get('format')) is int and manifest['format'] == 1 and
+            manifest.get('kind') == 'darling-installed-image-generation' and
+            manifest.get('generation_id') == selected['generation_id'] and
+            manifest.get('native_root_protection_observed') is True and
+            manifest.get('development_untrusted') is False and manifest.get('runtime_admitted') is False,
+            'expected the selected native publication')
+    require(isinstance(volume_id, str) and contract.ID.fullmatch(volume_id) and int(volume_id, 16) and
+            volume_id != selected['volume_id'], 'expected distinct writable volume')
+    require(isinstance(generation, str) and contract.HEX.fullmatch(generation) and int(generation, 16),
+            'expected nonzero writable generation')
+    reporting = _reporting(guest_device, guest_stat_source, guest_stat_flags, guest_stat_generation)
+    require(guest_device != selected['guest_device'], 'guest devices must differ')
+    parser = contract.producer()
+
+    def check_path(path):
+        require(parser.path_valid(path) and all(len(part) <= 255 for part in path.split('/')),
+                'invalid inventory path')
+
+    check_path(mount)
+    covered = [row for row in manifest['entries'] if row['path'] == mount or row['path'].startswith(mount + '/')]
+    require(len(covered) == 1 and covered[0]['path'] == mount and covered[0]['type'] == 'directory' and
+            not int(covered[0]['mode'], 8) & 0o6000, 'mount must cover one empty declared directory')
+    plan = dict(format=1, kind='darling-writable-inventory', selection_sha256=contract.digest(selection_bytes),
+                mount=mount, volume_id=volume_id, generation=generation, guest_activation=False, **reporting)
+    if resume is None:
+        plan['seed'] = covered
+    else:
+        require(isinstance(resume, list) and 0 < len(resume) <= contract.MAX_ENTRIES + 1 and
+                resume[0] == mount, 'expected a complete bounded resume inventory')
+        seen = set()
+        for name in resume:
+            check_path(name)
+            require(name not in seen and (name == mount or name.rpartition('/')[0] in seen),
+                    'duplicate or missing parent in resume inventory')
+            seen.add(name)
+        plan['resume'] = resume
+    raw = contract.encoded(plan)
+    require(len(raw) <= 32 * 1024 * 1024, 'writable inventory exceeds server bound')
+    return raw
 
 
 def measure_verity(descriptor):
