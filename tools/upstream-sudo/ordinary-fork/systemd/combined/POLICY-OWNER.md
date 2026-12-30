@@ -75,7 +75,7 @@ check denial and challenge with zero accepted connections. Keep the
 installed policy and service defaults unchanged outside this test.
 
 For the separate affirmative fixture, link probe.cpp with the protected
-launcher-supervisor.cpp and the same installation and supervisor objects
+launcher-supervisor.cpp, launcher-prefix.c and the same installation and supervisor objects
 as the policy observer. Use /trial/probe retry as the observer and
 /trial/probe client as ordinary-probe.service under the ordinary-start
 caller. Start ordinary@prepare, then run /bin/sh /trial/verify-activation.sh.

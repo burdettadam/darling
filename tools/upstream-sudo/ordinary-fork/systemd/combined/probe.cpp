@@ -26,7 +26,7 @@ int main(int argc, char** argv) {
 		const auto result = intake.next(SupervisorService::Clock::now() + std::chrono::seconds(60));
 		if (result.outcome != SupervisorEvent::ListenerWatch::Outcome::Prepared ||
 				result.status || *owner || owner->retireIfStopped()) return 6;
-		if (intake.probe(event, *owner) != (i == 1) || owner->hasInputs()) return 7;
+		if (intake.probe() != (i == 1) || owner->hasInputs()) return 7;
 	}
 	// Hold the sender pin until the client has consumed the result.
 	return sd_event_loop(event);
