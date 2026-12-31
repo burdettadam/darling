@@ -168,9 +168,15 @@ int __dserver_process_lifetime_pipe_fd = -1;
 
 #if defined(__x86_64__) || defined(__aarch64__)
 static void load64(int fd, off_t fat_offset, bool expect_dylinker, struct load_results* lr);
+#ifdef MLDR_RUST_MACHO
+static void load64_slice(int, off_t, bool, struct load_results*, const struct mldr_fat_slice*);
+#endif
 #endif
 static void maybe_exec_external_emulator(uint32_t cputype, char** argv);
 static void load32(int fd, off_t fat_offset, bool expect_dylinker, struct load_results* lr);
+#ifdef MLDR_RUST_MACHO
+static void load32_slice(int, off_t, bool, struct load_results*, const struct mldr_fat_slice*);
+#endif
 #if defined(__x86_64__)
 static bool big_endian_guest_in_process(bool big_endian);
 static void require_i386_in_process(void);
@@ -784,14 +790,16 @@ static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char*
 
 	if (slice.cputype & CPU_ARCH_ABI64) {
 #if defined(__x86_64__) || defined(__aarch64__)
+#ifdef MLDR_RUST_MACHO
+		load64_slice(fd, slice_offset, expect_dylinker, lr, &slice);
+#else
 		load64(fd, slice_offset, expect_dylinker, lr);
+#endif
 #else
 		abort();
 #endif
 	} else {
-#if !__x86_64__
-		load32(fd, slice_offset, expect_dylinker, lr);
-#else
+#if defined(__x86_64__)
 		if (!big_endian_guest_in_process(slice.cputype == CPU_TYPE_POWERPC))
 		{
 			// a PowerPC slice that this build cannot run (no PowerPC guest): not an i386 program
@@ -803,6 +811,10 @@ static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char*
 			}
 			require_i386_in_process();
 		}
+#endif
+#ifdef MLDR_RUST_MACHO
+		load32_slice(fd, slice_offset, expect_dylinker, lr, &slice);
+#else
 		load32(fd, slice_offset, expect_dylinker, lr);
 #endif
 	}

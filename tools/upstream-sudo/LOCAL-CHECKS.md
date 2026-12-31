@@ -37,6 +37,11 @@ worktrees or sysroots. Keep these local build trees out of release qualification
 No guest, installation, downloads or CI are involved. Run the existing loader
 transition and guest suites before drawing conclusions about an actual launch.
 
+To add five paired reader tests, follow the
+[optional Rust setup](../../src/startup/mldr/RUST_MACHO.md) and run
+`tools/check-host.sh --rust /path/to/burdettie-os`. Plain invocations keep
+the C default even after an opt-in run.
+
 ## Cached CLI development build
 
 On the same public fork branch, use `[ci cached-cli]` to request the optional

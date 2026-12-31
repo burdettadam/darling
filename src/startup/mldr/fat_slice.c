@@ -47,6 +47,16 @@ static int ppc_slice_rank(uint32_t subtype, uint32_t host)
 	return -1;
 }
 
+#ifdef MLDR_RUST_MACHO
+#include <burdettie_macho.h>
+_Static_assert(BM_MAX_ARCHES == MLDR_FAT_MAX_ARCHES, "FAT table limit");
+_Static_assert(sizeof(struct bm_table_v1) == 2056, "FAT table ABI");
+
+int mldr_fat_is_magic(const uint8_t* bytes4)
+{
+	return bm_is_fat_v1(bytes4);
+}
+#else
 static uint32_t rd32(const uint8_t* p, int big)
 {
 	if (big)
@@ -80,10 +90,21 @@ int mldr_fat_is_magic(const uint8_t* bytes4)
 	return classify(bytes4, &big, &wide);
 }
 
+#endif
+
 enum mldr_fat_result mldr_fat_select_chain(const uint8_t* data, size_t len, uint64_t file_size,
 		const uint32_t prefs[4], uint32_t forced, uint32_t native,
 		const uint32_t* fallbacks, size_t nfallbacks, uint32_t ppc_subtype, struct mldr_fat_slice* out)
 {
+#ifdef MLDR_RUST_MACHO
+	if (!data || !out || len < 4)
+		return MLDR_FAT_NOT_FAT;
+	struct bm_table_v1 table;
+	int status = bm_candidates_v1(data, len, file_size, &table, sizeof(table));
+	if (status != BM_OK)
+		return status == BM_NOT_FAT ? MLDR_FAT_NOT_FAT : MLDR_FAT_MALFORMED;
+	const uint32_t count = table.count;
+#else
 	int big, wide;
 
 	if (data == NULL || out == NULL || len < 4 || !classify(data, &big, &wide))
@@ -100,6 +121,7 @@ enum mldr_fat_result mldr_fat_select_chain(const uint8_t* data, size_t len, uint
 		return MLDR_FAT_MALFORMED;
 
 	const uint64_t table_end = 8 + (uint64_t) count * width;
+#endif
 	struct mldr_fat_slice pref_best = {0}, native_best = {0}, fallback_best = {0}, forced_best = {0};
 	int have_pref = 0, have_native = 0, have_fallback = 0, have_forced = 0;
 	unsigned pref_index = 4;
@@ -108,6 +130,10 @@ enum mldr_fat_result mldr_fat_select_chain(const uint8_t* data, size_t len, uint
 
 	for (uint32_t i = 0; i < count; i++)
 	{
+#ifdef MLDR_RUST_MACHO
+		const struct bm_arch_v1* row = &table.rows[i];
+		struct mldr_fat_slice s = { row->offset, row->size, row->cpu, row->subtype };
+#else
 		const uint8_t* row = data + 8 + (size_t) i * width;
 		struct mldr_fat_slice s;
 
@@ -119,6 +145,7 @@ enum mldr_fat_result mldr_fat_select_chain(const uint8_t* data, size_t len, uint
 		// the slice must be nonempty, past the table, and inside the file
 		if (s.size == 0 || s.offset < table_end || s.offset > file_size || s.size > file_size - s.offset)
 			continue;
+#endif
 
 		// equal for all slices but the PowerPC ones
 		int rank = 0;

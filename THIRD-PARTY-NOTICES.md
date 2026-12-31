@@ -474,3 +474,11 @@ existing Darling installer code; the journal uses the existing SQLite library.
 - Use: the code generator of the 68k JIT. `sljit_src/sljitLir.c` and the files it includes are built into
   `libdarling-m68k.so`, configured by `src/startup/mldr/emu/m68k/sljitConfigPre.h`, with hidden symbols. The build
   installs the licence text under `usr/share/licenses/darling-sljit`.
+
+## Optional Mach-O reader for the Linux host loader
+
+Enabling DARLING_MLDR_RUST_MACHO statically links the following unvendored dependencies. Retain their licence texts and copyright notices when distributing a linked build. The default C build does not link these components.
+
+- [Burdettie OS, burdettie-macho-core and burdettie-macho-ffi](https://github.com/burdettadam/burdettie-os/tree/e52532b75cc39f544f00fbca2499743da39c8f6e/crates), revision e52532b75cc39f544f00fbca2499743da39c8f6e, [MIT](https://github.com/burdettadam/burdettie-os/blob/e52532b75cc39f544f00fbca2499743da39c8f6e/LICENSE-MIT) or Apache-2.0. The project licence files do not name a separate copyright holder.
+- [object 0.41.1](https://github.com/gimli-rs/object/tree/7b4437848e7a6fb622a1437a756ad56eeffb17b9), revision 7b4437848e7a6fb622a1437a756ad56eeffb17b9, [MIT](https://github.com/gimli-rs/object/blob/7b4437848e7a6fb622a1437a756ad56eeffb17b9/LICENSE-MIT) or Apache-2.0. Copyright (c) 2015 The Gimli Developers.
+- [memchr 2.8.0](https://github.com/BurntSushi/memchr/tree/886ca4ca4820297191c6e9f7b023dc356f31a4d1), revision 886ca4ca4820297191c6e9f7b023dc356f31a4d1, [MIT](https://github.com/BurntSushi/memchr/blob/886ca4ca4820297191c6e9f7b023dc356f31a4d1/LICENSE-MIT) or Unlicense. Copyright (c) 2015 Andrew Gallant.

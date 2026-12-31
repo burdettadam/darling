@@ -87,6 +87,8 @@ For build instructions, visit [Darling Docs](https://docs.darlinghq.org/build-in
 
 For incremental Linux loader and DarlingServer tests, see
 [local host checks](tools/upstream-sudo/LOCAL-CHECKS.md#incremental-linux-loader-and-server-checks).
+The optional [Rust Mach-O comparison](src/startup/mldr/RUST_MACHO.md)
+leaves the default C build unchanged.
 
 The build-machine Mach-O inspectors (`getuuid` and `elfdep`) require the host
 LLVM development package (LLVM 16 or newer; Debian/Ubuntu `llvm-dev`, Fedora

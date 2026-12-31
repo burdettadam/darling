@@ -7,14 +7,23 @@ server=$root/src/external/darlingserver
 build=${DARLING_HOST_BUILD_DIR:-"$root/build/host-checks"}
 jobs=${CMAKE_BUILD_PARALLEL_LEVEL:-4}
 usage() {
-    echo "Usage: $0 [all|mldr|server|server-full|check-GROUP]"
+    echo "Usage: $0 [all|mldr] [--rust BURDETTIE_CHECKOUT]"
+    echo "       $0 server|server-full|check-GROUP"
 }
-case ${1:-all} in
+mode=all
+case ${1:-} in
     -h|--help) usage; exit 0 ;;
-    all|mldr|server|server-full|check-*) mode=${1:-all} ;;
+    all|mldr|server|server-full|check-*) mode=$1; shift ;;
+    ""|--rust) ;;
     *) usage >&2; exit 2 ;;
 esac
-if (( $# > 1 )) || ! [[ $jobs =~ ^[1-9][0-9]*$ ]]; then
+reader=(-DDARLING_MLDR_RUST_MACHO=OFF)
+if [[ $mode == all || $mode == mldr ]] && [[ ${1:-} == --rust && -n ${2:-} ]]; then
+    checkout=$(cd -- "$2" && pwd -P)
+    reader=(-DDARLING_MLDR_RUST_MACHO=ON "-DBURDETTIE_MACHO_DIR:PATH=$checkout")
+    shift 2
+fi
+if (( $# )) || ! [[ $jobs =~ ^[1-9][0-9]*$ ]]; then
     usage >&2
     exit 2
 fi
@@ -25,7 +34,7 @@ fi
 
 check_loader() {
     local dir=$build/mldr
-    cmake -G Ninja -S "$root/tests/mldr/host" -B "$dir"
+    cmake -G Ninja -S "$root/tests/mldr/host" -B "$dir" "${reader[@]}"
     cmake --build "$dir" --parallel "$jobs"
     (cd "$dir" && ctest --output-on-failure --no-tests=error -j "$jobs")
 }
