@@ -183,8 +183,13 @@ def main():
         names = names[:-1] + ("capture_standard_descriptors", names[-1])
     if "static int relocate_exec_descriptor(" in text:
         names = names[:-1] + ("relocate_exec_descriptor", names[-1])
+    if "static void notify_exec_failure(" in text:
+        names = names[:-1] + ("notify_exec_failure", names[-1])
+    if "static long execve_impl(" in text:
+        names = names[:-1] + ("execve_impl", names[-1])
     if "long sys_execve_with_spawn_options(" in text:
         names = names[:-1] + ("sys_execve_with_spawn_options", names[-1])
+    checkout_disclaim = re.search(r"\bdserver_rpc_spawn_exec_checkout\([^;]*\bdisclaim\s*,", text)
     extracted = extract(text, source, names)
     print(f"SOURCE {source} sha256={hashlib.sha256(data).hexdigest()} protocol_adapter={protocol}", flush=True)
     with tempfile.TemporaryDirectory(prefix="darling-xnu-exec-") as directory:
@@ -203,6 +208,7 @@ def main():
             "-Wno-unused-function", "-Wno-unused-parameter",
             f'-DXNU_EXECVE_INC="{body}"', f"-DXNU_EXEC_PROTOCOL={protocol}",
             f'-DXNU_EXEC_STANDARD_PLAN={int("dserver_exec_standard_plan_none" in text)}',
+            f'-DXNU_EXEC_DISCLAIM={int(bool(checkout_disclaim))}',
             f'-DXNU_EXEC_CLASSIC={int("execve_classic_candidate(" in text)}',
             f'-DXNU_EXEC_AFFINITY={int("exec_affinity_prefs(" in text)}',
         ]

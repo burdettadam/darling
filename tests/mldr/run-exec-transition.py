@@ -15,7 +15,8 @@ def function(source, name, optional=False):
     # definition, never a prototype or a hand-written replacement body.
     token = r'/\*[\s\S]*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\''
     masked = re.sub(token, lambda match: re.sub(r'[^\n]', ' ', match[0]), source)
-    match = re.search(r'(?m)^[^\n;{}]*\b' + re.escape(name) + r'\([^;{}]*\)\s*\{', masked)
+    # Exclude calls inside conditions such as if (pass_nofile_on_reexec() ...).
+    match = re.search(r'(?m)^[^\n;{}(]*\b' + re.escape(name) + r'\([^;{}]*\)\s*\{', masked)
     if not match:
         if optional:
             return ''
@@ -304,12 +305,25 @@ def main():
         if initial_image:
             for relative in ('initial_image.h', 'initial_image.c'):
                 (staged / relative).write_text(read('src/startup/mldr/' + relative))
+        descriptor_limits = function(source, 'reserve_descriptor_space', optional=True)
+        dylinker_root = 'mldr_inherited_dylinker_root(' in source
+        if dylinker_root:
+            for relative in ('dylinker_path.h', 'dylinker_path.c'):
+                (staged / relative).write_text(read('src/startup/mldr/' + relative))
         config = read('src/include/darling-config.h.in')
         system_root = re.search(r'(?m)^#define SYSTEM_ROOT .+$', config)
         if not system_root:
             raise ValueError('missing source-tree SYSTEM_ROOT declaration')
         (work / 'darling-config.h').write_text(system_root[0] + '\n')
-        (work / 'environment.inc').write_text(function(source, 'process_special_env') + function(source, 'unset_special_env'))
+        environment = ''
+        if descriptor_limits:
+            bitmap = read('src/startup/mldr/socket_bitmap.h')
+            environment += '#include <limits.h>\n' + re.search(r'(?m)^#define SOCKET_BITMAP_MAX_LIMIT .+$', bitmap)[0] + '\n'
+            environment += descriptor_limits + function(source, 'pass_nofile_on_reexec')
+        if dylinker_root:
+            environment += '#include "dylinker_path.h"\n'
+        (work / 'environment.inc').write_text(environment +
+            function(source, 'process_special_env') + function(source, 'unset_special_env'))
         checkin = function(source, 'checkin_process', optional=True)
         startup_protocol = bool(function(source, 'admit_selected_startup', optional=True))
         startup_diagnostics = bool(function(source, 'selected_startup_failure', optional=True))
@@ -320,13 +334,27 @@ def main():
         image_protocol = bool(function(source, 'load_from_fd', optional=True))
         ptrauth_result = bool(re.search(r'static\s+bool\s+maybe_disable_ptrauth\(bool\s+arm64e\)', source))
         (work / 'registration.inc').write_text(checkin + function(source, 'setup_space'))
-        retry = function(source, 'ensure_top_range_free') + function(source, 'reexec32', optional=True)
+        retry = function(source, 'is_range_free', optional=True)
+        if function(source, 'is_shared_region_free', optional=True):
+            retry += '#if defined(__x86_64__)\n' + re.search(r'(?m)^#define SHARED_REGION_START .+$', source)[0] + '\n'
+            retry += function(source, 'is_shared_region_free') + '#endif\n'
+        retry += function(source, 'ensure_top_range_free') + function(source, 'reexec32', optional=True)
         if external_emulator:
             retry += function(source, 'host_runs_cputype') + function(source, 'env_get') + function(source, 'maybe_exec_external_emulator')
         (work / 'retry.inc').write_text(retry)
         (work / 'main.inc').write_text(function(source, 'main'))
         (work / 'termination.inc').write_text(function(threads, '__darling_thread_terminate'))
-        (work / 'image-load.inc').write_text(function(source, 'load') +
+        choice = function(source, 'require_runnable_slice', optional=True)
+        choice_sources = []
+        if choice:
+            for relative in ('slice_choice.h', 'slice_choice.c'):
+                (staged / relative).write_text(read('src/startup/mldr/' + relative))
+            choice_sources = [str(staged / 'slice_choice.c'), '-ldl']
+            choice = ('#include <limits.h>\n#include "slice_choice.h"\nstatic uint32_t external_guest_cputype;\n' +
+                      function(source, 'missing_backend') +
+                      re.search(r'(?ms)^struct slice_check\s*\{.*?^\};', source)[0] + '\n' +
+                      function(source, 'slice_may_run') + function(source, 'slice_seen_to_run') + choice)
+        (work / 'image-load.inc').write_text(choice + function(source, 'load') +
             function(source, 'load_from_fd', optional=True) + function(source, 'load_fat'))
         (work / 'image-gate.inc').write_text(function(source, 'own_code_signing_state') +
             function(source, 'format_executable_hash', optional=True) +
@@ -351,7 +379,9 @@ def main():
         sanitize = (['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
                     if args.sanitize else [])
         command += sanitize
-        helper = [str(staged / 'interpreter_path.c')]
+        helper = [str(staged / 'interpreter_path.c'), str(staged / 'fat_slice.c')]
+        if dylinker_root:
+            helper.append(str(staged / 'dylinker_path.c'))
         if initial_image:
             helper.append(str(staged / 'initial_image.c'))
         if external_emulator:
@@ -364,7 +394,7 @@ def main():
         if args.sudo_host_cli:
             sudo_cli_controls(command, helper, fixture, work, args.sudo_host_cli)
         subprocess.run(command + helper + [str(fixture.with_name('exec_image.c')),
-                       str(staged / 'fat_slice.c'), str(staged / 'image_protection.c'),
+                       str(staged / 'image_protection.c'), *choice_sources,
                        '-o', str(work / 'image-test')], check=True, timeout=30)
         image_result = subprocess.run([str(work / 'image-test'), str(work)], timeout=20)
         descriptor_result = 0
@@ -379,7 +409,7 @@ def main():
             (work / 'darling/emulation').symlink_to(emulation / 'include', target_is_directory=True)
             caller = (emulation / 'src/xnu_syscall/bsd/impl/process/execve.c').read_text()
             # Compile the normal caller without path-query test definitions.
-            body = function(caller, 'sys_execve_with_spawn_options')
+            body = function(caller, 'execve_impl', optional=True) or function(caller, 'sys_execve_with_spawn_options')
             begin = body.index('size_t selected_root_length = 0;') + len('size_t selected_root_length = 0;')
             end = body.index('ret = dserver_rpc_mldr_path(', begin)
             (work / 'xnu-exec-route.inc').write_text(body[begin:end])

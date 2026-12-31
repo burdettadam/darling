@@ -377,7 +377,11 @@ static int dserver_rpc_selected_spawn_exec_checkout(int pipe_fd, int image_fd,
 }
 
 static int dserver_rpc_spawn_exec_checkout(int pipe_fd, int32_t policy,
-    uint64_t ticket, void* requirement, uint64_t size, uint64_t* generation,
+    uint64_t ticket, void* requirement, uint64_t size,
+#if XNU_EXEC_DISCLAIM
+    bool disclaim,
+#endif
+    uint64_t* generation,
     uint64_t* attempt, uint64_t* identity) {
     (void)pipe_fd; (void)policy; (void)ticket; (void)requirement;
     (void)size; (void)generation; (void)attempt; (void)identity;
@@ -506,6 +510,18 @@ static void capture_vector(char output[][512], unsigned capacity, unsigned* coun
 }
 
 static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_t third, uintptr_t fourth) {
+#ifdef __NR_newfstatat
+    const long stat_number = __NR_newfstatat;
+#else
+    const long stat_number = __NR_fstatat64;
+#endif
+    if (number == stat_number) {
+        // Resolve only the fixture's mapped interpreter. Use the host test
+        // executable as a real nonempty executable with stable identity.
+        if ((int)first != AT_FDCWD || strcmp((const char*)second, "/mapped/bin/sh") || fourth)
+            setup_failure("unexpected interpreter lookup");
+        return stat("/proc/self/exe", (struct stat*)third) ? -errno : 0;
+    }
     if (number == __NR_write)
         return sys_write_nocancel((int)first, (const void*)second, (size_t)third);
     if (number == __NR_pipe2) {
@@ -652,7 +668,11 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
 #define NATIVE4(n,a,b,c,d) native_call((n),(uintptr_t)(a),(uintptr_t)(b),(uintptr_t)(c),(uintptr_t)(d))
 #define SELECT_NATIVE(_1,_2,_3,_4,NAME,...) NAME
 #define LINUX_SYSCALL(n,...) SELECT_NATIVE(__VA_ARGS__,NATIVE4,NATIVE3,NATIVE2,NATIVE1)(n,__VA_ARGS__)
+// The controlled fstatat boundary writes a native host stat record.
+// No guest structures cross this test boundary.
+#define linux_stat stat
 #include XNU_EXECVE_INC
+#undef linux_stat
 
 static const char* arguments[] = {"guest-program", "argument", NULL};
 static const char* environment[] = {"KEEP=one", "__mldr_exec=1:17:19", "KEEP=two", "__mldr_exec=bad", "__mldr_exec_extra=keep",

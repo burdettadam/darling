@@ -230,7 +230,7 @@ static void check_receive_hook(receive_hook hook, bool cloexec) {
     check(hook(-1, &message) == -EBADF, "native receive keeps negative errno translation");
 
     dserver_s2c_callhdr_t s2c = {0};
-    s2c.call_number = 0x52cca11;
+    s2c.call_number = DSERVER_S2C_CALL_NUMBER;
     send_packet(sockets[1], NULL, &s2c, sizeof(s2c), NULL, 0);
     fflush(NULL);
     pid_t child = fork();
