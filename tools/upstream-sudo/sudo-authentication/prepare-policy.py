@@ -75,6 +75,9 @@ def prepare(account_manifest, output, pam_service=DEFAULT_SERVICE, *, identity_o
     command = "/usr/bin/id" if identity_only else SESSION_PROBE
     # A bare command path in sudoers also matches arbitrary arguments.
     rule = command + ' ""' if identity_only else command
+    # The identity fixture checks which account sudo asks to authenticate.
+    # Upstream's default prompt can be just "Password: " on Darwin.
+    prompt = 'Defaults passprompt="[sudo] password for %p: "\n' if identity_only else ""
     # set_utmp controls sudo's own newly allocated PTY record. Keeping the real
     # PAM session enabled lets the probe independently observe its invoking TTY.
     policy = (
@@ -83,6 +86,7 @@ def prepare(account_manifest, output, pam_service=DEFAULT_SERVICE, *, identity_o
         f'Defaults pam_service="{pam_service}"\n'
         "Defaults passwd_tries=1, timestamp_timeout=0, passwd_timeout=1\n"
         "Defaults lecture=never, passprompt_override, !rootpw, !runaspw, !targetpw\n"
+        f"{prompt}"
         f"{callers} ALL=(#0:#0) PASSWD: {rule}\n"
     ).encode("utf-8")
     manifest = {

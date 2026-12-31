@@ -94,6 +94,7 @@ class Preparation(Fixture):
         self.assertFalse(result["installed"] or result["authentication_qualified"])
         lines = (self.output / "sudoers").read_text().splitlines()
         self.assertIn('Defaults pam_service="sudo"', lines)
+        self.assertIn('Defaults passprompt="[sudo] password for %p: "', lines)
         self.assertEqual([line for line in lines if " ALL=" in line],
             ['#60010 ALL=(#0:#0) PASSWD: /usr/bin/id ""'])
 
