@@ -287,12 +287,15 @@ struct fat_arch {
 };
 typedef int32_t cpu_type_t;
 typedef int32_t cpu_subtype_t;
+#ifndef CPU_ARCH_ABI64
+#define CPU_ARCH_ABI64 0x01000000
+#endif
 #ifndef CPU_TYPE_ANY
 #define CPU_TYPE_ANY ((cpu_type_t) -1)
 #define CPU_TYPE_X86 ((cpu_type_t) 7)
 #define CPU_TYPE_ARM ((cpu_type_t) 12)
-#define CPU_TYPE_X86_64 ((cpu_type_t) (CPU_TYPE_X86 | 0x01000000))
-#define CPU_TYPE_ARM64 ((cpu_type_t) (CPU_TYPE_ARM | 0x01000000))
+#define CPU_TYPE_X86_64 ((cpu_type_t) (CPU_TYPE_X86 | CPU_ARCH_ABI64))
+#define CPU_TYPE_ARM64 ((cpu_type_t) (CPU_TYPE_ARM | CPU_ARCH_ABI64))
 #endif
 #ifndef CPU_TYPE_POWERPC
 #define CPU_TYPE_POWERPC ((cpu_type_t) 18)

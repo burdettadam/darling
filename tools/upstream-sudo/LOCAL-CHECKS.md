@@ -1,5 +1,42 @@
 # Focused local checks
 
+## Incremental Linux loader and server checks
+
+Use Bash, CMake and CTest 3.17 or later, Ninja, Python 3 and native C and
+C++17 compilers. On Debian or Ubuntu install these with
+`sudo apt install build-essential cmake ninja-build python3 git`.
+Initialize only the pinned server submodule. From the root run
+
+```sh
+git submodule update --init src/external/darlingserver
+tools/check-host.sh
+tools/check-host.sh mldr
+tools/check-host.sh server
+tools/check-host.sh check-phases
+```
+
+The default runs ten loader fixtures plus the server's admission, phase,
+descriptor, capture, observer and credential groups. The loader tests use the
+repository's configuration template, real server headers and the existing
+segment mapping harness. Layout retry and environment checks compile
+`mldr.c` against declarations generated from the pinned server. The server supplies its own build rules, generated
+process bodies, flags, test timeouts and component targets. Pass an individual
+`check-GROUP` from [the server project](../../src/external/darlingserver/tests/exec)
+for a narrower edit loop.
+
+Run `tools/check-host.sh server-full` for all server execution components,
+including enrollment, supervisor and kernel-dependent native controls. Those
+require suitable Linux kernel features and permissions. Only the server's
+own optional tests can report skips. Failures propagate to the shell.
+
+Ninja retains independent trees under `build/host-checks`. Repeated invocations
+recheck the build graph and run the selected tests even when nothing changed.
+Use `CMAKE_BUILD_PARALLEL_LEVEL` to change the four-job default. Set
+`DARLING_HOST_BUILD_DIR` to a fresh directory when changing compilers, flags,
+worktrees or sysroots. Keep these local build trees out of release qualification.
+No guest, installation, downloads or CI are involved. Run the existing loader
+transition and guest suites before drawing conclusions about an actual launch.
+
 ## Cached CLI development build
 
 On the same public fork branch, use `[ci cached-cli]` to request the optional

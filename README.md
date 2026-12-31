@@ -85,6 +85,9 @@ For a list of community packages, see the [Community Packages](https://docs.darl
 
 For build instructions, visit [Darling Docs](https://docs.darlinghq.org/build-instructions.html).
 
+For incremental Linux loader and DarlingServer tests, see
+[local host checks](tools/upstream-sudo/LOCAL-CHECKS.md#incremental-linux-loader-and-server-checks).
+
 The build-machine Mach-O inspectors (`getuuid` and `elfdep`) require the host
 LLVM development package (LLVM 16 or newer; Debian/Ubuntu `llvm-dev`, Fedora
 `llvm-devel`). This checkout also uses the matching LLVM command-line tools
