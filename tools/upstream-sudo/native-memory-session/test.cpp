@@ -233,7 +233,12 @@ public:
     // The native fixture supplies a task container, image metadata and policy
     // decision. Use the actual credential backend, escrow and transaction.
     void complete(const SupervisorStandardProtocol::Binding& binding) {
-        struct Metadata { uint32_t uid = 0, gid = 0, mode = 04755; };
+        struct Metadata {
+            uint32_t uid = 0, gid = 0, mode = 04755;
+            const Metadata& metadata() const { return *this; }
+            // No installed command is available to this fixture.
+            SupervisorStandardProtocol::Command payload() const { return {}; }
+        };
         struct Confirmation {
             std::shared_ptr<const ExecStandardPlan> plan;
             std::shared_ptr<FD> lifetime;
