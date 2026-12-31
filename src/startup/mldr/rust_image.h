@@ -78,13 +78,25 @@ static struct mldr_image_view mldr_read_image(int fd, off_t offset,
 		fputs("Mach-O command count is malformed\n", stderr);
 		exit(1);
 	}
-	view.bytes = malloc(length);
-	view.offsets = ncmds ? calloc(ncmds, sizeof(*view.offsets)) : NULL;
-	if (!view.bytes || (ncmds && !view.offsets)) {
+	// Both regions have the same lifetime. Rust initializes every offset
+	// on success. Keep the tail aligned even for a malformed command size.
+	const size_t mask = _Alignof(uint32_t) - 1;
+	const size_t tail = (length + mask) & ~mask;
+	if (tail < length || ncmds > (SIZE_MAX - tail) / sizeof(*view.offsets)) {
+		fputs("Mach-O metadata is too large\n", stderr);
+		exit(1);
+	}
+	view.bytes = malloc(tail + ncmds * sizeof(*view.offsets));
+	if (!view.bytes) {
 		fputs("Cannot allocate Mach-O metadata\n", stderr);
 		exit(1);
 	}
+	view.offsets = ncmds ? (uint32_t*)(view.bytes + tail) : NULL;
 	mldr_read_exact(fd, view.bytes, length, offset);
+	if (memcmp(view.bytes, raw_header, header_size)) {
+		fputs("Mach-O header changed during admission\n", stderr);
+		exit(1);
+	}
 	const int status = bm_inspect_v1(view.bytes, length, view.slice_size, alignment,
 			view.offsets, ncmds, &view.image, sizeof(view.image));
 	if (status != BM_OK) {
@@ -111,8 +123,7 @@ static struct mldr_image_view mldr_read_image(int fd, off_t offset,
 		fprintf(stderr, "%s\n", msg);
 		exit(1);
 	}
-	if (memcmp(view.bytes, raw_header, header_size) ||
-	    view.image.cpu != cpu || view.image.big_endian != swapped ||
+	if (view.image.cpu != cpu || view.image.big_endian != swapped ||
 	    view.image.width != (header_size == sizeof(struct mach_header_64) ? 64 : 32)) {
 		fputs("Invalid Mach-O header or commands\n", stderr);
 		exit(1);

@@ -36,8 +36,11 @@ set(macho_build "${CMAKE_CURRENT_BINARY_DIR}/macho-cargo/${macho_key}")
 set(macho_archive "${macho_build}/${macho_target}/release/libburdettie_macho_ffi.a")
 # Let Cargo check its own source, lockfile and toolchain dependencies. With
 # Ninja, an unchanged archive leaves already linked executables untouched.
+# Optimize the opt-in Linux loader for speed. Leave the upstream archive's
+# size-oriented release profile alone for other consumers.
 add_custom_target(mldr_macho_archive
 	COMMAND "${MLDR_CARGO}" build --manifest-path "${macho_ffi}/Cargo.toml"
+		--config profile.release.opt-level=3
 		--target "${macho_target}" --target-dir "${macho_build}" --release --locked --offline
 	BYPRODUCTS "${macho_archive}"
 	WORKING_DIRECTORY "${macho_ffi}" VERBATIM)

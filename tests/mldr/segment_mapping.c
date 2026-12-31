@@ -45,6 +45,8 @@
 #include <unistd.h>
 #include <sys/mman.h>
 #include <sys/wait.h>
+#include <time.h>
+#include "fat_slice.h"
 #if __has_include(<mach-o/loader.h>)
 #include <mach-o/loader.h>
 #endif
@@ -352,7 +354,7 @@ static void test_bounded_slice(void)
 // An executable with __PAGEZERO, __TEXT, a __DATA segment whose zero-filled
 // part spans pages and ends in a partial page, __LINKEDIT, and a zero-vmsize
 // __DWARF segment at __LINKEDIT's address.
-static void test_executable(void)
+static struct fixture executable_fixture(void)
 {
 	struct fixture f;
 	fixture_init(&f, MH_EXECUTE, MH_PIE, 3 * UNIT);
@@ -369,6 +371,13 @@ static void test_executable(void)
 	memset(f.bytes + UNIT + DATA_FILESIZE, TRAILING_BYTE, UNIT - DATA_FILESIZE);
 	memset(f.bytes + 2 * UNIT, 0x22, LINKEDIT_FILESIZE);
 
+	return f;
+}
+
+static void test_executable(void)
+{
+	struct fixture f = executable_fixture();
+	const uint64_t linkedit = IMAGE_BASE + 4 * UNIT;
 	int fd = fixture_file(&f);
 	struct load_results lr = {0};
 	load64(fd, 0, false, &lr);
@@ -1178,8 +1187,78 @@ static void run(void (*test)(void), const char* name)
 	run_expect(test, name, 0);
 }
 
-int main(void)
+// Warm file cache, real selection, metadata reads, mappings and protections.
+// Exclude fixture setup, server calls and dyld. Discard each mapping before
+// reusing its address so the measurement doesn't accumulate VMAs.
+static uint64_t monotonic_ns(void)
 {
+	struct timespec now;
+	if (clock_gettime(CLOCK_MONOTONIC, &now))
+		exit(2);
+	return (uint64_t)now.tv_sec * 1000000000 + now.tv_nsec;
+}
+
+static int benchmark_reader(void)
+{
+	struct fixture thin = executable_fixture();
+	struct fixture fat;
+	fixture_init(&fat, 0, 0, UNIT + thin.size);
+	// Two big-endian records. The first is a different architecture.
+	const uint32_t table[] = { 0xcafebabe, 2, CPU_TYPE_X86, 3, 4096, 4096, 12,
+	                          TEST_CPU, 0, UNIT, thin.size, 16 };
+	for (size_t i = 0; i < sizeof(table) / sizeof(table[0]); ++i)
+		((uint32_t*)fat.bytes)[i] = __builtin_bswap32(table[i]);
+	memcpy(fat.bytes + UNIT, thin.bytes, thin.size);
+	const int files[] = { fixture_file(&thin), fixture_file(&fat) };
+	const int loops[] = { 2000000, 2000, 2000 };
+	const char* names[] = { "select", "thin", "universal" };
+	struct mldr_fat_slice slice;
+
+	for (int test = 0; test < 3; ++test) {
+		uint64_t start = 0;
+		for (int i = -50; i < loops[test]; ++i) {
+			if (i == 0)
+				start = monotonic_ns();
+			if (test != 1) {
+				if (mldr_fat_select(fat.bytes, MLDR_FAT_MAX_HEADER, fat.size, NULL,
+				                    0, TEST_CPU, 0, &slice) != MLDR_FAT_OK ||
+				    slice.offset != UNIT || slice.size != thin.size)
+					return 1;
+				if (test == 0)
+					continue;
+			}
+			recorded_seal_count = 0;
+			struct load_results lr = {0};
+			if (test == 1)
+				load64(files[0], 0, false, &lr);
+			else
+#ifdef MLDR_RUST_MACHO
+				load64_slice(files[1], slice.offset, false, &lr, &slice);
+#else
+				load64(files[1], slice.offset, false, &lr);
+#endif
+			if (!lr.mh || lr.vm_addr_max != lr.mh + 5 * UNIT ||
+			    *(uint8_t*)(lr.mh + UNIT) != FILE_BYTE ||
+			    *(uint8_t*)(lr.mh + UNIT + DATA_FILESIZE) != 0 ||
+			    munmap((void*)lr.mh, 5 * UNIT))
+				return 1;
+		}
+		printf("%s %.2f ns/op\n", names[test], (double)(monotonic_ns() - start) / loops[test]);
+	}
+	close(files[0]);
+	close(files[1]);
+	free(thin.bytes);
+	free(fat.bytes);
+	return 0;
+}
+
+int main(int argc, char** argv)
+{
+	if (argc == 2 && !strcmp(argv[1], "--benchmark"))
+		return benchmark_reader();
+	if (argc != 1)
+		return 2;
+
 	run(test_executable, "executable");
 #ifdef MLDR_RUST_MACHO
 	slice_case = SLICE_OK;

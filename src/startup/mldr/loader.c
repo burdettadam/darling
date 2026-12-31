@@ -736,16 +736,19 @@ void FUNCTION_NAME(int fd, off_t fat_offset, bool expect_dylinker, struct load_r
 		fd = code_signing_gate(fd, fat_offset, lr);
 	}
 
+#ifdef MLDR_RUST_MACHO
+	// The private metadata read below includes the backing header. Use the
+	// original, unswapped probe for sizing and compare it to that copy.
+	if (!expect_dylinker)
+		header = probe;
+	else
+#endif
 	if (pread(fd, &header, sizeof(header), fat_offset) != sizeof(header))
 	{
 		fprintf(stderr, "Cannot read the mach header.\n");
 		exit(1);
 	}
 #ifdef MLDR_RUST_MACHO
-	if (!expect_dylinker && memcmp(&probe, &header, sizeof(header))) {
-		fputs("Mach-O header changed during admission\n", stderr);
-		exit(1);
-	}
 	const struct MACH_HEADER_STRUCT raw_header = header;
 #endif
 #if defined(GEN_32BIT) && DARLING_EMU_GUEST32
@@ -1530,7 +1533,6 @@ no_slide:;
 		lr->entry_point = entryPoint;
 
 #ifdef MLDR_RUST_MACHO
-	free(view.offsets);
 	free(view.bytes);
 #else
 	if (tmp_map_base)
