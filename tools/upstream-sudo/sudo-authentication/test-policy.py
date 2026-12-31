@@ -82,6 +82,21 @@ class Preparation(Fixture):
         self.assertIn("passwd_tries=1, timestamp_timeout=0, passwd_timeout=1", text)
         self.assertIn("passprompt_override, !rootpw, !runaspw, !targetpw", text)
 
+    def test_identity_only_requires_installed_service_and_one_exact_rule(self):
+        with self.assertRaises(ValueError):
+            policy.prepare(self.source, self.output, identity_only=True)
+        self.assertFalse(self.output.exists())
+        result = policy.prepare(self.source, self.output, "sudo", identity_only=True)
+        self.assertEqual(result["profile"], "password-required-identity")
+        self.assertEqual(result["allowed_uids"], [60010])
+        self.assertEqual(result["command"], "/usr/bin/id")
+        self.assertEqual(result["arguments"], [])
+        self.assertFalse(result["installed"] or result["authentication_qualified"])
+        lines = (self.output / "sudoers").read_text().splitlines()
+        self.assertIn('Defaults pam_service="sudo"', lines)
+        self.assertEqual([line for line in lines if " ALL=" in line],
+            ['#60010 ALL=(#0:#0) PASSWD: /usr/bin/id ""'])
+
     def test_invalid_account_identity_or_shape_does_not_create_output(self):
         changes = ({"first_uid": 0}, {"first_uid": True}, {"first_uid": "60010"},
             {"first_uid": 2**32 - 4}, {"gid": 0}, {"gid": False}, {"gid": 2**32 - 1},
@@ -203,7 +218,8 @@ class NativeParser(Fixture):
 
     def match(self, user, command, arguments=(), runas_user="#0", runas_group="#0", text=None):
         return subprocess.run([str(NATIVE.testsudoers), "-p", str(self.passwd), "-P", str(self.group),
-            "-u", runas_user, "-g", runas_group, user, command, *arguments],
+            *(["-u", runas_user, "-g", runas_group] if runas_user is not None else []),
+            user, command, *arguments],
             input=self.text if text is None else text, text=True, capture_output=True, timeout=10)
 
     def require_password_rule(self, result):
@@ -238,6 +254,23 @@ class NativeParser(Fixture):
         for user, command, runas_user, runas_group in cases:
             with self.subTest(user=user, command=command, runas_user=runas_user, runas_group=runas_group):
                 result = self.match(user, command, runas_user=runas_user, runas_group=runas_group)
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertIn("\nCommand unmatched\n", result.stdout)
+
+    def test_identity_rule_matches_default_runas_and_refuses_other_requests(self):
+        stage = self.root / "identity"
+        policy.prepare(self.source, stage, "sudo", identity_only=True)
+        text = (stage / "sudoers").read_text()
+        self.require_password_rule(self.match("valid", "/usr/bin/id", runas_user=None, text=text))
+        for user, command, args, target, group in (
+                ("valid", "/usr/bin/id", ("-u",), None, None),
+                ("locked", "/usr/bin/id", (), None, None),
+                ("other", "/usr/bin/id", (), None, None),
+                ("valid", policy.SESSION_PROBE, (), None, None),
+                ("valid", "/usr/bin/id", (), "other", "#0"),
+                ("valid", "/usr/bin/id", (), "#0", "fixture")):
+            with self.subTest(user=user, command=command, args=args, target=target, group=group):
+                result = self.match(user, command, args, target, group, text)
                 self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
                 self.assertIn("\nCommand unmatched\n", result.stdout)
 

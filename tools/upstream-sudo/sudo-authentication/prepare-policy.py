@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Stage a password-required sudo policy for the disposable real PAM accounts.
 
-This tool does not install a policy or start a guest. Its only command rule is
-the separately signed session probe; parser checks do not qualify authentication.
+Stage only the signed session probe or, for initial identity verification,
+the argument-free id command. Neither profile installs policy or starts a guest.
 The settings follow upstream sudo's public sudoers manual, pinned for this work:
 https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/docs/sudoers.man.in
 """
@@ -63,11 +63,18 @@ def write_private(path, content, mode):
         os.fchmod(stream.fileno(), mode)
 
 
-def prepare(account_manifest, output, pam_service=DEFAULT_SERVICE):
+def prepare(account_manifest, output, pam_service=DEFAULT_SERVICE, *, identity_only=False):
     if not isinstance(pam_service, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", pam_service):
         raise ValueError("The PAM service must be a single literal service name")
     accounts, account_digest = read_accounts(account_manifest)
     uid, gid = accounts["first_uid"], accounts["gid"]
+    if identity_only and pam_service != "sudo":
+        raise ValueError("Identity verification requires the installed sudo PAM service")
+    allowed = [uid] if identity_only else [uid, uid + 1]
+    callers = ",".join(f"#{item}" for item in allowed)
+    command = "/usr/bin/id" if identity_only else SESSION_PROBE
+    # A bare command path in sudoers also matches arbitrary arguments.
+    rule = command + ' ""' if identity_only else command
     # set_utmp controls sudo's own newly allocated PTY record. Keeping the real
     # PAM session enabled lets the probe independently observe its invoking TTY.
     policy = (
@@ -76,18 +83,20 @@ def prepare(account_manifest, output, pam_service=DEFAULT_SERVICE):
         f'Defaults pam_service="{pam_service}"\n'
         "Defaults passwd_tries=1, timestamp_timeout=0, passwd_timeout=1\n"
         "Defaults lecture=never, passprompt_override, !rootpw, !runaspw, !targetpw\n"
-        f"#{uid},#{uid + 1} ALL=(#0:#0) PASSWD: {SESSION_PROBE}\n"
+        f"{callers} ALL=(#0:#0) PASSWD: {rule}\n"
     ).encode("utf-8")
     manifest = {
         "format": 1, "profile": "password-authentication-required",
         "installed": False, "authentication_qualified": False,
         "account_manifest_sha256": account_digest,
-        "allowed_uids": [uid, uid + 1], "fixture_gid": gid,
+        "allowed_uids": allowed, "fixture_gid": gid,
         "unknown_uid": accounts["unknown_uid"], "pam_service": pam_service,
-        "command": SESSION_PROBE,
+        "command": command,
         "policy": {"path": "sudoers", "sha256": digest(policy),
             "guest_uid": 0, "guest_gid": 0, "mode": "0440"},
     }
+    if identity_only:
+        manifest.update(profile="password-required-identity", arguments=[])
     output = Path(output)
     # mkdir is exclusive: existing files, directories and dangling links all
     # fail without overwriting a stage that another phase might still use.
@@ -107,8 +116,10 @@ def main():
     parser.add_argument("--account-manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--pam-service", default=DEFAULT_SERVICE)
+    parser.add_argument("--identity-only", action="store_true",
+        help="Require --pam-service sudo and allow only the first fixture UID to run /usr/bin/id without arguments")
     args = parser.parse_args()
-    manifest = prepare(args.account_manifest, args.output, args.pam_service)
+    manifest = prepare(args.account_manifest, args.output, args.pam_service, identity_only=args.identity_only)
     # No account-file bodies, passwords, password hashes or policy body in logs.
     print(json.dumps({"format": 1, "installed": False,
         "authentication_qualified": False, "pam_service": manifest["pam_service"],
