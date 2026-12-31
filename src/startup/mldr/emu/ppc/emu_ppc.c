@@ -30,6 +30,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include "../emu_hostlib32.h"
 #include "../emu_guest_alloc32.h"
 #include "../emu_syscall32.h"
+#include "../emu_syscall_shared.h"
 #include "../../elfcalls/elfcalls.h"
 #include "../../loader.h"
 #include <dlfcn.h>
