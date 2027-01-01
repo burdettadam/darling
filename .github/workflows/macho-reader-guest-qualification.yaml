@@ -22,10 +22,17 @@ jobs:
           sudo -n apt-get install -y --no-install-recommends clang llvm lld cmake ninja-build make libssl-dev libmount-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev libopenblas0-pthread liblapacke libyuv0
           mkdir "$RUNNER_TEMP/reader-deps"
           (cd "$RUNNER_TEMP/reader-deps"; sudo -n mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control")
+          git lfs install --local
+          git lfs pull
+          # The fork mirrors contain the exact existing gitlink revisions.
+          git config --local submodule.src/external/lz4.url https://github.com/burdettadam/lz4.git
+          git config --local submodule.src/external/multiversal.url https://github.com/burdettadam/multiversal.git
+          git config --local submodule.src/external/swift-system.url https://github.com/burdettadam/swift-system.git
           python3 tools/configure-submodule-remotes.py
           git submodule update --init --recursive --depth=1 --jobs=4
           bash tools/upstream-sudo/pull-submodule-lfs.sh
-          git submodule status --recursive
+          git submodule status --recursive | tee "$RUNNER_TEMP/reader-submodules"
+          ! grep -E '^[-+U]' "$RUNNER_TEMP/reader-submodules"
           git diff --exit-code
           rustup toolchain install 1.93.0 --profile minimal
           git clone --single-branch --branch work/macho-memory-reuse https://github.com/burdettadam/burdettie-os.git "$RUNNER_TEMP/reader"
