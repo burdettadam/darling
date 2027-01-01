@@ -89,3 +89,50 @@ does not establish package equivalence from probe hashes alone.
 
 Test the guest report parser with
 `python3 -B tools/profiling/test_guest_profile.py`.
+
+## Runtime workload ladder (source-built probes)
+
+`runtime-workload.c` adds independent workloads with 12 samples each:
+`stat` (metadata), `read` (open/read/close plus byte validation), `dyld`
+(repeated dlopen/dlsym/call/dlclose), and `ipc` (Darwin only, one Mach
+message send/receive on a private port in the same process). IPC is a
+latency control for the kernel/server path, not interprocess concurrency
+or server throughput. The dynamic library is source-built; repeated
+dlopen calls can be cached and are not a cold dyld startup benchmark.
+
+Smoke test the three portable workloads on Linux using the native compiler:
+
+    bash tools/profiling/test-runtime-workloads.sh
+
+For guest qualification, use the Darwin guest compiler helper from
+[darling-skills](https://github.com/darlinghq/darling-skills), configured
+against the matching source SDK and private install:
+
+    out=$(mktemp -d)
+    guest_cc=/absolute/darling-skills/darling-guest-testing/scripts/guest-cc.sh
+    "$guest_cc" -o "$out/workload" tools/profiling/runtime-workload.c
+    "$guest_cc" -o "$out/libprobe.dylib" -dynamiclib \
+      -install_name @rpath/libprobe.dylib tools/profiling/runtime-library.c
+    python3 -c 'import sys; open(sys.argv[1],"wb").write(bytes(range(64)))' "$out/input"
+
+Prepare an isolated, running private guest using the existing guest
+qualification procedure. For each workload select a fresh output file
+and a matching input, using paths visible in the guest under
+`/Volumes/SystemRoot`:
+
+    timeout -s KILL 120 darling shell "/Volumes/SystemRoot$out/workload" \
+      read "/Volumes/SystemRoot$out/input" 2000 </dev/null > "$out/read.csv" 2> "$out/read.err"
+
+Repeat with `stat` and the same input, `dyld` and
+`/Volumes/SystemRoot$out/libprobe.dylib`, and `ipc` with an unused input
+argument. Verify exit code zero and all 12 CSV data rows; otherwise discard
+that workload's timings. Keep host filesystem versus guest overlay
+measurements separate; for overlay tests use the same disposable input
+copied inside the guest according to the guest testing instructions.
+Shut down the private guest and remove temporary artifacts from the host.
+Use identical probes and matched warm prefixes for comparisons. These
+probes do not bypass credential or signing decisions. Linux smoke tests
+do not qualify the Mach IPC workload or Darling's guest path.
+
+Provenance: public API contracts and project source-built synthetic probes;
+no private Apple code or binaries.
