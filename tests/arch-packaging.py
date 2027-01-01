@@ -11,7 +11,6 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-CCTOOLS = Path(os.environ.get('CCTOOLS_INCLUDE') or ROOT / 'src/external/cctools-port/cctools/include')
 
 
 def components():
@@ -99,7 +98,7 @@ class Package(unittest.TestCase):
     def makepkg(self):
         out = self.tmp / 'out'
         env = dict(os.environ, HOME=str(self.tmp), XDG_CONFIG_HOME=str(self.tmp), BUILDDIR=str(self.tmp / 'build'),
-                   PKGDEST=str(out), SRCDEST=str(out), LOGDEST=str(out), CCTOOLS_INCLUDE=str(CCTOOLS),
+                   PKGDEST=str(out), SRCDEST=str(out), LOGDEST=str(out),
                    DARLING_PREBUILT_TREES=str(self.trees), DARLING_COMMIT_DATE='20260101', LC_ALL='C')
         for name in ('PKGEXT', 'MAKEPKG_CONF'):
             env.pop(name, None)
@@ -235,10 +234,8 @@ class Package(unittest.TestCase):
 if __name__ == '__main__':
     # The text check always runs. Building needs makepkg, which refuses to run as root; ctest
     # reports the rest as a skip (exit status 77).
-    missing = [tool for tool in ('makepkg', 'fakeroot', 'bsdtar', 'zstd', 'cc', 'clang', 'readelf')
+    missing = [tool for tool in ('makepkg', 'fakeroot', 'bsdtar', 'zstd', 'cc', 'clang', 'cmake', 'readelf')
                if not shutil.which(tool)]
-    if not (CCTOOLS / 'mach-o/loader.h').exists():
-        missing.append('the cctools-port headers')
     if os.geteuid() == 0:
         missing.append('a user other than root')
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(Text)

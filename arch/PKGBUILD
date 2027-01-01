@@ -1,7 +1,6 @@
 # Packages the install trees of a finished build. From this directory:
 #   DARLING_PREBUILT_TREES=/abs/dir DARLING_COMMIT_DATE=20261222 makepkg
-# The trees are the ones debian/rules reads from the same variable. Set CCTOOLS_INCLUDE to the
-# mach-o headers if the cctools-port submodule is not checked out.
+# The trees are the ones debian/rules reads from the same variable.
 pkgname=darling
 pkgver=0.1.${DARLING_COMMIT_DATE:?set DARLING_COMMIT_DATE, e.g. 20261222}
 pkgrel=1
@@ -9,6 +8,7 @@ pkgdesc='Translation layer for running macOS software on Linux'
 arch=('x86_64' 'aarch64')
 url='https://www.darlinghq.org'
 license=('GPL-3.0-or-later')
+makedepends=('cmake' 'llvm>=16')
 # the other packages of Darling in the AUR; the split ones provide these unsuffixed names
 conflicts=(darling-bin darling-git darling-{cli,cli-devenv,cli-devenv-gui-common,cli-devenv-gui-stubs-common}
 	darling-{cli-extra,cli-gui-common,cli-python2-common,core,extra,ffi,gui,gui-stubs,iokitd,iosurface}
@@ -29,8 +29,8 @@ _components=(core system cli ffi cli_gui_common iokitd cli_dev_gui_common cli_ex
 
 build() {
 	# prints the host library a Mach-O file loads
-	cc -O2 -I"${CCTOOLS_INCLUDE:-$startdir/../src/external/cctools-port/cctools/include}" \
-		"$startdir/../src/buildtools/elfdep.c" -o "$srcdir/elfdep"
+	cmake -S "$startdir/../src/buildtools/inspect" -B "$srcdir/inspect" -DCMAKE_BUILD_TYPE=Release
+	cmake --build "$srcdir/inspect" --target elfdep
 }
 
 package() {
@@ -90,7 +90,7 @@ _set_dependencies() {
 
 	macho=$(find "$pkgdir" -type f -exec sh -c \
 		'for f; do "$0" "$f" 2>/dev/null; [ $? -le 1 ] || { echo "elfdep failed on $f" >&2; exit 1; }; done' \
-		"$srcdir/elfdep" {} +) || return 1
+		"$srcdir/inspect/elfdep" {} +) || return 1
 	# readelf fails on everything that is not ELF, so check that it found the C library
 	elf=$(LC_ALL=C find "$pkgdir" -type f -exec readelf -W -h -d {} + 2>/dev/null |
 		awk '$1 == "Class:" { class = $2 } /\(NEEDED\)/ { gsub(/[][]/, "", $NF)

@@ -379,8 +379,11 @@ class SpecBuiltWithStub(unittest.TestCase):
                            env=dict(os.environ, DESTDIR=str(cls.trees / component)),
                            check=True, stdout=subprocess.DEVNULL)
         cls.sources = tmp / 'sources'
-        (cls.sources / 'src/buildtools').mkdir(parents=True)
-        (cls.sources / 'src/buildtools/elfdep.c').write_text(STUB_ELFDEP_C)
+        inspector = cls.sources / 'src/buildtools/inspect'
+        inspector.mkdir(parents=True)
+        (inspector / 'CMakeLists.txt').write_text(
+            'cmake_minimum_required(VERSION 3.16)\nproject(stub C)\nadd_executable(elfdep stub.c)\n')
+        (inspector / 'stub.c').write_text(STUB_ELFDEP_C)
         (cls.sources / 'LICENSE').write_text('stub\n')
         cls.prebuilt = {target: cls.build_rpms(tmp / ('prebuilt-' + target), target, cls.sources, cls.trees)
                         for target in ('x86_64', 'aarch64')}

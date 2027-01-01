@@ -3,6 +3,7 @@
  * Host-only Mach-O inspection for Darling. LLVM owns binary decoding.
  * The output contracts are those of Darling's former getuuid.c and elfdep.c.
  */
+#include <llvm/BinaryFormat/Magic.h>
 #include <llvm/Object/Binary.h>
 #include <llvm/Object/MachO.h>
 #include <llvm/Object/MachOUniversal.h>
@@ -102,12 +103,19 @@ int main(int argc, char **argv) {
     auto binary = createBinary(argv[argc - 1]);
     if (!binary) {
         errs() << tool << ": " << toString(binary.takeError()) << '\n';
+        // Package scanners skip ordinary non-Mach-O files (status 1), but
+        // must fail if a recognized Mach-O image cannot be decoded.
+        file_magic magic;
+        if (!uuidMode && !identify_magic(argv[argc - 1], magic) &&
+            magic >= file_magic::macho_object && magic <= file_magic::macho_universal_binary)
+            return 2;
         return 1;
     }
     std::string output;
     if (auto error = inspectBinary(*binary->getBinary(), uuidMode, classify, output)) {
         errs() << tool << ": " << toString(std::move(error)) << '\n';
-        return 1;
+        return uuidMode || (!binary->getBinary()->isMachO() &&
+                            !binary->getBinary()->isMachOUniversalBinary()) ? 1 : 2;
     }
     outs() << output;
     return uuidMode && output.empty() ? 1 : 0;

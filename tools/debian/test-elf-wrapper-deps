@@ -8,12 +8,10 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cc=${CC:-clang}
 cxx=${CXX:-c++}
-cctools=${CCTOOLS_INCLUDE:-"$root/src/external/cctools-port/cctools/include"}
 
-# elfdep is built as in a package build from DARLING_PREBUILT_TREES, which configures nothing
-mkdir -p "$tmp/src/external/cctools-port/cctools"
+# Configure just the host inspector, as for a prebuilt package.
+mkdir -p "$tmp/src"
 ln -s "$root/src/buildtools" "$tmp/src/buildtools"
-ln -s "$cctools" "$tmp/src/external/cctools-port/cctools/include"
 make -C "$tmp" -f "$root/debian/rules" DARLING_PREBUILT_TREES="$tmp" override_dh_auto_build-indep
 "$cxx" "$root/src/libelfloader/wrapgen/wrapgen.cpp" -ldl -o "$tmp/wrapgen"
 
