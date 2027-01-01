@@ -1,0 +1,92 @@
+name: Paired Mach-O reader guest qualification
+on:
+  push:
+    branches: [work/macho-guest-qualification-20270101]
+permissions:
+  contents: read
+jobs:
+  reader:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare matched source and standard runner
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends clang llvm lld cmake ninja-build make libssl-dev libmount-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev libopenblas0-pthread liblapacke libyuv0
+          mkdir "$RUNNER_TEMP/reader-deps"
+          (cd "$RUNNER_TEMP/reader-deps"; sudo -n mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control")
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --recursive --depth=1 --jobs=4
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          git submodule status --recursive
+          git diff --exit-code
+          rustup toolchain install 1.93.0 --profile minimal
+          git clone --single-branch --branch work/macho-memory-reuse https://github.com/burdettadam/burdettie-os.git "$RUNNER_TEMP/reader"
+          git -C "$RUNNER_TEMP/reader" checkout --detach 0ad3fb57f7d1126eb38c68de25531b137c8f6b19
+          cargo +1.93.0 fetch --locked --manifest-path "$RUNNER_TEMP/reader/crates/burdettie-macho-ffi/Cargo.toml"
+      - name: Paired host checks
+        env:
+          RUSTUP_TOOLCHAIN: 1.93.0
+        run: tools/check-host.sh mldr --rust "$RUNNER_TEMP/reader"
+      - name: Build matched CLI once and both loader variants
+        env:
+          RUSTUP_TOOLCHAIN: 1.93.0
+        run: |
+          set -euo pipefail
+          build="$RUNNER_TEMP/reader-build"
+          prefix="$RUNNER_TEMP/reader-install"
+          cmake -S . -B "$build" -G 'Unix Makefiles' -DCMAKE_INSTALL_PREFIX="$prefix" -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DDARLING_MLDR_RUST_MACHO=OFF
+          cmake --build "$build" --parallel 4
+          sudo -n cmake --install "$build"
+          # Never use a set-ID launcher in the private guest test.
+          sudo -n chmod 0755 "$prefix/bin/darling"
+          loader="$prefix/libexec/darling/usr/libexec/darling/mldr"
+          test -x "$loader"
+          cp "$loader" "$RUNNER_TEMP/mldr-c"
+          cmake -S . -B "$build" -DDARLING_MLDR_RUST_MACHO=ON -DBURDETTIE_MACHO_DIR="$RUNNER_TEMP/reader"
+          cmake --build "$build" --target mldr --parallel 4
+          cp "$build/src/startup/mldr/mldr" "$RUNNER_TEMP/mldr-rust"
+          nm --defined-only "$RUNNER_TEMP/mldr-rust" | grep ' bm_inspect_v1$' > "$RUNNER_TEMP/rust-reader-symbol"
+          sha256sum "$RUNNER_TEMP/mldr-c" "$RUNNER_TEMP/mldr-rust"
+      - name: Build source guest probes
+        run: |
+          set -euo pipefail
+          build="$RUNNER_TEMP/reader-build"
+          runtime="$RUNNER_TEMP/reader-install/libexec/darling"
+          sdk=Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+          out="$RUNNER_TEMP/reader-probes"
+          mkdir "$out"
+          build_probe() {
+            clang -target x86_64-apple-macos10.15 -O2 -nostdinc -ffreestanding -fblocks -D_DARWIN_C_SOURCE -DDARLING -D__DYNAMIC__ -Wno-nullability-completeness -Ibasic-headers -I"$sdk/usr/include" -I"$build/$sdk/usr/include" -Iframework-include -I"$(clang -print-resource-dir)/include" -Isrc/external/darlingserver/include -c "tests/mldr/$1.c" -o "$out/$2.o"
+            ld64.lld -arch x86_64 -platform_version macos 10.15 10.15 -syslibroot "$runtime" -L"$runtime/usr/lib" -L"$runtime/usr/lib/system" -o "$out/$2" "$out/$2.o" -lSystem "$3"
+          }
+          build_probe reader-guest reader-guest -adhoc_codesign
+          build_probe executable-hashes-guest hashes -adhoc_codesign
+          build_probe executable-hashes-guest unsigned -no_adhoc_codesign
+          build_probe shared-region-guest shared -adhoc_codesign
+          sudo -n install -Dm755 -t "$runtime/usr/local/bin" "$out/reader-guest" "$out/hashes" "$out/unsigned" "$out/shared"
+      - name: Fresh-prefix paired guest checks
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          prefix="$RUNNER_TEMP/reader-install"
+          loader="$prefix/libexec/darling/usr/libexec/darling/mldr"
+          # Keep one matched private runtime; change only the loader after
+          # each successful shutdown, and use a new prefix for every sample.
+          for mode in nonroot rootless; do
+            for variant in c rust rust c; do
+              sudo -n install -m755 "$RUNNER_TEMP/mldr-$variant" "$loader"
+              if [[ "$mode" == rootless ]]; then
+                DARLING_ROOTLESS=1 tests/mldr/qualify-reader.sh "$variant" "$prefix" 8
+              else
+                DARLING_ROOTLESS=0 tests/mldr/qualify-reader.sh "$variant" "$prefix" 8
+              fi
+            done
+          done
