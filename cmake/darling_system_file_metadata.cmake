@@ -103,6 +103,8 @@ function(_darling_service_bundles)
     if("${CMAKE_CURRENT_SOURCE_DIR}/frameworks/CoreServices" IN_LIST selected)
         set(core System/Library/Frameworks/CoreServices.framework/Versions/A)
         set(support "${core}/Frameworks/LaunchServices.framework/Versions/A/Support")
+        darling_declare_guest_metadata(PATH "${core}/Frameworks/LaunchServices.framework/Support"
+            TYPE symlink TARGET Versions/Current/Support UID 0 GID 0 MODE 0777 COMPONENT cli_gui_common)
         set(types System/Library/CoreServices/CoreTypes.bundle)
         _darling_runtime_dirs(cli_gui_common "${support}" "${types}" "${types}/Contents")
         _darling_runtime_target(cli_gui_common lsregister "${support}/lsregister" 0755)

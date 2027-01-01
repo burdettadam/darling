@@ -630,7 +630,7 @@ endif()
                 self.assertIn('Complete image declarations:', result.stdout)
 
     def test_cli_image_requires_the_current_full_catalog_set(self):
-        components = ['cli', 'cli_gui_common', 'cli_python_common', 'core', 'core_native', 'system']
+        components = ['cli', 'cli_gui_common', 'cli_python_common', 'core', 'core_native', 'ffi', 'system']
         def project(names):
             return ('set(COMPONENTS cli)\nset(DARLING_BUILD_MACHO ON)\n' +
                     ''.join(declare(name, 'directory', 0, 0, '0755', name) for name in names) +
@@ -660,7 +660,7 @@ endif()
                 self.assertEqual(result.returncode, 0, result.stdout)
                 self.assertEqual(json.loads((build / 'guest-image/declarations.json').read_bytes()), plan)
         # Reuse the build directory so a stale system.json really exists.
-        for names in [components[:-1], components + ['gui']]:
+        for names in [components[:-1], [c for c in components if c != 'ffi'], components + ['gui']]:
             with self.subTest(names=names):
                 (directory / 'CMakeLists.txt').write_text(source(project(names)))
                 result = command(CMAKE, '-S', directory, '-B', build)

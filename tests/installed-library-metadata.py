@@ -606,8 +606,12 @@ class InstalledLibraryMetadata(unittest.TestCase):
                       'set(DARLING_SKIP_UNITS core libcxx libcxxabi libdispatch)\n'
                       'foreach(t IN ITEMS bash util crypto46 ssl48 bz2 lzma ' + ' '.join(sorted(targets)) + ')\n'
                       'add_custom_target(${t})\nendforeach()\n')
+        # The native linker is declared beside the ld64 producer, outside
+        # the Mach-O runtime hook. Exercise its actual target guard as well.
+        start = source.index('if (NOT TARGET "${APPLE_TARGET_TRIPLET_PRIMARY}-ld")')
+        linker = source[start:source.index('add_subdirectory(external/cctools-port/cctools/ar)', start)]
         selected = self.configure(base + components + 'set(DARLING_CROSS_BUILD OFF)\n'
-                                  'set(APPLE_TARGET_TRIPLET_PRIMARY fixture)\nadd_custom_target(fixture-ld)\n' + hook)
+                                  'set(APPLE_TARGET_TRIPLET_PRIMARY fixture)\nadd_custom_target(fixture-ld)\n' + hook + linker)
         self.assertEqual(set(self.fixture.catalog(selected.build, 'core_native')),
                          {'Library/Developer/DarlingCLT/usr/bin/ld'})
         system = self.fixture.catalog(selected.build, 'system')

@@ -135,24 +135,20 @@ class InstallSDKTest(unittest.TestCase):
         build = self.root / 'cmake_build'
         proj.mkdir()
         sdks = f"{prefix}/libexec/darling/Library/Developer/CommandLineTools/SDKs"
-        (proj / 'CMakeLists.txt').write_text(f'''cmake_minimum_required(VERSION 3.13)
+        # Use the real install rules and substitute only the two fixture trees.
+        source = (REPO / 'CMakeLists.txt').read_text()
+        start = source.index('set(DARLING_CLT_SDKS ')
+        end = source.index('unset(_darling_sdk_install_args)', start)
+        rules = source[start:end]
+        (proj / 'src_sdk').symlink_to(self.src, target_is_directory=True)
+        build.mkdir()
+        (build / 'src_sdk').symlink_to(self.overlay, target_is_directory=True)
+        (proj / 'CMakeLists.txt').write_text(f'''cmake_minimum_required(VERSION 3.14)
 project(sdk_fixture NONE)
 include("{SYMLINK_MODULE}")
-set(_sdk_code [=[
-    set(_sdk_dst "$ENV{{DESTDIR}}{sdks}/MacOSX.sdk")
-    execute_process(
-        COMMAND "{sys.executable}" "{SCRIPT}"
-            "${{_sdk_dst}}" "{self.src}"
-            --exclude-prefix usr/lib
-            --overlay "{self.overlay}"
-        RESULT_VARIABLE _sdk_rc)
-    if(NOT _sdk_rc STREQUAL "0")
-        message(FATAL_ERROR "sdk install failed: ${{_sdk_rc}}")
-    endif()
-]=])
-string(CONFIGURE "${{_sdk_code}}" _sdk_code @ONLY)
-install(CODE "${{_sdk_code}}")
-InstallSymlink("MacOSX.sdk" "{sdks}/MacOSX10.13.sdk")
+set(DARLING_TOP_DIRECTORY "{REPO}")
+set(DARLING_CLT_SDK_SRC src_sdk)
+{rules}
 ''')
         cfg = subprocess.run(
             ['cmake', '-S', str(proj), '-B', str(build), f'-DCMAKE_INSTALL_PREFIX={prefix}'],
@@ -169,6 +165,19 @@ InstallSymlink("MacOSX.sdk" "{sdks}/MacOSX10.13.sdk")
         self.assertEqual(os.readlink(dest_sdks / 'MacOSX10.13.sdk'), 'MacOSX.sdk')
         self.assertEqual((dest_sdks / 'MacOSX.sdk/usr/include/ext.h').read_text(), '// generated overlay\n')
         self.assertFalse((dest_sdks / 'MacOSX.sdk/usr/lib').exists())
+        separate = self.root / 'separate stage'
+        env['DESTDIR'] = str(separate)
+        subprocess.run(['cmake', '-S', str(proj), '-B', str(build),
+                        '-DDARLING_SEPARATE_CLT_SDK=ON'], check=True, stdout=subprocess.PIPE)
+        script = str(build / 'cmake_install.cmake')
+        subprocess.run(['cmake', '-P', script], env=env, check=True, stdout=subprocess.PIPE)
+        split_sdks = separate / sdks.lstrip('/')
+        self.assertFalse(split_sdks.exists())
+        subprocess.run(['cmake', '-DCOMPONENT=clt_sdk', '-P', script],
+                       env=env, check=True, stdout=subprocess.PIPE)
+        self.assertEqual(os.readlink(split_sdks / 'MacOSX10.13.sdk'), 'MacOSX.sdk')
+        self.assertEqual((split_sdks / 'MacOSX.sdk/usr/include/ext.h').read_text(), '// generated overlay\n')
+        self.assertFalse((split_sdks / 'MacOSX.sdk/usr/lib').exists())
 
 
 if __name__ == '__main__':

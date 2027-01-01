@@ -16,8 +16,23 @@ authority.
 For a full Mach-O CLI build, configure with `-DCOMPONENTS=cli` and
 `-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON`. The option defaults to off.
 It writes `guest-image/declarations.json` in the build directory after checking
-the six catalogs from this configuration. The CLI plan specifies guest root
+the seven catalogs from this configuration. The CLI plan specifies guest root
 UID 0, GID 0 and mode 0755 independently of the native staging directory.
+
+The normal install includes the Command Line Tools SDK. For a runtime image,
+also configure with `-DDARLING_SEPARATE_CLT_SDK=ON`. This keeps the SDK and
+its version alias together in a separate install component. Use a fresh
+destination for each tree. An SDK left in the runtime prefix from a previous
+install will fail the complete-namespace check.
+
+```sh
+DESTDIR="$runtime" cmake --install "$build"
+DESTDIR="$sdk" cmake --install "$build" --component clt_sdk
+```
+
+Use only the runtime prefix for the image plan below. The SDK remains
+available for development installations. Runtime verification does not cover
+the SDK or authorize mounting it in a protected guest.
 
 ## Stage an ordinary installation
 

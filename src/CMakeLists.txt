@@ -720,6 +720,12 @@ if (COMPONENT_system)
 		add_subdirectory(external/swift)
 		# Mac Catalyst binaries load these at their /System/iOSSupport paths.
 		darling_iossupport_swift_alias(libswiftWebKit.dylib)
+		foreach(path IN ITEMS System/iOSSupport System/iOSSupport/usr System/iOSSupport/usr/lib
+				System/iOSSupport/usr/lib/swift)
+			darling_declare_guest_metadata(PATH "${path}" TYPE directory UID 0 GID 0 MODE 0755 COMPONENT system)
+		endforeach()
+		darling_declare_guest_metadata(PATH System/iOSSupport/usr/lib/swift/libswiftWebKit.dylib
+			TYPE symlink TARGET ../../../../../usr/lib/swift/libswiftWebKit.dylib UID 0 GID 0 MODE 0777 COMPONENT system)
 		if (TARGET swiftSwiftUI AND NOT TARGET swiftSwiftUI_iOSSupport)
 			darling_iossupport_alias(SwiftUI)
 		endif()
