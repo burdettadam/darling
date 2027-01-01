@@ -67,3 +67,25 @@ making the Rust reader a default. Keep all original fixtures, no private
 Apple code or binary corpora.
 
 Collector tests: `python3 -B tools/profiling/test_reader_profile.py`.
+
+### Automated paired guest collection
+
+After preparing both private non-setuid installs and their probes using the
+existing procedure, run as a regular user:
+
+    python3 tools/profiling/guest-profile.py --darling . \
+      --c-install /absolute/c-install --rust-install /absolute/rust-install \
+      --mode nonroot --environment native --output-dir /tmp/guest-reader-series
+
+This uses the existing helper for all checks and shutdown. By default it
+runs two alternating four-session blocks, preserving each session's
+stdout/stderr, checking the running loader hash, matching probe binaries,
+and requiring all requested timings before writing a report. The report
+keeps individual true/false spawn samples and launchd high-water separate.
+Only record completed reports; partial output remains useful for diagnosing
+qualification failures. The caller must ensure matching server and guest
+build inputs and specify the actual execution environment; the collector
+does not establish package equivalence from probe hashes alone.
+
+Test the guest report parser with
+`python3 -B tools/profiling/test_guest_profile.py`.
