@@ -230,8 +230,11 @@ extern "C" int launcherSupervisedUnit(const char* first, const char* second) try
 } catch (...) { return 1; }
 #endif
 
-static session_result requestStart(uid_t uid, gid_t gid, bool interactive) {
+static session_result requestStart(uid_t uid, gid_t gid, bool interactive, const char* command = nullptr) {
 	const session_result unsent{SESSION_NOT_DISPATCHED, 0};
+	using Request = SupervisorTransport::RequestLifetime;
+	Request::SelectedCommand selected;
+	if (command && (!interactive || !selected.encode(command))) return unsent;
 	uid_t real, effective, saved;
 	gid_t group, effectiveGroup, savedGroup;
 	if (!uid || !gid || getresuid(&real, &effective, &saved) ||
@@ -241,7 +244,6 @@ static session_result requestStart(uid_t uid, gid_t gid, bool interactive) {
 
 	SupervisorEndpoint::NativeConnection peer;
 	if (SupervisorEndpoint::connectStart(peer)) return unsent;
-	using Request = SupervisorTransport::RequestLifetime;
 	const char marker = interactive ? Request::interactiveStart : Request::startMarker;
 	// The supervisor may close immediately after its final packet. Validate
 	// the sender, exact frame and absence of rights before reporting denial.
@@ -256,7 +258,8 @@ static session_result requestStart(uid_t uid, gid_t gid, bool interactive) {
 	bool started = false;
 	char answer = 0;
 	const auto status = SupervisorTransport::exchange(budget, peer.control.fd(), peer.peer,
-		&marker, sizeof(marker), &answer, sizeof(answer), 0, -1, reply, started);
+		command ? selected.bytes.data() : &marker, command ? selected.size : sizeof(marker),
+		&answer, sizeof(answer), 0, -1, reply, started);
 	if (!started) return unsent;
 	if (status.succeeded()) {
 		if (answer == Request::startDenied) return {SESSION_DENIED, 0};
@@ -275,6 +278,7 @@ static session_result requestStart(uid_t uid, gid_t gid, bool interactive) {
 					!receiveSupervisorPacketN(peer.control.fd(), peer.peer, &answer, 1, 0, none) &&
 					!SupervisorTransport::supervisorStatus(reply.peer.fd()) && finish.checkpoint().succeeded()) {
 				if (worker && answer == Request::workerReady) return {SESSION_ORDINARY_READY, 0};
+				if (command && !worker && answer == Request::commandExitedZero) return {SESSION_EXITED, 0};
 				if (!worker && answer == Request::startDenied) return {SESSION_DENIED, 0};
 			}
 		}
@@ -286,6 +290,6 @@ extern "C" session_result launcherRequestStart(uid_t uid, gid_t gid) {
 	return requestStart(uid, gid, false);
 }
 
-extern "C" session_result launcherRequestInteractiveStart(uid_t uid, gid_t gid) {
-	return requestStart(uid, gid, true);
+extern "C" session_result launcherRequestInteractiveStart(uid_t uid, gid_t gid, const char* command) {
+	return requestStart(uid, gid, true, command);
 }
