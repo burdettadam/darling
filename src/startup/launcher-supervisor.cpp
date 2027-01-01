@@ -273,13 +273,18 @@ static session_result requestStart(uid_t uid, gid_t gid, bool interactive, const
 			const auto origin = interactive ? NativeWorkContext::Clock::now() : start;
 			const auto finish = NativeWorkContext{}.withDeadline(origin + limit);
 			std::array<FD, 1> none;
+			Request::CommandResult result{};
 			if (SupervisorTransport::waitCapture(finish, peer.control.fd(), -1,
 					reply.peer.fd(), POLLIN).succeeded() &&
-					!receiveSupervisorPacketN(peer.control.fd(), peer.peer, &answer, 1, 0, none) &&
+					!receiveSupervisorPacketN(peer.control.fd(), peer.peer, result.data(),
+						command ? result.size() : 1, 0, none) &&
 					!SupervisorTransport::supervisorStatus(reply.peer.fd()) && finish.checkpoint().succeeded()) {
-				if (worker && answer == Request::workerReady) return {SESSION_ORDINARY_READY, 0};
-				if (command && !worker && answer == Request::commandExitedZero) return {SESSION_EXITED, 0};
-				if (!worker && answer == Request::startDenied) return {SESSION_DENIED, 0};
+				if (command) {
+					if (!worker && result[0] == Request::commandExited) return {SESSION_EXITED, result[1]};
+				} else {
+					if (worker && result[0] == Request::workerReady) return {SESSION_ORDINARY_READY, 0};
+					if (!worker && result[0] == Request::startDenied) return {SESSION_DENIED, 0};
+				}
 			}
 		}
 	}
