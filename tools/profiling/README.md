@@ -136,3 +136,29 @@ do not qualify the Mach IPC workload or Darling's guest path.
 
 Provenance: public API contracts and project source-built synthetic probes;
 no private Apple code or binaries.
+
+### DarlingServer native transport component
+
+`server-queue-profile.cpp` uses the actual out-of-process server's pinned
+`MessageQueue` implementation (not a replacement). On native Linux:
+
+    server=src/external/darlingserver
+    out=$(mktemp -d)
+    c++ -std=c++17 -O2 -pthread -I"$server/internal-include" -I"$server/include" \
+      tools/profiling/server-queue-profile.cpp "$server/src/message.cpp" \
+      "$server/tests/host/log_stub.cpp" -o "$out/queue"
+    "$out/queue" "$out/peer" 2000 > "$out/queue.csv"
+
+Use a new private directory for each invocation. Retain the pin and compiler
+version with the results. The three workloads are direct send of one 64-byte
+datagram, queued send of one, and queued batch of eight; reported ns/op is
+per datagram including receiver validation. Each workload expects no
+backpressure and verifies count, size and ordering. An error or incomplete
+series is not a measurement. The existing server logging test stub is used
+only to link this component without the full server; there is no timing
+claim for full guest RPC or mixed concurrent traffic. Next, add measured
+backpressure and receive batching scenarios after qualifying this baseline.
+The fixture compiled against server pin
+`8f3868c74c96c411fc2340f6e008a5bca2c216f8`; local execution was blocked
+by AF_UNIX socket creation returning EPERM in the agent environment.
+Run on a normal Linux host with permitted local datagram sockets.
