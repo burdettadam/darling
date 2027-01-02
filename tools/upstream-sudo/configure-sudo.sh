@@ -24,6 +24,7 @@ case "${SUDO_LAYOUT:-isolated}" in
     *) echo 'SUDO_LAYOUT must be isolated or system.' >&2; exit 2 ;;
 esac
 sdk="$DARLING_SRC/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+sdk_link_flag=$(python3 "$recipe/sdk-link-flags.py")
 cd "$BUILD_DIR"
 # Standalone configure probes need the same library search as build-and-stage.
 unset LIBRARY_PATH
@@ -39,7 +40,7 @@ exec env \
     NM="${CROSS_NM:-llvm-nm}" \
     PKG_CONFIG_LIBDIR="$sdk/usr/lib/pkgconfig:$sdk/usr/share/pkgconfig" \
     PKG_CONFIG_SYSROOT_DIR="$sdk" \
-    LDFLAGS="-Wl,-syslibroot,$DARLING_PREFIX/libexec/darling" \
+    LDFLAGS="-Wl,-syslibroot,$DARLING_PREFIX/libexec/darling $sdk_link_flag" \
     "$SUDO_SRC/configure" \
         --build="$(sh "$SUDO_SRC/scripts/config.guess")" \
         --host=x86_64-apple-darwin19 \

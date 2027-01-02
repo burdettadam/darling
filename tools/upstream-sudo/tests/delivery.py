@@ -1065,8 +1065,10 @@ class Delivery(unittest.TestCase):
         source = self.root / 'source'
         (source / 'scripts').mkdir(parents=True)
         self.write(source, 'scripts/config.guess', b'echo x86_64-pc-linux-gnu\n')
+        sdk = 'Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk'
+        self.write(self.root / 'darling', sdk + '/SDKSettings.json', b'{"Version":"10.13"}')
         self.write(source, 'configure',
-                   b'#!/bin/sh\ntest -z "${LIBRARY_PATH+x}" || exit 1\nprintf "%s\\n" "$@"\n', 0o755)
+                   b'#!/bin/sh\ntest -z "${LIBRARY_PATH+x}" || exit 1\nprintf "%s\\n" "$LDFLAGS" "$@"\n', 0o755)
         env = dict(os.environ, DARLING_SRC=str(self.root / 'darling'),
                    DARLING_PREFIX=str(self.runtime), SUDO_SRC=str(source), BUILD_DIR=str(self.build))
         for layout, prefix in (('isolated', '/opt/sudo-upstream'), ('system', '/usr')):
@@ -1074,6 +1076,8 @@ class Delivery(unittest.TestCase):
                                     env=dict(env, SUDO_LAYOUT=layout, LIBRARY_PATH='/host/lib'),
                                     text=True, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(f'-Wl,-syslibroot,{self.runtime}/libexec/darling -Wl,-sdk_version,10.13',
+                          result.stdout.splitlines())
             self.assertIn('--prefix=' + prefix, result.stdout.splitlines())
             self.assertIn('--with-pam', result.stdout.splitlines())
             if layout == 'system':

@@ -38,8 +38,9 @@ cp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
 ln -s "$DARLING_PREFIX/libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld" "$BUILD_DIR/toolchain/ld"
 "$recipe/prepare-libressl-prefix.sh"
 # This must compile through libutil.h without modifying either source checkout.
+sdk_link_flag=$(python3 "$recipe/sdk-link-flags.py")
 "$recipe/darling-clang" -Wall -Wextra -Werror "$recipe/pty-header.c" \
-    -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$BUILD_DIR/pty-header"
+    -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" "$sdk_link_flag" -o "$BUILD_DIR/pty-header"
 "$recipe/configure-sudo.sh" >"$BUILD_DIR/configure-output.log" 2>&1
 # Record the configured credential path before compilation, including a failed
 # build. Source conditionals alone do not establish which fallback sudo selected.
