@@ -74,7 +74,7 @@ BuildRequires:  libxml2-devel elfutils-libelf-devel
 BuildRequires:  libbsd-devel
 BuildRequires:  ffmpeg-devel pulseaudio-libs-devel pipewire-devel openssl-devel giflib-devel
 BuildRequires:  libXrandr-devel libXi-devel libXcursor-devel libxkbfile-devel dbus-devel mesa-libGLU-devel
-BuildRequires:  vulkan-headers llvm-devel libcap-devel bash vulkan-loader-devel
+BuildRequires:  vulkan-headers llvm-devel >= 16 libcap-devel bash vulkan-loader-devel
 BuildRequires:  ruby perl gperf unifdef python3
 %if %{with fexcore}
 BuildRequires:  fmt-devel xxhash-devel
@@ -82,7 +82,7 @@ BuildRequires:  fmt-devel xxhash-devel
 %else
 %if %{with macho}
 # elfdep, for the dependencies of the Mach-O files
-BuildRequires:  clang glibc-devel%{_isa}
+BuildRequires:  cmake gcc-c++ llvm-devel >= 16 glibc-devel%{_isa}
 %endif
 %endif
 
@@ -306,7 +306,8 @@ popd
 %if %{with macho}
 # tools/rpm/darling.attr runs it from here
 %{__mkdir_p} build/src/buildtools
-clang -Isrc/external/cctools-port/cctools/include src/buildtools/elfdep.c -o build/src/buildtools/elfdep
+%{__cmake} -S src/buildtools/inspect -B build/src/buildtools -DCMAKE_BUILD_TYPE=Release
+%{__cmake} --build build/src/buildtools --target elfdep
 %endif
 %endif
 
